@@ -1,0 +1,487 @@
+{
+ "id": "cosmology",
+ "title": "Cosmology in Python",
+ "description": "Learn cosmology by implementing the equations of the universe in Python. Compute Hubble expansion, Friedmann dynamics, redshifts, comoving distances, the CMB temperature history, critical density, matter-radiation equality, the age of the universe, Jeans instability, dark energy, and Planck units from scratch.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><circle cx=\"16\" cy=\"16\" r=\"13\"></circle><ellipse cx=\"16\" cy=\"16\" rx=\"13\" ry=\"5\"></ellipse><circle cx=\"10\" cy=\"10\" r=\"1\" fill=\"currentColor\" stroke=\"none\"></circle><circle cx=\"22\" cy=\"8\" r=\"1.5\" fill=\"currentColor\" stroke=\"none\"></circle><circle cx=\"21\" cy=\"22\" r=\"1\" fill=\"currentColor\" stroke=\"none\"></circle><circle cx=\"8\" cy=\"22\" r=\"1\" fill=\"currentColor\" stroke=\"none\"></circle><circle cx=\"16\" cy=\"5\" r=\"0.8\" fill=\"currentColor\" stroke=\"none\"></circle></svg>",
+ "language": "python",
+ "runtimeLabel": "Python runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "expansion",
+   "title": "Cosmic Expansion"
+  },
+  {
+   "id": "thermal-history",
+   "title": "Thermal History"
+  },
+  {
+   "id": "structure",
+   "title": "Structure Formation"
+  },
+  {
+   "id": "dark-sector",
+   "title": "Dark Sector"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why Cosmology?\n\nCosmology is the study of the universe as a whole — its origin, evolution, large-scale structure, and ultimate fate. It is where general relativity, particle physics, thermodynamics, and quantum mechanics all converge on the grandest possible scale.\n\nThe universe began in a hot, dense state 13.8 billion years ago and has been expanding ever since. Today it is filled with galaxies, dark matter, and dark energy, all governed by a handful of elegant equations. The Friedmann equation describes the expansion. The Boltzmann equation describes the thermal history. The Jeans criterion explains why galaxies and stars form.\n\nThis course implements the core equations of cosmology in pure Python. No libraries — just the mathematics of an expanding universe expressed as functions. Each lesson introduces one concept, explains the physics, and asks you to write the formula as code.\n\nYou will implement:\n- **Cosmic expansion** — Hubble's law, the Friedmann equation, redshift, and distances\n- **Thermal history** — CMB temperature, critical density, matter-radiation equality, age of the universe\n- **Structure formation** — Jeans instability and the growth factor\n- **Dark sector** — dark energy, Planck units, and neutrino temperature\n\nLet's start with Hubble's law."
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## What's Next\n\nYou have implemented the foundational equations of cosmology. Here are natural next steps:\n\n- **General Relativity** — The Friedmann equations are solutions to Einstein's field equations. GR gives the geometric foundation for everything in this course.\n- **Particle Physics** — Big Bang nucleosynthesis, the matter-antimatter asymmetry, and the nature of dark matter are all particle physics questions.\n- **Observational Cosmology** — The Planck satellite, SDSS galaxy surveys, and gravitational wave detectors are testing these equations with exquisite precision.\n\n## Further Reading\n\n- **An Introduction to Modern Cosmology** by Liddle — Clear and accessible undergraduate text.\n- **Cosmology** by Weinberg — The definitive graduate-level reference.\n- **The Early Universe** by Kolb & Turner — Deep on the thermal history and particle cosmology.\n- [Planck 2018 Results](https://www.aanda.org/articles/aa/abs/2020/09/aa33910-18/aa33910-18.html) — The most precise measurement of cosmological parameters to date."
+ },
+ "lessons": [
+  {
+   "id": "hubble-law",
+   "title": "Hubble's Law",
+   "chapterId": "expansion",
+   "content": "## Hubble's Law\n\nIn 1929, Edwin Hubble discovered that galaxies are receding from us at velocities proportional to their distance — the observational cornerstone of the expanding universe.\n\n### The Law\n\n$$v = H_0 \\cdot d$$\n\nwhere $H_0 \\approx 70$ km/s/Mpc is the **Hubble constant** today, $d$ is the distance in megaparsecs (Mpc), and $v$ is the recession velocity in km/s.\n\nOne parsec is 3.0857 × 10¹⁶ m (about 3.26 light-years). A megaparsec is 10⁶ pc.\n\n### The Hubble Time\n\nA rough estimate of the age of the universe is the **Hubble time** — the time it would take for a galaxy to reach its current distance if it had always moved at today's velocity:\n\n$$t_H = \\frac{1}{H_0}$$\n\nTo convert $H_0$ from km/s/Mpc to SI units (s⁻¹):\n\n$$H_0^{\\text{SI}} = H_0 \\times \\frac{1000}{3.0857 \\times 10^{22}}$$\n\nThen $t_H = 1/H_0^{\\text{SI}}$ in seconds. Dividing by $3.156 \\times 10^{16}$ s/Gyr gives gigayears.\n\n### The Hubble Distance\n\nThe **Hubble distance** $D_H = c / H_0$ sets the characteristic length scale of the observable universe:\n\n$$D_H = \\frac{c}{H_0} \\approx 4283 \\text{ Mpc}$$\n\nusing $c = 299792.458$ km/s and $H_0 = 70$ km/s/Mpc.\n\n| Quantity | Formula | Value ($H_0 = 70$) |\n|----------|---------|---------------------|\n| Recession velocity | $v = H_0 d$ | 7000 km/s at 100 Mpc |\n| Hubble time | $t_H = 1/H_0$ | ≈ 13.97 Gyr |\n| Hubble distance | $D_H = c/H_0$ | ≈ 4282.75 Mpc |\n\n### Your Task\n\nImplement three functions. All constants must be defined **inside** each function body.\n\n- `hubble_velocity(H0_km_s_Mpc, d_Mpc)` — returns recession velocity in km/s\n- `hubble_time_Gyr(H0_km_s_Mpc)` — returns Hubble time in Gyr\n- `hubble_distance_Mpc(H0_km_s_Mpc)` — returns Hubble distance in Mpc using $c = 299792.458$ km/s",
+   "starterCode": "def hubble_velocity(H0_km_s_Mpc, d_Mpc):\n    # v = H0 * d\n    pass\n\ndef hubble_time_Gyr(H0_km_s_Mpc):\n    Mpc_m = 3.0857e22      # metres per Mpc\n    s_per_Gyr = 3.156e16   # seconds per Gyr\n    # Convert H0 to SI: H0_SI = H0 * 1000 / Mpc_m\n    # t_H = 1 / H0_SI  (seconds)\n    # return t_H / s_per_Gyr\n    pass\n\ndef hubble_distance_Mpc(H0_km_s_Mpc):\n    c = 299792.458  # km/s\n    # return c / H0\n    pass\n\nprint(hubble_velocity(70, 100))\nprint(round(hubble_time_Gyr(70), 2))\nprint(round(hubble_distance_Mpc(70), 2))\n",
+   "solution": "def hubble_velocity(H0_km_s_Mpc, d_Mpc):\n    return H0_km_s_Mpc * d_Mpc\n\ndef hubble_time_Gyr(H0_km_s_Mpc):\n    Mpc_m = 3.0857e22\n    s_per_Gyr = 3.156e16\n    H0_SI = H0_km_s_Mpc * 1000 / Mpc_m\n    t_H = 1 / H0_SI\n    return t_H / s_per_Gyr\n\ndef hubble_distance_Mpc(H0_km_s_Mpc):\n    c = 299792.458  # km/s\n    return c / H0_km_s_Mpc\n\nprint(hubble_velocity(70, 100))\nprint(round(hubble_time_Gyr(70), 2))\nprint(round(hubble_distance_Mpc(70), 2))\n",
+   "tests": [
+    {
+     "name": "hubble_velocity(70, 100) = 7000 km/s",
+     "code": "{{FUNC}}\nprint(hubble_velocity(70, 100))",
+     "expected": "7000\n"
+    },
+    {
+     "name": "hubble_time_Gyr(70) ≈ 13.97 Gyr",
+     "code": "{{FUNC}}\nprint(round(hubble_time_Gyr(70), 2))",
+     "expected": "13.97\n"
+    },
+    {
+     "name": "hubble_distance_Mpc(70) ≈ 4282.75 Mpc",
+     "code": "{{FUNC}}\nprint(round(hubble_distance_Mpc(70), 2))",
+     "expected": "4282.75\n"
+    },
+    {
+     "name": "hubble_velocity(67.4, 1) = 67.4 km/s (Planck H0)",
+     "code": "{{FUNC}}\nprint(hubble_velocity(67.4, 1))",
+     "expected": "67.4\n"
+    }
+   ]
+  },
+  {
+   "id": "friedmann-equation",
+   "title": "The Friedmann Equation",
+   "chapterId": "expansion",
+   "content": "## The Friedmann Equation\n\nThe **Friedmann equation** is the master equation governing how the universe expands. Derived from Einstein's field equations applied to a homogeneous, isotropic universe, it relates the Hubble parameter $H(a)$ to the energy content of the cosmos.\n\n### The Full Equation\n\n$$H^2(a) = H_0^2 \\left[ \\frac{\\Omega_m}{a^3} + \\frac{\\Omega_r}{a^4} + \\Omega_\\Lambda + \\frac{\\Omega_k}{a^2} \\right]$$\n\nwhere $a$ is the **scale factor** (normalised so $a_0 = 1$ today), and:\n\n- $\\Omega_m$ — matter density parameter (dark + baryonic)\n- $\\Omega_r$ — radiation density parameter\n- $\\Omega_\\Lambda$ — dark energy (cosmological constant)\n- $\\Omega_k = 1 - \\Omega_m - \\Omega_r - \\Omega_\\Lambda$ — curvature term\n\nFor the observed flat universe ($\\Omega_k = 0$) with negligible radiation today, the standard $\\Lambda$CDM values are $\\Omega_m \\approx 0.3$, $\\Omega_\\Lambda \\approx 0.7$.\n\n### Dimensionless Hubble Parameter\n\nIt is convenient to define $E(a) = H(a)/H_0$:\n\n$$E(a) = \\sqrt{\\frac{\\Omega_m}{a^3} + \\frac{\\Omega_r}{a^4} + \\Omega_\\Lambda}$$\n\nAt $a = 1$ (today), $E(1) = 1$ when $\\Omega_m + \\Omega_\\Lambda = 1$ (flat).\n\n### Deceleration Parameter\n\nThe **deceleration parameter** $q_0$ measures whether the expansion is speeding up or slowing down today:\n\n$$q_0 = \\frac{\\Omega_m}{2} + \\Omega_r - \\Omega_\\Lambda$$\n\nFor $\\Omega_m = 0.3$, $\\Omega_\\Lambda = 0.7$: $q_0 = -0.55 < 0$ — the universe is **accelerating**.\n\n### Your Task\n\nImplement the following functions. All constants must be defined **inside** each function body.\n\n- `H_over_H0(Omega_m, Omega_r, Omega_Lambda, a)` — returns $E(a) = H(a)/H_0$ for flat universe\n- `H_at_z(H0_km_s_Mpc, Omega_m, Omega_r, Omega_Lambda, z)` — returns $H(z)$ in km/s/Mpc\n- `deceleration_parameter(Omega_m, Omega_r, Omega_Lambda)` — returns $q_0$",
+   "starterCode": "import math\n\ndef H_over_H0(Omega_m, Omega_r, Omega_Lambda, a):\n    # sqrt(Omega_m/a^3 + Omega_r/a^4 + Omega_Lambda)\n    pass\n\ndef H_at_z(H0_km_s_Mpc, Omega_m, Omega_r, Omega_Lambda, z):\n    # a = 1/(1+z), then H0 * H_over_H0(...)\n    pass\n\ndef deceleration_parameter(Omega_m, Omega_r, Omega_Lambda):\n    # q0 = Omega_m/2 + Omega_r - Omega_Lambda\n    pass\n\nprint(round(H_over_H0(0.3, 0.0, 0.7, 1.0), 4))\nprint(round(H_at_z(70, 0.3, 0.0, 0.7, 1.0), 4))\nprint(round(deceleration_parameter(0.3, 0.0, 0.7), 4))\n",
+   "solution": "import math\n\ndef H_over_H0(Omega_m, Omega_r, Omega_Lambda, a):\n    return math.sqrt(Omega_m/a**3 + Omega_r/a**4 + Omega_Lambda)\n\ndef H_at_z(H0_km_s_Mpc, Omega_m, Omega_r, Omega_Lambda, z):\n    a = 1 / (1 + z)\n    return H0_km_s_Mpc * H_over_H0(Omega_m, Omega_r, Omega_Lambda, a)\n\ndef deceleration_parameter(Omega_m, Omega_r, Omega_Lambda):\n    return Omega_m/2 + Omega_r - Omega_Lambda\n\nprint(round(H_over_H0(0.3, 0.0, 0.7, 1.0), 4))\nprint(round(H_at_z(70, 0.3, 0.0, 0.7, 1.0), 4))\nprint(round(deceleration_parameter(0.3, 0.0, 0.7), 4))\n",
+   "tests": [
+    {
+     "name": "H_over_H0(0.3, 0.0, 0.7, 1.0) = 1.0 (flat ΛCDM at a=1)",
+     "code": "{{FUNC}}\nprint(round(H_over_H0(0.3, 0.0, 0.7, 1.0), 4))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "H_at_z(70, 0.3, 0.0, 0.7, 1.0) ≈ 123.2477 km/s/Mpc at z=1",
+     "code": "{{FUNC}}\nprint(round(H_at_z(70, 0.3, 0.0, 0.7, 1.0), 4))",
+     "expected": "123.2477\n"
+    },
+    {
+     "name": "deceleration_parameter(0.3, 0.0, 0.7) = -0.55 (accelerating universe)",
+     "code": "{{FUNC}}\nprint(round(deceleration_parameter(0.3, 0.0, 0.7), 4))",
+     "expected": "-0.55\n"
+    },
+    {
+     "name": "H_over_H0(1.0, 0.0, 0.0, 0.5) ≈ 2.8284 (matter-only at a=0.5)",
+     "code": "{{FUNC}}\nprint(round(H_over_H0(1.0, 0.0, 0.0, 0.5), 4))",
+     "expected": "2.8284\n"
+    }
+   ]
+  },
+  {
+   "id": "redshift-scale-factor",
+   "title": "Redshift and the Scale Factor",
+   "chapterId": "expansion",
+   "content": "## Redshift and the Scale Factor\n\nAs the universe expands, photons travelling through space are stretched to longer wavelengths — a phenomenon called **cosmological redshift**. This is distinct from Doppler redshift; it is the fabric of space itself that is expanding.\n\n### The Scale Factor\n\nThe **scale factor** $a(t)$ describes the relative size of the universe at time $t$, normalised so that $a_0 = 1$ today. When a photon was emitted at time $t_e$, the scale factor was $a_e < 1$.\n\n### Redshift Definition\n\nThe cosmological redshift $z$ is defined by:\n\n$$1 + z = \\frac{\\lambda_{\\text{obs}}}{\\lambda_{\\text{emit}}} = \\frac{a_0}{a_e} = \\frac{1}{a_e}$$\n\nSo:\n$$z = \\frac{1}{a} - 1 \\qquad \\text{and} \\qquad a = \\frac{1}{1+z}$$\n\n### Key Redshifts in Cosmology\n\n| Event | Redshift $z$ | Scale factor $a$ |\n|-------|-------------|------------------|\n| Today | 0 | 1.000 |\n| Dark energy domination begins | ~0.3 | ~0.77 |\n| Matter-radiation equality | ~3400 | ~0.00029 |\n| Recombination (CMB) | ~1089 | ~0.00092 |\n| Big Bang | ∞ | 0 |\n\n### CMB Temperature\n\nThe CMB photons were emitted at recombination ($z \\approx 1089$) when the universe was opaque and hot. As space expanded by a factor of $1+z$, the photon wavelengths stretched by the same factor, cooling the radiation:\n\n$$T(z) = T_0 \\cdot (1+z)$$\n\nwhere $T_0 = 2.725$ K is the CMB temperature today. At recombination, the temperature was $T \\approx 2970$ K.\n\n### Your Task\n\nImplement the following functions. The constant $T_0$ must be defined **inside** `cmb_temperature_at_z`.\n\n- `redshift_from_scale(a)` — returns $z = 1/a - 1$\n- `scale_from_redshift(z)` — returns $a = 1/(1+z)$\n- `cmb_temperature_at_z(z)` — returns $T(z) = T_0(1+z)$ in Kelvin, with $T_0 = 2.725$ K",
+   "starterCode": "def redshift_from_scale(a):\n    # z = 1/a - 1\n    pass\n\ndef scale_from_redshift(z):\n    # a = 1/(1+z)\n    pass\n\ndef cmb_temperature_at_z(z):\n    T0 = 2.725  # K, CMB temperature today\n    # return T0 * (1+z)\n    pass\n\nprint(redshift_from_scale(0.5))\nprint(scale_from_redshift(1))\nprint(round(cmb_temperature_at_z(1089), 3))\n",
+   "solution": "def redshift_from_scale(a):\n    return 1/a - 1\n\ndef scale_from_redshift(z):\n    return 1/(1+z)\n\ndef cmb_temperature_at_z(z):\n    T0 = 2.725  # K\n    return T0 * (1+z)\n\nprint(redshift_from_scale(0.5))\nprint(scale_from_redshift(1))\nprint(round(cmb_temperature_at_z(1089), 3))\n",
+   "tests": [
+    {
+     "name": "redshift_from_scale(0.5) = 1.0 (universe half its current size)",
+     "code": "{{FUNC}}\nprint(redshift_from_scale(0.5))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "scale_from_redshift(1) = 0.5 (z=1 corresponds to a=0.5)",
+     "code": "{{FUNC}}\nprint(scale_from_redshift(1))",
+     "expected": "0.5\n"
+    },
+    {
+     "name": "cmb_temperature_at_z(1089) ≈ 2970.25 K (recombination temperature)",
+     "code": "{{FUNC}}\nprint(round(cmb_temperature_at_z(1089), 3))",
+     "expected": "2970.25\n"
+    },
+    {
+     "name": "scale_from_redshift(0) = 1.0 (today)",
+     "code": "{{FUNC}}\nprint(scale_from_redshift(0))",
+     "expected": "1.0\n"
+    }
+   ]
+  },
+  {
+   "id": "comoving-distance",
+   "title": "Comoving Distance",
+   "chapterId": "expansion",
+   "content": "## Comoving Distance\n\nWhen we say a galaxy is \"3 billion light-years away\", we need to be careful — in an expanding universe, distance is not a single number. The **comoving distance** is the coordinate distance that factors out the expansion of the universe, remaining constant as the universe grows.\n\n### Definition\n\nThe comoving distance to a source at redshift $z$ is:\n\n$$\\chi(z) = \\frac{c}{H_0} \\int_0^z \\frac{dz'}{E(z')}$$\n\nwhere the **dimensionless Hubble parameter** is:\n\n$$E(z) = \\frac{H(z)}{H_0} = \\sqrt{\\Omega_m(1+z)^3 + \\Omega_\\Lambda}$$\n\nfor a flat universe with negligible radiation, and $D_H = c/H_0$ is the Hubble distance.\n\n### Why Comoving Distance?\n\nComoving coordinates expand with the universe. Two galaxies at fixed comoving positions are moving apart only because space itself is expanding — not because they have any peculiar velocity. This makes comoving distance the natural coordinate for large-scale structure.\n\n### Numerical Integration\n\nThe integral has no closed-form solution for general $\\Omega_m$ and $\\Omega_\\Lambda$. We use the **trapezoidal rule** with $N = 1000$ steps:\n\n$$\\chi(z) \\approx D_H \\cdot \\Delta z \\sum_{i} \\frac{1}{E(z_i)}$$\n\nFor standard flat $\\Lambda$CDM ($H_0 = 70$, $\\Omega_m = 0.3$, $\\Omega_\\Lambda = 0.7$):\n- At $z = 0.1$: $\\chi \\approx 418.5$ Mpc\n- At $z = 1.0$: $\\chi \\approx 3303.8$ Mpc\n\n### Your Task\n\nImplement the following functions. All constants must be defined **inside** each function body.\n\n- `E_z(z, Omega_m, Omega_Lambda)` — returns $E(z) = \\sqrt{\\Omega_m(1+z)^3 + \\Omega_\\Lambda}$\n- `comoving_distance_Mpc(z, H0_km_s_Mpc, Omega_m, Omega_Lambda)` — returns $\\chi(z)$ in Mpc using trapezoidal integration with $N = 1000$ steps and $c = 299792.458$ km/s",
+   "starterCode": "import math\n\ndef E_z(z, Omega_m, Omega_Lambda):\n    # sqrt(Omega_m*(1+z)^3 + Omega_Lambda)\n    pass\n\ndef comoving_distance_Mpc(z, H0_km_s_Mpc, Omega_m, Omega_Lambda):\n    c = 299792.458  # km/s\n    N = 1000\n    # DH = c / H0_km_s_Mpc\n    # dz = z / N\n    # Trapezoidal integration of 1/E_z from 0 to z\n    pass\n\nprint(round(comoving_distance_Mpc(0.1, 70, 0.3, 0.7), 1))\nprint(round(comoving_distance_Mpc(1.0, 70, 0.3, 0.7), 1))\n",
+   "solution": "import math\n\ndef E_z(z, Omega_m, Omega_Lambda):\n    return math.sqrt(Omega_m*(1+z)**3 + Omega_Lambda)\n\ndef comoving_distance_Mpc(z, H0_km_s_Mpc, Omega_m, Omega_Lambda):\n    c = 299792.458  # km/s\n    N = 1000\n    DH = c / H0_km_s_Mpc\n    dz = z / N\n    total = 0.5 * (1/E_z(0, Omega_m, Omega_Lambda) + 1/E_z(z, Omega_m, Omega_Lambda))\n    for i in range(1, N):\n        zi = i * dz\n        total += 1/E_z(zi, Omega_m, Omega_Lambda)\n    total *= dz\n    return DH * total\n\nprint(round(comoving_distance_Mpc(0.1, 70, 0.3, 0.7), 1))\nprint(round(comoving_distance_Mpc(1.0, 70, 0.3, 0.7), 1))\n",
+   "tests": [
+    {
+     "name": "E_z(0, 0.3, 0.7) = 1.0 (E=1 today in flat ΛCDM)",
+     "code": "{{FUNC}}\nprint(round(E_z(0, 0.3, 0.7), 4))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "comoving_distance_Mpc(0.1, 70, 0.3, 0.7) ≈ 418.5 Mpc",
+     "code": "{{FUNC}}\nprint(round(comoving_distance_Mpc(0.1, 70, 0.3, 0.7), 1))",
+     "expected": "418.5\n"
+    },
+    {
+     "name": "comoving_distance_Mpc(1.0, 70, 0.3, 0.7) ≈ 3303.8 Mpc",
+     "code": "{{FUNC}}\nprint(round(comoving_distance_Mpc(1.0, 70, 0.3, 0.7), 1))",
+     "expected": "3303.8\n"
+    },
+    {
+     "name": "E_z(1, 0.3, 0.7) ≈ 1.7607 (Hubble parameter ratio at z=1)",
+     "code": "{{FUNC}}\nprint(round(E_z(1, 0.3, 0.7), 4))",
+     "expected": "1.7607\n"
+    }
+   ]
+  },
+  {
+   "id": "distance-measures",
+   "title": "Distance Measures in Cosmology",
+   "chapterId": "expansion",
+   "content": "## Distance Measures in Cosmology\n\nThe comoving distance $d_C$ is the fundamental coordinate distance, but astronomers use several derived distance measures depending on what is being observed. Each has a clear physical meaning and practical application.\n\n### Luminosity Distance\n\nThe **luminosity distance** $d_L$ relates the intrinsic luminosity $L$ of an object to its observed flux $F$:\n\n$$F = \\frac{L}{4\\pi d_L^2}$$\n\nIn terms of the comoving distance:\n\n$$d_L = d_C \\cdot (1+z)$$\n\nThe extra factor of $(1+z)$ accounts for two effects: photon energies are redshifted by $(1+z)$, and photon arrival rate is also reduced by $(1+z)$. Luminosity distance is used with **standard candles** like Type Ia supernovae.\n\n### Angular Diameter Distance\n\nThe **angular diameter distance** $d_A$ relates the physical size $\\ell$ of an object to its observed angular size $\\theta$:\n\n$$\\theta = \\frac{\\ell}{d_A}$$\n\n$$d_A = \\frac{d_C}{1+z}$$\n\nThis is used with **standard rulers** like the Baryon Acoustic Oscillation (BAO) scale. Note that $d_A$ actually *decreases* beyond $z \\approx 1.6$ in $\\Lambda$CDM — very distant objects appear larger!\n\n### The Distance Modulus\n\nFor observational astronomy, the **distance modulus** $\\mu$ converts luminosity distance to magnitudes:\n\n$$\\mu = 5 \\log_{10}\\left(\\frac{d_L}{10 \\text{ pc}}\\right) = 5 \\log_{10}(d_L^{\\text{Mpc}}) + 25$$\n\nsince $d_L^{\\text{Mpc}} \\times 10^6 / 10 = d_L^{\\text{Mpc}} \\times 10^5$.\n\n| Distance measure | Formula | Use case |\n|-----------------|---------|----------|\n| Comoving $d_C$ | $\\int_0^z c\\,dz'/H(z')$ | Large-scale structure |\n| Luminosity $d_L$ | $d_C(1+z)$ | Standard candles (SNe Ia) |\n| Angular diameter $d_A$ | $d_C/(1+z)$ | Standard rulers (BAO) |\n| Distance modulus $\\mu$ | $5\\log_{10}(d_L/10\\text{ pc})$ | Magnitude system |\n\n### Your Task\n\nImplement the following functions. The constant $\\pi$ is available via `import math`. All other constants must be defined **inside** each function body.\n\n- `luminosity_distance_Mpc(d_comoving_Mpc, z)` — returns $d_L = d_C(1+z)$ in Mpc\n- `angular_diameter_distance_Mpc(d_comoving_Mpc, z)` — returns $d_A = d_C/(1+z)$ in Mpc\n- `distance_modulus(d_L_Mpc)` — returns $\\mu = 5\\log_{10}(d_L^{\\text{Mpc}} \\times 10^6 / 10)$",
+   "starterCode": "import math\n\ndef luminosity_distance_Mpc(d_comoving_Mpc, z):\n    # d_L = d_C * (1 + z)\n    pass\n\ndef angular_diameter_distance_Mpc(d_comoving_Mpc, z):\n    # d_A = d_C / (1 + z)\n    pass\n\ndef distance_modulus(d_L_Mpc):\n    # mu = 5 * log10(d_L_Mpc * 1e6 / 10)\n    pass\n\nprint(luminosity_distance_Mpc(3303.8, 1.0))\nprint(angular_diameter_distance_Mpc(3303.8, 1.0))\nprint(round(distance_modulus(3303.8), 4))\n",
+   "solution": "import math\n\ndef luminosity_distance_Mpc(d_comoving_Mpc, z):\n    return d_comoving_Mpc * (1 + z)\n\ndef angular_diameter_distance_Mpc(d_comoving_Mpc, z):\n    return d_comoving_Mpc / (1 + z)\n\ndef distance_modulus(d_L_Mpc):\n    return 5 * math.log10(d_L_Mpc * 1e6 / 10)\n\nprint(luminosity_distance_Mpc(3303.8, 1.0))\nprint(angular_diameter_distance_Mpc(3303.8, 1.0))\nprint(round(distance_modulus(3303.8), 4))\n",
+   "tests": [
+    {
+     "name": "luminosity_distance_Mpc(3303.8, 1.0) = 6607.6 Mpc",
+     "code": "{{FUNC}}\nprint(luminosity_distance_Mpc(3303.8, 1.0))",
+     "expected": "6607.6\n"
+    },
+    {
+     "name": "angular_diameter_distance_Mpc(3303.8, 1.0) = 1651.9 Mpc",
+     "code": "{{FUNC}}\nprint(angular_diameter_distance_Mpc(3303.8, 1.0))",
+     "expected": "1651.9\n"
+    },
+    {
+     "name": "distance_modulus(6607.6) ≈ 44.1002 mag",
+     "code": "{{FUNC}}\nprint(round(distance_modulus(6607.6), 4))",
+     "expected": "44.1002\n"
+    },
+    {
+     "name": "distance_modulus(10) = 30.0 mag (10 Mpc standard reference)",
+     "code": "{{FUNC}}\nprint(round(distance_modulus(10), 4))",
+     "expected": "30.0\n"
+    }
+   ]
+  },
+  {
+   "id": "cmb-temperature",
+   "title": "CMB Temperature",
+   "chapterId": "thermal-history",
+   "content": "## CMB Temperature\n\nAfter the Big Bang, the universe was a hot, dense plasma of photons, electrons, and protons. As the universe expanded and cooled, photons decoupled from matter at **recombination** (z ≈ 1089, T ≈ 3000 K). These photons now form the **Cosmic Microwave Background (CMB)** — the oldest light in the universe — at a temperature of T₀ = 2.725 K.\n\n### Temperature Scaling with Redshift\n\nAs the universe expands, the photon temperature scales inversely with the scale factor:\n\n$$T(z) = T_0 \\cdot (1 + z)$$\n\nAt recombination (z = 1089): T ≈ 2970 K.\n\n### Photon Number Density\n\nThe photon number density is given by the Bose-Einstein distribution:\n\n$$n_\\gamma = \\frac{2\\zeta(3)}{\\pi^2} \\left(\\frac{k_B T}{\\hbar c}\\right)^3$$\n\nwhere ζ(3) ≈ 1.20206 is the Apéry constant. At T₀ = 2.725 K, this gives roughly **411 photons/cm³** — outnumbering baryons by a factor of ~10⁹.\n\nConstants: k_B = 1.381 × 10⁻²³ J/K, ℏ = 1.055 × 10⁻³⁴ J·s, c = 2.998 × 10⁸ m/s\n\n### Wien's Displacement Law\n\nThe peak wavelength of the CMB blackbody spectrum:\n\n$$\\lambda_{\\max} = \\frac{b}{T}$$\n\nwhere b = 2.898 × 10⁻³ m·K. At T₀ = 2.725 K, λ_max ≈ 1.064 mm — in the microwave band.\n\n### Your Task\n\nImplement three functions. All constants must be defined **inside** each function body.\n\n- `cmb_temperature_at_z(z)` — returns CMB temperature T(z) = T₀ × (1+z) in Kelvin\n- `photon_number_density_m3(T_K)` — returns photon number density in m⁻³\n- `cmb_peak_wavelength_mm(T_K)` — returns Wien peak wavelength in millimetres",
+   "starterCode": "import math\n\ndef cmb_temperature_at_z(z):\n    T0 = 2.725  # K, CMB temperature today\n    # TODO: return T0 * (1 + z)\n    pass\n\ndef photon_number_density_m3(T_K):\n    # Constants must be defined here\n    # zeta3 = 1.20206, kB = 1.381e-23, hbar = 1.055e-34, c = 2.998e8\n    # TODO: return 2 * zeta3 / pi^2 * (kB * T / (hbar * c))^3\n    pass\n\ndef cmb_peak_wavelength_mm(T_K):\n    b = 2.898e-3  # Wien constant, m*K\n    # TODO: return b / T_K in millimetres\n    pass\n\nprint(round(cmb_temperature_at_z(1089), 3))\nprint(round(cmb_temperature_at_z(0), 4))\nprint(round(photon_number_density_m3(2.725) / 1e6, 0))\nprint(round(cmb_peak_wavelength_mm(2.725), 4))\n",
+   "solution": "import math\n\ndef cmb_temperature_at_z(z):\n    T0 = 2.725  # K, CMB temperature today\n    return T0 * (1 + z)\n\ndef photon_number_density_m3(T_K):\n    zeta3 = 1.20206\n    kB = 1.381e-23   # J/K\n    hbar = 1.055e-34  # J*s\n    c = 2.998e8       # m/s\n    return 2 * zeta3 / math.pi**2 * (kB * T_K / (hbar * c))**3\n\ndef cmb_peak_wavelength_mm(T_K):\n    b = 2.898e-3  # Wien constant, m*K\n    return b / T_K * 1000\n\nprint(round(cmb_temperature_at_z(1089), 3))\nprint(round(cmb_temperature_at_z(0), 4))\nprint(round(photon_number_density_m3(2.725) / 1e6, 0))\nprint(round(cmb_peak_wavelength_mm(2.725), 4))\n",
+   "tests": [
+    {
+     "name": "cmb_temperature_at_z(1089) ≈ 2970.25 K (recombination)",
+     "code": "{{FUNC}}\nprint(round(cmb_temperature_at_z(1089), 3))",
+     "expected": "2970.25\n"
+    },
+    {
+     "name": "cmb_temperature_at_z(0) = 2.725 K (today)",
+     "code": "{{FUNC}}\nprint(round(cmb_temperature_at_z(0), 4))",
+     "expected": "2.725\n"
+    },
+    {
+     "name": "photon_number_density_m3(2.725) ≈ 410e6 m⁻³ (~410 photons/cm³)",
+     "code": "{{FUNC}}\nprint(round(photon_number_density_m3(2.725) / 1e6, 0))",
+     "expected": "410.0\n"
+    },
+    {
+     "name": "cmb_peak_wavelength_mm(2.725) ≈ 1.0635 mm (microwave band)",
+     "code": "{{FUNC}}\nprint(round(cmb_peak_wavelength_mm(2.725), 4))",
+     "expected": "1.0635\n"
+    }
+   ]
+  },
+  {
+   "id": "critical-density",
+   "title": "Critical Density",
+   "chapterId": "thermal-history",
+   "content": "## Critical Density\n\nThe **critical density** ρ_c is the exact matter density required for a spatially flat universe — the boundary between a universe that expands forever and one that eventually recollapses.\n\n### The Critical Density Formula\n\nFrom the Friedmann equation with zero spatial curvature (k = 0):\n\n$$\\rho_c = \\frac{3H^2}{8\\pi G}$$\n\nWith H₀ = 70 km/s/Mpc and G = 6.674 × 10⁻¹¹ m³/(kg·s²):\n\n$$\\rho_c \\approx 9.20 \\times 10^{-27} \\text{ kg/m}^3$$\n\nThis is incredibly sparse — roughly 5–6 hydrogen atoms per cubic metre.\n\n### Converting H₀ to SI\n\nThe Hubble constant in SI units:\n\n$$H_0 = 70 \\frac{\\text{km/s}}{\\text{Mpc}} = \\frac{70 \\times 10^3}{3.0857 \\times 10^{22}} \\text{ s}^{-1} \\approx 2.27 \\times 10^{-18} \\text{ s}^{-1}$$\n\n### The Density Parameter Ω\n\nThe density parameter normalises matter density to the critical density:\n\n$$\\Omega = \\frac{\\rho}{\\rho_c}$$\n\nA flat universe has Ω_total = 1. Observations give Ω_m ≈ 0.3 (matter) and Ω_Λ ≈ 0.7 (dark energy).\n\n### Your Task\n\nImplement three functions. All constants must be defined **inside** each function body.\n\n- `critical_density_kg_m3(H0_km_s_Mpc)` — returns ρ_c in kg/m³\n- `omega_matter(rho_m_kg_m3, H0_km_s_Mpc)` — returns Ω_m = ρ_m / ρ_c\n- `rho_from_omega(Omega, H0_km_s_Mpc)` — returns ρ = Ω × ρ_c in kg/m³",
+   "starterCode": "import math\n\ndef critical_density_kg_m3(H0_km_s_Mpc):\n    G = 6.674e-11  # m^3 / (kg * s^2)\n    # H0_SI = H0_km_s_Mpc * 1000 / 3.0857e22\n    # TODO: return 3 * H0_SI^2 / (8 * pi * G)\n    pass\n\ndef omega_matter(rho_m_kg_m3, H0_km_s_Mpc):\n    G = 6.674e-11\n    # TODO: compute rho_c, return rho_m / rho_c\n    pass\n\ndef rho_from_omega(Omega, H0_km_s_Mpc):\n    G = 6.674e-11\n    # TODO: compute rho_c, return Omega * rho_c\n    pass\n\nprint(round(critical_density_kg_m3(70) / 1e-27, 4))\nprint(round(omega_matter(2.8e-27, 70), 4))\nprint(round(rho_from_omega(0.3, 70) / 1e-27, 4))\nprint(round(critical_density_kg_m3(67.4) / 1e-27, 4))\n",
+   "solution": "import math\n\ndef critical_density_kg_m3(H0_km_s_Mpc):\n    G = 6.674e-11  # m^3 / (kg * s^2)\n    H0_SI = H0_km_s_Mpc * 1000 / 3.0857e22\n    return 3 * H0_SI**2 / (8 * math.pi * G)\n\ndef omega_matter(rho_m_kg_m3, H0_km_s_Mpc):\n    G = 6.674e-11\n    H0_SI = H0_km_s_Mpc * 1000 / 3.0857e22\n    rho_c = 3 * H0_SI**2 / (8 * math.pi * G)\n    return rho_m_kg_m3 / rho_c\n\ndef rho_from_omega(Omega, H0_km_s_Mpc):\n    G = 6.674e-11\n    H0_SI = H0_km_s_Mpc * 1000 / 3.0857e22\n    rho_c = 3 * H0_SI**2 / (8 * math.pi * G)\n    return Omega * rho_c\n\nprint(round(critical_density_kg_m3(70) / 1e-27, 4))\nprint(round(omega_matter(2.8e-27, 70), 4))\nprint(round(rho_from_omega(0.3, 70) / 1e-27, 4))\nprint(round(critical_density_kg_m3(67.4) / 1e-27, 4))\n",
+   "tests": [
+    {
+     "name": "critical_density_kg_m3(70) ≈ 9.2042e-27 kg/m³",
+     "code": "{{FUNC}}\nprint(round(critical_density_kg_m3(70) / 1e-27, 4))",
+     "expected": "9.2042\n"
+    },
+    {
+     "name": "omega_matter(2.8e-27, 70) ≈ 0.3042",
+     "code": "{{FUNC}}\nprint(round(omega_matter(2.8e-27, 70), 4))",
+     "expected": "0.3042\n"
+    },
+    {
+     "name": "rho_from_omega(0.3, 70) ≈ 2.7612e-27 kg/m³",
+     "code": "{{FUNC}}\nprint(round(rho_from_omega(0.3, 70) / 1e-27, 4))",
+     "expected": "2.7612\n"
+    },
+    {
+     "name": "critical_density_kg_m3(67.4) ≈ 8.5331e-27 kg/m³ (Planck H₀)",
+     "code": "{{FUNC}}\nprint(round(critical_density_kg_m3(67.4) / 1e-27, 4))",
+     "expected": "8.5331\n"
+    }
+   ]
+  },
+  {
+   "id": "matter-radiation-equality",
+   "title": "Matter-Radiation Equality",
+   "chapterId": "thermal-history",
+   "content": "## Matter-Radiation Equality\n\nIn the very early universe, **radiation dominated** — photons and relativistic neutrinos made up the dominant energy content. As the universe expanded, however, the energy densities diluted at different rates:\n\n- **Radiation**: ρ_r ∝ a⁻⁴ (energy density drops faster because photon wavelengths also redshift)\n- **Matter**: ρ_m ∝ a⁻³\n\nEventually these two densities became equal at the **matter-radiation equality** epoch.\n\n### Scale Factor and Redshift of Equality\n\nAt equality, ρ_r = ρ_m. Using density parameters (normalised to critical density today):\n\n$$a_{eq} = \\frac{\\Omega_r}{\\Omega_m}$$\n\n$$z_{eq} = \\frac{1}{a_{eq}} - 1 = \\frac{\\Omega_m}{\\Omega_r} - 1$$\n\nWith Ω_m ≈ 0.3 and Ω_r ≈ 9.4 × 10⁻⁵ (photons + neutrinos):\n\n$$z_{eq} \\approx 3190$$\n\n### Temperature at Equality\n\nUsing T ∝ (1 + z):\n\n$$T_{eq} = T_0 \\cdot (1 + z_{eq}) = T_0 \\cdot \\frac{\\Omega_m}{\\Omega_r}$$\n\n### Significance\n\nMatter-radiation equality marks the transition from a radiation-dominated to a matter-dominated universe. Before equality, radiation pressure suppressed the growth of density fluctuations. After equality, matter could begin to cluster, eventually forming the large-scale structure we see today.\n\n### Your Task\n\nImplement three functions. All constants must be defined **inside** each function body.\n\n- `scale_factor_equality(Omega_m, Omega_r)` — returns a_eq = Ω_r / Ω_m\n- `redshift_equality(Omega_m, Omega_r)` — returns z_eq = Ω_m / Ω_r − 1\n- `temperature_equality_K(Omega_m, Omega_r)` — returns T_eq = T₀ × (Ω_m / Ω_r) with T₀ = 2.725 K",
+   "starterCode": "import math\n\ndef scale_factor_equality(Omega_m, Omega_r):\n    # TODO: return Omega_r / Omega_m\n    pass\n\ndef redshift_equality(Omega_m, Omega_r):\n    # TODO: return Omega_m / Omega_r - 1\n    pass\n\ndef temperature_equality_K(Omega_m, Omega_r):\n    T0 = 2.725  # K\n    # TODO: return T0 * (Omega_m / Omega_r)\n    pass\n\nprint(round(scale_factor_equality(0.3, 9.4e-5), 7))\nprint(round(redshift_equality(0.3, 9.4e-5), 1))\nprint(round(temperature_equality_K(0.3, 9.4e-5), 1))\nprint(round(redshift_equality(0.27, 8.5e-5), 1))\n",
+   "solution": "import math\n\ndef scale_factor_equality(Omega_m, Omega_r):\n    return Omega_r / Omega_m\n\ndef redshift_equality(Omega_m, Omega_r):\n    return Omega_m / Omega_r - 1\n\ndef temperature_equality_K(Omega_m, Omega_r):\n    T0 = 2.725  # K\n    return T0 * (Omega_m / Omega_r)\n\nprint(round(scale_factor_equality(0.3, 9.4e-5), 7))\nprint(round(redshift_equality(0.3, 9.4e-5), 1))\nprint(round(temperature_equality_K(0.3, 9.4e-5), 1))\nprint(round(redshift_equality(0.27, 8.5e-5), 1))\n",
+   "tests": [
+    {
+     "name": "scale_factor_equality(0.3, 9.4e-5) ≈ 0.0003133",
+     "code": "{{FUNC}}\nprint(round(scale_factor_equality(0.3, 9.4e-5), 7))",
+     "expected": "0.0003133\n"
+    },
+    {
+     "name": "redshift_equality(0.3, 9.4e-5) ≈ 3190.5",
+     "code": "{{FUNC}}\nprint(round(redshift_equality(0.3, 9.4e-5), 1))",
+     "expected": "3190.5\n"
+    },
+    {
+     "name": "temperature_equality_K(0.3, 9.4e-5) ≈ 8696.8 K",
+     "code": "{{FUNC}}\nprint(round(temperature_equality_K(0.3, 9.4e-5), 1))",
+     "expected": "8696.8\n"
+    },
+    {
+     "name": "redshift_equality(0.27, 8.5e-5) ≈ 3175.5 (alternate cosmology)",
+     "code": "{{FUNC}}\nprint(round(redshift_equality(0.27, 8.5e-5), 1))",
+     "expected": "3175.5\n"
+    }
+   ]
+  },
+  {
+   "id": "age-of-universe",
+   "title": "Age of the Universe",
+   "chapterId": "thermal-history",
+   "content": "## Age of the Universe\n\nHow old is the universe? The answer depends on the cosmological model — specifically the Hubble constant H₀ and the density parameters.\n\n### The Hubble Time\n\nA simple first estimate is the **Hubble time** — the time it would take for the universe to reach its current size if it had always expanded at today's rate:\n\n$$t_H = \\frac{1}{H_0}$$\n\nWith H₀ = 70 km/s/Mpc ≈ 2.27 × 10⁻¹⁸ s⁻¹:\n\n$$t_H \\approx 13.97 \\text{ Gyr}$$\n\n### Matter-Only Universe\n\nFor a flat, matter-dominated universe the exact age is:\n\n$$t_0 = \\frac{2}{3} t_H \\approx 9.31 \\text{ Gyr}$$\n\nThis is younger than the oldest stars, which ruled out a pure matter universe.\n\n### Flat ΛCDM (the real universe)\n\nThe current standard model includes matter (Ω_m ≈ 0.3) and dark energy (Ω_Λ = 1 − Ω_m ≈ 0.7). The exact age is:\n\n$$t_0 = \\frac{2}{3H_0\\sqrt{1-\\Omega_m}} \\ln\\left(\\frac{1 + \\sqrt{1-\\Omega_m}}{\\sqrt{\\Omega_m}}\\right)$$\n\nWith H₀ = 70 km/s/Mpc and Ω_m = 0.3: **t₀ ≈ 13.47 Gyr**\n\nWith the Planck values (H₀ = 67.4, Ω_m = 0.315): **t₀ ≈ 13.80 Gyr**\n\n### Converting to Gyr\n\n1 Gyr = 10⁹ years. The conversion factor: 1 Gyr ≈ 3.156 × 10¹⁶ s.\n\n### Your Task\n\nImplement three functions. All constants must be defined **inside** each function body.\n\n- `hubble_time_Gyr(H0_km_s_Mpc)` — returns 1/H₀ in Gyr\n- `age_matter_only_Gyr(H0_km_s_Mpc)` — returns (2/3) × t_H in Gyr\n- `age_LCDM_Gyr(H0_km_s_Mpc, Omega_m)` — returns flat ΛCDM age in Gyr",
+   "starterCode": "import math\n\ndef hubble_time_Gyr(H0_km_s_Mpc):\n    # H0_SI = H0_km_s_Mpc * 1000 / 3.0857e22  (convert to s^-1)\n    # 1 Gyr = 3.156e16 s\n    # TODO: return 1 / H0_SI / 3.156e16\n    pass\n\ndef age_matter_only_Gyr(H0_km_s_Mpc):\n    # TODO: return (2/3) * hubble_time (inline the calculation)\n    pass\n\ndef age_LCDM_Gyr(H0_km_s_Mpc, Omega_m):\n    # TODO: return flat LCDM age using the log formula\n    pass\n\nprint(round(hubble_time_Gyr(70), 2))\nprint(round(age_matter_only_Gyr(70), 2))\nprint(round(age_LCDM_Gyr(70, 0.3), 2))\nprint(round(age_LCDM_Gyr(67.4, 0.315), 2))\n",
+   "solution": "import math\n\ndef hubble_time_Gyr(H0_km_s_Mpc):\n    H0_SI = H0_km_s_Mpc * 1000 / 3.0857e22\n    return 1 / H0_SI / 3.156e16\n\ndef age_matter_only_Gyr(H0_km_s_Mpc):\n    H0_SI = H0_km_s_Mpc * 1000 / 3.0857e22\n    t_H = 1 / H0_SI / 3.156e16\n    return (2/3) * t_H\n\ndef age_LCDM_Gyr(H0_km_s_Mpc, Omega_m):\n    H0_SI = H0_km_s_Mpc * 1000 / 3.0857e22\n    return (2 / (3 * H0_SI * math.sqrt(1 - Omega_m))) * math.log((1 + math.sqrt(1 - Omega_m)) / math.sqrt(Omega_m)) / 3.156e16\n\nprint(round(hubble_time_Gyr(70), 2))\nprint(round(age_matter_only_Gyr(70), 2))\nprint(round(age_LCDM_Gyr(70, 0.3), 2))\nprint(round(age_LCDM_Gyr(67.4, 0.315), 2))\n",
+   "tests": [
+    {
+     "name": "hubble_time_Gyr(70) ≈ 13.97 Gyr",
+     "code": "{{FUNC}}\nprint(round(hubble_time_Gyr(70), 2))",
+     "expected": "13.97\n"
+    },
+    {
+     "name": "age_matter_only_Gyr(70) ≈ 9.31 Gyr (too young for stars)",
+     "code": "{{FUNC}}\nprint(round(age_matter_only_Gyr(70), 2))",
+     "expected": "9.31\n"
+    },
+    {
+     "name": "age_LCDM_Gyr(70, 0.3) ≈ 13.47 Gyr",
+     "code": "{{FUNC}}\nprint(round(age_LCDM_Gyr(70, 0.3), 2))",
+     "expected": "13.47\n"
+    },
+    {
+     "name": "age_LCDM_Gyr(67.4, 0.315) ≈ 13.8 Gyr (Planck cosmology)",
+     "code": "{{FUNC}}\nprint(round(age_LCDM_Gyr(67.4, 0.315), 2))",
+     "expected": "13.8\n"
+    }
+   ]
+  },
+  {
+   "id": "recombination",
+   "title": "Recombination",
+   "chapterId": "thermal-history",
+   "content": "## Recombination\n\n**Recombination** is one of the most important events in cosmic history. At redshift z ≈ 1089 (about 380,000 years after the Big Bang), the universe had cooled enough that free electrons could combine with protons to form neutral hydrogen atoms.\n\n### Why Recombination Matters\n\nBefore recombination the universe was opaque: photons were constantly scattered by free electrons. The **mean free path** of a photon was tiny. At recombination, the electron density dropped dramatically and the universe became **transparent**. Photons could travel freely for the first time — these are the CMB photons we observe today.\n\n### Temperature at Recombination\n\n$$T_{rec} = T_0 \\cdot (1 + z_{rec}) = 2.725 \\times 1090 \\approx 2970 \\text{ K}$$\n\n### Thomson Scattering\n\nBefore recombination, photons scattered off free electrons via **Thomson scattering**. The optical depth through a column of ionised gas:\n\n$$\\tau = \\sigma_T \\cdot x_e \\cdot n_b \\cdot L$$\n\nwhere σ_T = 6.652 × 10⁻²⁹ m² is the Thomson cross section, x_e is the ionisation fraction, n_b is the baryon number density, and L is the path length.\n\n### Baryon Number Density\n\nThe present-day baryon number density:\n\n$$n_b = \\frac{\\Omega_b \\cdot \\rho_c}{m_p}$$\n\nwhere ρ_c = 3H²/(8πG) is the critical density and m_p = 1.673 × 10⁻²⁷ kg is the proton mass.\n\n### Your Task\n\nImplement four functions. All constants must be defined **inside** each function body.\n\n- `recombination_redshift()` — returns the standard value 1089.0\n- `recombination_temperature_K()` — returns T₀ × 1090 with T₀ = 2.725 K inside the function\n- `thomson_optical_depth(x_e, n_b_m3, path_length_m)` — returns τ = σ_T × x_e × n_b × L\n- `baryon_number_density_m3(Omega_b, H0_km_s_Mpc)` — returns n_b = Ω_b × ρ_c / m_p",
+   "starterCode": "import math\n\ndef recombination_redshift():\n    # TODO: return 1089.0\n    pass\n\ndef recombination_temperature_K():\n    T0 = 2.725  # K\n    # TODO: return T0 * 1090\n    pass\n\ndef thomson_optical_depth(x_e, n_b_m3, path_length_m):\n    sigma_T = 6.652e-29  # m^2, Thomson cross section\n    # TODO: return sigma_T * x_e * n_b_m3 * path_length_m\n    pass\n\ndef baryon_number_density_m3(Omega_b, H0_km_s_Mpc):\n    G = 6.674e-11      # m^3 / (kg * s^2)\n    m_p = 1.673e-27    # kg, proton mass\n    # H0_SI = H0_km_s_Mpc * 1000 / 3.0857e22\n    # rho_c = 3 * H0_SI^2 / (8 * pi * G)\n    # TODO: return Omega_b * rho_c / m_p\n    pass\n\nprint(recombination_redshift())\nprint(round(recombination_temperature_K(), 3))\nprint(round(thomson_optical_depth(1.0, 1e10, 1e22), 4))\nprint(round(baryon_number_density_m3(0.05, 70), 4))\n",
+   "solution": "import math\n\ndef recombination_redshift():\n    return 1089.0\n\ndef recombination_temperature_K():\n    T0 = 2.725  # K\n    return T0 * 1090\n\ndef thomson_optical_depth(x_e, n_b_m3, path_length_m):\n    sigma_T = 6.652e-29  # m^2, Thomson cross section\n    return sigma_T * x_e * n_b_m3 * path_length_m\n\ndef baryon_number_density_m3(Omega_b, H0_km_s_Mpc):\n    G = 6.674e-11      # m^3 / (kg * s^2)\n    m_p = 1.673e-27    # kg, proton mass\n    H0_SI = H0_km_s_Mpc * 1000 / 3.0857e22\n    rho_c = 3 * H0_SI**2 / (8 * math.pi * G)\n    return Omega_b * rho_c / m_p\n\nprint(recombination_redshift())\nprint(round(recombination_temperature_K(), 3))\nprint(round(thomson_optical_depth(1.0, 1e10, 1e22), 4))\nprint(round(baryon_number_density_m3(0.05, 70), 4))\n",
+   "tests": [
+    {
+     "name": "recombination_redshift() = 1089.0",
+     "code": "{{FUNC}}\nprint(recombination_redshift())",
+     "expected": "1089.0\n"
+    },
+    {
+     "name": "recombination_temperature_K() ≈ 2970.25 K",
+     "code": "{{FUNC}}\nprint(round(recombination_temperature_K(), 3))",
+     "expected": "2970.25\n"
+    },
+    {
+     "name": "thomson_optical_depth(1.0, 1e10, 1e22) = 6652.0",
+     "code": "{{FUNC}}\nprint(round(thomson_optical_depth(1.0, 1e10, 1e22), 4))",
+     "expected": "6652.0\n"
+    },
+    {
+     "name": "baryon_number_density_m3(0.05, 70) ≈ 0.2751 m⁻³",
+     "code": "{{FUNC}}\nprint(round(baryon_number_density_m3(0.05, 70), 4))",
+     "expected": "0.2751\n"
+    }
+   ]
+  },
+  {
+   "id": "jeans-instability",
+   "title": "Jeans Instability",
+   "chapterId": "structure",
+   "content": "## Jeans Instability\n\nA gas cloud collapses under its own gravity if it is large enough that gravitational potential energy overcomes the thermal kinetic energy of the gas. This threshold is set by the **Jeans length** λ_J.\n\n### The Jeans Wavenumber\n\nThe Jeans wavenumber separates stable (oscillating) modes from unstable (collapsing) modes:\n\n$$k_J = \\sqrt{\\frac{4\\pi G \\rho}{c_s^2}}$$\n\nwhere $G = 6.674 \\times 10^{-11}$ m³/(kg·s²), $\\rho$ is the gas density in kg/m³, and $c_s$ is the sound speed in m/s.\n\n### The Jeans Length\n\nThe Jeans length is the critical wavelength:\n\n$$\\lambda_J = \\frac{2\\pi}{k_J} = c_s \\sqrt{\\frac{\\pi}{G \\rho}}$$\n\nPerturbations with wavelength $\\lambda > \\lambda_J$ are gravitationally unstable and collapse. Those with $\\lambda < \\lambda_J$ oscillate as sound waves.\n\n### The Jeans Mass\n\nThe mass enclosed within a sphere of radius $\\lambda_J / 2$:\n\n$$M_J = \\frac{4\\pi}{3} \\rho \\left(\\frac{\\lambda_J}{2}\\right)^3$$\n\n### Typical Molecular Cloud\n\nFor a cold molecular cloud with $c_s \\approx 200$ m/s (T ≈ 10 K) and $\\rho \\approx 10^{-18}$ kg/m³:\n- $\\lambda_J \\approx 4.3 \\times 10^{16}$ m ≈ 1.4 parsecs\n- $M_J \\approx 4.3 \\times 10^{31}$ kg ≈ 21 solar masses\n\nThese are the seeds of star formation!\n\n### Your Task\n\nImplement three functions. All constants must be defined **inside** each function.\n\n- `jeans_wavenumber(c_s_m_s, rho_kg_m3)` — returns $k_J$ in m⁻¹\n- `jeans_wavelength_m(c_s_m_s, rho_kg_m3)` — returns $\\lambda_J = c_s \\sqrt{\\pi / (G \\rho)}$ in m\n- `jeans_mass_kg(c_s_m_s, rho_kg_m3)` — returns $M_J$ in kg (compute $\\lambda_J$ inline)\n\nUse $G = 6.674 \\times 10^{-11}$ m³/(kg·s²).",
+   "starterCode": "import math\n\ndef jeans_wavenumber(c_s_m_s, rho_kg_m3):\n    G = 6.674e-11\n    # TODO: return sqrt(4 * pi * G * rho / c_s^2)\n    pass\n\ndef jeans_wavelength_m(c_s_m_s, rho_kg_m3):\n    G = 6.674e-11\n    # TODO: return c_s * sqrt(pi / (G * rho))\n    pass\n\ndef jeans_mass_kg(c_s_m_s, rho_kg_m3):\n    G = 6.674e-11\n    # TODO: compute lambda_J inline, then return (4*pi/3) * rho * (lambda_J/2)^3\n    pass\n\nprint(f\"{jeans_wavenumber(200, 1e-18):.4e}\")\nprint(f\"{jeans_wavelength_m(200, 1e-18):.4e}\")\nprint(round(jeans_mass_kg(200, 1e-18) / 1e30, 4))\n",
+   "solution": "import math\n\ndef jeans_wavenumber(c_s_m_s, rho_kg_m3):\n    G = 6.674e-11\n    return math.sqrt(4 * math.pi * G * rho_kg_m3 / c_s_m_s**2)\n\ndef jeans_wavelength_m(c_s_m_s, rho_kg_m3):\n    G = 6.674e-11\n    return c_s_m_s * math.sqrt(math.pi / (G * rho_kg_m3))\n\ndef jeans_mass_kg(c_s_m_s, rho_kg_m3):\n    G = 6.674e-11\n    lambda_J = c_s_m_s * math.sqrt(math.pi / (G * rho_kg_m3))\n    return (4 * math.pi / 3) * rho_kg_m3 * (lambda_J / 2)**3\n\nprint(f\"{jeans_wavenumber(200, 1e-18):.4e}\")\nprint(f\"{jeans_wavelength_m(200, 1e-18):.4e}\")\nprint(round(jeans_mass_kg(200, 1e-18) / 1e30, 4))\n",
+   "tests": [
+    {
+     "name": "jeans_wavenumber(200, 1e-18) ≈ 1.4480e-16 m⁻¹",
+     "code": "{{FUNC}}\nprint(f\"{jeans_wavenumber(200, 1e-18):.4e}\")",
+     "expected": "1.4480e-16\n"
+    },
+    {
+     "name": "jeans_wavelength_m(200, 1e-18) ≈ 4.3392e+16 m",
+     "code": "{{FUNC}}\nprint(f\"{jeans_wavelength_m(200, 1e-18):.4e}\")",
+     "expected": "4.3392e+16\n"
+    },
+    {
+     "name": "jeans_mass_kg(200, 1e-18) ≈ 42.7793 × 10³⁰ kg",
+     "code": "{{FUNC}}\nprint(round(jeans_mass_kg(200, 1e-18) / 1e30, 4))",
+     "expected": "42.7793\n"
+    },
+    {
+     "name": "jeans_wavelength_m(200, 1e-18) / 3.086e16 ≈ 1.4061 parsecs",
+     "code": "{{FUNC}}\nprint(round(jeans_wavelength_m(200, 1e-18) / 3.086e16, 4))",
+     "expected": "1.4061\n"
+    }
+   ]
+  },
+  {
+   "id": "growth-factor",
+   "title": "Structure Growth Factor",
+   "chapterId": "structure",
+   "content": "## Structure Growth Factor\n\nThe large-scale structure we see today — galaxies, clusters, filaments, voids — grew from tiny quantum fluctuations seeded during inflation. Understanding how these perturbations grow is central to modern cosmology.\n\n### Linear Growth in Matter Domination\n\nIn the matter-dominated era, the density contrast $\\delta = \\delta\\rho / \\rho$ grows as the scale factor:\n\n$$D(a) = a$$\n\nThis is the **growing mode** of the linear perturbation equation. It tells us that a perturbation that was $\\delta = 10^{-5}$ at $a = 10^{-3}$ (redshift $z = 999$) grows to $\\delta = 0.1$ today ($a = 1$).\n\n### Growth From Initial Conditions\n\nFor matter domination, the density contrast scales as:\n\n$$\\delta(a) = \\delta_0 \\cdot \\frac{a}{a_0} = \\delta_0 \\cdot \\frac{a_{\\rm final}}{a_{\\rm initial}}$$\n\n### The Growth Rate\n\nThe growth rate $f = d\\ln D / d\\ln a$ quantifies how fast structure grows. A useful approximation (Linder 2005) is:\n\n$$f \\approx \\Omega_m(a)^{0.55}$$\n\nFor $\\Omega_m = 0.3$ (today's value in ΛCDM), $f \\approx 0.52$, meaning structure grows at about 52% of the Hubble rate.\n\n### Your Task\n\nImplement three functions. All constants must be defined **inside** each function.\n\n- `growth_factor_matter_dom(a)` — returns $D(a) = a$ (growing mode, normalized to 1 at $a=1$)\n- `delta_growth(delta0, a_initial, a_final)` — returns $\\delta_0 \\cdot a_{\\rm final} / a_{\\rm initial}$\n- `growth_rate_approx(Omega_m_at_a)` — returns $\\Omega_m^{0.55}$ (Linder approximation)",
+   "starterCode": "import math\n\ndef growth_factor_matter_dom(a):\n    # TODO: return the growing mode D(a) = a\n    pass\n\ndef delta_growth(delta0, a_initial, a_final):\n    # TODO: return delta0 * (a_final / a_initial)\n    pass\n\ndef growth_rate_approx(Omega_m_at_a):\n    # TODO: return Omega_m^0.55\n    pass\n\nprint(growth_factor_matter_dom(0.5))\nprint(round(delta_growth(1e-4, 1e-3, 1.0), 6))\nprint(round(growth_rate_approx(0.3), 6))\nprint(round(delta_growth(1e-5, 1e-3, 0.5), 8))\n",
+   "solution": "import math\n\ndef growth_factor_matter_dom(a):\n    return a\n\ndef delta_growth(delta0, a_initial, a_final):\n    return delta0 * (a_final / a_initial)\n\ndef growth_rate_approx(Omega_m_at_a):\n    return Omega_m_at_a ** 0.55\n\nprint(growth_factor_matter_dom(0.5))\nprint(round(delta_growth(1e-4, 1e-3, 1.0), 6))\nprint(round(growth_rate_approx(0.3), 6))\nprint(round(delta_growth(1e-5, 1e-3, 0.5), 8))\n",
+   "tests": [
+    {
+     "name": "growth_factor_matter_dom(0.5) = 0.5",
+     "code": "{{FUNC}}\nprint(growth_factor_matter_dom(0.5))",
+     "expected": "0.5\n"
+    },
+    {
+     "name": "delta_growth(1e-4, 1e-3, 1.0) = 0.1 (factor 1000 growth from z=999)",
+     "code": "{{FUNC}}\nprint(round(delta_growth(1e-4, 1e-3, 1.0), 6))",
+     "expected": "0.1\n"
+    },
+    {
+     "name": "growth_rate_approx(0.3) ≈ 0.515723 (Linder approximation for ΛCDM)",
+     "code": "{{FUNC}}\nprint(round(growth_rate_approx(0.3), 6))",
+     "expected": "0.515723\n"
+    },
+    {
+     "name": "delta_growth(1e-5, 1e-3, 0.5) = 0.005 (half-way growth)",
+     "code": "{{FUNC}}\nprint(round(delta_growth(1e-5, 1e-3, 0.5), 8))",
+     "expected": "0.005\n"
+    }
+   ]
+  },
+  {
+   "id": "dark-energy",
+   "title": "Dark Energy",
+   "chapterId": "dark-sector",
+   "content": "## Dark Energy\n\nIn 1998, observations of distant Type Ia supernovae revealed that the expansion of the universe is **accelerating** — a discovery that earned the 2011 Nobel Prize. The cause is called **dark energy**, making up about 68% of the total energy budget of the universe.\n\n### The Cosmological Constant\n\nThe simplest model of dark energy is Einstein's cosmological constant Λ, with equation of state:\n\n$$w = \\frac{p}{\\rho c^2} = -1$$\n\nThis means dark energy has constant energy density regardless of how much the universe expands:\n\n$$\\rho_{\\rm DE}(a) = \\rho_{\\rm DE,0} \\cdot a^{-3(1+w)} = \\rho_{\\rm DE,0} \\quad (w = -1)$$\n\n### General Dark Energy\n\nA more general dark energy model allows $w \\neq -1$. The density evolves as:\n\n$$\\frac{\\rho_{\\rm DE}(a)}{\\rho_{\\rm DE,0}} = a^{-3(1+w)}$$\n\n### The Critical Density\n\nThe present-day dark energy density is:\n\n$$\\rho_{\\rm DE,0} = \\Omega_\\Lambda \\cdot \\rho_c = \\Omega_\\Lambda \\cdot \\frac{3 H_0^2}{8\\pi G}$$\n\nwhere $H_0$ is the Hubble constant in SI units: $H_0 = H_{0,\\rm km/s/Mpc} \\times 1000 / (3.0857 \\times 10^{22}$ m).\n\nFor $\\Omega_\\Lambda = 0.7$ and $H_0 = 70$ km/s/Mpc: $\\rho_{\\rm DE,0} \\approx 6.4 \\times 10^{-27}$ kg/m³.\n\n### Your Task\n\nImplement three functions. All constants must be defined **inside** each function.\n\n- `dark_energy_density_ratio(a, w)` — returns $\\rho_{\\rm DE}(a) / \\rho_{\\rm DE,0} = a^{-3(1+w)}$\n- `dark_energy_density_today_kg_m3(Omega_Lambda, H0_km_s_Mpc)` — returns $\\rho_{\\rm DE,0}$ in kg/m³; use $G = 6.674 \\times 10^{-11}$, $H_0^{\\rm SI} = H_0 \\times 1000 / 3.0857 \\times 10^{22}$\n- `equation_of_state_pressure(w, rho_DE_kg_m3)` — returns $p = w \\rho c^2$ in Pa; use $c = 2.998 \\times 10^8$ m/s",
+   "starterCode": "import math\n\ndef dark_energy_density_ratio(a, w):\n    # TODO: return a ** (-3 * (1 + w))\n    pass\n\ndef dark_energy_density_today_kg_m3(Omega_Lambda, H0_km_s_Mpc):\n    G = 6.674e-11\n    # TODO: convert H0 to SI, then return Omega_Lambda * 3 * H0_SI**2 / (8 * pi * G)\n    pass\n\ndef equation_of_state_pressure(w, rho_DE_kg_m3):\n    c = 2.998e8\n    # TODO: return w * rho * c^2\n    pass\n\nprint(dark_energy_density_ratio(1.0, -1))\nprint(round(dark_energy_density_ratio(0.5, -1), 4))\nprint(round(dark_energy_density_today_kg_m3(0.7, 70) / 1e-27, 4))\nprint(round(equation_of_state_pressure(-1, 6e-27) / 1e-10, 4))\n",
+   "solution": "import math\n\ndef dark_energy_density_ratio(a, w):\n    return a ** (-3 * (1 + w))\n\ndef dark_energy_density_today_kg_m3(Omega_Lambda, H0_km_s_Mpc):\n    G = 6.674e-11\n    H0_SI = H0_km_s_Mpc * 1000 / 3.0857e22\n    return Omega_Lambda * 3 * H0_SI**2 / (8 * math.pi * G)\n\ndef equation_of_state_pressure(w, rho_DE_kg_m3):\n    c = 2.998e8\n    return w * rho_DE_kg_m3 * c**2\n\nprint(dark_energy_density_ratio(1.0, -1))\nprint(round(dark_energy_density_ratio(0.5, -1), 4))\nprint(round(dark_energy_density_today_kg_m3(0.7, 70) / 1e-27, 4))\nprint(round(equation_of_state_pressure(-1, 6e-27) / 1e-10, 4))\n",
+   "tests": [
+    {
+     "name": "dark_energy_density_ratio(1.0, -1) = 1.0 (Λ doesn't dilute)",
+     "code": "{{FUNC}}\nprint(dark_energy_density_ratio(1.0, -1))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "dark_energy_density_ratio(0.5, -1) = 1.0 (cosmological constant at a=0.5)",
+     "code": "{{FUNC}}\nprint(round(dark_energy_density_ratio(0.5, -1), 4))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "dark_energy_density_today_kg_m3(0.7, 70) ≈ 6.4429e-27 kg/m³",
+     "code": "{{FUNC}}\nprint(round(dark_energy_density_today_kg_m3(0.7, 70) / 1e-27, 4))",
+     "expected": "6.4429\n"
+    },
+    {
+     "name": "equation_of_state_pressure(-1, 6e-27) ≈ -5.3928e-10 Pa (p = -ρc²)",
+     "code": "{{FUNC}}\nprint(round(equation_of_state_pressure(-1, 6e-27) / 1e-10, 4))",
+     "expected": "-5.3928\n"
+    }
+   ]
+  },
+  {
+   "id": "planck-units",
+   "title": "Planck Units",
+   "chapterId": "dark-sector",
+   "content": "## Planck Units\n\nThe **Planck scale** marks where quantum mechanics and general relativity must both be important simultaneously. Built from the fundamental constants $G$, $\\hbar$, $c$, and $k_B$, Planck units set the natural scale of quantum gravity.\n\n### The Planck Scales\n\n$$l_P = \\sqrt{\\frac{\\hbar G}{c^3}} \\approx 1.616 \\times 10^{-35} \\text{ m}$$\n\n$$t_P = \\sqrt{\\frac{\\hbar G}{c^5}} \\approx 5.391 \\times 10^{-44} \\text{ s}$$\n\n$$m_P = \\sqrt{\\frac{\\hbar c}{G}} \\approx 2.177 \\times 10^{-8} \\text{ kg}$$\n\n$$E_P = m_P c^2 = \\sqrt{\\frac{\\hbar c^5}{G}} \\approx 1.22 \\times 10^{19} \\text{ GeV}$$\n\n$$T_P = \\frac{E_P}{k_B} \\approx 1.417 \\times 10^{32} \\text{ K}$$\n\n### Cosmological Significance\n\nInflation is thought to have occurred at energies near the Planck scale. The Big Bang singularity is a Planck-scale phenomenon where our classical description of spacetime breaks down.\n\nThe Planck time is the earliest moment after the Big Bang that our current physics can describe. Before $t < t_P \\approx 5.4 \\times 10^{-44}$ s, a theory of quantum gravity is required.\n\n### Constants\n\nUse:\n- $\\hbar = 1.055 \\times 10^{-34}$ J·s\n- $G = 6.674 \\times 10^{-11}$ m³/(kg·s²)\n- $c = 2.998 \\times 10^8$ m/s\n- $1$ GeV $= 1.602 \\times 10^{-10}$ J\n\n### Your Task\n\nImplement three functions. All constants must be defined **inside** each function.\n\n- `planck_length_m()` — returns $l_P = \\sqrt{\\hbar G / c^3}$ in metres\n- `planck_time_s()` — returns $t_P = \\sqrt{\\hbar G / c^5}$ in seconds\n- `planck_energy_GeV()` — returns $E_P = \\sqrt{\\hbar c^5 / G}$ in GeV (divide by $1.602 \\times 10^{-10}$ J/GeV)",
+   "starterCode": "import math\n\ndef planck_length_m():\n    hbar = 1.055e-34\n    G = 6.674e-11\n    c = 2.998e8\n    # TODO: return sqrt(hbar * G / c^3)\n    pass\n\ndef planck_time_s():\n    hbar = 1.055e-34\n    G = 6.674e-11\n    c = 2.998e8\n    # TODO: return sqrt(hbar * G / c^5)\n    pass\n\ndef planck_energy_GeV():\n    hbar = 1.055e-34\n    G = 6.674e-11\n    c = 2.998e8\n    # TODO: return sqrt(hbar * c^5 / G) / 1.602e-10\n    pass\n\nprint(f\"{planck_length_m():.3e}\")\nprint(f\"{planck_time_s():.3e}\")\nprint(round(planck_energy_GeV() / 1e19, 4))\n",
+   "solution": "import math\n\ndef planck_length_m():\n    hbar = 1.055e-34\n    G = 6.674e-11\n    c = 2.998e8\n    return math.sqrt(hbar * G / c**3)\n\ndef planck_time_s():\n    hbar = 1.055e-34\n    G = 6.674e-11\n    c = 2.998e8\n    return math.sqrt(hbar * G / c**5)\n\ndef planck_energy_GeV():\n    hbar = 1.055e-34\n    G = 6.674e-11\n    c = 2.998e8\n    return math.sqrt(hbar * c**5 / G) / 1.602e-10\n\nprint(f\"{planck_length_m():.3e}\")\nprint(f\"{planck_time_s():.3e}\")\nprint(round(planck_energy_GeV() / 1e19, 4))\n",
+   "tests": [
+    {
+     "name": "planck_length_m() ≈ 1.616e-35 m",
+     "code": "{{FUNC}}\nprint(f\"{planck_length_m():.3e}\")",
+     "expected": "1.616e-35\n"
+    },
+    {
+     "name": "planck_time_s() ≈ 5.392e-44 s",
+     "code": "{{FUNC}}\nprint(f\"{planck_time_s():.3e}\")",
+     "expected": "5.392e-44\n"
+    },
+    {
+     "name": "planck_energy_GeV() ≈ 1.2214e19 GeV",
+     "code": "{{FUNC}}\nprint(round(planck_energy_GeV() / 1e19, 4))",
+     "expected": "1.2214\n"
+    },
+    {
+     "name": "planck_length_m() to 4 sig figs ≈ 1.6165e-35 m",
+     "code": "{{FUNC}}\nprint(f\"{planck_length_m():.4e}\")",
+     "expected": "1.6165e-35\n"
+    }
+   ]
+  },
+  {
+   "id": "neutrino-temperature",
+   "title": "Neutrino Temperature",
+   "chapterId": "dark-sector",
+   "content": "## Neutrino Temperature\n\nThe universe is filled not just with the Cosmic Microwave Background (CMB) photons, but also with a **Cosmic Neutrino Background** (CνB). These relic neutrinos decoupled from the thermal bath when the universe was about 1 second old.\n\n### Neutrino Decoupling\n\nNeutrinos decoupled at $T \\approx 2$–$3$ MeV, just before electron-positron annihilation. When $e^+ e^-$ pairs annihilated (at $T \\approx 0.5$ MeV), they dumped entropy into the photon bath — but not into the already-decoupled neutrinos.\n\nBy conservation of entropy in the photon-electron plasma:\n\n$$\\frac{T_\\nu}{T_\\gamma} = \\left(\\frac{4}{11}\\right)^{1/3} \\approx 0.7138$$\n\n### Neutrino Temperature Today\n\nThe CMB temperature today is $T_\\gamma = 2.725$ K, so the cosmic neutrino background temperature is:\n\n$$T_\\nu = T_\\gamma \\left(\\frac{4}{11}\\right)^{1/3} \\approx 1.945 \\text{ K}$$\n\nThese neutrinos have never been directly detected (they are extremely weakly interacting), but their gravitational effects are well-established.\n\n### Effective Relativistic Degrees of Freedom\n\nThe total radiation energy density is written in terms of an effective number of degrees of freedom $g_{\\rm eff}$:\n\n$$g_{\\rm eff} = 2 + \\frac{7}{8} \\cdot 2 \\cdot N_{\\rm eff} \\cdot \\left(\\frac{T_\\nu}{T_\\gamma}\\right)^4 = 2 + \\frac{7}{8} \\cdot 2 \\cdot N_{\\rm eff} \\cdot \\left(\\frac{4}{11}\\right)^{4/3}$$\n\nThe factor 2 comes from photon polarisations. Each neutrino family contributes $\\frac{7}{8} \\times 2$ (fermion factor × particle + antiparticle). For the standard 3 neutrino families: $g_{\\rm eff} \\approx 3.36$.\n\n### Your Task\n\nImplement three functions. All constants must be defined **inside** each function.\n\n- `neutrino_to_photon_temp_ratio()` — returns $(4/11)^{1/3}$\n- `neutrino_temperature_K(T_cmb_K)` — returns $T_\\nu = T_\\gamma \\cdot (4/11)^{1/3}$\n- `effective_relativistic_dof(N_eff)` — returns $g_{\\rm eff} = 2 + \\frac{7}{8} \\cdot 2 \\cdot N_{\\rm eff} \\cdot (4/11)^{4/3}$",
+   "starterCode": "import math\n\ndef neutrino_to_photon_temp_ratio():\n    # TODO: return (4/11)^(1/3)\n    pass\n\ndef neutrino_temperature_K(T_cmb_K):\n    # TODO: return T_cmb_K * (4/11)^(1/3)\n    pass\n\ndef effective_relativistic_dof(N_eff):\n    # TODO: return 2 + (7/8) * 2 * N_eff * (4/11)^(4/3)\n    pass\n\nprint(round(neutrino_to_photon_temp_ratio(), 6))\nprint(round(neutrino_temperature_K(2.725), 4))\nprint(round(effective_relativistic_dof(3), 6))\nprint(round(effective_relativistic_dof(0), 4))\n",
+   "solution": "import math\n\ndef neutrino_to_photon_temp_ratio():\n    return (4/11) ** (1/3)\n\ndef neutrino_temperature_K(T_cmb_K):\n    return T_cmb_K * (4/11)**(1/3)\n\ndef effective_relativistic_dof(N_eff):\n    return 2 + (7/8) * 2 * N_eff * (4/11)**(4/3)\n\nprint(round(neutrino_to_photon_temp_ratio(), 6))\nprint(round(neutrino_temperature_K(2.725), 4))\nprint(round(effective_relativistic_dof(3), 6))\nprint(round(effective_relativistic_dof(0), 4))\n",
+   "tests": [
+    {
+     "name": "neutrino_to_photon_temp_ratio() ≈ 0.713766",
+     "code": "{{FUNC}}\nprint(round(neutrino_to_photon_temp_ratio(), 6))",
+     "expected": "0.713766\n"
+    },
+    {
+     "name": "neutrino_temperature_K(2.725) ≈ 1.945 K",
+     "code": "{{FUNC}}\nprint(round(neutrino_temperature_K(2.725), 4))",
+     "expected": "1.945\n"
+    },
+    {
+     "name": "effective_relativistic_dof(3) ≈ 3.362644 (standard model N_eff=3)",
+     "code": "{{FUNC}}\nprint(round(effective_relativistic_dof(3), 6))",
+     "expected": "3.362644\n"
+    },
+    {
+     "name": "effective_relativistic_dof(0) = 2.0 (photons only)",
+     "code": "{{FUNC}}\nprint(round(effective_relativistic_dof(0), 4))",
+     "expected": "2.0\n"
+    }
+   ]
+  }
+ ]
+}

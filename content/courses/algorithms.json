@@ -1,0 +1,646 @@
+{
+ "id": "algorithms",
+ "title": "Algorithms",
+ "description": "AlgorithmsLearn essential algorithms from scratch. Master sorting, searching, graph traversal, and dynamic programming — the foundations of every technical interview and production system.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"currentColor\"><rect x=\"3\" y=\"22\" width=\"5\" height=\"7\" rx=\"1\"></rect><rect x=\"10\" y=\"16\" width=\"5\" height=\"13\" rx=\"1\"></rect><rect x=\"17\" y=\"10\" width=\"5\" height=\"19\" rx=\"1\"></rect><rect x=\"24\" y=\"14\" width=\"5\" height=\"15\" rx=\"1\"></rect><polyline points=\"5,20 12,14 19,8 26,12\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"></polyline></svg>",
+ "language": "javascript",
+ "runtimeLabel": "JavaScript",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "sorting",
+   "title": "Sorting"
+  },
+  {
+   "id": "searching",
+   "title": "Searching"
+  },
+  {
+   "id": "data-structures",
+   "title": "Data Structures"
+  },
+  {
+   "id": "graphs",
+   "title": "Graphs"
+  },
+  {
+   "id": "dynamic-programming",
+   "title": "Dynamic Programming"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Study Algorithms?\n\nAlgorithms are the foundation of all software. Every program you write — whether it sorts a list, searches a database, or finds a route on a map — relies on well-understood algorithms. Learning them makes you a better programmer at every level.\n\n- **Speed matters** -- A naive O(n²) sort on 1 million elements takes seconds. An O(n log n) sort takes milliseconds. The algorithm is the difference.\n- **Interview ready** -- Algorithms are the core of technical interviews at every top tech company.\n- **Problem solving** -- Algorithm design teaches systematic thinking: how to decompose problems, identify patterns, and reason about correctness.\n- **Universal knowledge** -- These algorithms run on every language, every platform, every architecture.\n\n## The Canon\n\nThe algorithms in this course are not academic curiosities. They are the ones that power real software:\n\n- **Merge sort** is used in Python's `sorted()` and Java's `Arrays.sort()`.\n- **Quick sort** underlies C's `qsort` and C++'s `std::sort`.\n- **BFS** finds shortest paths in Google Maps and social network friend suggestions.\n- **Dijkstra's algorithm** powers GPS navigation and network routing protocols.\n- **Dynamic programming** is used in sequence alignment (bioinformatics), spell correction, and compiler optimization.\n\n## What You Will Learn\n\nThis course contains **15 lessons** organized into **5 chapters**:\n\n1. **Sorting** -- Bubble sort, selection sort, insertion sort, merge sort, and quick sort. Understand the trade-offs between O(n²) and O(n log n) algorithms.\n2. **Searching** -- Linear search for unsorted data, binary search for sorted data. The power of O(log n).\n3. **Data Structures** -- Stack (LIFO), Queue (FIFO), and Linked List. The building blocks for more complex algorithms.\n4. **Graphs** -- Breadth-first search (BFS), depth-first search (DFS), and Dijkstra's shortest path algorithm.\n5. **Dynamic Programming** -- Memoization, the Fibonacci sequence, and the Longest Common Subsequence problem.\n\nEach lesson explains the algorithm, shows the code, and gives you an exercise to implement it.\n\nLet's get started.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## Congratulations\n\nYou have completed all 15 lessons. You now understand sorting algorithms, binary search, stacks, queues, linked lists, graph traversal, and dynamic programming.\n\nThat is a real accomplishment. These algorithms appear in virtually every technical interview and underlie most software systems.\n\n## What to Explore Next\n\nYou have covered the fundamentals. Here is where to go deeper:\n\n- **Heaps and Priority Queues** -- Efficient O(log n) min/max operations. The foundation for Dijkstra with a priority queue and heap sort.\n- **Hash Tables** -- O(1) average lookup, insertion, and deletion. The most used data structure in practice.\n- **Binary Search Trees** -- O(log n) search, insert, delete for dynamic sorted data.\n- **Balanced BSTs (AVL, Red-Black)** -- Guaranteed O(log n) even with adversarial inputs.\n- **Tries** -- Efficient prefix searches for autocomplete and spell checking.\n- **Union-Find** -- Efficient connected components and Kruskal's minimum spanning tree.\n- **Topological Sort** -- Ordering dependencies in build systems and package managers.\n- **Bellman-Ford** -- Shortest paths with negative weights.\n\n## Practice\n\nTheory is not enough — you need to practice on real problems:\n\n- [LeetCode](https://leetcode.com/) -- the most popular competitive programming platform. Start with \"Easy\" problems.\n- [NeetCode](https://neetcode.io/) -- curated problem lists with video explanations, organized by pattern.\n- [AlgoExpert](https://www.algoexpert.io/) -- 160 handpicked questions with video solutions.\n- [Project Euler](https://projecteuler.net/) -- mathematical and computational problems that reward algorithmic thinking.\n\n## References\n\n- *Introduction to Algorithms* (CLRS) by Cormen, Leiserson, Rivest, and Stein -- the definitive textbook. Dense but comprehensive.\n- *The Algorithm Design Manual* by Steven Skiena -- practical and readable. Excellent war stories from real-world algorithm use.\n- *Grokking Algorithms* by Aditya Bhargava -- illustrated introduction, great for visual learners.\n- [Visualgo](https://visualgo.net/) -- visual animations of sorting, graph, and DP algorithms.\n- [Big-O Cheat Sheet](https://www.bigocheatsheet.com/) -- quick reference for time and space complexity.\n"
+ },
+ "lessons": [
+  {
+   "id": "bubble-sort",
+   "title": "Bubble Sort",
+   "chapterId": "sorting",
+   "content": "## Bubble Sort\n\nBubble Sort is the simplest sorting algorithm. It works by repeatedly stepping through the array, comparing adjacent elements, and swapping them if they are in the wrong order. Each pass \"bubbles\" the largest unsorted element to its correct position.\n\n### How It Works\n\n1. Compare element at index `j` with element at `j + 1`.\n2. If `arr[j] > arr[j+1]`, swap them.\n3. Repeat for the entire array.\n4. After each pass, the largest remaining element is in its final position — so each pass can be one element shorter.\n\n```js\nfunction bubbleSort(arr) {\n  const a = [...arr]; // copy to avoid mutation\n  for (let i = 0; i < a.length - 1; i++) {\n    for (let j = 0; j < a.length - 1 - i; j++) {\n      if (a[j] > a[j + 1]) {\n        [a[j], a[j + 1]] = [a[j + 1], a[j]]; // swap\n      }\n    }\n  }\n  return a;\n}\n```\n\n### Complexity\n\n| Case | Time | Space |\n|------|------|-------|\n| Best | O(n) | O(1) |\n| Average | O(n²) | O(1) |\n| Worst | O(n²) | O(1) |\n\nBubble sort is rarely used in practice due to its O(n²) worst case, but it is a great algorithm to understand fundamentals like in-place swapping and loop invariants.\n\n### Your Task\n\nImplement `bubbleSort(arr)` that takes an array of numbers and returns a new sorted array in ascending order. Do not mutate the input array.",
+   "starterCode": "function bubbleSort(arr) {\n\t// Your implementation here\n}\n\nconsole.log(bubbleSort([5, 3, 1, 4, 2]).join(\", \"));\nconsole.log(bubbleSort([9, 7, 5, 3, 1]).join(\", \"));\n",
+   "solution": "function bubbleSort(arr) {\n\tconst a = [...arr];\n\tfor (let i = 0; i < a.length - 1; i++) {\n\t\tfor (let j = 0; j < a.length - 1 - i; j++) {\n\t\t\tif (a[j] > a[j + 1]) {\n\t\t\t\t[a[j], a[j + 1]] = [a[j + 1], a[j]];\n\t\t\t}\n\t\t}\n\t}\n\treturn a;\n}\n\nconsole.log(bubbleSort([5, 3, 1, 4, 2]).join(\", \"));\nconsole.log(bubbleSort([9, 7, 5, 3, 1]).join(\", \"));\n",
+   "tests": [
+    {
+     "name": "sorts [5,3,1,4,2] and [9,7,5,3,1]",
+     "expected": "1, 2, 3, 4, 5\n1, 3, 5, 7, 9\n"
+    },
+    {
+     "name": "sorts [3,1,2]",
+     "code": "{{FUNC}}\nconsole.log(bubbleSort([3, 1, 2]).join(\", \"));",
+     "expected": "1, 2, 3\n"
+    },
+    {
+     "name": "handles single element",
+     "code": "{{FUNC}}\nconsole.log(bubbleSort([42]).join(\", \"));",
+     "expected": "42\n"
+    },
+    {
+     "name": "handles already sorted array",
+     "code": "{{FUNC}}\nconsole.log(bubbleSort([1, 2, 3, 4, 5]).join(\", \"));",
+     "expected": "1, 2, 3, 4, 5\n"
+    },
+    {
+     "name": "property: sorting any permutation of the same array produces the same result",
+     "code": "{{FUNC}}\n// Test commutativity: all permutations of the same elements must sort identically\nconst arrays = [\n  [7, 3, 9, 1, 5],\n  [3, 9, 1, 5, 7],\n  [1, 5, 7, 3, 9],\n  [9, 5, 3, 7, 1],\n  [5, 1, 7, 9, 3],\n];\nconst reference = bubbleSort(arrays[0]).join(\",\");\nconst allMatch = arrays.every(a => bubbleSort(a).join(\",\") === reference);\nconsole.log(allMatch ? \"PASS\" : \"FAIL\");\n// Also test with duplicates\nconst dupes = [\n  [4, 2, 4, 1, 2],\n  [2, 4, 1, 2, 4],\n  [1, 2, 2, 4, 4],\n];\nconst refDupes = bubbleSort(dupes[0]).join(\",\");\nconst allDupesMatch = dupes.every(a => bubbleSort(a).join(\",\") === refDupes);\nconsole.log(allDupesMatch ? \"PASS\" : \"FAIL\");",
+     "expected": "PASS\nPASS\n"
+    },
+    {
+     "name": "handles 100 elements (efficiency check)",
+     "code": "{{FUNC}}\n// Shuffled array of 1..100 (deterministic shuffle)\nconst arr = [];\nfor (let i = 100; i >= 1; i--) arr.push(i % 7 === 0 ? 101 - i : i);\n// Flatten to a known shuffled order using a simple rearrangement\nconst input = Array.from({length: 100}, (_, i) => i + 1);\nfor (let k = 0; k < 100; k++) { const j = (k * 37 + 13) % 100; [input[k], input[j]] = [input[j], input[k]]; }\nconst result = bubbleSort(input);\nconsole.log(result.length);\nconsole.log(result[0] + \",\" + result[49] + \",\" + result[99]);\nconsole.log(JSON.stringify(result) === JSON.stringify(Array.from({length: 100}, (_, i) => i + 1)));",
+     "expected": "100\n1,50,100\ntrue\n"
+    }
+   ]
+  },
+  {
+   "id": "selection-sort",
+   "title": "Selection Sort",
+   "chapterId": "sorting",
+   "content": "## Selection Sort\n\nSelection Sort divides the array into a sorted region (left) and an unsorted region (right). Each pass finds the minimum element in the unsorted region and moves it to the end of the sorted region.\n\n### How It Works\n\n1. Find the minimum element in the unsorted portion `arr[i..n-1]`.\n2. Swap it with `arr[i]`.\n3. Advance `i` by one — the sorted region grows.\n4. Repeat until the entire array is sorted.\n\n```js\nfunction selectionSort(arr) {\n  const a = [...arr];\n  for (let i = 0; i < a.length; i++) {\n    let minIdx = i;\n    for (let j = i + 1; j < a.length; j++) {\n      if (a[j] < a[minIdx]) minIdx = j;\n    }\n    [a[i], a[minIdx]] = [a[minIdx], a[i]];\n  }\n  return a;\n}\n```\n\n### Complexity\n\n| Case | Time | Space |\n|------|------|-------|\n| Best | O(n²) | O(1) |\n| Average | O(n²) | O(1) |\n| Worst | O(n²) | O(1) |\n\nUnlike bubble sort, selection sort always makes exactly **n-1 swaps**, regardless of input order. This makes it useful when writes (swaps) are expensive.\n\n### Your Task\n\nImplement `selectionSort(arr)` that returns a new array sorted in ascending order.",
+   "starterCode": "function selectionSort(arr) {\n\t// Your implementation here\n}\n\nconsole.log(selectionSort([64, 25, 12, 22, 11]).join(\", \"));\nconsole.log(selectionSort([5, 4, 3, 2, 1]).join(\", \"));\n",
+   "solution": "function selectionSort(arr) {\n\tconst a = [...arr];\n\tfor (let i = 0; i < a.length; i++) {\n\t\tlet minIdx = i;\n\t\tfor (let j = i + 1; j < a.length; j++) {\n\t\t\tif (a[j] < a[minIdx]) minIdx = j;\n\t\t}\n\t\t[a[i], a[minIdx]] = [a[minIdx], a[i]];\n\t}\n\treturn a;\n}\n\nconsole.log(selectionSort([64, 25, 12, 22, 11]).join(\", \"));\nconsole.log(selectionSort([5, 4, 3, 2, 1]).join(\", \"));\n",
+   "tests": [
+    {
+     "name": "sorts [64,25,12,22,11] and [5,4,3,2,1]",
+     "expected": "11, 12, 22, 25, 64\n1, 2, 3, 4, 5\n"
+    },
+    {
+     "name": "sorts [3,1,2]",
+     "code": "{{FUNC}}\nconsole.log(selectionSort([3, 1, 2]).join(\", \"));",
+     "expected": "1, 2, 3\n"
+    },
+    {
+     "name": "handles single element",
+     "code": "{{FUNC}}\nconsole.log(selectionSort([7]).join(\", \"));",
+     "expected": "7\n"
+    },
+    {
+     "name": "handles duplicates",
+     "code": "{{FUNC}}\nconsole.log(selectionSort([3, 1, 3, 2, 1]).join(\", \"));",
+     "expected": "1, 1, 2, 3, 3\n"
+    }
+   ]
+  },
+  {
+   "id": "insertion-sort",
+   "title": "Insertion Sort",
+   "chapterId": "sorting",
+   "content": "## Insertion Sort\n\nInsertion Sort builds the sorted array one element at a time. Think of sorting a hand of playing cards: you pick up each card and insert it into the correct position among the cards you already hold.\n\n### How It Works\n\n1. Start with the second element (index 1). The first element is trivially sorted.\n2. Store the current element as `key`.\n3. Shift all sorted elements that are greater than `key` one position to the right.\n4. Insert `key` into the gap.\n5. Move to the next element and repeat.\n\n```js\nfunction insertionSort(arr) {\n  const a = [...arr];\n  for (let i = 1; i < a.length; i++) {\n    const key = a[i];\n    let j = i - 1;\n    while (j >= 0 && a[j] > key) {\n      a[j + 1] = a[j];\n      j--;\n    }\n    a[j + 1] = key;\n  }\n  return a;\n}\n```\n\n### Complexity\n\n| Case | Time | Space |\n|------|------|-------|\n| Best (sorted) | O(n) | O(1) |\n| Average | O(n²) | O(1) |\n| Worst (reversed) | O(n²) | O(1) |\n\nInsertion sort is excellent for **nearly sorted arrays** and **small datasets**. Many production sort implementations (like Timsort) use insertion sort for small subarrays.\n\n### Your Task\n\nImplement `insertionSort(arr)` that returns a new array sorted in ascending order.",
+   "starterCode": "function insertionSort(arr) {\n\t// Your implementation here\n}\n\nconsole.log(insertionSort([12, 11, 13, 5, 6]).join(\", \"));\nconsole.log(insertionSort([2, 1]).join(\", \"));\n",
+   "solution": "function insertionSort(arr) {\n\tconst a = [...arr];\n\tfor (let i = 1; i < a.length; i++) {\n\t\tconst key = a[i];\n\t\tlet j = i - 1;\n\t\twhile (j >= 0 && a[j] > key) {\n\t\t\ta[j + 1] = a[j];\n\t\t\tj--;\n\t\t}\n\t\ta[j + 1] = key;\n\t}\n\treturn a;\n}\n\nconsole.log(insertionSort([12, 11, 13, 5, 6]).join(\", \"));\nconsole.log(insertionSort([2, 1]).join(\", \"));\n",
+   "tests": [
+    {
+     "name": "sorts [12,11,13,5,6] and [2,1]",
+     "expected": "5, 6, 11, 12, 13\n1, 2\n"
+    },
+    {
+     "name": "sorts [5,2,4,6,1,3]",
+     "code": "{{FUNC}}\nconsole.log(insertionSort([5, 2, 4, 6, 1, 3]).join(\", \"));",
+     "expected": "1, 2, 3, 4, 5, 6\n"
+    },
+    {
+     "name": "handles single element",
+     "code": "{{FUNC}}\nconsole.log(insertionSort([99]).join(\", \"));",
+     "expected": "99\n"
+    },
+    {
+     "name": "handles already sorted array (O(n) case)",
+     "code": "{{FUNC}}\nconsole.log(insertionSort([1, 2, 3, 4, 5]).join(\", \"));",
+     "expected": "1, 2, 3, 4, 5\n"
+    }
+   ]
+  },
+  {
+   "id": "merge-sort",
+   "title": "Merge Sort",
+   "chapterId": "sorting",
+   "content": "## Merge Sort\n\nMerge Sort is a **divide and conquer** algorithm. It recursively splits the array in half, sorts each half, then merges the two sorted halves into a single sorted array.\n\n### How It Works\n\n**Divide:** Split the array into two halves at the midpoint.\n\n**Conquer:** Recursively sort each half.\n\n**Merge:** Combine the two sorted halves. Compare front elements from each half, take the smaller one, repeat until both halves are exhausted.\n\n```js\nfunction mergeSort(arr) {\n  if (arr.length <= 1) return arr;\n  const mid = Math.floor(arr.length / 2);\n  const left = mergeSort(arr.slice(0, mid));\n  const right = mergeSort(arr.slice(mid));\n  return merge(left, right);\n}\n\nfunction merge(left, right) {\n  const result = [];\n  let i = 0, j = 0;\n  while (i < left.length && j < right.length) {\n    if (left[i] <= right[j]) result.push(left[i++]);\n    else result.push(right[j++]);\n  }\n  return result.concat(left.slice(i), right.slice(j));\n}\n```\n\n### Complexity\n\n| Case | Time | Space |\n|------|------|-------|\n| Best | O(n log n) | O(n) |\n| Average | O(n log n) | O(n) |\n| Worst | O(n log n) | O(n) |\n\nMerge sort is **stable** (preserves relative order of equal elements) and has guaranteed O(n log n) performance. It is used in Python's `sorted()` and Java's `Arrays.sort()` for objects.\n\n### Your Task\n\nImplement `mergeSort(arr)` that returns a new sorted array. You will need a helper `merge(left, right)` function.",
+   "starterCode": "function merge(left, right) {\n\t// Merge two sorted arrays into one sorted array\n}\n\nfunction mergeSort(arr) {\n\t// Base case: arrays of length 0 or 1 are already sorted\n\t// Divide, conquer, and merge\n}\n\nconsole.log(mergeSort([38, 27, 43, 3, 9, 82, 10]).join(\", \"));\nconsole.log(mergeSort([5, 1, 4, 2, 8]).join(\", \"));\n",
+   "solution": "function merge(left, right) {\n\tconst result = [];\n\tlet i = 0, j = 0;\n\twhile (i < left.length && j < right.length) {\n\t\tif (left[i] <= right[j]) result.push(left[i++]);\n\t\telse result.push(right[j++]);\n\t}\n\treturn result.concat(left.slice(i), right.slice(j));\n}\n\nfunction mergeSort(arr) {\n\tif (arr.length <= 1) return arr;\n\tconst mid = Math.floor(arr.length / 2);\n\tconst left = mergeSort(arr.slice(0, mid));\n\tconst right = mergeSort(arr.slice(mid));\n\treturn merge(left, right);\n}\n\nconsole.log(mergeSort([38, 27, 43, 3, 9, 82, 10]).join(\", \"));\nconsole.log(mergeSort([5, 1, 4, 2, 8]).join(\", \"));\n",
+   "tests": [
+    {
+     "name": "sorts [38,27,43,3,9,82,10] and [5,1,4,2,8]",
+     "expected": "3, 9, 10, 27, 38, 43, 82\n1, 2, 4, 5, 8\n"
+    },
+    {
+     "name": "sorts [2,1]",
+     "code": "{{FUNC}}\nconsole.log(mergeSort([2, 1]).join(\", \"));",
+     "expected": "1, 2\n"
+    },
+    {
+     "name": "handles single element",
+     "code": "{{FUNC}}\nconsole.log(mergeSort([5]).join(\", \"));",
+     "expected": "5\n"
+    },
+    {
+     "name": "handles already sorted array",
+     "code": "{{FUNC}}\nconsole.log(mergeSort([1, 2, 3, 4]).join(\", \"));",
+     "expected": "1, 2, 3, 4\n"
+    },
+    {
+     "name": "property: output is always sorted and has the same length as input",
+     "code": "{{FUNC}}\n// Generate several pseudo-random arrays and verify sort properties\nconst inputs = [\n  [42, 17, 3, 88, 5, 23, 71, 9],\n  [1],\n  [],\n  [5, 5, 5, 5],\n  [100, 1, 50, 25, 75, 10, 90, 30, 60, 40],\n  Array.from({length: 20}, (_, i) => (i * 31 + 7) % 50),\n];\nlet allPassed = true;\nfor (const input of inputs) {\n  const result = mergeSort(input);\n  // Property 1: same length\n  if (result.length !== input.length) { allPassed = false; break; }\n  // Property 2: output is sorted (each element <= next)\n  for (let i = 0; i < result.length - 1; i++) {\n    if (result[i] > result[i + 1]) { allPassed = false; break; }\n  }\n  // Property 3: output is a permutation (same elements)\n  const sortedInput = [...input].sort((a, b) => a - b);\n  if (JSON.stringify(result) !== JSON.stringify(sortedInput)) { allPassed = false; break; }\n}\nconsole.log(allPassed ? \"PASS\" : \"FAIL\");",
+     "expected": "PASS\n"
+    },
+    {
+     "name": "property: sorting any permutation produces the same result",
+     "code": "{{FUNC}}\n// Commutativity: different orderings of the same elements must produce identical output\nconst perms = [\n  [15, 8, 23, 4, 42, 16],\n  [42, 15, 4, 23, 8, 16],\n  [4, 8, 15, 16, 23, 42],\n  [23, 42, 16, 8, 4, 15],\n];\nconst ref = mergeSort(perms[0]).join(\",\");\nconst allMatch = perms.every(p => mergeSort(p).join(\",\") === ref);\nconsole.log(allMatch ? \"PASS\" : \"FAIL\");",
+     "expected": "PASS\n"
+    },
+    {
+     "name": "handles 200 elements (efficiency check)",
+     "code": "{{FUNC}}\nconst input = Array.from({length: 200}, (_, i) => i + 1);\nfor (let k = 0; k < 200; k++) { const j = (k * 67 + 29) % 200; [input[k], input[j]] = [input[j], input[k]]; }\nconst result = mergeSort(input);\nconsole.log(result.length);\nconsole.log(result[0] + \",\" + result[99] + \",\" + result[199]);\nconsole.log(JSON.stringify(result) === JSON.stringify(Array.from({length: 200}, (_, i) => i + 1)));",
+     "expected": "200\n1,100,200\ntrue\n"
+    }
+   ]
+  },
+  {
+   "id": "quick-sort",
+   "title": "Quick Sort",
+   "chapterId": "sorting",
+   "content": "## Quick Sort\n\nQuick Sort is the most widely used sorting algorithm in practice. Like merge sort, it uses divide and conquer. It picks a **pivot** element and partitions the array so that all elements smaller than the pivot come before it, and all larger elements come after.\n\n### How It Works\n\n1. If the array has 0 or 1 element, return it (base case).\n2. Pick a pivot (commonly the last element).\n3. Partition: collect elements ≤ pivot into `left`, elements > pivot into `right`.\n4. Recursively sort `left` and `right`.\n5. Return `[...quickSort(left), pivot, ...quickSort(right)]`.\n\n```js\nfunction quickSort(arr) {\n  if (arr.length <= 1) return arr;\n  const pivot = arr[arr.length - 1];\n  const left = arr.slice(0, -1).filter(x => x <= pivot);\n  const right = arr.slice(0, -1).filter(x => x > pivot);\n  return [...quickSort(left), pivot, ...quickSort(right)];\n}\n```\n\n### Complexity\n\n| Case | Time | Space |\n|------|------|-------|\n| Best | O(n log n) | O(log n) |\n| Average | O(n log n) | O(log n) |\n| Worst (sorted input, bad pivot) | O(n²) | O(n) |\n\nQuick sort is **in-place** in its classic implementation (using index-based partitioning instead of creating new arrays). It is typically faster than merge sort in practice due to better cache performance. C's `qsort` and C++'s `std::sort` are based on quicksort variants.\n\n### Your Task\n\nImplement `quickSort(arr)` that returns a new sorted array. Use the last element as the pivot.",
+   "starterCode": "function quickSort(arr) {\n\t// Base case: return arrays of length 0 or 1\n\t// Pick pivot (last element)\n\t// Partition into left and right\n\t// Recursively sort and combine\n}\n\nconsole.log(quickSort([10, 7, 8, 9, 1, 5]).join(\", \"));\nconsole.log(quickSort([3, 6, 8, 10, 1, 2, 1]).join(\", \"));\n",
+   "solution": "function quickSort(arr) {\n\tif (arr.length <= 1) return arr;\n\tconst pivot = arr[arr.length - 1];\n\tconst left = arr.slice(0, -1).filter(x => x <= pivot);\n\tconst right = arr.slice(0, -1).filter(x => x > pivot);\n\treturn [...quickSort(left), pivot, ...quickSort(right)];\n}\n\nconsole.log(quickSort([10, 7, 8, 9, 1, 5]).join(\", \"));\nconsole.log(quickSort([3, 6, 8, 10, 1, 2, 1]).join(\", \"));\n",
+   "tests": [
+    {
+     "name": "sorts [10,7,8,9,1,5] and [3,6,8,10,1,2,1]",
+     "expected": "1, 5, 7, 8, 9, 10\n1, 1, 2, 3, 6, 8, 10\n"
+    },
+    {
+     "name": "sorts [4,2,6,1,3,5]",
+     "code": "{{FUNC}}\nconsole.log(quickSort([4, 2, 6, 1, 3, 5]).join(\", \"));",
+     "expected": "1, 2, 3, 4, 5, 6\n"
+    },
+    {
+     "name": "handles single element",
+     "code": "{{FUNC}}\nconsole.log(quickSort([1]).join(\", \"));",
+     "expected": "1\n"
+    },
+    {
+     "name": "handles duplicates",
+     "code": "{{FUNC}}\nconsole.log(quickSort([2, 2, 1, 1, 3]).join(\", \"));",
+     "expected": "1, 1, 2, 2, 3\n"
+    }
+   ]
+  },
+  {
+   "id": "linear-search",
+   "title": "Linear Search",
+   "chapterId": "searching",
+   "content": "## Linear Search\n\nLinear Search is the simplest search algorithm. It scans each element of the array one by one until it finds the target or reaches the end.\n\n### How It Works\n\nStart at index 0. Check each element:\n- If `arr[i] === target`, return `i`.\n- Otherwise, move to the next element.\n- If the end is reached without finding the target, return `-1`.\n\n```js\nfunction linearSearch(arr, target) {\n  for (let i = 0; i < arr.length; i++) {\n    if (arr[i] === target) return i;\n  }\n  return -1;\n}\n```\n\n### Complexity\n\n| Case | Time | Space |\n|------|------|-------|\n| Best (first element) | O(1) | O(1) |\n| Average | O(n) | O(1) |\n| Worst (not found) | O(n) | O(1) |\n\nLinear search works on **unsorted arrays** and any collection where elements can be compared one at a time. It is the only option when the array is unsorted or when you have a linked list (no random access).\n\n### When to Use It\n\n- The array is small (n < 100).\n- The array is unsorted and not worth sorting for a single search.\n- You are searching a linked list.\n- The search criterion is complex and not easily expressed as a comparison.\n\n### Your Task\n\nImplement `linearSearch(arr, target)` that returns the index of `target` in `arr`, or `-1` if not found.",
+   "starterCode": "function linearSearch(arr, target) {\n\t// Scan each element and return its index if found\n\t// Return -1 if not found\n}\n\nconsole.log(linearSearch([4, 2, 7, 1, 9, 3], 7));\nconsole.log(linearSearch([4, 2, 7, 1, 9, 3], 5));\n",
+   "solution": "function linearSearch(arr, target) {\n\tfor (let i = 0; i < arr.length; i++) {\n\t\tif (arr[i] === target) return i;\n\t}\n\treturn -1;\n}\n\nconsole.log(linearSearch([4, 2, 7, 1, 9, 3], 7));\nconsole.log(linearSearch([4, 2, 7, 1, 9, 3], 5));\n",
+   "tests": [
+    {
+     "name": "finds 7 at index 2, returns -1 for 5",
+     "expected": "2\n-1\n"
+    },
+    {
+     "name": "finds first element",
+     "code": "{{FUNC}}\nconsole.log(linearSearch([10, 20, 30], 10));",
+     "expected": "0\n"
+    },
+    {
+     "name": "finds last element",
+     "code": "{{FUNC}}\nconsole.log(linearSearch([10, 20, 30], 30));",
+     "expected": "2\n"
+    },
+    {
+     "name": "returns -1 for empty array",
+     "code": "{{FUNC}}\nconsole.log(linearSearch([], 5));",
+     "expected": "-1\n"
+    }
+   ]
+  },
+  {
+   "id": "binary-search",
+   "title": "Binary Search",
+   "chapterId": "searching",
+   "content": "## Binary Search\n\nBinary Search finds an element in a **sorted array** by repeatedly halving the search space. Each comparison eliminates half the remaining candidates.\n\n### How It Works\n\nMaintain two pointers: `lo` (start) and `hi` (end). While `lo <= hi`:\n\n1. Calculate `mid = Math.floor((lo + hi) / 2)`.\n2. If `arr[mid] === target`, return `mid`. Found it.\n3. If `arr[mid] < target`, the target must be to the right: set `lo = mid + 1`.\n4. If `arr[mid] > target`, the target must be to the left: set `hi = mid - 1`.\n5. If the loop ends without finding the target, return `-1`.\n\n```js\nfunction binarySearch(arr, target) {\n  let lo = 0, hi = arr.length - 1;\n  while (lo <= hi) {\n    const mid = Math.floor((lo + hi) / 2);\n    if (arr[mid] === target) return mid;\n    if (arr[mid] < target) lo = mid + 1;\n    else hi = mid - 1;\n  }\n  return -1;\n}\n```\n\n### Complexity\n\n| Case | Time | Space |\n|------|------|-------|\n| Best (middle element) | O(1) | O(1) |\n| Average | O(log n) | O(1) |\n| Worst | O(log n) | O(1) |\n\nBinary search on 1 billion elements needs at most **30 comparisons**. Linear search needs up to 1 billion. This is the power of O(log n).\n\n**Requirement:** The array must be sorted. If you will search many times, sorting once (O(n log n)) and binary searching repeatedly (O(log n) each) is far faster than linear searching each time.\n\n### Your Task\n\nImplement `binarySearch(arr, target)` that returns the index of `target` in the sorted array `arr`, or `-1` if not found.",
+   "starterCode": "function binarySearch(arr, target) {\n\t// Keep track of lo and hi boundaries\n\t// Calculate mid and compare to target\n\t// Narrow the search space each iteration\n}\n\nconst sorted = [1, 3, 5, 7, 9, 11, 13, 15, 17, 19];\nconsole.log(binarySearch(sorted, 7));\nconsole.log(binarySearch(sorted, 10));\n",
+   "solution": "function binarySearch(arr, target) {\n\tlet lo = 0, hi = arr.length - 1;\n\twhile (lo <= hi) {\n\t\tconst mid = Math.floor((lo + hi) / 2);\n\t\tif (arr[mid] === target) return mid;\n\t\tif (arr[mid] < target) lo = mid + 1;\n\t\telse hi = mid - 1;\n\t}\n\treturn -1;\n}\n\nconst sorted = [1, 3, 5, 7, 9, 11, 13, 15, 17, 19];\nconsole.log(binarySearch(sorted, 7));\nconsole.log(binarySearch(sorted, 10));\n",
+   "tests": [
+    {
+     "name": "finds 7 at index 3, returns -1 for 10",
+     "expected": "3\n-1\n"
+    },
+    {
+     "name": "finds first element",
+     "code": "{{FUNC}}\nconsole.log(binarySearch([1, 3, 5, 7, 9], 1));",
+     "expected": "0\n"
+    },
+    {
+     "name": "finds last element",
+     "code": "{{FUNC}}\nconsole.log(binarySearch([1, 3, 5, 7, 9], 9));",
+     "expected": "4\n"
+    },
+    {
+     "name": "returns -1 for empty array",
+     "code": "{{FUNC}}\nconsole.log(binarySearch([], 5));",
+     "expected": "-1\n"
+    },
+    {
+     "name": "handles 10000 elements (O(log n) efficiency check)",
+     "code": "{{FUNC}}\nconst big = Array.from({length: 10000}, (_, i) => i * 3);\nconsole.log(binarySearch(big, 0));\nconsole.log(binarySearch(big, 14997));\nconsole.log(binarySearch(big, 29997));\nconsole.log(binarySearch(big, 15000));\nconsole.log(binarySearch(big, 1));",
+     "expected": "0\n4999\n9999\n5000\n-1\n"
+    }
+   ]
+  },
+  {
+   "id": "stack",
+   "title": "Stack",
+   "chapterId": "data-structures",
+   "content": "## Stack\n\nA Stack is a **Last In, First Out (LIFO)** data structure. Think of a stack of plates: you add a plate to the top, and when you take one, you take from the top.\n\n### Operations\n\n- `push(item)` — add an item to the top. O(1)\n- `pop()` — remove and return the top item. O(1)\n- `peek()` — return the top item without removing it. O(1)\n- `isEmpty()` — return true if the stack is empty. O(1)\n- `size()` — return the number of items. O(1)\n\n```js\nclass Stack {\n  constructor() {\n    this.items = [];\n  }\n  push(item) { this.items.push(item); }\n  pop() { return this.items.pop(); }\n  peek() { return this.items[this.items.length - 1]; }\n  isEmpty() { return this.items.length === 0; }\n  size() { return this.items.length; }\n}\n\nconst s = new Stack();\ns.push(1);\ns.push(2);\ns.push(3);\nconsole.log(s.pop());   // 3\nconsole.log(s.peek());  // 2\nconsole.log(s.size());  // 2\n```\n\n### Real-World Uses\n\n- **Function call stack** — when a function calls another, the return address is pushed onto the call stack.\n- **Undo/redo** — text editors push every change onto a stack; undo pops it.\n- **Expression evaluation** — compilers use stacks to evaluate `(3 + 4) * 2`.\n- **Backtracking** — DFS graph traversal uses a stack (either explicit or via recursion).\n\n### Your Task\n\nImplement a `Stack` class with `push`, `pop`, `peek`, `isEmpty`, and `size` methods.",
+   "starterCode": "class Stack {\n\tconstructor() {\n\t\t// Initialize storage\n\t}\n\n\tpush(item) {\n\t\t// Add item to top\n\t}\n\n\tpop() {\n\t\t// Remove and return top item\n\t}\n\n\tpeek() {\n\t\t// Return top item without removing\n\t}\n\n\tisEmpty() {\n\t\t// Return true if stack is empty\n\t}\n\n\tsize() {\n\t\t// Return number of items\n\t}\n}\n\nconst s = new Stack();\ns.push(10);\ns.push(20);\ns.push(30);\nconsole.log(s.pop());\nconsole.log(s.peek());\nconsole.log(s.size());\nconsole.log(s.isEmpty());\n",
+   "solution": "class Stack {\n\tconstructor() {\n\t\tthis.items = [];\n\t}\n\n\tpush(item) {\n\t\tthis.items.push(item);\n\t}\n\n\tpop() {\n\t\treturn this.items.pop();\n\t}\n\n\tpeek() {\n\t\treturn this.items[this.items.length - 1];\n\t}\n\n\tisEmpty() {\n\t\treturn this.items.length === 0;\n\t}\n\n\tsize() {\n\t\treturn this.items.length;\n\t}\n}\n\nconst s = new Stack();\ns.push(10);\ns.push(20);\ns.push(30);\nconsole.log(s.pop());\nconsole.log(s.peek());\nconsole.log(s.size());\nconsole.log(s.isEmpty());\n",
+   "tests": [
+    {
+     "name": "pop returns 30, peek returns 20, size is 2, isEmpty is false",
+     "expected": "30\n20\n2\nfalse\n"
+    },
+    {
+     "name": "isEmpty returns true on empty stack",
+     "code": "{{FUNC}}\nconst s = new Stack();\nconsole.log(s.isEmpty());",
+     "expected": "true\n"
+    },
+    {
+     "name": "LIFO order",
+     "code": "{{FUNC}}\nconst s = new Stack();\ns.push(\"a\");\ns.push(\"b\");\ns.push(\"c\");\nconsole.log(s.pop());\nconsole.log(s.pop());\nconsole.log(s.pop());",
+     "expected": "c\nb\na\n"
+    },
+    {
+     "name": "size tracks correctly",
+     "code": "{{FUNC}}\nconst s = new Stack();\nconsole.log(s.size());\ns.push(1);\ns.push(2);\nconsole.log(s.size());\ns.pop();\nconsole.log(s.size());",
+     "expected": "0\n2\n1\n"
+    }
+   ]
+  },
+  {
+   "id": "queue",
+   "title": "Queue",
+   "chapterId": "data-structures",
+   "content": "## Queue\n\nA Queue is a **First In, First Out (FIFO)** data structure. Think of a line at a coffee shop: the first person to arrive is the first to be served.\n\n### Operations\n\n- `enqueue(item)` — add an item to the back. O(1)\n- `dequeue()` — remove and return the item from the front. O(1) amortized\n- `front()` — return the front item without removing it. O(1)\n- `isEmpty()` — return true if the queue is empty. O(1)\n- `size()` — return the number of items. O(1)\n\n```js\nclass Queue {\n  constructor() {\n    this.items = [];\n  }\n  enqueue(item) { this.items.push(item); }\n  dequeue() { return this.items.shift(); }\n  front() { return this.items[0]; }\n  isEmpty() { return this.items.length === 0; }\n  size() { return this.items.length; }\n}\n\nconst q = new Queue();\nq.enqueue(\"Alice\");\nq.enqueue(\"Bob\");\nq.enqueue(\"Carol\");\nconsole.log(q.dequeue());  // Alice\nconsole.log(q.front());    // Bob\nconsole.log(q.size());     // 2\n```\n\n### Note on Performance\n\nUsing an array with `shift()` is O(n) because all elements shift left. For performance-critical queues, use a doubly-linked list or a circular buffer so both enqueue and dequeue are truly O(1). For typical use cases, the array implementation is fine.\n\n### Real-World Uses\n\n- **BFS traversal** — breadth-first search uses a queue to process nodes level by level.\n- **Task queues** — job schedulers process tasks in the order they arrive.\n- **Print spoolers** — documents print in the order they were submitted.\n- **Message queues** — Kafka, RabbitMQ, and SQS all implement queues for asynchronous messaging.\n\n### Your Task\n\nImplement a `Queue` class with `enqueue`, `dequeue`, `front`, `isEmpty`, and `size` methods.",
+   "starterCode": "class Queue {\n\tconstructor() {\n\t\t// Initialize storage\n\t}\n\n\tenqueue(item) {\n\t\t// Add item to the back\n\t}\n\n\tdequeue() {\n\t\t// Remove and return item from the front\n\t}\n\n\tfront() {\n\t\t// Return front item without removing\n\t}\n\n\tisEmpty() {\n\t\t// Return true if queue is empty\n\t}\n\n\tsize() {\n\t\t// Return number of items\n\t}\n}\n\nconst q = new Queue();\nq.enqueue(\"task-1\");\nq.enqueue(\"task-2\");\nq.enqueue(\"task-3\");\nconsole.log(q.dequeue());\nconsole.log(q.front());\nconsole.log(q.size());\nconsole.log(q.isEmpty());\n",
+   "solution": "class Queue {\n\tconstructor() {\n\t\tthis.items = [];\n\t}\n\n\tenqueue(item) {\n\t\tthis.items.push(item);\n\t}\n\n\tdequeue() {\n\t\treturn this.items.shift();\n\t}\n\n\tfront() {\n\t\treturn this.items[0];\n\t}\n\n\tisEmpty() {\n\t\treturn this.items.length === 0;\n\t}\n\n\tsize() {\n\t\treturn this.items.length;\n\t}\n}\n\nconst q = new Queue();\nq.enqueue(\"task-1\");\nq.enqueue(\"task-2\");\nq.enqueue(\"task-3\");\nconsole.log(q.dequeue());\nconsole.log(q.front());\nconsole.log(q.size());\nconsole.log(q.isEmpty());\n",
+   "tests": [
+    {
+     "name": "dequeues task-1, front is task-2, size is 2, not empty",
+     "expected": "task-1\ntask-2\n2\nfalse\n"
+    },
+    {
+     "name": "FIFO order",
+     "code": "{{FUNC}}\nconst q = new Queue();\nq.enqueue(1);\nq.enqueue(2);\nq.enqueue(3);\nconsole.log(q.dequeue());\nconsole.log(q.dequeue());\nconsole.log(q.dequeue());",
+     "expected": "1\n2\n3\n"
+    },
+    {
+     "name": "isEmpty on empty queue",
+     "code": "{{FUNC}}\nconst q = new Queue();\nconsole.log(q.isEmpty());",
+     "expected": "true\n"
+    },
+    {
+     "name": "size tracks correctly",
+     "code": "{{FUNC}}\nconst q = new Queue();\nconsole.log(q.size());\nq.enqueue(\"a\");\nq.enqueue(\"b\");\nconsole.log(q.size());\nq.dequeue();\nconsole.log(q.size());",
+     "expected": "0\n2\n1\n"
+    }
+   ]
+  },
+  {
+   "id": "linked-list",
+   "title": "Linked List",
+   "chapterId": "data-structures",
+   "content": "## Linked List\n\nA Linked List is a sequence of **nodes**, where each node holds a value and a reference (pointer) to the next node. Unlike arrays, there is no contiguous memory — nodes can be anywhere in memory.\n\n```\nhead → [1 | →] → [2 | →] → [3 | null]\n```\n\n### Node Structure\n\n```js\nclass ListNode {\n  constructor(value) {\n    this.value = value;\n    this.next = null;\n  }\n}\n```\n\n### Key Operations\n\n```js\nclass LinkedList {\n  constructor() { this.head = null; }\n\n  append(value) {\n    const node = new ListNode(value);\n    if (!this.head) { this.head = node; return; }\n    let curr = this.head;\n    while (curr.next) curr = curr.next;\n    curr.next = node;\n  }\n\n  prepend(value) {\n    const node = new ListNode(value);\n    node.next = this.head;\n    this.head = node;\n  }\n\n  delete(value) {\n    if (!this.head) return;\n    if (this.head.value === value) { this.head = this.head.next; return; }\n    let curr = this.head;\n    while (curr.next && curr.next.value !== value) curr = curr.next;\n    if (curr.next) curr.next = curr.next.next;\n  }\n\n  toArray() {\n    const result = [];\n    let curr = this.head;\n    while (curr) { result.push(curr.value); curr = curr.next; }\n    return result;\n  }\n}\n```\n\n### Complexity vs Array\n\n| Operation | Array | Linked List |\n|-----------|-------|-------------|\n| Access by index | O(1) | O(n) |\n| Prepend | O(n) | O(1) |\n| Append | O(1) amortized | O(n) (or O(1) with tail pointer) |\n| Delete (by value) | O(n) | O(n) |\n| Insert at middle | O(n) | O(1) if you have the node |\n\n### Your Task\n\nImplement a `LinkedList` class with `append`, `prepend`, `delete`, and `toArray` methods.",
+   "starterCode": "class ListNode {\n\tconstructor(value) {\n\t\tthis.value = value;\n\t\tthis.next = null;\n\t}\n}\n\nclass LinkedList {\n\tconstructor() {\n\t\tthis.head = null;\n\t}\n\n\tappend(value) {\n\t\t// Add node to the end\n\t}\n\n\tprepend(value) {\n\t\t// Add node to the beginning\n\t}\n\n\tdelete(value) {\n\t\t// Remove the first node with this value\n\t}\n\n\ttoArray() {\n\t\t// Return all values as an array\n\t}\n}\n\nconst list = new LinkedList();\nlist.append(1);\nlist.append(2);\nlist.append(3);\nlist.prepend(0);\nconsole.log(list.toArray().join(\", \"));\nlist.delete(2);\nconsole.log(list.toArray().join(\", \"));\n",
+   "solution": "class ListNode {\n\tconstructor(value) {\n\t\tthis.value = value;\n\t\tthis.next = null;\n\t}\n}\n\nclass LinkedList {\n\tconstructor() {\n\t\tthis.head = null;\n\t}\n\n\tappend(value) {\n\t\tconst node = new ListNode(value);\n\t\tif (!this.head) { this.head = node; return; }\n\t\tlet curr = this.head;\n\t\twhile (curr.next) curr = curr.next;\n\t\tcurr.next = node;\n\t}\n\n\tprepend(value) {\n\t\tconst node = new ListNode(value);\n\t\tnode.next = this.head;\n\t\tthis.head = node;\n\t}\n\n\tdelete(value) {\n\t\tif (!this.head) return;\n\t\tif (this.head.value === value) { this.head = this.head.next; return; }\n\t\tlet curr = this.head;\n\t\twhile (curr.next && curr.next.value !== value) curr = curr.next;\n\t\tif (curr.next) curr.next = curr.next.next;\n\t}\n\n\ttoArray() {\n\t\tconst result = [];\n\t\tlet curr = this.head;\n\t\twhile (curr) { result.push(curr.value); curr = curr.next; }\n\t\treturn result;\n\t}\n}\n\nconst list = new LinkedList();\nlist.append(1);\nlist.append(2);\nlist.append(3);\nlist.prepend(0);\nconsole.log(list.toArray().join(\", \"));\nlist.delete(2);\nconsole.log(list.toArray().join(\", \"));\n",
+   "tests": [
+    {
+     "name": "append, prepend, delete work correctly",
+     "expected": "0, 1, 2, 3\n0, 1, 3\n"
+    },
+    {
+     "name": "delete head node",
+     "code": "{{FUNC}}\nconst list = new LinkedList();\nlist.append(10);\nlist.append(20);\nlist.delete(10);\nconsole.log(list.toArray().join(\", \"));",
+     "expected": "20\n"
+    },
+    {
+     "name": "empty list toArray",
+     "code": "{{FUNC}}\nconst list = new LinkedList();\nconsole.log(list.toArray().join(\", \"));",
+     "expected": "\n"
+    },
+    {
+     "name": "prepend builds list in reverse",
+     "code": "{{FUNC}}\nconst list = new LinkedList();\nlist.prepend(3);\nlist.prepend(2);\nlist.prepend(1);\nconsole.log(list.toArray().join(\", \"));",
+     "expected": "1, 2, 3\n"
+    }
+   ]
+  },
+  {
+   "id": "bfs",
+   "title": "Breadth-First Search",
+   "chapterId": "graphs",
+   "content": "## Breadth-First Search\n\nBreadth-First Search (BFS) explores a graph **level by level**. Starting from a source node, it visits all neighbors first, then their neighbors, and so on. BFS uses a **queue**.\n\n### Graph Representation\n\nWe represent a graph as an adjacency list — an object mapping each node to its array of neighbors:\n\n```js\nconst graph = {\n  \"A\": [\"B\", \"C\"],\n  \"B\": [\"A\", \"D\", \"E\"],\n  \"C\": [\"A\", \"F\"],\n  \"D\": [\"B\"],\n  \"E\": [\"B\"],\n  \"F\": [\"C\"],\n};\n```\n\n### Algorithm\n\n```js\nfunction bfs(graph, start) {\n  const visited = new Set();\n  const queue = [start];\n  const result = [];\n  visited.add(start);\n\n  while (queue.length > 0) {\n    const node = queue.shift();\n    result.push(node);\n    for (const neighbor of (graph[node] || [])) {\n      if (!visited.has(neighbor)) {\n        visited.add(neighbor);\n        queue.push(neighbor);\n      }\n    }\n  }\n  return result;\n}\n```\n\n### Properties\n\n- **Finds the shortest path** (by number of edges) in an unweighted graph.\n- **Level-order traversal**: visits nodes by their distance from the start.\n- Time complexity: **O(V + E)** where V = vertices, E = edges.\n- Space complexity: **O(V)** for the visited set and queue.\n\n### Real-World Uses\n\n- Shortest path in maps, social networks (degrees of separation).\n- Web crawlers (crawl pages breadth-first to avoid deep rabbit holes).\n- Level-order traversal of binary trees.\n- Finding all nodes within k hops of a source.\n\n### Your Task\n\nImplement `bfs(graph, start)` that returns an array of nodes visited in BFS order.",
+   "starterCode": "function bfs(graph, start) {\n\t// Use a queue (array with shift)\n\t// Track visited nodes with a Set\n\t// Return nodes in visit order\n}\n\nconst graph = {\n\t\"A\": [\"B\", \"C\"],\n\t\"B\": [\"A\", \"D\", \"E\"],\n\t\"C\": [\"A\", \"F\"],\n\t\"D\": [\"B\"],\n\t\"E\": [\"B\"],\n\t\"F\": [\"C\"],\n};\n\nconsole.log(bfs(graph, \"A\").join(\", \"));\n",
+   "solution": "function bfs(graph, start) {\n\tconst visited = new Set();\n\tconst queue = [start];\n\tconst result = [];\n\tvisited.add(start);\n\n\twhile (queue.length > 0) {\n\t\tconst node = queue.shift();\n\t\tresult.push(node);\n\t\tfor (const neighbor of (graph[node] || [])) {\n\t\t\tif (!visited.has(neighbor)) {\n\t\t\t\tvisited.add(neighbor);\n\t\t\t\tqueue.push(neighbor);\n\t\t\t}\n\t\t}\n\t}\n\treturn result;\n}\n\nconst graph = {\n\t\"A\": [\"B\", \"C\"],\n\t\"B\": [\"A\", \"D\", \"E\"],\n\t\"C\": [\"A\", \"F\"],\n\t\"D\": [\"B\"],\n\t\"E\": [\"B\"],\n\t\"F\": [\"C\"],\n};\n\nconsole.log(bfs(graph, \"A\").join(\", \"));\n",
+   "tests": [
+    {
+     "name": "BFS from A visits all nodes level by level",
+     "expected": "A, B, C, D, E, F\n"
+    },
+    {
+     "name": "BFS on a linear graph",
+     "code": "{{FUNC}}\nconst g = { 1: [2], 2: [3], 3: [4], 4: [] };\nconsole.log(bfs(g, 1).join(\", \"));",
+     "expected": "1, 2, 3, 4\n"
+    },
+    {
+     "name": "BFS single node",
+     "code": "{{FUNC}}\nconsole.log(bfs({ \"X\": [] }, \"X\").join(\", \"));",
+     "expected": "X\n"
+    },
+    {
+     "name": "BFS from leaf node",
+     "code": "{{FUNC}}\nconst g = { \"A\": [\"B\", \"C\"], \"B\": [\"A\"], \"C\": [\"A\"] };\nconsole.log(bfs(g, \"B\").join(\", \"));",
+     "expected": "B, A, C\n"
+    }
+   ]
+  },
+  {
+   "id": "dfs",
+   "title": "Depth-First Search",
+   "chapterId": "graphs",
+   "content": "## Depth-First Search\n\nDepth-First Search (DFS) explores a graph by going as **deep as possible** before backtracking. It follows each path to its end before trying alternatives. DFS uses a **stack** — either an explicit one or the call stack via recursion.\n\n### Algorithm (Recursive)\n\n```js\nfunction dfs(graph, start) {\n  const visited = new Set();\n  const result = [];\n\n  function visit(node) {\n    visited.add(node);\n    result.push(node);\n    for (const neighbor of (graph[node] || [])) {\n      if (!visited.has(neighbor)) visit(neighbor);\n    }\n  }\n\n  visit(start);\n  return result;\n}\n```\n\n### BFS vs DFS\n\n| Property | BFS | DFS |\n|----------|-----|-----|\n| Data structure | Queue | Stack / Recursion |\n| Order | Level by level | Deep first |\n| Shortest path | Yes (unweighted) | No |\n| Memory (wide graph) | More | Less |\n| Memory (deep graph) | Less | More |\n| Good for | Shortest paths, level-order | Cycle detection, topological sort, puzzles |\n\n### Real-World Uses\n\n- **Cycle detection** in directed graphs (e.g., detecting circular dependencies).\n- **Topological sort** for build systems and task scheduling.\n- **Maze solving** — go deep until you hit a dead end, then backtrack.\n- **Tree traversals** — pre-order, in-order, post-order are all DFS variants.\n- **Connected components** — find all nodes reachable from a source.\n\n### Your Task\n\nImplement `dfs(graph, start)` that returns an array of nodes visited in DFS order using recursion.",
+   "starterCode": "function dfs(graph, start) {\n\tconst visited = new Set();\n\tconst result = [];\n\n\tfunction visit(node) {\n\t\t// Mark as visited, add to result\n\t\t// Recursively visit unvisited neighbors\n\t}\n\n\tvisit(start);\n\treturn result;\n}\n\nconst graph = {\n\t\"A\": [\"B\", \"C\"],\n\t\"B\": [\"A\", \"D\", \"E\"],\n\t\"C\": [\"A\", \"F\"],\n\t\"D\": [\"B\"],\n\t\"E\": [\"B\"],\n\t\"F\": [\"C\"],\n};\n\nconsole.log(dfs(graph, \"A\").join(\", \"));\n",
+   "solution": "function dfs(graph, start) {\n\tconst visited = new Set();\n\tconst result = [];\n\n\tfunction visit(node) {\n\t\tvisited.add(node);\n\t\tresult.push(node);\n\t\tfor (const neighbor of (graph[node] || [])) {\n\t\t\tif (!visited.has(neighbor)) visit(neighbor);\n\t\t}\n\t}\n\n\tvisit(start);\n\treturn result;\n}\n\nconst graph = {\n\t\"A\": [\"B\", \"C\"],\n\t\"B\": [\"A\", \"D\", \"E\"],\n\t\"C\": [\"A\", \"F\"],\n\t\"D\": [\"B\"],\n\t\"E\": [\"B\"],\n\t\"F\": [\"C\"],\n};\n\nconsole.log(dfs(graph, \"A\").join(\", \"));\n",
+   "tests": [
+    {
+     "name": "DFS from A visits all nodes depth-first",
+     "expected": "A, B, D, E, C, F\n"
+    },
+    {
+     "name": "DFS on a linear graph",
+     "code": "{{FUNC}}\nconst g = { 1: [2], 2: [3], 3: [4], 4: [] };\nconsole.log(dfs(g, 1).join(\", \"));",
+     "expected": "1, 2, 3, 4\n"
+    },
+    {
+     "name": "DFS single node",
+     "code": "{{FUNC}}\nconsole.log(dfs({ \"X\": [] }, \"X\").join(\", \"));",
+     "expected": "X\n"
+    },
+    {
+     "name": "DFS from leaf node",
+     "code": "{{FUNC}}\nconst g = { \"A\": [\"B\", \"C\"], \"B\": [\"A\"], \"C\": [\"A\"] };\nconsole.log(dfs(g, \"B\").join(\", \"));",
+     "expected": "B, A, C\n"
+    }
+   ]
+  },
+  {
+   "id": "dijkstra",
+   "title": "Dijkstra's Algorithm",
+   "chapterId": "graphs",
+   "content": "## Dijkstra's Algorithm\n\nDijkstra's algorithm finds the **shortest path** from a source node to all other nodes in a weighted graph (with non-negative edge weights).\n\n### Weighted Graph\n\n```js\nconst graph = {\n  \"A\": [[\"B\", 4], [\"C\", 2]],\n  \"B\": [[\"D\", 3], [\"C\", 1]],\n  \"C\": [[\"B\", 1], [\"D\", 5]],\n  \"D\": [],\n};\n// A→C (cost 2) → B (cost 1) → D (cost 3): total A→D = 6\n```\n\n### Algorithm\n\n1. Initialize distances: `dist[start] = 0`, all others = `Infinity`.\n2. Maintain a set of unvisited nodes.\n3. Repeatedly pick the unvisited node with the smallest tentative distance.\n4. For each neighbor, if `dist[node] + weight < dist[neighbor]`, update `dist[neighbor]`.\n5. Mark the node as visited.\n6. Stop when all nodes are visited or the smallest tentative distance is `Infinity`.\n\n```js\nfunction dijkstra(graph, start) {\n  const dist = {};\n  const visited = new Set();\n  for (const node in graph) dist[node] = Infinity;\n  dist[start] = 0;\n\n  while (true) {\n    // Pick unvisited node with smallest distance\n    let node = null;\n    for (const n in dist) {\n      if (!visited.has(n) && (node === null || dist[n] < dist[node])) node = n;\n    }\n    if (node === null || dist[node] === Infinity) break;\n    visited.add(node);\n\n    for (const [neighbor, weight] of (graph[node] || [])) {\n      if (dist[node] + weight < dist[neighbor]) {\n        dist[neighbor] = dist[node] + weight;\n      }\n    }\n  }\n  return dist;\n}\n```\n\n### Complexity\n\nThis naive implementation is **O(V²)**. With a priority queue (min-heap), it becomes **O((V + E) log V)**, which is how real implementations work (e.g., Dijkstra in Google Maps).\n\n### Your Task\n\nImplement `dijkstra(graph, start)` that returns an object mapping each node to its shortest distance from `start`.",
+   "starterCode": "function dijkstra(graph, start) {\n\t// Initialize all distances to Infinity, start to 0\n\t// Repeatedly pick the closest unvisited node\n\t// Relax edges: update distances if a shorter path is found\n}\n\nconst graph = {\n\t\"A\": [[\"B\", 4], [\"C\", 2]],\n\t\"B\": [[\"D\", 3]],\n\t\"C\": [[\"B\", 1], [\"D\", 5]],\n\t\"D\": [],\n};\n\nconst dist = dijkstra(graph, \"A\");\nconsole.log(\"A:\", dist[\"A\"]);\nconsole.log(\"B:\", dist[\"B\"]);\nconsole.log(\"C:\", dist[\"C\"]);\nconsole.log(\"D:\", dist[\"D\"]);\n",
+   "solution": "function dijkstra(graph, start) {\n\tconst dist = {};\n\tconst visited = new Set();\n\tfor (const node in graph) dist[node] = Infinity;\n\tdist[start] = 0;\n\n\twhile (true) {\n\t\tlet node = null;\n\t\tfor (const n in dist) {\n\t\t\tif (!visited.has(n) && (node === null || dist[n] < dist[node])) node = n;\n\t\t}\n\t\tif (node === null || dist[node] === Infinity) break;\n\t\tvisited.add(node);\n\n\t\tfor (const [neighbor, weight] of (graph[node] || [])) {\n\t\t\tif (dist[node] + weight < dist[neighbor]) {\n\t\t\t\tdist[neighbor] = dist[node] + weight;\n\t\t\t}\n\t\t}\n\t}\n\treturn dist;\n}\n\nconst graph = {\n\t\"A\": [[\"B\", 4], [\"C\", 2]],\n\t\"B\": [[\"D\", 3]],\n\t\"C\": [[\"B\", 1], [\"D\", 5]],\n\t\"D\": [],\n};\n\nconst dist = dijkstra(graph, \"A\");\nconsole.log(\"A:\", dist[\"A\"]);\nconsole.log(\"B:\", dist[\"B\"]);\nconsole.log(\"C:\", dist[\"C\"]);\nconsole.log(\"D:\", dist[\"D\"]);\n",
+   "tests": [
+    {
+     "name": "shortest distances from A",
+     "expected": "A: 0\nB: 3\nC: 2\nD: 6\n"
+    },
+    {
+     "name": "single node graph",
+     "code": "{{FUNC}}\nconst g = { \"X\": [] };\nconst d = dijkstra(g, \"X\");\nconsole.log(d[\"X\"]);",
+     "expected": "0\n"
+    },
+    {
+     "name": "direct edge is shorter than indirect",
+     "code": "{{FUNC}}\nconst g = { \"A\": [[\"B\", 1], [\"C\", 10]], \"B\": [[\"C\", 1]], \"C\": [] };\nconst d = dijkstra(g, \"A\");\nconsole.log(d[\"C\"]);",
+     "expected": "2\n"
+    }
+   ]
+  },
+  {
+   "id": "fibonacci-memoization",
+   "title": "Fibonacci & Memoization",
+   "chapterId": "dynamic-programming",
+   "content": "## Dynamic Programming: Memoization\n\nDynamic programming (DP) solves problems by breaking them into overlapping subproblems and caching the results to avoid redundant computation.\n\n**Memoization** is the top-down approach: write the recursive solution, then add a cache.\n\n### The Fibonacci Problem\n\nThe naive recursive Fibonacci is exponential:\n\n```js\nfunction fib(n) {\n  if (n <= 1) return n;\n  return fib(n - 1) + fib(n - 2);  // O(2^n) calls!\n}\n```\n\nFor `fib(50)`, this makes over **20 trillion** function calls.\n\n### With Memoization\n\nCache the result of each `fib(n)` call so it is only computed once:\n\n```js\nfunction fib(n, memo = {}) {\n  if (n <= 1) return n;\n  if (memo[n] !== undefined) return memo[n];\n  memo[n] = fib(n - 1, memo) + fib(n - 2, memo);\n  return memo[n];\n}\n```\n\nNow `fib(50)` makes only **~100 calls**. Time complexity goes from O(2ⁿ) to **O(n)**.\n\n### The Pattern\n\nMemoization follows three steps:\n1. Identify the **base cases**.\n2. Check the **cache** before computing.\n3. **Store** the result before returning.\n\nThis pattern applies to many problems: coin change, longest common subsequence, edit distance, 0/1 knapsack, and more.\n\n### Your Task\n\nImplement `fib(n)` using memoization. `fib(0) = 0`, `fib(1) = 1`, `fib(n) = fib(n-1) + fib(n-2)`.",
+   "starterCode": "function fib(n, memo = {}) {\n\t// Base cases: fib(0) = 0, fib(1) = 1\n\t// Check cache before computing\n\t// Store result in cache before returning\n}\n\nconsole.log(fib(0));\nconsole.log(fib(1));\nconsole.log(fib(10));\nconsole.log(fib(50));\n",
+   "solution": "function fib(n, memo = {}) {\n\tif (n <= 1) return n;\n\tif (memo[n] !== undefined) return memo[n];\n\tmemo[n] = fib(n - 1, memo) + fib(n - 2, memo);\n\treturn memo[n];\n}\n\nconsole.log(fib(0));\nconsole.log(fib(1));\nconsole.log(fib(10));\nconsole.log(fib(50));\n",
+   "tests": [
+    {
+     "name": "fib(0)=0, fib(1)=1, fib(10)=55, fib(50)=12586269025",
+     "expected": "0\n1\n55\n12586269025\n"
+    },
+    {
+     "name": "fib(2) = 1",
+     "code": "{{FUNC}}\nconsole.log(fib(2));",
+     "expected": "1\n"
+    },
+    {
+     "name": "fib(7) = 13",
+     "code": "{{FUNC}}\nconsole.log(fib(7));",
+     "expected": "13\n"
+    },
+    {
+     "name": "fib(20) = 6765",
+     "code": "{{FUNC}}\nconsole.log(fib(20));",
+     "expected": "6765\n"
+    }
+   ]
+  },
+  {
+   "id": "lcs",
+   "title": "Longest Common Subsequence",
+   "chapterId": "dynamic-programming",
+   "content": "## Longest Common Subsequence\n\nThe **Longest Common Subsequence (LCS)** problem: given two strings, find the length of the longest subsequence that appears in both.\n\nA **subsequence** is a sequence derived by deleting some (or no) characters without changing the order. `\"ACE\"` is a subsequence of `\"ABCDE\"`.\n\n### Example\n\n```\na = \"ABCBDAB\"\nb = \"BDCABA\"\nLCS = \"BCAB\" or \"BDAB\" → length 4\n```\n\n### The Recurrence\n\nLet `dp[i][j]` = length of LCS of `a[0..i-1]` and `b[0..j-1]`.\n\n- If `a[i-1] === b[j-1]`: `dp[i][j] = dp[i-1][j-1] + 1`\n- Otherwise: `dp[i][j] = Math.max(dp[i-1][j], dp[i][j-1])`\n\nBase case: `dp[i][0] = dp[0][j] = 0`\n\n```js\nfunction lcs(a, b) {\n  const m = a.length, n = b.length;\n  const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));\n  for (let i = 1; i <= m; i++) {\n    for (let j = 1; j <= n; j++) {\n      if (a[i - 1] === b[j - 1]) dp[i][j] = dp[i - 1][j - 1] + 1;\n      else dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);\n    }\n  }\n  return dp[m][n];\n}\n```\n\n### Complexity\n\n- Time: **O(m × n)** — fill every cell of the DP table once.\n- Space: **O(m × n)** — can be optimized to O(n) using two rows.\n\n### Real-World Uses\n\n- **diff tools** (`git diff`, `diff`) find the LCS to determine minimal changes between files.\n- **Bioinformatics** — comparing DNA sequences.\n- **Spell checkers** — edit distance (similar algorithm).\n\n### Your Task\n\nImplement `lcs(a, b)` that returns the **length** of the longest common subsequence of strings `a` and `b`.",
+   "starterCode": "function lcs(a, b) {\n\t// Create a (m+1) × (n+1) DP table filled with 0\n\t// Fill the table using the recurrence:\n\t//   if characters match: dp[i][j] = dp[i-1][j-1] + 1\n\t//   otherwise: dp[i][j] = max(dp[i-1][j], dp[i][j-1])\n\t// Return dp[m][n]\n}\n\nconsole.log(lcs(\"ABCBDAB\", \"BDCABA\"));\nconsole.log(lcs(\"AGGTAB\", \"GXTXAYB\"));\nconsole.log(lcs(\"\", \"ABC\"));\n",
+   "solution": "function lcs(a, b) {\n\tconst m = a.length, n = b.length;\n\tconst dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));\n\tfor (let i = 1; i <= m; i++) {\n\t\tfor (let j = 1; j <= n; j++) {\n\t\t\tif (a[i - 1] === b[j - 1]) dp[i][j] = dp[i - 1][j - 1] + 1;\n\t\t\telse dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);\n\t\t}\n\t}\n\treturn dp[m][n];\n}\n\nconsole.log(lcs(\"ABCBDAB\", \"BDCABA\"));\nconsole.log(lcs(\"AGGTAB\", \"GXTXAYB\"));\nconsole.log(lcs(\"\", \"ABC\"));\n",
+   "tests": [
+    {
+     "name": "LCS of ABCBDAB/BDCABA=4, AGGTAB/GXTXAYB=4, empty string=0",
+     "expected": "4\n4\n0\n"
+    },
+    {
+     "name": "identical strings",
+     "code": "{{FUNC}}\nconsole.log(lcs(\"ABC\", \"ABC\"));",
+     "expected": "3\n"
+    },
+    {
+     "name": "no common characters",
+     "code": "{{FUNC}}\nconsole.log(lcs(\"ABC\", \"XYZ\"));",
+     "expected": "0\n"
+    },
+    {
+     "name": "one character match",
+     "code": "{{FUNC}}\nconsole.log(lcs(\"A\", \"A\"));",
+     "expected": "1\n"
+    }
+   ]
+  },
+  {
+   "id": "hash-table",
+   "title": "Hash Table",
+   "chapterId": "data-structures",
+   "content": "## Hash Table\n\nA Hash Table (or hash map) stores **key-value pairs** and provides near-**O(1)** average time for get, set, and delete operations.\n\n### How It Works\n\n1. A **hash function** converts a key into an integer index.\n2. The value is stored in a **bucket** at that index.\n3. When two keys hash to the same index, a **collision** occurs.\n\n### Collision Handling: Chaining\n\nThe simplest strategy is **separate chaining** — each bucket holds a linked list (or array) of entries that hashed to that index.\n\n```\nbuckets[0] → []\nbuckets[1] → [[\"name\", \"Alice\"], [\"age\", 30]]\nbuckets[2] → [[\"city\", \"Paris\"]]\n...\n```\n\n### Hash Function\n\nA simple string hash function sums character codes and takes the modulus of the bucket count:\n\n```js\nhash(key) {\n  let h = 0;\n  for (const ch of String(key)) h = (h + ch.charCodeAt(0)) % this.size;\n  return h;\n}\n```\n\n### Operations\n\n```js\nclass HashTable {\n  constructor(size = 53) {\n    this.size = size;\n    this.buckets = new Array(size).fill(null).map(() => []);\n  }\n\n  hash(key) {\n    let h = 0;\n    for (const ch of String(key)) h = (h + ch.charCodeAt(0)) % this.size;\n    return h;\n  }\n\n  set(key, value) {\n    const idx = this.hash(key);\n    const bucket = this.buckets[idx];\n    const entry = bucket.find(e => e[0] === key);\n    if (entry) { entry[1] = value; }\n    else { bucket.push([key, value]); }\n  }\n\n  get(key) {\n    const idx = this.hash(key);\n    const entry = this.buckets[idx].find(e => e[0] === key);\n    return entry ? entry[1] : undefined;\n  }\n\n  delete(key) {\n    const idx = this.hash(key);\n    const bucket = this.buckets[idx];\n    const i = bucket.findIndex(e => e[0] === key);\n    if (i !== -1) bucket.splice(i, 1);\n  }\n}\n```\n\n### Complexity\n\n| Operation | Average | Worst (all collisions) |\n|-----------|---------|------------------------|\n| set       | O(1)    | O(n)                   |\n| get       | O(1)    | O(n)                   |\n| delete    | O(1)    | O(n)                   |\n\n### Your Task\n\nImplement a `HashTable` class with `hash`, `set`, `get`, and `delete` methods using separate chaining.",
+   "starterCode": "class HashTable {\n\tconstructor(size = 53) {\n\t\tthis.size = size;\n\t\tthis.buckets = new Array(size).fill(null).map(() => []);\n\t}\n\n\thash(key) {\n\t\t// Convert key to bucket index\n\t}\n\n\tset(key, value) {\n\t\t// Insert or update key-value pair\n\t}\n\n\tget(key) {\n\t\t// Return value for key, or undefined\n\t}\n\n\tdelete(key) {\n\t\t// Remove key-value pair\n\t}\n}\n\nconst ht = new HashTable();\nht.set(\"name\", \"Alice\");\nht.set(\"age\", 30);\nconsole.log(ht.get(\"name\"));\nconsole.log(ht.get(\"age\"));\nht.set(\"name\", \"Bob\");\nconsole.log(ht.get(\"name\"));\nht.delete(\"age\");\nconsole.log(ht.get(\"age\"));\n",
+   "solution": "class HashTable {\n\tconstructor(size = 53) {\n\t\tthis.size = size;\n\t\tthis.buckets = new Array(size).fill(null).map(() => []);\n\t}\n\n\thash(key) {\n\t\tlet h = 0;\n\t\tfor (const ch of String(key)) h = (h + ch.charCodeAt(0)) % this.size;\n\t\treturn h;\n\t}\n\n\tset(key, value) {\n\t\tconst idx = this.hash(key);\n\t\tconst bucket = this.buckets[idx];\n\t\tconst entry = bucket.find(e => e[0] === key);\n\t\tif (entry) { entry[1] = value; }\n\t\telse { bucket.push([key, value]); }\n\t}\n\n\tget(key) {\n\t\tconst idx = this.hash(key);\n\t\tconst entry = this.buckets[idx].find(e => e[0] === key);\n\t\treturn entry ? entry[1] : undefined;\n\t}\n\n\tdelete(key) {\n\t\tconst idx = this.hash(key);\n\t\tconst bucket = this.buckets[idx];\n\t\tconst i = bucket.findIndex(e => e[0] === key);\n\t\tif (i !== -1) bucket.splice(i, 1);\n\t}\n}\n\nconst ht = new HashTable();\nht.set(\"name\", \"Alice\");\nht.set(\"age\", 30);\nconsole.log(ht.get(\"name\"));\nconsole.log(ht.get(\"age\"));\nht.set(\"name\", \"Bob\");\nconsole.log(ht.get(\"name\"));\nht.delete(\"age\");\nconsole.log(ht.get(\"age\"));\n",
+   "tests": [
+    {
+     "name": "set, get, update, and delete",
+     "expected": "Alice\n30\nBob\nundefined\n"
+    },
+    {
+     "name": "get missing key returns undefined",
+     "code": "{{FUNC}}\nconst ht = new HashTable();\nconsole.log(ht.get(\"missing\"));",
+     "expected": "undefined\n"
+    },
+    {
+     "name": "handles multiple keys",
+     "code": "{{FUNC}}\nconst ht = new HashTable();\nht.set(\"a\", 1);\nht.set(\"b\", 2);\nht.set(\"c\", 3);\nconsole.log(ht.get(\"a\"));\nconsole.log(ht.get(\"b\"));\nconsole.log(ht.get(\"c\"));",
+     "expected": "1\n2\n3\n"
+    },
+    {
+     "name": "delete only removes target key",
+     "code": "{{FUNC}}\nconst ht = new HashTable();\nht.set(\"x\", 10);\nht.set(\"y\", 20);\nht.delete(\"x\");\nconsole.log(ht.get(\"x\"));\nconsole.log(ht.get(\"y\"));",
+     "expected": "undefined\n20\n"
+    }
+   ]
+  },
+  {
+   "id": "heap",
+   "title": "Min Heap",
+   "chapterId": "data-structures",
+   "content": "## Min Heap\n\nA **Min Heap** is a complete binary tree where every parent node is smaller than or equal to its children. The smallest element is always at the root.\n\n### Array Representation\n\nA binary heap is stored as a flat array. For a node at index `i`:\n- **Left child**: `2 * i + 1`\n- **Right child**: `2 * i + 2`\n- **Parent**: `Math.floor((i - 1) / 2)`\n\n```\n        1\n       / \\\n      3    5\n     / \\\n    7    9\n\nArray: [1, 3, 5, 7, 9]\n```\n\n### Insert (Bubble Up)\n\n1. Push the new value to the end of the array.\n2. Compare it with its parent — if smaller, swap them.\n3. Repeat until the heap property is restored.\n\n```js\ninsert(val) {\n  this.data.push(val);\n  let i = this.data.length - 1;\n  while (i > 0) {\n    const parent = Math.floor((i - 1) / 2);\n    if (this.data[i] >= this.data[parent]) break;\n    [this.data[i], this.data[parent]] = [this.data[parent], this.data[i]];\n    i = parent;\n  }\n}\n```\n\n### Extract Min (Bubble Down)\n\n1. Save the root (minimum).\n2. Move the last element to the root.\n3. Compare with children — swap with the smaller child if needed.\n4. Repeat until the heap property is restored.\n\n```js\nextractMin() {\n  if (this.data.length === 0) return undefined;\n  const min = this.data[0];\n  const last = this.data.pop();\n  if (this.data.length > 0) {\n    this.data[0] = last;\n    // bubble down from index 0\n  }\n  return min;\n}\n```\n\n### Complexity\n\n| Operation   | Time     |\n|-------------|----------|\n| insert      | O(log n) |\n| extractMin  | O(log n) |\n| peek (min)  | O(1)     |\n\n### Your Task\n\nImplement a `MinHeap` class with `insert`, `extractMin`, and `peek` methods.",
+   "starterCode": "class MinHeap {\n\tconstructor() {\n\t\tthis.data = [];\n\t}\n\n\tinsert(val) {\n\t\t// Add value and bubble up\n\t}\n\n\textractMin() {\n\t\t// Remove and return the minimum value\n\t}\n\n\tpeek() {\n\t\t// Return the minimum without removing\n\t}\n\n\tsize() {\n\t\treturn this.data.length;\n\t}\n}\n\nconst heap = new MinHeap();\nheap.insert(5);\nheap.insert(3);\nheap.insert(8);\nheap.insert(1);\nconsole.log(heap.peek());\nconsole.log(heap.extractMin());\nconsole.log(heap.extractMin());\nconsole.log(heap.extractMin());\nconsole.log(heap.extractMin());\n",
+   "solution": "class MinHeap {\n\tconstructor() {\n\t\tthis.data = [];\n\t}\n\n\tinsert(val) {\n\t\tthis.data.push(val);\n\t\tlet i = this.data.length - 1;\n\t\twhile (i > 0) {\n\t\t\tconst parent = Math.floor((i - 1) / 2);\n\t\t\tif (this.data[i] >= this.data[parent]) break;\n\t\t\t[this.data[i], this.data[parent]] = [this.data[parent], this.data[i]];\n\t\t\ti = parent;\n\t\t}\n\t}\n\n\textractMin() {\n\t\tif (this.data.length === 0) return undefined;\n\t\tconst min = this.data[0];\n\t\tconst last = this.data.pop();\n\t\tif (this.data.length > 0) {\n\t\t\tthis.data[0] = last;\n\t\t\tlet i = 0;\n\t\t\twhile (true) {\n\t\t\t\tlet smallest = i;\n\t\t\t\tconst left = 2 * i + 1;\n\t\t\t\tconst right = 2 * i + 2;\n\t\t\t\tif (left < this.data.length && this.data[left] < this.data[smallest]) smallest = left;\n\t\t\t\tif (right < this.data.length && this.data[right] < this.data[smallest]) smallest = right;\n\t\t\t\tif (smallest === i) break;\n\t\t\t\t[this.data[i], this.data[smallest]] = [this.data[smallest], this.data[i]];\n\t\t\t\ti = smallest;\n\t\t\t}\n\t\t}\n\t\treturn min;\n\t}\n\n\tpeek() {\n\t\treturn this.data[0];\n\t}\n\n\tsize() {\n\t\treturn this.data.length;\n\t}\n}\n\nconst heap = new MinHeap();\nheap.insert(5);\nheap.insert(3);\nheap.insert(8);\nheap.insert(1);\nconsole.log(heap.peek());\nconsole.log(heap.extractMin());\nconsole.log(heap.extractMin());\nconsole.log(heap.extractMin());\nconsole.log(heap.extractMin());\n",
+   "tests": [
+    {
+     "name": "peek and extractMin in sorted order",
+     "expected": "1\n1\n3\n5\n8\n"
+    },
+    {
+     "name": "extractMin on empty heap returns undefined",
+     "code": "{{FUNC}}\nconst heap = new MinHeap();\nconsole.log(heap.extractMin());",
+     "expected": "undefined\n"
+    },
+    {
+     "name": "insert maintains heap order",
+     "code": "{{FUNC}}\nconst heap = new MinHeap();\nheap.insert(10);\nheap.insert(4);\nheap.insert(15);\nheap.insert(1);\nheap.insert(7);\nconsole.log(heap.extractMin());\nconsole.log(heap.extractMin());\nconsole.log(heap.extractMin());\nconsole.log(heap.extractMin());\nconsole.log(heap.extractMin());",
+     "expected": "1\n4\n7\n10\n15\n"
+    },
+    {
+     "name": "size tracks correctly",
+     "code": "{{FUNC}}\nconst heap = new MinHeap();\nconsole.log(heap.size());\nheap.insert(5);\nheap.insert(3);\nconsole.log(heap.size());\nheap.extractMin();\nconsole.log(heap.size());",
+     "expected": "0\n2\n1\n"
+    }
+   ]
+  },
+  {
+   "id": "trie",
+   "title": "Trie",
+   "chapterId": "data-structures",
+   "content": "## Trie\n\nA **Trie** (prefix tree) is a tree-like data structure used for efficiently storing and searching strings. Each node represents a single character, and paths from root to marked nodes form complete words.\n\n### Node Structure\n\n```js\nclass TrieNode {\n  constructor() {\n    this.children = {};   // char → TrieNode\n    this.isEnd = false;   // marks end of a word\n  }\n}\n```\n\n### Insert\n\nWalk down the tree character by character, creating nodes as needed. Mark the last node as a word end.\n\n```js\ninsert(word) {\n  let node = this.root;\n  for (const ch of word) {\n    if (!node.children[ch]) node.children[ch] = new TrieNode();\n    node = node.children[ch];\n  }\n  node.isEnd = true;\n}\n```\n\n### Search\n\nWalk down the tree for each character. Return `true` only if every character exists **and** the final node is marked as a word end.\n\n### StartsWith (Prefix Search)\n\nSame as search, but you don't need `isEnd` to be true — just confirm every character in the prefix exists.\n\n### Complexity\n\n| Operation   | Time     |\n|-------------|----------|\n| insert      | O(m)     |\n| search      | O(m)     |\n| startsWith  | O(m)     |\n\nWhere `m` is the length of the word or prefix.\n\n### Real-World Uses\n\n- Autocomplete and search suggestions\n- Spell checkers\n- IP routing (longest prefix match)\n- Word games (Boggle, Scrabble)\n\n### Your Task\n\nImplement a `Trie` class with `insert`, `search`, and `startsWith` methods.",
+   "starterCode": "class TrieNode {\n\tconstructor() {\n\t\tthis.children = {};\n\t\tthis.isEnd = false;\n\t}\n}\n\nclass Trie {\n\tconstructor() {\n\t\tthis.root = new TrieNode();\n\t}\n\n\tinsert(word) {\n\t\t// Insert word into the trie\n\t}\n\n\tsearch(word) {\n\t\t// Return true if the word exists in the trie\n\t}\n\n\tstartsWith(prefix) {\n\t\t// Return true if any word starts with the given prefix\n\t}\n}\n\nconst trie = new Trie();\ntrie.insert(\"apple\");\ntrie.insert(\"app\");\nconsole.log(trie.search(\"apple\"));\nconsole.log(trie.search(\"app\"));\nconsole.log(trie.search(\"ap\"));\nconsole.log(trie.startsWith(\"ap\"));\n",
+   "solution": "class TrieNode {\n\tconstructor() {\n\t\tthis.children = {};\n\t\tthis.isEnd = false;\n\t}\n}\n\nclass Trie {\n\tconstructor() {\n\t\tthis.root = new TrieNode();\n\t}\n\n\tinsert(word) {\n\t\tlet node = this.root;\n\t\tfor (const ch of word) {\n\t\t\tif (!node.children[ch]) node.children[ch] = new TrieNode();\n\t\t\tnode = node.children[ch];\n\t\t}\n\t\tnode.isEnd = true;\n\t}\n\n\tsearch(word) {\n\t\tlet node = this.root;\n\t\tfor (const ch of word) {\n\t\t\tif (!node.children[ch]) return false;\n\t\t\tnode = node.children[ch];\n\t\t}\n\t\treturn node.isEnd;\n\t}\n\n\tstartsWith(prefix) {\n\t\tlet node = this.root;\n\t\tfor (const ch of prefix) {\n\t\t\tif (!node.children[ch]) return false;\n\t\t\tnode = node.children[ch];\n\t\t}\n\t\treturn true;\n\t}\n}\n\nconst trie = new Trie();\ntrie.insert(\"apple\");\ntrie.insert(\"app\");\nconsole.log(trie.search(\"apple\"));\nconsole.log(trie.search(\"app\"));\nconsole.log(trie.search(\"ap\"));\nconsole.log(trie.startsWith(\"ap\"));\n",
+   "tests": [
+    {
+     "name": "search and startsWith basics",
+     "expected": "true\ntrue\nfalse\ntrue\n"
+    },
+    {
+     "name": "search for missing word",
+     "code": "{{FUNC}}\nconst trie = new Trie();\ntrie.insert(\"hello\");\nconsole.log(trie.search(\"hell\"));\nconsole.log(trie.search(\"hello\"));\nconsole.log(trie.search(\"helloo\"));",
+     "expected": "false\ntrue\nfalse\n"
+    },
+    {
+     "name": "startsWith with multiple words",
+     "code": "{{FUNC}}\nconst trie = new Trie();\ntrie.insert(\"car\");\ntrie.insert(\"card\");\ntrie.insert(\"care\");\ntrie.insert(\"bat\");\nconsole.log(trie.startsWith(\"car\"));\nconsole.log(trie.startsWith(\"ca\"));\nconsole.log(trie.startsWith(\"bat\"));\nconsole.log(trie.startsWith(\"bad\"));",
+     "expected": "true\ntrue\ntrue\nfalse\n"
+    },
+    {
+     "name": "empty trie returns false",
+     "code": "{{FUNC}}\nconst trie = new Trie();\nconsole.log(trie.search(\"any\"));\nconsole.log(trie.startsWith(\"a\"));",
+     "expected": "false\nfalse\n"
+    }
+   ]
+  },
+  {
+   "id": "union-find",
+   "title": "Union-Find",
+   "chapterId": "data-structures",
+   "content": "## Union-Find (Disjoint Set Union)\n\n**Union-Find** is a data structure that tracks elements partitioned into disjoint (non-overlapping) sets. It supports two primary operations efficiently:\n\n- **find(x)** — determine which set `x` belongs to (returns the root representative).\n- **union(x, y)** — merge the sets containing `x` and `y`.\n\n### Key Optimizations\n\n**Union by Rank**: Always attach the shorter tree under the root of the taller tree. This keeps trees shallow.\n\n**Path Compression**: During `find`, make every node on the path point directly to the root. This flattens the structure for future queries.\n\n```js\nfind(x) {\n  if (this.parent[x] !== x) {\n    this.parent[x] = this.find(this.parent[x]); // path compression\n  }\n  return this.parent[x];\n}\n\nunion(x, y) {\n  const rootX = this.find(x);\n  const rootY = this.find(y);\n  if (rootX === rootY) return;\n  // union by rank\n  if (this.rank[rootX] < this.rank[rootY]) this.parent[rootX] = rootY;\n  else if (this.rank[rootX] > this.rank[rootY]) this.parent[rootY] = rootX;\n  else { this.parent[rootY] = rootX; this.rank[rootX]++; }\n}\n```\n\n### Complexity\n\n| Operation | Time (amortized) |\n|-----------|-----------------|\n| find      | O(α(n)) ≈ O(1) |\n| union     | O(α(n)) ≈ O(1) |\n\nWhere α is the inverse Ackermann function — effectively constant for all practical inputs.\n\n### Real-World Uses\n\n- Network connectivity (are two computers connected?)\n- Kruskal's minimum spanning tree algorithm\n- Image processing (connected components)\n- Social network friend groups\n\n### Your Task\n\nImplement a `UnionFind` class with `find`, `union`, and `connected` methods using union by rank and path compression.",
+   "starterCode": "class UnionFind {\n\tconstructor(n) {\n\t\tthis.parent = Array.from({ length: n }, (_, i) => i);\n\t\tthis.rank = new Array(n).fill(0);\n\t}\n\n\tfind(x) {\n\t\t// Return root of x with path compression\n\t}\n\n\tunion(x, y) {\n\t\t// Merge sets of x and y using union by rank\n\t}\n\n\tconnected(x, y) {\n\t\t// Return true if x and y are in the same set\n\t}\n}\n\nconst uf = new UnionFind(5);\nuf.union(0, 1);\nuf.union(2, 3);\nconsole.log(uf.connected(0, 1));\nconsole.log(uf.connected(0, 2));\nuf.union(1, 3);\nconsole.log(uf.connected(0, 2));\n",
+   "solution": "class UnionFind {\n\tconstructor(n) {\n\t\tthis.parent = Array.from({ length: n }, (_, i) => i);\n\t\tthis.rank = new Array(n).fill(0);\n\t}\n\n\tfind(x) {\n\t\tif (this.parent[x] !== x) {\n\t\t\tthis.parent[x] = this.find(this.parent[x]);\n\t\t}\n\t\treturn this.parent[x];\n\t}\n\n\tunion(x, y) {\n\t\tconst rootX = this.find(x);\n\t\tconst rootY = this.find(y);\n\t\tif (rootX === rootY) return;\n\t\tif (this.rank[rootX] < this.rank[rootY]) this.parent[rootX] = rootY;\n\t\telse if (this.rank[rootX] > this.rank[rootY]) this.parent[rootY] = rootX;\n\t\telse { this.parent[rootY] = rootX; this.rank[rootX]++; }\n\t}\n\n\tconnected(x, y) {\n\t\treturn this.find(x) === this.find(y);\n\t}\n}\n\nconst uf = new UnionFind(5);\nuf.union(0, 1);\nuf.union(2, 3);\nconsole.log(uf.connected(0, 1));\nconsole.log(uf.connected(0, 2));\nuf.union(1, 3);\nconsole.log(uf.connected(0, 2));\n",
+   "tests": [
+    {
+     "name": "union and connected basics",
+     "expected": "true\nfalse\ntrue\n"
+    },
+    {
+     "name": "initially all disconnected",
+     "code": "{{FUNC}}\nconst uf = new UnionFind(4);\nconsole.log(uf.connected(0, 1));\nconsole.log(uf.connected(1, 2));\nconsole.log(uf.connected(2, 3));",
+     "expected": "false\nfalse\nfalse\n"
+    },
+    {
+     "name": "transitive connectivity",
+     "code": "{{FUNC}}\nconst uf = new UnionFind(6);\nuf.union(0, 1);\nuf.union(1, 2);\nuf.union(3, 4);\nuf.union(4, 5);\nconsole.log(uf.connected(0, 2));\nconsole.log(uf.connected(3, 5));\nconsole.log(uf.connected(0, 5));\nuf.union(2, 3);\nconsole.log(uf.connected(0, 5));",
+     "expected": "true\ntrue\nfalse\ntrue\n"
+    },
+    {
+     "name": "self-connected",
+     "code": "{{FUNC}}\nconst uf = new UnionFind(3);\nconsole.log(uf.connected(0, 0));\nconsole.log(uf.connected(2, 2));",
+     "expected": "true\ntrue\n"
+    }
+   ]
+  },
+  {
+   "id": "topological-sort",
+   "title": "Topological Sort",
+   "chapterId": "graphs",
+   "content": "## Topological Sort\n\nA **topological sort** produces a linear ordering of vertices in a **directed acyclic graph (DAG)** such that for every edge `u → v`, vertex `u` comes before `v` in the ordering.\n\n### Use Case: Course Scheduling\n\nImagine courses with prerequisites:\n\n```\nMath → Physics → Quantum\nMath → Statistics\nStatistics → ML\n```\n\nA topological sort gives a valid order to take all courses: e.g., `Math, Physics, Statistics, Quantum, ML`.\n\n### Kahn's Algorithm (BFS)\n\n1. Compute the **in-degree** (number of incoming edges) for every node.\n2. Add all nodes with in-degree 0 to a **queue**.\n3. While the queue is not empty:\n   - Dequeue a node, add it to the result.\n   - For each neighbor, decrement its in-degree.\n   - If a neighbor's in-degree reaches 0, enqueue it.\n4. If the result contains all nodes, the sort is valid. Otherwise the graph has a cycle.\n\n```js\nfunction topologicalSort(graph) {\n  const inDegree = {};\n  for (const node in graph) {\n    if (!(node in inDegree)) inDegree[node] = 0;\n    for (const neighbor of graph[node]) {\n      inDegree[neighbor] = (inDegree[neighbor] || 0) + 1;\n    }\n  }\n\n  const queue = [];\n  for (const node in inDegree) {\n    if (inDegree[node] === 0) queue.push(node);\n  }\n\n  const result = [];\n  while (queue.length > 0) {\n    const node = queue.shift();\n    result.push(node);\n    for (const neighbor of (graph[node] || [])) {\n      inDegree[neighbor]--;\n      if (inDegree[neighbor] === 0) queue.push(neighbor);\n    }\n  }\n  return result;\n}\n```\n\n### Complexity\n\n| Aspect | Value   |\n|--------|---------|\n| Time   | O(V + E) |\n| Space  | O(V)    |\n\n### Your Task\n\nImplement `topologicalSort(graph)` using Kahn's algorithm. The graph is an adjacency list (object mapping node → array of neighbors). Return an array of nodes in topological order.",
+   "starterCode": "function topologicalSort(graph) {\n\t// 1. Compute in-degrees\n\t// 2. Initialize queue with in-degree 0 nodes\n\t// 3. BFS: dequeue, add to result, decrement neighbors' in-degrees\n\t// 4. Return result\n}\n\nconst graph = {\n\t\"Math\": [\"Physics\", \"Statistics\"],\n\t\"Physics\": [\"Quantum\"],\n\t\"Statistics\": [\"ML\"],\n\t\"Quantum\": [],\n\t\"ML\": [],\n};\n\nconsole.log(topologicalSort(graph).join(\", \"));\n",
+   "solution": "function topologicalSort(graph) {\n\tconst inDegree = {};\n\tfor (const node in graph) {\n\t\tif (!(node in inDegree)) inDegree[node] = 0;\n\t\tfor (const neighbor of graph[node]) {\n\t\t\tinDegree[neighbor] = (inDegree[neighbor] || 0) + 1;\n\t\t}\n\t}\n\n\tconst queue = [];\n\tfor (const node in inDegree) {\n\t\tif (inDegree[node] === 0) queue.push(node);\n\t}\n\n\tconst result = [];\n\twhile (queue.length > 0) {\n\t\tconst node = queue.shift();\n\t\tresult.push(node);\n\t\tfor (const neighbor of (graph[node] || [])) {\n\t\t\tinDegree[neighbor]--;\n\t\t\tif (inDegree[neighbor] === 0) queue.push(neighbor);\n\t\t}\n\t}\n\treturn result;\n}\n\nconst graph = {\n\t\"Math\": [\"Physics\", \"Statistics\"],\n\t\"Physics\": [\"Quantum\"],\n\t\"Statistics\": [\"ML\"],\n\t\"Quantum\": [],\n\t\"ML\": [],\n};\n\nconsole.log(topologicalSort(graph).join(\", \"));\n",
+   "tests": [
+    {
+     "name": "course scheduling order",
+     "expected": "Math, Physics, Statistics, Quantum, ML\n"
+    },
+    {
+     "name": "linear dependency chain",
+     "code": "{{FUNC}}\nconst g = { \"A\": [\"B\"], \"B\": [\"C\"], \"C\": [\"D\"], \"D\": [] };\nconsole.log(topologicalSort(g).join(\", \"));",
+     "expected": "A, B, C, D\n"
+    },
+    {
+     "name": "multiple independent nodes",
+     "code": "{{FUNC}}\nconst g = { \"X\": [], \"Y\": [], \"Z\": [] };\nconsole.log(topologicalSort(g).join(\", \"));",
+     "expected": "X, Y, Z\n"
+    },
+    {
+     "name": "diamond dependency",
+     "code": "{{FUNC}}\nconst g = { \"A\": [\"B\", \"C\"], \"B\": [\"D\"], \"C\": [\"D\"], \"D\": [] };\nconst result = topologicalSort(g);\nconst idxA = result.indexOf(\"A\");\nconst idxB = result.indexOf(\"B\");\nconst idxC = result.indexOf(\"C\");\nconst idxD = result.indexOf(\"D\");\nconsole.log(idxA < idxB && idxA < idxC && idxB < idxD && idxC < idxD);\nconsole.log(result.length);",
+     "expected": "true\n4\n"
+    }
+   ]
+  }
+ ]
+}

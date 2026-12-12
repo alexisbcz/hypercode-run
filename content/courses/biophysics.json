@@ -1,0 +1,487 @@
+{
+ "id": "biophysics",
+ "title": "Biophysics in Python",
+ "description": "Biophysics in PythonLearn biophysics by implementing the equations that govern living systems in Python. Compute diffusion coefficients, Nernst potentials, Michaelis-Menten kinetics, FRET efficiency, DNA elasticity, cooperative binding, osmotic pressure, Beer-Lambert absorption, sedimentation coefficients, action potentials, and single-molecule forces from scratch.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><path d=\"M10 3 Q20 9 10 15 Q20 21 10 27\"></path><path d=\"M22 3 Q12 9 22 15 Q12 21 22 27\"></path><line x1=\"10\" y1=\"7\" x2=\"22\" y2=\"7\" stroke-width=\"1.2\" opacity=\"0.6\"></line><line x1=\"10\" y1=\"13\" x2=\"22\" y2=\"13\" stroke-width=\"1.2\" opacity=\"0.6\"></line><line x1=\"10\" y1=\"19\" x2=\"22\" y2=\"19\" stroke-width=\"1.2\" opacity=\"0.6\"></line><line x1=\"10\" y1=\"25\" x2=\"22\" y2=\"25\" stroke-width=\"1.2\" opacity=\"0.6\"></line></svg>",
+ "language": "python",
+ "runtimeLabel": "Python runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "molecular",
+   "title": "Molecular Biophysics"
+  },
+  {
+   "id": "cell-kinetics",
+   "title": "Cell & Enzyme Kinetics"
+  },
+  {
+   "id": "biophysics-methods",
+   "title": "Biophysical Methods"
+  },
+  {
+   "id": "neural",
+   "title": "Neural Biophysics"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why Biophysics?\n\nLife is physics. Every process in a living cell — from proteins folding in milliseconds to ions crossing membranes in microseconds — obeys the same laws of thermodynamics, mechanics, and electromagnetism that govern inanimate matter. Biophysics is the discipline that applies the quantitative tools of physics to understand how life works at the molecular and cellular level.\n\nThis course implements the core equations of biophysics in pure Python. No libraries — just the mathematics of living systems expressed as functions. Each lesson introduces one concept, explains the physics, and asks you to write the formula as code.\n\nYou will implement:\n\n- **Diffusion & Brownian motion** — the Stokes-Einstein relation and mean squared displacement\n- **Nernst equation** — electrochemical equilibrium and the Goldman equation for membrane potential\n- **Michaelis-Menten kinetics** — enzyme reaction rates, turnover numbers, and competitive inhibition\n- **FRET** — Förster resonance energy transfer efficiency and the R⁶ distance dependence\n- **Worm-like chain** — the Marko-Siggia force-extension model for DNA elasticity\n- **Hill equation** — cooperative binding, hemoglobin oxygen saturation, and the Hill coefficient\n- **Osmotic pressure** — van't Hoff equation and osmolarity calculations\n- **Beer-Lambert law** — optical absorbance, transmittance, and concentration measurement\n- **Sedimentation** — Svedberg coefficients and ultracentrifugation pelleting times\n- **Cable equation** — neuronal space constant, time constant, and signal propagation\n- **Radiation biology** — absorbed dose, equivalent dose, and the linear-quadratic survival model\n- **Patch clamp** — single-channel currents, Boltzmann open probability, and whole-cell current\n- **Membrane elasticity** — bending modulus, sphere bending energy, and lytic tension\n- **Protein folding** — two-state thermodynamics, melting temperature, and denaturant titration\n- **Force spectroscopy** — Bell-Evans rupture forces, optical trap fluctuations, and Stokes drag"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## What's Next\n\nYou have implemented the foundational equations of biophysics. Here are natural next steps:\n\n- **Biochemistry** — The chemical reactions of life: metabolic pathways, enzyme mechanisms, and signal transduction cascades.\n- **Genomics** — DNA sequencing, sequence alignment, and statistical models of mutation and evolution.\n- **Condensed Matter Physics** — The physics of lipid bilayers, polymer physics of DNA, and glass transitions in cells borrow heavily from soft condensed matter.\n- **Neuroscience** — The Hodgkin-Huxley model, synaptic integration, and neural coding extend the cable equation into full action potential dynamics.\n\n## Resources\n\n- **Biological Physics** by Nelson — The best undergraduate biophysics text. Covers every topic in this course with beautiful physical intuition.\n- **Physical Biology of the Cell** by Phillips, Kondev & Theriot — Comprehensive, quantitative, and modern. The standard graduate reference.\n- **Mechanics of Motor Proteins and the Cytoskeleton** by Howard — Essential for molecular motors and cytoskeletal mechanics.\n- **Ion Channels of Excitable Membranes** by Hille — The definitive reference for membrane biophysics and electrophysiology."
+ },
+ "lessons": [
+  {
+   "id": "diffusion",
+   "title": "Diffusion & Brownian Motion",
+   "chapterId": "molecular",
+   "content": "# Diffusion & Brownian Motion\n\n## Brownian Motion\n\nBrownian motion describes the random thermal motion of particles suspended in a fluid. In 1905, Einstein derived the relationship between this random motion and the diffusion coefficient.\n\n## Stokes-Einstein Relation\n\nFor a spherical particle of radius **r** in a fluid of viscosity **η** at temperature **T**:\n\n$$D = \\frac{k_B T}{6\\pi\\eta r}$$\n\n- **k_B** = 1.381 × 10⁻²³ J/K (Boltzmann constant)\n- **T** = temperature in Kelvin\n- **η** = dynamic viscosity in Pa·s (water ≈ 1 × 10⁻³ Pa·s at 20°C)\n- **r** = hydrodynamic radius in meters\n\n## Mean Squared Displacement (MSD)\n\nThe MSD grows linearly with time, a hallmark of diffusion:\n\n$$\\text{MSD} = 2d \\cdot D \\cdot t$$\n\nwhere **d** is the number of spatial dimensions (d=1 for 1D, d=3 for 3D). The root mean square displacement is:\n\n$$r_{\\text{rms}} = \\sqrt{\\text{MSD}}$$\n\n## Time to Diffuse a Distance\n\nRearranging MSD, the characteristic time to diffuse a distance **L** is:\n\n$$t = \\frac{L^2}{2d \\cdot D}$$\n\nThis scales as L², meaning diffusion becomes extremely slow over long distances — a 10× larger cell takes 100× longer to transport molecules by diffusion alone.\n\n## Biological Examples\n\n| Molecule | Radius | D in water (25°C) |\n|----------|--------|-------------------|\n| Small protein (~1 nm) | 1 nm | ~2.2 × 10⁻¹⁰ m²/s |\n| Lipid vesicle (50 nm) | 50 nm | ~4.4 × 10⁻¹² m²/s |\n| Bacterium (~1 μm) | 500 nm | ~4.4 × 10⁻¹³ m²/s |\n\n## Your Task\n\nImplement three functions:\n\n1. **`diffusion_coefficient_m2_s(T_K, eta_Pa_s, r_m)`** — Stokes-Einstein diffusion coefficient in m²/s\n2. **`msd_m2(D_m2_s, t_s, d=3)`** — Mean squared displacement in m² (default 3D)\n3. **`diffusion_time_s(L_m, D_m2_s, d=3)`** — Time to diffuse distance L in seconds (default 3D)\n",
+   "starterCode": "import math\n\ndef diffusion_coefficient_m2_s(T_K, eta_Pa_s, r_m):\n    # Stokes-Einstein: D = k_B * T / (6 * pi * eta * r)\n    # k_B = 1.381e-23 J/K\n    pass\n\ndef msd_m2(D_m2_s, t_s, d=3):\n    # MSD = 2 * d * D * t\n    pass\n\ndef diffusion_time_s(L_m, D_m2_s, d=3):\n    # t = L^2 / (2 * d * D)\n    pass\n",
+   "solution": "import math\n\ndef diffusion_coefficient_m2_s(T_K, eta_Pa_s, r_m):\n    k_B = 1.381e-23\n    return k_B * T_K / (6 * math.pi * eta_Pa_s * r_m)\n\ndef msd_m2(D_m2_s, t_s, d=3):\n    return 2 * d * D_m2_s * t_s\n\ndef diffusion_time_s(L_m, D_m2_s, d=3):\n    return L_m**2 / (2 * d * D_m2_s)\n",
+   "tests": [
+    {
+     "name": "Diffusion coefficient of a 1 nm protein in water at 25°C",
+     "expected": "2.1833e-10\n",
+     "code": "{{FUNC}}\nprint(f\"{diffusion_coefficient_m2_s(298, 1e-3, 1e-9):.4e}\")"
+    },
+    {
+     "name": "Diffusion coefficient of a 50 nm vesicle in water at 25°C",
+     "expected": "4.3666e-12\n",
+     "code": "{{FUNC}}\nprint(f\"{diffusion_coefficient_m2_s(298, 1e-3, 5e-8):.4e}\")"
+    },
+    {
+     "name": "MSD for 1 nm protein (D=2.19e-10) after 1 ms in 3D",
+     "expected": "1.3140e-12\n",
+     "code": "{{FUNC}}\nprint(f\"{msd_m2(2.19e-10, 1e-3):.4e}\")"
+    },
+    {
+     "name": "Time to diffuse 1 μm with D=2.19e-10 in 3D",
+     "expected": "7.6104e-04\n",
+     "code": "{{FUNC}}\nprint(f\"{diffusion_time_s(1e-6, 2.19e-10):.4e}\")"
+    }
+   ]
+  },
+  {
+   "id": "nernst-equation",
+   "title": "Nernst Equation",
+   "chapterId": "molecular",
+   "content": "# Nernst Equation\n\n## Electrochemical Equilibrium\n\nBiological membranes maintain ion concentration gradients that drive electrical signaling. The **Nernst equation** gives the equilibrium membrane potential for a single ion species.\n\n## The Nernst Equation\n\n$$E = \\frac{RT}{zF} \\ln\\left(\\frac{[\\text{ion}]_{\\text{out}}}{[\\text{ion}]_{\\text{in}}}\\right)$$\n\n- **R** = 8.314 J/mol·K (gas constant)\n- **T** = temperature in Kelvin (body temperature ≈ 310 K)\n- **z** = ion valence (e.g., +1 for K⁺, +2 for Ca²⁺, −1 for Cl⁻)\n- **F** = 96485 C/mol (Faraday constant)\n\nAt 37°C: RT/F ≈ 26.7 mV\n\n## Typical Ion Concentrations (mammalian neuron)\n\n| Ion | [out] mM | [in] mM | E_Nernst |\n|-----|----------|---------|----------|\n| K⁺  | 5        | 140     | −89 mV   |\n| Na⁺ | 145      | 12      | +67 mV   |\n| Cl⁻ | 120      | 4       | −91 mV   |\n\n## Goldman-Hodgkin-Katz Equation\n\nThe resting membrane potential depends on the **permeability** of each ion. The Goldman equation accounts for K⁺, Na⁺, and Cl⁻:\n\n$$V_m = \\frac{RT}{F} \\ln\\left(\\frac{P_K[K^+]_o + P_{Na}[Na^+]_o + P_{Cl}[Cl^-]_i}{P_K[K^+]_i + P_{Na}[Na^+]_i + P_{Cl}[Cl^-]_o}\\right)$$\n\nTypical permeability ratios at rest: **P_K : P_Na : P_Cl = 1 : 0.04 : 0.45**\n\nNote that Cl⁻ appears **flipped** (intracellular on top for Cl⁻) because it carries negative charge.\n\n## Your Task\n\nImplement three functions:\n\n1. **`nernst_potential_V(z, c_out, c_in, T_K=310)`** — Nernst potential in Volts\n2. **`nernst_potential_mV(z, c_out, c_in, T_K=310)`** — Nernst potential in millivolts\n3. **`goldman_potential_mV(K_o, K_i, Na_o, Na_i, Cl_o, Cl_i, P_K=1, P_Na=0.04, P_Cl=0.45, T_K=310)`** — Goldman membrane potential in mV\n",
+   "starterCode": "import math\n\ndef nernst_potential_V(z, c_out, c_in, T_K=310):\n    # E = (R * T) / (z * F) * ln(c_out / c_in)\n    # R = 8.314, F = 96485\n    pass\n\ndef nernst_potential_mV(z, c_out, c_in, T_K=310):\n    # Convert V to mV\n    pass\n\ndef goldman_potential_mV(K_o, K_i, Na_o, Na_i, Cl_o, Cl_i,\n                         P_K=1, P_Na=0.04, P_Cl=0.45, T_K=310):\n    # Vm = (RT/F) * ln((P_K*K_o + P_Na*Na_o + P_Cl*Cl_i) /\n    #                  (P_K*K_i + P_Na*Na_i + P_Cl*Cl_o)) * 1000\n    pass\n",
+   "solution": "import math\n\ndef nernst_potential_V(z, c_out, c_in, T_K=310):\n    R = 8.314\n    F = 96485\n    return (R * T_K) / (z * F) * math.log(c_out / c_in)\n\ndef nernst_potential_mV(z, c_out, c_in, T_K=310):\n    R = 8.314\n    F = 96485\n    return (R * T_K) / (z * F) * math.log(c_out / c_in) * 1000\n\ndef goldman_potential_mV(K_o, K_i, Na_o, Na_i, Cl_o, Cl_i,\n                         P_K=1, P_Na=0.04, P_Cl=0.45, T_K=310):\n    R = 8.314\n    F = 96485\n    num = P_K * K_o + P_Na * Na_o + P_Cl * Cl_i\n    den = P_K * K_i + P_Na * Na_i + P_Cl * Cl_o\n    return (R * T_K / F) * math.log(num / den) * 1000\n",
+   "tests": [
+    {
+     "name": "K+ Nernst potential ([K+]_out=5 mM, [K+]_in=140 mM)",
+     "expected": "-89.01\n",
+     "code": "{{FUNC}}\nprint(f\"{nernst_potential_mV(1, 5, 140):.2f}\")"
+    },
+    {
+     "name": "Na+ Nernst potential ([Na+]_out=145 mM, [Na+]_in=12 mM)",
+     "expected": "66.56\n",
+     "code": "{{FUNC}}\nprint(f\"{nernst_potential_mV(1, 145, 12):.2f}\")"
+    },
+    {
+     "name": "Cl- Nernst potential ([Cl-]_out=120 mM, [Cl-]_in=4 mM)",
+     "expected": "-90.85\n",
+     "code": "{{FUNC}}\nprint(f\"{nernst_potential_mV(-1, 120, 4):.2f}\")"
+    },
+    {
+     "name": "Goldman resting membrane potential (typical neuron)",
+     "expected": "-73.10\n",
+     "code": "{{FUNC}}\nprint(f\"{goldman_potential_mV(5, 140, 145, 12, 120, 4):.2f}\")"
+    }
+   ]
+  },
+  {
+   "id": "michaelis-menten",
+   "title": "Michaelis-Menten Kinetics",
+   "chapterId": "cell-kinetics",
+   "content": "# Michaelis-Menten Kinetics\n\n## Enzyme Catalysis\n\nEnzymes are biological catalysts that accelerate reactions by binding substrates and lowering the activation energy. The **Michaelis-Menten model** describes the steady-state kinetics of a single-substrate enzyme reaction:\n\n$$E + S \\rightleftharpoons ES \\rightarrow E + P$$\n\n## The Michaelis-Menten Equation\n\n$$v = \\frac{V_{\\max} [S]}{K_m + [S]}$$\n\n- **v** = reaction velocity (e.g., mM/s)\n- **V_max** = maximum velocity (when enzyme is saturated)\n- **[S]** = substrate concentration\n- **K_m** = Michaelis constant (substrate concentration at v = V_max/2)\n\n**Key insight:** When [S] = K_m, then v = V_max/2. A lower K_m means higher affinity for substrate.\n\n## Catalytic Parameters\n\n**Turnover number (k_cat):** reactions per enzyme per second\n$$k_{\\text{cat}} = \\frac{V_{\\max}}{[E]_{\\text{total}}}$$\n\n**Catalytic efficiency:** how well the enzyme works at low [S]\n$$\\frac{k_{\\text{cat}}}{K_m} \\quad (\\text{units: M}^{-1}\\text{s}^{-1})$$\n\nDiffusion-limited enzymes approach ~10⁹ M⁻¹s⁻¹ (the \"catalytic perfection\" limit).\n\n## Lineweaver-Burk Plot\n\nThe double-reciprocal form linearizes the data:\n\n$$\\frac{1}{v} = \\frac{K_m}{V_{\\max}} \\cdot \\frac{1}{[S]} + \\frac{1}{V_{\\max}}$$\n\nx-intercept = −1/K_m, y-intercept = 1/V_max, slope = K_m/V_max.\n\n## Competitive Inhibition\n\nA competitive inhibitor (I) competes with substrate for the active site, effectively raising the apparent K_m:\n\n$$v = \\frac{V_{\\max}[S]}{K_m\\left(1 + \\frac{[I]}{K_i}\\right) + [S]}$$\n\nV_max is unchanged; K_m_app = K_m(1 + [I]/K_i).\n\n## Your Task\n\nImplement three functions:\n\n1. **`mm_velocity(S_mM, V_max_mM_s, K_m_mM)`** — Michaelis-Menten reaction velocity\n2. **`catalytic_efficiency(k_cat_s, K_m_mM)`** — k_cat/K_m in M⁻¹s⁻¹ (convert K_m from mM to M)\n3. **`mm_competitive_inhibition(S_mM, V_max_mM_s, K_m_mM, I_mM, K_i_mM)`** — velocity with competitive inhibitor\n",
+   "starterCode": "def mm_velocity(S_mM, V_max_mM_s, K_m_mM):\n    # v = V_max * [S] / (K_m + [S])\n    pass\n\ndef catalytic_efficiency(k_cat_s, K_m_mM):\n    # k_cat / K_m, with K_m converted from mM to M\n    # Returns M^-1 s^-1\n    pass\n\ndef mm_competitive_inhibition(S_mM, V_max_mM_s, K_m_mM, I_mM, K_i_mM):\n    # K_m_app = K_m * (1 + I / K_i)\n    # v = V_max * S / (K_m_app + S)\n    pass\n",
+   "solution": "def mm_velocity(S_mM, V_max_mM_s, K_m_mM):\n    return V_max_mM_s * S_mM / (K_m_mM + S_mM)\n\ndef catalytic_efficiency(k_cat_s, K_m_mM):\n    K_m_M = K_m_mM * 1e-3\n    return k_cat_s / K_m_M\n\ndef mm_competitive_inhibition(S_mM, V_max_mM_s, K_m_mM, I_mM, K_i_mM):\n    K_m_app = K_m_mM * (1 + I_mM / K_i_mM)\n    return V_max_mM_s * S_mM / (K_m_app + S_mM)\n",
+   "tests": [
+    {
+     "name": "MM velocity at [S]=10 mM, V_max=100, K_m=5 mM",
+     "expected": "66.6667\n",
+     "code": "{{FUNC}}\nprint(f\"{mm_velocity(10, 100, 5):.4f}\")"
+    },
+    {
+     "name": "MM velocity at [S]=K_m (should be V_max/2 = 50)",
+     "expected": "50.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{mm_velocity(5, 100, 5):.4f}\")"
+    },
+    {
+     "name": "Catalytic efficiency: k_cat=1000/s, K_m=0.1 mM",
+     "expected": "1.0000e+07\n",
+     "code": "{{FUNC}}\nprint(f\"{catalytic_efficiency(1000, 0.1):.4e}\")"
+    },
+    {
+     "name": "Competitive inhibition: [I]=5 mM, K_i=5 mM (doubles K_m)",
+     "expected": "50.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{mm_competitive_inhibition(10, 100, 5, 5, 5):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "fret",
+   "title": "Förster Resonance Energy Transfer",
+   "chapterId": "molecular",
+   "content": "# Förster Resonance Energy Transfer (FRET)\n\n## What is FRET?\n\nFRET is a distance-dependent energy transfer between two fluorescent molecules — a **donor** and an **acceptor**. When they are close (1–10 nm), excited donor molecules transfer energy non-radiatively to the acceptor via dipole-dipole coupling.\n\nFRET is called a \"molecular ruler\" because the transfer efficiency depends sharply on the donor-acceptor distance.\n\n## Transfer Efficiency\n\n$$E = \\frac{1}{1 + \\left(\\frac{r}{R_0}\\right)^6}$$\n\n- **r** = donor-acceptor distance (nm)\n- **R_0** = Förster radius — the distance at which E = 0.5 (typically 2–10 nm)\n\nThe **sixth-power** dependence makes FRET highly sensitive to distance near R_0:\n\n| r / R_0 | E |\n|---------|---|\n| 0.5 | 0.98 |\n| 1.0 | 0.50 |\n| 1.5 | 0.09 |\n| 2.0 | 0.015 |\n\n## Distance from Efficiency\n\nRearranging the efficiency equation:\n\n$$r = R_0 \\left(\\frac{1}{E} - 1\\right)^{1/6}$$\n\n## FRET Rate\n\nThe rate of energy transfer from donor to acceptor is:\n\n$$k_T = \\frac{1}{\\tau_D} \\left(\\frac{R_0}{r}\\right)^6$$\n\nwhere **τ_D** is the donor fluorescence lifetime **without** acceptor (typically 1–10 ns). The FRET efficiency can also be expressed as:\n\n$$E = \\frac{k_T}{k_T + 1/\\tau_D}$$\n\n## Biological Applications\n\n- Protein conformational changes (intramolecular FRET)\n- Protein-protein interactions\n- DNA hybridization assays\n- Live-cell imaging of signaling events\n\n## Your Task\n\nImplement three functions:\n\n1. **`fret_efficiency(r_nm, R0_nm)`** — FRET transfer efficiency (0 to 1)\n2. **`fret_distance_nm(E, R0_nm)`** — donor-acceptor distance from measured efficiency\n3. **`fret_rate_s(r_nm, R0_nm, tau_D_s)`** — FRET rate constant in s⁻¹\n",
+   "starterCode": "def fret_efficiency(r_nm, R0_nm):\n    # E = 1 / (1 + (r / R0)^6)\n    pass\n\ndef fret_distance_nm(E, R0_nm):\n    # r = R0 * (1/E - 1)^(1/6)\n    pass\n\ndef fret_rate_s(r_nm, R0_nm, tau_D_s):\n    # k_T = (1 / tau_D) * (R0 / r)^6\n    pass\n",
+   "solution": "def fret_efficiency(r_nm, R0_nm):\n    return 1 / (1 + (r_nm / R0_nm)**6)\n\ndef fret_distance_nm(E, R0_nm):\n    return R0_nm * ((1 / E - 1) ** (1 / 6))\n\ndef fret_rate_s(r_nm, R0_nm, tau_D_s):\n    return (1 / tau_D_s) * (R0_nm / r_nm)**6\n",
+   "tests": [
+    {
+     "name": "FRET efficiency at r = R_0 (should be 0.5)",
+     "expected": "0.5000\n",
+     "code": "{{FUNC}}\nprint(f\"{fret_efficiency(5.0, 5.0):.4f}\")"
+    },
+    {
+     "name": "FRET efficiency at r = 3 nm, R_0 = 5 nm (high efficiency)",
+     "expected": "0.9554\n",
+     "code": "{{FUNC}}\nprint(f\"{fret_efficiency(3.0, 5.0):.4f}\")"
+    },
+    {
+     "name": "Distance from efficiency E=0.5, R_0=6 nm (should return R_0=6)",
+     "expected": "6.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{fret_distance_nm(0.5, 6.0):.4f}\")"
+    },
+    {
+     "name": "FRET rate at r=R_0=5 nm, tau_D=4 ns",
+     "expected": "2.5000e+08\n",
+     "code": "{{FUNC}}\nprint(f\"{fret_rate_s(5.0, 5.0, 4e-9):.4e}\")"
+    }
+   ]
+  },
+  {
+   "id": "wlc",
+   "title": "DNA Mechanics: Worm-Like Chain",
+   "chapterId": "molecular",
+   "content": "# DNA Mechanics: Worm-Like Chain\n\n## Semiflexible Polymers\n\nDNA is neither a rigid rod nor a freely flexible string — it is a **semiflexible polymer**. Its mechanical properties are captured by the **worm-like chain (WLC)** model, which characterizes flexibility through the **persistence length** L_p.\n\n## Persistence Length\n\nThe persistence length is the distance over which thermal fluctuations bend the polymer significantly:\n\n- **dsDNA:** L_p ≈ 50 nm (~150 bp)\n- **ssDNA:** L_p ≈ 1–3 nm\n- **Actin:** L_p ≈ 17 μm\n- **Microtubule:** L_p ≈ 5 mm\n\n## DNA Contour Length\n\nEach base pair contributes 0.34 nm to the contour length:\n\n$$L = N_{bp} \\times 0.34 \\text{ nm/bp}$$\n\nA 1 kbp DNA fragment has L = 340 nm, but fits in a cell because it is highly coiled.\n\n## End-to-End Distance (Gaussian Regime)\n\nFor polymers much longer than L_p (L >> L_p), the mean squared end-to-end distance is:\n\n$$\\langle r^2 \\rangle = 2 L_p L$$\n\n$$r_{\\text{rms}} = \\sqrt{2 L_p L}$$\n\nFor 1 kbp DNA: r_rms = √(2 × 50 × 340) ≈ 184 nm (much smaller than L = 340 nm).\n\n## Marko-Siggia Force-Extension\n\nWhen DNA is stretched by an external force F, the force-extension relationship is (Marko & Siggia, 1995):\n\n$$F = \\frac{k_B T}{L_p} \\left[ \\frac{1}{4\\left(1 - x/L\\right)^2} - \\frac{1}{4} + \\frac{x}{L} \\right]$$\n\n- **x** = end-to-end extension (0 ≤ x < L)\n- **L** = contour length\n- **L_p** = persistence length\n\nThis formula diverges as x → L (infinite force required for full extension) and reduces to Hookean behavior for small extensions.\n\n## Your Task\n\nImplement three functions:\n\n1. **`dna_contour_length_nm(N_bp)`** — contour length from number of base pairs\n2. **`end_to_end_rms_nm(L_nm, L_p_nm=50)`** — RMS end-to-end distance (Gaussian regime)\n3. **`wlc_force_pN(x_nm, L_nm, L_p_nm=50, T_K=310)`** — stretching force in picoNewtons\n\nFor `wlc_force_pN`: convert lengths to meters, compute force in Newtons, then return in pN (1 pN = 10⁻¹² N). Use k_B = 1.381 × 10⁻²³ J/K.\n",
+   "starterCode": "import math\n\ndef dna_contour_length_nm(N_bp):\n    # L = N_bp * 0.34 nm/bp\n    pass\n\ndef end_to_end_rms_nm(L_nm, L_p_nm=50):\n    # r_rms = sqrt(2 * L_p * L)\n    pass\n\ndef wlc_force_pN(x_nm, L_nm, L_p_nm=50, T_K=310):\n    # F = (k_B * T / L_p) * (1/(4*(1 - x/L)^2) - 1/4 + x/L)\n    # k_B = 1.381e-23, convert L_p to meters, return force in pN\n    pass\n",
+   "solution": "import math\n\ndef dna_contour_length_nm(N_bp):\n    return N_bp * 0.34\n\ndef end_to_end_rms_nm(L_nm, L_p_nm=50):\n    return math.sqrt(2 * L_p_nm * L_nm)\n\ndef wlc_force_pN(x_nm, L_nm, L_p_nm=50, T_K=310):\n    k_B = 1.381e-23\n    x_frac = x_nm / L_nm\n    F_N = (k_B * T_K / (L_p_nm * 1e-9)) * (1 / (4 * (1 - x_frac)**2) - 1/4 + x_frac)\n    return F_N / 1e-12\n",
+   "tests": [
+    {
+     "name": "Contour length of 1000 bp DNA",
+     "expected": "340.00\n",
+     "code": "{{FUNC}}\nprint(f\"{dna_contour_length_nm(1000):.2f}\")"
+    },
+    {
+     "name": "RMS end-to-end distance for 1 kbp DNA (L=340 nm, L_p=50 nm)",
+     "expected": "184.39\n",
+     "code": "{{FUNC}}\nprint(f\"{end_to_end_rms_nm(340):.2f}\")"
+    },
+    {
+     "name": "WLC force at x=200 nm extension (L=340 nm, L_p=50 nm)",
+     "expected": "0.1552\n",
+     "code": "{{FUNC}}\nprint(f\"{wlc_force_pN(200, 340):.4f}\")"
+    },
+    {
+     "name": "WLC force near full extension: x=300 nm out of L=340 nm",
+     "expected": "1.6007\n",
+     "code": "{{FUNC}}\nprint(f\"{wlc_force_pN(300, 340):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "hill-equation",
+   "title": "Hill Equation & Cooperative Binding",
+   "chapterId": "cell-kinetics",
+   "content": "# Hill Equation & Cooperative Binding\n\n## Cooperative Binding\n\nMany biological receptors and proteins do not bind ligands independently — binding at one site influences affinity at other sites. This is called **cooperative binding** and is described by the **Hill equation**.\n\n## Fractional Saturation\n\nThe fraction of binding sites occupied (θ) at ligand concentration [L]:\n\n$$\\theta = \\frac{[L]^n}{K_d^n + [L]^n}$$\n\nWhere:\n- **[L]** — free ligand concentration\n- **K_d** — dissociation constant (= EC50, the concentration at half-maximal binding)\n- **n** — Hill coefficient\n\n### Hill Coefficient Interpretation\n\n| n | Cooperativity |\n|---|---------------|\n| n = 1 | No cooperativity (Michaelis-Menten) |\n| n > 1 | Positive cooperativity (sigmoidal curve) |\n| n < 1 | Negative cooperativity |\n\n## EC50\n\nAt EC50, θ = 0.5. From the Hill equation: **EC50 = K_d**.\n\n## Hill Plot Linearization\n\nTaking the logit transform:\n\n$$\\log\\left(\\frac{\\theta}{1-\\theta}\\right) = n \\cdot \\log([L]) - n \\cdot \\log(K_d)$$\n\nA plot of log(θ/(1-θ)) vs log([L]) gives a straight line with slope = n.\n\n## Oxygen Binding to Hemoglobin\n\nHemoglobin is a classic example of cooperative binding:\n- **n ≈ 2.8** (4 subunits, strong cooperativity)\n- **P50 ≈ 26 mmHg** (half-saturation at pO2 = 26 mmHg)\n- Arterial blood (pO2 ≈ 100 mmHg): ~97% saturated\n- Venous blood (pO2 ≈ 40 mmHg): ~75% saturated\n\nThis sigmoidal oxygen-dissociation curve enables efficient O2 loading in the lungs and release in tissues.\n\n## Functions to Implement\n\n- `hill_saturation(L, K_d, n=1)` — fractional saturation θ\n- `hill_plot_y(L, K_d, n)` — Hill plot y-axis: log(θ/(1-θ))\n- `ec50(K_d)` — returns K_d (EC50 equals K_d by definition)\n- `oxygen_saturation(pO2_mmHg, n=2.8, P50=26)` — hemoglobin saturation\n",
+   "starterCode": "import math\n\ndef hill_saturation(L, K_d, n=1):\n    pass\n\ndef hill_plot_y(L, K_d, n):\n    pass\n\ndef ec50(K_d):\n    pass\n\ndef oxygen_saturation(pO2_mmHg, n=2.8, P50=26):\n    pass\n",
+   "solution": "import math\n\ndef hill_saturation(L, K_d, n=1):\n    return L**n / (K_d**n + L**n)\n\ndef hill_plot_y(L, K_d, n):\n    theta = hill_saturation(L, K_d, n)\n    return math.log10(theta / (1 - theta))\n\ndef ec50(K_d):\n    return K_d\n\ndef oxygen_saturation(pO2_mmHg, n=2.8, P50=26):\n    return hill_saturation(pO2_mmHg, P50, n)\n",
+   "tests": [
+    {
+     "name": "hill_saturation at EC50 equals 0.5",
+     "expected": "0.5000\n",
+     "code": "{{FUNC}}\nprint(f\"{hill_saturation(26, 26, 2.8):.4f}\")"
+    },
+    {
+     "name": "hill_saturation at high ligand concentration",
+     "expected": "0.9775\n",
+     "code": "{{FUNC}}\nprint(f\"{hill_saturation(100, 26, 2.8):.4f}\")"
+    },
+    {
+     "name": "oxygen_saturation at arterial pO2 (100 mmHg)",
+     "expected": "0.9775\n",
+     "code": "{{FUNC}}\nprint(f\"{oxygen_saturation(100):.4f}\")"
+    },
+    {
+     "name": "oxygen_saturation at venous pO2 (40 mmHg)",
+     "expected": "0.7696\n",
+     "code": "{{FUNC}}\nprint(f\"{oxygen_saturation(40):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "osmotic-pressure",
+   "title": "Osmotic Pressure",
+   "chapterId": "cell-kinetics",
+   "content": "# Osmotic Pressure\n\n## Osmosis\n\n**Osmosis** is the net movement of water across a semipermeable membrane from a region of low solute concentration to high solute concentration. The pressure required to halt this flow is the **osmotic pressure**.\n\n## Van't Hoff Equation\n\n$$\\Pi = i \\cdot M \\cdot R \\cdot T$$\n\nWhere:\n- **Π** — osmotic pressure (Pa)\n- **i** — van't Hoff factor (number of ions per formula unit)\n- **M** — molar concentration (mol/m³; 1 mM = 1 mol/m³)\n- **R** = 8.314 J·mol⁻¹·K⁻¹\n- **T** — absolute temperature (K)\n\n### Van't Hoff Factors\n\n| Solute | i |\n|--------|---|\n| Glucose, urea | 1 |\n| NaCl | 2 |\n| CaCl₂ | 3 |\n| Na₂SO₄ | 3 |\n\n## Physiological Osmotic Pressure\n\nNormal blood plasma osmolarity ≈ 308 mOsm/L, giving Π ≈ 5700–6000 mmHg (~7.8 atm) at body temperature.\n\n## Osmolarity\n\n$$\\text{Osmolarity (Osm/L)} = i \\times M \\text{ (mol/L)}$$\n\n0.9% NaCl (physiological saline): 154 mM NaCl × i=2 = **308 mOsm/L**.\n\n## Water Potential\n\nIn plant physiology, water potential:\n\n$$\\Psi = \\Psi_s + \\Psi_p$$\n\nWhere Ψ_s = −Π (solute potential) and Ψ_p is turgor pressure.\n\n## Unit Conversion\n\n- 1 mmHg = 133.322 Pa\n- 1 atm = 101,325 Pa = 760 mmHg\n\n## Functions to Implement\n\n- `osmotic_pressure_Pa(M_mol_m3, T_K=310, i=1)` — osmotic pressure in Pascals\n- `osmotic_pressure_mmHg(M_mol_m3, T_K=310, i=1)` — osmotic pressure in mmHg\n- `osmolarity_osmol_L(M_mol_L, i=1)` — osmolarity in Osm/L\n",
+   "starterCode": "def osmotic_pressure_Pa(M_mol_m3, T_K=310, i=1):\n    pass\n\ndef osmotic_pressure_mmHg(M_mol_m3, T_K=310, i=1):\n    pass\n\ndef osmolarity_osmol_L(M_mol_L, i=1):\n    pass\n",
+   "solution": "def osmotic_pressure_Pa(M_mol_m3, T_K=310, i=1):\n    R = 8.314\n    return i * M_mol_m3 * R * T_K\n\ndef osmotic_pressure_mmHg(M_mol_m3, T_K=310, i=1):\n    Pa = osmotic_pressure_Pa(M_mol_m3, T_K, i)\n    return Pa / 133.322\n\ndef osmolarity_osmol_L(M_mol_L, i=1):\n    return i * M_mol_L\n",
+   "tests": [
+    {
+     "name": "osmotic_pressure_mmHg for physiological NaCl (154 mol/m³, i=2)",
+     "expected": "5954.16\n",
+     "code": "{{FUNC}}\nprint(f\"{osmotic_pressure_mmHg(154, i=2):.2f}\")"
+    },
+    {
+     "name": "osmotic_pressure_mmHg for 1 mol/m³ non-electrolyte at 310K",
+     "expected": "19.3317\n",
+     "code": "{{FUNC}}\nprint(f\"{osmotic_pressure_mmHg(1, i=1):.4f}\")"
+    },
+    {
+     "name": "osmolarity_osmol_L for 0.154 mol/L NaCl",
+     "expected": "0.3080\n",
+     "code": "{{FUNC}}\nprint(f\"{osmolarity_osmol_L(0.154, i=2):.4f}\")"
+    },
+    {
+     "name": "osmotic_pressure_Pa for 1 mol/m³ at 298K",
+     "expected": "2477.5720\n",
+     "code": "{{FUNC}}\nprint(f\"{osmotic_pressure_Pa(1, T_K=298, i=1):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "beer-lambert",
+   "title": "Beer-Lambert Law",
+   "chapterId": "biophysics-methods",
+   "content": "# Beer-Lambert Law\n\n## Optical Absorption\n\nWhen light passes through a solution, molecules absorb photons at characteristic wavelengths. The **Beer-Lambert Law** relates absorbance to concentration:\n\n$$A = \\varepsilon \\cdot c \\cdot l$$\n\nWhere:\n- **A** — absorbance (dimensionless, also called optical density OD)\n- **ε** — molar extinction coefficient (M⁻¹·cm⁻¹)\n- **c** — molar concentration (mol/L = M)\n- **l** — path length (cm); cuvettes are typically 1 cm\n\n## Transmittance\n\n**Transmittance** T is the fraction of light that passes through:\n\n$$T = \\frac{I}{I_0} = 10^{-A}$$\n\nTherefore: A = −log₁₀(T)\n\n## Common Extinction Coefficients\n\n| Molecule | λ (nm) | ε (M⁻¹cm⁻¹) |\n|----------|---------|--------------|\n| Tryptophan | 280 | 5,500 |\n| Tyrosine | 274 | 1,405 |\n| NADH | 340 | 6,220 |\n| Heme (oxyhemoglobin) | 415 | 125,000 |\n\n## Protein Concentration (A280)\n\nProteins absorb at 280 nm due to Trp and Tyr residues. Using a protein-specific ε:\n\n$$c_{\\text{mg/mL}} = \\frac{A_{280}}{\\varepsilon_{\\text{mg/mL}}}$$\n\n## DNA Concentration (A260)\n\nDouble-stranded DNA: 1 A260 unit ≈ 50 μg/mL.\nSingle-stranded DNA: 1 A260 unit ≈ 33 μg/mL.\n\nThe **A260/A280 ratio** indicates purity: pure DNA ≈ 1.8, pure RNA ≈ 2.0.\n\n## Functions to Implement\n\n- `absorbance(epsilon_M_cm, c_M, l_cm=1)` — compute A = ε·c·l\n- `transmittance(A)` — compute T = 10^(−A)\n- `concentration_from_absorbance(A, epsilon_M_cm, l_cm=1)` — solve for c\n- `absorbance_from_transmittance(T)` — compute A = −log₁₀(T)\n",
+   "starterCode": "import math\n\ndef absorbance(epsilon_M_cm, c_M, l_cm=1):\n    pass\n\ndef transmittance(A):\n    pass\n\ndef concentration_from_absorbance(A, epsilon_M_cm, l_cm=1):\n    pass\n\ndef absorbance_from_transmittance(T):\n    pass\n",
+   "solution": "import math\n\ndef absorbance(epsilon_M_cm, c_M, l_cm=1):\n    return epsilon_M_cm * c_M * l_cm\n\ndef transmittance(A):\n    return 10**(-A)\n\ndef concentration_from_absorbance(A, epsilon_M_cm, l_cm=1):\n    return A / (epsilon_M_cm * l_cm)\n\ndef absorbance_from_transmittance(T):\n    return -math.log10(T)\n",
+   "tests": [
+    {
+     "name": "absorbance of tryptophan at 0.1 mM",
+     "expected": "0.5500\n",
+     "code": "{{FUNC}}\nprint(f\"{absorbance(5500, 1e-4, 1):.4f}\")"
+    },
+    {
+     "name": "transmittance at A=0.55",
+     "expected": "0.2818\n",
+     "code": "{{FUNC}}\nprint(f\"{transmittance(0.5500):.4f}\")"
+    },
+    {
+     "name": "concentration_from_absorbance recovers original concentration",
+     "expected": "1.0000e-04\n",
+     "code": "{{FUNC}}\nprint(f\"{concentration_from_absorbance(0.55, 5500, 1):.4e}\")"
+    },
+    {
+     "name": "absorbance_from_transmittance inverts transmittance",
+     "expected": "0.5501\n",
+     "code": "{{FUNC}}\nprint(f\"{absorbance_from_transmittance(0.2818):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "sedimentation",
+   "title": "Sedimentation & Ultracentrifugation",
+   "chapterId": "biophysics-methods",
+   "content": "# Sedimentation & Ultracentrifugation\n\n## Ultracentrifugation\n\nUltracentrifuges spin samples at 10,000–100,000 rpm, generating forces up to 600,000 × g. This separates macromolecules by size, shape, and density.\n\n## Sedimentation Coefficient\n\nThe sedimentation coefficient **s** describes how fast a particle moves per unit centrifugal force:\n\n$$s = \\frac{m(1 - \\bar{v}\\rho)}{f}$$\n\nWhere:\n- **m** — particle mass (kg)\n- **v̄** — partial specific volume (~0.73 mL/g for proteins)\n- **ρ** — solvent density (g/mL; 1.0 for water)\n- **f** — translational friction coefficient (f = 6πηr for a sphere)\n- **η** — solvent viscosity (1×10⁻³ Pa·s for water at 20°C)\n\nThe term (1 − v̄ρ) is the **buoyancy factor** — it accounts for solvent displacement.\n\n## Svedberg Unit\n\n1 S (Svedberg) = 10⁻¹³ s\n\nTypical values: ribosomes (70S, 80S), proteins (1–20S).\n\n## Svedberg Equation\n\nCombining sedimentation (s) and diffusion (D) gives molecular weight:\n\n$$M_{\\text{g/mol}} = \\frac{s \\cdot R \\cdot T}{D \\cdot (1 - \\bar{v}\\rho)} \\times 1000$$\n\nwhere s is in seconds, R = 8.314 J·mol⁻¹·K⁻¹, D in m²/s. The result in kg/mol × 1000 = g/mol = Da.\n\n## Pelleting Time\n\nTime to move a particle from radius r₁ to r₂:\n\n$$t = \\frac{\\ln(r_2/r_1)}{s \\cdot \\omega^2}$$\n\nWhere ω = 2π·rpm/60 (rad/s) is the angular velocity.\n\n## Example Values\n\n| Particle | s (S) | M (kDa) |\n|----------|-------|---------|\n| Myoglobin | 2.0 | 17 |\n| BSA | 4.3 | 66 |\n| IgG | 7.0 | 150 |\n| 80S ribosome | ~80 | ~4,200 |\n\n## Functions to Implement\n\n- `sedimentation_coefficient_S(M_Da, r_nm, v_bar=0.73, rho=1.0, eta=1e-3, T_K=293)`\n- `svedberg_molecular_weight_Da(s_S, D_m2_s, v_bar=0.73, rho=1.0, T_K=293)`\n- `pelleting_time_s(s_S, r1_m, r2_m, rpm)`\n",
+   "starterCode": "import math\n\ndef sedimentation_coefficient_S(M_Da, r_nm, v_bar=0.73, rho=1.0, eta=1e-3, T_K=293):\n    pass\n\ndef svedberg_molecular_weight_Da(s_S, D_m2_s, v_bar=0.73, rho=1.0, T_K=293):\n    pass\n\ndef pelleting_time_s(s_S, r1_m, r2_m, rpm):\n    pass\n",
+   "solution": "import math\n\ndef sedimentation_coefficient_S(M_Da, r_nm, v_bar=0.73, rho=1.0, eta=1e-3, T_K=293):\n    Da_to_kg = 1.661e-27\n    m = M_Da * Da_to_kg\n    f = 6 * math.pi * eta * r_nm * 1e-9\n    s_raw = m * (1 - v_bar * rho) / f\n    return s_raw / 1e-13\n\ndef svedberg_molecular_weight_Da(s_S, D_m2_s, v_bar=0.73, rho=1.0, T_K=293):\n    R = 8.314\n    M_kg_per_mol = (s_S * 1e-13 * R * T_K) / (D_m2_s * (1 - v_bar * rho))\n    return M_kg_per_mol * 1000\n\ndef pelleting_time_s(s_S, r1_m, r2_m, rpm):\n    omega = 2 * math.pi * rpm / 60\n    return math.log(r2_m / r1_m) / (s_S * 1e-13 * omega**2)\n",
+   "tests": [
+    {
+     "name": "sedimentation_coefficient_S for BSA (66 kDa, r=3.5 nm)",
+     "expected": "4.49\n",
+     "code": "{{FUNC}}\nprint(f\"{sedimentation_coefficient_S(66000, 3.5):.2f}\")"
+    },
+    {
+     "name": "sedimentation_coefficient_S for IgG (150 kDa, r=5.0 nm)",
+     "expected": "7.14\n",
+     "code": "{{FUNC}}\nprint(f\"{sedimentation_coefficient_S(150000, 5.0):.2f}\")"
+    },
+    {
+     "name": "pelleting_time_s for 80S ribosome at 50,000 rpm",
+     "expected": "34394.40\n",
+     "code": "{{FUNC}}\nprint(f\"{pelleting_time_s(4.3, 0.06, 0.09, 50000):.2f}\")"
+    },
+    {
+     "name": "svedberg_molecular_weight_Da from s=4.3S and D=5.9e-11 m²/s",
+     "expected": "6.5755e+04\n",
+     "code": "{{FUNC}}\nprint(f\"{svedberg_molecular_weight_Da(4.3, 5.9e-11):.4e}\")"
+    }
+   ]
+  },
+  {
+   "id": "action-potential",
+   "title": "Action Potential & Cable Equation",
+   "chapterId": "neural",
+   "content": "# Action Potential & Cable Equation\n\n## Neuronal Signaling\n\nNeurons transmit electrical signals along axons. The **cable equation** describes how voltage spreads along a cylindrical axon, balancing membrane leakage against axial current flow.\n\n## Space Constant (λ)\n\nThe **space constant** λ determines how far a subthreshold voltage deflection spreads:\n\n$$\\lambda = \\sqrt{\\frac{R_m \\cdot a}{2 R_i}}$$\n\nWhere:\n- **a** — axon radius (m)\n- **R_m** — specific membrane resistance (Ω·m²); typical: 0.1 Ω·m²\n- **R_i** — intracellular resistivity (Ω·m); typical: 1.0 Ω·m\n\nA larger λ means signals travel farther without decaying.\n\n## Time Constant (τ)\n\nThe **time constant** τ governs how quickly the membrane voltage responds:\n\n$$\\tau = R_m \\cdot C_m$$\n\nWhere:\n- **C_m** — specific membrane capacitance (F/m²); typical: 0.01 F/m²\n\nTypical τ ≈ 1 ms for unmyelinated axons.\n\n## Propagation Velocity (rough estimate)\n\n$$v \\approx \\frac{\\lambda}{\\tau}$$\n\nThis approximation shows that thicker axons (larger a → larger λ) conduct faster.\n\n## Giant Squid Axon\n\nThe squid giant axon (diameter ~1 mm, radius ~500 μm) is a classic model system:\n- λ ≈ 5 mm\n- Conduction velocity ~20 m/s\n\n## Myelination\n\nMyelin sheaths increase effective R_m and decrease C_m dramatically, increasing both λ and decreasing τ, yielding saltatory conduction at speeds up to 120 m/s in humans.\n\n## Typical Parameters\n\n| Parameter | Value |\n|-----------|-------|\n| R_m | 0.1 Ω·m² |\n| R_i | 1.0 Ω·m |\n| C_m | 0.01 F/m² |\n| a (squid axon) | 500 μm |\n| a (mammalian) | 0.5–5 μm |\n\n## Functions to Implement\n\n- `space_constant_m(a_m, R_m_ohm_m2=0.1, R_i_ohm_m=1.0)` — λ in meters\n- `time_constant_s(R_m_ohm_m2=0.1, C_m_F_m2=0.01)` — τ in seconds\n- `propagation_velocity_m_s(a_m, R_m_ohm_m2=0.1, R_i_ohm_m=1.0, C_m_F_m2=0.01)` — v in m/s\n",
+   "starterCode": "import math\n\ndef space_constant_m(a_m, R_m_ohm_m2=0.1, R_i_ohm_m=1.0):\n    pass\n\ndef time_constant_s(R_m_ohm_m2=0.1, C_m_F_m2=0.01):\n    pass\n\ndef propagation_velocity_m_s(a_m, R_m_ohm_m2=0.1, R_i_ohm_m=1.0, C_m_F_m2=0.01):\n    pass\n",
+   "solution": "import math\n\ndef space_constant_m(a_m, R_m_ohm_m2=0.1, R_i_ohm_m=1.0):\n    return math.sqrt(R_m_ohm_m2 * a_m / (2 * R_i_ohm_m))\n\ndef time_constant_s(R_m_ohm_m2=0.1, C_m_F_m2=0.01):\n    return R_m_ohm_m2 * C_m_F_m2\n\ndef propagation_velocity_m_s(a_m, R_m_ohm_m2=0.1, R_i_ohm_m=1.0, C_m_F_m2=0.01):\n    lam = space_constant_m(a_m, R_m_ohm_m2, R_i_ohm_m)\n    tau = time_constant_s(R_m_ohm_m2, C_m_F_m2)\n    return lam / tau\n",
+   "tests": [
+    {
+     "name": "space_constant_m for axon radius 5 μm",
+     "expected": "5.0000e-04\n",
+     "code": "{{FUNC}}\nprint(f\"{space_constant_m(5e-6):.4e}\")"
+    },
+    {
+     "name": "space_constant_m for squid giant axon (500 μm radius)",
+     "expected": "5.0000e-03\n",
+     "code": "{{FUNC}}\nprint(f\"{space_constant_m(500e-6):.4e}\")"
+    },
+    {
+     "name": "time_constant_s with default parameters",
+     "expected": "0.0010\n",
+     "code": "{{FUNC}}\nprint(f\"{time_constant_s():.4f}\")"
+    },
+    {
+     "name": "propagation_velocity_m_s for squid axon",
+     "expected": "5.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{propagation_velocity_m_s(500e-6):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "radiation-biology",
+   "title": "Radiation Biology & Dosimetry",
+   "chapterId": "biophysics-methods",
+   "content": "# Radiation Biology & Dosimetry\n\n## Ionizing Radiation in Biology\n\nIonizing radiation — X-rays, gamma rays, alpha particles, and beta particles — deposits energy in biological tissue, causing DNA damage, free radical formation, and cell death. Quantifying radiation exposure is essential in medical physics, radiotherapy, and radiation protection.\n\n## Absorbed Dose\n\nThe **absorbed dose D** is the energy deposited per unit mass of tissue:\n\n$$D = \\frac{\\text{Energy}}{\\text{Mass}} \\quad [\\text{Gray (Gy) = J/kg}]$$\n\n## Equivalent Dose\n\nDifferent radiation types cause different degrees of biological damage. The **equivalent dose H** accounts for this via the radiation weighting factor **W_R**:\n\n$$H = D \\times W_R \\quad [\\text{Sievert (Sv)}]$$\n\n| Radiation Type | W_R |\n|---------------|-----|\n| X-rays / gamma rays | 1 |\n| Beta particles | 1 |\n| Protons | 2 |\n| Alpha particles | 20 |\n| Heavy ions | 20 |\n\n## Effective Dose\n\nThe **effective dose E** sums over all irradiated tissues, weighted by tissue sensitivity factor **W_T**:\n\n$$E = \\sum_T W_T \\cdot H_T \\quad [\\text{Sv}]$$\n\n## Linear-Quadratic (LQ) Model\n\nThe LQ model describes cell survival fraction **S** after dose **D**:\n\n$$S = \\exp\\left(-(\\alpha D + \\beta D^2)\\right)$$\n\n- **α** (Gy⁻¹): linear component — DNA double-strand breaks from single tracks\n- **β** (Gy⁻²): quadratic component — breaks from two independent tracks\n- **α/β ratio**: characteristic dose where linear and quadratic contributions are equal; typically **10 Gy** for early-responding (tumor) tissues and **3 Gy** for late-responding (normal) tissues\n\n## D₅₀: Dose for 50% Survival\n\nSetting S = 0.5 and solving α·D + β·D² = ln 2:\n\n$$D_{50} = \\frac{-\\alpha + \\sqrt{\\alpha^2 + 4\\beta \\ln 2}}{2\\beta}$$\n\n## Your Task\n\nImplement three functions:\n\n1. **`equivalent_dose_Sv(D_Gy, W_R=1)`** — Equivalent dose in Sv\n2. **`cell_survival_LQ(D_Gy, alpha=0.3, beta=0.03)`** — Cell survival fraction from the LQ model\n3. **`d50_LQ_Gy(alpha=0.3, beta=0.03)`** — Dose (Gy) at which 50% of cells survive\n",
+   "starterCode": "import math\n\ndef equivalent_dose_Sv(D_Gy, W_R=1):\n    # H = D * W_R\n    pass\n\ndef cell_survival_LQ(D_Gy, alpha=0.3, beta=0.03):\n    # S = exp(-(alpha*D + beta*D^2))\n    pass\n\ndef d50_LQ_Gy(alpha=0.3, beta=0.03):\n    # Solve alpha*D + beta*D^2 = ln(2) using quadratic formula\n    pass\n",
+   "solution": "import math\n\ndef equivalent_dose_Sv(D_Gy, W_R=1):\n    return D_Gy * W_R\n\ndef cell_survival_LQ(D_Gy, alpha=0.3, beta=0.03):\n    return math.exp(-(alpha * D_Gy + beta * D_Gy**2))\n\ndef d50_LQ_Gy(alpha=0.3, beta=0.03):\n    return (-alpha + math.sqrt(alpha**2 + 4 * beta * math.log(2))) / (2 * beta)\n",
+   "tests": [
+    {
+     "name": "Equivalent dose for 2 Gy X-ray treatment (W_R=1)",
+     "expected": "2.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{equivalent_dose_Sv(2.0):.4f}\")"
+    },
+    {
+     "name": "Equivalent dose for 0.1 Gy alpha radiation (W_R=20)",
+     "expected": "2.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{equivalent_dose_Sv(0.1, W_R=20):.4f}\")"
+    },
+    {
+     "name": "Cell survival at 2 Gy (alpha=0.3, beta=0.03)",
+     "expected": "0.4868\n",
+     "code": "{{FUNC}}\nprint(f\"{cell_survival_LQ(2.0):.4f}\")"
+    },
+    {
+     "name": "Cell survival at 6 Gy (alpha=0.3, beta=0.03)",
+     "expected": "5.6135e-02\n",
+     "code": "{{FUNC}}\nprint(f\"{cell_survival_LQ(6.0):.4e}\")"
+    }
+   ]
+  },
+  {
+   "id": "patch-clamp",
+   "title": "Patch Clamp & Ion Channels",
+   "chapterId": "neural",
+   "content": "# Patch Clamp & Ion Channels\n\n## Patch Clamp Electrophysiology\n\nPatch clamp is the gold-standard technique for measuring electrical currents through individual ion channels. Developed by Neher and Sakmann (Nobel Prize 1991), it allows recording of single-channel events in the picoampere range.\n\n## Single-Channel Current\n\nEach open ion channel carries a current **i** determined by Ohm's law:\n\n$$i = \\gamma \\cdot (V_m - E_{\\text{rev}})$$\n\n- **γ** = single-channel conductance (picosiemens, pS = 10⁻¹² S)\n- **V_m** = membrane potential (mV)\n- **E_rev** = reversal potential — the voltage at which no net current flows (mV)\n\nThe reversal potential is given by the Nernst equation. For K⁺ it is typically **−90 mV**; for Na⁺ it is typically **+60 mV**.\n\n## Boltzmann Open Probability\n\nVoltage-gated channels open and close with a probability that depends on membrane potential. The **open probability P_open** follows a Boltzmann distribution:\n\n$$P_{\\text{open}} = \\frac{1}{1 + \\exp\\left(-\\dfrac{V_m - V_{1/2}}{k_{\\text{slope}}}\\right)}$$\n\n- **V_{1/2}** = half-activation voltage (mV) — membrane potential at which P_open = 0.5\n- **k_slope** = slope factor (mV) — steepness of voltage dependence (~10 mV)\n\n## Whole-Cell Current\n\nIn whole-cell mode, the total macroscopic current from **N** identical channels is:\n\n$$I = N \\cdot P_{\\text{open}} \\cdot i$$\n\n## Your Task\n\nImplement three functions:\n\n1. **`single_channel_current_pA(gamma_pS, V_m_mV, E_rev_mV)`** — Single-channel current in pA\n2. **`open_probability(V_m_mV, V_half_mV, k_slope_mV=10)`** — Channel open probability (0–1)\n3. **`whole_cell_current_pA(N_channels, gamma_pS, V_m_mV, E_rev_mV, V_half_mV, k_slope_mV=10)`** — Total whole-cell current in pA\n",
+   "starterCode": "import math\n\ndef single_channel_current_pA(gamma_pS, V_m_mV, E_rev_mV):\n    # i = gamma * (V_m - E_rev), convert units carefully\n    # gamma in pS (1e-12 S), V in mV (1e-3 V), return current in pA (1e-12 A)\n    pass\n\ndef open_probability(V_m_mV, V_half_mV, k_slope_mV=10):\n    # Boltzmann: P = 1 / (1 + exp(-(V_m - V_half) / k_slope))\n    pass\n\ndef whole_cell_current_pA(N_channels, gamma_pS, V_m_mV, E_rev_mV, V_half_mV, k_slope_mV=10):\n    # I = N * P_open * i\n    pass\n",
+   "solution": "import math\n\ndef single_channel_current_pA(gamma_pS, V_m_mV, E_rev_mV):\n    gamma_S = gamma_pS * 1e-12\n    V_m_V = V_m_mV * 1e-3\n    E_rev_V = E_rev_mV * 1e-3\n    i_A = gamma_S * (V_m_V - E_rev_V)\n    return i_A / 1e-12\n\ndef open_probability(V_m_mV, V_half_mV, k_slope_mV=10):\n    return 1 / (1 + math.exp(-(V_m_mV - V_half_mV) / k_slope_mV))\n\ndef whole_cell_current_pA(N_channels, gamma_pS, V_m_mV, E_rev_mV, V_half_mV, k_slope_mV=10):\n    i = single_channel_current_pA(gamma_pS, V_m_mV, E_rev_mV)\n    P = open_probability(V_m_mV, V_half_mV, k_slope_mV)\n    return N_channels * P * i\n",
+   "tests": [
+    {
+     "name": "Single-channel current: 20 pS K+ channel at -70 mV (E_K=-90 mV)",
+     "expected": "0.4000\n",
+     "code": "{{FUNC}}\nprint(f\"{single_channel_current_pA(20, -70, -90):.4f}\")"
+    },
+    {
+     "name": "Single-channel current: 40 pS Na+ channel at 0 mV (E_Na=+60 mV)",
+     "expected": "-2.4000\n",
+     "code": "{{FUNC}}\nprint(f\"{single_channel_current_pA(40, 0, 60):.4f}\")"
+    },
+    {
+     "name": "Open probability at V_half (should be 0.5)",
+     "expected": "0.5000\n",
+     "code": "{{FUNC}}\nprint(f\"{open_probability(-40, -40):.4f}\")"
+    },
+    {
+     "name": "Whole-cell current: 1000 K+ channels, 20 pS, -70 mV, E_K=-90 mV, V_half=-50 mV",
+     "expected": "47.6812\n",
+     "code": "{{FUNC}}\nprint(f\"{whole_cell_current_pA(1000, 20, -70, -90, -50):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "membrane-elasticity",
+   "title": "Membrane Elasticity",
+   "chapterId": "molecular",
+   "content": "# Membrane Elasticity\n\n## Lipid Bilayer Mechanics\n\nBiological membranes are fluid lipid bilayers roughly 4–5 nm thick. Despite being only two molecules thick, they resist bending and area changes, controlling cell shape and vesicle formation.\n\n## Helfrich Bending Energy\n\nThe bending energy per unit area of a membrane is described by the **Helfrich Hamiltonian**:\n\n$$\\frac{E_{\\text{bend}}}{A} = \\frac{\\kappa}{2}(c_1 + c_2 - c_0)^2$$\n\nwhere **c₁** and **c₂** are the two principal curvatures, **c₀** is the spontaneous curvature (zero for symmetric bilayers), and **κ** is the **bending modulus**.\n\nFor a **sphere of radius R** with c₁ = c₂ = 1/R and c₀ = 0, integrating over the surface area A = 4πR²:\n\n$$E_{\\text{sphere}} = \\frac{\\kappa}{2}\\left(\\frac{2}{R} - c_0\\right)^2 \\cdot 4\\pi R^2$$\n\nRemarkably, for c₀ = 0 this simplifies to **E = 8πκ**, independent of vesicle size!\n\nTypical values: **κ ≈ 10–25 k_BT** (≈ 4–10 × 10⁻²⁰ J at 37°C).\n\n## Area Stretching\n\nThe bilayer strongly resists changes in area. The **area stretch energy** is:\n\n$$E_{\\text{stretch}} = \\frac{K_A}{2} \\left(\\frac{\\Delta A}{A_0}\\right)^2 A_0$$\n\nwhere **K_A ≈ 0.24 N/m** is the area stretch modulus. The membrane tension is:\n\n$$\\sigma = K_A \\cdot \\frac{\\Delta A}{A_0}$$\n\nMembranes lyse (rupture) when stretched by only ~3–5% (σ_lytic ≈ 5–10 mN/m).\n\n## Thermal Fluctuations\n\nThermal energy k_BT sets the scale for bending fluctuations. The dimensionless bending modulus:\n\n$$\\tilde{\\kappa} = \\frac{\\kappa}{k_B T}$$\n\nquantifies how \"stiff\" a membrane is relative to thermal energy.\n\n## Your Task\n\nImplement four functions:\n\n1. **`bending_energy_sphere_J(kappa_J, R_m, c0_m=0)`** — Total bending energy of a spherical vesicle in Joules\n2. **`area_stretch_energy_J(K_A_N_m, A0_m2, dA_m2)`** — Area stretching energy in Joules\n3. **`lytic_tension_N_m(K_A_N_m=0.24, strain=0.05)`** — Membrane tension at 5% strain in N/m\n4. **`thermal_bending_modulus_kBT(kappa_J, T_K=310)`** — Bending modulus in units of k_BT\n",
+   "starterCode": "import math\n\ndef bending_energy_sphere_J(kappa_J, R_m, c0_m=0):\n    # E = (kappa/2) * (2/R - c0)^2 * 4*pi*R^2\n    pass\n\ndef area_stretch_energy_J(K_A_N_m, A0_m2, dA_m2):\n    # E = (K_A / 2) * (dA / A0)^2 * A0\n    pass\n\ndef lytic_tension_N_m(K_A_N_m=0.24, strain=0.05):\n    # sigma = K_A * strain\n    pass\n\ndef thermal_bending_modulus_kBT(kappa_J, T_K=310):\n    # kappa / (k_B * T), k_B = 1.381e-23 J/K\n    pass\n",
+   "solution": "import math\n\ndef bending_energy_sphere_J(kappa_J, R_m, c0_m=0):\n    return (kappa_J / 2) * (2 / R_m - c0_m)**2 * 4 * math.pi * R_m**2\n\ndef area_stretch_energy_J(K_A_N_m, A0_m2, dA_m2):\n    return (K_A_N_m / 2) * (dA_m2 / A0_m2)**2 * A0_m2\n\ndef lytic_tension_N_m(K_A_N_m=0.24, strain=0.05):\n    return K_A_N_m * strain\n\ndef thermal_bending_modulus_kBT(kappa_J, T_K=310):\n    k_B = 1.381e-23\n    return kappa_J / (k_B * T_K)\n",
+   "tests": [
+    {
+     "name": "Bending energy of a 50 nm vesicle (kappa=8.3e-20 J ≈ 20 k_BT)",
+     "expected": "2.0860e-18\n",
+     "code": "{{FUNC}}\nprint(f\"{bending_energy_sphere_J(8.3e-20, 50e-9):.4e}\")"
+    },
+    {
+     "name": "Bending energy of a 5 μm vesicle (same kappa — topologically invariant)",
+     "expected": "2.0860e-18\n",
+     "code": "{{FUNC}}\nprint(f\"{bending_energy_sphere_J(8.3e-20, 5e-6):.4e}\")"
+    },
+    {
+     "name": "Lytic tension at 5% strain (K_A=0.24 N/m)",
+     "expected": "1.2000e-02\n",
+     "code": "{{FUNC}}\nprint(f\"{lytic_tension_N_m():.4e}\")"
+    },
+    {
+     "name": "Bending modulus in k_BT units at 310 K",
+     "expected": "19.3875\n",
+     "code": "{{FUNC}}\nprint(f\"{thermal_bending_modulus_kBT(8.3e-20):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "protein-folding",
+   "title": "Protein Folding Thermodynamics",
+   "chapterId": "molecular",
+   "content": "# Protein Folding Thermodynamics\n\n## The Folding Problem\n\nProteins spontaneously collapse from disordered polypeptide chains into precise three-dimensional structures. This process is driven by thermodynamics: the folded state minimizes the **Gibbs free energy**.\n\n## Two-State Model\n\nMost small globular proteins fold cooperatively through a **two-state equilibrium**:\n\n$$\\text{Unfolded} \\rightleftharpoons \\text{Folded}$$\n\nThe free energy of folding is:\n\n$$\\Delta G = \\Delta H - T \\Delta S$$\n\n- **ΔH** < 0: folding is enthalpically favorable (hydrogen bonds, van der Waals)\n- **ΔS** < 0: folding reduces conformational entropy (unfavorable)\n- The balance determines whether the protein is folded at a given temperature\n\n## Equilibrium Constant & Fraction Folded\n\n$$K_{\\text{fold}} = \\exp\\left(-\\frac{\\Delta G}{RT}\\right)$$\n\n$$f_{\\text{folded}} = \\frac{K}{1 + K}$$\n\n## Melting Temperature\n\nAt **T_m**, ΔG = 0, so ΔH = T_m · ΔS:\n\n$$T_m = \\frac{\\Delta H}{\\Delta S}$$\n\n## Urea Denaturation\n\nChemical denaturants like urea unfold proteins by weakening hydrophobic interactions. The **linear extrapolation model** describes how stability depends on denaturant concentration **c**:\n\n$$\\Delta G_{\\text{unfold}}(c) = \\Delta G_{\\text{unfold}}^{\\text{H}_2\\text{O}} - m \\cdot c$$\n\n- **ΔG_unfold** > 0 means the protein is folded (unfolding is unfavorable)\n- **m** = m-value (kJ mol⁻¹ M⁻¹): sensitivity of stability to denaturant\n- **C_m** = midpoint concentration where ΔG_unfold = 0: C_m = ΔG_H₂O / m\n\nThe fraction folded given ΔG_unfold is:\n\n$$f_{\\text{folded}} = \\frac{1}{1 + \\exp(-\\Delta G_{\\text{unfold}} / RT)}$$\n\n## Your Task\n\nImplement three functions:\n\n1. **`fraction_folded(delta_H_kJ_mol, delta_S_J_mol_K, T_K)`** — Fraction of folded protein (ΔH in kJ/mol, ΔS in J/mol/K, T in K)\n2. **`melting_temperature_K(delta_H_kJ_mol, delta_S_J_mol_K)`** — Melting temperature in Kelvin\n3. **`fraction_folded_urea(c_urea_M, delta_G_H2O_kJ_mol, m_kJ_mol_M, T_K=298)`** — Fraction folded at given urea concentration (delta_G_H2O is ΔG_unfolding in water, positive = stable protein)\n",
+   "starterCode": "import math\n\ndef fraction_folded(delta_H_kJ_mol, delta_S_J_mol_K, T_K):\n    # R = 8.314 J/mol/K\n    # dG_fold = delta_H*1000 - T*delta_S  (in J/mol)\n    # K_fold = exp(-dG_fold / (R*T))\n    # f = K / (1 + K)\n    pass\n\ndef melting_temperature_K(delta_H_kJ_mol, delta_S_J_mol_K):\n    # T_m = delta_H * 1000 / delta_S\n    pass\n\ndef fraction_folded_urea(c_urea_M, delta_G_H2O_kJ_mol, m_kJ_mol_M, T_K=298):\n    # dG_unfold = (delta_G_H2O - m * c_urea) * 1000  (in J/mol)\n    # K_unfold = exp(-dG_unfold / (R*T))\n    # f_folded = 1 / (1 + K_unfold)\n    pass\n",
+   "solution": "import math\n\ndef fraction_folded(delta_H_kJ_mol, delta_S_J_mol_K, T_K):\n    R = 8.314\n    dG_fold = delta_H_kJ_mol * 1000 - T_K * delta_S_J_mol_K\n    K_fold = math.exp(-dG_fold / (R * T_K))\n    return K_fold / (1 + K_fold)\n\ndef melting_temperature_K(delta_H_kJ_mol, delta_S_J_mol_K):\n    return delta_H_kJ_mol * 1000 / delta_S_J_mol_K\n\ndef fraction_folded_urea(c_urea_M, delta_G_H2O_kJ_mol, m_kJ_mol_M, T_K=298):\n    R = 8.314\n    dG_unfold = (delta_G_H2O_kJ_mol - m_kJ_mol_M * c_urea_M) * 1000\n    K_unfold = math.exp(-dG_unfold / (R * T_K))\n    return 1 / (1 + K_unfold)\n",
+   "tests": [
+    {
+     "name": "Fraction folded at 298 K (ΔH=-200 kJ/mol, ΔS=-600 J/mol/K)",
+     "expected": "0.9998\n",
+     "code": "{{FUNC}}\nprint(f\"{fraction_folded(-200, -600, 298):.4f}\")"
+    },
+    {
+     "name": "Melting temperature (ΔH=-200 kJ/mol, ΔS=-600 J/mol/K)",
+     "expected": "333.33\n",
+     "code": "{{FUNC}}\nprint(f\"{melting_temperature_K(-200, -600):.2f}\")"
+    },
+    {
+     "name": "Fraction folded in water (ΔG_unfold=+20 kJ/mol, m=4 kJ/mol/M)",
+     "expected": "0.9997\n",
+     "code": "{{FUNC}}\nprint(f\"{fraction_folded_urea(0, 20, 4):.4f}\")"
+    },
+    {
+     "name": "Fraction folded at midpoint concentration C_m=5 M urea",
+     "expected": "0.5000\n",
+     "code": "{{FUNC}}\nprint(f\"{fraction_folded_urea(5, 20, 4):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "force-spectroscopy",
+   "title": "Single-Molecule Force Spectroscopy",
+   "chapterId": "biophysics-methods",
+   "content": "# Single-Molecule Force Spectroscopy\n\n## Probing Biology One Molecule at a Time\n\nSingle-molecule force spectroscopy (SMFS) uses atomic force microscopy (AFM) or optical tweezers to apply and measure piconewton forces on individual molecules — proteins, DNA, receptor-ligand bonds. This reveals mechanical properties invisible to bulk experiments.\n\n## Bell-Evans Model for Bond Rupture\n\nWhen a bond is pulled apart at a constant **loading rate r** (force increase per unit time, pN/s), the most probable **rupture force F*** is:\n\n$$F^* = \\frac{k_B T}{x_\\beta} \\ln\\left(\\frac{r \\, x_\\beta}{k_{\\text{off}} \\, k_B T}\\right)$$\n\n- **x_β** = distance to the transition state along the reaction coordinate (~0.1–1 nm)\n- **k_off** = spontaneous off-rate at zero force (s⁻¹)\n- Higher loading rates → higher rupture forces (the bond has less time to thermally escape)\n- F* increases **logarithmically** with loading rate\n\n## Optical Trap Fluctuations\n\nA trapped bead behaves as a **harmonic oscillator**. By the equipartition theorem, thermal energy partitions equally into each degree of freedom:\n\n$$\\frac{1}{2} k_{\\text{trap}} \\langle x^2 \\rangle = \\frac{1}{2} k_B T$$\n\nThe root-mean-square positional fluctuation is:\n\n$$\\sigma = \\sqrt{\\frac{k_B T}{k_{\\text{trap}}}}$$\n\nStiff traps (large k_trap) have small fluctuations — essential for detecting sub-nanometer displacements.\n\n## Stokes Drag Force\n\nWhen a bead moves through viscous fluid at velocity **v**, the drag force is:\n\n$$F_{\\text{drag}} = 6\\pi \\eta r v$$\n\nwhere **η** = fluid viscosity (≈ 1 mPa·s for water) and **r** = bead radius. This drag limits the speed of optical tweezers experiments.\n\n## Your Task\n\nImplement three functions:\n\n1. **`rupture_force_pN(r_pN_s, x_beta_nm, k_off_s=1.0, T_K=298)`** — Bell-Evans most probable rupture force in pN\n2. **`trap_fluctuation_nm(k_trap_pN_nm, T_K=298)`** — RMS bead displacement in an optical trap in nm\n3. **`stokes_drag_pN(r_nm, v_nm_s, eta_Pa_s=1e-3)`** — Stokes drag force in pN\n",
+   "starterCode": "import math\n\ndef rupture_force_pN(r_pN_s, x_beta_nm, k_off_s=1.0, T_K=298):\n    # k_B = 1.381e-23 J/K\n    # Convert: x_beta to meters, r to N/s\n    # F = (k_B*T/x_beta) * ln(r*x_beta / (k_off*k_B*T))\n    # Return result in pN\n    pass\n\ndef trap_fluctuation_nm(k_trap_pN_nm, T_K=298):\n    # k_B = 1.381e-23 J/K\n    # k_trap in N/m: 1 pN/nm = 1e-12/1e-9 = 1e-3 N/m\n    # sigma = sqrt(k_B*T / k_trap)\n    # Return result in nm\n    pass\n\ndef stokes_drag_pN(r_nm, v_nm_s, eta_Pa_s=1e-3):\n    # F = 6*pi*eta*r*v\n    # Convert r (nm→m), v (nm/s→m/s), return force in pN\n    pass\n",
+   "solution": "import math\n\ndef rupture_force_pN(r_pN_s, x_beta_nm, k_off_s=1.0, T_K=298):\n    k_B = 1.381e-23\n    x_beta_m = x_beta_nm * 1e-9\n    r_N_s = r_pN_s * 1e-12\n    F_N = (k_B * T_K / x_beta_m) * math.log(r_N_s * x_beta_m / (k_off_s * k_B * T_K))\n    return F_N / 1e-12\n\ndef trap_fluctuation_nm(k_trap_pN_nm, T_K=298):\n    k_B = 1.381e-23\n    k_trap_N_m = k_trap_pN_nm * 1e-3\n    sigma_m = math.sqrt(k_B * T_K / k_trap_N_m)\n    return sigma_m * 1e9\n\ndef stokes_drag_pN(r_nm, v_nm_s, eta_Pa_s=1e-3):\n    r_m = r_nm * 1e-9\n    v_m_s = v_nm_s * 1e-9\n    F_N = 6 * math.pi * eta_Pa_s * r_m * v_m_s\n    return F_N / 1e-12\n",
+   "tests": [
+    {
+     "name": "Bell-Evans rupture force at loading rate 1000 pN/s (x_β=0.3 nm, k_off=1/s)",
+     "expected": "58.8369\n",
+     "code": "{{FUNC}}\nprint(f\"{rupture_force_pN(1000, 0.3):.4f}\")"
+    },
+    {
+     "name": "Bell-Evans rupture force at 10x faster loading rate (10000 pN/s)",
+     "expected": "90.4236\n",
+     "code": "{{FUNC}}\nprint(f\"{rupture_force_pN(10000, 0.3):.4f}\")"
+    },
+    {
+     "name": "Optical trap fluctuation at k_trap=0.1 pN/nm",
+     "expected": "6.4151\n",
+     "code": "{{FUNC}}\nprint(f\"{trap_fluctuation_nm(0.1):.4f}\")"
+    },
+    {
+     "name": "Stokes drag on 500 nm bead moving at 1 μm/s in water",
+     "expected": "0.0094\n",
+     "code": "{{FUNC}}\nprint(f\"{stokes_drag_pN(500, 1000):.4f}\")"
+    }
+   ]
+  }
+ ]
+}

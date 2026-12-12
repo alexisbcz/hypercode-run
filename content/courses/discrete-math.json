@@ -1,0 +1,483 @@
+{
+ "id": "discrete-math",
+ "title": "Discrete Mathematics in Python",
+ "description": "Master discrete mathematics in Python — the mathematical backbone of CS. Implement propositional logic, set theory, relations, functions, combinatorics (Catalan numbers, Stirling numbers), induction, recurrence relations, generating functions, and graph theory from scratch.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><circle cx=\"8\" cy=\"8\" r=\"3\" fill=\"#A8B9CC\"></circle><circle cx=\"24\" cy=\"8\" r=\"3\" fill=\"#A8B9CC\"></circle><circle cx=\"8\" cy=\"24\" r=\"3\" fill=\"#A8B9CC\"></circle><circle cx=\"24\" cy=\"24\" r=\"3\" fill=\"#A8B9CC\"></circle><line x1=\"8\" y1=\"8\" x2=\"24\" y2=\"8\" stroke=\"#A8B9CC\" stroke-width=\"1.5\"></line><line x1=\"8\" y1=\"8\" x2=\"8\" y2=\"24\" stroke=\"#A8B9CC\" stroke-width=\"1.5\"></line><line x1=\"24\" y1=\"8\" x2=\"24\" y2=\"24\" stroke=\"#A8B9CC\" stroke-width=\"1.5\"></line><line x1=\"8\" y1=\"24\" x2=\"24\" y2=\"24\" stroke=\"#A8B9CC\" stroke-width=\"1.5\"></line><line x1=\"8\" y1=\"8\" x2=\"24\" y2=\"24\" stroke=\"#A8B9CC\" stroke-width=\"1.5\"></line></svg>",
+ "language": "python",
+ "runtimeLabel": "Pyodide",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "logic-proofs",
+   "title": "Logic & Proofs"
+  },
+  {
+   "id": "sets-relations-functions",
+   "title": "Sets, Relations & Functions"
+  },
+  {
+   "id": "counting-combinatorics",
+   "title": "Counting & Combinatorics"
+  },
+  {
+   "id": "induction-recurrences",
+   "title": "Induction & Recurrences"
+  },
+  {
+   "id": "graph-theory",
+   "title": "Graph Theory"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Discrete Mathematics?\n\nDiscrete mathematics is the mathematical backbone of computer science. Every CS undergraduate takes it in year one — it provides the language and tools that every other course builds on: logic for reasoning about programs, sets for data structures, relations for databases, counting for algorithm analysis, graphs for networks.\n\n- **Algorithm analysis** — big-O notation, recurrences, counting operations, asymptotic analysis all require combinatorics and recurrence theory.\n- **Cryptography & security** — modular arithmetic, number theory, group theory, and combinatorics are the mathematical core of every encryption scheme.\n- **Formal methods & compilers** — automata, grammars, and type theory all rest on predicate logic and set theory.\n- **Database theory** — relational algebra, functional dependencies, and normal forms are applications of set theory and relations.\n- **Machine learning** — graph neural networks, probabilistic graphical models, and information theory all use discrete structures.\n\n## What You'll Build\n\nEach lesson implements the core discrete math concept in Python — not just computing answers, but understanding the underlying structures.\n\n1. **Logic & Proofs** — truth tables, quantifiers, tautologies, De Morgan's laws, proof by induction and contradiction.\n2. **Sets, Relations & Functions** — power sets, Cartesian products, equivalence classes, injections, bijections.\n3. **Counting & Combinatorics** — permutations, combinations, inclusion-exclusion, pigeonhole, Stirling numbers, Catalan numbers.\n4. **Induction & Recurrences** — mathematical induction, linear recurrences, characteristic equations, generating functions.\n5. **Graph Theory** — degree sequences, Euler circuits, graph coloring, planar graphs, Euler's formula.\n\n## In-Browser Runtime\n\nAll code runs live in your browser via **Pyodide** — CPython compiled to WebAssembly.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## Continue Your Discrete Math Journey\n\n### Deeper Theory\n\n- **Abstract Algebra** — groups, rings, fields, and Galois theory (the algebra beneath cryptography).\n- **Automata & Formal Languages** — finite automata, context-free grammars, Turing machines, and decidability.\n- **Compilers** — apply formal languages directly: build a lexer, parser, and evaluator.\n\n### Applied Directions\n\n- **Algorithms** — sorting, graph algorithms, dynamic programming — all analyzed with the combinatorics from this course.\n- **Cryptography** — RSA, elliptic curves, and zero-knowledge proofs all rest on number theory and discrete probability.\n- **Information Theory** — entropy, Huffman coding, and channel capacity require combinatorics and probability.\n\n## References\n\n- *Discrete Mathematics and Its Applications* by Kenneth Rosen — the standard undergraduate textbook, thorough and clear.\n- *Concrete Mathematics* by Knuth, Graham & Patashnik — advanced combinatorics and generating functions, written for CS students.\n- *Introduction to the Theory of Computation* by Sipser — formal languages and computability built on the foundations here.\n- [MIT 6.042J](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/) — MIT's discrete math for CS, full lecture notes and problem sets free online.\n"
+ },
+ "lessons": [
+  {
+   "id": "propositional-logic",
+   "title": "Propositional Logic",
+   "chapterId": "logic-proofs",
+   "content": "## The Algebra of True and False\n\n**Propositional logic** is the foundation of mathematical reasoning. A **proposition** is any statement that is either true or false. We combine propositions using **logical connectives**:\n\n| Symbol | Name | Meaning |\n|--------|------|---------|\n| $\\neg p$ | Negation | not p |\n| $p \\land q$ | Conjunction | p and q |\n| $p \\lor q$ | Disjunction | p or q |\n| $p \\Rightarrow q$ | Implication | if p then q |\n| $p \\Leftrightarrow q$ | Biconditional | p iff q |\n\nA **tautology** is a formula that is true for every assignment of truth values. A **contradiction** is always false. A **satisfiable** formula is true for at least one assignment.\n\n**De Morgan's Laws** are fundamental:\n$$\\neg(p \\land q) \\equiv \\neg p \\lor \\neg q$$\n$$\\neg(p \\lor q) \\equiv \\neg p \\land \\neg q$$\n\n```python\n# Check De Morgan's first law\ndef check_tautology(expr):\n    for p in [True, False]:\n        for q in [True, False]:\n            if not expr(p, q):\n                return False\n    return True\n\ndemorgan = lambda p, q: (not (p and q)) == (not p or not q)\nprint(check_tautology(demorgan))  # True\n```\n\n### Your Task\n\nImplement:\n- `check_tautology(expr)` — returns `True` if the 2-variable boolean function is a tautology\n- `count_satisfying(expr, n_vars)` — returns how many truth assignments satisfy `expr`",
+   "starterCode": "from itertools import product\n\ndef check_tautology(expr):\n    # Try all combinations of p, q in {True, False}\n    # Return True if expr(p, q) is True for all of them\n    pass\n\ndef count_satisfying(expr, n_vars):\n    # Count how many truth assignments satisfy expr\n    # Use itertools.product([True, False], repeat=n_vars)\n    pass\n\n# De Morgan's law is a tautology\ndemorgan = lambda p, q: (not (p and q)) == (not p or not q)\nprint(check_tautology(demorgan))  # True\n",
+   "solution": "from itertools import product\n\ndef check_tautology(expr):\n    for vals in product([True, False], repeat=2):\n        if not expr(*vals):\n            return False\n    return True\n\ndef count_satisfying(expr, n_vars):\n    count = 0\n    for vals in product([True, False], repeat=n_vars):\n        if expr(*vals):\n            count += 1\n    return count\n\ndemorgan = lambda p, q: (not (p and q)) == (not p or not q)\nprint(check_tautology(demorgan))\n",
+   "tests": [
+    {
+     "name": "De Morgan's law is a tautology",
+     "expected": "True\n"
+    },
+    {
+     "name": "p OR NOT p is a tautology",
+     "code": "{{FUNC}}\nprint(check_tautology(lambda p, q: p or not p))",
+     "expected": "True\n"
+    },
+    {
+     "name": "p OR q satisfied by 3 of 4 assignments",
+     "code": "{{FUNC}}\nprint(count_satisfying(lambda p, q: p or q, 2))",
+     "expected": "3\n"
+    },
+    {
+     "name": "p AND NOT p is not a tautology",
+     "code": "{{FUNC}}\nprint(check_tautology(lambda p, q: p and not p))",
+     "expected": "False\n"
+    }
+   ]
+  },
+  {
+   "id": "predicate-logic",
+   "title": "Predicate Logic & Quantifiers",
+   "chapterId": "logic-proofs",
+   "content": "## From Propositions to Predicates\n\n**Predicate logic** (first-order logic) extends propositional logic with **predicates** — statements about objects — and **quantifiers** that range over domains.\n\nA **predicate** $P(x)$ is a statement about $x$ that becomes a proposition when $x$ is given a value. The two quantifiers are:\n\n$$\\forall x \\in D,\\ P(x) \\quad \\text{(universal: P holds for every x in D)}$$\n$$\\exists x \\in D,\\ P(x) \\quad \\text{(existential: P holds for at least one x in D)}$$\n\n**Negation of quantifiers** (De Morgan for quantifiers):\n$$\\neg(\\forall x,\\ P(x)) \\equiv \\exists x,\\ \\neg P(x)$$\n$$\\neg(\\exists x,\\ P(x)) \\equiv \\forall x,\\ \\neg P(x)$$\n\n```python\ndef for_all(domain, predicate):\n    return all(predicate(x) for x in domain)\n\ndef exists(domain, predicate):\n    return any(predicate(x) for x in domain)\n\n# Every number in {1..5} is positive\nprint(for_all(range(1, 6), lambda x: x > 0))  # True\n# Some number in {1..5} equals 3\nprint(exists(range(1, 6), lambda x: x == 3))  # True\n```\n\n### Nested Quantifiers\n\nOrder matters: $\\forall x\\, \\exists y,\\ P(x,y)$ differs from $\\exists y\\, \\forall x,\\ P(x,y)$.\n\n### Your Task\n\nImplement `for_all(domain, predicate)` and `exists(domain, predicate)` using Python's built-in `all` and `any`.",
+   "starterCode": "def for_all(domain, predicate):\n    # Return True if predicate(x) is True for every x in domain\n    pass\n\ndef exists(domain, predicate):\n    # Return True if predicate(x) is True for at least one x in domain\n    pass\n\nprint(for_all(range(1, 6), lambda x: x > 0))  # True\nprint(exists(range(1, 6), lambda x: x == 3))  # True\n",
+   "solution": "def for_all(domain, predicate):\n    return all(predicate(x) for x in domain)\n\ndef exists(domain, predicate):\n    return any(predicate(x) for x in domain)\n\nprint(for_all(range(1, 6), lambda x: x > 0))\nprint(exists(range(1, 6), lambda x: x == 3))\n",
+   "tests": [
+    {
+     "name": "for_all: every element of {1..5} is positive",
+     "code": "{{FUNC}}\nprint(for_all(range(1, 6), lambda x: x > 0))",
+     "expected": "True\n"
+    },
+    {
+     "name": "exists: some element of {1..5} equals 3",
+     "code": "{{FUNC}}\nprint(exists(range(1, 6), lambda x: x == 3))",
+     "expected": "True\n"
+    },
+    {
+     "name": "for_all: NOT every element of {1..5} is even",
+     "code": "{{FUNC}}\nprint(for_all(range(1, 6), lambda x: x % 2 == 0))",
+     "expected": "False\n"
+    },
+    {
+     "name": "exists: no element of {1..5} exceeds 10",
+     "code": "{{FUNC}}\nprint(exists(range(1, 6), lambda x: x > 10))",
+     "expected": "False\n"
+    }
+   ]
+  },
+  {
+   "id": "proof-techniques",
+   "title": "Proof Techniques",
+   "chapterId": "logic-proofs",
+   "content": "## The Art of Mathematical Proof\n\nMathematics is built on **proofs** — rigorous arguments that a statement is true. The main proof strategies are:\n\n**Direct proof**: Assume $P$, deduce $Q$ step by step.\n\n**Proof by contrapositive**: To prove $P \\Rightarrow Q$, prove instead $\\neg Q \\Rightarrow \\neg P$ (logically equivalent).\n\n**Proof by contradiction**: Assume the negation of what you want to prove, derive a contradiction.\n\n**Proof by induction**: Prove a base case $P(1)$, then prove $P(k) \\Rightarrow P(k+1)$.\n\n### Example: Direct Proof\n\n**Claim**: $1 + 2 + \\cdots + n = \\dfrac{n(n+1)}{2}$\n\nWe verify this computationally and use it:\n\n```python\ndef sum_formula(n):\n    return n * (n + 1) // 2\n\nprint(sum_formula(100))  # 5050\n```\n\n### Example: Proof by Contradiction — Infinitely Many Primes\n\nEuclid's proof: if only finitely many primes $p_1, \\ldots, p_k$ exist, then $N = p_1 \\cdots p_k + 1$ is not divisible by any of them — a contradiction, since every integer $> 1$ has a prime factor.\n\n```python\ndef euclid_contradiction(primes):\n    product = 1\n    for p in primes:\n        product *= p\n    candidate = product + 1\n    return all(candidate % p != 0 for p in primes)\n\nprint(euclid_contradiction([2, 3, 5]))  # True — 31 is not divisible by 2, 3, or 5\n```\n\n### Your Task\n\nImplement `sum_formula(n)` and `euclid_contradiction(primes)` as shown above.",
+   "starterCode": "def sum_formula(n):\n    # Return n*(n+1)//2\n    pass\n\ndef euclid_contradiction(primes):\n    # Compute product of all primes + 1\n    # Return True if it's not divisible by any prime in the list\n    pass\n\nprint(sum_formula(100))  # 5050\nprint(euclid_contradiction([2, 3, 5]))  # True\n",
+   "solution": "def sum_formula(n):\n    return n * (n + 1) // 2\n\ndef euclid_contradiction(primes):\n    product = 1\n    for p in primes:\n        product *= p\n    candidate = product + 1\n    return all(candidate % p != 0 for p in primes)\n\nprint(sum_formula(100))\nprint(euclid_contradiction([2, 3, 5]))\n",
+   "tests": [
+    {
+     "name": "sum_formula(100) = 5050",
+     "code": "{{FUNC}}\nprint(sum_formula(100))",
+     "expected": "5050\n"
+    },
+    {
+     "name": "euclid_contradiction([2,3,5]) = True",
+     "code": "{{FUNC}}\nprint(euclid_contradiction([2, 3, 5]))",
+     "expected": "True\n"
+    },
+    {
+     "name": "verify_induction: sum formula holds up to 1000",
+     "code": "{{FUNC}}\nprint(all(sum(range(1, n+1)) == sum_formula(n) for n in range(1, 1001)))",
+     "expected": "True\n"
+    },
+    {
+     "name": "euclid_contradiction([2,3,5,7,11,13]) = True",
+     "code": "{{FUNC}}\nprint(euclid_contradiction([2, 3, 5, 7, 11, 13]))",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "set-theory",
+   "title": "Set Theory",
+   "chapterId": "sets-relations-functions",
+   "content": "## Sets: The Foundation of Mathematics\n\nA **set** is an unordered collection of distinct objects. Sets are described by **membership**: $x \\in A$ means $x$ belongs to $A$.\n\n### Key Operations\n\n| Operation | Notation | Definition |\n|-----------|----------|------------|\n| Union | $A \\cup B$ | $\\{x : x \\in A \\text{ or } x \\in B\\}$ |\n| Intersection | $A \\cap B$ | $\\{x : x \\in A \\text{ and } x \\in B\\}$ |\n| Difference | $A \\setminus B$ | $\\{x : x \\in A \\text{ and } x \\notin B\\}$ |\n| Complement | $A^c$ | $\\{x \\in U : x \\notin A\\}$ |\n| Power set | $\\mathcal{P}(A)$ | Set of all subsets of $A$ |\n| Cartesian product | $A \\times B$ | $\\{(a,b) : a \\in A, b \\in B\\}$ |\n\n### Power Set\n\nIf $|A| = n$, then $|\\mathcal{P}(A)| = 2^n$. Every element either is or isn't in a subset — $n$ binary choices.\n\n```python\ndef power_set(s):\n    result = [frozenset()]\n    for elem in sorted(s):\n        result = result + [subset | {elem} for subset in result]\n    return result\n\nprint(len(power_set({1, 2, 3})))  # 8 = 2^3\n```\n\n### Cartesian Product\n\n$|A \\times B| = |A| \\cdot |B|$ — the product rule for counting.\n\n```python\ndef cartesian_product(A, B):\n    return [(a, b) for a in sorted(A) for b in sorted(B)]\n\nprint(len(cartesian_product({1, 2}, {3, 4, 5})))  # 6 = 2 × 3\n```\n\n### Your Task\n\nImplement `power_set(s)` and `cartesian_product(A, B)` as shown above.",
+   "starterCode": "def power_set(s):\n    # Start with {∅}, then for each element add it to every existing subset\n    result = [frozenset()]\n    for elem in sorted(s):\n        result = result + [subset | {elem} for subset in result]\n    return result\n\ndef cartesian_product(A, B):\n    # Return list of all (a, b) pairs\n    pass\n\nprint(len(power_set({1, 2, 3})))  # 8\nprint(len(cartesian_product({1, 2}, {3, 4, 5})))  # 6\n",
+   "solution": "def power_set(s):\n    result = [frozenset()]\n    for elem in sorted(s):\n        result = result + [subset | {elem} for subset in result]\n    return result\n\ndef cartesian_product(A, B):\n    return [(a, b) for a in sorted(A) for b in sorted(B)]\n\nprint(len(power_set({1, 2, 3})))\nprint(len(cartesian_product({1, 2}, {3, 4, 5})))\n",
+   "tests": [
+    {
+     "name": "|P({1,2,3})| = 8",
+     "code": "{{FUNC}}\nprint(len(power_set({1, 2, 3})))",
+     "expected": "8\n"
+    },
+    {
+     "name": "|{1,2} × {3,4,5}| = 6",
+     "code": "{{FUNC}}\nprint(len(cartesian_product({1, 2}, {3, 4, 5})))",
+     "expected": "6\n"
+    },
+    {
+     "name": "|P(∅)| = 1",
+     "code": "{{FUNC}}\nprint(len(power_set(set())))",
+     "expected": "1\n"
+    },
+    {
+     "name": "|P({1,2,3,4})| = 16",
+     "code": "{{FUNC}}\nprint(len(power_set({1, 2, 3, 4})))",
+     "expected": "16\n"
+    }
+   ]
+  },
+  {
+   "id": "relations",
+   "title": "Relations",
+   "chapterId": "sets-relations-functions",
+   "content": "## Binary Relations\n\nA **binary relation** $R$ on a set $A$ is a subset of $A \\times A$. We write $aRb$ (or $(a,b) \\in R$) when $a$ is related to $b$.\n\n### Key Properties\n\n| Property | Definition | Example |\n|----------|------------|---------|\n| **Reflexive** | $\\forall a,\\ (a,a) \\in R$ | $\\leq$ on $\\mathbb{Z}$ |\n| **Symmetric** | $(a,b) \\in R \\Rightarrow (b,a) \\in R$ | $=$ on $\\mathbb{Z}$ |\n| **Antisymmetric** | $(a,b),(b,a) \\in R \\Rightarrow a=b$ | $\\leq$ on $\\mathbb{Z}$ |\n| **Transitive** | $(a,b),(b,c) \\in R \\Rightarrow (a,c) \\in R$ | $<$ on $\\mathbb{Z}$ |\n\n### Equivalence Relations\n\nA relation that is reflexive, symmetric, and transitive is an **equivalence relation**. It partitions the domain into disjoint **equivalence classes** $[a] = \\{b : aRb\\}$.\n\n**Example**: \"same remainder mod 3\" is an equivalence relation on $\\mathbb{Z}$, with classes $[0], [1], [2]$.\n\n```python\ndef is_equivalence(relation, domain):\n    return (is_reflexive(relation, domain) and\n            is_symmetric(relation) and\n            is_transitive(relation))\n\n# R = {(1,1),(2,2),(3,3),(1,2),(2,1)} — two classes: {1,2} and {3}\nR = {(1,1),(2,2),(3,3),(1,2),(2,1)}\nprint(is_equivalence(R, {1,2,3}))  # True\n```\n\n### Your Task\n\nImplement `is_reflexive`, `is_symmetric`, `is_transitive`, and `is_equivalence`.",
+   "starterCode": "def is_reflexive(relation, domain):\n    # (x, x) must be in relation for every x in domain\n    pass\n\ndef is_symmetric(relation):\n    # If (a, b) is in relation, then (b, a) must also be\n    pass\n\ndef is_transitive(relation):\n    # If (a, b) and (b, c) are in relation, then (a, c) must be too\n    pass\n\ndef is_equivalence(relation, domain):\n    return (is_reflexive(relation, domain) and\n            is_symmetric(relation) and\n            is_transitive(relation))\n\nR = {(1,1),(2,2),(3,3),(1,2),(2,1)}\nprint(is_equivalence(R, {1,2,3}))  # True\n",
+   "solution": "def is_reflexive(relation, domain):\n    return all((x, x) in relation for x in domain)\n\ndef is_symmetric(relation):\n    return all((b, a) in relation for (a, b) in relation)\n\ndef is_transitive(relation):\n    for (a, b) in relation:\n        for (c, d) in relation:\n            if b == c and (a, d) not in relation:\n                return False\n    return True\n\ndef is_equivalence(relation, domain):\n    return (is_reflexive(relation, domain) and\n            is_symmetric(relation) and\n            is_transitive(relation))\n\nR = {(1,1),(2,2),(3,3),(1,2),(2,1)}\nprint(is_equivalence(R, {1,2,3}))\n",
+   "tests": [
+    {
+     "name": "is_equivalence: {(1,1),(2,2),(3,3),(1,2),(2,1)} on {1,2,3}",
+     "expected": "True\n"
+    },
+    {
+     "name": "is_reflexive: {(1,1),(2,2),(3,3)} on {1,2,3}",
+     "code": "{{FUNC}}\nprint(is_reflexive({(1,1),(2,2),(3,3)}, {1,2,3}))",
+     "expected": "True\n"
+    },
+    {
+     "name": "is_symmetric: {(1,2),(2,1),(3,3)}",
+     "code": "{{FUNC}}\nprint(is_symmetric({(1,2),(2,1),(3,3)}))",
+     "expected": "True\n"
+    },
+    {
+     "name": "is_transitive: {(1,2),(2,3),(1,3)}",
+     "code": "{{FUNC}}\nprint(is_transitive({(1,2),(2,3),(1,3)}))",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "functions",
+   "title": "Functions",
+   "chapterId": "sets-relations-functions",
+   "content": "## Functions as Mappings\n\nA **function** $f: A \\to B$ assigns to each element of $A$ (the **domain**) exactly one element of $B$ (the **codomain**). The **range** (or image) is $f(A) = \\{f(a) : a \\in A\\}$.\n\n### Classification\n\n| Name | Definition | Condition |\n|------|------------|-----------|\n| **Injective** (one-to-one) | $f(a) = f(b) \\Rightarrow a = b$ | distinct inputs → distinct outputs |\n| **Surjective** (onto) | $\\forall b \\in B,\\ \\exists a,\\ f(a) = b$ | every output is reached |\n| **Bijective** | injective and surjective | perfect pairing |\n\nA bijection from $A$ to $B$ implies $|A| = |B|$.\n\n```python\ndef is_injective(f_dict):\n    values = list(f_dict.values())\n    return len(values) == len(set(values))\n\ndef is_surjective(f_dict, codomain):\n    return set(f_dict.values()) == codomain\n\ndef is_bijective(f_dict, codomain):\n    return is_injective(f_dict) and is_surjective(f_dict, codomain)\n\nf = {1: 'a', 2: 'b', 3: 'c'}\nprint(is_bijective(f, {'a', 'b', 'c'}))  # True\n```\n\n### Composition and Inverse\n\n$(g \\circ f)(x) = g(f(x))$. A function $f$ has an inverse $f^{-1}$ if and only if it is bijective.\n\n### Your Task\n\nImplement `is_injective`, `is_surjective`, and `is_bijective` as shown above.",
+   "starterCode": "def is_injective(f_dict):\n    # Distinct inputs must map to distinct outputs\n    values = list(f_dict.values())\n    return len(values) == len(set(values))\n\ndef is_surjective(f_dict, codomain):\n    # The image must equal the entire codomain\n    pass\n\ndef is_bijective(f_dict, codomain):\n    return is_injective(f_dict) and is_surjective(f_dict, codomain)\n\nf = {1: 'a', 2: 'b', 3: 'c'}\nprint(is_bijective(f, {'a', 'b', 'c'}))  # True\n",
+   "solution": "def is_injective(f_dict):\n    values = list(f_dict.values())\n    return len(values) == len(set(values))\n\ndef is_surjective(f_dict, codomain):\n    return set(f_dict.values()) == codomain\n\ndef is_bijective(f_dict, codomain):\n    return is_injective(f_dict) and is_surjective(f_dict, codomain)\n\nf = {1: 'a', 2: 'b', 3: 'c'}\nprint(is_bijective(f, {'a', 'b', 'c'}))\n",
+   "tests": [
+    {
+     "name": "is_bijective({1:'a',2:'b',3:'c'}, {'a','b','c'}) = True",
+     "expected": "True\n"
+    },
+    {
+     "name": "is_injective({1:'a',2:'a',3:'c'}) = False (collision)",
+     "code": "{{FUNC}}\nprint(is_injective({1: 'a', 2: 'a', 3: 'c'}))",
+     "expected": "False\n"
+    },
+    {
+     "name": "is_surjective({1:'a',2:'b'}, {'a','b'}) = True",
+     "code": "{{FUNC}}\nprint(is_surjective({1: 'a', 2: 'b'}, {'a', 'b'}))",
+     "expected": "True\n"
+    },
+    {
+     "name": "is_injective({1:'a',2:'b',3:'c'}) = True",
+     "code": "{{FUNC}}\nprint(is_injective({1: 'a', 2: 'b', 3: 'c'}))",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "basic-counting",
+   "title": "Basic Counting",
+   "chapterId": "counting-combinatorics",
+   "content": "## The Art of Counting\n\nCombinatorics answers the question: **how many ways can something happen?**\n\n### Fundamental Rules\n\n**Product rule**: If task A can be done in $m$ ways and task B in $n$ ways independently, together there are $m \\cdot n$ ways.\n\n**Sum rule**: If task A can be done in $m$ ways OR task B in $n$ ways (mutually exclusive), there are $m + n$ ways total.\n\n### Permutations and Combinations\n\n**Permutation** $P(n, r)$ — ordered arrangements of $r$ items from $n$:\n$$P(n, r) = \\frac{n!}{(n-r)!}$$\n\n**Combination** $C(n, r) = \\binom{n}{r}$ — unordered selections of $r$ items from $n$:\n$$\\binom{n}{r} = \\frac{n!}{r!(n-r)!}$$\n\n**Arrangements with repetition** — $r$ choices from $n$ options with replacement: $n^r$\n\n```python\nimport math\n\ndef permutations(n, r):\n    return math.factorial(n) // math.factorial(n - r)\n\ndef combinations(n, r):\n    return math.factorial(n) // (math.factorial(r) * math.factorial(n - r))\n\ndef arrangements_with_repetition(n, r):\n    return n ** r\n\nprint(permutations(5, 3))   # 60  (5×4×3)\nprint(combinations(10, 3))  # 120\n```\n\n### Your Task\n\nImplement `permutations(n, r)`, `combinations(n, r)`, and `arrangements_with_repetition(n, r)`.",
+   "starterCode": "import math\n\ndef permutations(n, r):\n    # n! / (n-r)!\n    pass\n\ndef combinations(n, r):\n    # n! / (r! * (n-r)!)\n    pass\n\ndef arrangements_with_repetition(n, r):\n    # n^r\n    pass\n\nprint(permutations(5, 3))   # 60\nprint(combinations(10, 3))  # 120\n",
+   "solution": "import math\n\ndef permutations(n, r):\n    return math.factorial(n) // math.factorial(n - r)\n\ndef combinations(n, r):\n    return math.factorial(n) // (math.factorial(r) * math.factorial(n - r))\n\ndef arrangements_with_repetition(n, r):\n    return n ** r\n\nprint(permutations(5, 3))\nprint(combinations(10, 3))\n",
+   "tests": [
+    {
+     "name": "P(5,3) = 60",
+     "code": "{{FUNC}}\nprint(permutations(5, 3))",
+     "expected": "60\n"
+    },
+    {
+     "name": "C(10,3) = 120",
+     "code": "{{FUNC}}\nprint(combinations(10, 3))",
+     "expected": "120\n"
+    },
+    {
+     "name": "2^8 binary strings = 256",
+     "code": "{{FUNC}}\nprint(arrangements_with_repetition(2, 8))",
+     "expected": "256\n"
+    },
+    {
+     "name": "C(52,5) poker hands = 2598960",
+     "code": "{{FUNC}}\nprint(combinations(52, 5))",
+     "expected": "2598960\n"
+    }
+   ]
+  },
+  {
+   "id": "inclusion-exclusion",
+   "title": "Inclusion-Exclusion & Pigeonhole",
+   "chapterId": "counting-combinatorics",
+   "content": "## Counting Unions and Avoiding Overlaps\n\n### Inclusion-Exclusion Principle\n\nWhen events overlap, naive addition double-counts intersections. The **inclusion-exclusion principle** corrects this:\n\n$$|A \\cup B| = |A| + |B| - |A \\cap B|$$\n\n$$|A \\cup B \\cup C| = |A| + |B| + |C| - |A \\cap B| - |A \\cap C| - |B \\cap C| + |A \\cap B \\cap C|$$\n\n### Derangements\n\nA **derangement** is a permutation with no fixed points (no element stays in its original position). The count $D(n)$ satisfies:\n$$D(n) = (n-1)(D(n-1) + D(n-2)), \\quad D(0)=1,\\ D(1)=0$$\n\nThis follows from inclusion-exclusion applied to the $n!$ permutations.\n\n### Pigeonhole Principle\n\nIf $n+1$ objects are placed in $n$ bins, at least one bin contains 2 or more objects.\n\n**Generalized**: If $kn + 1$ objects go into $n$ bins, some bin has at least $k+1$ objects.\n\n```python\ndef derangements(n):\n    if n == 0: return 1\n    if n == 1: return 0\n    d = [0] * (n + 1)\n    d[0], d[1] = 1, 0\n    for i in range(2, n + 1):\n        d[i] = (i - 1) * (d[i-1] + d[i-2])\n    return d[n]\n\nprint(derangements(4))  # 9\n```\n\n### Your Task\n\nImplement `inclusion_exclusion_3`, `derangements`, and `min_pigeons_for_guarantee`.",
+   "starterCode": "def inclusion_exclusion_3(a, b, c, ab, ac, bc, abc):\n    # |A ∪ B ∪ C| = |A| + |B| + |C| - |A∩B| - |A∩C| - |B∩C| + |A∩B∩C|\n    pass\n\ndef derangements(n):\n    if n == 0: return 1\n    if n == 1: return 0\n    d = [0] * (n + 1)\n    d[0], d[1] = 1, 0\n    for i in range(2, n + 1):\n        d[i] = (i - 1) * (d[i-1] + d[i-2])\n    return d[n]\n\ndef min_pigeons_for_guarantee(holes):\n    # Minimum pigeons to guarantee 2 in the same hole\n    return holes + 1\n\nprint(derangements(4))  # 9\n",
+   "solution": "def inclusion_exclusion_3(a, b, c, ab, ac, bc, abc):\n    return a + b + c - ab - ac - bc + abc\n\ndef derangements(n):\n    if n == 0: return 1\n    if n == 1: return 0\n    d = [0] * (n + 1)\n    d[0], d[1] = 1, 0\n    for i in range(2, n + 1):\n        d[i] = (i - 1) * (d[i-1] + d[i-2])\n    return d[n]\n\ndef min_pigeons_for_guarantee(holes):\n    return holes + 1\n\nprint(derangements(4))\n",
+   "tests": [
+    {
+     "name": "D(4) = 9 derangements",
+     "expected": "9\n"
+    },
+    {
+     "name": "inclusion_exclusion_3(10,15,20,5,4,6,2) = 32",
+     "code": "{{FUNC}}\nprint(inclusion_exclusion_3(10, 15, 20, 5, 4, 6, 2))",
+     "expected": "32\n"
+    },
+    {
+     "name": "D(5) = 44 derangements",
+     "code": "{{FUNC}}\nprint(derangements(5))",
+     "expected": "44\n"
+    },
+    {
+     "name": "pigeonhole: 12 holes → 13 pigeons needed",
+     "code": "{{FUNC}}\nprint(min_pigeons_for_guarantee(12))",
+     "expected": "13\n"
+    }
+   ]
+  },
+  {
+   "id": "advanced-combinatorics",
+   "title": "Advanced Combinatorics",
+   "chapterId": "counting-combinatorics",
+   "content": "## Stars and Bars, Stirling Numbers, Catalan Numbers\n\n### Stars and Bars\n\nThe number of ways to distribute $n$ identical objects into $k$ distinct bins (allowing empty bins) is:\n$$\\binom{n+k-1}{k-1}$$\n\n*Intuition*: arrange $n$ stars and $k-1$ bars in a row — each arrangement defines a distribution.\n\n**Example**: 3 coins into 2 pockets: $\\binom{4}{1} = 4$ ways (0+3, 1+2, 2+1, 3+0... but 4 because 0 included).\n\nWait: 5 balls into 3 bins: $\\binom{5+3-1}{3-1} = \\binom{7}{2} = 21$.\n\n### Stirling Numbers of the Second Kind\n\n$S(n, k)$ counts the ways to partition $n$ **labeled** elements into $k$ **non-empty** unlabeled subsets:\n$$S(n,k) = k \\cdot S(n-1,k) + S(n-1,k-1), \\quad S(0,0)=1$$\n\n### Catalan Numbers\n\n$$C_n = \\frac{1}{n+1}\\binom{2n}{n}$$\n\nThey count: valid parenthesizations, full binary trees, monotone lattice paths, and more.\n$C_0=1, C_1=1, C_2=2, C_3=5, C_4=14, C_5=42$.\n\n```python\nimport math\n\ndef stars_and_bars(n, k):\n    return math.comb(n + k - 1, k - 1)\n\ndef catalan(n):\n    return math.comb(2 * n, n) // (n + 1)\n\nprint(stars_and_bars(5, 3))  # 21\nprint(catalan(5))            # 42\n```\n\n### Your Task\n\nImplement `stars_and_bars(n, k)`, `stirling_second(n, k)`, and `catalan(n)`.",
+   "starterCode": "import math\n\ndef stars_and_bars(n, k):\n    # C(n + k - 1, k - 1)\n    return math.comb(n + k - 1, k - 1)\n\ndef stirling_second(n, k):\n    # S(n,k) = k*S(n-1,k) + S(n-1,k-1), S(0,0)=1\n    if n == 0 and k == 0: return 1\n    if n == 0 or k == 0: return 0\n    return k * stirling_second(n-1, k) + stirling_second(n-1, k-1)\n\ndef catalan(n):\n    # C(2n, n) / (n + 1)\n    pass\n\nprint(stars_and_bars(5, 3))  # 21\nprint(catalan(5))            # 42\n",
+   "solution": "import math\n\ndef stars_and_bars(n, k):\n    return math.comb(n + k - 1, k - 1)\n\ndef stirling_second(n, k):\n    if n == 0 and k == 0: return 1\n    if n == 0 or k == 0: return 0\n    return k * stirling_second(n-1, k) + stirling_second(n-1, k-1)\n\ndef catalan(n):\n    return math.comb(2 * n, n) // (n + 1)\n\nprint(stars_and_bars(5, 3))\nprint(catalan(5))\n",
+   "tests": [
+    {
+     "name": "stars_and_bars(5, 3) = 21",
+     "code": "{{FUNC}}\nprint(stars_and_bars(5, 3))",
+     "expected": "21\n"
+    },
+    {
+     "name": "catalan(5) = 42",
+     "code": "{{FUNC}}\nprint(catalan(5))",
+     "expected": "42\n"
+    },
+    {
+     "name": "stirling_second(4, 2) = 7",
+     "code": "{{FUNC}}\nprint(stirling_second(4, 2))",
+     "expected": "7\n"
+    },
+    {
+     "name": "catalan(10) = 16796",
+     "code": "{{FUNC}}\nprint(catalan(10))",
+     "expected": "16796\n"
+    }
+   ]
+  },
+  {
+   "id": "induction",
+   "title": "Mathematical Induction",
+   "chapterId": "induction-recurrences",
+   "content": "## Proof by Induction\n\n**Mathematical induction** proves statements of the form $P(n)$ for all $n \\geq n_0$:\n\n1. **Base case**: Prove $P(n_0)$.\n2. **Inductive step**: Assume $P(k)$ (inductive hypothesis), prove $P(k+1)$.\n\n### Classic Example: Sum Formula\n\n**Theorem**: $\\displaystyle\\sum_{i=1}^{n} i = \\frac{n(n+1)}{2}$\n\n**Proof**: Base case $n=1$: $1 = 1 \\cdot 2 / 2$ ✓. Inductive step: assume it holds for $k$. Then:\n$$\\sum_{i=1}^{k+1} i = \\frac{k(k+1)}{2} + (k+1) = \\frac{(k+1)(k+2)}{2} \\checkmark$$\n\n### Sum of Squares\n\n$$\\sum_{i=1}^{n} i^2 = \\frac{n(n+1)(2n+1)}{6}$$\n\n### Strong Induction\n\nIn **strong induction**, the hypothesis is $P(1) \\land P(2) \\land \\cdots \\land P(k)$, not just $P(k)$. This is equivalent in power but more convenient for some proofs (e.g., unique prime factorization).\n\n```python\ndef verify_sum_of_squares(n):\n    actual = sum(i**2 for i in range(1, n+1))\n    formula = n * (n + 1) * (2 * n + 1) // 6\n    return actual == formula\n\nprint(verify_sum_of_squares(100))  # True\n```\n\n### Your Task\n\nImplement the three verification functions below.",
+   "starterCode": "def verify_sum_formula(n):\n    # Check sum(1..n) == n*(n+1)//2\n    actual = sum(range(1, n + 1))\n    formula = n * (n + 1) // 2\n    return actual == formula\n\ndef verify_sum_of_squares(n):\n    # Check sum(i^2 for i in 1..n) == n*(n+1)*(2n+1)//6\n    pass\n\ndef verify_geometric_sum(n, r):\n    # Check 1 + r + r^2 + ... + r^n == (r^(n+1) - 1) // (r - 1)\n    pass\n\ndef strong_induction_fib(n):\n    # Verify F(i) < 2^i for all i in 1..n (Fibonacci bound)\n    pass\n\nprint(verify_sum_formula(1000))\n",
+   "solution": "def verify_sum_formula(n):\n    actual = sum(range(1, n + 1))\n    formula = n * (n + 1) // 2\n    return actual == formula\n\ndef verify_sum_of_squares(n):\n    actual = sum(i**2 for i in range(1, n+1))\n    formula = n * (n + 1) * (2 * n + 1) // 6\n    return actual == formula\n\ndef verify_geometric_sum(n, r):\n    actual = sum(r**i for i in range(n + 1))\n    formula = (r**(n+1) - 1) // (r - 1)\n    return actual == formula\n\ndef strong_induction_fib(n):\n    fibs = [0, 1]\n    for i in range(2, n + 1):\n        fibs.append(fibs[-1] + fibs[-2])\n    return all(fibs[i] < 2**i for i in range(1, n + 1))\n\nprint(verify_sum_formula(1000))\n",
+   "tests": [
+    {
+     "name": "sum formula holds up to n=1000",
+     "expected": "True\n"
+    },
+    {
+     "name": "sum of squares formula holds up to n=100",
+     "code": "{{FUNC}}\nprint(verify_sum_of_squares(100))",
+     "expected": "True\n"
+    },
+    {
+     "name": "geometric sum formula holds for r=3, n=10",
+     "code": "{{FUNC}}\nprint(verify_geometric_sum(10, 3))",
+     "expected": "True\n"
+    },
+    {
+     "name": "Fibonacci satisfies F(n) < 2^n for n=1..30",
+     "code": "{{FUNC}}\nprint(strong_induction_fib(30))",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "recurrences",
+   "title": "Recurrence Relations",
+   "chapterId": "induction-recurrences",
+   "content": "## Counting with Recurrences\n\nA **recurrence relation** defines a sequence by expressing $a_n$ in terms of previous terms. Combined with initial conditions, it uniquely determines the sequence.\n\n### Linear Recurrences\n\nA **linear homogeneous recurrence** with constant coefficients:\n$$a_n = c_1 a_{n-1} + c_2 a_{n-2} + \\cdots + c_k a_{n-k}$$\n\n**Characteristic equation**: substitute $a_n = r^n$ to get $r^k = c_1 r^{k-1} + \\cdots + c_k$. If roots $r_1, r_2, \\ldots$ are distinct, the solution is:\n$$a_n = \\alpha_1 r_1^n + \\alpha_2 r_2^n + \\cdots$$\n\n**Fibonacci**: $F_n = F_{n-1} + F_{n-2}$, $F_0=0$, $F_1=1$.\nCharacteristic roots $r = \\frac{1 \\pm \\sqrt{5}}{2}$ (golden ratio $\\phi$ and its conjugate).\n\n### Towers of Hanoi\n\n$T(n) = 2T(n-1) + 1$, $T(1)=1$. Closed form: $T(n) = 2^n - 1$.\n\n```python\ndef solve_linear_recurrence(coeffs, initial, n):\n    seq = list(initial)\n    k = len(coeffs)\n    while len(seq) <= n:\n        next_val = sum(coeffs[i] * seq[-(i+1)] for i in range(k))\n        seq.append(next_val)\n    return seq[n]\n\n# Fibonacci: coeffs=[1,1], initial=[0,1]\nprint(solve_linear_recurrence([1, 1], [0, 1], 10))  # 55\n```\n\n### Your Task\n\nImplement `solve_fibonacci`, `solve_linear_recurrence`, and `towers_of_hanoi_count`.",
+   "starterCode": "def solve_fibonacci(n):\n    if n <= 1: return n\n    a, b = 0, 1\n    for _ in range(2, n + 1):\n        a, b = b, a + b\n    return b\n\ndef solve_linear_recurrence(coeffs, initial, n):\n    # coeffs = [c1, c2, ...]: a[n] = c1*a[n-1] + c2*a[n-2] + ...\n    # initial = [a[0], a[1], ...]\n    seq = list(initial)\n    k = len(coeffs)\n    while len(seq) <= n:\n        next_val = sum(coeffs[i] * seq[-(i+1)] for i in range(k))\n        seq.append(next_val)\n    return seq[n]\n\ndef towers_of_hanoi_count(n):\n    # Closed form: 2^n - 1\n    pass\n\nprint(solve_fibonacci(10))  # 55\n",
+   "solution": "def solve_fibonacci(n):\n    if n <= 1: return n\n    a, b = 0, 1\n    for _ in range(2, n + 1):\n        a, b = b, a + b\n    return b\n\ndef solve_linear_recurrence(coeffs, initial, n):\n    seq = list(initial)\n    k = len(coeffs)\n    while len(seq) <= n:\n        next_val = sum(coeffs[i] * seq[-(i+1)] for i in range(k))\n        seq.append(next_val)\n    return seq[n]\n\ndef towers_of_hanoi_count(n):\n    return 2**n - 1\n\nprint(solve_fibonacci(10))\n",
+   "tests": [
+    {
+     "name": "F(10) = 55",
+     "expected": "55\n"
+    },
+    {
+     "name": "solve_linear_recurrence gives F(15) = 610",
+     "code": "{{FUNC}}\nprint(solve_linear_recurrence([1, 1], [0, 1], 15))",
+     "expected": "610\n"
+    },
+    {
+     "name": "towers_of_hanoi_count(10) = 1023",
+     "code": "{{FUNC}}\nprint(towers_of_hanoi_count(10))",
+     "expected": "1023\n"
+    },
+    {
+     "name": "arithmetic recurrence: a[n]=2a[n-1]-a[n-2], a[0]=1,a[1]=2 gives a[5]=6",
+     "code": "{{FUNC}}\nprint(solve_linear_recurrence([2, -1], [1, 2], 5))",
+     "expected": "6\n"
+    }
+   ]
+  },
+  {
+   "id": "generating-functions",
+   "title": "Generating Functions",
+   "chapterId": "induction-recurrences",
+   "content": "## Encoding Sequences as Power Series\n\nA **generating function** encodes a sequence $a_0, a_1, a_2, \\ldots$ as a formal power series:\n$$A(x) = a_0 + a_1 x + a_2 x^2 + \\cdots = \\sum_{n=0}^{\\infty} a_n x^n$$\n\nWe manipulate $A(x)$ algebraically — multiplication, differentiation, partial fractions — to extract combinatorial information.\n\n### Convolution = Multiplication\n\nIf $A(x) = \\sum a_n x^n$ and $B(x) = \\sum b_n x^n$, then:\n$$A(x) \\cdot B(x) = \\sum_n \\left(\\sum_{k=0}^{n} a_k b_{n-k}\\right) x^n$$\n\nThe coefficient of $x^n$ counts ways to choose items from $A$ and $B$ that sum to $n$.\n\n### Catalan Numbers via Generating Functions\n\nThe Catalan number OGF satisfies $C(x) = 1 + x \\cdot C(x)^2$, giving:\n$$C_n = \\frac{1}{n+1}\\binom{2n}{n}, \\quad C_0=1,\\ C_1=1,\\ C_2=2,\\ C_3=5,\\ C_4=14,\\ C_5=42$$\n\n```python\nimport math\n\ndef catalan(n):\n    return math.comb(2 * n, n) // (n + 1)\n\ndef ogf_multiply(f, g, terms):\n    result = [0] * terms\n    for i, fi in enumerate(f):\n        for j, gj in enumerate(g):\n            if i + j < terms:\n                result[i + j] += fi * gj\n    return result\n\nprint(catalan(5))                           # 42\nprint(ogf_multiply([1,1,1], [1,1,1], 5))   # [1, 2, 3, 2, 1]\n```\n\n### Your Task\n\nImplement `catalan(n)`, `ogf_multiply(f, g, terms)`, and `extract_coefficient(ogf, n)`.",
+   "starterCode": "import math\n\ndef catalan(n):\n    # C(2n, n) // (n + 1)\n    return math.comb(2 * n, n) // (n + 1)\n\ndef ogf_multiply(f, g, terms):\n    # Multiply two OGFs (coefficient lists) keeping only first 'terms' coefficients\n    result = [0] * terms\n    for i, fi in enumerate(f):\n        for j, gj in enumerate(g):\n            if i + j < terms:\n                result[i + j] += fi * gj\n    return result\n\ndef extract_coefficient(ogf, n):\n    # Return coefficient of x^n (ogf[n]), or 0 if out of range\n    pass\n\nprint(catalan(5))\nprint(ogf_multiply([1,1,1], [1,1,1], 5))\n",
+   "solution": "import math\n\ndef catalan(n):\n    return math.comb(2 * n, n) // (n + 1)\n\ndef ogf_multiply(f, g, terms):\n    result = [0] * terms\n    for i, fi in enumerate(f):\n        for j, gj in enumerate(g):\n            if i + j < terms:\n                result[i + j] += fi * gj\n    return result\n\ndef extract_coefficient(ogf, n):\n    if n < len(ogf):\n        return ogf[n]\n    return 0\n\nprint(catalan(5))\nprint(ogf_multiply([1,1,1], [1,1,1], 5))\n",
+   "tests": [
+    {
+     "name": "catalan(5) = 42",
+     "code": "{{FUNC}}\nprint(catalan(5))",
+     "expected": "42\n"
+    },
+    {
+     "name": "ogf_multiply([1,1,1],[1,1,1],5) = [1,2,3,2,1]",
+     "code": "{{FUNC}}\nprint(ogf_multiply([1,1,1], [1,1,1], 5))",
+     "expected": "[1, 2, 3, 2, 1]\n"
+    },
+    {
+     "name": "catalan(10) = 16796",
+     "code": "{{FUNC}}\nprint(catalan(10))",
+     "expected": "16796\n"
+    },
+    {
+     "name": "coeff of x^4 in [1,1,1,1,1]^2 = 5",
+     "code": "{{FUNC}}\nprint(extract_coefficient(ogf_multiply([1,1,1,1,1],[1,1,1,1,1], 10), 4))",
+     "expected": "5\n"
+    }
+   ]
+  },
+  {
+   "id": "graph-fundamentals",
+   "title": "Graph Fundamentals",
+   "chapterId": "graph-theory",
+   "content": "## Graphs: Structure Without Position\n\nA **graph** $G = (V, E)$ consists of a set of **vertices** $V$ and **edges** $E \\subseteq V \\times V$. Graphs model pairwise relationships: social networks, road maps, circuit boards, dependencies.\n\n### Terminology\n\n- **Degree** $\\deg(v)$: number of edges incident to $v$\n- **Degree sequence**: sorted list of all vertex degrees\n- **Simple graph**: no self-loops, no multi-edges\n- **Complete graph** $K_n$: every pair of vertices connected; $|E| = \\binom{n}{2}$\n\n### Handshaking Lemma\n\n$$\\sum_{v \\in V} \\deg(v) = 2|E|$$\n\n*Proof*: each edge contributes 1 to each of its two endpoints' degrees.\n\n**Corollary**: the number of odd-degree vertices is always even.\n\n```python\ndef degree_sequence(adj_list):\n    return sorted([len(neighbors) for neighbors in adj_list.values()])\n\ndef handshaking_lemma(adj_list):\n    degree_sum = sum(len(neighbors) for neighbors in adj_list.values())\n    edges = sum(len(n) for n in adj_list.values()) // 2\n    return degree_sum == 2 * edges\n\nK4 = {0: [1,2,3], 1: [0,2,3], 2: [0,1,3], 3: [0,1,2]}\nprint(degree_sequence(K4))     # [3, 3, 3, 3]\nprint(handshaking_lemma(K4))   # True\n```\n\n### Your Task\n\nImplement `degree_sequence`, `handshaking_lemma`, and `is_simple_graph`.",
+   "starterCode": "def degree_sequence(adj_list):\n    # Return sorted list of vertex degrees\n    return sorted([len(neighbors) for neighbors in adj_list.values()])\n\ndef handshaking_lemma(adj_list):\n    # Verify: sum of degrees == 2 * |E|\n    degree_sum = sum(len(neighbors) for neighbors in adj_list.values())\n    edges = sum(len(n) for n in adj_list.values()) // 2\n    return degree_sum == 2 * edges\n\ndef is_simple_graph(adj_list):\n    # Return False if any self-loop or repeated edge exists\n    pass\n\nK4 = {0: [1,2,3], 1: [0,2,3], 2: [0,1,3], 3: [0,1,2]}\nprint(degree_sequence(K4))\nprint(handshaking_lemma(K4))\n",
+   "solution": "def degree_sequence(adj_list):\n    return sorted([len(neighbors) for neighbors in adj_list.values()])\n\ndef handshaking_lemma(adj_list):\n    degree_sum = sum(len(neighbors) for neighbors in adj_list.values())\n    edges = sum(len(n) for n in adj_list.values()) // 2\n    return degree_sum == 2 * edges\n\ndef is_simple_graph(adj_list):\n    for v, neighbors in adj_list.items():\n        if v in neighbors:\n            return False\n        if len(neighbors) != len(set(neighbors)):\n            return False\n    return True\n\nK4 = {0: [1,2,3], 1: [0,2,3], 2: [0,1,3], 3: [0,1,2]}\nprint(degree_sequence(K4))\nprint(handshaking_lemma(K4))\n",
+   "tests": [
+    {
+     "name": "K4 degree sequence = [3,3,3,3]",
+     "code": "{{FUNC}}\nK4 = {0: [1,2,3], 1: [0,2,3], 2: [0,1,3], 3: [0,1,2]}\nprint(degree_sequence(K4))",
+     "expected": "[3, 3, 3, 3]\n"
+    },
+    {
+     "name": "handshaking lemma holds for triangle",
+     "code": "{{FUNC}}\nprint(handshaking_lemma({0: [1,2], 1: [0,2], 2: [0,1]}))",
+     "expected": "True\n"
+    },
+    {
+     "name": "sum of K4 degrees = 12",
+     "code": "{{FUNC}}\nK4 = {0: [1,2,3], 1: [0,2,3], 2: [0,1,3], 3: [0,1,2]}\nprint(sum(degree_sequence(K4)))",
+     "expected": "12\n"
+    },
+    {
+     "name": "triangle is a simple graph",
+     "code": "{{FUNC}}\nprint(is_simple_graph({0: [1,2], 1: [0,2], 2: [0,1]}))",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "euler-hamilton",
+   "title": "Euler & Hamilton Paths",
+   "chapterId": "graph-theory",
+   "content": "## Traversal Problems\n\n### Euler Paths and Circuits\n\nAn **Euler path** visits every edge exactly once. An **Euler circuit** is an Euler path that starts and ends at the same vertex.\n\n**Euler's Theorem** (1736, the Königsberg bridge problem):\n- A connected graph has an **Euler circuit** iff every vertex has **even degree**.\n- A connected graph has an **Euler path** (not circuit) iff exactly **two vertices have odd degree**.\n\nThe classic Königsberg bridge graph has four vertices of odd degree (3, 3, 3, 5) — no Euler path exists.\n\n### Hamilton Paths and Cycles\n\nA **Hamilton path** visits every vertex exactly once. A **Hamilton cycle** returns to the start.\n\nUnlike Euler, there is **no simple degree condition** for Hamilton paths. The problem is NP-complete in general (related to the Travelling Salesman Problem).\n\n**Dirac's theorem**: If every vertex of a graph on $n \\geq 3$ vertices has degree $\\geq n/2$, a Hamilton cycle exists.\n\n```python\ndef has_euler_circuit(adj_list):\n    return all(len(neighbors) % 2 == 0\n               for neighbors in adj_list.values())\n\n# Cycle C4: all degrees 2 → Euler circuit exists\nC4 = {0: [1,3], 1: [0,2], 2: [1,3], 3: [2,0]}\nprint(has_euler_circuit(C4))  # True\n```\n\n### Your Task\n\nImplement `has_euler_circuit`, `has_euler_path`, and `is_connected`.",
+   "starterCode": "def has_euler_circuit(adj_list):\n    # True iff every vertex has even degree\n    return all(len(neighbors) % 2 == 0\n               for neighbors in adj_list.values())\n\ndef has_euler_path(adj_list):\n    # True iff exactly 2 vertices have odd degree\n    odd = sum(1 for neighbors in adj_list.values() if len(neighbors) % 2 != 0)\n    return odd == 2\n\ndef is_connected(adj_list):\n    # BFS/DFS to check that all vertices are reachable from the first\n    if not adj_list:\n        return True\n    start = next(iter(adj_list))\n    visited = set()\n    stack = [start]\n    while stack:\n        v = stack.pop()\n        if v not in visited:\n            visited.add(v)\n            for u in adj_list[v]:\n                if u not in visited:\n                    stack.append(u)\n    return visited == set(adj_list.keys())\n\nC4 = {0: [1,3], 1: [0,2], 2: [1,3], 3: [2,0]}\nprint(has_euler_circuit(C4))  # True\n",
+   "solution": "def has_euler_circuit(adj_list):\n    return all(len(neighbors) % 2 == 0\n               for neighbors in adj_list.values())\n\ndef has_euler_path(adj_list):\n    odd = sum(1 for neighbors in adj_list.values() if len(neighbors) % 2 != 0)\n    return odd == 2\n\ndef is_connected(adj_list):\n    if not adj_list:\n        return True\n    start = next(iter(adj_list))\n    visited = set()\n    stack = [start]\n    while stack:\n        v = stack.pop()\n        if v not in visited:\n            visited.add(v)\n            for u in adj_list[v]:\n                if u not in visited:\n                    stack.append(u)\n    return visited == set(adj_list.keys())\n\nC4 = {0: [1,3], 1: [0,2], 2: [1,3], 3: [2,0]}\nprint(has_euler_circuit(C4))\n",
+   "tests": [
+    {
+     "name": "C4 has an Euler circuit (all degrees even)",
+     "expected": "True\n"
+    },
+    {
+     "name": "path graph P3 has Euler path (2 odd-degree vertices)",
+     "code": "{{FUNC}}\nprint(has_euler_path({0: [1], 1: [0, 2], 2: [1]}))",
+     "expected": "True\n"
+    },
+    {
+     "name": "K2,3 has no Euler circuit (A and B have odd degree 3)",
+     "code": "{{FUNC}}\nK23 = {'A': ['C','D','E'], 'B': ['C','D','E'], 'C': ['A','B'], 'D': ['A','B'], 'E': ['A','B']}\nprint(has_euler_circuit(K23))",
+     "expected": "False\n"
+    },
+    {
+     "name": "triangle is connected",
+     "code": "{{FUNC}}\nprint(is_connected({0: [1,2], 1: [0,2], 2: [0,1]}))",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "graph-coloring",
+   "title": "Graph Coloring & Planar Graphs",
+   "chapterId": "graph-theory",
+   "content": "## Coloring and Planarity\n\n### Graph Coloring\n\nA **proper coloring** assigns colors to vertices so that no two adjacent vertices share a color. The **chromatic number** $\\chi(G)$ is the minimum number of colors needed.\n\n- $K_n$ requires $n$ colors: $\\chi(K_n) = n$\n- **Bipartite graphs**: $\\chi = 2$ (two-colorable). A graph is bipartite iff it has no odd cycles.\n- **Four Color Theorem** (1976): every planar graph satisfies $\\chi(G) \\leq 4$.\n- **Greedy coloring** gives an upper bound: $\\chi(G) \\leq \\Delta(G) + 1$ where $\\Delta$ is the maximum degree.\n\n```python\ndef greedy_coloring(adj_list):\n    colors = {}\n    for v in sorted(adj_list.keys()):\n        used = {colors[u] for u in adj_list[v] if u in colors}\n        c = 0\n        while c in used:\n            c += 1\n        colors[v] = c\n    return len(set(colors.values()))\n\n# K3 needs 3 colors\nprint(greedy_coloring({0:[1,2], 1:[0,2], 2:[0,1]}))  # 3\n```\n\n### Planar Graphs and Euler's Formula\n\nA graph is **planar** if it can be drawn in the plane without edge crossings. For any connected planar graph:\n$$V - E + F = 2$$\nwhere $F$ is the number of faces (including the outer face). This is **Euler's polyhedron formula**.\n\n**Example**: cube has $V=8$, $E=12$, $F=6$: $8 - 12 + 6 = 2$ ✓\n\n### Your Task\n\nImplement `greedy_coloring` and `euler_formula_check`.",
+   "starterCode": "def greedy_coloring(adj_list):\n    colors = {}\n    for v in sorted(adj_list.keys()):\n        used = {colors[u] for u in adj_list[v] if u in colors}\n        c = 0\n        while c in used:\n            c += 1\n        colors[v] = c\n    return len(set(colors.values()))\n\ndef euler_formula_check(V, E, F):\n    # Return True if V - E + F == 2\n    pass\n\nprint(greedy_coloring({0: [1,2], 1: [0,2], 2: [0,1]}))  # 3\n",
+   "solution": "def greedy_coloring(adj_list):\n    colors = {}\n    for v in sorted(adj_list.keys()):\n        used = {colors[u] for u in adj_list[v] if u in colors}\n        c = 0\n        while c in used:\n            c += 1\n        colors[v] = c\n    return len(set(colors.values()))\n\ndef euler_formula_check(V, E, F):\n    return V - E + F == 2\n\nprint(greedy_coloring({0: [1,2], 1: [0,2], 2: [0,1]}))\n",
+   "tests": [
+    {
+     "name": "K3 needs 3 colors (triangle)",
+     "expected": "3\n"
+    },
+    {
+     "name": "C4 needs 2 colors (bipartite cycle)",
+     "code": "{{FUNC}}\nprint(greedy_coloring({0: [1,3], 1: [0,2], 2: [1,3], 3: [2,0]}))",
+     "expected": "2\n"
+    },
+    {
+     "name": "Euler formula: tetrahedron V=4, E=6, F=4",
+     "code": "{{FUNC}}\nprint(euler_formula_check(4, 6, 4))",
+     "expected": "True\n"
+    },
+    {
+     "name": "Euler formula: cube V=8, E=12, F=6",
+     "code": "{{FUNC}}\nprint(euler_formula_check(8, 12, 6))",
+     "expected": "True\n"
+    }
+   ]
+  }
+ ]
+}

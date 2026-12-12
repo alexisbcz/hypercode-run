@@ -1,0 +1,502 @@
+{
+ "id": "options-pricing",
+ "title": "options-pricing",
+ "description": "Learn why Options Pricing in Python is worth learning and what this interactive course covers.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><path d=\"M4 26 Q10 26 14 20 Q18 14 28 6\" stroke=\"#10b981\" stroke-width=\"2\" stroke-linecap=\"round\"></path><line x1=\"4\" y1=\"6\" x2=\"4\" y2=\"28\" stroke=\"#10b981\" stroke-width=\"1.5\" stroke-linecap=\"round\"></line><line x1=\"4\" y1=\"28\" x2=\"28\" y2=\"28\" stroke=\"#10b981\" stroke-width=\"1.5\" stroke-linecap=\"round\"></line></svg>",
+ "language": "python",
+ "runtimeLabel": "Python runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "basics",
+   "title": "Basics"
+  },
+  {
+   "id": "black-scholes",
+   "title": "Black-Scholes"
+  },
+  {
+   "id": "greeks",
+   "title": "Greeks"
+  },
+  {
+   "id": "numerical-methods",
+   "title": "Numerical Methods"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why Options Pricing?\n\nOptions are financial contracts that give the holder the right — but not the obligation — to buy or sell an asset at a fixed price before a given date. Pricing them correctly is one of the central problems of quantitative finance. The Black-Scholes formula, published in 1973, earned its inventors the Nobel Prize in Economics and launched the modern derivatives industry.\n\nThis course implements options pricing from first principles in pure Python. No scipy, no numpy — just the mathematics as code.\n\nYou will implement:\n\n- **Basics** — Call and put payoffs, put-call parity, intrinsic and time value\n- **Black-Scholes** — The closed-form formula using the normal CDF, plus implied volatility via bisection\n- **Greeks** — Delta, gamma, theta, vega, and rho — the sensitivities that drive hedging\n- **Numerical Methods** — Binomial trees (1-step and N-step), American options, Monte Carlo, Asian options, and barrier options"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## What's Next\n\n- **Risk Management** — Delta hedging, vega risk, and Greeks-based position management\n- **Algorithmic Trading** — Options strategies (spreads, straddles, condors) as systematic positions\n- **Stochastic Calculus** — The Itô calculus that underlies Black-Scholes and its extensions\n"
+ },
+ "lessons": [
+  {
+   "id": "call-put-payoffs",
+   "title": "Call & Put Payoffs",
+   "chapterId": "basics",
+   "content": "## Call & Put Payoffs\n\nOptions are financial contracts that give the holder the right (but not obligation) to buy or sell an asset at a predetermined price called the **strike price** (K).\n\n### Call Option Payoff\n\nA **call option** gives the right to *buy* the asset. At expiration, with the asset at price S:\n\n- If S > K: exercise the option, profit = S - K\n- If S ≤ K: let the option expire worthless, profit = 0\n\n$$\\text{Call Payoff} = \\max(S - K, 0)$$\n\n### Put Option Payoff\n\nA **put option** gives the right to *sell* the asset. At expiration:\n\n- If S < K: exercise the option, profit = K - S\n- If S ≥ K: let the option expire worthless, profit = 0\n\n$$\\text{Put Payoff} = \\max(K - S, 0)$$\n\n### Example\n\nIf K = 100:\n- Stock at 110 → call pays 10, put pays 0\n- Stock at 90 → call pays 0, put pays 10\n\nImplement both payoff functions below.",
+   "starterCode": "def call_payoff(S, K):\n    \"\"\"Return the payoff of a call option at expiration.\"\"\"\n    pass\n\ndef put_payoff(S, K):\n    \"\"\"Return the payoff of a put option at expiration.\"\"\"\n    pass",
+   "solution": "def call_payoff(S, K):\n    \"\"\"Return the payoff of a call option at expiration.\"\"\"\n    return max(S - K, 0)\n\ndef put_payoff(S, K):\n    \"\"\"Return the payoff of a put option at expiration.\"\"\"\n    return max(K - S, 0)",
+   "tests": [
+    {
+     "name": "call payoff in-the-money",
+     "code": "{{FUNC}}\nprint(call_payoff(110, 100))",
+     "expected": "10\n"
+    },
+    {
+     "name": "put payoff in-the-money",
+     "code": "{{FUNC}}\nprint(put_payoff(90, 100))",
+     "expected": "10\n"
+    },
+    {
+     "name": "call payoff out-of-the-money",
+     "code": "{{FUNC}}\nprint(call_payoff(90, 100))",
+     "expected": "0\n"
+    },
+    {
+     "name": "put payoff out-of-the-money",
+     "code": "{{FUNC}}\nprint(put_payoff(110, 100))",
+     "expected": "0\n"
+    }
+   ]
+  },
+  {
+   "id": "put-call-parity",
+   "title": "Put-Call Parity",
+   "chapterId": "basics",
+   "content": "## Put-Call Parity\n\n**Put-call parity** is a fundamental relationship between European call and put prices on the same underlying asset with the same strike and expiry.\n\n### The Relationship\n\n$$C - P = S - K e^{-rT}$$\n\nRearranging:\n\n- **Call from put:** $C = P + S - K e^{-rT}$\n- **Put from call:** $P = C - S + K e^{-rT}$\n\nWhere:\n- C = call price\n- P = put price\n- S = current stock price\n- K = strike price\n- r = risk-free rate (continuously compounded)\n- T = time to expiry (in years)\n\n### Why Does It Hold?\n\nConsider two portfolios:\n1. Long call + cash $K e^{-rT}$\n2. Long put + long stock\n\nBoth have identical payoffs at expiry, so they must have the same price today (no arbitrage).\n\n### Example\n\nGiven: S = 100, K = 95, r = 5%, T = 1 year, P = 5.00\n\n$$C = 5 + 100 - 95 \\cdot e^{-0.05} = 14.6332$$\n\nImplement both conversion functions using Python's `math.exp`.",
+   "starterCode": "import math\n\ndef pcp_call_from_put(put_price, S, K, r, T):\n    \"\"\"Derive call price from put price using put-call parity.\"\"\"\n    pass\n\ndef pcp_put_from_call(call_price, S, K, r, T):\n    \"\"\"Derive put price from call price using put-call parity.\"\"\"\n    pass",
+   "solution": "import math\n\ndef pcp_call_from_put(put_price, S, K, r, T):\n    \"\"\"Derive call price from put price using put-call parity.\"\"\"\n    return put_price + S - K * math.exp(-r * T)\n\ndef pcp_put_from_call(call_price, S, K, r, T):\n    \"\"\"Derive put price from call price using put-call parity.\"\"\"\n    return call_price - S + K * math.exp(-r * T)",
+   "tests": [
+    {
+     "name": "call from put (S=100, K=95, r=0.05, T=1)",
+     "code": "{{FUNC}}\nprint(round(pcp_call_from_put(5, 100, 95, 0.05, 1.0), 4))",
+     "expected": "14.6332\n"
+    },
+    {
+     "name": "put from call (S=100, K=100, r=0.05, T=1)",
+     "code": "{{FUNC}}\nprint(round(pcp_put_from_call(10.4506, 100, 100, 0.05, 1.0), 4))",
+     "expected": "5.5735\n"
+    },
+    {
+     "name": "call from put (S=50, K=50, r=0.03, T=0.5)",
+     "code": "{{FUNC}}\nprint(round(pcp_call_from_put(3, 50, 50, 0.03, 0.5), 4))",
+     "expected": "3.7444\n"
+    },
+    {
+     "name": "parity holds: call - put = S - K*exp(-rT)",
+     "code": "{{FUNC}}\nimport math\nC = pcp_call_from_put(5, 100, 95, 0.05, 1.0)\nP = 5.0\nprint(round(C - P, 4) == round(100 - 95*math.exp(-0.05), 4))",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "intrinsic-time-value",
+   "title": "Intrinsic vs Time Value",
+   "chapterId": "basics",
+   "content": "## Intrinsic vs Time Value\n\nAn option's price (called the **premium**) has two components:\n\n$$\\text{Option Price} = \\text{Intrinsic Value} + \\text{Time Value}$$\n\n### Intrinsic Value\n\nThe **intrinsic value** is the payoff if the option were exercised right now — it's the \"real\" value based on the current stock price versus the strike.\n\nFor a call option:\n$$\\text{Intrinsic Value} = \\max(S - K, 0)$$\n\nAn option is:\n- **In-the-money (ITM):** intrinsic value > 0\n- **At-the-money (ATM):** S ≈ K\n- **Out-of-the-money (OTM):** intrinsic value = 0\n\n### Time Value\n\nThe **time value** is the extra premium above intrinsic value. It reflects the possibility that the option could become more valuable before expiry.\n\n$$\\text{Time Value} = \\text{Option Price} - \\text{Intrinsic Value}$$\n\nTime value is always ≥ 0 for a European option. It:\n- Decreases as expiry approaches (called **theta decay**)\n- Is highest for ATM options\n- Depends on volatility, time to expiry, and interest rates\n\n### Example\n\nA call with S = 105, K = 100, market price = 8.00:\n- Intrinsic value = max(105 - 100, 0) = 5\n- Time value = 8 - 5 = 3",
+   "starterCode": "def intrinsic_value_call(S, K):\n    \"\"\"Return the intrinsic value of a call option.\"\"\"\n    pass\n\ndef time_value(option_price, intrinsic):\n    \"\"\"Return the time value of an option given its price and intrinsic value.\"\"\"\n    pass",
+   "solution": "def intrinsic_value_call(S, K):\n    \"\"\"Return the intrinsic value of a call option.\"\"\"\n    return max(S - K, 0)\n\ndef time_value(option_price, intrinsic):\n    \"\"\"Return the time value of an option given its price and intrinsic value.\"\"\"\n    return option_price - intrinsic",
+   "tests": [
+    {
+     "name": "intrinsic value ITM call",
+     "code": "{{FUNC}}\nprint(intrinsic_value_call(105, 100))",
+     "expected": "5\n"
+    },
+    {
+     "name": "time value with positive intrinsic",
+     "code": "{{FUNC}}\nprint(time_value(15, 10))",
+     "expected": "5\n"
+    },
+    {
+     "name": "intrinsic value OTM call is zero",
+     "code": "{{FUNC}}\nprint(intrinsic_value_call(95, 100))",
+     "expected": "0\n"
+    },
+    {
+     "name": "time value when option is OTM (all time value)",
+     "code": "{{FUNC}}\nprint(time_value(7, 0))",
+     "expected": "7\n"
+    }
+   ]
+  },
+  {
+   "id": "black-scholes",
+   "title": "Black-Scholes Formula",
+   "chapterId": "black-scholes",
+   "content": "## Black-Scholes Formula\n\nThe **Black-Scholes model** (1973) gives a closed-form price for European options under the assumption that the stock follows geometric Brownian motion.\n\n### Inputs\n\n| Symbol | Meaning |\n|--------|---------|\n| S | Current stock price |\n| K | Strike price |\n| T | Time to expiry (years) |\n| r | Risk-free rate (continuously compounded) |\n| σ | Volatility (annualized standard deviation of log-returns). *Note: in finance, σ denotes volatility/standard deviation — not the sigmoid function used in ML.* |\n\n### Formula\n\nFirst compute $d_1$ and $d_2$:\n\n$$d_1 = \\frac{\\ln(S/K) + (r + \\sigma^2/2)T}{\\sigma\\sqrt{T}}$$\n\n$$d_2 = d_1 - \\sigma\\sqrt{T}$$\n\nThen the call and put prices are:\n\n$$C = S \\cdot N(d_1) - K e^{-rT} \\cdot N(d_2)$$\n\n$$P = K e^{-rT} \\cdot N(-d_2) - S \\cdot N(-d_1)$$\n\nwhere $N(x)$ is the standard normal CDF.\n\n### Normal CDF via erfc\n\nPython's `math.erfc` gives the complementary error function. We can compute:\n\n$$N(x) = \\frac{1}{2} \\operatorname{erfc}\\!\\left(\\frac{-x}{\\sqrt{2}}\\right)$$\n\n### Example Verification\n\nFor S=K=100, T=1, r=0.05, σ=0.2:\n- d₁ = (ln(1) + 0.07) / 0.2 = 0.35\n- d₂ = 0.35 - 0.2 = 0.15\n- C ≈ 10.4506",
+   "starterCode": "import math\n\ndef norm_cdf(x):\n    \"\"\"Standard normal CDF using math.erfc.\"\"\"\n    return 0.5 * math.erfc(-x / math.sqrt(2))\n\ndef bs_call(S, K, T, r, sigma):\n    \"\"\"Black-Scholes European call price.\"\"\"\n    pass\n\ndef bs_put(S, K, T, r, sigma):\n    \"\"\"Black-Scholes European put price.\"\"\"\n    pass",
+   "solution": "import math\n\ndef norm_cdf(x):\n    \"\"\"Standard normal CDF using math.erfc.\"\"\"\n    return 0.5 * math.erfc(-x / math.sqrt(2))\n\ndef bs_call(S, K, T, r, sigma):\n    \"\"\"Black-Scholes European call price.\"\"\"\n    d1 = (math.log(S / K) + (r + sigma**2 / 2) * T) / (sigma * math.sqrt(T))\n    d2 = d1 - sigma * math.sqrt(T)\n    return S * norm_cdf(d1) - K * math.exp(-r * T) * norm_cdf(d2)\n\ndef bs_put(S, K, T, r, sigma):\n    \"\"\"Black-Scholes European put price.\"\"\"\n    d1 = (math.log(S / K) + (r + sigma**2 / 2) * T) / (sigma * math.sqrt(T))\n    d2 = d1 - sigma * math.sqrt(T)\n    return K * math.exp(-r * T) * norm_cdf(-d2) - S * norm_cdf(-d1)",
+   "tests": [
+    {
+     "name": "ATM call price (S=K=100, T=1, r=0.05, sigma=0.2)",
+     "code": "{{FUNC}}\nprint(round(bs_call(100, 100, 1, 0.05, 0.2), 4))",
+     "expected": "10.4506\n"
+    },
+    {
+     "name": "ATM put price (S=K=100, T=1, r=0.05, sigma=0.2)",
+     "code": "{{FUNC}}\nprint(round(bs_put(100, 100, 1, 0.05, 0.2), 4))",
+     "expected": "5.5735\n"
+    },
+    {
+     "name": "ITM call (S=110, K=100, T=1, r=0.05, sigma=0.25)",
+     "code": "{{FUNC}}\nprint(round(bs_call(110, 100, 1, 0.05, 0.25), 4))",
+     "expected": "19.3051\n"
+    },
+    {
+     "name": "OTM put (S=90, K=100, T=0.5, r=0.03, sigma=0.3)",
+     "code": "{{FUNC}}\nprint(round(bs_put(90, 100, 0.5, 0.03, 0.3), 4))",
+     "expected": "12.9257\n"
+    },
+    {
+     "name": "numerical stability: extreme params produce finite non-negative prices",
+     "code": "{{FUNC}}\nimport math\n# Very short time to expiry\nc1 = bs_call(100, 100, 0.001, 0.05, 0.2)\np1 = bs_put(100, 100, 0.001, 0.05, 0.2)\n# Very high volatility\nc2 = bs_call(100, 100, 1, 0.05, 5.0)\np2 = bs_put(100, 100, 1, 0.05, 5.0)\n# Very low volatility\nc3 = bs_call(100, 100, 1, 0.05, 0.001)\np3 = bs_put(100, 100, 1, 0.05, 0.001)\n# Deep ITM / OTM\nc4 = bs_call(200, 50, 1, 0.05, 0.3)\np4 = bs_put(50, 200, 1, 0.05, 0.3)\nresults = [c1, p1, c2, p2, c3, p3, c4, p4]\nall_finite = all(math.isfinite(v) for v in results)\nall_nonneg = all(v >= -1e-10 for v in results)\nprint(all_finite)\nprint(all_nonneg)",
+     "expected": "True\nTrue\n"
+    }
+   ]
+  },
+  {
+   "id": "implied-volatility",
+   "title": "Implied Volatility (Bisection)",
+   "chapterId": "black-scholes",
+   "content": "## Implied Volatility\n\nThe **implied volatility** (IV) is the volatility value σ that, when plugged into Black-Scholes, produces the observed market price of the option. (Recall that σ here denotes volatility, as is standard in finance — not the sigmoid function from ML.)\n\nUnlike the other Black-Scholes inputs (S, K, T, r), volatility is not directly observable. Traders quote options prices in terms of their implied volatility.\n\n### The Inverse Problem\n\nWe want to find σ such that:\n$$\\text{BS}(S, K, T, r, \\sigma) = \\text{market price}$$\n\nThere is no closed-form solution, so we use a **root-finding algorithm**.\n\n### Bisection Method\n\nThe bisection method works on a function f(σ) = BS(σ) - market_price:\n\n1. Start with a bracket [lo, hi] = [0.001, 5.0] — we know IV lies in this range\n2. Compute mid = (lo + hi) / 2\n3. If f(mid) > 0, the true σ is lower: hi = mid\n4. If f(mid) < 0, the true σ is higher: lo = mid\n5. Repeat until |f(mid)| < 1e-6 or 100 iterations\n\nThis works because BS price is **monotonically increasing** in σ.\n\n### The Volatility Smile and Skew\n\nIn theory (under Black-Scholes assumptions), all options on the same underlying with the same expiry should have the **same** implied volatility regardless of strike. In practice, they do not.\n\n**Volatility smile**: OTM puts and OTM calls both have higher IV than ATM options, forming a U-shaped curve when plotting IV vs. strike. This is common in FX markets.\n\n**Volatility skew**: OTM puts have significantly higher IV than OTM calls, creating a downward-sloping curve. This is the dominant pattern in equity index options and reflects the market pricing crash risk (investors pay more for downside protection).\n\nThe smile/skew exists because real return distributions have **fat tails** and **negative skewness** — violations of the lognormal assumption in Black-Scholes. Models like **stochastic volatility** (Heston) and **local volatility** (Dupire) were developed specifically to capture these patterns.\n\n### Example\n\nIf the market shows a call at 10.4506 for S=K=100, T=1, r=0.05, then the implied vol is approximately 0.2000 (20%).",
+   "starterCode": "import math\n\ndef norm_cdf(x):\n    return 0.5 * math.erfc(-x / math.sqrt(2))\n\ndef bs_call(S, K, T, r, sigma):\n    d1 = (math.log(S / K) + (r + sigma**2 / 2) * T) / (sigma * math.sqrt(T))\n    d2 = d1 - sigma * math.sqrt(T)\n    return S * norm_cdf(d1) - K * math.exp(-r * T) * norm_cdf(d2)\n\ndef bs_put(S, K, T, r, sigma):\n    d1 = (math.log(S / K) + (r + sigma**2 / 2) * T) / (sigma * math.sqrt(T))\n    d2 = d1 - sigma * math.sqrt(T)\n    return K * math.exp(-r * T) * norm_cdf(-d2) - S * norm_cdf(-d1)\n\ndef implied_vol(market_price, S, K, T, r, option_type='call'):\n    \"\"\"Find implied volatility using bisection search.\"\"\"\n    pass",
+   "solution": "import math\n\ndef norm_cdf(x):\n    return 0.5 * math.erfc(-x / math.sqrt(2))\n\ndef bs_call(S, K, T, r, sigma):\n    d1 = (math.log(S / K) + (r + sigma**2 / 2) * T) / (sigma * math.sqrt(T))\n    d2 = d1 - sigma * math.sqrt(T)\n    return S * norm_cdf(d1) - K * math.exp(-r * T) * norm_cdf(d2)\n\ndef bs_put(S, K, T, r, sigma):\n    d1 = (math.log(S / K) + (r + sigma**2 / 2) * T) / (sigma * math.sqrt(T))\n    d2 = d1 - sigma * math.sqrt(T)\n    return K * math.exp(-r * T) * norm_cdf(-d2) - S * norm_cdf(-d1)\n\ndef implied_vol(market_price, S, K, T, r, option_type='call'):\n    \"\"\"Find implied volatility using bisection search.\"\"\"\n    def price(sigma):\n        if option_type == 'call':\n            return bs_call(S, K, T, r, sigma)\n        return bs_put(S, K, T, r, sigma)\n    lo, hi = 0.001, 5.0\n    mid = (lo + hi) / 2\n    for _ in range(100):\n        mid = (lo + hi) / 2\n        diff = price(mid) - market_price\n        if abs(diff) < 1e-6:\n            break\n        if diff > 0:\n            hi = mid\n        else:\n            lo = mid\n    return mid",
+   "tests": [
+    {
+     "name": "implied vol for ATM call (should recover 0.2)",
+     "code": "{{FUNC}}\nprint(round(implied_vol(10.4506, 100, 100, 1, 0.05), 4))",
+     "expected": "0.2\n"
+    },
+    {
+     "name": "implied vol for ATM put (should recover 0.2)",
+     "code": "{{FUNC}}\nprint(round(implied_vol(5.5735, 100, 100, 1, 0.05, 'put'), 4))",
+     "expected": "0.2\n"
+    },
+    {
+     "name": "implied vol for ITM call (should recover 0.25)",
+     "code": "{{FUNC}}\nprint(round(implied_vol(19.3051, 110, 100, 1, 0.05), 4))",
+     "expected": "0.25\n"
+    },
+    {
+     "name": "IV roundtrip: BS price -> IV -> BS price",
+     "code": "{{FUNC}}\noriginal_sigma = 0.3\nprice = bs_call(100, 100, 1, 0.05, original_sigma)\nrecovered = implied_vol(price, 100, 100, 1, 0.05)\nprint(round(abs(recovered - original_sigma) < 1e-4))",
+     "expected": "1\n"
+    },
+    {
+     "name": "Volatility smile: OTM put has higher IV than ATM",
+     "code": "{{FUNC}}\n# Simulate a smile: price OTM put with higher vol, then recover IV\notm_put_price = bs_put(100, 90, 1, 0.05, 0.30)\natm_put_price = bs_put(100, 100, 1, 0.05, 0.20)\niv_otm = implied_vol(otm_put_price, 100, 90, 1, 0.05, 'put')\niv_atm = implied_vol(atm_put_price, 100, 100, 1, 0.05, 'put')\nprint(round(iv_otm, 2) > round(iv_atm, 2))",
+     "expected": "True\n"
+    },
+    {
+     "name": "Volatility skew: IV increases as strike decreases (put side)",
+     "code": "{{FUNC}}\n# Simulate skew: lower strikes priced with progressively higher vol\nstrikes = [90, 95, 100]\nvols = [0.30, 0.25, 0.20]\nivs = []\nfor K, v in zip(strikes, vols):\n    price = bs_put(100, K, 1, 0.05, v)\n    iv = implied_vol(price, 100, K, 1, 0.05, 'put')\n    ivs.append(round(iv, 4))\nprint(ivs[0] > ivs[1] > ivs[2])",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "bs-delta",
+   "title": "Delta (Call & Put)",
+   "chapterId": "black-scholes",
+   "content": "## Delta: The First Greek\n\n**Delta** (Δ) measures how much the option price changes for a $1 move in the underlying stock price:\n\n$$\\Delta = \\frac{\\partial V}{\\partial S}$$\n\n### Black-Scholes Delta\n\nFor a European call:\n$$\\Delta_{\\text{call}} = N(d_1)$$\n\nFor a European put:\n$$\\Delta_{\\text{put}} = N(d_1) - 1$$\n\nSince $0 \\leq N(d_1) \\leq 1$:\n- Call delta is always between 0 and 1\n- Put delta is always between -1 and 0\n\n### Interpretation\n\n- Delta ≈ 0.6 means: the call gains ~$0.60 for every $1 the stock rises\n- An ATM option has delta ≈ 0.5 (call) or ≈ -0.5 (put)\n- A deep ITM call has delta ≈ 1 (moves dollar-for-dollar with the stock)\n- A deep OTM call has delta ≈ 0 (barely reacts to stock moves)\n\n### Delta as Probability\n\nDelta is also approximately equal to the risk-neutral probability that the option expires in-the-money.\n\n### Delta Hedging\n\nIf you sell 1 call option (delta = 0.6), you can hedge by buying 0.6 shares of stock. This creates a **delta-neutral** portfolio that is insensitive to small stock moves.",
+   "starterCode": "import math\n\ndef norm_cdf(x):\n    return 0.5 * math.erfc(-x / math.sqrt(2))\n\ndef bs_delta_call(S, K, T, r, sigma):\n    \"\"\"Delta of a European call option.\"\"\"\n    pass\n\ndef bs_delta_put(S, K, T, r, sigma):\n    \"\"\"Delta of a European put option.\"\"\"\n    pass",
+   "solution": "import math\n\ndef norm_cdf(x):\n    return 0.5 * math.erfc(-x / math.sqrt(2))\n\ndef bs_delta_call(S, K, T, r, sigma):\n    \"\"\"Delta of a European call option.\"\"\"\n    d1 = (math.log(S / K) + (r + sigma**2 / 2) * T) / (sigma * math.sqrt(T))\n    return norm_cdf(d1)\n\ndef bs_delta_put(S, K, T, r, sigma):\n    \"\"\"Delta of a European put option.\"\"\"\n    d1 = (math.log(S / K) + (r + sigma**2 / 2) * T) / (sigma * math.sqrt(T))\n    return norm_cdf(d1) - 1",
+   "tests": [
+    {
+     "name": "call delta ATM (S=K=100, T=1, r=0.05, sigma=0.2)",
+     "code": "{{FUNC}}\nprint(round(bs_delta_call(100, 100, 1, 0.05, 0.2), 4))",
+     "expected": "0.6368\n"
+    },
+    {
+     "name": "put delta ATM (S=K=100, T=1, r=0.05, sigma=0.2)",
+     "code": "{{FUNC}}\nprint(round(bs_delta_put(100, 100, 1, 0.05, 0.2), 4))",
+     "expected": "-0.3632\n"
+    },
+    {
+     "name": "call delta ITM (S=110, K=100, T=1, r=0.05, sigma=0.2)",
+     "code": "{{FUNC}}\nprint(round(bs_delta_call(110, 100, 1, 0.05, 0.2), 4))",
+     "expected": "0.7958\n"
+    },
+    {
+     "name": "put delta OTM (S=90, K=100, T=1, r=0.05, sigma=0.2)",
+     "code": "{{FUNC}}\nprint(round(bs_delta_put(90, 100, 1, 0.05, 0.2), 4))",
+     "expected": "-0.5702\n"
+    }
+   ]
+  },
+  {
+   "id": "bs-gamma",
+   "title": "Gamma",
+   "chapterId": "greeks",
+   "content": "## Gamma: Rate of Change of Delta\n\n**Gamma** (Γ) measures how much delta changes for a $1 move in the underlying:\n\n$$\\Gamma = \\frac{\\partial \\Delta}{\\partial S} = \\frac{\\partial^2 V}{\\partial S^2}$$\n\n### Black-Scholes Gamma\n\nGamma is the same for both calls and puts (put-call parity):\n\n$$\\Gamma = \\frac{N'(d_1)}{S \\cdot \\sigma \\cdot \\sqrt{T}}$$\n\nwhere $N'(x)$ is the standard normal PDF:\n\n$$N'(x) = \\frac{e^{-x^2/2}}{\\sqrt{2\\pi}}$$\n\n### Interpretation\n\n- Gamma measures the **curvature** of the option price with respect to the stock price\n- High gamma means delta changes rapidly — the hedge needs frequent rebalancing\n- Gamma is highest for **ATM options** near expiry\n- Gamma is always **positive** for long options (calls and puts)\n\n### Why Gamma Matters\n\nIf you hold a delta-neutral portfolio and the stock makes a large move, gamma tells you how much your delta has drifted. A high-gamma position benefits more from large moves (volatility) but requires more frequent rebalancing.\n\n### Relationship to Theta\n\nLong gamma (long options) tends to come with negative theta — you pay for the convexity through time decay.",
+   "starterCode": "import math\n\ndef norm_pdf(x):\n    \"\"\"Standard normal PDF.\"\"\"\n    return math.exp(-x**2 / 2) / math.sqrt(2 * math.pi)\n\ndef bs_gamma(S, K, T, r, sigma):\n    \"\"\"Gamma of a European option (same for calls and puts).\"\"\"\n    pass",
+   "solution": "import math\n\ndef norm_pdf(x):\n    \"\"\"Standard normal PDF.\"\"\"\n    return math.exp(-x**2 / 2) / math.sqrt(2 * math.pi)\n\ndef bs_gamma(S, K, T, r, sigma):\n    \"\"\"Gamma of a European option (same for calls and puts).\"\"\"\n    d1 = (math.log(S / K) + (r + sigma**2 / 2) * T) / (sigma * math.sqrt(T))\n    return norm_pdf(d1) / (S * sigma * math.sqrt(T))",
+   "tests": [
+    {
+     "name": "gamma ATM (S=K=100, T=1, r=0.05, sigma=0.2)",
+     "code": "{{FUNC}}\nprint(round(bs_gamma(100, 100, 1, 0.05, 0.2), 4))",
+     "expected": "0.0188\n"
+    },
+    {
+     "name": "gamma ITM (S=110, K=100, T=1, r=0.05, sigma=0.2)",
+     "code": "{{FUNC}}\nprint(round(bs_gamma(110, 100, 1, 0.05, 0.2), 4))",
+     "expected": "0.0129\n"
+    },
+    {
+     "name": "gamma ATM shorter expiry (T=0.5)",
+     "code": "{{FUNC}}\nprint(round(bs_gamma(100, 100, 0.5, 0.05, 0.2), 4))",
+     "expected": "0.0274\n"
+    },
+    {
+     "name": "gamma is always positive",
+     "code": "{{FUNC}}\nprint(bs_gamma(100, 100, 1, 0.05, 0.2) > 0)",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "bs-theta",
+   "title": "Theta (Time Decay)",
+   "chapterId": "greeks",
+   "content": "## Theta: Time Decay\n\n**Theta** (Θ) measures how much the option price decreases as time passes (holding everything else constant):\n\n$$\\Theta = \\frac{\\partial V}{\\partial t}$$\n\nIn practice, theta is usually expressed as the **daily** loss in option value.\n\n### Black-Scholes Theta for a Call\n\nThe annual theta for a European call is:\n\n$$\\Theta_{\\text{annual}} = -\\frac{S \\cdot N'(d_1) \\cdot \\sigma}{2\\sqrt{T}} - r \\cdot K \\cdot e^{-rT} \\cdot N(d_2)$$\n\nThe **daily theta** divides by 365:\n\n$$\\Theta_{\\text{daily}} = \\frac{\\Theta_{\\text{annual}}}{365}$$\n\n### Why is Theta Negative?\n\nOptions lose value as expiry approaches (for long positions). With less time remaining, there's less opportunity for the stock to move in a favorable direction. This is called **time decay** or **theta decay**.\n\n### Key Properties\n\n- Theta is **most negative** for ATM options near expiry\n- Deep ITM and deep OTM options have less time value to lose\n- **Sellers** of options profit from theta (positive theta)\n- **Buyers** of options suffer from theta (negative theta)\n\n### The Gamma-Theta Trade-off\n\nLong gamma (benefits from large moves) comes with short theta (hurt by time passing). This is the core trade-off in options trading.",
+   "starterCode": "import math\n\ndef norm_cdf(x):\n    return 0.5 * math.erfc(-x / math.sqrt(2))\n\ndef norm_pdf(x):\n    return math.exp(-x**2 / 2) / math.sqrt(2 * math.pi)\n\ndef bs_theta_call(S, K, T, r, sigma):\n    \"\"\"Daily theta of a European call option.\"\"\"\n    pass",
+   "solution": "import math\n\ndef norm_cdf(x):\n    return 0.5 * math.erfc(-x / math.sqrt(2))\n\ndef norm_pdf(x):\n    return math.exp(-x**2 / 2) / math.sqrt(2 * math.pi)\n\ndef bs_theta_call(S, K, T, r, sigma):\n    \"\"\"Daily theta of a European call option.\"\"\"\n    d1 = (math.log(S / K) + (r + sigma**2 / 2) * T) / (sigma * math.sqrt(T))\n    d2 = d1 - sigma * math.sqrt(T)\n    annual = -S * norm_pdf(d1) * sigma / (2 * math.sqrt(T)) - r * K * math.exp(-r * T) * norm_cdf(d2)\n    return annual / 365",
+   "tests": [
+    {
+     "name": "theta ATM call daily (S=K=100, T=1, r=0.05, sigma=0.2)",
+     "code": "{{FUNC}}\nprint(round(bs_theta_call(100, 100, 1, 0.05, 0.2), 6))",
+     "expected": "-0.017573\n"
+    },
+    {
+     "name": "theta is negative (options lose value over time)",
+     "code": "{{FUNC}}\nprint(bs_theta_call(100, 100, 1, 0.05, 0.2) < 0)",
+     "expected": "True\n"
+    },
+    {
+     "name": "theta ITM call (S=110, K=100, T=1, r=0.05, sigma=0.25)",
+     "code": "{{FUNC}}\nprint(round(bs_theta_call(110, 100, 1, 0.05, 0.25), 6))",
+     "expected": "-0.020519\n"
+    },
+    {
+     "name": "theta larger with shorter expiry (more time decay near expiry)",
+     "code": "{{FUNC}}\ntheta_1yr = bs_theta_call(100, 100, 1, 0.05, 0.2)\ntheta_half = bs_theta_call(100, 100, 0.5, 0.05, 0.2)\nprint(abs(theta_half) > abs(theta_1yr))",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "vega-rho",
+   "title": "Vega & Rho",
+   "chapterId": "greeks",
+   "content": "## Vega & Rho\n\n### Vega\n\n**Vega** (ν) measures sensitivity of the option price to changes in **volatility**:\n\n$$\\nu = \\frac{\\partial V}{\\partial \\sigma}$$\n\nFor both European calls and puts (they have the same vega):\n\n$$\\nu = S \\cdot N'(d_1) \\cdot \\sqrt{T}$$\n\nVega is always **positive** — higher volatility means higher option prices (more chance of large moves). A vega of 0.375 means the option gains $0.375 for each 1% increase in volatility.\n\n### Rho\n\n**Rho** (ρ) measures sensitivity to changes in the **risk-free interest rate**:\n\n$$\\rho_{\\text{call}} = \\frac{\\partial C}{\\partial r} = K \\cdot T \\cdot e^{-rT} \\cdot N(d_2)$$\n\nRho for calls is positive — higher interest rates increase call values (the present value of the strike decreases). Rho for puts is negative.\n\n### Practical Importance\n\n| Greek | Most sensitive when | Used for |\n|-------|-------------------|---------|\n| Vega | ATM, long expiry | Volatility trading |\n| Rho | High rates, long expiry | Rate-sensitive portfolios |\n\nVega is typically the most important Greek for options traders after delta, as volatility changes can have large effects on option prices.",
+   "starterCode": "import math\n\ndef norm_cdf(x):\n    return 0.5 * math.erfc(-x / math.sqrt(2))\n\ndef norm_pdf(x):\n    return math.exp(-x**2 / 2) / math.sqrt(2 * math.pi)\n\ndef bs_vega(S, K, T, r, sigma):\n    \"\"\"Vega of a European option (same for calls and puts).\"\"\"\n    pass\n\ndef bs_rho_call(S, K, T, r, sigma):\n    \"\"\"Rho of a European call option.\"\"\"\n    pass",
+   "solution": "import math\n\ndef norm_cdf(x):\n    return 0.5 * math.erfc(-x / math.sqrt(2))\n\ndef norm_pdf(x):\n    return math.exp(-x**2 / 2) / math.sqrt(2 * math.pi)\n\ndef bs_vega(S, K, T, r, sigma):\n    \"\"\"Vega of a European option (same for calls and puts).\"\"\"\n    d1 = (math.log(S / K) + (r + sigma**2 / 2) * T) / (sigma * math.sqrt(T))\n    return S * norm_pdf(d1) * math.sqrt(T)\n\ndef bs_rho_call(S, K, T, r, sigma):\n    \"\"\"Rho of a European call option.\"\"\"\n    d1 = (math.log(S / K) + (r + sigma**2 / 2) * T) / (sigma * math.sqrt(T))\n    d2 = d1 - sigma * math.sqrt(T)\n    return K * T * math.exp(-r * T) * norm_cdf(d2)",
+   "tests": [
+    {
+     "name": "vega ATM (S=K=100, T=1, r=0.05, sigma=0.2)",
+     "code": "{{FUNC}}\nprint(round(bs_vega(100, 100, 1, 0.05, 0.2), 4))",
+     "expected": "37.524\n"
+    },
+    {
+     "name": "rho call ATM (S=K=100, T=1, r=0.05, sigma=0.2)",
+     "code": "{{FUNC}}\nprint(round(bs_rho_call(100, 100, 1, 0.05, 0.2), 4))",
+     "expected": "53.2325\n"
+    },
+    {
+     "name": "vega ITM call (S=110, K=100, T=1, r=0.05, sigma=0.25)",
+     "code": "{{FUNC}}\nprint(round(bs_vega(110, 100, 1, 0.05, 0.25), 4))",
+     "expected": "34.1975\n"
+    },
+    {
+     "name": "rho call shorter expiry (T=0.5)",
+     "code": "{{FUNC}}\nprint(round(bs_rho_call(100, 100, 0.5, 0.05, 0.2), 4))",
+     "expected": "26.4424\n"
+    }
+   ]
+  },
+  {
+   "id": "binomial-1step",
+   "title": "Binomial Tree (1-Step)",
+   "chapterId": "numerical-methods",
+   "content": "## Binomial Tree: 1-Step Model\n\nThe **binomial tree model** is a discrete-time approach to options pricing that doesn't require advanced mathematics — just basic probability and discounting.\n\n### The 1-Step Setup\n\nOver one time period T, the stock price can either:\n- Go **up** by factor u: $S_u = S \\cdot u$\n- Go **down** by factor d: $S_d = S \\cdot d$\n\n### CRR Parameterization\n\nThe Cox-Ross-Rubinstein (CRR) parameterization ties the tree to Black-Scholes volatility:\n\n$$u = e^{\\sigma\\sqrt{T}}, \\quad d = \\frac{1}{u} = e^{-\\sigma\\sqrt{T}}$$\n\n### Risk-Neutral Probability\n\nUnder the risk-neutral measure, the probability of an up-move is:\n\n$$p = \\frac{e^{rT} - d}{u - d}$$\n\nThis ensures the expected return equals the risk-free rate.\n\n### Pricing the Option\n\n1. Compute terminal payoffs: $C_u = \\max(S_u - K, 0)$ and $C_d = \\max(S_d - K, 0)$\n2. Discount the expected payoff: $C = e^{-rT}(p \\cdot C_u + (1-p) \\cdot C_d)$\n\n### Why Use Binomial?\n\n- Intuitive and easy to implement\n- Easily extended to American options (allow early exercise at each node)\n- Converges to Black-Scholes as the number of steps increases",
+   "starterCode": "import math\n\ndef binomial_call_1step(S, K, T, r, sigma):\n    \"\"\"Price a European call using a 1-step CRR binomial tree.\"\"\"\n    pass",
+   "solution": "import math\n\ndef binomial_call_1step(S, K, T, r, sigma):\n    \"\"\"Price a European call using a 1-step CRR binomial tree.\"\"\"\n    u = math.exp(sigma * math.sqrt(T))\n    d = 1 / u\n    p = (math.exp(r * T) - d) / (u - d)\n    Su = S * u\n    Sd = S * d\n    Cu = max(Su - K, 0)\n    Cd = max(Sd - K, 0)\n    return math.exp(-r * T) * (p * Cu + (1 - p) * Cd)",
+   "tests": [
+    {
+     "name": "1-step call ATM (S=K=100, T=1, r=0.05, sigma=0.2)",
+     "code": "{{FUNC}}\nprint(round(binomial_call_1step(100, 100, 1, 0.05, 0.2), 4))",
+     "expected": "12.1623\n"
+    },
+    {
+     "name": "1-step call ITM (S=110, K=100, T=1, r=0.05, sigma=0.25)",
+     "code": "{{FUNC}}\nprint(round(binomial_call_1step(110, 100, 1, 0.05, 0.25), 4))",
+     "expected": "21.1577\n"
+    },
+    {
+     "name": "1-step call shorter expiry (T=0.5)",
+     "code": "{{FUNC}}\nprint(round(binomial_call_1step(100, 100, 0.5, 0.05, 0.2), 4))",
+     "expected": "8.2067\n"
+    },
+    {
+     "name": "price is non-negative",
+     "code": "{{FUNC}}\nprint(binomial_call_1step(100, 100, 1, 0.05, 0.2) > 0)",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "binomial-nstep",
+   "title": "Binomial Tree (N-Step)",
+   "chapterId": "numerical-methods",
+   "content": "## N-Step Binomial Tree\n\nThe 1-step model is too coarse. With n steps, we subdivide T into n intervals of length Δt = T/n, giving a much more accurate approximation of the continuous Black-Scholes model.\n\n### CRR Parameters for N Steps\n\n$$\\Delta t = T/n$$\n$$u = e^{\\sigma\\sqrt{\\Delta t}}, \\quad d = 1/u$$\n$$p = \\frac{e^{r\\Delta t} - d}{u - d}$$\n\n### Tree Structure\n\nAt step n, the stock can be at any of n+1 values:\n\n$$S_{n,j} = S \\cdot u^{n-2j} \\quad \\text{for } j = 0, 1, \\ldots, n$$\n\n### Backward Induction Algorithm\n\n1. **Compute terminal payoffs** at time n for all n+1 nodes\n2. **Work backwards**: at each step, the value at node j is:\n   $$V_j = e^{-r\\Delta t}(p \\cdot V_j^{\\text{up}} + (1-p) \\cdot V_j^{\\text{down}})$$\n3. Repeat until you reach the root node (t=0)\n\n### Convergence\n\nAs n → ∞, the binomial price converges to the Black-Scholes price. With n = 100 steps, the error is typically less than 0.05%.\n\nThe key insight: more steps = finer time grid = better approximation of continuous-time Brownian motion.",
+   "starterCode": "import math\n\ndef binomial_call_nstep(S, K, T, r, sigma, n):\n    \"\"\"Price a European call using an n-step CRR binomial tree.\"\"\"\n    pass",
+   "solution": "import math\n\ndef binomial_call_nstep(S, K, T, r, sigma, n):\n    \"\"\"Price a European call using an n-step CRR binomial tree.\"\"\"\n    dt = T / n\n    u = math.exp(sigma * math.sqrt(dt))\n    d = 1 / u\n    p = (math.exp(r * dt) - d) / (u - d)\n    disc = math.exp(-r * dt)\n    # Terminal payoffs\n    values = [max(S * u**(n - 2*j) - K, 0) for j in range(n + 1)]\n    # Backward induction\n    for i in range(n - 1, -1, -1):\n        values = [disc * (p * values[j] + (1 - p) * values[j + 1]) for j in range(i + 1)]\n    return values[0]",
+   "tests": [
+    {
+     "name": "100-step call converges near BS price (S=K=100, T=1, r=0.05, sigma=0.2)",
+     "code": "{{FUNC}}\nprint(round(binomial_call_nstep(100, 100, 1, 0.05, 0.2, 100), 4))",
+     "expected": "10.4306\n"
+    },
+    {
+     "name": "50-step call (S=K=100, T=1, r=0.05, sigma=0.2)",
+     "code": "{{FUNC}}\nprint(round(binomial_call_nstep(100, 100, 1, 0.05, 0.2, 50), 4))",
+     "expected": "10.4107\n"
+    },
+    {
+     "name": "100-step ITM call (S=110, K=100, T=1, r=0.05, sigma=0.25)",
+     "code": "{{FUNC}}\nprint(round(binomial_call_nstep(110, 100, 1, 0.05, 0.25, 100), 4))",
+     "expected": "19.2978\n"
+    },
+    {
+     "name": "more steps gives closer approximation to BS",
+     "code": "{{FUNC}}\nimport math\ndef norm_cdf(x):\n    return 0.5 * math.erfc(-x / math.sqrt(2))\ndef bs_call(S, K, T, r, sigma):\n    d1 = (math.log(S/K) + (r + sigma**2/2)*T) / (sigma*math.sqrt(T))\n    d2 = d1 - sigma*math.sqrt(T)\n    return S*norm_cdf(d1) - K*math.exp(-r*T)*norm_cdf(d2)\nbs = bs_call(100, 100, 1, 0.05, 0.2)\nb10 = binomial_call_nstep(100, 100, 1, 0.05, 0.2, 10)\nb100 = binomial_call_nstep(100, 100, 1, 0.05, 0.2, 100)\nprint(abs(b100 - bs) < abs(b10 - bs))",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "american-options",
+   "title": "American Options (Early Exercise)",
+   "chapterId": "numerical-methods",
+   "content": "## American Options and Early Exercise\n\n**American options** can be exercised at any time up to expiry, unlike European options which can only be exercised at expiry.\n\n### Why Early Exercise Matters\n\nFor American **puts**, early exercise can be optimal when the option is deep in-the-money. Exercising early allows you to:\n- Receive the intrinsic value immediately\n- Invest the proceeds at the risk-free rate\n\nFor American **calls** on non-dividend-paying stocks, early exercise is **never** optimal (you'd throw away the time value).\n\n### Pricing with the Binomial Tree\n\nThe binomial tree handles American options naturally. At each node, compare:\n\n1. **Continuation value**: the discounted expected value of holding\n2. **Intrinsic value**: the payoff from exercising now\n\n$$V_j = \\max(\\text{intrinsic}, e^{-r\\Delta t}(p \\cdot V_j^{\\text{up}} + (1-p) \\cdot V_j^{\\text{down}}))$$\n\nFor a put, intrinsic value = max(K - S, 0).\n\nThe option holder will exercise early if the intrinsic value exceeds the continuation value.\n\n### Early Exercise Premium\n\nThe **early exercise premium** is the difference between the American and European prices:\n\n$$\\text{Early Exercise Premium} = \\text{American Price} - \\text{European Price}$$\n\nThis is always ≥ 0 (American options are worth at least as much as European).",
+   "starterCode": "import math\n\ndef american_put_binomial(S, K, T, r, sigma, n):\n    \"\"\"Price an American put option using an n-step binomial tree with early exercise.\"\"\"\n    pass",
+   "solution": "import math\n\ndef american_put_binomial(S, K, T, r, sigma, n):\n    \"\"\"Price an American put option using an n-step binomial tree with early exercise.\"\"\"\n    dt = T / n\n    u = math.exp(sigma * math.sqrt(dt))\n    d = 1 / u\n    p = (math.exp(r * dt) - d) / (u - d)\n    disc = math.exp(-r * dt)\n    # Terminal payoffs\n    values = [max(K - S * u**(n - 2*j), 0) for j in range(n + 1)]\n    # Backward induction with early exercise\n    for i in range(n - 1, -1, -1):\n        stock_prices = [S * u**(i - 2*j) for j in range(i + 1)]\n        values = [max(K - stock_prices[j], disc * (p * values[j] + (1 - p) * values[j + 1])) for j in range(i + 1)]\n    return values[0]",
+   "tests": [
+    {
+     "name": "American put (S=K=100, T=1, r=0.05, sigma=0.2, n=50)",
+     "code": "{{FUNC}}\nprint(round(american_put_binomial(100, 100, 1, 0.05, 0.2, 50), 4))",
+     "expected": "6.0737\n"
+    },
+    {
+     "name": "American put (S=K=100, T=1, r=0.05, sigma=0.2, n=100)",
+     "code": "{{FUNC}}\nprint(round(american_put_binomial(100, 100, 1, 0.05, 0.2, 100), 4))",
+     "expected": "6.0824\n"
+    },
+    {
+     "name": "American put >= European put (early exercise premium >= 0)",
+     "code": "{{FUNC}}\nimport math\ndef norm_cdf(x):\n    return 0.5 * math.erfc(-x / math.sqrt(2))\ndef bs_put(S, K, T, r, sigma):\n    d1 = (math.log(S/K) + (r + sigma**2/2)*T) / (sigma*math.sqrt(T))\n    d2 = d1 - sigma*math.sqrt(T)\n    return K*math.exp(-r*T)*norm_cdf(-d2) - S*norm_cdf(-d1)\namerican = american_put_binomial(100, 100, 1, 0.05, 0.2, 50)\neuropean = bs_put(100, 100, 1, 0.05, 0.2)\nprint(american >= european)",
+     "expected": "True\n"
+    },
+    {
+     "name": "early exercise premium is positive for ITM put",
+     "code": "{{FUNC}}\nimport math\ndef norm_cdf(x):\n    return 0.5 * math.erfc(-x / math.sqrt(2))\ndef bs_put(S, K, T, r, sigma):\n    d1 = (math.log(S/K) + (r + sigma**2/2)*T) / (sigma*math.sqrt(T))\n    d2 = d1 - sigma*math.sqrt(T)\n    return K*math.exp(-r*T)*norm_cdf(-d2) - S*norm_cdf(-d1)\namerican = american_put_binomial(100, 100, 1, 0.05, 0.2, 50)\neuropean = bs_put(100, 100, 1, 0.05, 0.2)\npremium = american - european\nprint(round(premium, 4) > 0)",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "monte-carlo-pricing",
+   "title": "Monte Carlo Pricing",
+   "chapterId": "numerical-methods",
+   "content": "## Monte Carlo Pricing\n\n**Monte Carlo simulation** is the most flexible method for pricing options. Instead of solving equations analytically, we simulate thousands of possible stock price paths and average the payoffs.\n\n### The Stock Price Model\n\nUnder risk-neutral measure, the stock price follows:\n\n$$S_T = S \\cdot \\exp\\left((r - \\frac{\\sigma^2}{2})T + \\sigma\\sqrt{T} \\cdot Z\\right)$$\n\nwhere Z ~ N(0, 1) is a standard normal random variable.\n\n### Monte Carlo Algorithm\n\n1. For each of n_paths simulations:\n   - Sample Z from N(0,1)\n   - Compute $S_T$ using the formula above\n   - Calculate the payoff: max(S_T - K, 0)\n2. Average all payoffs\n3. Discount at risk-free rate: $C \\approx e^{-rT} \\cdot \\text{mean payoff}$\n\n### Generating Normal Samples: Box-Muller\n\nTo generate standard normal samples from uniform random numbers:\n\n$$Z_1 = \\sqrt{-2\\ln U_1} \\cos(2\\pi U_2)$$\n$$Z_2 = \\sqrt{-2\\ln U_1} \\sin(2\\pi U_2)$$\n\nwhere U₁, U₂ are independent Uniform(0,1).\n\n### Accuracy\n\nWith n_paths = 10,000, the standard error is roughly σ/√n ≈ 1% of the price. More paths = more accuracy but slower computation.",
+   "starterCode": "import math\nimport random\n\ndef box_muller(u1, u2):\n    \"\"\"Generate two standard normal samples from two uniform samples.\"\"\"\n    z1 = math.sqrt(-2 * math.log(u1)) * math.cos(2 * math.pi * u2)\n    z2 = math.sqrt(-2 * math.log(u1)) * math.sin(2 * math.pi * u2)\n    return z1, z2\n\ndef mc_call_price(S, K, T, r, sigma, n_paths, seed):\n    \"\"\"Price a European call using Monte Carlo simulation.\"\"\"\n    pass",
+   "solution": "import math\nimport random\n\ndef box_muller(u1, u2):\n    \"\"\"Generate two standard normal samples from two uniform samples.\"\"\"\n    z1 = math.sqrt(-2 * math.log(u1)) * math.cos(2 * math.pi * u2)\n    z2 = math.sqrt(-2 * math.log(u1)) * math.sin(2 * math.pi * u2)\n    return z1, z2\n\ndef mc_call_price(S, K, T, r, sigma, n_paths, seed):\n    \"\"\"Price a European call using Monte Carlo simulation.\"\"\"\n    rng = random.Random(seed)\n    total = 0.0\n    i = 0\n    while i < n_paths:\n        u1 = rng.random()\n        u2 = rng.random()\n        z1, z2 = box_muller(u1, u2)\n        for z in [z1, z2]:\n            if i >= n_paths:\n                break\n            ST = S * math.exp((r - sigma**2 / 2) * T + sigma * math.sqrt(T) * z)\n            total += max(ST - K, 0)\n            i += 1\n    return math.exp(-r * T) * total / n_paths",
+   "tests": [
+    {
+     "name": "MC call price (S=K=100, T=1, r=0.05, sigma=0.2, n=10000, seed=42)",
+     "code": "{{FUNC}}\nprint(round(mc_call_price(100, 100, 1, 0.05, 0.2, 10000, 42), 4))",
+     "expected": "10.4269\n"
+    },
+    {
+     "name": "MC call price with more paths (closer to BS)",
+     "code": "{{FUNC}}\nprint(round(mc_call_price(100, 100, 1, 0.05, 0.2, 50000, 42), 4))",
+     "expected": "10.4425\n"
+    },
+    {
+     "name": "MC call ITM (S=110, K=100, T=1, r=0.05, sigma=0.25, n=10000, seed=42)",
+     "code": "{{FUNC}}\nprint(round(mc_call_price(110, 100, 1, 0.05, 0.25, 10000, 42), 4))",
+     "expected": "19.2489\n"
+    },
+    {
+     "name": "MC price within 5% of BS price",
+     "code": "{{FUNC}}\nimport math\ndef norm_cdf(x):\n    return 0.5 * math.erfc(-x / math.sqrt(2))\ndef bs_call(S, K, T, r, sigma):\n    d1 = (math.log(S/K) + (r + sigma**2/2)*T) / (sigma*math.sqrt(T))\n    d2 = d1 - sigma*math.sqrt(T)\n    return S*norm_cdf(d1) - K*math.exp(-r*T)*norm_cdf(d2)\nmc = mc_call_price(100, 100, 1, 0.05, 0.2, 10000, 42)\nbs = bs_call(100, 100, 1, 0.05, 0.2)\nprint(abs(mc - bs) / bs < 0.05)",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "asian-options",
+   "title": "Asian Options (Path-Dependent)",
+   "chapterId": "numerical-methods",
+   "content": "## Asian Options\n\n**Asian options** are path-dependent derivatives where the payoff depends on the **average price** of the underlying over the life of the option, rather than just the final price.\n\n### Why Asian Options?\n\n- **Reduced manipulation risk**: harder to manipulate the average than a single price at expiry\n- **Smoothed exposure**: useful when a company's cash flows accumulate over time (e.g., exporters)\n- **Lower cost**: average price reduces volatility → lower option price than vanilla\n\n### Arithmetic Average Asian Call\n\nThe payoff of an arithmetic average Asian call is:\n\n$$\\text{Payoff} = \\max\\left(\\bar{S} - K, 0\\right)$$\n\nwhere $\\bar{S} = \\frac{1}{n} \\sum_{i=1}^{n} S_{t_i}$ is the arithmetic average of stock prices at observation times.\n\n### Monte Carlo Algorithm\n\nFor each simulated path:\n1. Simulate n_steps stock prices along the path\n2. Compute the arithmetic average of all prices\n3. Calculate the payoff: max(avg - K, 0)\n\nThen discount the average payoff:\n$$C_{\\text{Asian}} \\approx e^{-rT} \\cdot \\text{mean payoff}$$\n\n### Comparison to Vanilla\n\nAsian options are always cheaper than (or equal to) vanilla calls with the same strike, because the average price is less volatile than the terminal price.",
+   "starterCode": "import math\nimport random\n\ndef asian_call_price(S, K, T, r, sigma, n_steps, n_paths, seed):\n    \"\"\"Price an arithmetic average Asian call using Monte Carlo.\"\"\"\n    pass",
+   "solution": "import math\nimport random\n\ndef asian_call_price(S, K, T, r, sigma, n_steps, n_paths, seed):\n    \"\"\"Price an arithmetic average Asian call using Monte Carlo.\"\"\"\n    rng = random.Random(seed)\n    dt = T / n_steps\n    disc = math.exp(-r * T)\n    total = 0.0\n    for _ in range(n_paths):\n        St = S\n        path_sum = 0.0\n        for _ in range(n_steps):\n            u1 = rng.random()\n            u2 = rng.random()\n            z = math.sqrt(-2 * math.log(u1)) * math.cos(2 * math.pi * u2)\n            St = St * math.exp((r - sigma**2 / 2) * dt + sigma * math.sqrt(dt) * z)\n            path_sum += St\n        avg = path_sum / n_steps\n        total += max(avg - K, 0)\n    return disc * total / n_paths",
+   "tests": [
+    {
+     "name": "Asian call ATM (S=K=100, T=1, r=0.05, sigma=0.2, steps=50, paths=5000, seed=42)",
+     "code": "{{FUNC}}\nprint(round(asian_call_price(100, 100, 1, 0.05, 0.2, 50, 5000, 42), 4))",
+     "expected": "5.8623\n"
+    },
+    {
+     "name": "Asian call with lower strike (S=100, K=95, sigma=0.2)",
+     "code": "{{FUNC}}\nprint(round(asian_call_price(100, 95, 1, 0.05, 0.2, 50, 5000, 42), 4))",
+     "expected": "8.9263\n"
+    },
+    {
+     "name": "Asian call higher vol (sigma=0.3)",
+     "code": "{{FUNC}}\nprint(round(asian_call_price(100, 100, 1, 0.05, 0.3, 50, 5000, 42), 4))",
+     "expected": "8.0814\n"
+    },
+    {
+     "name": "Asian call is cheaper than vanilla call (same params)",
+     "code": "{{FUNC}}\nimport math\ndef norm_cdf(x):\n    return 0.5 * math.erfc(-x / math.sqrt(2))\ndef bs_call(S, K, T, r, sigma):\n    d1 = (math.log(S/K) + (r + sigma**2/2)*T) / (sigma*math.sqrt(T))\n    d2 = d1 - sigma*math.sqrt(T)\n    return S*norm_cdf(d1) - K*math.exp(-r*T)*norm_cdf(d2)\nasian = asian_call_price(100, 100, 1, 0.05, 0.2, 50, 5000, 42)\nvanilla = bs_call(100, 100, 1, 0.05, 0.2)\nprint(asian < vanilla)",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "barrier-options",
+   "title": "Barrier Options",
+   "chapterId": "numerical-methods",
+   "content": "## Barrier Options\n\n**Barrier options** are path-dependent options that are either activated or cancelled if the underlying price hits a specified barrier level.\n\n### Types of Barrier Options\n\n| Type | Activated/cancelled when... |\n|------|---------------------------|\n| Down-and-out | Price falls below barrier → option cancelled (knocked out) |\n| Down-and-in | Price falls below barrier → option activated (knocked in) |\n| Up-and-out | Price rises above barrier → option cancelled |\n| Up-and-in | Price rises above barrier → option activated |\n\n### Down-and-Out Call\n\nThe most common barrier option. It behaves like a vanilla call, but is **cancelled** if the stock price ever touches or drops below the barrier B (where B < S).\n\n$$\\text{Payoff} = \\begin{cases} \\max(S_T - K, 0) & \\text{if } S_t > B \\text{ for all } t \\\\ 0 & \\text{if } S_t \\leq B \\text{ for any } t \\end{cases}$$\n\n### Monte Carlo Algorithm\n\nFor each path:\n1. Simulate step by step\n2. At each step, check if the price has hit or crossed the barrier\n3. If knocked out, the payoff is 0\n4. Otherwise, payoff = max(S_T - K, 0)\n\n### Effect of the Barrier\n\n- Barrier **far below** current price: rarely triggered → price ≈ vanilla call\n- Barrier **close to** current price: frequently triggered → price < vanilla call\n- As B → 0: down-and-out call → vanilla call\n- As B → S: down-and-out call → 0 (immediately knocked out)",
+   "starterCode": "import math\nimport random\n\ndef down_and_out_call(S, K, B, T, r, sigma, n_steps, n_paths, seed):\n    \"\"\"Price a down-and-out call option using Monte Carlo simulation.\n    \n    B: barrier level (B < S, option knocked out if price touches B)\n    \"\"\"\n    pass",
+   "solution": "import math\nimport random\n\ndef down_and_out_call(S, K, B, T, r, sigma, n_steps, n_paths, seed):\n    \"\"\"Price a down-and-out call option using Monte Carlo simulation.\n    \n    B: barrier level (B < S, option knocked out if price touches B)\n    \"\"\"\n    rng = random.Random(seed)\n    dt = T / n_steps\n    disc = math.exp(-r * T)\n    total = 0.0\n    for _ in range(n_paths):\n        St = S\n        knocked_out = False\n        for _ in range(n_steps):\n            u1 = rng.random()\n            u2 = rng.random()\n            z = math.sqrt(-2 * math.log(u1)) * math.cos(2 * math.pi * u2)\n            St = St * math.exp((r - sigma**2 / 2) * dt + sigma * math.sqrt(dt) * z)\n            if St <= B:\n                knocked_out = True\n                break\n        if not knocked_out:\n            total += max(St - K, 0)\n    return disc * total / n_paths",
+   "tests": [
+    {
+     "name": "barrier far below S (B=50): price close to vanilla",
+     "code": "{{FUNC}}\nprint(round(down_and_out_call(100, 100, 50, 1, 0.05, 0.2, 50, 5000, 42), 4))",
+     "expected": "10.4332\n"
+    },
+    {
+     "name": "barrier closer to S (B=90): price lower than vanilla",
+     "code": "{{FUNC}}\nprint(round(down_and_out_call(100, 100, 90, 1, 0.05, 0.2, 50, 5000, 42), 4))",
+     "expected": "9.3728\n"
+    },
+    {
+     "name": "barrier far below gives higher price than barrier close to S",
+     "code": "{{FUNC}}\nfar = down_and_out_call(100, 100, 50, 1, 0.05, 0.2, 100, 10000, 123)\nclose = down_and_out_call(100, 100, 90, 1, 0.05, 0.2, 100, 10000, 123)\nprint(far > close)",
+     "expected": "True\n"
+    },
+    {
+     "name": "barrier option price is always non-negative",
+     "code": "{{FUNC}}\nprice = down_and_out_call(100, 100, 80, 1, 0.05, 0.2, 50, 5000, 42)\nprint(price >= 0)",
+     "expected": "True\n"
+    }
+   ]
+  }
+ ]
+}

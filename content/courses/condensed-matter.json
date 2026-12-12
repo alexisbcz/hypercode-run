@@ -1,0 +1,487 @@
+{
+ "id": "condensed-matter",
+ "title": "Condensed Matter Physics in Python",
+ "description": "Learn condensed matter physics by implementing the equations that govern solids in Python. Compute Bragg diffraction, Fermi energies, Fermi-Dirac statistics, Debye and Einstein heat capacities, phonon dispersion, Hall coefficients, semiconductor carrier concentrations, BCS superconductivity, and magnetic susceptibility from scratch.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-linecap=\"round\"><circle cx=\"6\" cy=\"6\" r=\"2\" fill=\"currentColor\" stroke=\"none\"></circle><circle cx=\"16\" cy=\"6\" r=\"2\" fill=\"currentColor\" stroke=\"none\"></circle><circle cx=\"26\" cy=\"6\" r=\"2\" fill=\"currentColor\" stroke=\"none\"></circle><circle cx=\"6\" cy=\"16\" r=\"2\" fill=\"currentColor\" stroke=\"none\"></circle><circle cx=\"16\" cy=\"16\" r=\"2\" fill=\"currentColor\" stroke=\"none\"></circle><circle cx=\"26\" cy=\"16\" r=\"2\" fill=\"currentColor\" stroke=\"none\"></circle><circle cx=\"6\" cy=\"26\" r=\"2\" fill=\"currentColor\" stroke=\"none\"></circle><circle cx=\"16\" cy=\"26\" r=\"2\" fill=\"currentColor\" stroke=\"none\"></circle><circle cx=\"26\" cy=\"26\" r=\"2\" fill=\"currentColor\" stroke=\"none\"></circle><line x1=\"8\" y1=\"6\" x2=\"14\" y2=\"6\"></line><line x1=\"18\" y1=\"6\" x2=\"24\" y2=\"6\"></line><line x1=\"8\" y1=\"16\" x2=\"14\" y2=\"16\"></line><line x1=\"18\" y1=\"16\" x2=\"24\" y2=\"16\"></line><line x1=\"8\" y1=\"26\" x2=\"14\" y2=\"26\"></line><line x1=\"18\" y1=\"26\" x2=\"24\" y2=\"26\"></line><line x1=\"6\" y1=\"8\" x2=\"6\" y2=\"14\"></line><line x1=\"16\" y1=\"8\" x2=\"16\" y2=\"14\"></line><line x1=\"26\" y1=\"8\" x2=\"26\" y2=\"14\"></line><line x1=\"6\" y1=\"18\" x2=\"6\" y2=\"24\"></line><line x1=\"16\" y1=\"18\" x2=\"16\" y2=\"24\"></line><line x1=\"26\" y1=\"18\" x2=\"26\" y2=\"24\"></line></svg>",
+ "language": "python",
+ "runtimeLabel": "Python runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "crystal-structure",
+   "title": "Crystal Structure & Electrons"
+  },
+  {
+   "id": "phonons",
+   "title": "Phonons & Thermal Properties"
+  },
+  {
+   "id": "semiconductors",
+   "title": "Semiconductors"
+  },
+  {
+   "id": "quantum-phenomena",
+   "title": "Quantum Phenomena"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why Condensed Matter Physics?\n\nCondensed matter physics is the study of how quantum mechanics governs the collective behavior of enormous numbers of particles — the atoms, electrons, and phonons that make up solids and liquids. It is the largest branch of physics, and the most practically important: transistors, superconductors, LEDs, MRI machines, and hard drives all rest on condensed matter foundations.\n\nThis course implements the core equations of condensed matter physics in pure Python. No libraries — just the mathematics of quantum solids expressed as functions. Each lesson introduces one concept, explains the physics, and asks you to write the formula as code.\n\nYou will implement:\n\n- **Bragg diffraction** — X-ray scattering from crystal planes and d-spacing from Miller indices\n- **Fermi energy** — the highest occupied electron state in a free electron metal\n- **Fermi-Dirac distribution** — the quantum statistics governing electrons at finite temperature\n- **Debye model** — phonon heat capacity with the correct low-temperature T³ behavior\n- **Einstein model** — heat capacity from independent quantum oscillators\n- **Phonon dispersion** — the ω(k) relation for a 1D atomic chain\n- **Hall effect** — carrier density from transverse voltage in a magnetic field\n- **Semiconductor carriers** — intrinsic carrier concentration and the band gap\n- **Superconductivity** — BCS energy gap, London penetration depth, and GL parameter\n- **Curie-Weiss law** — magnetic susceptibility in paramagnets and ferromagnets\n- **Band gap and optical absorption** — photon absorption edge and direct-gap coefficient\n- **Thermal conductivity** — kinetic theory and the Wiedemann-Franz law\n- **Electronic heat capacity** — the Sommerfeld γT contribution from conduction electrons\n- **Tight-binding model** — band structure, effective mass, and group velocity in 1D\n- **Meissner effect** — field expulsion, London equations, and critical fields"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## What's Next\n\nYou have implemented the foundational equations of condensed matter physics. Here are natural next steps:\n\n- **Plasma Physics** — The free electron gas in a metal is a dense, degenerate plasma. Plasma physics extends these ideas to unbound, hot ionized gases.\n- **Quantum Mechanics** — Many condensed matter results follow from the Schrödinger equation applied to periodic potentials (Bloch's theorem).\n- **Statistical Mechanics** — The partition function underlies the Fermi-Dirac and Bose-Einstein distributions that govern electrons and phonons.\n- **Materials Science** — How crystal defects, grain boundaries, and doping engineer the properties of real materials.\n\n## Resources\n\n- **Introduction to Solid State Physics** by Kittel — The classic undergraduate textbook, comprehensive and well-illustrated.\n- **Solid State Physics** by Ashcroft & Mermin — The definitive graduate reference, rigorous and complete.\n- **The Oxford Solid State Basics** by Simon — Modern, concise, and accessible introduction.\n- **Superconductivity, Superfluidity and Condensate** by Annett — Clear treatment of quantum phenomena in condensed matter."
+ },
+ "lessons": [
+  {
+   "id": "bragg-diffraction",
+   "title": "Bragg Diffraction",
+   "chapterId": "crystal-structure",
+   "content": "## Bragg Diffraction\n\nX-ray diffraction is the primary tool for determining crystal structures. When X-rays scatter off parallel planes of atoms in a crystal, constructive interference occurs only at specific angles.\n\n**Bragg's Law:**\n\n$$2d \\sin(\\theta) = n\\lambda$$\n\nWhere:\n- **d** = interplanar spacing (distance between parallel crystal planes)\n- **θ** = glancing angle (angle between the incident beam and the crystal plane)\n- **n** = diffraction order (positive integer, usually 1)\n- **λ** = X-ray wavelength\n\n### Interplanar Spacing for Cubic Crystals\n\nFor a cubic crystal with lattice constant **a** and Miller indices **(h, k, l)**:\n\n$$d_{hkl} = \\frac{a}{\\sqrt{h^2 + k^2 + l^2}}$$\n\nCommon crystal planes:\n- **(100)**: d = a\n- **(110)**: d = a/√2\n- **(111)**: d = a/√3\n\n### Finding the Bragg Angle\n\nRearranging Bragg's law:\n\n$$\\theta = \\arcsin\\left(\\frac{n\\lambda}{2d}\\right)$$\n\nThis is the glancing angle at which a diffraction peak (reflection) will be observed.\n\n### Example: NaCl with Cu Kα X-rays\n\nCopper Kα X-rays have λ ≈ 1.54 Å. NaCl has a rock-salt structure with lattice constant a = 5.64 Å, giving d(100) = 2.82 Å. The first-order Bragg angle is about 15.8°.\n",
+   "starterCode": "import math\n\ndef bragg_wavelength_m(d_m, theta_deg, n=1):\n    pass\n\ndef d_spacing_m(a_m, h, k, l):\n    pass\n\ndef bragg_angle_deg(d_m, lam_m, n=1):\n    pass\n",
+   "solution": "import math\n\ndef bragg_wavelength_m(d_m, theta_deg, n=1):\n    return 2 * d_m * math.sin(math.radians(theta_deg)) / n\n\ndef d_spacing_m(a_m, h, k, l):\n    return a_m / math.sqrt(h**2 + k**2 + l**2)\n\ndef bragg_angle_deg(d_m, lam_m, n=1):\n    return math.degrees(math.asin(n * lam_m / (2 * d_m)))\n",
+   "tests": [
+    {
+     "name": "Bragg wavelength for NaCl (100) planes at 15.8°",
+     "expected": "1.5357e-10\n",
+     "code": "{{FUNC}}\nprint(f\"{bragg_wavelength_m(2.82e-10, 15.8):.4e}\")"
+    },
+    {
+     "name": "d-spacing for FCC Cu (111) planes",
+     "expected": "2.0346e-10\n",
+     "code": "{{FUNC}}\nprint(f\"{d_spacing_m(3.524e-10, 1, 1, 1):.4e}\")"
+    },
+    {
+     "name": "d-spacing for BCC Fe (110) planes",
+     "expected": "2.0266e-10\n",
+     "code": "{{FUNC}}\nprint(f\"{d_spacing_m(2.866e-10, 1, 1, 0):.4e}\")"
+    },
+    {
+     "name": "Bragg angle for NaCl with Cu Kα X-rays",
+     "expected": "15.8458\n",
+     "code": "{{FUNC}}\nprint(f\"{bragg_angle_deg(2.82e-10, 1.54e-10):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "fermi-energy",
+   "title": "Fermi Energy",
+   "chapterId": "crystal-structure",
+   "content": "## Fermi Energy and the Free Electron Model\n\nThe **free electron model** treats conduction electrons in a metal as a gas of non-interacting fermions. Electrons fill energy states from the ground state up to the **Fermi energy** E_F at absolute zero.\n\n**Fermi Energy:**\n\n$$E_F = \\frac{\\hbar^2}{2m_e}(3\\pi^2 n)^{2/3}$$\n\nWhere:\n- **ħ** = reduced Planck constant = 1.055 × 10⁻³⁴ J·s\n- **m_e** = electron mass = 9.109 × 10⁻³¹ kg\n- **n** = electron number density (electrons/m³)\n\nTypical metals have E_F in the range of 1–12 eV, much larger than k_B T at room temperature (~0.025 eV).\n\n### Fermi Velocity\n\nThe speed of electrons at the Fermi surface:\n\n$$v_F = \\sqrt{\\frac{2E_F}{m_e}}$$\n\nFermi velocities are ~10⁶ m/s — a significant fraction of the speed of light, despite being at \"zero temperature.\"\n\n### Fermi Temperature\n\nA characteristic temperature scale:\n\n$$T_F = \\frac{E_F}{k_B}$$\n\nSince T_F ≫ room temperature for metals, conduction electrons are highly degenerate at normal conditions.\n\n### Physical Constants (inside your functions)\n- ħ = 1.055 × 10⁻³⁴ J·s\n- m_e = 9.109 × 10⁻³¹ kg\n- k_B = 1.381 × 10⁻²³ J/K\n- 1 eV = 1.602 × 10⁻¹⁹ J\n",
+   "starterCode": "import math\n\ndef fermi_energy_J(n_m3):\n    pass\n\ndef fermi_energy_eV(n_m3):\n    pass\n\ndef fermi_velocity_m_s(n_m3):\n    pass\n\ndef fermi_temperature_K(n_m3):\n    pass\n",
+   "solution": "import math\n\ndef fermi_energy_J(n_m3):\n    hbar = 1.055e-34\n    m_e = 9.109e-31\n    return (hbar**2 / (2 * m_e)) * (3 * math.pi**2 * n_m3)**(2/3)\n\ndef fermi_energy_eV(n_m3):\n    eV = 1.602e-19\n    return fermi_energy_J(n_m3) / eV\n\ndef fermi_velocity_m_s(n_m3):\n    m_e = 9.109e-31\n    EF = fermi_energy_J(n_m3)\n    return math.sqrt(2 * EF / m_e)\n\ndef fermi_temperature_K(n_m3):\n    k_B = 1.381e-23\n    EF = fermi_energy_J(n_m3)\n    return EF / k_B\n",
+   "tests": [
+    {
+     "name": "Fermi energy of copper in eV",
+     "expected": "7.0506\n",
+     "code": "{{FUNC}}\nprint(f\"{fermi_energy_eV(8.49e28):.4f}\")"
+    },
+    {
+     "name": "Fermi energy of gold in eV",
+     "expected": "5.5317\n",
+     "code": "{{FUNC}}\nprint(f\"{fermi_energy_eV(5.90e28):.4f}\")"
+    },
+    {
+     "name": "Fermi velocity of copper",
+     "expected": "1.5748e+06\n",
+     "code": "{{FUNC}}\nprint(f\"{fermi_velocity_m_s(8.49e28):.4e}\")"
+    },
+    {
+     "name": "Fermi temperature of copper",
+     "expected": "8.1789e+04\n",
+     "code": "{{FUNC}}\nprint(f\"{fermi_temperature_K(8.49e28):.4e}\")"
+    }
+   ]
+  },
+  {
+   "id": "fermi-dirac",
+   "title": "Fermi-Dirac Distribution",
+   "chapterId": "crystal-structure",
+   "content": "## Fermi-Dirac Distribution\n\nThe **Fermi-Dirac distribution** gives the probability that a quantum state with energy E is occupied by an electron at temperature T:\n\n$$f(E) = \\frac{1}{\\exp\\left(\\frac{E - \\mu}{k_B T}\\right) + 1}$$\n\nWhere:\n- **μ** = chemical potential (≈ E_F at low temperatures)\n- **k_B** = Boltzmann constant = 1.381 × 10⁻²³ J/K\n- **T** = temperature in Kelvin\n\n### Key Behaviors\n\n- At **T = 0**: f = 1 for E < E_F, f = 0 for E > E_F (sharp step)\n- At **T > 0**: thermal smearing occurs over an energy range ~k_B T around E_F\n- At **E = μ**: f = 0.5 always (regardless of temperature)\n\n### Density of States\n\nThe **density of states** g(E) counts available quantum states per unit energy per unit volume. For free electrons:\n\n$$g(E) = \\frac{1}{2\\pi^2} \\left(\\frac{2m_e}{\\hbar^2}\\right)^{3/2} \\sqrt{E}$$\n\nIn units of J⁻¹·m⁻³. The electron density is:\n\n$$n = \\int_0^{E_F} g(E)\\, dE$$\n\n### Physical Constants (inside your functions)\n- k_B = 1.381 × 10⁻²³ J/K\n- ħ = 1.055 × 10⁻³⁴ J·s\n- m_e = 9.109 × 10⁻³¹ kg\n- 1 eV = 1.602 × 10⁻¹⁹ J\n",
+   "starterCode": "import math\n\ndef fermi_dirac(E_J, mu_J, T_K):\n    pass\n\ndef fermi_dirac_eV(E_eV, mu_eV, T_K):\n    pass\n\ndef dos_free_electron_per_J_m3(E_J):\n    pass\n",
+   "solution": "import math\n\ndef fermi_dirac(E_J, mu_J, T_K):\n    k_B = 1.381e-23\n    if T_K == 0:\n        return 1.0 if E_J < mu_J else 0.0\n    x = (E_J - mu_J) / (k_B * T_K)\n    return 1.0 / (math.exp(x) + 1)\n\ndef fermi_dirac_eV(E_eV, mu_eV, T_K):\n    eV = 1.602e-19\n    return fermi_dirac(E_eV * eV, mu_eV * eV, T_K)\n\ndef dos_free_electron_per_J_m3(E_J):\n    hbar = 1.055e-34\n    m_e = 9.109e-31\n    return (1 / (2 * math.pi**2)) * (2 * m_e / hbar**2)**(3/2) * math.sqrt(E_J)\n",
+   "tests": [
+    {
+     "name": "Fermi-Dirac at E=μ (always 0.5)",
+     "expected": "0.5000\n",
+     "code": "{{FUNC}}\nprint(f\"{fermi_dirac_eV(7.04, 7.04, 300):.4f}\")"
+    },
+    {
+     "name": "Fermi-Dirac 0.5 eV above chemical potential",
+     "expected": "4.0126e-09\n",
+     "code": "{{FUNC}}\nprint(f\"{fermi_dirac_eV(7.04 + 0.5, 7.04, 300):.4e}\")"
+    },
+    {
+     "name": "Fermi-Dirac 0.5 eV below chemical potential",
+     "expected": "1.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{fermi_dirac_eV(7.04 - 0.5, 7.04, 300):.4f}\")"
+    },
+    {
+     "name": "Free electron DOS at copper Fermi energy",
+     "expected": "1.1266e+47\n",
+     "code": "{{FUNC}}\nprint(f\"{dos_free_electron_per_J_m3(7.04 * 1.602e-19):.4e}\")"
+    }
+   ]
+  },
+  {
+   "id": "debye-model",
+   "title": "Debye Model",
+   "chapterId": "phonons",
+   "content": "## Debye Model of Heat Capacity\n\nThe **Debye model** treats lattice vibrations (phonons) as sound waves with a cutoff frequency ω_D. It correctly predicts the T³ dependence of heat capacity at low temperatures.\n\n### Debye Frequency and Temperature\n\nThe Debye cutoff frequency is set by the condition that there are exactly 3N phonon modes per N atoms:\n\n$$\\omega_D = v_s \\left(6\\pi^2 n\\right)^{1/3}$$\n\nThe corresponding **Debye temperature**:\n\n$$\\theta_D = \\frac{\\hbar \\omega_D}{k_B}$$\n\nWhere v_s is the (Debye-averaged) sound speed and n is the atom number density.\n\n### Heat Capacity: Low Temperature Limit (T ≪ θ_D)\n\n$$C_V \\approx \\frac{12\\pi^4}{5} N k_B \\left(\\frac{T}{\\theta_D}\\right)^3$$\n\nThis **Debye T³ law** matches experimental data well below about θ_D/10.\n\n### Heat Capacity: High Temperature Limit (T ≫ θ_D)\n\nThe **Dulong-Petit law** — classical equipartition:\n\n$$C_V \\rightarrow 3 N k_B$$\n\nFor one mole, this gives ~24.9 J/K regardless of the material.\n\n### Physical Constants (inside your functions)\n- ħ = 1.055 × 10⁻³⁴ J·s\n- k_B = 1.381 × 10⁻²³ J/K\n",
+   "starterCode": "import math\n\ndef debye_temperature_K(v_s_m_s, n_m3):\n    pass\n\ndef debye_cv_low_T(T_K, theta_D_K, N):\n    pass\n\ndef debye_cv_high_T(N):\n    pass\n",
+   "solution": "import math\n\ndef debye_temperature_K(v_s_m_s, n_m3):\n    hbar = 1.055e-34\n    k_B = 1.381e-23\n    omega_D = v_s_m_s * (6 * math.pi**2 * n_m3)**(1/3)\n    return hbar * omega_D / k_B\n\ndef debye_cv_low_T(T_K, theta_D_K, N):\n    k_B = 1.381e-23\n    return (12 * math.pi**4 / 5) * N * k_B * (T_K / theta_D_K)**3\n\ndef debye_cv_high_T(N):\n    k_B = 1.381e-23\n    return 3 * N * k_B\n",
+   "tests": [
+    {
+     "name": "Debye temperature of copper",
+     "expected": "467.21\n",
+     "code": "{{FUNC}}\nprint(f\"{debye_temperature_K(3570, 8.49e28):.2f}\")"
+    },
+    {
+     "name": "Debye heat capacity at T=10K (low-T limit)",
+     "expected": "4.8180e-02\n",
+     "code": "{{FUNC}}\nprint(f\"{debye_cv_low_T(10, 343, 6.022e23):.4e}\")"
+    },
+    {
+     "name": "Debye heat capacity at T=50K (low-T limit)",
+     "expected": "6.0224e+00\n",
+     "code": "{{FUNC}}\nprint(f\"{debye_cv_low_T(50, 343, 6.022e23):.4e}\")"
+    },
+    {
+     "name": "Dulong-Petit limit (1 mole)",
+     "expected": "24.9491\n",
+     "code": "{{FUNC}}\nprint(f\"{debye_cv_high_T(6.022e23):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "einstein-model",
+   "title": "Einstein Model",
+   "chapterId": "phonons",
+   "content": "## Einstein Model of Heat Capacity\n\nThe **Einstein model** (1907) was the first quantum mechanical treatment of lattice heat capacity. It assumes all N atoms oscillate independently at the same frequency ω_E.\n\n### Einstein Temperature\n\n$$\\theta_E = \\frac{\\hbar \\omega_E}{k_B}$$\n\nThis characteristic temperature separates the quantum (T ≪ θ_E) from the classical (T ≫ θ_E) regimes.\n\n### Heat Capacity\n\n$$C_V = 3Nk_B \\left(\\frac{\\theta_E}{T}\\right)^2 \\frac{e^{\\theta_E/T}}{\\left(e^{\\theta_E/T} - 1\\right)^2}$$\n\n**Limits:**\n- **High T** (T ≫ θ_E): C_V → 3Nk_B (Dulong-Petit law)\n- **Low T** (T ≪ θ_E): C_V → 3Nk_B (θ_E/T)² exp(-θ_E/T) (exponential suppression)\n\nThe Einstein model correctly captures the quantum freeze-out of vibrations at low T, though it falls off too fast compared to experiment (the Debye T³ law is better at very low T).\n\n### Mean Energy per Oscillator\n\nIncluding the zero-point energy (½ħω per mode, 3 modes):\n\n$$\\langle E \\rangle = \\frac{3k_B\\theta_E}{e^{\\theta_E/T} - 1} + \\frac{3}{2}k_B\\theta_E$$\n\n### Physical Constants (inside your functions)\n- k_B = 1.381 × 10⁻²³ J/K\n- ħ = 1.055 × 10⁻³⁴ J·s\n",
+   "starterCode": "import math\n\ndef einstein_cv(T_K, theta_E_K, N):\n    pass\n\ndef einstein_temperature_K(omega_E_rad_s):\n    pass\n\ndef mean_energy_J(T_K, theta_E_K):\n    pass\n",
+   "solution": "import math\n\ndef einstein_cv(T_K, theta_E_K, N):\n    k_B = 1.381e-23\n    x = theta_E_K / T_K\n    return 3 * N * k_B * x**2 * math.exp(x) / (math.exp(x) - 1)**2\n\ndef einstein_temperature_K(omega_E_rad_s):\n    hbar = 1.055e-34\n    k_B = 1.381e-23\n    return hbar * omega_E_rad_s / k_B\n\ndef mean_energy_J(T_K, theta_E_K):\n    k_B = 1.381e-23\n    return 3 * k_B * theta_E_K / (math.exp(theta_E_K / T_K) - 1) + (3/2) * k_B * theta_E_K\n",
+   "tests": [
+    {
+     "name": "Einstein heat capacity at 300K",
+     "expected": "2.3660e+01\n",
+     "code": "{{FUNC}}\nprint(f\"{einstein_cv(300, 240, 6.022e23):.4e}\")"
+    },
+    {
+     "name": "Einstein heat capacity at 1000K (near Dulong-Petit)",
+     "expected": "24.8297\n",
+     "code": "{{FUNC}}\nprint(f\"{einstein_cv(1000, 240, 6.022e23):.4f}\")"
+    },
+    {
+     "name": "Einstein temperature from angular frequency",
+     "expected": "190.98\n",
+     "code": "{{FUNC}}\nprint(f\"{einstein_temperature_K(2.5e13):.2f}\")"
+    },
+    {
+     "name": "Mean energy of Einstein oscillator at 300K",
+     "expected": "1.3085e-20\n",
+     "code": "{{FUNC}}\nprint(f\"{mean_energy_J(300, 240):.4e}\")"
+    }
+   ]
+  },
+  {
+   "id": "phonon-dispersion",
+   "title": "Phonon Dispersion",
+   "chapterId": "phonons",
+   "content": "# Phonon Dispersion\n\nPhonons are quantized lattice vibrations — the collective oscillations of atoms in a crystal. In a **1D monatomic chain** with atomic mass M, spring constant K, and lattice constant a, the dispersion relation is:\n\n$$\\omega(k) = 2\\sqrt{\\frac{K}{M}} \\left|\\sin\\left(\\frac{ka}{2}\\right)\\right|$$\n\nThis is an **acoustic branch**: ω → 0 as k → 0 (long-wavelength sound waves).\n\n## Group and Phase Velocity\n\nThe **group velocity** (energy transport speed) is:\n\n$$v_g = \\frac{d\\omega}{dk} = a\\sqrt{\\frac{K}{M}}\\cos\\left(\\frac{ka}{2}\\right)$$\n\nThe **phase velocity** is:\n\n$$v_{ph} = \\frac{\\omega}{k}$$\n\n## Brillouin Zone Boundary\n\nAt the zone boundary k = π/a, the sine equals 1, giving the maximum frequency:\n\n$$\\omega_{max} = 2\\sqrt{\\frac{K}{M}}$$\n\nAt this point, cos(π/2) = 0, so **v_g = 0** — the wave becomes a standing wave with no net energy transport.\n\n## Key Insight\n\nNear k = 0, the dispersion is linear: ω ≈ a√(K/M) · k, so the group velocity equals the speed of sound. As k increases toward the zone boundary, the dispersion flattens and the group velocity decreases to zero.\n\n## Your Task\n\nImplement three functions:\n\n```python\nimport math\n\ndef phonon_frequency_rad_s(k_m, K_N_m, M_kg, a_m):\n    # omega = 2*sqrt(K/M) * |sin(k*a/2)|\n    pass\n\ndef group_velocity_m_s(k_m, K_N_m, M_kg, a_m):\n    # v_g = a * sqrt(K/M) * cos(k*a/2)\n    pass\n\ndef zone_boundary_frequency_rad_s(K_N_m, M_kg):\n    # omega_max = 2 * sqrt(K/M)\n    pass\n```\n",
+   "starterCode": "import math\n\ndef phonon_frequency_rad_s(k_m, K_N_m, M_kg, a_m):\n    # Return omega = 2*sqrt(K/M) * |sin(k*a/2)|\n    pass\n\ndef group_velocity_m_s(k_m, K_N_m, M_kg, a_m):\n    # Return v_g = a * sqrt(K/M) * cos(k*a/2)\n    pass\n\ndef zone_boundary_frequency_rad_s(K_N_m, M_kg):\n    # Return omega_max = 2 * sqrt(K/M)\n    pass\n",
+   "solution": "import math\n\ndef phonon_frequency_rad_s(k_m, K_N_m, M_kg, a_m):\n    return 2 * math.sqrt(K_N_m / M_kg) * abs(math.sin(k_m * a_m / 2))\n\ndef group_velocity_m_s(k_m, K_N_m, M_kg, a_m):\n    return a_m * math.sqrt(K_N_m / M_kg) * math.cos(k_m * a_m / 2)\n\ndef zone_boundary_frequency_rad_s(K_N_m, M_kg):\n    return 2 * math.sqrt(K_N_m / M_kg)\n",
+   "tests": [
+    {
+     "name": "Acoustic mode at k=0 has zero frequency",
+     "expected": "0.0000e+00\n",
+     "code": "{{FUNC}}\nprint(f\"{phonon_frequency_rad_s(0, 10.0, 1.673e-26, 2.5e-10):.4e}\")"
+    },
+    {
+     "name": "Zone boundary maximum frequency for K=10 N/m, M=1.673e-26 kg",
+     "expected": "4.8897e+13\n",
+     "code": "{{FUNC}}\nprint(f\"{zone_boundary_frequency_rad_s(10.0, 1.673e-26):.4e}\")"
+    },
+    {
+     "name": "Group velocity at k=0 equals a*sqrt(K/M)",
+     "expected": "6.1121e+03\n",
+     "code": "{{FUNC}}\nprint(f\"{group_velocity_m_s(0, 10.0, 1.673e-26, 2.5e-10):.4e}\")"
+    },
+    {
+     "name": "Group velocity vanishes at zone boundary (standing wave)",
+     "expected": "3.7426e-13\n",
+     "code": "{{FUNC}}\nimport math\nprint(f\"{group_velocity_m_s(math.pi / 2.5e-10, 10.0, 1.673e-26, 2.5e-10):.4e}\")"
+    }
+   ]
+  },
+  {
+   "id": "hall-effect",
+   "title": "Hall Effect",
+   "chapterId": "semiconductors",
+   "content": "# Hall Effect\n\nThe **Hall effect** occurs when a current-carrying conductor is placed in a perpendicular magnetic field. The Lorentz force deflects charge carriers, building up a transverse electric field — the **Hall voltage**.\n\n## Setup\n\n- Current I flows in the **x-direction**\n- Magnetic field B points in the **z-direction**\n- Hall voltage V_H develops in the **y-direction**\n\n## Hall Coefficient\n\nThe **Hall coefficient** characterizes the sign and density of charge carriers:\n\n$$R_H = \\frac{1}{ne}$$\n\nwhere n is the carrier density (m⁻³) and e = 1.602×10⁻¹⁹ C. For electron carriers, R_H is negative (electrons deflect opposite to holes), but the magnitude is |R_H| = 1/(n|e|).\n\n## Hall Voltage\n\nFor a sample of thickness t (in the B-direction):\n\n$$V_H = \\frac{IB}{net}$$\n\nThis follows from equilibrium between the Lorentz force (evB) and the Hall electric force (eE_H).\n\n## Measuring Carrier Density\n\nRearranging: n = 1/(R_H · e), so a Hall measurement directly gives the carrier density.\n\n## Applications\n\nThe Hall effect is used to:\n- Determine carrier type (electrons vs. holes)\n- Measure carrier density in metals and semiconductors\n- Build Hall-effect sensors for magnetic field measurement\n\n## Your Task\n\n```python\ndef hall_coefficient_m3_C(n_m3):\n    # R_H = 1 / (n * e), e = 1.602e-19\n    pass\n\ndef hall_voltage_V(I_A, B_T, n_m3, t_m):\n    # V_H = I * B / (n * e * t)\n    pass\n\ndef carrier_density_from_hall(R_H_m3_C):\n    # n = 1 / (R_H * e)\n    pass\n```\n",
+   "starterCode": "def hall_coefficient_m3_C(n_m3):\n    # R_H = 1 / (n * e), use e = 1.602e-19 C\n    pass\n\ndef hall_voltage_V(I_A, B_T, n_m3, t_m):\n    # V_H = I * B / (n * e * t)\n    pass\n\ndef carrier_density_from_hall(R_H_m3_C):\n    # n = 1 / (R_H * e)\n    pass\n",
+   "solution": "def hall_coefficient_m3_C(n_m3):\n    e = 1.602e-19\n    return 1.0 / (n_m3 * e)\n\ndef hall_voltage_V(I_A, B_T, n_m3, t_m):\n    e = 1.602e-19\n    return (I_A * B_T) / (n_m3 * e * t_m)\n\ndef carrier_density_from_hall(R_H_m3_C):\n    e = 1.602e-19\n    return 1.0 / (R_H_m3_C * e)\n",
+   "tests": [
+    {
+     "name": "Hall coefficient for copper (n=8.49e28 m⁻³)",
+     "expected": "7.3524e-11\n",
+     "code": "{{FUNC}}\nprint(f\"{hall_coefficient_m3_C(8.49e28):.4e}\")"
+    },
+    {
+     "name": "Hall voltage in copper: I=1A, B=1T, t=1mm",
+     "expected": "7.3524e-08\n",
+     "code": "{{FUNC}}\nprint(f\"{hall_voltage_V(1.0, 1.0, 8.49e28, 1e-3):.4e}\")"
+    },
+    {
+     "name": "Carrier density from measured Hall coefficient R_H=6e-11",
+     "expected": "1.0404e+29\n",
+     "code": "{{FUNC}}\nprint(f\"{carrier_density_from_hall(6.0e-11):.4e}\")"
+    },
+    {
+     "name": "Hall voltage in semiconductor: I=10mA, B=0.5T, n=1e22, t=0.1mm",
+     "expected": "3.1211e-02\n",
+     "code": "{{FUNC}}\nprint(f\"{hall_voltage_V(0.01, 0.5, 1e22, 1e-4):.4e}\")"
+    }
+   ]
+  },
+  {
+   "id": "semiconductor-carriers",
+   "title": "Semiconductor Carrier Concentration",
+   "chapterId": "semiconductors",
+   "content": "# Semiconductor Carrier Concentration\n\nIn an **intrinsic (undoped) semiconductor**, thermal excitation promotes electrons from the valence band to the conduction band, creating equal numbers of electrons (n) and holes (p).\n\n## Intrinsic Carrier Concentration\n\n$$n_i = \\sqrt{N_c N_v} \\exp\\left(-\\frac{E_g}{2k_BT}\\right)$$\n\nwhere the **effective density of states** for the conduction band is:\n\n$$N_c = 2\\left(\\frac{2\\pi m^* k_B T}{h^2}\\right)^{3/2}$$\n\nFor simplicity we assume N_c = N_v (equal effective masses for electrons and holes).\n\n## Temperature Dependence\n\nThe exponential factor dominates: doubling T dramatically increases n_i. This is why semiconductors become better conductors at high temperature (opposite to metals).\n\n| Material | E_g (eV) | n_i at 300K (approx) |\n|----------|-----------|----------------------|\n| Silicon  | 1.12      | ~10¹⁰ m⁻³ (using real m*) |\n| Germanium | 0.67     | ~10¹³ m⁻³ (using real m*) |\n\nNote: Using free electron mass gives higher n_i than experimental values because real effective masses are smaller.\n\n## Conductivity\n\n$$\\sigma = n e (\\mu_e + \\mu_h)$$\n\nwhere μ_e and μ_h are the electron and hole mobilities (m²/V·s).\n\n## Your Task\n\n```python\nimport math\n\ndef effective_dos_m3(T_K, m_eff_kg):\n    # N_c = 2 * (2*pi*m*k_B*T / h^2)^(3/2)\n    # k_B=1.381e-23, h=6.626e-34\n    pass\n\ndef intrinsic_carrier_m3(E_g_eV, T_K, m_eff_kg):\n    # n_i = sqrt(N_c * N_v) * exp(-E_g_J / (2*k_B*T))\n    # N_c = N_v = effective_dos_m3(T_K, m_eff_kg)\n    # e=1.602e-19 (to convert eV to J)\n    pass\n\ndef conductivity_S_m(n_m3, mu_e_m2_V_s, mu_h_m2_V_s):\n    # sigma = n * e * (mu_e + mu_h), e=1.602e-19\n    pass\n```\n",
+   "starterCode": "import math\n\ndef effective_dos_m3(T_K, m_eff_kg):\n    # N_c = 2 * (2*pi*m*k_B*T / h^2)^(3/2)\n    # k_B = 1.381e-23, h = 6.626e-34\n    pass\n\ndef intrinsic_carrier_m3(E_g_eV, T_K, m_eff_kg):\n    # n_i = sqrt(N_c * N_v) * exp(-E_g_J / (2*k_B*T))\n    # Assume N_c = N_v, e = 1.602e-19 to convert eV -> J\n    pass\n\ndef conductivity_S_m(n_m3, mu_e_m2_V_s, mu_h_m2_V_s):\n    # sigma = n * e * (mu_e + mu_h), e = 1.602e-19\n    pass\n",
+   "solution": "import math\n\ndef effective_dos_m3(T_K, m_eff_kg):\n    k_B = 1.381e-23\n    h = 6.626e-34\n    return 2 * (2 * math.pi * m_eff_kg * k_B * T_K / h**2)**(3/2)\n\ndef intrinsic_carrier_m3(E_g_eV, T_K, m_eff_kg):\n    k_B = 1.381e-23\n    e = 1.602e-19\n    N_c = effective_dos_m3(T_K, m_eff_kg)\n    N_v = N_c\n    E_g_J = E_g_eV * e\n    return math.sqrt(N_c * N_v) * math.exp(-E_g_J / (2 * k_B * T_K))\n\ndef conductivity_S_m(n_m3, mu_e_m2_V_s, mu_h_m2_V_s):\n    e = 1.602e-19\n    return n_m3 * e * (mu_e_m2_V_s + mu_h_m2_V_s)\n",
+   "tests": [
+    {
+     "name": "Effective DOS at 300K with free electron mass",
+     "expected": "2.5103e+25\n",
+     "code": "{{FUNC}}\nprint(f\"{effective_dos_m3(300, 9.109e-31):.4e}\")"
+    },
+    {
+     "name": "Intrinsic carrier concentration of silicon (E_g=1.12 eV) at 300K",
+     "expected": "9.8984e+15\n",
+     "code": "{{FUNC}}\nprint(f\"{intrinsic_carrier_m3(1.12, 300, 9.109e-31):.4e}\")"
+    },
+    {
+     "name": "Intrinsic carrier concentration of germanium (E_g=0.67 eV) at 300K",
+     "expected": "5.9432e+19\n",
+     "code": "{{FUNC}}\nprint(f\"{intrinsic_carrier_m3(0.67, 300, 9.109e-31):.4e}\")"
+    },
+    {
+     "name": "Conductivity of doped Si: n=1e16, mu_e=0.135, mu_h=0.048 m²/Vs",
+     "expected": "0.0003\n",
+     "code": "{{FUNC}}\nprint(f\"{conductivity_S_m(1e16, 0.135, 0.048):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "superconductivity",
+   "title": "Superconductivity",
+   "chapterId": "quantum-phenomena",
+   "content": "# Superconductivity\n\n**Superconductivity** is a macroscopic quantum phenomenon in which a material's electrical resistance drops to exactly zero below a critical temperature T_c, and magnetic flux is expelled from its interior (Meissner effect).\n\n## BCS Energy Gap\n\nThe **BCS theory** (Bardeen–Cooper–Schrieffer, 1957) explains superconductivity via Cooper pairs — electron pairs bound by phonon-mediated attraction. At T = 0, the energy gap is:\n\n$$\\Delta(0) = 1.764 \\, k_B T_c$$\n\nThis gap must be broken to create quasiparticle excitations. Converting to eV: Δ(eV) = Δ(J) / e.\n\n## London Penetration Depth\n\nMagnetic fields are screened from the superconductor interior over the **London penetration depth**:\n\n$$\\lambda_L = \\sqrt{\\frac{m_e}{\\mu_0 n_s e^2}}$$\n\nwhere n_s is the density of Cooper-pair electrons (superfluid density). Typical values: 20–500 nm.\n\n## Coherence Length and GL Parameter\n\nThe **coherence length** ξ is the spatial scale over which the superconducting order parameter varies. The **Ginzburg-Landau parameter** distinguishes two types:\n\n$$\\kappa = \\frac{\\lambda_L}{\\xi}$$\n\n- **Type I**: κ < 1/√2 ≈ 0.707 (e.g., aluminum, tin) — sharp transition, full Meissner effect\n- **Type II**: κ > 1/√2 (e.g., niobium, YBCO) — allows partial flux penetration as vortices\n\n## Your Task\n\n```python\nimport math\n\ndef bcs_gap_J(T_c_K):\n    # Delta = 1.764 * k_B * T_c, k_B = 1.381e-23\n    pass\n\ndef bcs_gap_eV(T_c_K):\n    # Convert bcs_gap_J to eV using e = 1.602e-19\n    pass\n\ndef london_penetration_depth_m(n_s_m3):\n    # lambda_L = sqrt(m_e / (mu0 * n_s * e^2))\n    # m_e=9.109e-31, mu0=4*pi*1e-7, e=1.602e-19\n    pass\n\ndef gl_parameter(lambda_L_m, xi_m):\n    # kappa = lambda_L / xi\n    pass\n```\n",
+   "starterCode": "import math\n\ndef bcs_gap_J(T_c_K):\n    # Delta(0) = 1.764 * k_B * T_c, k_B = 1.381e-23\n    pass\n\ndef bcs_gap_eV(T_c_K):\n    # Convert bcs_gap_J to eV using e = 1.602e-19\n    pass\n\ndef london_penetration_depth_m(n_s_m3):\n    # lambda_L = sqrt(m_e / (mu0 * n_s * e^2))\n    # m_e = 9.109e-31, mu0 = 4*pi*1e-7, e = 1.602e-19\n    pass\n\ndef gl_parameter(lambda_L_m, xi_m):\n    # kappa = lambda_L / xi\n    pass\n",
+   "solution": "import math\n\ndef bcs_gap_J(T_c_K):\n    k_B = 1.381e-23\n    return 1.764 * k_B * T_c_K\n\ndef bcs_gap_eV(T_c_K):\n    e = 1.602e-19\n    return bcs_gap_J(T_c_K) / e\n\ndef london_penetration_depth_m(n_s_m3):\n    m_e = 9.109e-31\n    mu0 = 4 * math.pi * 1e-7\n    e = 1.602e-19\n    return math.sqrt(m_e / (mu0 * n_s_m3 * e**2))\n\ndef gl_parameter(lambda_L_m, xi_m):\n    return lambda_L_m / xi_m\n",
+   "tests": [
+    {
+     "name": "BCS energy gap for niobium (T_c=9.2K) in eV",
+     "expected": "1.3990e-03\n",
+     "code": "{{FUNC}}\nprint(f\"{bcs_gap_eV(9.2):.4e}\")"
+    },
+    {
+     "name": "BCS energy gap for aluminum (T_c=1.2K) in eV",
+     "expected": "1.8248e-04\n",
+     "code": "{{FUNC}}\nprint(f\"{bcs_gap_eV(1.2):.4e}\")"
+    },
+    {
+     "name": "London penetration depth for n_s=8.49e28 m⁻³",
+     "expected": "1.8240e-08\n",
+     "code": "{{FUNC}}\nprint(f\"{london_penetration_depth_m(8.49e28):.4e}\")"
+    },
+    {
+     "name": "GL parameter for niobium (lambda=39nm, xi=38nm) — Type II",
+     "expected": "1.0263\n",
+     "code": "{{FUNC}}\nprint(f\"{gl_parameter(3.9e-8, 3.8e-8):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "curie-weiss",
+   "title": "Curie-Weiss Law",
+   "chapterId": "quantum-phenomena",
+   "content": "# Curie-Weiss Law\n\n**Magnetic susceptibility** χ describes how strongly a material magnetizes in response to an applied field: M = χ H. For paramagnets and ferromagnets, χ depends strongly on temperature.\n\n## Curie Law (Paramagnets)\n\nFor non-interacting magnetic moments (paramagnet), susceptibility follows the **Curie law**:\n\n$$\\chi = \\frac{C}{T}$$\n\nThe **Curie constant** for spin-J ions with g-factor g and number density n is:\n\n$$C = \\frac{n \\mu_0 (g \\mu_B)^2 J(J+1)}{3 k_B}$$\n\nFor spin-1/2 particles (J = 1/2, g = 2): J(J+1) = 3/4.\n\n## Curie-Weiss Law (Ferromagnets above T_c)\n\nWhen magnetic moments interact (mean-field theory), susceptibility diverges at the Curie temperature T_C:\n\n$$\\chi = \\frac{C}{T - T_C}$$\n\nAbove T_C, the material is paramagnetic but with enhanced susceptibility. At T_C, χ → ∞ (spontaneous magnetization appears for T < T_C).\n\n## Saturation Magnetization\n\nAt absolute zero in a strong field, all moments align:\n\n$$M_{sat} = n \\cdot g \\cdot \\mu_B \\cdot J$$\n\nThis is the maximum magnetization achievable.\n\n## Constants\n\n- μ₀ = 4π×10⁻⁷ T·m/A (permeability of free space)\n- μ_B = 9.274×10⁻²⁴ J/T (Bohr magneton)\n- k_B = 1.381×10⁻²³ J/K\n\n## Your Task\n\n```python\ndef curie_constant(n_m3, J=0.5, g=2):\n    # C = n * mu0 * (g*mu_B)^2 * J*(J+1) / (3*k_B)\n    pass\n\ndef curie_susceptibility(T_K, n_m3, J=0.5, g=2):\n    # chi = C / T\n    pass\n\ndef curie_weiss_susceptibility(T_K, T_c_K, n_m3, J=0.5, g=2):\n    # chi = C / (T - T_c)\n    pass\n\ndef saturation_magnetization_A_m(n_m3, J=0.5, g=2):\n    # M_sat = n * g * mu_B * J\n    pass\n```\n",
+   "starterCode": "def curie_constant(n_m3, J=0.5, g=2):\n    # C = n * mu0 * (g*mu_B)^2 * J*(J+1) / (3*k_B)\n    # mu0 = 4*pi*1e-7, mu_B = 9.274e-24, k_B = 1.381e-23\n    pass\n\ndef curie_susceptibility(T_K, n_m3, J=0.5, g=2):\n    # chi = C / T\n    pass\n\ndef curie_weiss_susceptibility(T_K, T_c_K, n_m3, J=0.5, g=2):\n    # chi = C / (T - T_c)\n    pass\n\ndef saturation_magnetization_A_m(n_m3, J=0.5, g=2):\n    # M_sat = n * g * mu_B * J, mu_B = 9.274e-24\n    pass\n",
+   "solution": "import math\n\ndef curie_constant(n_m3, J=0.5, g=2):\n    mu0 = 4 * math.pi * 1e-7\n    mu_B = 9.274e-24\n    k_B = 1.381e-23\n    return n_m3 * mu0 * (g * mu_B)**2 * J * (J + 1) / (3 * k_B)\n\ndef curie_susceptibility(T_K, n_m3, J=0.5, g=2):\n    C = curie_constant(n_m3, J, g)\n    return C / T_K\n\ndef curie_weiss_susceptibility(T_K, T_c_K, n_m3, J=0.5, g=2):\n    C = curie_constant(n_m3, J, g)\n    return C / (T_K - T_c_K)\n\ndef saturation_magnetization_A_m(n_m3, J=0.5, g=2):\n    mu_B = 9.274e-24\n    return n_m3 * g * mu_B * J\n",
+   "tests": [
+    {
+     "name": "Curie susceptibility of spin-1/2 paramagnet at 300K, n=1e28",
+     "expected": "2.6087e-04\n",
+     "code": "{{FUNC}}\nprint(f\"{curie_susceptibility(300, 1e28):.4e}\")"
+    },
+    {
+     "name": "Curie susceptibility at 100K is three times larger than at 300K",
+     "expected": "7.8262e-04\n",
+     "code": "{{FUNC}}\nprint(f\"{curie_susceptibility(100, 1e28):.4e}\")"
+    },
+    {
+     "name": "Curie-Weiss susceptibility at T=400K with T_c=300K, n=1e28",
+     "expected": "7.8262e-04\n",
+     "code": "{{FUNC}}\nprint(f\"{curie_weiss_susceptibility(400, 300, 1e28):.4e}\")"
+    },
+    {
+     "name": "Saturation magnetization for n=1e28 spin-1/2",
+     "expected": "9.2740e+04\n",
+     "code": "{{FUNC}}\nprint(f\"{saturation_magnetization_A_m(1e28):.4e}\")"
+    }
+   ]
+  },
+  {
+   "id": "band-gap",
+   "title": "Band Gap and Optical Absorption",
+   "chapterId": "semiconductors",
+   "content": "# Band Gap and Optical Absorption\n\nThe **band gap** E_g is the minimum energy required to excite an electron from the valence band to the conduction band. It determines the optical and electronic properties of semiconductors.\n\n## Optical Absorption Edge\n\nA photon is absorbed only if its energy equals or exceeds the band gap:\n\n$$E_{\\text{photon}} = hf \\geq E_g$$\n\nThis defines the **absorption edge wavelength** — the longest wavelength (lowest photon energy) that can be absorbed:\n\n$$\\lambda_{\\max} = \\frac{hc}{E_g}$$\n\nwhere h = 6.626×10⁻³⁴ J·s and c = 2.998×10⁸ m/s.\n\n## Photon Energy from Wavelength\n\nGiven a wavelength λ in nanometres, the photon energy in eV is:\n\n$$E_{\\text{photon}} = \\frac{hc}{\\lambda \\cdot e}$$\n\n## Direct-Gap Absorption Coefficient\n\nNear the absorption edge in a **direct-gap semiconductor**, the absorption coefficient scales as:\n\n$$\\alpha \\propto \\sqrt{E_{\\text{photon}} - E_g}$$\n\nA practical model:\n\n$$\\alpha(E) = \\alpha_0 \\sqrt{\\max(0,\\, E_{\\text{photon}} - E_g)} \\quad [\\text{m}^{-1}]$$\n\nwith α₀ ~ 10⁶ m⁻¹ for typical III-V semiconductors.\n\n## Examples\n\n| Material | E_g (eV) | λ_max (nm) |\n|----------|----------|------------|\n| Silicon  | 1.12     | ~1107 (near-IR) |\n| GaAs     | 1.42     | ~873 (near-IR) |\n| GaN      | 3.4      | ~365 (UV) |\n\n## Implement\n\n```python\ndef absorption_edge_nm(E_g_eV):\n    # Returns the absorption edge wavelength in nm\n    ...\n\ndef photon_energy_eV(lam_nm):\n    # Returns the photon energy in eV for wavelength lam_nm (nm)\n    ...\n\ndef direct_gap_absorption_m(E_photon_eV, E_g_eV, alpha0=1e6):\n    # Returns absorption coefficient in m⁻¹\n    ...\n```\n",
+   "starterCode": "import math\n\ndef absorption_edge_nm(E_g_eV):\n    pass\n\ndef photon_energy_eV(lam_nm):\n    pass\n\ndef direct_gap_absorption_m(E_photon_eV, E_g_eV, alpha0=1e6):\n    pass\n",
+   "solution": "import math\n\ndef absorption_edge_nm(E_g_eV):\n    h = 6.626e-34\n    c = 2.998e8\n    e = 1.602e-19\n    lam_m = h * c / (E_g_eV * e)\n    return lam_m * 1e9\n\ndef photon_energy_eV(lam_nm):\n    h = 6.626e-34\n    c = 2.998e8\n    e = 1.602e-19\n    lam_m = lam_nm * 1e-9\n    return h * c / (lam_m * e)\n\ndef direct_gap_absorption_m(E_photon_eV, E_g_eV, alpha0=1e6):\n    return alpha0 * math.sqrt(max(0, E_photon_eV - E_g_eV))\n",
+   "tests": [
+    {
+     "name": "Absorption edge of silicon (E_g=1.12 eV)",
+     "expected": "1107.14\n",
+     "code": "{{FUNC}}\nprint(f\"{absorption_edge_nm(1.12):.2f}\")"
+    },
+    {
+     "name": "Absorption edge of GaAs (E_g=1.42 eV)",
+     "expected": "873.24\n",
+     "code": "{{FUNC}}\nprint(f\"{absorption_edge_nm(1.42):.2f}\")"
+    },
+    {
+     "name": "Photon energy of 500 nm green light",
+     "expected": "2.4800\n",
+     "code": "{{FUNC}}\nprint(f\"{photon_energy_eV(500):.4f}\")"
+    },
+    {
+     "name": "Direct-gap absorption in GaAs at 1.5 eV (E_g=1.42 eV)",
+     "expected": "2.8284e+05\n",
+     "code": "{{FUNC}}\nprint(f\"{direct_gap_absorption_m(1.5, 1.42):.4e}\")"
+    }
+   ]
+  },
+  {
+   "id": "thermal-conductivity",
+   "title": "Thermal Conductivity",
+   "chapterId": "phonons",
+   "content": "# Thermal Conductivity\n\nThermal conductivity κ describes how readily a material conducts heat. In insulators it is dominated by phonons; in metals both phonons and electrons contribute.\n\n## Kinetic Theory (Phonon Contribution)\n\nFrom kinetic theory, the lattice thermal conductivity is:\n\n$$\\kappa = \\frac{1}{3} C_V v_s \\lambda_{\\text{mfp}}$$\n\nwhere:\n- C_V — heat capacity per unit volume (J·m⁻³·K⁻¹)\n- v_s — sound velocity (m/s)\n- λ_mfp — phonon mean free path (m)\n\n## Wiedemann–Franz Law (Electronic Contribution)\n\nFor metals, the electronic thermal conductivity is linked to electrical conductivity σ by:\n\n$$\\frac{\\kappa_e}{\\sigma T} = L_0$$\n\nwhere L₀ is the **Lorenz number**:\n\n$$L_0 = \\frac{\\pi^2 k_B^2}{3 e^2} \\approx 2.44 \\times 10^{-8} ; \\text{W·Ω·K}^{-2}$$\n\nThis gives κ_e = L₀ σ T.\n\n## Thermal Resistance\n\nFor a rod of length L, cross-sectional area A, and conductivity κ:\n\n$$R_{\\text{th}} = \\frac{L}{\\kappa A} \\quad [\\text{K/W}]$$\n\n## Implement\n\n```python\ndef kinetic_thermal_conductivity_W_mK(C_V_J_m3K, v_s_m_s, lambda_mfp_m):\n    ...\n\ndef lorenz_number():\n    # Returns L_0 in W·Ω·K⁻²\n    ...\n\ndef wiedemann_franz_kappa(sigma_S_m, T_K):\n    # Returns electron thermal conductivity in W/(m·K)\n    ...\n\ndef thermal_resistance_K_W(kappa_W_mK, L_m, A_m2):\n    # Returns thermal resistance in K/W\n    ...\n```\n",
+   "starterCode": "import math\n\ndef kinetic_thermal_conductivity_W_mK(C_V_J_m3K, v_s_m_s, lambda_mfp_m):\n    pass\n\ndef lorenz_number():\n    pass\n\ndef wiedemann_franz_kappa(sigma_S_m, T_K):\n    pass\n\ndef thermal_resistance_K_W(kappa_W_mK, L_m, A_m2):\n    pass\n",
+   "solution": "import math\n\ndef kinetic_thermal_conductivity_W_mK(C_V_J_m3K, v_s_m_s, lambda_mfp_m):\n    return (1 / 3) * C_V_J_m3K * v_s_m_s * lambda_mfp_m\n\ndef lorenz_number():\n    k_B = 1.381e-23\n    e = 1.602e-19\n    return math.pi**2 * k_B**2 / (3 * e**2)\n\ndef wiedemann_franz_kappa(sigma_S_m, T_K):\n    L0 = lorenz_number()\n    return L0 * sigma_S_m * T_K\n\ndef thermal_resistance_K_W(kappa_W_mK, L_m, A_m2):\n    return L_m / (kappa_W_mK * A_m2)\n",
+   "tests": [
+    {
+     "name": "Kinetic thermal conductivity (copper phonon contribution)",
+     "expected": "107.8933\n",
+     "code": "{{FUNC}}\nprint(f\"{kinetic_thermal_conductivity_W_mK(1.7e6, 4760, 4e-8):.4f}\")"
+    },
+    {
+     "name": "Lorenz number",
+     "expected": "2.4448e-08\n",
+     "code": "{{FUNC}}\nprint(f\"{lorenz_number():.4e}\")"
+    },
+    {
+     "name": "Wiedemann-Franz electronic thermal conductivity (copper, 300 K)",
+     "expected": "440.06\n",
+     "code": "{{FUNC}}\nprint(f\"{wiedemann_franz_kappa(6e7, 300):.2f}\")"
+    },
+    {
+     "name": "Thermal resistance of 10 cm copper rod (1 cm² cross-section)",
+     "expected": "0.2500\n",
+     "code": "{{FUNC}}\nprint(f\"{thermal_resistance_K_W(400, 0.01, 1e-4):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "electron-heat-capacity",
+   "title": "Electronic Heat Capacity",
+   "chapterId": "crystal-structure",
+   "content": "# Electronic Heat Capacity\n\nAt low temperatures the **electronic contribution** to heat capacity dominates over the lattice (Debye) contribution. This is a direct consequence of the Pauli exclusion principle — only electrons near the Fermi level can be thermally excited.\n\n## Sommerfeld Theory\n\nThe electronic heat capacity per unit volume is:\n\n$$C_{\\text{el}} = \\gamma T$$\n\nwhere γ is the **Sommerfeld coefficient**:\n\n$$\\gamma = \\frac{\\pi^2 k_B^2}{3} D(E_F)$$\n\nFor a free-electron gas, the density of states at the Fermi level is:\n\n$$D(E_F) = \\frac{3n}{2 E_F}$$\n\nSubstituting gives:\n\n$$\\gamma = \\frac{\\pi^2 n k_B^2}{2 E_F}$$\n\n## Fermi Energy (Free Electron Model)\n\n$$E_F = \\frac{\\hbar^2}{2 m_e} \\left(3\\pi^2 n\\right)^{2/3}$$\n\n## Molar Sommerfeld Coefficient\n\nExperimentally, γ is often quoted in mJ/(mol·K²):\n\n$$\\gamma_{\\text{mol}} = \\gamma \\cdot V_{\\text{mol}} \\times 1000 \\quad [\\text{mJ·mol}^{-1}\\text{K}^{-2}]$$\n\nwhere V_mol = N_A / n is the molar volume.\n\n## Physical Insight\n\nAt room temperature C_el ≈ γ × 300 K is much smaller than the Dulong–Petit lattice value of 3R ≈ 25 J/(mol·K), explaining why electrons do not contribute 3/2 k_B per electron as classical theory predicted.\n\n## Implement\n\n```python\ndef sommerfeld_gamma_J_m3_K2(n_m3):\n    # Returns γ in J/(m³·K²)\n    ...\n\ndef electronic_heat_capacity_J_m3K(n_m3, T_K):\n    # Returns C_el = γ T in J/(m³·K)\n    ...\n\ndef sommerfeld_coefficient_mJ_mol_K2(n_m3):\n    # Returns γ in mJ/(mol·K²)\n    ...\n```\n",
+   "starterCode": "import math\n\ndef sommerfeld_gamma_J_m3_K2(n_m3):\n    pass\n\ndef electronic_heat_capacity_J_m3K(n_m3, T_K):\n    pass\n\ndef sommerfeld_coefficient_mJ_mol_K2(n_m3):\n    pass\n",
+   "solution": "import math\n\ndef sommerfeld_gamma_J_m3_K2(n_m3):\n    k_B = 1.381e-23\n    hbar = 1.055e-34\n    m_e = 9.109e-31\n    E_F = (hbar**2 / (2 * m_e)) * (3 * math.pi**2 * n_m3)**(2/3)\n    return math.pi**2 * n_m3 * k_B**2 / (2 * E_F)\n\ndef electronic_heat_capacity_J_m3K(n_m3, T_K):\n    gamma = sommerfeld_gamma_J_m3_K2(n_m3)\n    return gamma * T_K\n\ndef sommerfeld_coefficient_mJ_mol_K2(n_m3):\n    N_A = 6.022e23\n    gamma = sommerfeld_gamma_J_m3_K2(n_m3)\n    V_mol = N_A / n_m3\n    return gamma * V_mol * 1000\n",
+   "tests": [
+    {
+     "name": "Sommerfeld coefficient γ for copper",
+     "expected": "7.0742e+01\n",
+     "code": "{{FUNC}}\nprint(f\"{sommerfeld_gamma_J_m3_K2(8.49e28):.4e}\")"
+    },
+    {
+     "name": "Electronic heat capacity of copper at 300 K",
+     "expected": "2.1222e+04\n",
+     "code": "{{FUNC}}\nprint(f\"{electronic_heat_capacity_J_m3K(8.49e28, 300):.4e}\")"
+    },
+    {
+     "name": "Electronic heat capacity of copper at 10 K",
+     "expected": "7.0742e+02\n",
+     "code": "{{FUNC}}\nprint(f\"{electronic_heat_capacity_J_m3K(8.49e28, 10):.4e}\")"
+    },
+    {
+     "name": "Molar Sommerfeld coefficient for copper",
+     "expected": "0.5018\n",
+     "code": "{{FUNC}}\nprint(f\"{sommerfeld_coefficient_mJ_mol_K2(8.49e28):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "tight-binding",
+   "title": "Tight-Binding Model",
+   "chapterId": "crystal-structure",
+   "content": "# Tight-Binding Model\n\nThe **tight-binding model** describes the electronic band structure by starting from atomic orbitals and allowing them to overlap weakly between neighbouring sites.\n\n## 1D Chain Dispersion\n\nFor a one-dimensional chain with lattice constant a and nearest-neighbour hopping integral t, the band energy is:\n\n$$E(k) = E_0 - 2t \\cos(ka)$$\n\n- At k = 0 (band bottom): E = E₀ − 2t (minimum energy)\n- At k = π/a (zone boundary): E = E₀ + 2t (maximum energy)\n- **Bandwidth**: W = 4t\n\nThe hopping integral t > 0 represents electron delocalisation — larger t means wider bands and more metallic behaviour.\n\n## Effective Mass\n\nNear the band bottom (k ≈ 0), the dispersion is parabolic and defines an effective mass:\n\n$$m^* = \\frac{\\hbar^2}{2 t a^2}$$\n\nAs a ratio to the free-electron mass:\n\n$$\\frac{m^*}{m_e} = \\frac{\\hbar^2}{2 t a^2 m_e}$$\n\n## Group Velocity\n\nThe electron group velocity is:\n\n$$v_g = \\frac{1}{\\hbar}\\frac{dE}{dk} = \\frac{2ta}{\\hbar}\\sin(ka)$$\n\nMaximum velocity occurs at k = π/(2a): v_max = 2ta/ħ.\n\n## Implement\n\n```python\ndef tight_binding_energy_eV(k_m, t_eV, a_m, E0_eV=0):\n    # Returns band energy in eV\n    ...\n\ndef effective_mass_ratio(t_eV, a_m):\n    # Returns m*/m_e (dimensionless)\n    ...\n\ndef group_velocity_m_s(k_m, t_eV, a_m):\n    # Returns group velocity in m/s\n    ...\n```\n",
+   "starterCode": "import math\n\ndef tight_binding_energy_eV(k_m, t_eV, a_m, E0_eV=0):\n    pass\n\ndef effective_mass_ratio(t_eV, a_m):\n    pass\n\ndef group_velocity_m_s(k_m, t_eV, a_m):\n    pass\n",
+   "solution": "import math\n\ndef tight_binding_energy_eV(k_m, t_eV, a_m, E0_eV=0):\n    return E0_eV - 2 * t_eV * math.cos(k_m * a_m)\n\ndef effective_mass_ratio(t_eV, a_m):\n    e = 1.602e-19\n    hbar = 1.055e-34\n    m_e = 9.109e-31\n    t_J = t_eV * e\n    return hbar**2 / (2 * t_J * a_m**2 * m_e)\n\ndef group_velocity_m_s(k_m, t_eV, a_m):\n    e = 1.602e-19\n    hbar = 1.055e-34\n    t_J = t_eV * e\n    return (2 * t_J * a_m / hbar) * math.sin(k_m * a_m)\n",
+   "tests": [
+    {
+     "name": "Band energy at k=0 (band bottom), t=1 eV, a=2.5 Å",
+     "expected": "-2.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{tight_binding_energy_eV(0, 1.0, 2.5e-10):.4f}\")"
+    },
+    {
+     "name": "Band energy at zone boundary k=π/a, t=1 eV, a=2.5 Å",
+     "expected": "2.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{tight_binding_energy_eV(3.14159/(2.5e-10), 1.0, 2.5e-10):.4f}\")"
+    },
+    {
+     "name": "Effective mass ratio m*/m_e for t=1 eV, a=2.5 Å",
+     "expected": "0.6102\n",
+     "code": "{{FUNC}}\nprint(f\"{effective_mass_ratio(1.0, 2.5e-10):.4f}\")"
+    },
+    {
+     "name": "Group velocity at k=π/2a (maximum), t=1 eV, a=2.5 Å",
+     "expected": "7.5924e+05\n",
+     "code": "{{FUNC}}\nprint(f\"{group_velocity_m_s(3.14159/(2*2.5e-10), 1.0, 2.5e-10):.4e}\")"
+    }
+   ]
+  },
+  {
+   "id": "meissner-effect",
+   "title": "Meissner Effect",
+   "chapterId": "quantum-phenomena",
+   "content": "# Meissner Effect\n\nThe **Meissner effect** is the expulsion of magnetic flux from the interior of a superconductor when it transitions below its critical temperature T_c. It distinguishes a superconductor from a perfect conductor.\n\n## London Penetration Depth\n\nThe magnetic field inside a superconductor decays exponentially from the surface:\n\n$$B(x) = B_0 \\, e^{-x/\\lambda_L}$$\n\nThe **London penetration depth** λ_L is:\n\n$$\\lambda_L = \\sqrt{\\frac{m_e}{\\mu_0 n_s e^2}}$$\n\nwhere n_s is the superfluid density (superconducting electron density).\n\n## Critical Field (Type I)\n\nA type-I superconductor loses superconductivity above the **critical field**:\n\n$$H_c(T) = H_{c0}\\left[1 - \\left(\\frac{T}{T_c}\\right)^2\\right]$$\n\n## Type II Superconductors\n\nType-II superconductors have two critical fields:\n- **Lower critical field** H_c1 — flux vortices begin to penetrate\n- **Upper critical field** H_c2 — superconductivity is destroyed:\n\n$$H_{c2} = \\frac{\\Phi_0}{2\\pi \\mu_0 \\xi^2}$$\n\nwhere Φ₀ = h/(2e) = 2.068×10⁻¹⁵ Wb is the **flux quantum** and ξ is the **coherence length**.\n\n## Implement\n\n```python\ndef london_depth_m(n_s_m3):\n    # Returns London penetration depth in metres\n    ...\n\ndef field_inside_superconductor_T(B0_T, x_m, lambda_L_m):\n    # Returns B(x) in Tesla\n    ...\n\ndef critical_field_H_c_A_m(H_c0_A_m, T_K, T_c_K):\n    # Returns H_c(T) in A/m\n    ...\n\ndef upper_critical_field_H_c2_A_m(xi_m):\n    # Returns H_c2 in A/m\n    ...\n```\n",
+   "starterCode": "import math\n\ndef london_depth_m(n_s_m3):\n    pass\n\ndef field_inside_superconductor_T(B0_T, x_m, lambda_L_m):\n    pass\n\ndef critical_field_H_c_A_m(H_c0_A_m, T_K, T_c_K):\n    pass\n\ndef upper_critical_field_H_c2_A_m(xi_m):\n    pass\n",
+   "solution": "import math\n\ndef london_depth_m(n_s_m3):\n    m_e = 9.109e-31\n    mu0 = 4 * math.pi * 1e-7\n    e = 1.602e-19\n    return math.sqrt(m_e / (mu0 * n_s_m3 * e**2))\n\ndef field_inside_superconductor_T(B0_T, x_m, lambda_L_m):\n    return B0_T * math.exp(-x_m / lambda_L_m)\n\ndef critical_field_H_c_A_m(H_c0_A_m, T_K, T_c_K):\n    return H_c0_A_m * (1 - (T_K / T_c_K)**2)\n\ndef upper_critical_field_H_c2_A_m(xi_m):\n    mu0 = 4 * math.pi * 1e-7\n    Phi0 = 2.068e-15\n    return Phi0 / (2 * math.pi * mu0 * xi_m**2)\n",
+   "tests": [
+    {
+     "name": "London penetration depth for copper electron density",
+     "expected": "1.8240e-08\n",
+     "code": "{{FUNC}}\nprint(f\"{london_depth_m(8.49e28):.4e}\")"
+    },
+    {
+     "name": "Magnetic field at 50 nm depth with λ_L=39 nm",
+     "expected": "0.2775\n",
+     "code": "{{FUNC}}\nprint(f\"{field_inside_superconductor_T(1.0, 5e-8, 3.9e-8):.4f}\")"
+    },
+    {
+     "name": "Critical field of Nb at T=4 K (T_c=9.2 K, H_c0=160 kA/m)",
+     "expected": "129754.25\n",
+     "code": "{{FUNC}}\nprint(f\"{critical_field_H_c_A_m(160000, 4.0, 9.2):.2f}\")"
+    },
+    {
+     "name": "Upper critical field H_c2 for Nb with coherence length 38 nm",
+     "expected": "1.8138e+05\n",
+     "code": "{{FUNC}}\nprint(f\"{upper_critical_field_H_c2_A_m(3.8e-8):.4e}\")"
+    }
+   ]
+  }
+ ]
+}

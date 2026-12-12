@@ -1,0 +1,558 @@
+{
+ "id": "calculus3",
+ "title": "calculus3",
+ "description": "Learn why Calculus 3 in C is worth learning and what this interactive course covers.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><text x=\"2\" y=\"26\" font-size=\"26\" font-family=\"Georgia, serif\" fill=\"#A8B9CC\">∇</text></svg>",
+ "language": "c",
+ "runtimeLabel": "TCC compiler",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "vectors-in-3d",
+   "title": "Vectors in 3D"
+  },
+  {
+   "id": "partial-derivatives",
+   "title": "Partial Derivatives"
+  },
+  {
+   "id": "optimization",
+   "title": "Optimization"
+  },
+  {
+   "id": "multiple-integrals",
+   "title": "Multiple Integrals"
+  },
+  {
+   "id": "vector-calculus",
+   "title": "Vector Calculus"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Calculus 3?\n\nCalculus 3 extends single-variable calculus into **multiple dimensions**. Instead of curves, we study surfaces. Instead of slopes, we study gradients. Instead of integrals over intervals, we integrate over areas and volumes.\n\n- **Vectors in 3D** -- Dot products, cross products, magnitudes, and projections — the language of 3D geometry\n- **Partial Derivatives** -- How a multivariable function changes as each variable moves independently\n- **Optimization** -- Finding maxima and minima of surfaces using the gradient and the second derivative test\n- **Multiple Integrals** -- Integrating over 2D regions and 3D volumes, in Cartesian and polar coordinates\n\n## The Computational Angle\n\nEvery concept is implemented in C as a numerical algorithm. You will:\n\n- Compute dot and cross products from scratch\n- Approximate partial derivatives using central differences\n- Find and classify critical points with the discriminant\n- Evaluate double and triple integrals using the midpoint rule in 2D and 3D\n- Integrate over polar coordinates using the Jacobian factor r\n\n## Prerequisites\n\nCalculus 1 and 2 (limits, derivatives, integrals, series) and basic C programming (pointers, function pointers, loops). Calculus 1 in C and Calculus 2 in C on this platform are ideal preparation.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## Congratulations\n\nYou have completed all 15 lessons of Calculus 3. You can now implement dot and cross products, partial derivatives, gradients, tangent planes, the Laplacian, the second derivative test, and double, polar, and triple integrals — all from scratch in C.\n\n## What to Explore Next\n\n- **Vector Calculus** -- Line integrals, surface integrals, Green's theorem, Stokes' theorem, the divergence theorem\n- **Differential Equations** -- Apply partial derivatives directly to PDEs: the heat equation, wave equation, and Laplace's equation\n- **Numerical Analysis** -- Adaptive quadrature in multiple dimensions, Monte Carlo integration, finite element methods\n- **Linear Algebra** -- The algebra behind gradients and Jacobians: eigenvalues, diagonalization, matrix calculus\n\n## Key Formulas\n\n| Concept | Formula |\n|---------|---------|\n| Dot product | `a·b = ax·bx + ay·by + az·bz` |\n| Cross product | `a×b = (ay·bz-az·by, az·bx-ax·bz, ax·by-ay·bx)` |\n| Gradient | `∇f = (∂f/∂x, ∂f/∂y)` |\n| Directional derivative | `D_u f = ∇f · û` |\n| Laplacian | `∇²f = ∂²f/∂x² + ∂²f/∂y²` |\n| Discriminant | `D = fxx·fyy - fxy²` |\n| Polar area element | `dA = r dr dθ` |\n\n## References\n\n- [Calculus](https://www.stewartcalculus.com/) by James Stewart — Chapters 12–16 cover multivariable calculus\n- [3Blue1Brown: Multivariable Calculus](https://www.3blue1brown.com/) — visual intuition for gradients and partial derivatives\n- [Numerical Recipes in C](http://numerical.recipes/) — multidimensional integration and optimization\n"
+ },
+ "lessons": [
+  {
+   "id": "dot3",
+   "title": "3D Dot Product",
+   "chapterId": "vectors-in-3d",
+   "content": "## The Dot Product in 3D\n\nThe **dot product** of two vectors $\\mathbf{a} = (a_x, a_y, a_z)$ and $\\mathbf{b} = (b_x, b_y, b_z)$ is:\n\n$$\\mathbf{a} \\cdot \\mathbf{b} = a_x b_x + a_y b_y + a_z b_z$$\n\nThe result is a **scalar** — a single number, not a vector.\n\n### Geometric Interpretation\n\n$$\\mathbf{a} \\cdot \\mathbf{b} = |\\mathbf{a}| \\cdot |\\mathbf{b}| \\cdot \\cos(\\theta)$$\n\nWhere $\\theta$ is the angle between the vectors. This means:\n- If $\\mathbf{a} \\cdot \\mathbf{b} > 0$: vectors point in a similar direction ($\\theta < 90°$)\n- If $\\mathbf{a} \\cdot \\mathbf{b} = 0$: vectors are **perpendicular** ($\\theta = 90°$)\n- If $\\mathbf{a} \\cdot \\mathbf{b} < 0$: vectors point in opposite directions ($\\theta > 90°$)\n\n### Applications\n\n- **Checking orthogonality**: two vectors are perpendicular if and only if their dot product is zero\n- **Work**: $W = \\mathbf{F} \\cdot \\mathbf{d}$ (force dot displacement)\n- **Projections**: computing how much one vector points along another\n\n### Examples\n\n| $\\mathbf{a}$ | $\\mathbf{b}$ | $\\mathbf{a} \\cdot \\mathbf{b}$ |\n|-------|-------|-----------|\n| (1,0,0) | (0,1,0) | 0 (perpendicular) |\n| (1,2,3) | (4,5,6) | 4+10+18 = 32 |\n| (2,2,1) | (2,2,1) | $4+4+1 = 9 = |\\mathbf{a}|^2$ |\n\n### Your Task\n\nImplement `double dot3(double ax, double ay, double az, double bx, double by, double bz)` that computes the 3D dot product.",
+   "starterCode": "#include <stdio.h>\n\ndouble dot3(double ax, double ay, double az,\n            double bx, double by, double bz) {\n\t/* return ax*bx + ay*by + az*bz */\n\treturn 0.0;\n}\n\nint main() {\n\t/* (1,2,3) · (4,5,6) = 4+10+18 = 32 */\n\tprintf(\"%.4f\\n\", dot3(1,2,3, 4,5,6));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble dot3(double ax, double ay, double az,\n            double bx, double by, double bz) {\n\treturn ax*bx + ay*by + az*bz;\n}\n\nint main() {\n\tprintf(\"%.4f\\n\", dot3(1,2,3, 4,5,6));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "(1,2,3)·(4,5,6) = 32",
+     "expected": "32.0000\n"
+    },
+    {
+     "name": "perpendicular vectors: (1,0,0)·(0,1,0) = 0",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", dot3(1,0,0, 0,1,0));\n\treturn 0;\n}",
+     "expected": "0.0000\n"
+    },
+    {
+     "name": "(2,2,1)·(2,2,1) = 9",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", dot3(2,2,1, 2,2,1));\n\treturn 0;\n}",
+     "expected": "9.0000\n"
+    },
+    {
+     "name": "(1,0,0)·(1,1,1) = 1",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", dot3(1,0,0, 1,1,1));\n\treturn 0;\n}",
+     "expected": "1.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "cross3",
+   "title": "3D Cross Product",
+   "chapterId": "vectors-in-3d",
+   "content": "## The Cross Product\n\nThe **cross product** of $\\mathbf{a} = (a_x, a_y, a_z)$ and $\\mathbf{b} = (b_x, b_y, b_z)$ produces a **new vector** perpendicular to both:\n\n$$\\mathbf{a} \\times \\mathbf{b} = (a_y b_z - a_z b_y,\\; a_z b_x - a_x b_z,\\; a_x b_y - a_y b_x)$$\n\n### Key Properties\n\n- **Direction**: perpendicular to both $\\mathbf{a}$ and $\\mathbf{b}$ (right-hand rule)\n- **Magnitude**: $|\\mathbf{a} \\times \\mathbf{b}| = |\\mathbf{a}| \\cdot |\\mathbf{b}| \\cdot \\sin(\\theta)$\n- **Anti-commutative**: $\\mathbf{a} \\times \\mathbf{b} = -(\\mathbf{b} \\times \\mathbf{a})$\n- If $\\mathbf{a}$ and $\\mathbf{b}$ are parallel: $\\mathbf{a} \\times \\mathbf{b} = \\mathbf{0}$\n\n### Geometric Meaning\n\nThe magnitude $|\\mathbf{a} \\times \\mathbf{b}|$ equals the **area of the parallelogram** spanned by $\\mathbf{a}$ and $\\mathbf{b}$.\n\n### Memory Aid: The Determinant Formula\n\n$$\\mathbf{a} \\times \\mathbf{b} = \\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ a_x & a_y & a_z \\\\ b_x & b_y & b_z \\end{vmatrix}$$\n\nExpanding along the first row gives the formula above.\n\n### Applications\n\n- **Normal vectors** to planes and surfaces\n- **Torque**: $\\boldsymbol{\\tau} = \\mathbf{r} \\times \\mathbf{F}$\n- **Area** of triangles and parallelograms in 3D\n\n### Your Task\n\nImplement `void cross3(double ax, double ay, double az, double bx, double by, double bz, double *rx, double *ry, double *rz)` that writes the cross product into the output pointers.",
+   "starterCode": "#include <stdio.h>\n\nvoid cross3(double ax, double ay, double az,\n            double bx, double by, double bz,\n            double *rx, double *ry, double *rz) {\n\t/* compute a x b and store in *rx, *ry, *rz */\n}\n\nint main() {\n\tdouble rx, ry, rz;\n\t/* (1,0,0) x (0,1,0) = (0,0,1) */\n\tcross3(1,0,0, 0,1,0, &rx, &ry, &rz);\n\tprintf(\"%.4f %.4f %.4f\\n\", rx, ry, rz);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\nvoid cross3(double ax, double ay, double az,\n            double bx, double by, double bz,\n            double *rx, double *ry, double *rz) {\n\t*rx = ay*bz - az*by;\n\t*ry = az*bx - ax*bz;\n\t*rz = ax*by - ay*bx;\n}\n\nint main() {\n\tdouble rx, ry, rz;\n\tcross3(1,0,0, 0,1,0, &rx, &ry, &rz);\n\tprintf(\"%.4f %.4f %.4f\\n\", rx, ry, rz);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "(1,0,0)×(0,1,0) = (0,0,1)",
+     "expected": "0.0000 0.0000 1.0000\n"
+    },
+    {
+     "name": "(1,2,3)×(4,5,6) = (-3,6,-3)",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tdouble rx, ry, rz;\n\tcross3(1,2,3, 4,5,6, &rx, &ry, &rz);\n\tprintf(\"%.4f %.4f %.4f\\n\", rx, ry, rz);\n\treturn 0;\n}",
+     "expected": "-3.0000 6.0000 -3.0000\n"
+    },
+    {
+     "name": "parallel vectors: (1,0,0)×(2,0,0) = (0,0,0)",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tdouble rx, ry, rz;\n\tcross3(1,0,0, 2,0,0, &rx, &ry, &rz);\n\tprintf(\"%.4f %.4f %.4f\\n\", rx, ry, rz);\n\treturn 0;\n}",
+     "expected": "0.0000 0.0000 0.0000\n"
+    },
+    {
+     "name": "(0,1,0)×(0,0,1) = (1,0,0)",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tdouble rx, ry, rz;\n\tcross3(0,1,0, 0,0,1, &rx, &ry, &rz);\n\tprintf(\"%.4f %.4f %.4f\\n\", rx, ry, rz);\n\treturn 0;\n}",
+     "expected": "1.0000 0.0000 0.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "vec_length3",
+   "title": "Vector Magnitude",
+   "chapterId": "vectors-in-3d",
+   "content": "## Vector Magnitude in 3D\n\nThe **magnitude** (or length) of a vector $\\mathbf{v} = (x, y, z)$ is:\n\n$$|\\mathbf{v}| = \\sqrt{x^2 + y^2 + z^2}$$\n\nThis is a direct extension of the Pythagorean theorem into three dimensions.\n\n### Unit Vectors\n\nA vector with magnitude 1 is called a **unit vector**. To normalize any vector:\n\n$$\\hat{\\mathbf{v}} = \\frac{\\mathbf{v}}{|\\mathbf{v}|} = \\left(\\frac{x}{|\\mathbf{v}|},\\; \\frac{y}{|\\mathbf{v}|},\\; \\frac{z}{|\\mathbf{v}|}\\right)$$\n\nUnit vectors indicate **direction only**.\n\n### Distance Between Points\n\nThe distance between $P_1 = (x_1, y_1, z_1)$ and $P_2 = (x_2, y_2, z_2)$ is the magnitude of their difference:\n\n$$d = \\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2 + (z_2-z_1)^2}$$\n\n### Examples\n\n| Vector | Magnitude |\n|--------|-----------|\n| (3, 4, 0) | 5 |\n| (1, 1, 1) | $\\sqrt{3} \\approx 1.7321$ |\n| (2, 2, 1) | 3 |\n| (0, 0, 0) | 0 |\n\n### Your Task\n\nImplement `double vec_length3(double x, double y, double z)` that returns the 3D vector magnitude.\n\nUse `#include <math.h>` and the `sqrt` function.",
+   "starterCode": "#include <stdio.h>\n#include <math.h>\n\ndouble vec_length3(double x, double y, double z) {\n\t/* return sqrt(x*x + y*y + z*z) */\n\treturn 0.0;\n}\n\nint main() {\n\t/* (3,4,0) has length 5 */\n\tprintf(\"%.4f\\n\", vec_length3(3, 4, 0));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <math.h>\n\ndouble vec_length3(double x, double y, double z) {\n\treturn sqrt(x*x + y*y + z*z);\n}\n\nint main() {\n\tprintf(\"%.4f\\n\", vec_length3(3, 4, 0));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "|(3,4,0)| = 5",
+     "expected": "5.0000\n"
+    },
+    {
+     "name": "|(2,2,1)| = 3",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", vec_length3(2, 2, 1));\n\treturn 0;\n}",
+     "expected": "3.0000\n"
+    },
+    {
+     "name": "|(1,1,1)| = sqrt(3) ≈ 1.7321",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", vec_length3(1, 1, 1));\n\treturn 0;\n}",
+     "expected": "1.7321\n"
+    },
+    {
+     "name": "|(0,0,0)| = 0",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", vec_length3(0, 0, 0));\n\treturn 0;\n}",
+     "expected": "0.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "scalar_proj",
+   "title": "Scalar Projection",
+   "chapterId": "vectors-in-3d",
+   "content": "## Scalar Projection\n\nThe **scalar projection** of $\\mathbf{a}$ onto $\\mathbf{b}$ answers: \"how much of $\\mathbf{a}$ points in the direction of $\\mathbf{b}$?\"\n\n$$\\text{comp}_{\\mathbf{b}}(\\mathbf{a}) = \\frac{\\mathbf{a} \\cdot \\mathbf{b}}{|\\mathbf{b}|}$$\n\nThis is the signed length of the shadow of $\\mathbf{a}$ onto the line through $\\mathbf{b}$.\n\n### Derivation\n\nFrom the dot product formula: $\\mathbf{a} \\cdot \\mathbf{b} = |\\mathbf{a}| \\cdot |\\mathbf{b}| \\cdot \\cos(\\theta)$\n\nDividing by $|\\mathbf{b}|$:\n\n$$\\text{comp}_{\\mathbf{b}}(\\mathbf{a}) = |\\mathbf{a}| \\cos(\\theta) = \\frac{\\mathbf{a} \\cdot \\mathbf{b}}{|\\mathbf{b}|}$$\n\n### Vector Projection\n\nThe **vector projection** (not required here) returns the actual vector:\n\n$$\\text{proj}_{\\mathbf{b}}(\\mathbf{a}) = \\frac{\\mathbf{a} \\cdot \\mathbf{b}}{|\\mathbf{b}|^2} \\cdot \\mathbf{b}$$\n\n### Examples\n\n| $\\mathbf{a}$ | $\\mathbf{b}$ | $\\text{comp}_{\\mathbf{b}}(\\mathbf{a})$ |\n|-------|-------|---------------|\n| (3,4,0) | (1,0,0) | 3 (just the x-component) |\n| (1,1,1) | (0,1,0) | 1 (just the y-component) |\n| (3,4,0) | (3,4,0) | $5 = |\\mathbf{a}|$ (projecting onto itself) |\n\n### Your Task\n\nImplement `double scalar_proj(double ax, double ay, double az, double bx, double by, double bz)` that returns the scalar projection of $\\mathbf{a}$ onto $\\mathbf{b}$.\n\nUse `#include <math.h>` for `sqrt`.",
+   "starterCode": "#include <stdio.h>\n#include <math.h>\n\ndouble scalar_proj(double ax, double ay, double az,\n                   double bx, double by, double bz) {\n\t/* return (a dot b) / |b| */\n\treturn 0.0;\n}\n\nint main() {\n\t/* projection of (3,4,0) onto (1,0,0) = 3 */\n\tprintf(\"%.4f\\n\", scalar_proj(3,4,0, 1,0,0));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <math.h>\n\ndouble scalar_proj(double ax, double ay, double az,\n                   double bx, double by, double bz) {\n\tdouble dot = ax*bx + ay*by + az*bz;\n\tdouble len_b = sqrt(bx*bx + by*by + bz*bz);\n\treturn dot / len_b;\n}\n\nint main() {\n\tprintf(\"%.4f\\n\", scalar_proj(3,4,0, 1,0,0));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "comp of (3,4,0) onto (1,0,0) = 3",
+     "expected": "3.0000\n"
+    },
+    {
+     "name": "comp of (1,1,1) onto (0,1,0) = 1",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", scalar_proj(1,1,1, 0,1,0));\n\treturn 0;\n}",
+     "expected": "1.0000\n"
+    },
+    {
+     "name": "comp of (3,4,0) onto itself = 5",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", scalar_proj(3,4,0, 3,4,0));\n\treturn 0;\n}",
+     "expected": "5.0000\n"
+    },
+    {
+     "name": "comp of (2,0,0) onto (3,4,0) = 6/5 = 1.2",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", scalar_proj(2,0,0, 3,4,0));\n\treturn 0;\n}",
+     "expected": "1.2000\n"
+    }
+   ]
+  },
+  {
+   "id": "partial_x",
+   "title": "Partial Derivative ∂f/∂x",
+   "chapterId": "partial-derivatives",
+   "content": "## Partial Derivatives\n\nA function of two variables, $f(x, y)$, has two partial derivatives — one for each variable.\n\n### $\\partial f / \\partial x$\n\nThe partial derivative with respect to $x$ treats $y$ as a constant and differentiates normally:\n\n$$\\frac{\\partial f}{\\partial x} = \\lim_{h \\to 0} \\frac{f(x+h,\\, y) - f(x-h,\\, y)}{2h}$$\n\nThis is the **central difference** approximation — more accurate than a one-sided difference.\n\n### Intuition\n\n- $\\partial f / \\partial x$ measures the rate of change of $f$ as you move in the $x$-direction\n- Think of it as the slope of $f$ along the $x$-axis, holding $y$ frozen\n\n### Examples\n\nFor $f(x, y) = x^2 + y^2$:\n- $\\partial f / \\partial x = 2x$ (treat $y^2$ as constant → derivative is 0)\n\nFor $f(x, y) = x \\cdot y$:\n- $\\partial f / \\partial x = y$ (treat $y$ as a constant multiplier)\n\nFor $f(x, y) = x^3 + 2xy$:\n- $\\partial f / \\partial x = 3x^2 + 2y$\n\n### Your Task\n\nImplement `double partial_x(double (*f)(double, double), double x, double y, double h)` that approximates $\\partial f / \\partial x$ at $(x, y)$ using step size $h$.",
+   "starterCode": "#include <stdio.h>\n\ndouble partial_x(double (*f)(double, double),\n                 double x, double y, double h) {\n\t/* central difference in x direction */\n\treturn 0.0;\n}\n\ndouble f(double x, double y) { return x*x + y*y; }\n\nint main() {\n\t/* df/dx of x^2+y^2 at (3,4) = 2*3 = 6 */\n\tprintf(\"%.4f\\n\", partial_x(f, 3.0, 4.0, 1e-7));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble partial_x(double (*f)(double, double),\n                 double x, double y, double h) {\n\treturn (f(x + h, y) - f(x - h, y)) / (2.0 * h);\n}\n\ndouble f(double x, double y) { return x*x + y*y; }\n\nint main() {\n\tprintf(\"%.4f\\n\", partial_x(f, 3.0, 4.0, 1e-7));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "∂(x²+y²)/∂x at (3,4) = 6",
+     "expected": "6.0000\n"
+    },
+    {
+     "name": "∂(x·y)/∂x at (3,4) = 4 (y constant)",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble g(double x, double y) { return x * y; }\nint main() {\n\tprintf(\"%.4f\\n\", partial_x(g, 3.0, 4.0, 1e-7));\n\treturn 0;\n}",
+     "expected": "4.0000\n"
+    },
+    {
+     "name": "∂(x³)/∂x at x=2 = 12",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble g(double x, double y) { return x*x*x + y*0; }\nint main() {\n\tprintf(\"%.4f\\n\", partial_x(g, 2.0, 0.0, 1e-7));\n\treturn 0;\n}",
+     "expected": "12.0000\n"
+    },
+    {
+     "name": "∂(2x+3y)/∂x at any point = 2",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble g(double x, double y) { return 2*x + 3*y; }\nint main() {\n\tprintf(\"%.4f\\n\", partial_x(g, 5.0, 7.0, 1e-7));\n\treturn 0;\n}",
+     "expected": "2.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "partial_y",
+   "title": "Partial Derivative ∂f/∂y",
+   "chapterId": "partial-derivatives",
+   "content": "## Partial Derivative with Respect to y\n\nJust as $\\partial f / \\partial x$ differentiates with $x$ varying and $y$ fixed, $\\partial f / \\partial y$ differentiates with $y$ varying and $x$ fixed:\n\n$$\\frac{\\partial f}{\\partial y} = \\lim_{h \\to 0} \\frac{f(x,\\, y+h) - f(x,\\, y-h)}{2h}$$\n\n### Symmetry Between Variables\n\nFor a \"symmetric\" function like $f(x,y) = x^2 + y^2$, we get:\n- $\\partial f / \\partial x = 2x$\n- $\\partial f / \\partial y = 2y$\n\nThey have the same form — $x$ and $y$ play identical roles.\n\n### Mixed Partials\n\nHigher-order mixed partials $\\frac{\\partial^2 f}{\\partial x \\partial y} = \\frac{\\partial^2 f}{\\partial y \\partial x}$ for smooth functions (Schwarz's theorem). This symmetry is a powerful fact used throughout multivariable calculus.\n\n### Examples\n\nFor $f(x, y) = x^2 y + \\sin(y)$:\n- $\\partial f / \\partial y = x^2 + \\cos(y)$\n\nFor $f(x, y) = e^x \\cdot y^2$:\n- $\\partial f / \\partial y = 2y \\cdot e^x$\n\nFor $f(x, y) = x^3 + 3xy^2$:\n- $\\partial f / \\partial y = 6xy$\n\n### Your Task\n\nImplement `double partial_y(double (*f)(double, double), double x, double y, double h)` that approximates $\\partial f / \\partial y$ at $(x, y)$ using central differences.",
+   "starterCode": "#include <stdio.h>\n\ndouble partial_y(double (*f)(double, double),\n                 double x, double y, double h) {\n\t/* central difference in y direction */\n\treturn 0.0;\n}\n\ndouble f(double x, double y) { return x*x + y*y; }\n\nint main() {\n\t/* df/dy of x^2+y^2 at (3,4) = 2*4 = 8 */\n\tprintf(\"%.4f\\n\", partial_y(f, 3.0, 4.0, 1e-7));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble partial_y(double (*f)(double, double),\n                 double x, double y, double h) {\n\treturn (f(x, y + h) - f(x, y - h)) / (2.0 * h);\n}\n\ndouble f(double x, double y) { return x*x + y*y; }\n\nint main() {\n\tprintf(\"%.4f\\n\", partial_y(f, 3.0, 4.0, 1e-7));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "∂(x²+y²)/∂y at (3,4) = 8",
+     "expected": "8.0000\n"
+    },
+    {
+     "name": "∂(x·y)/∂y at (3,4) = 3 (x constant)",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble g(double x, double y) { return x * y; }\nint main() {\n\tprintf(\"%.4f\\n\", partial_y(g, 3.0, 4.0, 1e-7));\n\treturn 0;\n}",
+     "expected": "3.0000\n"
+    },
+    {
+     "name": "∂(y³)/∂y at y=2 = 12",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble g(double x, double y) { return x*0 + y*y*y; }\nint main() {\n\tprintf(\"%.4f\\n\", partial_y(g, 0.0, 2.0, 1e-7));\n\treturn 0;\n}",
+     "expected": "12.0000\n"
+    },
+    {
+     "name": "∂(2x+3y)/∂y at any point = 3",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble g(double x, double y) { return 2*x + 3*y; }\nint main() {\n\tprintf(\"%.4f\\n\", partial_y(g, 5.0, 7.0, 1e-7));\n\treturn 0;\n}",
+     "expected": "3.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "gradient_magnitude",
+   "title": "Gradient Magnitude",
+   "chapterId": "partial-derivatives",
+   "content": "## The Gradient\n\nThe **gradient** of $f(x, y)$ is the vector of its partial derivatives:\n\n$$\\nabla f = \\left(\\frac{\\partial f}{\\partial x},\\; \\frac{\\partial f}{\\partial y}\\right)$$\n\n### The Gradient Points Uphill\n\nThe gradient vector always points in the **direction of steepest ascent**. Its magnitude tells you how steep that ascent is.\n\n$$|\\nabla f| = \\sqrt{\\left(\\frac{\\partial f}{\\partial x}\\right)^2 + \\left(\\frac{\\partial f}{\\partial y}\\right)^2}$$\n\n### Key Facts\n\n- $\\nabla f = \\mathbf{0}$ at critical points (local minima, maxima, saddle points)\n- The gradient is perpendicular to level curves (contour lines)\n- Moving **against** the gradient is steepest descent — the basis of gradient descent in machine learning\n\n### Examples\n\nFor $f(x,y) = x^2 + y^2$:\n- $\\nabla f = (2x,\\; 2y)$\n- At $(3, 4)$: $|\\nabla f| = \\sqrt{36 + 64} = \\sqrt{100} = 10$\n\nFor $f(x,y) = xy$:\n- $\\nabla f = (y,\\; x)$\n- At $(1, 1)$: $|\\nabla f| = \\sqrt{1 + 1} = \\sqrt{2} \\approx 1.4142$\n\n### Your Task\n\nImplement `double gradient_magnitude(double (*f)(double, double), double x, double y, double h)` that computes $|\\nabla f|$ at $(x, y)$ using central differences for the partial derivatives.",
+   "starterCode": "#include <stdio.h>\n#include <math.h>\n\ndouble gradient_magnitude(double (*f)(double, double),\n                           double x, double y, double h) {\n\t/* compute |∇f| = sqrt(fx² + fy²) */\n\treturn 0.0;\n}\n\ndouble f(double x, double y) { return x*x + y*y; }\n\nint main() {\n\t/* |∇(x²+y²)| at (3,4) = sqrt(36+64) = 10 */\n\tprintf(\"%.4f\\n\", gradient_magnitude(f, 3.0, 4.0, 1e-7));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <math.h>\n\ndouble gradient_magnitude(double (*f)(double, double),\n                           double x, double y, double h) {\n\tdouble fx = (f(x + h, y) - f(x - h, y)) / (2.0 * h);\n\tdouble fy = (f(x, y + h) - f(x, y - h)) / (2.0 * h);\n\treturn sqrt(fx*fx + fy*fy);\n}\n\ndouble f(double x, double y) { return x*x + y*y; }\n\nint main() {\n\tprintf(\"%.4f\\n\", gradient_magnitude(f, 3.0, 4.0, 1e-7));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "|∇(x²+y²)| at (3,4) = 10",
+     "expected": "10.0000\n"
+    },
+    {
+     "name": "|∇(xy)| at (1,1) = sqrt(2) ≈ 1.4142",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\ndouble g(double x, double y) { return x * y; }\nint main() {\n\tprintf(\"%.4f\\n\", gradient_magnitude(g, 1.0, 1.0, 1e-7));\n\treturn 0;\n}",
+     "expected": "1.4142\n"
+    },
+    {
+     "name": "|∇(x²+y²)| at (0,0) = 0 (critical point)",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\ndouble g(double x, double y) { return x*x + y*y; }\nint main() {\n\tprintf(\"%.4f\\n\", gradient_magnitude(g, 0.0, 0.0, 1e-7));\n\treturn 0;\n}",
+     "expected": "0.0000\n"
+    },
+    {
+     "name": "|∇(3x+4y)| = 5 everywhere (constant gradient)",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\ndouble g(double x, double y) { return 3*x + 4*y; }\nint main() {\n\tprintf(\"%.4f\\n\", gradient_magnitude(g, 10.0, 20.0, 1e-7));\n\treturn 0;\n}",
+     "expected": "5.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "directional_deriv",
+   "title": "Directional Derivative",
+   "chapterId": "partial-derivatives",
+   "content": "## The Directional Derivative\n\nThe **directional derivative** measures the rate of change of $f$ in a specific direction $\\mathbf{u}$:\n\n$$D_{\\mathbf{u}} f(x, y) = \\nabla f \\cdot \\hat{\\mathbf{u}}$$\n\nWhere $\\hat{\\mathbf{u}} = (u_x, u_y)$ is a **unit vector** ($|\\hat{\\mathbf{u}}| = 1$).\n\nThis is the dot product of the gradient with the direction vector.\n\n### Expanding the Formula\n\n$$D_{\\mathbf{u}} f = \\frac{\\partial f}{\\partial x} u_x + \\frac{\\partial f}{\\partial y} u_y$$\n\n### Why Unit Vectors?\n\nUsing a unit vector normalizes the measurement. If we doubled the direction vector, we'd get twice the rate — but we want a pure measure of slope in that direction, independent of how long the direction vector is.\n\n### Special Cases\n\n- $\\mathbf{u} = (1, 0)$: directional derivative $= \\partial f / \\partial x$\n- $\\mathbf{u} = (0, 1)$: directional derivative $= \\partial f / \\partial y$\n- $\\mathbf{u} = \\nabla f / |\\nabla f|$: maximum directional derivative $= |\\nabla f|$\n- $\\mathbf{u} = -\\nabla f / |\\nabla f|$: minimum (most negative) directional derivative $= -|\\nabla f|$\n\n### Example\n\nFor $f(x,y) = x^2 + y^2$ at $(1, 1)$, direction $\\mathbf{u} = (\\frac{1}{\\sqrt{2}}, \\frac{1}{\\sqrt{2}})$:\n- $\\nabla f = (2, 2)$\n- $D_{\\mathbf{u}} f = 2 \\cdot \\frac{1}{\\sqrt{2}} + 2 \\cdot \\frac{1}{\\sqrt{2}} = \\frac{4}{\\sqrt{2}} = 2\\sqrt{2} \\approx 2.8284$\n\n### Your Task\n\nImplement `double directional_deriv(double (*f)(double, double), double x, double y, double ux, double uy, double h)` that computes the directional derivative using central differences and the dot product formula.\n\nNote: assume $(u_x, u_y)$ is already a unit vector.",
+   "starterCode": "#include <stdio.h>\n\ndouble directional_deriv(double (*f)(double, double),\n                          double x, double y,\n                          double ux, double uy, double h) {\n\t/* D_u f = fx*ux + fy*uy */\n\treturn 0.0;\n}\n\ndouble f(double x, double y) { return x*x + y*y; }\n\nint main() {\n\t/* df in direction (1,0) at (3,4) = df/dx = 6 */\n\tprintf(\"%.4f\\n\", directional_deriv(f, 3.0, 4.0, 1.0, 0.0, 1e-7));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble directional_deriv(double (*f)(double, double),\n                          double x, double y,\n                          double ux, double uy, double h) {\n\tdouble fx = (f(x + h, y) - f(x - h, y)) / (2.0 * h);\n\tdouble fy = (f(x, y + h) - f(x, y - h)) / (2.0 * h);\n\treturn fx*ux + fy*uy;\n}\n\ndouble f(double x, double y) { return x*x + y*y; }\n\nint main() {\n\tprintf(\"%.4f\\n\", directional_deriv(f, 3.0, 4.0, 1.0, 0.0, 1e-7));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "D_(1,0) f at (3,4) = ∂f/∂x = 6",
+     "expected": "6.0000\n"
+    },
+    {
+     "name": "D_(0,1) f at (3,4) = ∂f/∂y = 8",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble g(double x, double y) { return x*x + y*y; }\nint main() {\n\tprintf(\"%.4f\\n\", directional_deriv(g, 3.0, 4.0, 0.0, 1.0, 1e-7));\n\treturn 0;\n}",
+     "expected": "8.0000\n"
+    },
+    {
+     "name": "D_(1/√2,1/√2)(x²+y²) at (1,1) = 2√2 ≈ 2.8284",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\ndouble g(double x, double y) { return x*x + y*y; }\nint main() {\n\tdouble inv = 1.0 / sqrt(2.0);\n\tprintf(\"%.4f\\n\", directional_deriv(g, 1.0, 1.0, inv, inv, 1e-7));\n\treturn 0;\n}",
+     "expected": "2.8284\n"
+    },
+    {
+     "name": "D_(1,0)(3x+4y) = 3 everywhere",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble g(double x, double y) { return 3*x + 4*y; }\nint main() {\n\tprintf(\"%.4f\\n\", directional_deriv(g, 5.0, 7.0, 1.0, 0.0, 1e-7));\n\treturn 0;\n}",
+     "expected": "3.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "tangent_plane",
+   "title": "Tangent Plane",
+   "chapterId": "optimization",
+   "content": "## The Tangent Plane\n\nJust as a tangent line approximates a 1D curve near a point, a **tangent plane** approximates a 2D surface near a point $(x_0, y_0)$:\n\n$$L(x, y) = f(x_0, y_0) + f_x(x_0, y_0)(x - x_0) + f_y(x_0, y_0)(y - y_0)$$\n\nThis is called the **linear approximation** or **linearization** of $f$ at $(x_0, y_0)$.\n\n### Why It Works\n\nNear $(x_0, y_0)$, $f$ changes approximately linearly:\n- Moving $\\Delta x$ in the $x$-direction changes $f$ by $\\approx f_x \\cdot \\Delta x$\n- Moving $\\Delta y$ in the $y$-direction changes $f$ by $\\approx f_y \\cdot \\Delta y$\n\nThe tangent plane captures both effects simultaneously.\n\n### Error of Approximation\n\nThe error $|f(x,y) - L(x,y)|$ is small near $(x_0, y_0)$ — it's $O(\\|(x,y)-(x_0,y_0)\\|^2)$ for smooth functions.\n\n### Examples\n\nFor $f(x,y) = x^2 + y^2$ at $(1, 2)$:\n- $f_x = 2$, $f_y = 4$, $f(1,2) = 5$\n- $L(x,y) = 5 + 2(x-1) + 4(y-2)$\n- $L(1.1,\\; 2.1) \\approx 5 + 0.2 + 0.4 = 5.6$ (exact: $1.21+4.41=5.62$)\n\n### Your Task\n\nImplement `double tangent_plane(double (*f)(double, double), double x0, double y0, double x, double y, double h)` that evaluates the linear approximation $L(x, y)$ at the given $(x, y)$ point, using partial derivatives computed with step size $h$.",
+   "starterCode": "#include <stdio.h>\n\ndouble tangent_plane(double (*f)(double, double),\n                     double x0, double y0,\n                     double x, double y, double h) {\n\t/* L(x,y) = f(x0,y0) + fx*(x-x0) + fy*(y-y0) */\n\treturn 0.0;\n}\n\ndouble f(double x, double y) { return x*x + y*y; }\n\nint main() {\n\t/* tangent plane to x^2+y^2 at (1,2), evaluated at (1,2) = exact = 5 */\n\tprintf(\"%.4f\\n\", tangent_plane(f, 1.0, 2.0, 1.0, 2.0, 1e-7));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble tangent_plane(double (*f)(double, double),\n                     double x0, double y0,\n                     double x, double y, double h) {\n\tdouble fx = (f(x0 + h, y0) - f(x0 - h, y0)) / (2.0 * h);\n\tdouble fy = (f(x0, y0 + h) - f(x0, y0 - h)) / (2.0 * h);\n\treturn f(x0, y0) + fx*(x - x0) + fy*(y - y0);\n}\n\ndouble f(double x, double y) { return x*x + y*y; }\n\nint main() {\n\tprintf(\"%.4f\\n\", tangent_plane(f, 1.0, 2.0, 1.0, 2.0, 1e-7));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "tangent plane at (1,2), evaluated at (1,2) = f(1,2) = 5",
+     "expected": "5.0000\n"
+    },
+    {
+     "name": "tangent plane of x²+y² at (0,0), evaluated at (1,1) = 0 (flat at origin)",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble g(double x, double y) { return x*x + y*y; }\nint main() {\n\tprintf(\"%.4f\\n\", tangent_plane(g, 0.0, 0.0, 1.0, 1.0, 1e-7));\n\treturn 0;\n}",
+     "expected": "0.0000\n"
+    },
+    {
+     "name": "tangent plane of linear f = exact everywhere: 3x+4y at (1,1) evaluated at (2,3) = 18",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble g(double x, double y) { return 3*x + 4*y; }\nint main() {\n\tprintf(\"%.4f\\n\", tangent_plane(g, 1.0, 1.0, 2.0, 3.0, 1e-7));\n\treturn 0;\n}",
+     "expected": "18.0000\n"
+    },
+    {
+     "name": "tangent plane of x·y at (2,3) evaluated at (2,3) = 6",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble g(double x, double y) { return x * y; }\nint main() {\n\tprintf(\"%.4f\\n\", tangent_plane(g, 2.0, 3.0, 2.0, 3.0, 1e-7));\n\treturn 0;\n}",
+     "expected": "6.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "laplacian_2d",
+   "title": "Laplacian",
+   "chapterId": "optimization",
+   "content": "## The Laplacian\n\nThe **Laplacian** of $f(x, y)$ is the sum of its second-order partial derivatives:\n\n$$\\nabla^2 f = \\frac{\\partial^2 f}{\\partial x^2} + \\frac{\\partial^2 f}{\\partial y^2}$$\n\nIt measures **how much $f$ differs from its average** in the neighborhood of a point.\n\n### Computing Second Derivatives Numerically\n\nUsing central differences twice:\n\n$$\\frac{\\partial^2 f}{\\partial x^2} \\approx \\frac{f(x+h,y) - 2f(x,y) + f(x-h,y)}{h^2}$$\n\n$$\\frac{\\partial^2 f}{\\partial y^2} \\approx \\frac{f(x,y+h) - 2f(x,y) + f(x,y-h)}{h^2}$$\n\n### Applications\n\nThe Laplacian appears throughout physics and engineering:\n- **Heat equation**: $\\partial T / \\partial t = \\alpha \\nabla^2 T$ (how temperature diffuses)\n- **Wave equation**: $\\partial^2 u / \\partial t^2 = c^2 \\nabla^2 u$\n- **Electrostatics**: $\\nabla^2 \\varphi = 0$ in free space (Laplace's equation)\n- **Image processing**: edge detection (Laplacian filter)\n\n### Interpretation\n\n- $\\nabla^2 f > 0$ at a point: $f$ is below its local average (like a bowl)\n- $\\nabla^2 f < 0$ at a point: $f$ is above its local average (like a hill)\n- $\\nabla^2 f = 0$: **harmonic function** — a steady-state distribution\n\n### Example\n\nFor $f(x,y) = x^2 + y^2$:\n- $\\partial^2 f / \\partial x^2 = 2$\n- $\\partial^2 f / \\partial y^2 = 2$\n- $\\nabla^2 f = 4$ everywhere\n\nFor $f(x,y) = x^2 - y^2$:\n- $\\nabla^2 f = 2 + (-2) = 0$ (harmonic!)\n\n### Your Task\n\nImplement `double laplacian_2d(double (*f)(double, double), double x, double y, double h)` using the central difference formulas for second derivatives.",
+   "starterCode": "#include <stdio.h>\n\ndouble laplacian_2d(double (*f)(double, double),\n                    double x, double y, double h) {\n\t/* fxx + fyy via central differences */\n\treturn 0.0;\n}\n\ndouble f(double x, double y) { return x*x + y*y; }\n\nint main() {\n\t/* ∇²(x²+y²) = 4 everywhere */\n\tprintf(\"%.4f\\n\", laplacian_2d(f, 3.0, 4.0, 1e-4));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble laplacian_2d(double (*f)(double, double),\n                    double x, double y, double h) {\n\tdouble fxx = (f(x + h, y) - 2.0*f(x, y) + f(x - h, y)) / (h * h);\n\tdouble fyy = (f(x, y + h) - 2.0*f(x, y) + f(x, y - h)) / (h * h);\n\treturn fxx + fyy;\n}\n\ndouble f(double x, double y) { return x*x + y*y; }\n\nint main() {\n\tprintf(\"%.4f\\n\", laplacian_2d(f, 3.0, 4.0, 1e-4));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "∇²(x²+y²) = 4 everywhere",
+     "expected": "4.0000\n"
+    },
+    {
+     "name": "∇²(x²-y²) = 0 (harmonic)",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble g(double x, double y) { return x*x - y*y; }\nint main() {\n\tprintf(\"%.4f\\n\", laplacian_2d(g, 3.0, 4.0, 1e-4));\n\treturn 0;\n}",
+     "expected": "0.0000\n"
+    },
+    {
+     "name": "∇²(x³+y³) at (1,1) = 12",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble g(double x, double y) { return x*x*x + y*y*y; }\nint main() {\n\tprintf(\"%.4f\\n\", laplacian_2d(g, 1.0, 1.0, 1e-4));\n\treturn 0;\n}",
+     "expected": "12.0000\n"
+    },
+    {
+     "name": "∇²(x·y) = 0 (harmonic — no pure second partials)",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble g(double x, double y) { return x * y; }\nint main() {\n\tprintf(\"%.4f\\n\", laplacian_2d(g, 5.0, 7.0, 1e-4));\n\treturn 0;\n}",
+     "expected": "0.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "discriminant_2d",
+   "title": "Second Derivative Test",
+   "chapterId": "optimization",
+   "content": "## Critical Points and the Second Derivative Test\n\nFor a function $f(x,y)$, critical points occur where $\\nabla f = \\mathbf{0}$ (both partial derivatives are zero).\n\n### The Discriminant\n\nAt a critical point $(x_0, y_0)$, classify it using:\n\n$$D = f_{xx} \\cdot f_{yy} - (f_{xy})^2$$\n\nWhere:\n- $f_{xx} = \\partial^2 f / \\partial x^2$\n- $f_{yy} = \\partial^2 f / \\partial y^2$\n- $f_{xy} = \\partial^2 f / \\partial x \\partial y$ (mixed partial)\n\n### Classification Rules\n\n| $D$ | $f_{xx}$ | Type |\n|---|-----|------|\n| $D > 0$ | $f_{xx} > 0$ | Local **minimum** |\n| $D > 0$ | $f_{xx} < 0$ | Local **maximum** |\n| $D < 0$ | — | **Saddle point** |\n| $D = 0$ | — | Test **inconclusive** |\n\n### Examples\n\n**$f(x,y) = x^2 + y^2$** at $(0,0)$:\n- $f_{xx} = 2$, $f_{yy} = 2$, $f_{xy} = 0$\n- $D = 4 - 0 = 4 > 0$, $f_{xx} > 0$ → **local minimum** ✓\n\n**$f(x,y) = x^2 - y^2$** at $(0,0)$:\n- $f_{xx} = 2$, $f_{yy} = -2$, $f_{xy} = 0$\n- $D = -4 < 0$ → **saddle point** ✓\n\n**$f(x,y) = -(x^2 + y^2)$** at $(0,0)$:\n- $f_{xx} = -2$, $f_{yy} = -2$, $f_{xy} = 0$\n- $D = 4 > 0$, $f_{xx} < 0$ → **local maximum** ✓\n\n### Computing $f_{xy}$ Numerically\n\n$$f_{xy} \\approx \\frac{f(x+h,y+h) - f(x+h,y-h) - f(x-h,y+h) + f(x-h,y-h)}{4h^2}$$\n\n### Your Task\n\nImplement `double discriminant_2d(double (*f)(double, double), double x, double y, double h)` that computes $D = f_{xx} \\cdot f_{yy} - f_{xy}^2$.",
+   "starterCode": "#include <stdio.h>\n\ndouble discriminant_2d(double (*f)(double, double),\n                        double x, double y, double h) {\n\t/* D = fxx*fyy - fxy^2 */\n\treturn 0.0;\n}\n\ndouble f(double x, double y) { return x*x + y*y; }\n\nint main() {\n\t/* D for x^2+y^2 at (0,0) = 4 */\n\tprintf(\"%.4f\\n\", discriminant_2d(f, 0.0, 0.0, 1e-4));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble discriminant_2d(double (*f)(double, double),\n                        double x, double y, double h) {\n\tdouble fxx = (f(x + h, y) - 2.0*f(x, y) + f(x - h, y)) / (h * h);\n\tdouble fyy = (f(x, y + h) - 2.0*f(x, y) + f(x, y - h)) / (h * h);\n\tdouble fxy = (f(x+h,y+h) - f(x+h,y-h) - f(x-h,y+h) + f(x-h,y-h)) / (4.0*h*h);\n\treturn fxx*fyy - fxy*fxy;\n}\n\ndouble f(double x, double y) { return x*x + y*y; }\n\nint main() {\n\tprintf(\"%.4f\\n\", discriminant_2d(f, 0.0, 0.0, 1e-4));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "D for x²+y² at (0,0) = 4 (local min)",
+     "expected": "4.0000\n"
+    },
+    {
+     "name": "D for x²-y² at (0,0) = -4 (saddle)",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble g(double x, double y) { return x*x - y*y; }\nint main() {\n\tprintf(\"%.4f\\n\", discriminant_2d(g, 0.0, 0.0, 1e-4));\n\treturn 0;\n}",
+     "expected": "-4.0000\n"
+    },
+    {
+     "name": "D for -(x²+y²) at (0,0) = 4 (local max)",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble g(double x, double y) { return -(x*x + y*y); }\nint main() {\n\tprintf(\"%.4f\\n\", discriminant_2d(g, 0.0, 0.0, 1e-4));\n\treturn 0;\n}",
+     "expected": "4.0000\n"
+    },
+    {
+     "name": "D for x·y at (0,0) = -1 (saddle)",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble g(double x, double y) { return x * y; }\nint main() {\n\tprintf(\"%.4f\\n\", discriminant_2d(g, 0.0, 0.0, 1e-4));\n\treturn 0;\n}",
+     "expected": "-1.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "double_integral",
+   "title": "Double Integral",
+   "chapterId": "multiple-integrals",
+   "content": "## Double Integrals\n\nA **double integral** integrates a function of two variables over a 2D region:\n\n$$\\iint_R f(x,y)\\, dA$$\n\nOver a rectangular region $[x_a, x_b] \\times [y_a, y_b]$.\n\n### The Midpoint Rule in 2D\n\nDivide the region into $n_x \\times n_y$ small rectangles. Evaluate $f$ at each midpoint:\n\n$$\\iint f\\, dA \\approx \\sum_i \\sum_j f(x_i, y_j) \\cdot \\Delta x \\cdot \\Delta y$$\n\nWhere $x_i = x_a + (i + 0.5) \\Delta x$ and $y_j = y_a + (j + 0.5) \\Delta y$.\n\n### Geometric Meaning\n\n- $\\iint 1\\, dA$ = area of the region\n- $\\iint f\\, dA$ = **signed volume** between $z = f(x,y)$ and the $xy$-plane\n\n### Examples\n\n$\\iint 1\\, dA$ **over $[0,3] \\times [0,4]$** $= 12$ (area of $3 \\times 4$ rectangle)\n\n$\\iint (x+y)\\, dA$ **over $[0,1] \\times [0,1]$** $= 1$ (by exact integration: $\\frac{1}{2} + \\frac{1}{2}$)\n\n$\\iint x^2 y\\, dA$ **over $[0,2] \\times [0,3]$** $= \\frac{8}{3} \\cdot \\frac{9}{2} = 12$\n\n### Fubini's Theorem\n\nFor continuous $f$, you can integrate one variable at a time:\n\n$$\\iint f\\, dA = \\int_{y_a}^{y_b} \\left[ \\int_{x_a}^{x_b} f(x,y)\\, dx \\right] dy$$\n\n### Your Task\n\nImplement `double double_integral(double (*f)(double, double), double xa, double xb, double ya, double yb, int nx, int ny)` using the 2D midpoint rule.",
+   "starterCode": "#include <stdio.h>\n\ndouble double_integral(double (*f)(double, double),\n                        double xa, double xb,\n                        double ya, double yb,\n                        int nx, int ny) {\n\t/* 2D midpoint rule */\n\treturn 0.0;\n}\n\ndouble f(double x, double y) { return 1.0; }\n\nint main() {\n\t/* ∬1 dA over [0,3]x[0,4] = 12 */\n\tprintf(\"%.4f\\n\", double_integral(f, 0,3, 0,4, 100,100));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble double_integral(double (*f)(double, double),\n                        double xa, double xb,\n                        double ya, double yb,\n                        int nx, int ny) {\n\tdouble dx = (xb - xa) / nx;\n\tdouble dy = (yb - ya) / ny;\n\tdouble sum = 0.0;\n\tfor (int i = 0; i < nx; i++) {\n\t\tdouble x = xa + (i + 0.5) * dx;\n\t\tfor (int j = 0; j < ny; j++) {\n\t\t\tdouble y = ya + (j + 0.5) * dy;\n\t\t\tsum += f(x, y);\n\t\t}\n\t}\n\treturn sum * dx * dy;\n}\n\ndouble f(double x, double y) { return 1.0; }\n\nint main() {\n\tprintf(\"%.4f\\n\", double_integral(f, 0,3, 0,4, 100,100));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "∬1 dA over [0,3]×[0,4] = 12",
+     "expected": "12.0000\n"
+    },
+    {
+     "name": "∬(x+y) dA over [0,1]×[0,1] = 1",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble g(double x, double y) { return x + y; }\nint main() {\n\tprintf(\"%.4f\\n\", double_integral(g, 0,1, 0,1, 200,200));\n\treturn 0;\n}",
+     "expected": "1.0000\n"
+    },
+    {
+     "name": "∬x dA over [0,2]×[0,3] = 6",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble g(double x, double y) { return x + y*0; }\nint main() {\n\tprintf(\"%.4f\\n\", double_integral(g, 0,2, 0,3, 100,100));\n\treturn 0;\n}",
+     "expected": "6.0000\n"
+    },
+    {
+     "name": "∬(x·y) dA over [0,2]×[0,2] = 4",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble g(double x, double y) { return x * y; }\nint main() {\n\tprintf(\"%.4f\\n\", double_integral(g, 0,2, 0,2, 200,200));\n\treturn 0;\n}",
+     "expected": "4.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "polar_double_integral",
+   "title": "Polar Double Integral",
+   "chapterId": "multiple-integrals",
+   "content": "## Integration in Polar Coordinates\n\nSome regions are naturally described in polar coordinates $(r, \\theta)$ rather than Cartesian $(x, y)$.\n\n### The Polar Jacobian\n\nWhen converting to polar coordinates $x = r\\cos(\\theta)$, $y = r\\sin(\\theta)$, the area element becomes:\n\n$$dA = r\\, dr\\, d\\theta$$\n\nThe extra $r$ factor (the Jacobian) accounts for the stretching near the origin.\n\n### The Formula\n\n$$\\iint_R f(x,y)\\, dA = \\int_a^b \\int_{r_0}^{r_1} f(r\\cos\\theta,\\, r\\sin\\theta) \\cdot r\\, dr\\, d\\theta$$\n\n### Midpoint Rule in Polar Coordinates\n\nDivide $[r_0, r_1]$ into $n_r$ strips and $[a, b]$ into $n_\\theta$ angular sectors:\n\n$$\\approx \\sum_i \\sum_j f(r_i \\cos\\theta_j,\\, r_i \\sin\\theta_j) \\cdot r_i \\cdot \\Delta r \\cdot \\Delta\\theta$$\n\n### Classic Example: Area of a Disk\n\nFor a disk of radius $R$:\n\n$$\\int_0^{2\\pi} \\int_0^R r\\, dr\\, d\\theta = 2\\pi \\cdot \\frac{R^2}{2} = \\pi R^2 \\checkmark$$\n\n### Applications\n\n- Area of circles, sectors, rings\n- Volume of cylinders and cones\n- Integrals with $x^2 + y^2$ in them (naturally round)\n\n### Your Task\n\nImplement `double polar_double_integral(double (*f)(double, double), double r0, double r1, double a, double b, int nr, int ntheta)`.\n\nThe function $f$ takes Cartesian $(x,y)$ coordinates. Inside, convert $(r, \\theta)$ to $(x, y)$ and include the $r$ factor.\n\nUse `#include <math.h>` for `cos` and `sin`.",
+   "starterCode": "#include <stdio.h>\n#include <math.h>\n\n#define PI 3.14159265358979\n\ndouble polar_double_integral(double (*f)(double, double),\n                              double r0, double r1,\n                              double a, double b,\n                              int nr, int ntheta) {\n\t/* ∫∫ f(r*cos(θ), r*sin(θ)) * r dr dθ */\n\treturn 0.0;\n}\n\ndouble one(double x, double y) { return 1.0; }\n\nint main() {\n\t/* area of unit disk = pi ≈ 3.1416 */\n\tprintf(\"%.4f\\n\", polar_double_integral(one, 0, 1, 0, 2*PI, 200, 200));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <math.h>\n\n#define PI 3.14159265358979\n\ndouble polar_double_integral(double (*f)(double, double),\n                              double r0, double r1,\n                              double a, double b,\n                              int nr, int ntheta) {\n\tdouble dr = (r1 - r0) / nr;\n\tdouble dtheta = (b - a) / ntheta;\n\tdouble sum = 0.0;\n\tfor (int i = 0; i < nr; i++) {\n\t\tdouble r = r0 + (i + 0.5) * dr;\n\t\tfor (int j = 0; j < ntheta; j++) {\n\t\t\tdouble theta = a + (j + 0.5) * dtheta;\n\t\t\tdouble x = r * cos(theta);\n\t\t\tdouble y = r * sin(theta);\n\t\t\tsum += f(x, y) * r;\n\t\t}\n\t}\n\treturn sum * dr * dtheta;\n}\n\ndouble one(double x, double y) { return 1.0; }\n\nint main() {\n\tprintf(\"%.4f\\n\", polar_double_integral(one, 0, 1, 0, 2*PI, 200, 200));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "area of unit disk ≈ π ≈ 3.1416",
+     "expected": "3.1416\n"
+    },
+    {
+     "name": "area of disk radius 2 ≈ 4π ≈ 12.5664",
+     "code": "#include <stdio.h>\n#include <math.h>\n#define PI 3.14159265358979\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", polar_double_integral(one, 0, 2, 0, 2*PI, 200, 200));\n\treturn 0;\n}",
+     "expected": "12.5664\n"
+    },
+    {
+     "name": "area of semicircle radius 1 ≈ π/2 ≈ 1.5708",
+     "code": "#include <stdio.h>\n#include <math.h>\n#define PI 3.14159265358979\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", polar_double_integral(one, 0, 1, 0, PI, 200, 200));\n\treturn 0;\n}",
+     "expected": "1.5708\n"
+    },
+    {
+     "name": "∬(x²+y²) over unit disk = π/2 ≈ 1.5708",
+     "code": "#include <stdio.h>\n#include <math.h>\n#define PI 3.14159265358979\n{{FUNC}}\ndouble g(double x, double y) { return x*x + y*y; }\nint main() {\n\tprintf(\"%.4f\\n\", polar_double_integral(g, 0, 1, 0, 2*PI, 200, 200));\n\treturn 0;\n}",
+     "expected": "1.5708\n"
+    }
+   ]
+  },
+  {
+   "id": "triple_integral",
+   "title": "Triple Integral",
+   "chapterId": "multiple-integrals",
+   "content": "## Triple Integrals\n\nA **triple integral** integrates over a 3D box $[x_a, x_b] \\times [y_a, y_b] \\times [z_a, z_b]$:\n\n$$\\iiint_V f(x,y,z)\\, dV$$\n\n### The 3D Midpoint Rule\n\nDivide each axis into $n$ equal intervals. Evaluate $f$ at each cell center:\n\n$$\\iiint f\\, dV \\approx \\sum_i \\sum_j \\sum_k f(x_i, y_j, z_k) \\cdot \\Delta x \\cdot \\Delta y \\cdot \\Delta z$$\n\n### Geometric Meaning\n\n- $\\iiint 1\\, dV$ = volume of the region\n- $\\iiint \\rho(x,y,z)\\, dV$ = total mass, if $\\rho$ is density\n- $\\iiint f\\, dV \\;/\\; \\text{Volume}$ = average value of $f$ over the region\n\n### Examples\n\n$\\iiint 1\\, dV$ **over $[0,2] \\times [0,3] \\times [0,4]$** $= 24$ (volume of the box)\n\n$\\iiint x\\, dV$ **over $[0,1]^3$** $= \\frac{1}{2} \\cdot 1 \\cdot 1 = \\frac{1}{2}$\n\n$\\iiint (x+y+z)\\, dV$ **over $[0,1]^3$** $= \\frac{3}{2}$ (by symmetry and linearity)\n\n### Applications\n\n- Volume calculations of 3D regions\n- Mass of non-uniform solid objects\n- Center of mass calculations\n- Moment of inertia\n\n### Your Task\n\nImplement `double triple_integral(double (*f)(double, double, double), double xa, double xb, double ya, double yb, double za, double zb, int n)` using the 3D midpoint rule with $n$ divisions per axis.",
+   "starterCode": "#include <stdio.h>\n\ndouble triple_integral(double (*f)(double, double, double),\n                        double xa, double xb,\n                        double ya, double yb,\n                        double za, double zb,\n                        int n) {\n\t/* 3D midpoint rule with n steps per axis */\n\treturn 0.0;\n}\n\ndouble one(double x, double y, double z) { return 1.0; }\n\nint main() {\n\t/* volume of [0,2]x[0,3]x[0,4] = 24 */\n\tprintf(\"%.4f\\n\", triple_integral(one, 0,2, 0,3, 0,4, 20));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble triple_integral(double (*f)(double, double, double),\n                        double xa, double xb,\n                        double ya, double yb,\n                        double za, double zb,\n                        int n) {\n\tdouble dx = (xb - xa) / n;\n\tdouble dy = (yb - ya) / n;\n\tdouble dz = (zb - za) / n;\n\tdouble sum = 0.0;\n\tfor (int i = 0; i < n; i++) {\n\t\tdouble x = xa + (i + 0.5) * dx;\n\t\tfor (int j = 0; j < n; j++) {\n\t\t\tdouble y = ya + (j + 0.5) * dy;\n\t\t\tfor (int k = 0; k < n; k++) {\n\t\t\t\tdouble z = za + (k + 0.5) * dz;\n\t\t\t\tsum += f(x, y, z);\n\t\t\t}\n\t\t}\n\t}\n\treturn sum * dx * dy * dz;\n}\n\ndouble one(double x, double y, double z) { return 1.0; }\n\nint main() {\n\tprintf(\"%.4f\\n\", triple_integral(one, 0,2, 0,3, 0,4, 20));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "∭1 dV over [0,2]×[0,3]×[0,4] = 24",
+     "expected": "24.0000\n"
+    },
+    {
+     "name": "∭1 dV over [0,1]³ = 1",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", triple_integral(one, 0,1, 0,1, 0,1, 20));\n\treturn 0;\n}",
+     "expected": "1.0000\n"
+    },
+    {
+     "name": "∭x dV over [0,1]³ = 0.5",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble g(double x, double y, double z) { return x + y*0 + z*0; }\nint main() {\n\tprintf(\"%.4f\\n\", triple_integral(g, 0,1, 0,1, 0,1, 20));\n\treturn 0;\n}",
+     "expected": "0.5000\n"
+    },
+    {
+     "name": "∭(x+y+z) dV over [0,1]³ = 1.5",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble g(double x, double y, double z) { return x + y + z; }\nint main() {\n\tprintf(\"%.4f\\n\", triple_integral(g, 0,1, 0,1, 0,1, 30));\n\treturn 0;\n}",
+     "expected": "1.5000\n"
+    }
+   ]
+  },
+  {
+   "id": "divergence_2d",
+   "title": "Divergence",
+   "chapterId": "multiple-integrals",
+   "content": "## Divergence of a 2D Vector Field\n\nA **vector field** $\\mathbf{F}(x,y) = (F_x(x,y),\\; F_y(x,y))$ assigns a vector to every point in the plane.\n\nThe **divergence** measures how much the field \"spreads out\" at a point:\n\n$$\\nabla \\cdot \\mathbf{F} = \\frac{\\partial F_x}{\\partial x} + \\frac{\\partial F_y}{\\partial y}$$\n\n### Interpretation\n\n- $\\nabla \\cdot \\mathbf{F} > 0$: the field is a **source** — fluid flows outward\n- $\\nabla \\cdot \\mathbf{F} < 0$: the field is a **sink** — fluid flows inward\n- $\\nabla \\cdot \\mathbf{F} = 0$: **incompressible** flow — no net gain or loss\n\n### The Divergence Theorem\n\nIn 2D, the divergence theorem relates the integral of divergence over a region to flow across the boundary:\n\n$$\\iint_R \\nabla \\cdot \\mathbf{F}\\, dA = \\oint_{\\partial R} \\mathbf{F} \\cdot \\mathbf{n}\\, ds$$\n\nThis is the 2D version of Gauss's law.\n\n### Examples\n\n**$\\mathbf{F} = (x, y)$** (radially outward):\n- $\\partial F_x / \\partial x = 1$, $\\partial F_y / \\partial y = 1$\n- $\\nabla \\cdot \\mathbf{F} = 2$ (constant — uniform spreading)\n\n**$\\mathbf{F} = (-y, x)$** (rotation):\n- $\\partial F_x / \\partial x = 0$, $\\partial F_y / \\partial y = 0$\n- $\\nabla \\cdot \\mathbf{F} = 0$ (incompressible rotation — no sources or sinks)\n\n**$\\mathbf{F} = (x^2, y^2)$**:\n- $\\partial F_x / \\partial x = 2x$, $\\partial F_y / \\partial y = 2y$\n- $\\nabla \\cdot \\mathbf{F} = 2(x+y)$\n\n### Your Task\n\nImplement `double divergence_2d(double (*Fx)(double, double), double (*Fy)(double, double), double x, double y, double h)` that computes the divergence using central differences.",
+   "starterCode": "#include <stdio.h>\n\ndouble divergence_2d(double (*Fx)(double, double),\n                      double (*Fy)(double, double),\n                      double x, double y, double h) {\n\t/* dFx/dx + dFy/dy */\n\treturn 0.0;\n}\n\ndouble field_x(double x, double y) { return x; }\ndouble field_y(double x, double y) { return y; }\n\nint main() {\n\t/* div(x,y) = 2 */\n\tprintf(\"%.4f\\n\", divergence_2d(field_x, field_y, 3.0, 4.0, 1e-7));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble divergence_2d(double (*Fx)(double, double),\n                      double (*Fy)(double, double),\n                      double x, double y, double h) {\n\tdouble dFx_dx = (Fx(x + h, y) - Fx(x - h, y)) / (2.0 * h);\n\tdouble dFy_dy = (Fy(x, y + h) - Fy(x, y - h)) / (2.0 * h);\n\treturn dFx_dx + dFy_dy;\n}\n\ndouble field_x(double x, double y) { return x; }\ndouble field_y(double x, double y) { return y; }\n\nint main() {\n\tprintf(\"%.4f\\n\", divergence_2d(field_x, field_y, 3.0, 4.0, 1e-7));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "div(x, y) = 2 everywhere",
+     "expected": "2.0000\n"
+    },
+    {
+     "name": "div(-y, x) = 0 (rotation field, incompressible)",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble fx(double x, double y) { return -y; }\ndouble fy(double x, double y) { return x; }\nint main() {\n\tprintf(\"%.4f\\n\", divergence_2d(fx, fy, 3.0, 4.0, 1e-7));\n\treturn 0;\n}",
+     "expected": "0.0000\n"
+    },
+    {
+     "name": "div(x², y²) at (1,2) = 2x+2y = 6",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble fx(double x, double y) { return x*x + y*0; }\ndouble fy(double x, double y) { return y*y + x*0; }\nint main() {\n\tprintf(\"%.4f\\n\", divergence_2d(fx, fy, 1.0, 2.0, 1e-7));\n\treturn 0;\n}",
+     "expected": "6.0000\n"
+    },
+    {
+     "name": "div(3x, 4y) = 7 everywhere",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble fx(double x, double y) { return 3*x + y*0; }\ndouble fy(double x, double y) { return 4*y + x*0; }\nint main() {\n\tprintf(\"%.4f\\n\", divergence_2d(fx, fy, 5.0, 7.0, 1e-7));\n\treturn 0;\n}",
+     "expected": "7.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "curl_2d",
+   "title": "Curl of a 2D Vector Field",
+   "chapterId": "vector-calculus",
+   "content": "## Curl in 2D\n\nFor a 2D vector field $\\mathbf{F}(x,y) = (F_x(x,y),\\, F_y(x,y))$, the **curl** (scalar curl, or $z$-component of the 3D curl) measures rotation:\n\n$$\\text{curl}\\,\\mathbf{F} = \\frac{\\partial F_y}{\\partial x} - \\frac{\\partial F_x}{\\partial y}$$\n\n### Interpretation\n\n- $\\text{curl} > 0$: counterclockwise rotation (like a whirlpool)\n- $\\text{curl} < 0$: clockwise rotation\n- $\\text{curl} = 0$: **irrotational** — no net rotation (potential fields, conservative fields)\n\n### Examples\n\n**$\\mathbf{F} = (-y, x)$** (perfect rotation field):\n- $\\partial F_y/\\partial x = 1$, $\\partial F_x/\\partial y = -1$\n- $\\text{curl} = 1 - (-1) = 2$ (constant, everywhere)\n\n**$\\mathbf{F} = (x, y)$** (radial outward field):\n- $\\partial F_y/\\partial x = 0$, $\\partial F_x/\\partial y = 0$\n- $\\text{curl} = 0$ (irrotational — no rotation, just expansion)\n\n**$\\mathbf{F} = (y^2, x^2)$** at $(1, 1)$:\n- $\\partial F_y/\\partial x = 2x = 2$, $\\partial F_x/\\partial y = 2y = 2$\n- $\\text{curl} = 2 - 2 = 0$\n\n### Stokes' Theorem (2D)\n\nThe curl is related to circulation via **Green's theorem**:\n\n$$\\oint_{\\partial R} \\mathbf{F} \\cdot d\\mathbf{r} = \\iint_R \\text{curl}\\,\\mathbf{F} \\, dA$$\n\n### Numerical Implementation\n\nUse central differences to approximate the partial derivatives:\n\n```c\ndouble curl_2d(double (*Fx)(double, double), double (*Fy)(double, double),\n               double x, double y, double h) {\n    double dFy_dx = (Fy(x+h,y) - Fy(x-h,y)) / (2.0*h);\n    double dFx_dy = (Fx(x,y+h) - Fx(x,y-h)) / (2.0*h);\n    return dFy_dx - dFx_dy;\n}\n```\n\n### Your Task\n\nImplement `double curl_2d(Fx, Fy, x, y, h)` using central differences.",
+   "starterCode": "#include <stdio.h>\n\ndouble curl_2d(double (*Fx)(double, double),\n               double (*Fy)(double, double),\n               double x, double y, double h) {\n\t/* dFy/dx - dFx/dy */\n\treturn 0.0;\n}\n\ndouble rot_x(double x, double y) { return -y; }\ndouble rot_y(double x, double y) { return  x; }\n\nint main() {\n\t/* curl(-y, x) = 2 everywhere */\n\tprintf(\"%.4f\\n\", curl_2d(rot_x, rot_y, 1.0, 2.0, 1e-7));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble curl_2d(double (*Fx)(double, double),\n               double (*Fy)(double, double),\n               double x, double y, double h) {\n\tdouble dFy_dx = (Fy(x + h, y) - Fy(x - h, y)) / (2.0 * h);\n\tdouble dFx_dy = (Fx(x, y + h) - Fx(x, y - h)) / (2.0 * h);\n\treturn dFy_dx - dFx_dy;\n}\n\ndouble rot_x(double x, double y) { return -y; }\ndouble rot_y(double x, double y) { return  x; }\n\nint main() {\n\tprintf(\"%.4f\\n\", curl_2d(rot_x, rot_y, 1.0, 2.0, 1e-7));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "curl(-y, x) = 2 (rotation field)",
+     "expected": "2.0000\n"
+    },
+    {
+     "name": "curl(x, y) = 0 (radial field, irrotational)",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble fx(double x, double y) { return x; }\ndouble fy(double x, double y) { return y; }\nint main() {\n\tprintf(\"%.4f\\n\", curl_2d(fx, fy, 1.0, 1.0, 1e-7));\n\treturn 0;\n}",
+     "expected": "0.0000\n"
+    },
+    {
+     "name": "curl(-2y, 3x) = 3-(-2) = 5",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble fx(double x, double y) { return -2.0*y + x*0; }\ndouble fy(double x, double y) { return  3.0*x + y*0; }\nint main() {\n\tprintf(\"%.4f\\n\", curl_2d(fx, fy, 2.0, 3.0, 1e-7));\n\treturn 0;\n}",
+     "expected": "5.0000\n"
+    },
+    {
+     "name": "curl(y², x²) at (1,1) = 2x-2y = 0",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble fx(double x, double y) { return y*y + x*0; }\ndouble fy(double x, double y) { return x*x + y*0; }\nint main() {\n\tprintf(\"%.4f\\n\", curl_2d(fx, fy, 1.0, 1.0, 1e-7));\n\treturn 0;\n}",
+     "expected": "0.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "line_integral",
+   "title": "Line Integral of a Scalar Field",
+   "chapterId": "vector-calculus",
+   "content": "## Line Integrals\n\nA **line integral** (or path integral) integrates a scalar field $f(x,y)$ along a curve $C$:\n\n$$\\int_C f(x,y)\\, ds$$\n\nwhere $ds$ is the arc-length element — each tiny piece of the curve weighted by the function value at that point.\n\n### Parameterization\n\nIf the curve is given by $\\mathbf{r}(t) = (x(t), y(t))$ for $t \\in [a, b]$, then:\n\n$$ds = \\sqrt{\\left(\\frac{dx}{dt}\\right)^2 + \\left(\\frac{dy}{dt}\\right)^2}\\, dt$$\n\nSo:\n\n$$\\int_C f\\, ds = \\int_a^b f(x(t), y(t)) \\cdot \\sqrt{x'(t)^2 + y'(t)^2}\\, dt$$\n\n### Examples\n\n**Arc length** (set $f = 1$):\n$$\\int_C 1\\, ds = \\text{length of } C$$\n\nFor a unit circle ($x = \\cos t$, $y = \\sin t$, $t \\in [0, 2\\pi]$):\n$$\\int_C 1\\, ds = \\int_0^{2\\pi} 1 \\cdot 1\\, dt = 2\\pi \\approx 6.2832$$\n\n**Integral of $f = x$ along $x$-axis from 0 to 2** ($x=t, y=0, ds=dt$):\n$$\\int_0^2 t\\, dt = 2.0000$$\n\n### Numerical Computation\n\n```c\ndouble line_integral(double (*f)(double, double),\n                     double (*xt)(double), double (*yt)(double),\n                     double (*dxt)(double), double (*dyt)(double),\n                     double a, double b, int n) {\n    double h = (b - a) / n, sum = 0.0;\n    for (int i = 0; i < n; i++) {\n        double t = a + i * h;\n        double dx = dxt(t), dy = dyt(t);\n        sum += f(xt(t), yt(t)) * sqrt(dx*dx + dy*dy) * h;\n    }\n    return sum;\n}\n```\n\n### Your Task\n\nImplement `double line_integral(f, xt, yt, dxt, dyt, a, b, n)` using a left Riemann sum over the parameterization.",
+   "starterCode": "#include <stdio.h>\n#include <math.h>\n\ndouble line_integral(double (*f)(double, double),\n                     double (*xt)(double), double (*yt)(double),\n                     double (*dxt)(double), double (*dyt)(double),\n                     double a, double b, int n) {\n\treturn 0.0;\n}\n\ndouble one(double x, double y) { return 1.0; }\ndouble cx(double t) { return cos(t); }\ndouble cy(double t) { return sin(t); }\ndouble dcx(double t) { return -sin(t); }\ndouble dcy(double t) { return cos(t); }\n\nint main() {\n\t/* arc length of unit circle = 2π */\n\tprintf(\"%.4f\\n\", line_integral(one, cx, cy, dcx, dcy, 0.0, 2.0*M_PI, 10000));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <math.h>\n\ndouble line_integral(double (*f)(double, double),\n                     double (*xt)(double), double (*yt)(double),\n                     double (*dxt)(double), double (*dyt)(double),\n                     double a, double b, int n) {\n\tdouble h = (b - a) / n;\n\tdouble sum = 0.0;\n\tfor (int i = 0; i < n; i++) {\n\t\tdouble t = a + i * h;\n\t\tdouble dx = dxt(t), dy = dyt(t);\n\t\tsum += f(xt(t), yt(t)) * sqrt(dx*dx + dy*dy) * h;\n\t}\n\treturn sum;\n}\n\ndouble one(double x, double y) { return 1.0; }\ndouble cx(double t) { return cos(t); }\ndouble cy(double t) { return sin(t); }\ndouble dcx(double t) { return -sin(t); }\ndouble dcy(double t) { return cos(t); }\n\nint main() {\n\tprintf(\"%.4f\\n\", line_integral(one, cx, cy, dcx, dcy, 0.0, 2.0*M_PI, 10000));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "arc length of unit circle = 2π",
+     "expected": "6.2832\n"
+    },
+    {
+     "name": "arc length of segment [0,0]→[2,0] = 2 (f=1, exact for any n)",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\ndouble f(double x, double y)  { return 1.0 + x*0.0 + y*0.0; }\ndouble xt(double t) { return t; }\ndouble yt(double t) { return 0.0 + t*0.0; }\ndouble dxt(double t) { return 1.0 + t*0.0; }\ndouble dyt(double t) { return 0.0 + t*0.0; }\nint main() {\n\tprintf(\"%.4f\\n\", line_integral(f, xt, yt, dxt, dyt, 0.0, 2.0, 1000));\n\treturn 0;\n}",
+     "expected": "2.0000\n"
+    },
+    {
+     "name": "arc length of semicircle of radius 3 = 3π",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\ndouble circ_one(double x, double y) { return 1.0 + x*0.0 + y*0.0; }\ndouble cx3(double t) { return 3.0*cos(t); }\ndouble cy3(double t) { return 3.0*sin(t); }\ndouble dcx3(double t) { return -3.0*sin(t); }\ndouble dcy3(double t) { return 3.0*cos(t); }\nint main() {\n\tprintf(\"%.4f\\n\", line_integral(circ_one, cx3, cy3, dcx3, dcy3, 0.0, M_PI, 10000));\n\treturn 0;\n}",
+     "expected": "9.4248\n"
+    }
+   ]
+  },
+  {
+   "id": "greens_theorem",
+   "title": "Green's Theorem",
+   "chapterId": "vector-calculus",
+   "content": "## Green's Theorem\n\n**Green's theorem** connects a line integral around a closed curve to a double integral over the enclosed region:\n\n$$\\oint_{\\partial R} P\\,dx + Q\\,dy = \\iint_R \\left(\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y}\\right) dA$$\n\nThis is one of the central results of vector calculus — it shows that circulation around the boundary equals the total curl inside.\n\n### Area Formula\n\nA beautiful consequence: if we choose $P = -y/2$, $Q = x/2$, then:\n\n$$\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y} = \\frac{1}{2} + \\frac{1}{2} = 1$$\n\nSo:\n\n$$\\text{Area}(R) = \\frac{1}{2} \\oint_{\\partial R} (-y\\,dx + x\\,dy)$$\n\n### Numerical Verification\n\nWe can verify Green's theorem numerically by computing both sides independently:\n\n1. **Double integral side**: integrate the curl $\\partial Q/\\partial x - \\partial P/\\partial y$ over $R$\n2. **Line integral side**: integrate $P\\,dx + Q\\,dy$ around the boundary\n\nFor $P = -y$, $Q = x$ over the unit square $[0,1]\\times[0,1]$:\n- Curl: $\\partial Q/\\partial x - \\partial P/\\partial y = 1 - (-1) = 2$\n- Double integral: $2 \\times \\text{Area} = 2 \\times 1 = 2$\n\n### Implementing the Double Integral Side\n\n```c\ndouble greens_double_integral(\n    double (*curl)(double, double),\n    double ax, double bx, double ay, double by, int n) {\n    double hx = (bx - ax) / n, hy = (by - ay) / n, sum = 0.0;\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < n; j++)\n            sum += curl(ax + i*hx, ay + j*hy) * hx * hy;\n    return sum;\n}\n```\n\n### Your Task\n\nImplement `double greens_double_integral(curl, ax, bx, ay, by, n)` that numerically integrates a curl function over the rectangle $[ax, bx] \\times [ay, by]$.",
+   "starterCode": "#include <stdio.h>\n\ndouble greens_double_integral(\n\tdouble (*curl)(double, double),\n\tdouble ax, double bx, double ay, double by, int n) {\n\treturn 0.0;\n}\n\n/* curl of (-y, x) = dQ/dx - dP/dy = 1 - (-1) = 2 */\ndouble curl_rot(double x, double y) { return 2.0 + x*0.0 + y*0.0; }\n\nint main() {\n\t/* 2 * area([0,1]x[0,1]) = 2 */\n\tprintf(\"%.4f\\n\", greens_double_integral(curl_rot, 0.0, 1.0, 0.0, 1.0, 100));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble greens_double_integral(\n\tdouble (*curl)(double, double),\n\tdouble ax, double bx, double ay, double by, int n) {\n\tdouble hx = (bx - ax) / n;\n\tdouble hy = (by - ay) / n;\n\tdouble sum = 0.0;\n\tfor (int i = 0; i < n; i++) {\n\t\tfor (int j = 0; j < n; j++) {\n\t\t\tsum += curl(ax + i * hx, ay + j * hy) * hx * hy;\n\t\t}\n\t}\n\treturn sum;\n}\n\ndouble curl_rot(double x, double y) { return 2.0 + x*0.0 + y*0.0; }\n\nint main() {\n\tprintf(\"%.4f\\n\", greens_double_integral(curl_rot, 0.0, 1.0, 0.0, 1.0, 100));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "curl=2 over [0,1]²: integral = 2",
+     "expected": "2.0000\n"
+    },
+    {
+     "name": "curl=1 over [0,2]x[0,3]: integral = 6",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble c1(double x, double y) { return 1.0 + x*0.0 + y*0.0; }\nint main() {\n\tprintf(\"%.4f\\n\", greens_double_integral(c1, 0.0, 2.0, 0.0, 3.0, 100));\n\treturn 0;\n}",
+     "expected": "6.0000\n"
+    },
+    {
+     "name": "curl=4 over [0,1]²: integral = 4",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble c4(double x, double y) { return 4.0 + x*0.0 + y*0.0; }\nint main() {\n\tprintf(\"%.4f\\n\", greens_double_integral(c4, 0.0, 1.0, 0.0, 1.0, 100));\n\treturn 0;\n}",
+     "expected": "4.0000\n"
+    },
+    {
+     "name": "curl=0 over any region: integral = 0",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble zero_curl(double x, double y) { return 0.0 + x*0.0 + y*0.0; }\nint main() {\n\tprintf(\"%.4f\\n\", greens_double_integral(zero_curl, 0.0, 5.0, 0.0, 5.0, 100));\n\treturn 0;\n}",
+     "expected": "0.0000\n"
+    }
+   ]
+  }
+ ]
+}

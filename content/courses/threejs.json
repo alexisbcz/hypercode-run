@@ -1,0 +1,437 @@
+{
+ "id": "threejs",
+ "title": "Three.js",
+ "description": "Three.jsLearn 3D graphics in the browser with Three.js. Build scenes, add lights, animate objects, and render a full solar system — all running live in your browser.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"16,3 29,24 3,24\"></polygon><polygon points=\"16,9 24,24 8,24\" opacity=\"0.45\"></polygon><line x1=\"16\" y1=\"3\" x2=\"16\" y2=\"9\"></line></svg>",
+ "language": "javascript",
+ "runtimeLabel": "Three.js",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "the-scene",
+   "title": "The Scene"
+  },
+  {
+   "id": "lights-and-shadows",
+   "title": "Lights & Shadows"
+  },
+  {
+   "id": "animation-and-interaction",
+   "title": "Animation & Interaction"
+  },
+  {
+   "id": "advanced",
+   "title": "Advanced"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Three.js?\n\nThree.js is the most popular JavaScript library for 3D graphics on the web. It wraps WebGL — the raw GPU API — into a clean, high-level scene graph that lets you create stunning 3D experiences without writing a single line of GLSL shader code.\n\n- **WebGL made easy** -- WebGL requires hundreds of lines of boilerplate for a spinning cube. Three.js reduces it to 10.\n- **Runs everywhere** -- Any modern browser supports it. No plugins, no installs, no native builds.\n- **Huge ecosystem** -- Thousands of examples, plugins, and a massive community.\n- **Real-time rendering** -- 60fps animations, particle systems, physics-ready geometry, and post-processing effects.\n- **3D + DOM** -- Combine Three.js with React, Vue, or plain HTML. React Three Fiber makes it declarative.\n\n## The Story\n\nThree.js was created by Ricardo Cabello (known online as Mr.doob) and first released in 2010. It started as a port of a ActionScript 3D engine to JavaScript, but quickly became its own thing.\n\nThe library has grown from a weekend project to the de-facto standard for WebGL — used by Google, NASA, Apple, and thousands of creative developers worldwide. It is entirely open-source (MIT license) and has over 1,000 contributors on GitHub.\n\n## What You Will Build\n\nIn this course you will:\n\n- Understand the **scene graph**: scenes, cameras, renderers, meshes\n- Work with **geometries** (Box, Sphere, Torus, Cylinder) and **materials** (Basic, Standard, Phong)\n- Add **lights** (Ambient, Directional, Point, Spot) for realistic shading\n- **Transform** objects with position, rotation, and scale\n- Build **animation loops** with delta time for frame-rate independence\n- Organize objects into **groups** and hierarchies\n- Control the **camera** and field of view\n- Add atmospheric **fog**\n- Detect mouse interaction with **raycasting**\n- Create **particle systems** with BufferGeometry\n- Combine everything into a final **Solar System** scene\n\nEvery lesson renders a live 3D preview directly in your browser.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## What to Explore Next\n\n### Three.js Ecosystem\n- **React Three Fiber** -- Declarative Three.js for React. Compose 3D scenes with components and hooks. See [docs.pmnd.rs](https://docs.pmnd.rs/react-three-fiber).\n- **Drei** -- Useful helpers and abstractions for R3F: OrbitControls, Environment, Text3D, and more.\n- **Cannon.js / Rapier** -- Physics engines for realistic simulations (gravity, collisions, joints).\n- **Postprocessing** -- Bloom, depth of field, chromatic aberration, and other full-screen effects.\n\n### Shaders\n- **GLSL** -- The shading language behind WebGL. Write custom vertex and fragment shaders with `ShaderMaterial`.\n- **The Book of Shaders** -- [thebookofshaders.com](https://thebookofshaders.com/) — the best free resource for learning GLSL.\n\n### Resources\n- [Three.js Documentation](https://threejs.org/docs/) — comprehensive API reference with live examples.\n- [Three.js Journey](https://threejs-journey.com/) — the most popular paid Three.js course by Bruno Simon.\n- [Three.js Examples](https://threejs.org/examples/) — hundreds of official demos and experiments.\n- [Discover Three.js](https://discoverthreejs.com/) — free online book covering fundamentals.\n"
+ },
+ "lessons": [
+  {
+   "id": "hello-threejs",
+   "title": "Hello Three.js",
+   "chapterId": "the-scene",
+   "content": "## Hello Three.js\n\nThree.js is a JavaScript library that makes 3D graphics in the browser accessible. It wraps WebGL — the raw GPU API — into a clean, high-level scene graph.\n\nEvery Three.js program rests on three pillars:\n\n**Scene** — the world. You add objects to it.\n```js\nconst scene = new THREE.Scene();\n```\n\n**Camera** — the viewpoint. `PerspectiveCamera` mimics human vision with a field of view.\n```js\n// PerspectiveCamera(fov, aspectRatio, near, far)\nconst camera = new THREE.PerspectiveCamera(75, innerWidth / innerHeight, 0.1, 1000);\ncamera.position.z = 5;\n```\n\n**Renderer** — draws the scene from the camera's perspective onto a `<canvas>`.\n```js\nconst renderer = new THREE.WebGLRenderer({ antialias: true });\nrenderer.setSize(innerWidth, innerHeight);\ndocument.body.appendChild(renderer.domElement);\n```\n\n### Your First Object\n\nA visible object is a **Mesh** = Geometry (shape) + Material (appearance).\n\n```js\nconst geometry = new THREE.BoxGeometry(1, 1, 1);\nconst material = new THREE.MeshNormalMaterial(); // colorful, no lighting needed\nconst cube = new THREE.Mesh(geometry, material);\nscene.add(cube);\n```\n\n### The Render Loop\n\nEverything is static until you animate it. `requestAnimationFrame` calls your function ~60 times per second:\n\n```js\nfunction animate() {\n  requestAnimationFrame(animate);\n  cube.rotation.x += 0.01;\n  cube.rotation.y += 0.01;\n  renderer.render(scene, camera);\n}\nanimate();\n```\n\n### Your Task\n\nImplement `createScene()` that creates a scene, adds a `BoxGeometry(1, 1, 1)` mesh with `MeshNormalMaterial`, and returns the scene. Then set up the full renderer for the Preview.",
+   "starterCode": "// Task: implement createScene()\nfunction createScene() {\n\tconst scene = new THREE.Scene();\n\t// Create a BoxGeometry(1, 1, 1) with MeshNormalMaterial\n\t// Add the mesh to the scene\n\t// Return the scene\n}\n\nconst scene = createScene();\nconsole.log(\"Objects in scene:\", scene.children.length);\nconsole.log(\"First object type:\", scene.children[0]?.type);\n\n// Preview: full spinning cube\ntry {\n\tconst renderer = new THREE.WebGLRenderer({ antialias: true });\n\trenderer.setSize(innerWidth, innerHeight);\n\tdocument.body.appendChild(renderer.domElement);\n\n\tconst camera = new THREE.PerspectiveCamera(75, innerWidth / innerHeight, 0.1, 1000);\n\tcamera.position.z = 3;\n\n\tconst geometry = new THREE.BoxGeometry(1, 1, 1);\n\tconst material = new THREE.MeshNormalMaterial();\n\tconst cube = new THREE.Mesh(geometry, material);\n\tscene.add(cube);\n\n\tfunction animate() {\n\t\trequestAnimationFrame(animate);\n\t\tcube.rotation.x += 0.01;\n\t\tcube.rotation.y += 0.01;\n\t\trenderer.render(scene, camera);\n\t}\n\tanimate();\n} catch (e) {}\n",
+   "solution": "function createScene() {\n\tconst scene = new THREE.Scene();\n\tconst geometry = new THREE.BoxGeometry(1, 1, 1);\n\tconst material = new THREE.MeshNormalMaterial();\n\tconst mesh = new THREE.Mesh(geometry, material);\n\tscene.add(mesh);\n\treturn scene;\n}\n\nconst scene = createScene();\nconsole.log(\"Objects in scene:\", scene.children.length);\nconsole.log(\"First object type:\", scene.children[0]?.type);\n\ntry {\n\tconst renderer = new THREE.WebGLRenderer({ antialias: true });\n\trenderer.setSize(innerWidth, innerHeight);\n\tdocument.body.appendChild(renderer.domElement);\n\n\tconst camera = new THREE.PerspectiveCamera(75, innerWidth / innerHeight, 0.1, 1000);\n\tcamera.position.z = 3;\n\n\tconst geometry = new THREE.BoxGeometry(1, 1, 1);\n\tconst material = new THREE.MeshNormalMaterial();\n\tconst cube = new THREE.Mesh(geometry, material);\n\tscene.add(cube);\n\n\tfunction animate() {\n\t\trequestAnimationFrame(animate);\n\t\tcube.rotation.x += 0.01;\n\t\tcube.rotation.y += 0.01;\n\t\trenderer.render(scene, camera);\n\t}\n\tanimate();\n} catch (e) {}\n",
+   "tests": [
+    {
+     "name": "createScene() returns a scene with 1 mesh",
+     "code": "{{FUNC}}\nconst s = createScene();\nconsole.log(s.children.length);",
+     "expected": "1\n"
+    },
+    {
+     "name": "the object added is a Mesh",
+     "code": "{{FUNC}}\nconst s = createScene();\nconsole.log(s.children[0].type);",
+     "expected": "Mesh\n"
+    },
+    {
+     "name": "geometry is BoxGeometry",
+     "code": "{{FUNC}}\nconst s = createScene();\nconsole.log(s.children[0].geometry.type);",
+     "expected": "BoxGeometry\n"
+    },
+    {
+     "name": "material is MeshNormalMaterial",
+     "code": "{{FUNC}}\nconst s = createScene();\nconsole.log(s.children[0].material.type);",
+     "expected": "MeshNormalMaterial\n"
+    }
+   ]
+  },
+  {
+   "id": "geometries",
+   "title": "Geometries",
+   "chapterId": "the-scene",
+   "content": "## Geometries\n\nGeometry defines the **shape** of a 3D object — its vertices, edges, and faces. Three.js ships with many built-in geometries:\n\n| Class | Description | Key Parameters |\n|-------|-------------|----------------|\n| `BoxGeometry` | Rectangular box | width, height, depth |\n| `SphereGeometry` | UV sphere | radius, widthSegments, heightSegments |\n| `CylinderGeometry` | Cylinder/cone | radiusTop, radiusBottom, height, segments |\n| `TorusGeometry` | Donut/ring | radius, tube, radialSegments, tubularSegments |\n| `PlaneGeometry` | Flat plane | width, height |\n| `ConeGeometry` | Cone | radius, height, segments |\n\n```js\nconst box    = new THREE.BoxGeometry(2, 1, 1);\nconst sphere = new THREE.SphereGeometry(0.5, 32, 32);\nconst torus  = new THREE.TorusGeometry(1, 0.4, 16, 100);\n```\n\n### Accessing Parameters\n\nEach geometry stores its constructor arguments in `.parameters`:\n\n```js\nconst sphere = new THREE.SphereGeometry(2, 16, 16);\nconsole.log(sphere.parameters.radius);         // 2\nconsole.log(sphere.parameters.widthSegments);  // 16\n```\n\nSegment count controls smoothness — more segments = smoother, but more triangles.\n\n### Your Task\n\nImplement the two functions below:\n- `createSphere(radius, segments)` — returns a `SphereGeometry`\n- `createTorus(radius, tube)` — returns a `TorusGeometry` with 16 radialSegments and 100 tubularSegments",
+   "starterCode": "function createSphere(radius, segments) {\n\t// Return a SphereGeometry(radius, segments, segments)\n}\n\nfunction createTorus(radius, tube) {\n\t// Return a TorusGeometry(radius, tube, 16, 100)\n}\n\nconst sphere = createSphere(1.5, 32);\nconsole.log(sphere.parameters.radius);\nconsole.log(sphere.parameters.widthSegments);\n\nconst torus = createTorus(2, 0.5);\nconsole.log(torus.parameters.radius);\nconsole.log(torus.parameters.tube);\n\n// Preview: showcase of geometries\ntry {\n\tconst renderer = new THREE.WebGLRenderer({ antialias: true });\n\trenderer.setSize(innerWidth, innerHeight);\n\tdocument.body.appendChild(renderer.domElement);\n\n\tconst scene = new THREE.Scene();\n\tscene.background = new THREE.Color(0x0a0a1a);\n\tconst camera = new THREE.PerspectiveCamera(75, innerWidth / innerHeight, 0.1, 1000);\n\tcamera.position.set(0, 0, 8);\n\n\tconst material = new THREE.MeshNormalMaterial({ wireframe: false });\n\n\tconst shapes = [\n\t\tnew THREE.Mesh(new THREE.BoxGeometry(1.5, 1.5, 1.5), material),\n\t\tnew THREE.Mesh(new THREE.SphereGeometry(0.9, 32, 32), material),\n\t\tnew THREE.Mesh(new THREE.TorusGeometry(0.8, 0.3, 16, 100), material),\n\t\tnew THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 1.5, 32), material),\n\t\tnew THREE.Mesh(new THREE.ConeGeometry(0.8, 1.5, 32), material),\n\t];\n\n\tshapes.forEach((mesh, i) => {\n\t\tmesh.position.x = (i - 2) * 3;\n\t\tscene.add(mesh);\n\t});\n\n\tfunction animate() {\n\t\trequestAnimationFrame(animate);\n\t\tshapes.forEach((m) => { m.rotation.x += 0.008; m.rotation.y += 0.012; });\n\t\trenderer.render(scene, camera);\n\t}\n\tanimate();\n} catch (e) {}\n",
+   "solution": "function createSphere(radius, segments) {\n\treturn new THREE.SphereGeometry(radius, segments, segments);\n}\n\nfunction createTorus(radius, tube) {\n\treturn new THREE.TorusGeometry(radius, tube, 16, 100);\n}\n\nconst sphere = createSphere(1.5, 32);\nconsole.log(sphere.parameters.radius);\nconsole.log(sphere.parameters.widthSegments);\n\nconst torus = createTorus(2, 0.5);\nconsole.log(torus.parameters.radius);\nconsole.log(torus.parameters.tube);\n\ntry {\n\tconst renderer = new THREE.WebGLRenderer({ antialias: true });\n\trenderer.setSize(innerWidth, innerHeight);\n\tdocument.body.appendChild(renderer.domElement);\n\n\tconst scene = new THREE.Scene();\n\tscene.background = new THREE.Color(0x0a0a1a);\n\tconst camera = new THREE.PerspectiveCamera(75, innerWidth / innerHeight, 0.1, 1000);\n\tcamera.position.set(0, 0, 8);\n\n\tconst material = new THREE.MeshNormalMaterial();\n\tconst shapes = [\n\t\tnew THREE.Mesh(new THREE.BoxGeometry(1.5, 1.5, 1.5), material),\n\t\tnew THREE.Mesh(new THREE.SphereGeometry(0.9, 32, 32), material),\n\t\tnew THREE.Mesh(new THREE.TorusGeometry(0.8, 0.3, 16, 100), material),\n\t\tnew THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 1.5, 32), material),\n\t\tnew THREE.Mesh(new THREE.ConeGeometry(0.8, 1.5, 32), material),\n\t];\n\tshapes.forEach((mesh, i) => { mesh.position.x = (i - 2) * 3; scene.add(mesh); });\n\tfunction animate() {\n\t\trequestAnimationFrame(animate);\n\t\tshapes.forEach((m) => { m.rotation.x += 0.008; m.rotation.y += 0.012; });\n\t\trenderer.render(scene, camera);\n\t}\n\tanimate();\n} catch (e) {}\n",
+   "tests": [
+    {
+     "name": "createSphere radius=1.5",
+     "code": "{{FUNC}}\nconst s = createSphere(1.5, 32);\nconsole.log(s.parameters.radius);",
+     "expected": "1.5\n"
+    },
+    {
+     "name": "createSphere widthSegments=32",
+     "code": "{{FUNC}}\nconst s = createSphere(1, 32);\nconsole.log(s.parameters.widthSegments);",
+     "expected": "32\n"
+    },
+    {
+     "name": "createTorus radius=2",
+     "code": "{{FUNC}}\nconst t = createTorus(2, 0.5);\nconsole.log(t.parameters.radius);",
+     "expected": "2\n"
+    },
+    {
+     "name": "createTorus tubularSegments=100",
+     "code": "{{FUNC}}\nconst t = createTorus(1, 0.3);\nconsole.log(t.parameters.tubularSegments);",
+     "expected": "100\n"
+    }
+   ]
+  },
+  {
+   "id": "materials",
+   "title": "Materials and Colors",
+   "chapterId": "the-scene",
+   "content": "## Materials\n\nMaterials define the **appearance** of a geometry — its color, shininess, transparency, and how it reacts to light.\n\n### Core Materials\n\n**`MeshBasicMaterial`** — flat, unaffected by lights. Always fully bright.\n```js\nnew THREE.MeshBasicMaterial({ color: 0xff4400 })\n```\n\n**`MeshNormalMaterial`** — maps surface normals to colors (RGB = XYZ). No lighting needed. Great for debugging.\n```js\nnew THREE.MeshNormalMaterial()\n```\n\n**`MeshStandardMaterial`** — physically-based rendering (PBR). Reacts to lights. Use `roughness` and `metalness` for realism.\n```js\nnew THREE.MeshStandardMaterial({ color: 0x2244ff, roughness: 0.4, metalness: 0.8 })\n```\n\n**`MeshPhongMaterial`** — older shading model with shininess. Lighter than Standard.\n```js\nnew THREE.MeshPhongMaterial({ color: 0x00ff88, shininess: 100 })\n```\n\n### Colors\n\nThree.js `Color` can be set with:\n- Hex number: `0xff4400` (R=255, G=68, B=0)\n- Hex string: `\"#ff4400\"`\n- Color name: `\"tomato\"`\n- RGB components: `new THREE.Color(1, 0.5, 0)`\n\n```js\nconst mat = new THREE.MeshStandardMaterial({ color: 0xff6347 });\nconsole.log(mat.color.getHexString()); // \"ff6347\"\nconsole.log(mat.color.r.toFixed(2));   // \"1.00\"\n```\n\n### Wireframe\n\nAny material can render as wireframe (edges only):\n```js\nnew THREE.MeshBasicMaterial({ color: 0x00ff00, wireframe: true })\n```\n\n### Your Task\n\nImplement `createMaterial(hex, roughness, metalness)` that returns a `MeshStandardMaterial` with the given parameters.",
+   "starterCode": "function createMaterial(hex, roughness, metalness) {\n\t// Return a MeshStandardMaterial with the given color, roughness, and metalness\n}\n\nconst mat = createMaterial(0xff6347, 0.3, 0.7);\nconsole.log(mat.type);\nconsole.log(mat.color.getHexString());\nconsole.log(mat.roughness);\nconsole.log(mat.metalness);\n\n// Preview: a spinning sphere showing material properties\ntry {\n\tconst renderer = new THREE.WebGLRenderer({ antialias: true });\n\trenderer.setSize(innerWidth, innerHeight);\n\tdocument.body.appendChild(renderer.domElement);\n\n\tconst scene = new THREE.Scene();\n\tscene.background = new THREE.Color(0x111122);\n\n\tconst camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 100);\n\tcamera.position.set(0, 0, 5);\n\n\t// Lights are needed for MeshStandardMaterial\n\tscene.add(new THREE.AmbientLight(0xffffff, 0.3));\n\tconst dirLight = new THREE.DirectionalLight(0xffffff, 2);\n\tdirLight.position.set(5, 5, 5);\n\tscene.add(dirLight);\n\n\tconst geometry = new THREE.SphereGeometry(1.5, 64, 64);\n\n\tconst meshes = [\n\t\t{ mat: new THREE.MeshNormalMaterial(), x: -4, label: \"Normal\" },\n\t\t{ mat: new THREE.MeshStandardMaterial({ color: 0xff6347, roughness: 0.2, metalness: 0.8 }), x: 0, label: \"Standard\" },\n\t\t{ mat: new THREE.MeshPhongMaterial({ color: 0x44aaff, shininess: 150 }), x: 4, label: \"Phong\" },\n\t];\n\n\tmeshes.forEach(({ mat, x }) => {\n\t\tconst mesh = new THREE.Mesh(geometry, mat);\n\t\tmesh.position.x = x;\n\t\tscene.add(mesh);\n\t});\n\n\tfunction animate() {\n\t\trequestAnimationFrame(animate);\n\t\tscene.children.filter(c => c.type === \"Mesh\").forEach(m => { m.rotation.y += 0.01; });\n\t\trenderer.render(scene, camera);\n\t}\n\tanimate();\n} catch (e) {}\n",
+   "solution": "function createMaterial(hex, roughness, metalness) {\n\treturn new THREE.MeshStandardMaterial({ color: hex, roughness, metalness });\n}\n\nconst mat = createMaterial(0xff6347, 0.3, 0.7);\nconsole.log(mat.type);\nconsole.log(mat.color.getHexString());\nconsole.log(mat.roughness);\nconsole.log(mat.metalness);\n\ntry {\n\tconst renderer = new THREE.WebGLRenderer({ antialias: true });\n\trenderer.setSize(innerWidth, innerHeight);\n\tdocument.body.appendChild(renderer.domElement);\n\tconst scene = new THREE.Scene();\n\tscene.background = new THREE.Color(0x111122);\n\tconst camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 100);\n\tcamera.position.set(0, 0, 5);\n\tscene.add(new THREE.AmbientLight(0xffffff, 0.3));\n\tconst dirLight = new THREE.DirectionalLight(0xffffff, 2);\n\tdirLight.position.set(5, 5, 5);\n\tscene.add(dirLight);\n\tconst geometry = new THREE.SphereGeometry(1.5, 64, 64);\n\tconst meshes = [\n\t\t{ mat: new THREE.MeshNormalMaterial(), x: -4 },\n\t\t{ mat: new THREE.MeshStandardMaterial({ color: 0xff6347, roughness: 0.2, metalness: 0.8 }), x: 0 },\n\t\t{ mat: new THREE.MeshPhongMaterial({ color: 0x44aaff, shininess: 150 }), x: 4 },\n\t];\n\tmeshes.forEach(({ mat, x }) => { const mesh = new THREE.Mesh(geometry, mat); mesh.position.x = x; scene.add(mesh); });\n\tfunction animate() { requestAnimationFrame(animate); scene.children.filter(c => c.type === \"Mesh\").forEach(m => { m.rotation.y += 0.01; }); renderer.render(scene, camera); }\n\tanimate();\n} catch (e) {}\n",
+   "tests": [
+    {
+     "name": "type is MeshStandardMaterial",
+     "code": "{{FUNC}}\nconst m = createMaterial(0xff0000, 0.5, 0.5);\nconsole.log(m.type);",
+     "expected": "MeshStandardMaterial\n"
+    },
+    {
+     "name": "color hex string matches input",
+     "code": "{{FUNC}}\nconst m = createMaterial(0xff6347, 0.3, 0.7);\nconsole.log(m.color.getHexString());",
+     "expected": "ff6347\n"
+    },
+    {
+     "name": "roughness is set correctly",
+     "code": "{{FUNC}}\nconst m = createMaterial(0xffffff, 0.4, 0.6);\nconsole.log(m.roughness);",
+     "expected": "0.4\n"
+    },
+    {
+     "name": "metalness is set correctly",
+     "code": "{{FUNC}}\nconst m = createMaterial(0xffffff, 0.1, 0.9);\nconsole.log(m.metalness);",
+     "expected": "0.9\n"
+    }
+   ]
+  },
+  {
+   "id": "lights",
+   "title": "Lights",
+   "chapterId": "lights-and-shadows",
+   "content": "## Lights\n\n`MeshStandardMaterial` and `MeshPhongMaterial` require lights — without them, objects appear black. `MeshBasicMaterial` and `MeshNormalMaterial` are unaffected by lights.\n\n### Types of Lights\n\n**`AmbientLight`** — fills the whole scene uniformly. No direction, no shadows. Use it to prevent completely dark areas.\n```js\nconst ambient = new THREE.AmbientLight(0xffffff, 0.4);\nscene.add(ambient);\n```\n\n**`DirectionalLight`** — parallel rays from one direction (like the sun). Creates shadows. Position determines direction.\n```js\nconst sun = new THREE.DirectionalLight(0xfff4cc, 2.0);\nsun.position.set(5, 10, 5);\nscene.add(sun);\n```\n\n**`PointLight`** — emits light in all directions from a single point (like a light bulb). Has range via `distance`.\n```js\nconst bulb = new THREE.PointLight(0xff8800, 3, 20);\nbulb.position.set(0, 3, 0);\nscene.add(bulb);\n```\n\n**`SpotLight`** — cone-shaped light with inner/outer angle (like a stage spotlight).\n```js\nconst spot = new THREE.SpotLight(0xffffff, 2, 30, Math.PI / 6);\nspot.position.set(0, 10, 0);\nscene.add(spot);\n```\n\n### Color and Intensity\n\nLight color multiplies with material color. White light (`0xffffff`) leaves material color unchanged. Intensity scales brightness.\n\n```js\nconst light = new THREE.DirectionalLight(0x4488ff, 1.5);\nconsole.log(light.color.getHexString()); // \"4488ff\"\nconsole.log(light.intensity);            // 1.5\n```\n\n### Your Task\n\nImplement `createLightRig()` that returns an object `{ ambient, directional }` where:\n- `ambient` is an `AmbientLight` with color `0xffffff` and intensity `0.3`\n- `directional` is a `DirectionalLight` with color `0xffeedd` and intensity `2`, positioned at `(5, 8, 5)`",
+   "starterCode": "function createLightRig() {\n\tconst ambient = new THREE.AmbientLight(/* color, intensity */);\n\tconst directional = new THREE.DirectionalLight(/* color, intensity */);\n\tdirectional.position.set(/* x, y, z */);\n\treturn { ambient, directional };\n}\n\nconst { ambient, directional } = createLightRig();\nconsole.log(ambient.type);\nconsole.log(ambient.intensity);\nconsole.log(directional.color.getHexString());\nconsole.log(directional.position.x);\n\n// Preview: spheres lit with different lights\ntry {\n\tconst renderer = new THREE.WebGLRenderer({ antialias: true });\n\trenderer.setSize(innerWidth, innerHeight);\n\tdocument.body.appendChild(renderer.domElement);\n\n\tconst scene = new THREE.Scene();\n\tscene.background = new THREE.Color(0x050510);\n\n\tconst camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 100);\n\tcamera.position.set(0, 2, 8);\n\tcamera.lookAt(0, 0, 0);\n\n\tconst { ambient: a, directional: d } = createLightRig();\n\tscene.add(a, d);\n\n\t// Add colorful point lights\n\t[[0xff2200, -4, 0], [0x0044ff, 4, 0], [0x00ff88, 0, 3]].forEach(([color, x, z]) => {\n\t\tconst pt = new THREE.PointLight(color, 3, 12);\n\t\tpt.position.set(x, 2, z);\n\t\tscene.add(pt);\n\t});\n\n\tconst geo = new THREE.SphereGeometry(1, 64, 64);\n\t[-4, 0, 4].forEach((x) => {\n\t\tconst mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xcccccc, roughness: 0.3, metalness: 0.6 }));\n\t\tmesh.position.x = x;\n\t\tscene.add(mesh);\n\t});\n\n\tfunction animate() {\n\t\trequestAnimationFrame(animate);\n\t\trenderer.render(scene, camera);\n\t}\n\tanimate();\n} catch (e) {}\n",
+   "solution": "function createLightRig() {\n\tconst ambient = new THREE.AmbientLight(0xffffff, 0.3);\n\tconst directional = new THREE.DirectionalLight(0xffeedd, 2);\n\tdirectional.position.set(5, 8, 5);\n\treturn { ambient, directional };\n}\n\nconst { ambient, directional } = createLightRig();\nconsole.log(ambient.type);\nconsole.log(ambient.intensity);\nconsole.log(directional.color.getHexString());\nconsole.log(directional.position.x);\n\ntry {\n\tconst renderer = new THREE.WebGLRenderer({ antialias: true });\n\trenderer.setSize(innerWidth, innerHeight);\n\tdocument.body.appendChild(renderer.domElement);\n\tconst scene = new THREE.Scene();\n\tscene.background = new THREE.Color(0x050510);\n\tconst camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 100);\n\tcamera.position.set(0, 2, 8);\n\tcamera.lookAt(0, 0, 0);\n\tconst { ambient: a, directional: d } = createLightRig();\n\tscene.add(a, d);\n\t[[0xff2200, -4, 0], [0x0044ff, 4, 0], [0x00ff88, 0, 3]].forEach(([color, x, z]) => {\n\t\tconst pt = new THREE.PointLight(color, 3, 12); pt.position.set(x, 2, z); scene.add(pt);\n\t});\n\tconst geo = new THREE.SphereGeometry(1, 64, 64);\n\t[-4, 0, 4].forEach((x) => {\n\t\tconst mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xcccccc, roughness: 0.3, metalness: 0.6 }));\n\t\tmesh.position.x = x; scene.add(mesh);\n\t});\n\tfunction animate() { requestAnimationFrame(animate); renderer.render(scene, camera); }\n\tanimate();\n} catch (e) {}\n",
+   "tests": [
+    {
+     "name": "ambient is AmbientLight",
+     "code": "{{FUNC}}\nconst { ambient } = createLightRig();\nconsole.log(ambient.type);",
+     "expected": "AmbientLight\n"
+    },
+    {
+     "name": "ambient intensity is 0.3",
+     "code": "{{FUNC}}\nconst { ambient } = createLightRig();\nconsole.log(ambient.intensity);",
+     "expected": "0.3\n"
+    },
+    {
+     "name": "directional color is ffeedd",
+     "code": "{{FUNC}}\nconst { directional } = createLightRig();\nconsole.log(directional.color.getHexString());",
+     "expected": "ffeedd\n"
+    },
+    {
+     "name": "directional position x=5",
+     "code": "{{FUNC}}\nconst { directional } = createLightRig();\nconsole.log(directional.position.x);",
+     "expected": "5\n"
+    }
+   ]
+  },
+  {
+   "id": "shadows",
+   "title": "Shadows",
+   "chapterId": "lights-and-shadows",
+   "content": "## Shadows\n\nShadows add realism by grounding objects in the scene. Three.js uses **shadow maps** — the renderer draws the scene from each light's perspective to determine what is in shadow.\n\n### Enabling Shadows\n\nShadows are off by default. You need to flip three switches:\n\n1. **Renderer** — enable the shadow map engine:\n```js\nrenderer.shadowMap.enabled = true;\nrenderer.shadowMap.type = THREE.PCFSoftShadowMap; // softer edges\n```\n\n2. **Light** — tell the light to cast shadows:\n```js\nconst light = new THREE.DirectionalLight(0xffffff, 2);\nlight.castShadow = true;\n```\n\n3. **Objects** — each mesh decides whether it casts and/or receives:\n```js\ncube.castShadow = true;    // this object blocks light\nfloor.receiveShadow = true; // shadows appear on this surface\n```\n\n### Shadow Map Types\n\nThree.js provides several shadow map algorithms:\n\n| Type | Quality | Performance |\n|------|---------|-------------|\n| `THREE.BasicShadowMap` | Hard edges, blocky | Fastest |\n| `THREE.PCFShadowMap` | Smoother edges (default) | Medium |\n| `THREE.PCFSoftShadowMap` | Soft, natural look | Slower |\n| `THREE.VSMShadowMap` | Very soft, some artifacts | Slower |\n\n### Shadow Camera\n\nEach shadow-casting light has a `shadow.camera` that controls the shadow frustum. For `DirectionalLight`, it is an orthographic camera:\n\n```js\nlight.shadow.camera.top = 10;\nlight.shadow.camera.bottom = -10;\nlight.shadow.camera.left = -10;\nlight.shadow.camera.right = 10;\nlight.shadow.camera.near = 0.5;\nlight.shadow.camera.far = 50;\n```\n\n### Shadow Map Size\n\nHigher resolution = sharper shadows but more GPU memory:\n\n```js\nlight.shadow.mapSize.width = 2048;\nlight.shadow.mapSize.height = 2048;\n```\n\n### Which Lights Cast Shadows?\n\nOnly `DirectionalLight`, `PointLight`, and `SpotLight` can cast shadows. `AmbientLight` and `HemisphereLight` cannot.\n\n### Your Task\n\nImplement `setupShadows(renderer, light, caster, receiver)` that:\n- Enables the shadow map on `renderer` with `PCFSoftShadowMap` type\n- Sets `light.castShadow` to `true`\n- Sets shadow map size to `2048 x 2048` on the light\n- Sets `caster.castShadow` to `true`\n- Sets `receiver.receiveShadow` to `true`",
+   "starterCode": "function setupShadows(renderer, light, caster, receiver) {\n\t// 1. Enable shadow map on renderer with PCFSoftShadowMap type\n\n\t// 2. Enable castShadow on the light\n\n\t// 3. Set shadow map size to 2048x2048\n\n\t// 4. Set caster.castShadow = true\n\n\t// 5. Set receiver.receiveShadow = true\n}\n\n// Test\nconst mockRenderer = { shadowMap: { enabled: false, type: null } };\nconst mockLight = { castShadow: false, shadow: { mapSize: { width: 512, height: 512 } } };\nconst mockCaster = { castShadow: false };\nconst mockReceiver = { receiveShadow: false };\nsetupShadows(mockRenderer, mockLight, mockCaster, mockReceiver);\nconsole.log(mockRenderer.shadowMap.enabled);\nconsole.log(mockRenderer.shadowMap.type === THREE.PCFSoftShadowMap);\nconsole.log(mockLight.castShadow);\nconsole.log(mockLight.shadow.mapSize.width);\nconsole.log(mockCaster.castShadow);\nconsole.log(mockReceiver.receiveShadow);\n\n// Preview: cube casting shadow on a floor\ntry {\n\tconst renderer = new THREE.WebGLRenderer({ antialias: true });\n\trenderer.setSize(innerWidth, innerHeight);\n\tdocument.body.appendChild(renderer.domElement);\n\n\tconst scene = new THREE.Scene();\n\tscene.background = new THREE.Color(0x1a1a2e);\n\n\tconst camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 100);\n\tcamera.position.set(4, 4, 6);\n\tcamera.lookAt(0, 0, 0);\n\n\tconst ambient = new THREE.AmbientLight(0xffffff, 0.3);\n\tscene.add(ambient);\n\n\tconst dirLight = new THREE.DirectionalLight(0xffffff, 2);\n\tdirLight.position.set(5, 8, 5);\n\tscene.add(dirLight);\n\n\tconst cube = new THREE.Mesh(\n\t\tnew THREE.BoxGeometry(1.5, 1.5, 1.5),\n\t\tnew THREE.MeshStandardMaterial({ color: 0x4488ff })\n\t);\n\tcube.position.y = 1;\n\tscene.add(cube);\n\n\tconst floor = new THREE.Mesh(\n\t\tnew THREE.PlaneGeometry(20, 20),\n\t\tnew THREE.MeshStandardMaterial({ color: 0x444466 })\n\t);\n\tfloor.rotation.x = -Math.PI / 2;\n\tscene.add(floor);\n\n\tsetupShadows(renderer, dirLight, cube, floor);\n\n\tconst clock = new THREE.Clock();\n\tfunction animate() {\n\t\trequestAnimationFrame(animate);\n\t\tconst t = clock.getElapsedTime();\n\t\tcube.rotation.y = t * 0.5;\n\t\tcube.position.y = 1 + Math.sin(t) * 0.3;\n\t\trenderer.render(scene, camera);\n\t}\n\tanimate();\n} catch (e) {}\n",
+   "solution": "function setupShadows(renderer, light, caster, receiver) {\n\trenderer.shadowMap.enabled = true;\n\trenderer.shadowMap.type = THREE.PCFSoftShadowMap;\n\tlight.castShadow = true;\n\tlight.shadow.mapSize.width = 2048;\n\tlight.shadow.mapSize.height = 2048;\n\tcaster.castShadow = true;\n\treceiver.receiveShadow = true;\n}\n\nconst mockRenderer = { shadowMap: { enabled: false, type: null } };\nconst mockLight = { castShadow: false, shadow: { mapSize: { width: 512, height: 512 } } };\nconst mockCaster = { castShadow: false };\nconst mockReceiver = { receiveShadow: false };\nsetupShadows(mockRenderer, mockLight, mockCaster, mockReceiver);\nconsole.log(mockRenderer.shadowMap.enabled);\nconsole.log(mockRenderer.shadowMap.type === THREE.PCFSoftShadowMap);\nconsole.log(mockLight.castShadow);\nconsole.log(mockLight.shadow.mapSize.width);\nconsole.log(mockCaster.castShadow);\nconsole.log(mockReceiver.receiveShadow);\n\ntry {\n\tconst renderer = new THREE.WebGLRenderer({ antialias: true });\n\trenderer.setSize(innerWidth, innerHeight);\n\tdocument.body.appendChild(renderer.domElement);\n\tconst scene = new THREE.Scene();\n\tscene.background = new THREE.Color(0x1a1a2e);\n\tconst camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 100);\n\tcamera.position.set(4, 4, 6);\n\tcamera.lookAt(0, 0, 0);\n\tscene.add(new THREE.AmbientLight(0xffffff, 0.3));\n\tconst dirLight = new THREE.DirectionalLight(0xffffff, 2);\n\tdirLight.position.set(5, 8, 5);\n\tscene.add(dirLight);\n\tconst cube = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.5, 1.5), new THREE.MeshStandardMaterial({ color: 0x4488ff }));\n\tcube.position.y = 1;\n\tscene.add(cube);\n\tconst floor = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.MeshStandardMaterial({ color: 0x444466 }));\n\tfloor.rotation.x = -Math.PI / 2;\n\tscene.add(floor);\n\tsetupShadows(renderer, dirLight, cube, floor);\n\tconst clock = new THREE.Clock();\n\tfunction animate() { requestAnimationFrame(animate); const t = clock.getElapsedTime(); cube.rotation.y = t * 0.5; cube.position.y = 1 + Math.sin(t) * 0.3; renderer.render(scene, camera); }\n\tanimate();\n} catch (e) {}\n",
+   "tests": [
+    {
+     "name": "renderer shadowMap is enabled",
+     "code": "{{FUNC}}\nconst r = { shadowMap: { enabled: false, type: null } };\nconst l = { castShadow: false, shadow: { mapSize: { width: 512, height: 512 } } };\nconst c = { castShadow: false };\nconst v = { receiveShadow: false };\nsetupShadows(r, l, c, v);\nconsole.log(r.shadowMap.enabled);",
+     "expected": "true\n"
+    },
+    {
+     "name": "renderer uses PCFSoftShadowMap",
+     "code": "{{FUNC}}\nconst r = { shadowMap: { enabled: false, type: null } };\nconst l = { castShadow: false, shadow: { mapSize: { width: 512, height: 512 } } };\nconst c = { castShadow: false };\nconst v = { receiveShadow: false };\nsetupShadows(r, l, c, v);\nconsole.log(r.shadowMap.type === THREE.PCFSoftShadowMap);",
+     "expected": "true\n"
+    },
+    {
+     "name": "light castShadow is true",
+     "code": "{{FUNC}}\nconst r = { shadowMap: { enabled: false, type: null } };\nconst l = { castShadow: false, shadow: { mapSize: { width: 512, height: 512 } } };\nconst c = { castShadow: false };\nconst v = { receiveShadow: false };\nsetupShadows(r, l, c, v);\nconsole.log(l.castShadow);",
+     "expected": "true\n"
+    },
+    {
+     "name": "shadow map size is 2048",
+     "code": "{{FUNC}}\nconst r = { shadowMap: { enabled: false, type: null } };\nconst l = { castShadow: false, shadow: { mapSize: { width: 512, height: 512 } } };\nconst c = { castShadow: false };\nconst v = { receiveShadow: false };\nsetupShadows(r, l, c, v);\nconsole.log(l.shadow.mapSize.width);\nconsole.log(l.shadow.mapSize.height);",
+     "expected": "2048\n2048\n"
+    },
+    {
+     "name": "caster castShadow is true",
+     "code": "{{FUNC}}\nconst r = { shadowMap: { enabled: false, type: null } };\nconst l = { castShadow: false, shadow: { mapSize: { width: 512, height: 512 } } };\nconst c = { castShadow: false };\nconst v = { receiveShadow: false };\nsetupShadows(r, l, c, v);\nconsole.log(c.castShadow);",
+     "expected": "true\n"
+    },
+    {
+     "name": "receiver receiveShadow is true",
+     "code": "{{FUNC}}\nconst r = { shadowMap: { enabled: false, type: null } };\nconst l = { castShadow: false, shadow: { mapSize: { width: 512, height: 512 } } };\nconst c = { castShadow: false };\nconst v = { receiveShadow: false };\nsetupShadows(r, l, c, v);\nconsole.log(v.receiveShadow);",
+     "expected": "true\n"
+    }
+   ]
+  },
+  {
+   "id": "transformations",
+   "title": "Transformations",
+   "chapterId": "the-scene",
+   "content": "## Transformations\n\nEvery Three.js object has three transform properties that control its position, orientation, and size in the world.\n\n### Position\n\n`position` is a `Vector3`. Move objects with `set(x, y, z)` or assign individual axes.\n\n```js\nmesh.position.set(2, 1, -3);\nmesh.position.x = 5; // individual axis\n```\n\n### Rotation\n\n`rotation` is an `Euler` (angles in **radians**). Three.js uses a right-hand coordinate system.\n\n```js\nmesh.rotation.y = Math.PI / 4; // 45° around Y axis\nmesh.rotation.set(0, Math.PI, 0); // 180° flip\n```\n\nConvert degrees: `radians = degrees * (Math.PI / 180)`\n\n### Scale\n\n`scale` is a `Vector3`, defaulting to `(1, 1, 1)`. Values < 1 shrink, > 1 grow.\n\n```js\nmesh.scale.set(2, 0.5, 2); // wide and flat\nmesh.scale.x = 3;          // stretch horizontally only\n```\n\n### Chaining\n\nTransformations combine: a mesh at `position (0, 2, 0)` scaled by `(2, 2, 2)` appears large and elevated.\n\n```js\nconst mesh = new THREE.Mesh(\n  new THREE.BoxGeometry(1, 1, 1),\n  new THREE.MeshNormalMaterial()\n);\nmesh.position.set(1, 2, 0);\nmesh.rotation.y = Math.PI / 4;\nmesh.scale.set(1.5, 1.5, 1.5);\n```\n\n### Your Task\n\nImplement `transformMesh(px, py, pz, ry, sx)` that:\n- Creates a `BoxGeometry(1, 1, 1)` with `MeshNormalMaterial`\n- Sets position to `(px, py, pz)`\n- Sets `rotation.y` to `ry`\n- Sets `scale.x` to `sx`\n- Returns the mesh",
+   "starterCode": "function transformMesh(px, py, pz, ry, sx) {\n\tconst mesh = new THREE.Mesh(\n\t\tnew THREE.BoxGeometry(1, 1, 1),\n\t\tnew THREE.MeshNormalMaterial()\n\t);\n\t// Set position, rotation.y, and scale.x\n\treturn mesh;\n}\n\nconst m = transformMesh(3, 1, -2, Math.PI / 4, 2);\nconsole.log(m.position.x);\nconsole.log(m.position.y);\nconsole.log(m.rotation.y.toFixed(4));\nconsole.log(m.scale.x);\n\n// Preview: transformed boxes\ntry {\n\tconst renderer = new THREE.WebGLRenderer({ antialias: true });\n\trenderer.setSize(innerWidth, innerHeight);\n\tdocument.body.appendChild(renderer.domElement);\n\n\tconst scene = new THREE.Scene();\n\tscene.background = new THREE.Color(0x0a0a1a);\n\n\tconst camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 100);\n\tcamera.position.set(0, 4, 10);\n\tcamera.lookAt(0, 0, 0);\n\n\tconst configs = [\n\t\t{ pos: [-4, 0, 0], ry: 0, scale: [1, 1, 1] },\n\t\t{ pos: [0, 0, 0], ry: Math.PI / 4, scale: [1, 2, 1] },\n\t\t{ pos: [4, 0, 0], ry: Math.PI / 2, scale: [2, 1, 2] },\n\t];\n\n\tconfigs.forEach(({ pos, ry, scale }) => {\n\t\tconst mesh = new THREE.Mesh(\n\t\t\tnew THREE.BoxGeometry(1, 1, 1),\n\t\t\tnew THREE.MeshNormalMaterial()\n\t\t);\n\t\tmesh.position.set(...pos);\n\t\tmesh.rotation.y = ry;\n\t\tmesh.scale.set(...scale);\n\t\tscene.add(mesh);\n\t});\n\n\tfunction animate() {\n\t\trequestAnimationFrame(animate);\n\t\tscene.children.filter(c => c.type === \"Mesh\").forEach(m => { m.rotation.x += 0.005; });\n\t\trenderer.render(scene, camera);\n\t}\n\tanimate();\n} catch (e) {}\n",
+   "solution": "function transformMesh(px, py, pz, ry, sx) {\n\tconst mesh = new THREE.Mesh(\n\t\tnew THREE.BoxGeometry(1, 1, 1),\n\t\tnew THREE.MeshNormalMaterial()\n\t);\n\tmesh.position.set(px, py, pz);\n\tmesh.rotation.y = ry;\n\tmesh.scale.x = sx;\n\treturn mesh;\n}\n\nconst m = transformMesh(3, 1, -2, Math.PI / 4, 2);\nconsole.log(m.position.x);\nconsole.log(m.position.y);\nconsole.log(m.rotation.y.toFixed(4));\nconsole.log(m.scale.x);\n\ntry {\n\tconst renderer = new THREE.WebGLRenderer({ antialias: true });\n\trenderer.setSize(innerWidth, innerHeight);\n\tdocument.body.appendChild(renderer.domElement);\n\tconst scene = new THREE.Scene();\n\tscene.background = new THREE.Color(0x0a0a1a);\n\tconst camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 100);\n\tcamera.position.set(0, 4, 10);\n\tcamera.lookAt(0, 0, 0);\n\t[[-4, 0, 0, 0, 1, 1, 1], [0, 0, 0, Math.PI / 4, 1, 2, 1], [4, 0, 0, Math.PI / 2, 2, 1, 2]].forEach(([x, y, z, ry, sx, sy, sz]) => {\n\t\tconst mesh = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshNormalMaterial());\n\t\tmesh.position.set(x, y, z); mesh.rotation.y = ry; mesh.scale.set(sx, sy, sz); scene.add(mesh);\n\t});\n\tfunction animate() { requestAnimationFrame(animate); scene.children.filter(c => c.type === \"Mesh\").forEach(m => { m.rotation.x += 0.005; }); renderer.render(scene, camera); }\n\tanimate();\n} catch (e) {}\n",
+   "tests": [
+    {
+     "name": "position.x is set",
+     "code": "{{FUNC}}\nconst m = transformMesh(3, 1, -2, 0, 1);\nconsole.log(m.position.x);",
+     "expected": "3\n"
+    },
+    {
+     "name": "position.y is set",
+     "code": "{{FUNC}}\nconst m = transformMesh(3, 1, -2, 0, 1);\nconsole.log(m.position.y);",
+     "expected": "1\n"
+    },
+    {
+     "name": "rotation.y is set",
+     "code": "{{FUNC}}\nconst m = transformMesh(0, 0, 0, Math.PI / 4, 1);\nconsole.log(m.rotation.y.toFixed(4));",
+     "expected": "0.7854\n"
+    },
+    {
+     "name": "scale.x is set",
+     "code": "{{FUNC}}\nconst m = transformMesh(0, 0, 0, 0, 2);\nconsole.log(m.scale.x);",
+     "expected": "2\n"
+    }
+   ]
+  },
+  {
+   "id": "animation",
+   "title": "Animation Loop",
+   "chapterId": "animation-and-interaction",
+   "content": "## Animation Loop\n\nThree.js scenes are static until you animate them. The browser provides `requestAnimationFrame` which calls your function ~60 times per second, synchronized with the display refresh rate.\n\n### Basic Loop\n\n```js\nfunction animate() {\n  requestAnimationFrame(animate); // schedule next frame\n  mesh.rotation.y += 0.01;       // update state\n  renderer.render(scene, camera); // draw\n}\nanimate(); // kick it off\n```\n\nEach call to `requestAnimationFrame` schedules exactly one future call — the loop is self-sustaining.\n\n### Delta Time\n\nRunning at exactly 60 fps isn't guaranteed. For frame-rate-independent animation, use a `Clock`:\n\n```js\nconst clock = new THREE.Clock();\n\nfunction animate() {\n  requestAnimationFrame(animate);\n  const delta = clock.getDelta(); // seconds since last frame\n  mesh.rotation.y += delta * 1.5; // 1.5 radians/sec\n  renderer.render(scene, camera);\n}\n```\n\n### Animating Properties\n\nAny numeric property can be animated: rotation, position, scale, material color/opacity.\n\n```js\n// Oscillate position with a sine wave\nmesh.position.y = Math.sin(clock.getElapsedTime()) * 2;\n\n// Pulse scale\nconst s = 1 + Math.sin(clock.getElapsedTime() * 2) * 0.3;\nmesh.scale.set(s, s, s);\n```\n\n### Your Task\n\nImplement `buildAnimator(mesh)` that takes a mesh and returns an object `{ step }` where:\n- `step(delta)` increments `mesh.rotation.y` by `delta * 2` and `mesh.rotation.x` by `delta * 1`\n- Returns the mesh (unchanged)",
+   "starterCode": "function buildAnimator(mesh) {\n\treturn {\n\t\tstep(delta) {\n\t\t\t// Increment mesh.rotation.y by delta * 2\n\t\t\t// Increment mesh.rotation.x by delta * 1\n\t\t}\n\t};\n}\n\nconst mesh = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshNormalMaterial());\nconst animator = buildAnimator(mesh);\nanimator.step(0.5);\nconsole.log(mesh.rotation.y.toFixed(4));\nconsole.log(mesh.rotation.x.toFixed(4));\n\n// Preview: animated spinning cube with delta time\ntry {\n\tconst renderer = new THREE.WebGLRenderer({ antialias: true });\n\trenderer.setSize(innerWidth, innerHeight);\n\tdocument.body.appendChild(renderer.domElement);\n\n\tconst scene = new THREE.Scene();\n\tscene.background = new THREE.Color(0x050510);\n\n\tconst camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 100);\n\tcamera.position.set(0, 2, 6);\n\tcamera.lookAt(0, 0, 0);\n\n\tscene.add(new THREE.AmbientLight(0xffffff, 0.4));\n\tconst dir = new THREE.DirectionalLight(0xffffff, 2);\n\tdir.position.set(5, 5, 5);\n\tscene.add(dir);\n\n\tconst clock = new THREE.Clock();\n\tconst geo = new THREE.BoxGeometry(1.5, 1.5, 1.5);\n\tconst mat = new THREE.MeshStandardMaterial({ color: 0x4488ff, roughness: 0.3, metalness: 0.6 });\n\tconst cube = new THREE.Mesh(geo, mat);\n\tscene.add(cube);\n\n\tfunction animate() {\n\t\trequestAnimationFrame(animate);\n\t\tconst delta = clock.getDelta();\n\t\tconst elapsed = clock.getElapsedTime();\n\t\tcube.rotation.y += delta * 1.5;\n\t\tcube.rotation.x += delta * 0.5;\n\t\tcube.position.y = Math.sin(elapsed * 2) * 0.5;\n\t\trenderer.render(scene, camera);\n\t}\n\tanimate();\n} catch (e) {}\n",
+   "solution": "function buildAnimator(mesh) {\n\treturn {\n\t\tstep(delta) {\n\t\t\tmesh.rotation.y += delta * 2;\n\t\t\tmesh.rotation.x += delta * 1;\n\t\t}\n\t};\n}\n\nconst mesh = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshNormalMaterial());\nconst animator = buildAnimator(mesh);\nanimator.step(0.5);\nconsole.log(mesh.rotation.y.toFixed(4));\nconsole.log(mesh.rotation.x.toFixed(4));\n\ntry {\n\tconst renderer = new THREE.WebGLRenderer({ antialias: true });\n\trenderer.setSize(innerWidth, innerHeight);\n\tdocument.body.appendChild(renderer.domElement);\n\tconst scene = new THREE.Scene();\n\tscene.background = new THREE.Color(0x050510);\n\tconst camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 100);\n\tcamera.position.set(0, 2, 6);\n\tcamera.lookAt(0, 0, 0);\n\tscene.add(new THREE.AmbientLight(0xffffff, 0.4));\n\tconst dir = new THREE.DirectionalLight(0xffffff, 2);\n\tdir.position.set(5, 5, 5);\n\tscene.add(dir);\n\tconst clock = new THREE.Clock();\n\tconst cube = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.5, 1.5), new THREE.MeshStandardMaterial({ color: 0x4488ff, roughness: 0.3, metalness: 0.6 }));\n\tscene.add(cube);\n\tfunction animate() { requestAnimationFrame(animate); const delta = clock.getDelta(); const elapsed = clock.getElapsedTime(); cube.rotation.y += delta * 1.5; cube.rotation.x += delta * 0.5; cube.position.y = Math.sin(elapsed * 2) * 0.5; renderer.render(scene, camera); }\n\tanimate();\n} catch (e) {}\n",
+   "tests": [
+    {
+     "name": "rotation.y incremented by delta*2",
+     "code": "{{FUNC}}\nconst mesh = new THREE.Mesh(new THREE.BoxGeometry(1,1,1), new THREE.MeshNormalMaterial());\nconst a = buildAnimator(mesh);\na.step(0.5);\nconsole.log(mesh.rotation.y.toFixed(4));",
+     "expected": "1.0000\n"
+    },
+    {
+     "name": "rotation.x incremented by delta*1",
+     "code": "{{FUNC}}\nconst mesh = new THREE.Mesh(new THREE.BoxGeometry(1,1,1), new THREE.MeshNormalMaterial());\nconst a = buildAnimator(mesh);\na.step(0.5);\nconsole.log(mesh.rotation.x.toFixed(4));",
+     "expected": "0.5000\n"
+    },
+    {
+     "name": "multiple steps accumulate",
+     "code": "{{FUNC}}\nconst mesh = new THREE.Mesh(new THREE.BoxGeometry(1,1,1), new THREE.MeshNormalMaterial());\nconst a = buildAnimator(mesh);\na.step(0.1);\na.step(0.1);\na.step(0.1);\nconsole.log(mesh.rotation.y.toFixed(4));",
+     "expected": "0.6000\n"
+    },
+    {
+     "name": "step with delta=1",
+     "code": "{{FUNC}}\nconst mesh = new THREE.Mesh(new THREE.BoxGeometry(1,1,1), new THREE.MeshNormalMaterial());\nconst a = buildAnimator(mesh);\na.step(1);\nconsole.log(mesh.rotation.y.toFixed(4));\nconsole.log(mesh.rotation.x.toFixed(4));",
+     "expected": "2.0000\n1.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "groups",
+   "title": "Groups & Hierarchy",
+   "chapterId": "animation-and-interaction",
+   "content": "## Groups & Hierarchy\n\nThree.js lets you nest objects in a **scene graph** — a tree where parent transforms propagate to children.\n\n### Group\n\n`THREE.Group` is an invisible container. Children inherit their parent's position, rotation, and scale.\n\n```js\nconst group = new THREE.Group();\ngroup.add(meshA);\ngroup.add(meshB);\nscene.add(group);\n\n// Rotating the group rotates all children together\ngroup.rotation.y += 0.01;\n```\n\n### Scene Graph Rules\n\n- Child transforms are **relative** to the parent\n- A child at position `(1, 0, 0)` inside a group at `(3, 0, 0)` is at world position `(4, 0, 0)`\n- Scaling a parent scales all children\n\n```js\nconst arm = new THREE.Group();\narm.position.set(2, 0, 0); // offset from parent\n\nconst hand = new THREE.Mesh(geo, mat);\nhand.position.set(1, 0, 0); // offset from arm\narm.add(hand);\n```\n\n### add vs scene.add\n\nAny `Object3D` (including `Mesh`, `Group`, `Light`) can be a parent:\n\n```js\nparent.add(child); // child becomes relative to parent\nscene.add(parent); // top-level in scene\n```\n\n### Your Task\n\nImplement `buildSolarSystem()` that returns a `Group` containing:\n- A center sphere (the \"sun\") of radius `1` with `MeshNormalMaterial` at position `(0, 0, 0)`\n- An orbit `Group` with a smaller sphere of radius `0.4` at position `(3, 0, 0)` (the \"planet\")\n\nReturn `{ sun, orbitGroup, planet }`.",
+   "starterCode": "function buildSolarSystem() {\n\tconst sunGeo = new THREE.SphereGeometry(1, 32, 32);\n\tconst sun = new THREE.Mesh(sunGeo, new THREE.MeshNormalMaterial());\n\n\tconst orbitGroup = new THREE.Group();\n\n\tconst planetGeo = new THREE.SphereGeometry(0.4, 32, 32);\n\tconst planet = new THREE.Mesh(planetGeo, new THREE.MeshNormalMaterial());\n\t// Position the planet at (3, 0, 0) within the orbit group\n\t// Add the planet to the orbit group\n\n\treturn { sun, orbitGroup, planet };\n}\n\nconst { sun, orbitGroup, planet } = buildSolarSystem();\nconsole.log(sun.geometry.parameters.radius);\nconsole.log(planet.geometry.parameters.radius);\nconsole.log(planet.position.x);\n\n// Preview: orbiting planet\ntry {\n\tconst renderer = new THREE.WebGLRenderer({ antialias: true });\n\trenderer.setSize(innerWidth, innerHeight);\n\tdocument.body.appendChild(renderer.domElement);\n\n\tconst scene = new THREE.Scene();\n\tscene.background = new THREE.Color(0x000008);\n\n\tconst camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 100);\n\tcamera.position.set(0, 5, 10);\n\tcamera.lookAt(0, 0, 0);\n\n\tconst { sun: s, orbitGroup: og, planet: p } = buildSolarSystem();\n\tscene.add(s);\n\tscene.add(og);\n\n\tconst clock = new THREE.Clock();\n\tfunction animate() {\n\t\trequestAnimationFrame(animate);\n\t\tog.rotation.y = clock.getElapsedTime() * 0.8;\n\t\ts.rotation.y += 0.005;\n\t\trenderer.render(scene, camera);\n\t}\n\tanimate();\n} catch (e) {}\n",
+   "solution": "function buildSolarSystem() {\n\tconst sunGeo = new THREE.SphereGeometry(1, 32, 32);\n\tconst sun = new THREE.Mesh(sunGeo, new THREE.MeshNormalMaterial());\n\n\tconst orbitGroup = new THREE.Group();\n\n\tconst planetGeo = new THREE.SphereGeometry(0.4, 32, 32);\n\tconst planet = new THREE.Mesh(planetGeo, new THREE.MeshNormalMaterial());\n\tplanet.position.set(3, 0, 0);\n\torbitGroup.add(planet);\n\n\treturn { sun, orbitGroup, planet };\n}\n\nconst { sun, orbitGroup, planet } = buildSolarSystem();\nconsole.log(sun.geometry.parameters.radius);\nconsole.log(planet.geometry.parameters.radius);\nconsole.log(planet.position.x);\n\ntry {\n\tconst renderer = new THREE.WebGLRenderer({ antialias: true });\n\trenderer.setSize(innerWidth, innerHeight);\n\tdocument.body.appendChild(renderer.domElement);\n\tconst scene = new THREE.Scene();\n\tscene.background = new THREE.Color(0x000008);\n\tconst camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 100);\n\tcamera.position.set(0, 5, 10);\n\tcamera.lookAt(0, 0, 0);\n\tconst { sun: s, orbitGroup: og } = buildSolarSystem();\n\tscene.add(s); scene.add(og);\n\tconst clock = new THREE.Clock();\n\tfunction animate() { requestAnimationFrame(animate); og.rotation.y = clock.getElapsedTime() * 0.8; s.rotation.y += 0.005; renderer.render(scene, camera); }\n\tanimate();\n} catch (e) {}\n",
+   "tests": [
+    {
+     "name": "sun radius is 1",
+     "code": "{{FUNC}}\nconst { sun } = buildSolarSystem();\nconsole.log(sun.geometry.parameters.radius);",
+     "expected": "1\n"
+    },
+    {
+     "name": "planet radius is 0.4",
+     "code": "{{FUNC}}\nconst { planet } = buildSolarSystem();\nconsole.log(planet.geometry.parameters.radius);",
+     "expected": "0.4\n"
+    },
+    {
+     "name": "planet position.x is 3",
+     "code": "{{FUNC}}\nconst { planet } = buildSolarSystem();\nconsole.log(planet.position.x);",
+     "expected": "3\n"
+    },
+    {
+     "name": "orbitGroup contains planet",
+     "code": "{{FUNC}}\nconst { orbitGroup, planet } = buildSolarSystem();\nconsole.log(orbitGroup.children.includes(planet));",
+     "expected": "true\n"
+    }
+   ]
+  },
+  {
+   "id": "camera",
+   "title": "Camera & Viewport",
+   "chapterId": "animation-and-interaction",
+   "content": "## Camera & Viewport\n\nThree.js has several camera types. `PerspectiveCamera` is the most common — it mimics how human eyes perceive depth.\n\n### PerspectiveCamera Parameters\n\n```js\nnew THREE.PerspectiveCamera(fov, aspect, near, far)\n```\n\n| Parameter | Description | Typical Value |\n|-----------|-------------|---------------|\n| `fov` | Vertical field of view in degrees | 45–90 |\n| `aspect` | Width / Height ratio | `innerWidth / innerHeight` |\n| `near` | Near clipping plane | `0.1` |\n| `far` | Far clipping plane | `1000` |\n\nObjects outside `[near, far]` range are not rendered.\n\n### lookAt\n\nPoint the camera at any position in the world:\n\n```js\ncamera.position.set(5, 3, 10);\ncamera.lookAt(0, 0, 0); // look at origin\ncamera.lookAt(target.position); // look at an object\n```\n\n### Updating on Resize\n\nWhen the window resizes, update the camera and renderer:\n\n```js\nwindow.addEventListener('resize', () => {\n  camera.aspect = innerWidth / innerHeight;\n  camera.updateProjectionMatrix();\n  renderer.setSize(innerWidth, innerHeight);\n});\n```\n\n`updateProjectionMatrix()` is required after changing `fov`, `aspect`, `near`, or `far`.\n\n### OrthographicCamera\n\nFor 2D or isometric views:\n\n```js\nnew THREE.OrthographicCamera(left, right, top, bottom, near, far)\n```\n\n### Your Task\n\nImplement `createCamera(fov, aspect, near, far, px, py, pz)` that:\n- Creates a `PerspectiveCamera` with the given parameters\n- Sets position to `(px, py, pz)`\n- Calls `lookAt(0, 0, 0)`\n- Returns the camera",
+   "starterCode": "function createCamera(fov, aspect, near, far, px, py, pz) {\n\t// Create PerspectiveCamera, set position, lookAt origin\n}\n\nconst cam = createCamera(75, 16/9, 0.1, 1000, 5, 3, 8);\nconsole.log(cam.fov);\nconsole.log(cam.near);\nconsole.log(cam.far);\nconsole.log(cam.position.x);\n\n// Preview: multiple camera angles switching\ntry {\n\tconst renderer = new THREE.WebGLRenderer({ antialias: true });\n\trenderer.setSize(innerWidth, innerHeight);\n\tdocument.body.appendChild(renderer.domElement);\n\n\tconst scene = new THREE.Scene();\n\tscene.background = new THREE.Color(0x0a0a1a);\n\n\tconst cameras = [\n\t\tcreateCamera(75, innerWidth / innerHeight, 0.1, 1000, 0, 0, 8),\n\t\tcreateCamera(45, innerWidth / innerHeight, 0.1, 1000, 8, 4, 0),\n\t\tcreateCamera(110, innerWidth / innerHeight, 0.1, 1000, 0, 8, 0),\n\t];\n\tlet camIndex = 0;\n\n\tscene.add(new THREE.AmbientLight(0xffffff, 0.3));\n\tconst dir = new THREE.DirectionalLight(0xffeedd, 2);\n\tdir.position.set(5, 8, 5);\n\tscene.add(dir);\n\n\tconst geo = new THREE.BoxGeometry(1.5, 1.5, 1.5);\n\t[-3, 0, 3].forEach((x, i) => {\n\t\tconst mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: [0xff4400, 0x4488ff, 0x44ff88][i], roughness: 0.3, metalness: 0.5 }));\n\t\tmesh.position.x = x;\n\t\tscene.add(mesh);\n\t});\n\n\tsetInterval(() => { camIndex = (camIndex + 1) % cameras.length; }, 2000);\n\n\tconst clock = new THREE.Clock();\n\tfunction animate() {\n\t\trequestAnimationFrame(animate);\n\t\tscene.children.filter(c => c.type === \"Mesh\").forEach(m => { m.rotation.y += 0.01; });\n\t\trenderer.render(scene, cameras[camIndex]);\n\t}\n\tanimate();\n} catch (e) {}\n",
+   "solution": "function createCamera(fov, aspect, near, far, px, py, pz) {\n\tconst cam = new THREE.PerspectiveCamera(fov, aspect, near, far);\n\tcam.position.set(px, py, pz);\n\tcam.lookAt(0, 0, 0);\n\treturn cam;\n}\n\nconst cam = createCamera(75, 16/9, 0.1, 1000, 5, 3, 8);\nconsole.log(cam.fov);\nconsole.log(cam.near);\nconsole.log(cam.far);\nconsole.log(cam.position.x);\n\ntry {\n\tconst renderer = new THREE.WebGLRenderer({ antialias: true });\n\trenderer.setSize(innerWidth, innerHeight);\n\tdocument.body.appendChild(renderer.domElement);\n\tconst scene = new THREE.Scene();\n\tscene.background = new THREE.Color(0x0a0a1a);\n\tconst cameras = [\n\t\tcreateCamera(75, innerWidth / innerHeight, 0.1, 1000, 0, 0, 8),\n\t\tcreateCamera(45, innerWidth / innerHeight, 0.1, 1000, 8, 4, 0),\n\t\tcreateCamera(110, innerWidth / innerHeight, 0.1, 1000, 0, 8, 0),\n\t];\n\tlet camIndex = 0;\n\tscene.add(new THREE.AmbientLight(0xffffff, 0.3));\n\tconst dir = new THREE.DirectionalLight(0xffeedd, 2);\n\tdir.position.set(5, 8, 5);\n\tscene.add(dir);\n\tconst geo = new THREE.BoxGeometry(1.5, 1.5, 1.5);\n\t[-3, 0, 3].forEach((x, i) => { const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: [0xff4400, 0x4488ff, 0x44ff88][i], roughness: 0.3, metalness: 0.5 })); mesh.position.x = x; scene.add(mesh); });\n\tsetInterval(() => { camIndex = (camIndex + 1) % cameras.length; }, 2000);\n\tfunction animate() { requestAnimationFrame(animate); scene.children.filter(c => c.type === \"Mesh\").forEach(m => { m.rotation.y += 0.01; }); renderer.render(scene, cameras[camIndex]); }\n\tanimate();\n} catch (e) {}\n",
+   "tests": [
+    {
+     "name": "fov is set",
+     "code": "{{FUNC}}\nconst c = createCamera(75, 1, 0.1, 1000, 0, 0, 5);\nconsole.log(c.fov);",
+     "expected": "75\n"
+    },
+    {
+     "name": "near and far are set",
+     "code": "{{FUNC}}\nconst c = createCamera(60, 1, 0.5, 500, 0, 0, 5);\nconsole.log(c.near);\nconsole.log(c.far);",
+     "expected": "0.5\n500\n"
+    },
+    {
+     "name": "position is set",
+     "code": "{{FUNC}}\nconst c = createCamera(75, 1, 0.1, 1000, 5, 3, 8);\nconsole.log(c.position.x);\nconsole.log(c.position.y);",
+     "expected": "5\n3\n"
+    },
+    {
+     "name": "type is PerspectiveCamera",
+     "code": "{{FUNC}}\nconst c = createCamera(75, 1, 0.1, 1000, 0, 0, 5);\nconsole.log(c.type);",
+     "expected": "PerspectiveCamera\n"
+    }
+   ]
+  },
+  {
+   "id": "fog",
+   "title": "Fog",
+   "chapterId": "animation-and-interaction",
+   "content": "## Fog\n\nFog makes distant objects fade into the background, creating a sense of atmosphere and depth. Set it directly on the scene.\n\n### Fog (Linear)\n\n`THREE.Fog` fades linearly from `near` to `far` distance:\n\n```js\nscene.fog = new THREE.Fog(0xccccff, 10, 50);\n// color, near (start), far (full opacity)\n```\n\nObjects closer than `near` are unaffected; beyond `far` they are completely the fog color.\n\n### FogExp2 (Exponential)\n\n`THREE.FogExp2` uses an exponential curve for more realistic-looking haze:\n\n```js\nscene.fog = new THREE.FogExp2(0x8899aa, 0.05);\n// color, density (higher = thicker)\n```\n\n### Matching Background\n\nFor a seamless look, match the scene background to the fog color:\n\n```js\nconst fogColor = 0x334455;\nscene.background = new THREE.Color(fogColor);\nscene.fog = new THREE.Fog(fogColor, 10, 60);\n```\n\n### Fog Properties\n\n```js\nconst fog = new THREE.Fog(0xffffff, 5, 30);\nconsole.log(fog.color.getHexString()); // \"ffffff\"\nconsole.log(fog.near);  // 5\nconsole.log(fog.far);   // 30\n\nconst fog2 = new THREE.FogExp2(0xaabbcc, 0.02);\nconsole.log(fog2.density); // 0.02\n```\n\n### Your Task\n\nImplement `createFog(colorHex, near, far)` that returns a `THREE.Fog` with the given parameters.",
+   "starterCode": "function createFog(colorHex, near, far) {\n\t// Return a new THREE.Fog with the given color, near, and far\n}\n\nconst fog = createFog(0x334455, 5, 40);\nconsole.log(fog.color.getHexString());\nconsole.log(fog.near);\nconsole.log(fog.far);\n\n// Preview: foggy forest of boxes\ntry {\n\tconst renderer = new THREE.WebGLRenderer({ antialias: true });\n\trenderer.setSize(innerWidth, innerHeight);\n\tdocument.body.appendChild(renderer.domElement);\n\n\tconst fogColor = 0x334455;\n\tconst scene = new THREE.Scene();\n\tscene.background = new THREE.Color(fogColor);\n\tscene.fog = createFog(fogColor, 5, 40);\n\n\tconst camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 200);\n\tcamera.position.set(0, 2, 0);\n\n\tscene.add(new THREE.AmbientLight(0xffffff, 0.6));\n\tconst dir = new THREE.DirectionalLight(0xffffff, 1);\n\tdir.position.set(1, 2, 1);\n\tscene.add(dir);\n\n\t// Ground\n\tconst ground = new THREE.Mesh(\n\t\tnew THREE.PlaneGeometry(200, 200),\n\t\tnew THREE.MeshStandardMaterial({ color: 0x223322 })\n\t);\n\tground.rotation.x = -Math.PI / 2;\n\tscene.add(ground);\n\n\t// Trees (boxes)\n\tconst treeMat = new THREE.MeshStandardMaterial({ color: 0x226622 });\n\tfor (let i = 0; i < 80; i++) {\n\t\tconst h = 1 + Math.random() * 3;\n\t\tconst tree = new THREE.Mesh(new THREE.BoxGeometry(0.5, h, 0.5), treeMat);\n\t\ttree.position.set((Math.random() - 0.5) * 60, h / 2, -Math.random() * 50 - 2);\n\t\tscene.add(tree);\n\t}\n\n\tconst clock = new THREE.Clock();\n\tfunction animate() {\n\t\trequestAnimationFrame(animate);\n\t\tcamera.position.z -= clock.getDelta() * 3;\n\t\tif (camera.position.z < -48) camera.position.z = 0;\n\t\trenderer.render(scene, camera);\n\t}\n\tanimate();\n} catch (e) {}\n",
+   "solution": "function createFog(colorHex, near, far) {\n\treturn new THREE.Fog(colorHex, near, far);\n}\n\nconst fog = createFog(0x334455, 5, 40);\nconsole.log(fog.color.getHexString());\nconsole.log(fog.near);\nconsole.log(fog.far);\n\ntry {\n\tconst renderer = new THREE.WebGLRenderer({ antialias: true });\n\trenderer.setSize(innerWidth, innerHeight);\n\tdocument.body.appendChild(renderer.domElement);\n\tconst fogColor = 0x334455;\n\tconst scene = new THREE.Scene();\n\tscene.background = new THREE.Color(fogColor);\n\tscene.fog = createFog(fogColor, 5, 40);\n\tconst camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 200);\n\tcamera.position.set(0, 2, 0);\n\tscene.add(new THREE.AmbientLight(0xffffff, 0.6));\n\tconst dir = new THREE.DirectionalLight(0xffffff, 1);\n\tdir.position.set(1, 2, 1);\n\tscene.add(dir);\n\tconst ground = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ color: 0x223322 }));\n\tground.rotation.x = -Math.PI / 2;\n\tscene.add(ground);\n\tconst treeMat = new THREE.MeshStandardMaterial({ color: 0x226622 });\n\tfor (let i = 0; i < 80; i++) { const h = 1 + Math.random() * 3; const tree = new THREE.Mesh(new THREE.BoxGeometry(0.5, h, 0.5), treeMat); tree.position.set((Math.random() - 0.5) * 60, h / 2, -Math.random() * 50 - 2); scene.add(tree); }\n\tconst clock = new THREE.Clock();\n\tfunction animate() { requestAnimationFrame(animate); camera.position.z -= clock.getDelta() * 3; if (camera.position.z < -48) camera.position.z = 0; renderer.render(scene, camera); }\n\tanimate();\n} catch (e) {}\n",
+   "tests": [
+    {
+     "name": "fog color matches input",
+     "code": "{{FUNC}}\nconst f = createFog(0x334455, 5, 40);\nconsole.log(f.color.getHexString());",
+     "expected": "334455\n"
+    },
+    {
+     "name": "fog near is set",
+     "code": "{{FUNC}}\nconst f = createFog(0xffffff, 10, 50);\nconsole.log(f.near);",
+     "expected": "10\n"
+    },
+    {
+     "name": "fog far is set",
+     "code": "{{FUNC}}\nconst f = createFog(0xffffff, 10, 50);\nconsole.log(f.far);",
+     "expected": "50\n"
+    },
+    {
+     "name": "returns a Fog instance",
+     "code": "{{FUNC}}\nconst f = createFog(0xffffff, 1, 100);\nconsole.log(f.isFog);",
+     "expected": "true\n"
+    }
+   ]
+  },
+  {
+   "id": "raycasting",
+   "title": "Raycasting",
+   "chapterId": "animation-and-interaction",
+   "content": "## Raycasting\n\nRaycasting lets you detect which 3D objects the mouse is hovering over or clicking on. A ray is cast from the camera through the mouse position into the scene.\n\n### Setting Up\n\n```js\nconst raycaster = new THREE.Raycaster();\nconst pointer = new THREE.Vector2();\n\nwindow.addEventListener('mousemove', (e) => {\n  // Normalize to [-1, +1] range\n  pointer.x =  (e.clientX / innerWidth)  * 2 - 1;\n  pointer.y = -(e.clientY / innerHeight) * 2 + 1; // Y is flipped\n});\n```\n\n### Casting the Ray\n\nIn the render loop, update the raycaster and check for intersections:\n\n```js\nraycaster.setFromCamera(pointer, camera);\nconst intersects = raycaster.intersectObjects(scene.children);\n\nif (intersects.length > 0) {\n  const hit = intersects[0]; // closest object\n  hit.object.material.color.set(0xff0000); // highlight\n}\n```\n\n### Intersection Data\n\nEach intersection contains:\n- `object` — the intersected mesh\n- `distance` — distance from camera\n- `point` — world-space hit point (`Vector3`)\n- `face` — the hit face\n\n### Recursive\n\nPass `true` as second arg to check inside groups:\n\n```js\nraycaster.intersectObjects(scene.children, true);\n```\n\n### Your Task\n\nImplement `normalizePointer(clientX, clientY, width, height)` that returns a `THREE.Vector2` with properly normalized coordinates for raycasting.",
+   "starterCode": "function normalizePointer(clientX, clientY, width, height) {\n\t// Return a THREE.Vector2 with:\n\t// x = (clientX / width) * 2 - 1\n\t// y = -(clientY / height) * 2 + 1\n}\n\nconst p = normalizePointer(400, 300, 800, 600);\nconsole.log(p.x.toFixed(4));\nconsole.log(p.y.toFixed(4));\n\nconst corner = normalizePointer(0, 0, 800, 600);\nconsole.log(corner.x.toFixed(4));\nconsole.log(corner.y.toFixed(4));\n\n// Preview: clickable colored boxes\ntry {\n\tconst renderer = new THREE.WebGLRenderer({ antialias: true });\n\trenderer.setSize(innerWidth, innerHeight);\n\tdocument.body.appendChild(renderer.domElement);\n\n\tconst scene = new THREE.Scene();\n\tscene.background = new THREE.Color(0x0a0a1a);\n\n\tconst camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 100);\n\tcamera.position.set(0, 0, 8);\n\n\tscene.add(new THREE.AmbientLight(0xffffff, 0.4));\n\tconst dir = new THREE.DirectionalLight(0xffffff, 2);\n\tdir.position.set(5, 5, 5);\n\tscene.add(dir);\n\n\tconst meshes = [];\n\tconst colors = [0xff4400, 0x4488ff, 0x44ff88, 0xffaa00, 0xff44aa];\n\t[-4, -2, 0, 2, 4].forEach((x, i) => {\n\t\tconst mesh = new THREE.Mesh(\n\t\t\tnew THREE.BoxGeometry(1.2, 1.2, 1.2),\n\t\t\tnew THREE.MeshStandardMaterial({ color: colors[i] })\n\t\t);\n\t\tmesh.position.x = x;\n\t\tmesh.userData.baseColor = colors[i];\n\t\tscene.add(mesh);\n\t\tmeshes.push(mesh);\n\t});\n\n\tconst raycaster = new THREE.Raycaster();\n\tconst pointer = new THREE.Vector2();\n\n\twindow.addEventListener('mousemove', (e) => {\n\t\tconst p = normalizePointer(e.clientX, e.clientY, innerWidth, innerHeight);\n\t\tpointer.copy(p);\n\t\traycaster.setFromCamera(pointer, camera);\n\t\tconst hits = raycaster.intersectObjects(meshes);\n\t\tmeshes.forEach(m => m.material.color.set(m.userData.baseColor));\n\t\tif (hits.length > 0) hits[0].object.material.color.set(0xffffff);\n\t});\n\n\tfunction animate() {\n\t\trequestAnimationFrame(animate);\n\t\tmeshes.forEach(m => { m.rotation.y += 0.01; });\n\t\trenderer.render(scene, camera);\n\t}\n\tanimate();\n} catch (e) {}\n",
+   "solution": "function normalizePointer(clientX, clientY, width, height) {\n\treturn new THREE.Vector2(\n\t\t(clientX / width) * 2 - 1,\n\t\t-(clientY / height) * 2 + 1\n\t);\n}\n\nconst p = normalizePointer(400, 300, 800, 600);\nconsole.log(p.x.toFixed(4));\nconsole.log(p.y.toFixed(4));\n\nconst corner = normalizePointer(0, 0, 800, 600);\nconsole.log(corner.x.toFixed(4));\nconsole.log(corner.y.toFixed(4));\n\ntry {\n\tconst renderer = new THREE.WebGLRenderer({ antialias: true });\n\trenderer.setSize(innerWidth, innerHeight);\n\tdocument.body.appendChild(renderer.domElement);\n\tconst scene = new THREE.Scene();\n\tscene.background = new THREE.Color(0x0a0a1a);\n\tconst camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 100);\n\tcamera.position.set(0, 0, 8);\n\tscene.add(new THREE.AmbientLight(0xffffff, 0.4));\n\tconst dir = new THREE.DirectionalLight(0xffffff, 2);\n\tdir.position.set(5, 5, 5);\n\tscene.add(dir);\n\tconst meshes = [];\n\tconst colors = [0xff4400, 0x4488ff, 0x44ff88, 0xffaa00, 0xff44aa];\n\t[-4, -2, 0, 2, 4].forEach((x, i) => {\n\t\tconst mesh = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.2, 1.2), new THREE.MeshStandardMaterial({ color: colors[i] }));\n\t\tmesh.position.x = x; mesh.userData.baseColor = colors[i];\n\t\tscene.add(mesh); meshes.push(mesh);\n\t});\n\tconst raycaster = new THREE.Raycaster();\n\tconst pointer = new THREE.Vector2();\n\twindow.addEventListener('mousemove', (e) => {\n\t\tconst p = normalizePointer(e.clientX, e.clientY, innerWidth, innerHeight);\n\t\tpointer.copy(p);\n\t\traycaster.setFromCamera(pointer, camera);\n\t\tconst hits = raycaster.intersectObjects(meshes);\n\t\tmeshes.forEach(m => m.material.color.set(m.userData.baseColor));\n\t\tif (hits.length > 0) hits[0].object.material.color.set(0xffffff);\n\t});\n\tfunction animate() { requestAnimationFrame(animate); meshes.forEach(m => { m.rotation.y += 0.01; }); renderer.render(scene, camera); }\n\tanimate();\n} catch (e) {}\n",
+   "tests": [
+    {
+     "name": "center of screen maps to (0, 0)",
+     "code": "{{FUNC}}\nconst p = normalizePointer(400, 300, 800, 600);\nconsole.log(p.x.toFixed(4));\nconsole.log(p.y.toFixed(4));",
+     "expected": "0.0000\n0.0000\n"
+    },
+    {
+     "name": "top-left maps to (-1, 1)",
+     "code": "{{FUNC}}\nconst p = normalizePointer(0, 0, 800, 600);\nconsole.log(p.x.toFixed(4));\nconsole.log(p.y.toFixed(4));",
+     "expected": "-1.0000\n1.0000\n"
+    },
+    {
+     "name": "bottom-right maps to (1, -1)",
+     "code": "{{FUNC}}\nconst p = normalizePointer(800, 600, 800, 600);\nconsole.log(p.x.toFixed(4));\nconsole.log(p.y.toFixed(4));",
+     "expected": "1.0000\n-1.0000\n"
+    },
+    {
+     "name": "returns a Vector2",
+     "code": "{{FUNC}}\nconst p = normalizePointer(400, 300, 800, 600);\nconsole.log(p.isVector2);",
+     "expected": "true\n"
+    }
+   ]
+  },
+  {
+   "id": "particles",
+   "title": "Particles",
+   "chapterId": "advanced",
+   "content": "## Particles\n\nThree.js can render thousands of points efficiently using `Points` with a `BufferGeometry`.\n\n### BufferGeometry + Float32Array\n\nParticle positions are stored in a typed array and uploaded to the GPU:\n\n```js\nconst count = 1000;\nconst positions = new Float32Array(count * 3); // x,y,z per particle\n\nfor (let i = 0; i < count; i++) {\n  positions[i * 3]     = (Math.random() - 0.5) * 20; // x\n  positions[i * 3 + 1] = (Math.random() - 0.5) * 20; // y\n  positions[i * 3 + 2] = (Math.random() - 0.5) * 20; // z\n}\n\nconst geo = new THREE.BufferGeometry();\ngeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));\n```\n\n### PointsMaterial\n\n```js\nconst mat = new THREE.PointsMaterial({\n  color: 0x88ccff,\n  size: 0.1,\n  sizeAttenuation: true, // size scales with distance\n});\n```\n\n### Creating the Points Object\n\n```js\nconst particles = new THREE.Points(geo, mat);\nscene.add(particles);\n```\n\n### Animating Particles\n\nYou can update positions each frame by modifying the array and flagging it dirty:\n\n```js\ngeo.attributes.position.needsUpdate = true;\n```\n\n### Your Task\n\nImplement `createParticleSystem(count, spread, size, color)` that:\n- Creates a `BufferGeometry` with `count` particles, each randomly positioned in a cube of side `spread` centered at origin\n- Uses `PointsMaterial` with the given `size` and `color`\n- Returns the `Points` object",
+   "starterCode": "function createParticleSystem(count, spread, size, color) {\n\tconst positions = new Float32Array(count * 3);\n\tfor (let i = 0; i < count; i++) {\n\t\t// Set positions[i*3], positions[i*3+1], positions[i*3+2]\n\t\t// to random values in range [-spread/2, spread/2]\n\t}\n\tconst geo = new THREE.BufferGeometry();\n\t// setAttribute 'position' with a BufferAttribute\n\tconst mat = new THREE.PointsMaterial({ size, color });\n\treturn new THREE.Points(geo, mat);\n}\n\nconst ps = createParticleSystem(500, 10, 0.1, 0x88ccff);\nconsole.log(ps.type);\nconsole.log(ps.geometry.attributes.position.count);\nconsole.log(ps.material.size);\n\n// Preview: animated star field\ntry {\n\tconst renderer = new THREE.WebGLRenderer({ antialias: true });\n\trenderer.setSize(innerWidth, innerHeight);\n\tdocument.body.appendChild(renderer.domElement);\n\n\tconst scene = new THREE.Scene();\n\tscene.background = new THREE.Color(0x000005);\n\n\tconst camera = new THREE.PerspectiveCamera(75, innerWidth / innerHeight, 0.1, 100);\n\tcamera.position.set(0, 0, 5);\n\n\tconst stars = createParticleSystem(5000, 80, 0.08, 0xffffff);\n\tscene.add(stars);\n\n\tconst nebula = createParticleSystem(2000, 30, 0.12, 0x4466ff);\n\tnebula.position.set(0, 0, -20);\n\tscene.add(nebula);\n\n\tfunction animate() {\n\t\trequestAnimationFrame(animate);\n\t\tstars.rotation.y += 0.0002;\n\t\tstars.rotation.x += 0.0001;\n\t\trenderer.render(scene, camera);\n\t}\n\tanimate();\n} catch (e) {}\n",
+   "solution": "function createParticleSystem(count, spread, size, color) {\n\tconst positions = new Float32Array(count * 3);\n\tfor (let i = 0; i < count; i++) {\n\t\tpositions[i * 3]     = (Math.random() - 0.5) * spread;\n\t\tpositions[i * 3 + 1] = (Math.random() - 0.5) * spread;\n\t\tpositions[i * 3 + 2] = (Math.random() - 0.5) * spread;\n\t}\n\tconst geo = new THREE.BufferGeometry();\n\tgeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));\n\tconst mat = new THREE.PointsMaterial({ size, color });\n\treturn new THREE.Points(geo, mat);\n}\n\nconst ps = createParticleSystem(500, 10, 0.1, 0x88ccff);\nconsole.log(ps.type);\nconsole.log(ps.geometry.attributes.position.count);\nconsole.log(ps.material.size);\n\ntry {\n\tconst renderer = new THREE.WebGLRenderer({ antialias: true });\n\trenderer.setSize(innerWidth, innerHeight);\n\tdocument.body.appendChild(renderer.domElement);\n\tconst scene = new THREE.Scene();\n\tscene.background = new THREE.Color(0x000005);\n\tconst camera = new THREE.PerspectiveCamera(75, innerWidth / innerHeight, 0.1, 100);\n\tcamera.position.set(0, 0, 5);\n\tconst stars = createParticleSystem(5000, 80, 0.08, 0xffffff);\n\tscene.add(stars);\n\tconst nebula = createParticleSystem(2000, 30, 0.12, 0x4466ff);\n\tnebula.position.set(0, 0, -20);\n\tscene.add(nebula);\n\tfunction animate() { requestAnimationFrame(animate); stars.rotation.y += 0.0002; stars.rotation.x += 0.0001; renderer.render(scene, camera); }\n\tanimate();\n} catch (e) {}\n",
+   "tests": [
+    {
+     "name": "returns Points object",
+     "code": "{{FUNC}}\nconst ps = createParticleSystem(100, 10, 0.1, 0xffffff);\nconsole.log(ps.type);",
+     "expected": "Points\n"
+    },
+    {
+     "name": "position count equals input count",
+     "code": "{{FUNC}}\nconst ps = createParticleSystem(500, 10, 0.1, 0xffffff);\nconsole.log(ps.geometry.attributes.position.count);",
+     "expected": "500\n"
+    },
+    {
+     "name": "material size is set",
+     "code": "{{FUNC}}\nconst ps = createParticleSystem(100, 10, 0.05, 0xffffff);\nconsole.log(ps.material.size);",
+     "expected": "0.05\n"
+    },
+    {
+     "name": "material color is set",
+     "code": "{{FUNC}}\nconst ps = createParticleSystem(100, 10, 0.1, 0x88ccff);\nconsole.log(ps.material.color.getHexString());",
+     "expected": "88ccff\n"
+    }
+   ]
+  },
+  {
+   "id": "solar-system",
+   "title": "Solar System",
+   "chapterId": "advanced",
+   "content": "## Final Project: Solar System\n\nYou've learned all the building blocks. Now combine them into a small solar system:\n\n- **Scene** with dark background and fog\n- **Sun** at the center with an emissive material (glows without light)\n- **Planets** orbiting at different radii using Groups\n- **Lights** from the sun (PointLight)\n- **Stars** particle system in the background\n- **Animation** with delta time for frame-rate independence\n\n### Emissive Materials\n\n`MeshStandardMaterial` can self-illuminate with `emissive` and `emissiveIntensity`:\n\n```js\nnew THREE.MeshStandardMaterial({\n  color: 0xffaa00,\n  emissive: 0xff6600,\n  emissiveIntensity: 1.5\n})\n```\n\n### PointLight with Distance\n\nA `PointLight` from the sun illuminates planets:\n\n```js\nconst sunLight = new THREE.PointLight(0xfff4cc, 3, 100);\nsunLight.position.set(0, 0, 0);\nscene.add(sunLight);\n```\n\n### Orbit Groups Pattern\n\nEach planet lives in its own orbit group. Rotating the group orbits the planet:\n\n```js\nconst orbit = new THREE.Group();\nconst planet = new THREE.Mesh(geo, mat);\nplanet.position.x = orbitRadius;\norbit.add(planet);\nscene.add(orbit);\n\n// In animation loop:\norbit.rotation.y += delta * orbitSpeed;\n```\n\n### Your Task\n\nImplement `createPlanet(radius, color, orbitRadius)` that:\n- Creates a sphere mesh with `MeshStandardMaterial` of the given color\n- Wraps it in an orbit `Group` with the planet at `(orbitRadius, 0, 0)`\n- Returns `{ mesh, orbit }`",
+   "starterCode": "function createPlanet(radius, color, orbitRadius) {\n\tconst geo = new THREE.SphereGeometry(radius, 32, 32);\n\tconst mat = new THREE.MeshStandardMaterial({ color });\n\tconst mesh = new THREE.Mesh(geo, mat);\n\tconst orbit = new THREE.Group();\n\t// Position the mesh at (orbitRadius, 0, 0) and add it to orbit\n\treturn { mesh, orbit };\n}\n\nconst { mesh, orbit } = createPlanet(0.5, 0x4488ff, 4);\nconsole.log(mesh.geometry.parameters.radius);\nconsole.log(mesh.position.x);\nconsole.log(orbit.children.length);\n\n// Preview: full solar system\ntry {\n\tconst renderer = new THREE.WebGLRenderer({ antialias: true });\n\trenderer.setSize(innerWidth, innerHeight);\n\tdocument.body.appendChild(renderer.domElement);\n\n\tconst scene = new THREE.Scene();\n\tscene.background = new THREE.Color(0x000005);\n\tscene.fog = new THREE.FogExp2(0x000005, 0.008);\n\n\tconst camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 500);\n\tcamera.position.set(0, 12, 22);\n\tcamera.lookAt(0, 0, 0);\n\n\t// Ambient + sun light\n\tscene.add(new THREE.AmbientLight(0x111122, 0.5));\n\tconst sunLight = new THREE.PointLight(0xfff4cc, 3, 80);\n\tscene.add(sunLight);\n\n\t// Sun\n\tconst sun = new THREE.Mesh(\n\t\tnew THREE.SphereGeometry(2, 64, 64),\n\t\tnew THREE.MeshStandardMaterial({ color: 0xffaa00, emissive: 0xff6600, emissiveIntensity: 1.5 })\n\t);\n\tscene.add(sun);\n\n\t// Planets\n\tconst planetData = [\n\t\t{ radius: 0.3, color: 0xaaaaaa, orbitRadius: 4,  speed: 2.0 },\n\t\t{ radius: 0.5, color: 0xddaa66, orbitRadius: 7,  speed: 1.2 },\n\t\t{ radius: 0.55, color: 0x4488ff, orbitRadius: 10, speed: 0.8 },\n\t\t{ radius: 0.35, color: 0xff4422, orbitRadius: 13, speed: 0.5 },\n\t\t{ radius: 1.2, color: 0xddcc88, orbitRadius: 18, speed: 0.25 },\n\t];\n\n\tconst orbits = planetData.map(({ radius, color, orbitRadius, speed }) => {\n\t\tconst { orbit, mesh } = createPlanet(radius, color, orbitRadius);\n\t\tscene.add(orbit);\n\t\treturn { orbit, speed, mesh };\n\t});\n\n\t// Stars\n\tconst starPositions = new Float32Array(6000 * 3);\n\tfor (let i = 0; i < 6000; i++) {\n\t\tconst r = 100 + Math.random() * 200;\n\t\tconst theta = Math.random() * Math.PI * 2;\n\t\tconst phi = Math.acos(2 * Math.random() - 1);\n\t\tstarPositions[i * 3]     = r * Math.sin(phi) * Math.cos(theta);\n\t\tstarPositions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);\n\t\tstarPositions[i * 3 + 2] = r * Math.cos(phi);\n\t}\n\tconst starGeo = new THREE.BufferGeometry();\n\tstarGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));\n\tscene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.3, sizeAttenuation: true })));\n\n\tconst clock = new THREE.Clock();\n\tfunction animate() {\n\t\trequestAnimationFrame(animate);\n\t\tconst delta = clock.getDelta();\n\t\tsun.rotation.y += delta * 0.3;\n\t\torbits.forEach(({ orbit, speed, mesh }) => {\n\t\t\torbit.rotation.y += delta * speed * 0.4;\n\t\t\tmesh.rotation.y += delta * 1.5;\n\t\t});\n\t\trenderer.render(scene, camera);\n\t}\n\tanimate();\n} catch (e) {}\n",
+   "solution": "function createPlanet(radius, color, orbitRadius) {\n\tconst geo = new THREE.SphereGeometry(radius, 32, 32);\n\tconst mat = new THREE.MeshStandardMaterial({ color });\n\tconst mesh = new THREE.Mesh(geo, mat);\n\tconst orbit = new THREE.Group();\n\tmesh.position.set(orbitRadius, 0, 0);\n\torbit.add(mesh);\n\treturn { mesh, orbit };\n}\n\nconst { mesh, orbit } = createPlanet(0.5, 0x4488ff, 4);\nconsole.log(mesh.geometry.parameters.radius);\nconsole.log(mesh.position.x);\nconsole.log(orbit.children.length);\n\ntry {\n\tconst renderer = new THREE.WebGLRenderer({ antialias: true });\n\trenderer.setSize(innerWidth, innerHeight);\n\tdocument.body.appendChild(renderer.domElement);\n\tconst scene = new THREE.Scene();\n\tscene.background = new THREE.Color(0x000005);\n\tscene.fog = new THREE.FogExp2(0x000005, 0.008);\n\tconst camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 500);\n\tcamera.position.set(0, 12, 22);\n\tcamera.lookAt(0, 0, 0);\n\tscene.add(new THREE.AmbientLight(0x111122, 0.5));\n\tconst sunLight = new THREE.PointLight(0xfff4cc, 3, 80);\n\tscene.add(sunLight);\n\tconst sun = new THREE.Mesh(new THREE.SphereGeometry(2, 64, 64), new THREE.MeshStandardMaterial({ color: 0xffaa00, emissive: 0xff6600, emissiveIntensity: 1.5 }));\n\tscene.add(sun);\n\tconst planetData = [\n\t\t{ radius: 0.3, color: 0xaaaaaa, orbitRadius: 4, speed: 2.0 },\n\t\t{ radius: 0.5, color: 0xddaa66, orbitRadius: 7, speed: 1.2 },\n\t\t{ radius: 0.55, color: 0x4488ff, orbitRadius: 10, speed: 0.8 },\n\t\t{ radius: 0.35, color: 0xff4422, orbitRadius: 13, speed: 0.5 },\n\t\t{ radius: 1.2, color: 0xddcc88, orbitRadius: 18, speed: 0.25 },\n\t];\n\tconst orbits = planetData.map(({ radius, color, orbitRadius, speed }) => {\n\t\tconst { orbit, mesh } = createPlanet(radius, color, orbitRadius);\n\t\tscene.add(orbit);\n\t\treturn { orbit, speed, mesh };\n\t});\n\tconst starPositions = new Float32Array(6000 * 3);\n\tfor (let i = 0; i < 6000; i++) { const r = 100 + Math.random() * 200; const theta = Math.random() * Math.PI * 2; const phi = Math.acos(2 * Math.random() - 1); starPositions[i*3]=r*Math.sin(phi)*Math.cos(theta); starPositions[i*3+1]=r*Math.sin(phi)*Math.sin(theta); starPositions[i*3+2]=r*Math.cos(phi); }\n\tconst starGeo = new THREE.BufferGeometry();\n\tstarGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));\n\tscene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.3, sizeAttenuation: true })));\n\tconst clock = new THREE.Clock();\n\tfunction animate() { requestAnimationFrame(animate); const delta = clock.getDelta(); sun.rotation.y += delta * 0.3; orbits.forEach(({ orbit, speed, mesh }) => { orbit.rotation.y += delta * speed * 0.4; mesh.rotation.y += delta * 1.5; }); renderer.render(scene, camera); }\n\tanimate();\n} catch (e) {}\n",
+   "tests": [
+    {
+     "name": "planet radius is set",
+     "code": "{{FUNC}}\nconst { mesh } = createPlanet(0.5, 0x4488ff, 4);\nconsole.log(mesh.geometry.parameters.radius);",
+     "expected": "0.5\n"
+    },
+    {
+     "name": "planet position.x equals orbitRadius",
+     "code": "{{FUNC}}\nconst { mesh } = createPlanet(0.5, 0x4488ff, 4);\nconsole.log(mesh.position.x);",
+     "expected": "4\n"
+    },
+    {
+     "name": "orbit contains the planet",
+     "code": "{{FUNC}}\nconst { mesh, orbit } = createPlanet(0.5, 0x4488ff, 4);\nconsole.log(orbit.children.includes(mesh));",
+     "expected": "true\n"
+    },
+    {
+     "name": "planet material color",
+     "code": "{{FUNC}}\nconst { mesh } = createPlanet(0.5, 0x4488ff, 4);\nconsole.log(mesh.material.color.getHexString());",
+     "expected": "4488ff\n"
+    }
+   ]
+  }
+ ]
+}

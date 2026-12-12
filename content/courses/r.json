@@ -1,0 +1,273 @@
+{
+ "id": "r",
+ "title": "R",
+ "description": "RLearn the R programming language from scratch. Master vectors, data frames, functions, and data manipulation with R's powerful built-in tools.",
+ "icon": "<svg viewBox=\"0 0 724 561\" class=\"w-8 h-8\"><defs><linearGradient id=\"rGrad1\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\"1\" gradientUnits=\"objectBoundingBox\"><stop offset=\"0\" stop-color=\"rgb(203,206,208)\"></stop><stop offset=\"1\" stop-color=\"rgb(132,131,139)\"></stop></linearGradient><linearGradient id=\"rGrad2\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\"1\" gradientUnits=\"objectBoundingBox\"><stop offset=\"0\" stop-color=\"rgb(39,109,195)\"></stop><stop offset=\"1\" stop-color=\"rgb(22,92,170)\"></stop></linearGradient></defs><path d=\"M361.453,485.937 C162.329,485.937 0.906,377.828 0.906,244.469 C0.906,111.109 162.329,3.000 361.453,3.000 C560.578,3.000 722.000,111.109 722.000,244.469 C722.000,377.828 560.578,485.937 361.453,485.937 ZM416.641,97.406 C265.289,97.406 142.594,171.314 142.594,262.484 C142.594,353.654 265.289,427.562 416.641,427.562 C567.992,427.562 679.687,377.033 679.687,262.484 C679.687,147.971 567.992,97.406 416.641,97.406 Z\" fill=\"url(#rGrad1)\" fill-rule=\"evenodd\"></path><path d=\"M550.000,377.000 C550.000,377.000 571.822,383.585 584.500,390.000 C588.899,392.226 596.510,396.668 602.000,402.500 C607.378,408.212 610.000,414.000 610.000,414.000 L696.000,559.000 L557.000,559.062 L492.000,437.000 C492.000,437.000 478.690,414.131 470.500,407.500 C463.668,401.969 460.755,400.000 454.000,400.000 C449.298,400.000 420.974,400.000 420.974,400.000 L421.000,558.974 L298.000,559.026 L298.000,152.938 L545.000,152.938 C545.000,152.938 657.500,154.967 657.500,262.000 C657.500,369.033 550.000,377.000 550.000,377.000 ZM496.500,241.024 L422.037,240.976 L422.000,310.026 L496.500,310.002 C496.500,310.002 531.000,309.895 531.000,274.877 C531.000,239.155 496.500,241.024 496.500,241.024 Z\" fill=\"url(#rGrad2)\" fill-rule=\"evenodd\"></path></svg>",
+ "language": "r",
+ "runtimeLabel": "R runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "foundations",
+   "title": "Foundations"
+  },
+  {
+   "id": "vectors",
+   "title": "Vectors"
+  },
+  {
+   "id": "control-flow",
+   "title": "Control Flow"
+  },
+  {
+   "id": "functions",
+   "title": "Functions"
+  },
+  {
+   "id": "data-structures",
+   "title": "Data Structures"
+  },
+  {
+   "id": "data-manipulation",
+   "title": "Data Manipulation"
+  },
+  {
+   "id": "strings",
+   "title": "Strings"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why R?\n\nR is the language of statistics and data science. It was designed from the ground up for data analysis, visualization, and statistical computing. Here is what makes it stand out:\n\n- **Built for data** -- Vectors, data frames, and matrices are first-class citizens. Data manipulation is natural and expressive.\n- **Unmatched statistics** -- From t-tests to Bayesian inference, R has every statistical method built in or available through packages.\n- **Visualization** -- R's plotting capabilities, especially ggplot2, produce publication-quality graphics with minimal code.\n- **CRAN** -- The Comprehensive R Archive Network hosts over 20,000 packages covering every domain of data analysis.\n- **Interactive analysis** -- R excels at exploratory data analysis with its REPL and notebook-style workflows.\n\n## The Story\n\nR was created by Ross Ihaka and Robert Gentleman at the University of Auckland, New Zealand, in 1993. The name \"R\" is a play on the creators' first names and a nod to S, the language that inspired it.\n\nS was developed at Bell Labs by John Chambers in the 1970s as a language for statistical computing. R reimplemented S as free, open-source software and quickly surpassed it. The first stable release, R 1.0.0, came in February 2000.\n\nToday, R is maintained by the R Core Team and has one of the most active open-source communities in data science.\n\n## Who Uses R\n\nR is the standard tool in many fields:\n\n- **Academia** -- the dominant language for statistical research and publications.\n- **Pharmaceutical industry** -- used for clinical trial analysis and FDA submissions.\n- **Finance** -- risk modeling, time series analysis, and quantitative trading.\n- **Tech companies** -- Google, Facebook, Microsoft, and Twitter use R for data analysis.\n\nThe tidyverse ecosystem, created by Hadley Wickham, has made R accessible to a much broader audience with packages like dplyr, ggplot2, and tidyr.\n\n## What You Will Learn\n\nThis course contains **16 lessons** organized into **7 chapters**:\n\n1. **Foundations** -- Printing output, variables, types, and arithmetic.\n2. **Vectors** -- Creating vectors, vectorized operations, indexing, and filtering.\n3. **Control Flow** -- Conditionals and loops.\n4. **Functions** -- Defining functions, default arguments, closures, and higher-order functions.\n5. **Data Structures** -- Lists, matrices, and data frames.\n6. **Data Manipulation** -- Apply functions and data frame operations.\n7. **Strings** -- String manipulation with paste, gsub, and sprintf.\n\nEach lesson explains a concept, demonstrates it with code examples, and gives you an exercise to practice.\n\nLet's get started.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## Congratulations\n\nYou have completed all 16 lessons. You now have a solid foundation in R: variables, vectors, control flow, functions, lists, matrices, data frames, apply functions, and string operations.\n\nThat is a real accomplishment. You understand the core building blocks that make R powerful for data analysis.\n\n## What to Explore Next\n\nHere are topics to dive deeper into:\n\n- **ggplot2** -- The most popular R visualization package. Learn the grammar of graphics.\n- **dplyr** -- Data manipulation with filter, select, mutate, summarize, and group_by.\n- **tidyr** -- Reshape data with pivot_longer and pivot_wider.\n- **R Markdown** -- Create reproducible reports combining code, output, and narrative.\n- **Shiny** -- Build interactive web applications entirely in R.\n- **Statistical modeling** -- Linear models, GLMs, and machine learning with caret or tidymodels.\n\n## Build Something\n\nThe best way to learn is to build. Some project ideas:\n\n- **An exploratory data analysis** -- download a dataset from Kaggle and analyze it with dplyr and ggplot2.\n- **A statistical report** -- run hypothesis tests and build regression models in R Markdown.\n- **A Shiny dashboard** -- create an interactive visualization app.\n- **A data pipeline** -- clean, transform, and analyze a messy real-world dataset.\n\n## References\n\n- [R for Data Science](https://r4ds.hadley.nz/) by Hadley Wickham -- the best introduction to modern R.\n- [Advanced R](https://adv-r.hadley.nz/) by Hadley Wickham -- deep dive into R's internals and programming patterns.\n- [The R Manuals](https://cran.r-project.org/manuals.html) -- official documentation from the R Core Team.\n- [CRAN Task Views](https://cran.r-project.org/web/views/) -- curated lists of packages by topic.\n- [RStudio Cheatsheets](https://posit.co/resources/cheatsheets/) -- quick reference cards for popular packages.\n- [R-bloggers](https://www.r-bloggers.com/) -- community blog aggregator for R content.\n"
+ },
+ "lessons": [
+  {
+   "id": "hello-world",
+   "title": "Hello, World!",
+   "chapterId": "foundations",
+   "content": "## Your First R Program\n\nThe simplest way to print output in R is the `cat()` function:\n\n```r\ncat(\"Hello, World!\\n\")\n```\n\nThe `\\n` at the end adds a newline character. Unlike `print()`, `cat()` outputs raw text without quotes or line numbers.\n\n### Comments\n\nComments in R start with `#`:\n\n```r\n# This is a comment\ncat(\"Hello\\n\")  # This is also a comment\n```\n\n### `cat()` vs `print()`\n\nR has two main output functions:\n\n| Function | Description |\n|----------|-------------|\n| `cat()` | Outputs raw text, no quotes, no newline unless you add `\\n` |\n| `print()` | Outputs a formatted representation with `[1]` prefix and quotes for strings |\n\nThroughout this course, we use `cat()` for predictable output formatting.\n\n### Your Task\n\nWrite a program that prints exactly `Hello, World!` followed by a newline.",
+   "starterCode": "# Print \"Hello, World!\" here\n",
+   "solution": "cat(\"Hello, World!\\n\")\n",
+   "tests": [
+    {
+     "name": "prints Hello, World!",
+     "expected": "Hello, World!\n"
+    }
+   ]
+  },
+  {
+   "id": "variables-and-types",
+   "title": "Variables and Types",
+   "chapterId": "foundations",
+   "content": "## Variables\n\nIn R, you assign values to variables using the `<-` operator:\n\n```r\nx <- 42\nname <- \"Alice\"\nis_active <- TRUE\n```\n\nYou can also use `=` for assignment, but `<-` is the conventional R style.\n\n### Basic Types\n\nR has several fundamental types:\n\n| Type | Example | Description |\n|------|---------|-------------|\n| numeric | `3.14` | Numbers (both integers and doubles) |\n| character | `\"hello\"` | Strings (text) |\n| logical | `TRUE`, `FALSE` | Boolean values |\n| integer | `42L` | Explicit integer (note the `L` suffix) |\n\n### Checking Types\n\nUse `class()` to check the type of a value:\n\n```r\ncat(class(42), \"\\n\")       # \"numeric\"\ncat(class(\"hello\"), \"\\n\")  # \"character\"\ncat(class(TRUE), \"\\n\")     # \"logical\"\n```\n\n### String Concatenation\n\nUse `paste()` or `paste0()` to combine strings:\n\n```r\nname <- \"World\"\ncat(paste(\"Hello,\", name), \"\\n\")   # \"Hello, World\" (space separator)\ncat(paste0(\"Hello, \", name), \"\\n\") # \"Hello, World\" (no separator)\n```\n\n`paste()` adds a space between arguments by default. `paste0()` concatenates without any separator.\n\n### Your Task\n\nCreate three variables: `name` (set to `\"R\"`), `year` (set to `1993`), and `is_free` (set to `TRUE`). Print each on its own line using `cat()`.",
+   "starterCode": "# Create three variables and print them\n",
+   "solution": "name <- \"R\"\nyear <- 1993\nis_free <- TRUE\ncat(name, \"\\n\")\ncat(year, \"\\n\")\ncat(is_free, \"\\n\")\n",
+   "tests": [
+    {
+     "name": "prints variables",
+     "expected": "R \n1993 \nTRUE \n"
+    }
+   ]
+  },
+  {
+   "id": "arithmetic",
+   "title": "Arithmetic",
+   "chapterId": "foundations",
+   "content": "## Arithmetic Operators\n\nR supports all standard arithmetic operators:\n\n| Operator | Description | Example |\n|----------|-------------|---------|\n| `+` | Addition | `5 + 3` is `8` |\n| `-` | Subtraction | `5 - 3` is `2` |\n| `*` | Multiplication | `5 * 3` is `15` |\n| `/` | Division | `7 / 2` is `3.5` |\n| `%%` | Modulo (remainder) | `7 %% 2` is `1` |\n| `%/%` | Integer division | `7 %/% 2` is `3` |\n| `^` | Exponentiation | `2 ^ 3` is `8` |\n\n### Math Functions\n\nR has many built-in math functions:\n\n```r\ncat(abs(-5), \"\\n\")    # 5\ncat(sqrt(16), \"\\n\")   # 4\ncat(ceiling(3.2), \"\\n\") # 4\ncat(floor(3.8), \"\\n\")   # 3\ncat(round(3.567, 2), \"\\n\") # 3.57\n```\n\n### Type Coercion\n\nR automatically converts types in arithmetic:\n\n```r\ncat(TRUE + 1, \"\\n\")   # 2 (TRUE becomes 1)\ncat(FALSE + 1, \"\\n\")  # 1 (FALSE becomes 0)\n```\n\n### Your Task\n\nCalculate and print the following on separate lines:\n1. `17 modulo 5`\n2. `2 to the power of 10`\n3. `The square root of 144`",
+   "starterCode": "# Calculate and print:\n# 1. 17 modulo 5\n# 2. 2 to the power of 10\n# 3. The square root of 144\n",
+   "solution": "cat(17 %% 5, \"\\n\")\ncat(2 ^ 10, \"\\n\")\ncat(sqrt(144), \"\\n\")\n",
+   "tests": [
+    {
+     "name": "prints arithmetic results",
+     "expected": "2 \n1024 \n12 \n"
+    }
+   ]
+  },
+  {
+   "id": "creating-vectors",
+   "title": "Creating Vectors",
+   "chapterId": "vectors",
+   "content": "## Vectors\n\nVectors are the most fundamental data structure in R. A vector is an ordered collection of elements of the same type.\n\n### Creating Vectors with `c()`\n\nThe `c()` function combines values into a vector:\n\n```r\nnums <- c(1, 2, 3, 4, 5)\nnames <- c(\"Alice\", \"Bob\", \"Charlie\")\nflags <- c(TRUE, FALSE, TRUE)\n```\n\n### Sequences\n\nUse the `:` operator for integer sequences:\n\n```r\nx <- 1:5   # c(1, 2, 3, 4, 5)\ny <- 3:7   # c(3, 4, 5, 6, 7)\n```\n\nUse `seq()` for more control:\n\n```r\nseq(1, 10, by = 2)       # c(1, 3, 5, 7, 9)\nseq(0, 1, length.out = 5) # c(0.00, 0.25, 0.50, 0.75, 1.00)\n```\n\n### Repetition\n\nUse `rep()` to repeat values:\n\n```r\nrep(0, 5)          # c(0, 0, 0, 0, 0)\nrep(c(1, 2), 3)    # c(1, 2, 1, 2, 1, 2)\nrep(c(1, 2), each = 3) # c(1, 1, 1, 2, 2, 2)\n```\n\n### Printing Vectors\n\nUse `cat()` with vectors -- it prints elements separated by spaces:\n\n```r\nx <- c(10, 20, 30)\ncat(x, \"\\n\")  # 10 20 30\n```\n\n### Your Task\n\nCreate a vector containing the even numbers from 2 to 10, and print it.",
+   "starterCode": "# Create a vector of even numbers from 2 to 10 and print it\n",
+   "solution": "x <- seq(2, 10, by = 2)\ncat(x, \"\\n\")\n",
+   "tests": [
+    {
+     "name": "prints even numbers",
+     "expected": "2 4 6 8 10 \n"
+    }
+   ]
+  },
+  {
+   "id": "vector-operations",
+   "title": "Vector Operations",
+   "chapterId": "vectors",
+   "content": "## Vectorized Operations\n\nR operates on entire vectors at once -- no loops needed:\n\n```r\nx <- c(1, 2, 3, 4, 5)\ncat(x * 2, \"\\n\")     # 2 4 6 8 10\ncat(x + 10, \"\\n\")    # 11 12 13 14 15\ncat(x ^ 2, \"\\n\")     # 1 4 9 16 25\n```\n\n### Element-wise Operations\n\nWhen two vectors have the same length, operations are element-wise:\n\n```r\na <- c(1, 2, 3)\nb <- c(10, 20, 30)\ncat(a + b, \"\\n\")  # 11 22 33\ncat(a * b, \"\\n\")  # 10 40 90\n```\n\n### Summary Functions\n\nR has built-in functions for summarizing vectors:\n\n| Function | Description |\n|----------|-------------|\n| `sum()` | Sum of all elements |\n| `mean()` | Arithmetic mean |\n| `min()` | Minimum value |\n| `max()` | Maximum value |\n| `length()` | Number of elements |\n| `range()` | Min and max values |\n\n```r\nx <- c(4, 8, 15, 16, 23, 42)\ncat(sum(x), \"\\n\")    # 108\ncat(mean(x), \"\\n\")   # 18\ncat(min(x), \"\\n\")    # 4\ncat(max(x), \"\\n\")    # 42\ncat(length(x), \"\\n\") # 6\n```\n\n### Your Task\n\nCreate a vector with the values `3, 7, 1, 9, 4`. Print its sum and its mean on separate lines.",
+   "starterCode": "# Create a vector and print its sum and mean\n",
+   "solution": "x <- c(3, 7, 1, 9, 4)\ncat(sum(x), \"\\n\")\ncat(mean(x), \"\\n\")\n",
+   "tests": [
+    {
+     "name": "prints sum and mean",
+     "expected": "24 \n4.8 \n"
+    }
+   ]
+  },
+  {
+   "id": "indexing-and-filtering",
+   "title": "Indexing and Filtering",
+   "chapterId": "vectors",
+   "content": "## Vector Indexing\n\nR uses **1-based indexing** -- the first element is at position 1, not 0:\n\n```r\nx <- c(10, 20, 30, 40, 50)\ncat(x[1], \"\\n\")  # 10\ncat(x[3], \"\\n\")  # 30\ncat(x[5], \"\\n\")  # 50\n```\n\n### Selecting Multiple Elements\n\nPass a vector of indices to select multiple elements:\n\n```r\nx <- c(10, 20, 30, 40, 50)\ncat(x[c(1, 3, 5)], \"\\n\")  # 10 30 50\ncat(x[2:4], \"\\n\")          # 20 30 40\n```\n\n### Negative Indexing\n\nUse negative indices to exclude elements:\n\n```r\nx <- c(10, 20, 30, 40, 50)\ncat(x[-1], \"\\n\")       # 20 30 40 50 (exclude first)\ncat(x[-c(2, 4)], \"\\n\") # 10 30 50 (exclude 2nd and 4th)\n```\n\n### Logical Filtering\n\nUse a logical vector to filter elements:\n\n```r\nx <- c(3, 7, 1, 9, 4)\ncat(x[x > 4], \"\\n\")    # 7 9\ncat(x[x %% 2 == 1], \"\\n\") # 3 7 1 9 (odd numbers)\n```\n\nThe expression `x > 4` creates a logical vector `c(FALSE, TRUE, FALSE, TRUE, FALSE)`, which is then used to select elements.\n\n### Your Task\n\nCreate a vector with the values `12, 5, 8, 19, 3, 15`. Use logical filtering to print only the values greater than 10.",
+   "starterCode": "# Create a vector and print values greater than 10\n",
+   "solution": "x <- c(12, 5, 8, 19, 3, 15)\ncat(x[x > 10], \"\\n\")\n",
+   "tests": [
+    {
+     "name": "prints values greater than 10",
+     "expected": "12 19 15 \n"
+    }
+   ]
+  },
+  {
+   "id": "conditionals",
+   "title": "Conditionals",
+   "chapterId": "control-flow",
+   "content": "## If / Else\n\nR uses `if`, `else if`, and `else` for conditional execution:\n\n```r\nx <- 10\n\nif (x > 0) {\n  cat(\"positive\\n\")\n} else if (x < 0) {\n  cat(\"negative\\n\")\n} else {\n  cat(\"zero\\n\")\n}\n```\n\nThe condition must be in parentheses. The braces are required for multi-line blocks and recommended even for single lines.\n\n### Comparison Operators\n\n| Operator | Description |\n|----------|-------------|\n| `==` | Equal to |\n| `!=` | Not equal to |\n| `<` | Less than |\n| `>` | Greater than |\n| `<=` | Less than or equal |\n| `>=` | Greater than or equal |\n\n### Logical Operators\n\n| Operator | Description |\n|----------|-------------|\n| `&&` | AND (scalar) |\n| `\\|\\|` | OR (scalar) |\n| `!` | NOT |\n\nUse `&&` and `\\|\\|` for scalar comparisons (in `if` statements). Use `&` and `\\|` for element-wise vector operations.\n\n### The `ifelse()` Function\n\nFor vectorized conditional operations, use `ifelse()`:\n\n```r\nx <- c(1, -2, 3, -4, 5)\nresult <- ifelse(x > 0, \"pos\", \"neg\")\ncat(result, \"\\n\")  # pos neg pos neg pos\n```\n\n### Your Task\n\nWrite a function `classify` that takes a number and returns `\"positive\"`, `\"negative\"`, or `\"zero\"`. Call it with `5`, `-3`, and `0`, printing each result.",
+   "starterCode": "classify <- function(x) {\n\t# Return \"positive\", \"negative\", or \"zero\"\n}\n\ncat(classify(5), \"\\n\")\ncat(classify(-3), \"\\n\")\ncat(classify(0), \"\\n\")\n",
+   "solution": "classify <- function(x) {\n\tif (x > 0) {\n\t\treturn(\"positive\")\n\t} else if (x < 0) {\n\t\treturn(\"negative\")\n\t} else {\n\t\treturn(\"zero\")\n\t}\n}\n\ncat(classify(5), \"\\n\")\ncat(classify(-3), \"\\n\")\ncat(classify(0), \"\\n\")\n",
+   "tests": [
+    {
+     "name": "classifies numbers",
+     "expected": "positive \nnegative \nzero \n"
+    }
+   ]
+  },
+  {
+   "id": "loops",
+   "title": "Loops",
+   "chapterId": "control-flow",
+   "content": "## For Loops\n\nR's `for` loop iterates over elements of a vector:\n\n```r\nfor (i in 1:5) {\n  cat(i, \"\\n\")\n}\n```\n\nYou can iterate over any vector:\n\n```r\nfruits <- c(\"apple\", \"banana\", \"cherry\")\nfor (fruit in fruits) {\n  cat(fruit, \"\\n\")\n}\n```\n\n### While Loops\n\nThe `while` loop runs while a condition is true:\n\n```r\nx <- 1\nwhile (x <= 5) {\n  cat(x, \"\\n\")\n  x <- x + 1\n}\n```\n\n### Loop Control\n\nUse `next` to skip to the next iteration, and `break` to exit the loop:\n\n```r\nfor (i in 1:10) {\n  if (i %% 2 == 0) next  # Skip even numbers\n  if (i > 7) break       # Stop after 7\n  cat(i, \"\\n\")\n}\n# Prints: 1 3 5 7\n```\n\n### A Note on Vectorization\n\nIn R, you should prefer vectorized operations over loops when possible. Loops are fine for learning, but R is optimized for vector operations:\n\n```r\n# Slow (loop)\nresult <- c()\nfor (i in 1:5) result <- c(result, i ^ 2)\n\n# Fast (vectorized)\nresult <- (1:5) ^ 2\n```\n\n### Your Task\n\nUse a `for` loop to print the first 7 numbers of the Fibonacci sequence (1, 1, 2, 3, 5, 8, 13), each on its own line.",
+   "starterCode": "# Print the first 7 Fibonacci numbers, one per line\n",
+   "solution": "a <- 1\nb <- 1\nfor (i in 1:7) {\n\tcat(a, \"\\n\")\n\ttemp <- a\n\ta <- b\n\tb <- temp + b\n}\n",
+   "tests": [
+    {
+     "name": "prints Fibonacci sequence",
+     "expected": "1 \n1 \n2 \n3 \n5 \n8 \n13 \n"
+    }
+   ]
+  },
+  {
+   "id": "defining-functions",
+   "title": "Defining Functions",
+   "chapterId": "functions",
+   "content": "## Functions in R\n\nFunctions are created with the `function` keyword:\n\n```r\nsquare <- function(x) {\n  return(x ^ 2)\n}\n\ncat(square(5), \"\\n\")  # 25\n```\n\n### Implicit Return\n\nIn R, the last expression in a function is automatically returned. You can omit `return()`:\n\n```r\nsquare <- function(x) {\n  x ^ 2\n}\n```\n\nHowever, explicit `return()` is clearer, especially in functions with multiple branches.\n\n### Default Arguments\n\nYou can set default values for parameters:\n\n```r\ngreet <- function(name, greeting = \"Hello\") {\n  cat(paste(greeting, name), \"\\n\")\n}\n\ngreet(\"Alice\")            # Hello Alice\ngreet(\"Bob\", \"Hi\")        # Hi Bob\n```\n\n### Multiple Parameters\n\n```r\nadd <- function(a, b) {\n  a + b\n}\n\ncat(add(3, 4), \"\\n\")  # 7\n```\n\n### Your Task\n\nWrite a function `factorial` that computes the factorial of a number using a loop (not recursion). Print `factorial(0)`, `factorial(5)`, and `factorial(10)`.",
+   "starterCode": "factorial <- function(n) {\n\t# Compute n! using a loop\n}\n\ncat(factorial(0), \"\\n\")\ncat(factorial(5), \"\\n\")\ncat(factorial(10), \"\\n\")\n",
+   "solution": "factorial <- function(n) {\n\tresult <- 1\n\tif (n > 0) {\n\t\tfor (i in 1:n) {\n\t\t\tresult <- result * i\n\t\t}\n\t}\n\treturn(result)\n}\n\ncat(factorial(0), \"\\n\")\ncat(factorial(5), \"\\n\")\ncat(factorial(10), \"\\n\")\n",
+   "tests": [
+    {
+     "name": "computes factorials",
+     "expected": "1 \n120 \n3628800 \n"
+    }
+   ]
+  },
+  {
+   "id": "higher-order-functions",
+   "title": "Higher-Order Functions",
+   "chapterId": "functions",
+   "content": "## Functions as Values\n\nIn R, functions are first-class objects. You can pass them as arguments, return them from other functions, and store them in variables.\n\n### Passing Functions\n\n```r\napply_twice <- function(f, x) {\n  f(f(x))\n}\n\ndouble <- function(x) x * 2\ncat(apply_twice(double, 3), \"\\n\")  # 12\n```\n\n### Anonymous Functions\n\nYou can create functions inline without naming them:\n\n```r\nresult <- sapply(1:5, function(x) x ^ 2)\ncat(result, \"\\n\")  # 1 4 9 16 25\n```\n\nR 4.1+ also supports a shorthand syntax with `\\()`:\n\n```r\nresult <- sapply(1:5, \\(x) x ^ 2)\n```\n\n### Closures\n\nFunctions in R capture their enclosing environment:\n\n```r\nmake_adder <- function(n) {\n  function(x) x + n\n}\n\nadd5 <- make_adder(5)\ncat(add5(3), \"\\n\")   # 8\ncat(add5(10), \"\\n\")  # 15\n```\n\nThe inner function remembers the value of `n` from when `make_adder` was called.\n\n### Your Task\n\nWrite a function `make_multiplier` that takes a number `n` and returns a function that multiplies its argument by `n`. Use it to create `triple` (multiplies by 3) and print `triple(4)` and `triple(7)`.",
+   "starterCode": "make_multiplier <- function(n) {\n\t# Return a function that multiplies by n\n}\n\ntriple <- make_multiplier(3)\ncat(triple(4), \"\\n\")\ncat(triple(7), \"\\n\")\n",
+   "solution": "make_multiplier <- function(n) {\n\tfunction(x) x * n\n}\n\ntriple <- make_multiplier(3)\ncat(triple(4), \"\\n\")\ncat(triple(7), \"\\n\")\n",
+   "tests": [
+    {
+     "name": "multiplier closure works",
+     "expected": "12 \n21 \n"
+    }
+   ]
+  },
+  {
+   "id": "lists",
+   "title": "Lists",
+   "chapterId": "data-structures",
+   "content": "## Lists\n\nUnlike vectors, lists can hold elements of different types:\n\n```r\nperson <- list(name = \"Alice\", age = 30, active = TRUE)\n```\n\n### Accessing Elements\n\nThere are three ways to access list elements:\n\n```r\nperson <- list(name = \"Alice\", age = 30)\n\n# By name with $\ncat(person$name, \"\\n\")      # Alice\n\n# By name with [[]]\ncat(person[[\"age\"]], \"\\n\")   # 30\n\n# By position with [[]]\ncat(person[[1]], \"\\n\")       # Alice\n```\n\nNote the double brackets `[[]]` -- single brackets `[]` return a sub-list, not the element itself.\n\n### Modifying Lists\n\nYou can add or modify elements:\n\n```r\nperson <- list(name = \"Alice\", age = 30)\nperson$email <- \"alice@example.com\"  # Add element\nperson$age <- 31                      # Modify element\n```\n\n### Nested Lists\n\nLists can contain other lists:\n\n```r\nteam <- list(\n  lead = list(name = \"Alice\", role = \"Lead\"),\n  dev = list(name = \"Bob\", role = \"Developer\")\n)\ncat(team$lead$name, \"\\n\")  # Alice\n```\n\n### Your Task\n\nCreate a list called `book` with elements `title` (`\"The R Book\"`), `pages` (`1060`), and `available` (`TRUE`). Print each element on its own line using `$` notation.",
+   "starterCode": "# Create a list and print its elements\n",
+   "solution": "book <- list(title = \"The R Book\", pages = 1060, available = TRUE)\ncat(book$title, \"\\n\")\ncat(book$pages, \"\\n\")\ncat(book$available, \"\\n\")\n",
+   "tests": [
+    {
+     "name": "prints list elements",
+     "expected": "The R Book \n1060 \nTRUE \n"
+    }
+   ]
+  },
+  {
+   "id": "matrices",
+   "title": "Matrices",
+   "chapterId": "data-structures",
+   "content": "## Matrices\n\nA matrix is a 2D array of elements, all of the same type. Create one with `matrix()`:\n\n```r\nm <- matrix(1:6, nrow = 2, ncol = 3)\n# Creates:\n#      [,1] [,2] [,3]\n# [1,]    1    3    5\n# [2,]    2    4    6\n```\n\nBy default, R fills matrices **column by column**. Use `byrow = TRUE` to fill by row:\n\n```r\nm <- matrix(1:6, nrow = 2, byrow = TRUE)\n# Creates:\n#      [,1] [,2] [,3]\n# [1,]    1    2    3\n# [2,]    4    5    6\n```\n\n### Indexing\n\nUse `[row, col]` to access elements:\n\n```r\nm <- matrix(1:9, nrow = 3, byrow = TRUE)\ncat(m[1, 2], \"\\n\")  # Row 1, Col 2 -> 2\ncat(m[2, ], \"\\n\")   # Entire row 2 -> 4 5 6\ncat(m[, 3], \"\\n\")   # Entire col 3 -> 3 6 9\n```\n\n### Matrix Operations\n\n```r\nm <- matrix(1:4, nrow = 2)\ncat(nrow(m), \"\\n\")  # 2\ncat(ncol(m), \"\\n\")  # 2\ncat(t(m), \"\\n\")     # Transpose (flattened output)\n```\n\nArithmetic works element-wise, just like vectors:\n\n```r\nm <- matrix(1:4, nrow = 2)\ncat(m * 2, \"\\n\")  # 2 4 6 8\n```\n\n### Your Task\n\nCreate a 3x3 matrix filled by row with the values 1 through 9. Print the element at row 2, column 3, then print the sum of all elements.",
+   "starterCode": "# Create a 3x3 matrix and print element [2,3] and the total sum\n",
+   "solution": "m <- matrix(1:9, nrow = 3, byrow = TRUE)\ncat(m[2, 3], \"\\n\")\ncat(sum(m), \"\\n\")\n",
+   "tests": [
+    {
+     "name": "prints matrix element and sum",
+     "expected": "6 \n45 \n"
+    }
+   ]
+  },
+  {
+   "id": "data-frames",
+   "title": "Data Frames",
+   "chapterId": "data-structures",
+   "content": "## Data Frames\n\nA data frame is R's primary structure for tabular data. Each column is a vector, and columns can have different types:\n\n```r\ndf <- data.frame(\n  name = c(\"Alice\", \"Bob\", \"Charlie\"),\n  age = c(25, 30, 35),\n  active = c(TRUE, FALSE, TRUE)\n)\n```\n\n### Accessing Columns\n\nUse `$` to access a column by name:\n\n```r\ncat(df$name, \"\\n\")   # Alice Bob Charlie\ncat(df$age, \"\\n\")    # 25 30 35\n```\n\n### Dimensions\n\n```r\ncat(nrow(df), \"\\n\")   # 3 (number of rows)\ncat(ncol(df), \"\\n\")   # 3 (number of columns)\n```\n\n### Indexing\n\nUse `[row, col]` notation, similar to matrices:\n\n```r\ncat(df[1, 2], \"\\n\")      # 25 (row 1, col 2)\ncat(df[2, \"name\"], \"\\n\") # Bob (row 2, column \"name\")\n```\n\n### Adding Columns\n\n```r\ndf$score <- c(90, 85, 92)  # Add a new column\n```\n\n### Filtering Rows\n\n```r\nyoung <- df[df$age < 30, ]\n# Returns rows where age < 30\n```\n\n### Your Task\n\nCreate a data frame with columns `language` (`\"R\"`, `\"Python\"`, `\"Julia\"`) and `year` (`1993`, `1991`, `2012`). Print the `language` column, then print the number of rows.",
+   "starterCode": "# Create a data frame and print its language column and row count\n",
+   "solution": "df <- data.frame(\n\tlanguage = c(\"R\", \"Python\", \"Julia\"),\n\tyear = c(1993, 1991, 2012)\n)\ncat(df$language, \"\\n\")\ncat(nrow(df), \"\\n\")\n",
+   "tests": [
+    {
+     "name": "prints languages and row count",
+     "expected": "R Python Julia \n3 \n"
+    }
+   ]
+  },
+  {
+   "id": "apply-functions",
+   "title": "Apply Functions",
+   "chapterId": "data-manipulation",
+   "content": "## The Apply Family\n\nR's apply functions let you apply a function to elements of a data structure without writing explicit loops.\n\n### `sapply()` -- Simplify Apply\n\nApplies a function to each element of a vector and simplifies the result:\n\n```r\nx <- c(1, 4, 9, 16, 25)\nresult <- sapply(x, sqrt)\ncat(result, \"\\n\")  # 1 2 3 4 5\n```\n\n### `lapply()` -- List Apply\n\nLike `sapply()` but always returns a list:\n\n```r\nx <- c(1, 4, 9)\nresult <- lapply(x, sqrt)\n# result is a list: list(1, 2, 3)\n```\n\n### `vapply()` -- Verified Apply\n\nLike `sapply()` but you specify the expected return type for safety:\n\n```r\nx <- c(1, 4, 9)\nresult <- vapply(x, sqrt, numeric(1))\ncat(result, \"\\n\")  # 1 2 3\n```\n\n### `apply()` -- For Matrices\n\nApply a function to rows or columns of a matrix:\n\n```r\nm <- matrix(1:6, nrow = 2, byrow = TRUE)\ncat(apply(m, 1, sum), \"\\n\")  # Row sums: 6 15\ncat(apply(m, 2, sum), \"\\n\")  # Col sums: 5 7 9\n```\n\nThe second argument is the margin: `1` for rows, `2` for columns.\n\n### With Anonymous Functions\n\n```r\nresult <- sapply(1:5, function(x) x ^ 2 + 1)\ncat(result, \"\\n\")  # 2 5 10 17 26\n```\n\n### Your Task\n\nUse `sapply()` to compute the cube of each number from 1 to 5. Print the result.",
+   "starterCode": "# Use sapply to compute cubes of 1 through 5\n",
+   "solution": "result <- sapply(1:5, function(x) x ^ 3)\ncat(result, \"\\n\")\n",
+   "tests": [
+    {
+     "name": "prints cubes",
+     "expected": "1 8 27 64 125 \n"
+    }
+   ]
+  },
+  {
+   "id": "data-frame-operations",
+   "title": "Data Frame Operations",
+   "chapterId": "data-manipulation",
+   "content": "## Filtering with `subset()`\n\nThe `subset()` function filters rows and selects columns:\n\n```r\ndf <- data.frame(\n  name = c(\"Alice\", \"Bob\", \"Charlie\", \"Diana\"),\n  age = c(25, 30, 35, 28),\n  score = c(90, 85, 92, 88)\n)\n\nyoung <- subset(df, age < 30)\n# Returns rows where age < 30\n```\n\nYou can also select specific columns:\n\n```r\nresult <- subset(df, age >= 30, select = c(name, score))\n```\n\n### Sorting with `order()`\n\nUse `order()` to sort a data frame:\n\n```r\nsorted <- df[order(df$age), ]        # Sort by age ascending\nsorted <- df[order(-df$age), ]       # Sort by age descending\nsorted <- df[order(df$age, df$name), ] # Sort by age, then name\n```\n\n### Merging Data Frames\n\nUse `merge()` to join two data frames:\n\n```r\ndf1 <- data.frame(id = 1:3, name = c(\"A\", \"B\", \"C\"))\ndf2 <- data.frame(id = 2:4, score = c(85, 92, 78))\n\nmerged <- merge(df1, df2, by = \"id\")\n# Only matching ids (inner join by default)\n```\n\n### Your Task\n\nCreate a data frame with columns `city` (`\"Paris\"`, `\"Tokyo\"`, `\"London\"`, `\"Sydney\"`) and `pop` (`2.1`, `13.9`, `8.9`, `5.3`). Sort it by `pop` in descending order and print the city column of the sorted result.",
+   "starterCode": "# Create a data frame, sort by pop descending, print cities\n",
+   "solution": "df <- data.frame(\n\tcity = c(\"Paris\", \"Tokyo\", \"London\", \"Sydney\"),\n\tpop = c(2.1, 13.9, 8.9, 5.3)\n)\nsorted <- df[order(-df$pop), ]\ncat(sorted$city, \"\\n\")\n",
+   "tests": [
+    {
+     "name": "prints cities sorted by population",
+     "expected": "Tokyo London Sydney Paris \n"
+    }
+   ]
+  },
+  {
+   "id": "string-operations",
+   "title": "String Operations",
+   "chapterId": "strings",
+   "content": "## String Functions\n\nR has many built-in string manipulation functions:\n\n### Length and Case\n\n```r\ncat(nchar(\"hello\"), \"\\n\")       # 5\ncat(toupper(\"hello\"), \"\\n\")     # HELLO\ncat(tolower(\"HELLO\"), \"\\n\")     # hello\n```\n\n### Concatenation\n\n```r\ncat(paste(\"hello\", \"world\"), \"\\n\")       # hello world\ncat(paste0(\"hello\", \"world\"), \"\\n\")      # helloworld\ncat(paste(\"a\", \"b\", \"c\", sep = \"-\"), \"\\n\") # a-b-c\n```\n\n### Substring\n\n```r\nx <- \"Hello, World!\"\ncat(substring(x, 1, 5), \"\\n\")  # Hello\ncat(substring(x, 8), \"\\n\")     # World!\n```\n\n### Search and Replace\n\n```r\nx <- \"Hello, World!\"\ncat(gsub(\"World\", \"R\", x), \"\\n\")       # Hello, R!\ncat(grepl(\"World\", x), \"\\n\")           # TRUE\n```\n\n`gsub()` replaces all matches. `sub()` replaces only the first match. `grepl()` returns `TRUE` or `FALSE`.\n\n### Splitting Strings\n\n```r\nparts <- strsplit(\"a,b,c\", \",\")[[1]]\ncat(parts, \"\\n\")  # a b c\n```\n\nNote: `strsplit()` returns a list, so use `[[1]]` to get the character vector.\n\n### Formatting\n\n```r\ncat(sprintf(\"Name: %s, Age: %d\", \"Alice\", 30), \"\\n\")\ncat(sprintf(\"Pi is %.2f\", 3.14159), \"\\n\")\n```\n\n### Your Task\n\nTake the string `\"hello, world\"`, convert it to uppercase, replace `\"WORLD\"` with `\"R\"`, and print the result.",
+   "starterCode": "# Transform \"hello, world\" -> uppercase -> replace WORLD with R -> print\n",
+   "solution": "x <- \"hello, world\"\nx <- toupper(x)\nx <- gsub(\"WORLD\", \"R\", x)\ncat(x, \"\\n\")\n",
+   "tests": [
+    {
+     "name": "transforms string",
+     "expected": "HELLO, R \n"
+    }
+   ]
+  }
+ ]
+}

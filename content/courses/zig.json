@@ -1,0 +1,519 @@
+{
+ "id": "zig",
+ "title": "Zig",
+ "description": "ZigLearn the Zig programming language from scratch. Master manual memory management, comptime metaprogramming, and zero-cost abstractions.",
+ "icon": "<svg viewBox=\"0 0 24 24\" class=\"w-8 h-8\" fill=\"#F7A41D\"><path d=\"m23.53 1.02-7.686 3.45h-7.06l-2.98 3.452h7.173L.47 22.98l7.681-3.607h7.065v-.002l2.978-3.45-7.148-.001 12.482-14.9zM0 4.47v14.901h1.883l2.98-3.45H3.451v-8h.942l2.824-3.45H0zm22.117 0-2.98 3.608h1.412v7.844h-.942l-2.98 3.45H24V4.47h-1.883z\"></path></svg>",
+ "language": "zig",
+ "runtimeLabel": "Zig runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "foundations",
+   "title": "Foundations"
+  },
+  {
+   "id": "control-flow",
+   "title": "Control Flow"
+  },
+  {
+   "id": "functions-chapter",
+   "title": "Functions"
+  },
+  {
+   "id": "data-structures",
+   "title": "Data Structures"
+  },
+  {
+   "id": "advanced",
+   "title": "Advanced"
+  },
+  {
+   "id": "memory",
+   "title": "Memory"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Zig?\n\nZig is a systems programming language designed for robustness, performance, and maintainability. It aims to be a better C -- with modern ergonomics but without hidden control flow, hidden allocations, or undefined behavior.\n\n- **No hidden control flow** -- No operator overloading, no hidden function calls. What you see is what the machine executes.\n- **Compile-time execution** -- Zig's `comptime` lets you run arbitrary code at compile time, replacing the need for macros and code generation.\n- **Manual memory management done right** -- Allocators are explicit and passed as parameters. No global allocator, no garbage collector.\n- **C interop** -- Zig can import C headers and call C functions directly, with no bindings or FFI boilerplate.\n- **Safety without runtime cost** -- Bounds checking, null checking, and undefined behavior detection in debug builds, stripped in release builds.\n\n## The Story\n\nZig was created by Andrew Kelley, who started working on it in 2015 after becoming frustrated with C and C++ while working on performance-critical systems. The first public release came in 2017.\n\nAndrew's goal was a language that could be used everywhere C is used -- operating systems, embedded systems, high-performance computing -- but with a focus on making the programmer's intent clear and catching bugs at compile time rather than at runtime.\n\nThe Zig Software Foundation was established to support the development of the language and its ecosystem.\n\n## Who Uses Zig\n\nZig is gaining traction in systems programming and infrastructure:\n\n- **Bun** -- the fast JavaScript runtime and toolkit is written in Zig.\n- **TigerBeetle** -- a high-performance financial transactions database.\n- **Mach Engine** -- a game engine built on Zig.\n- **Uber** -- uses Zig for network proxy infrastructure.\n\nZig is also used as a drop-in C/C++ cross-compiler, since its toolchain includes a complete C compiler with cross-compilation support out of the box.\n\n## What You Will Learn\n\nThis course contains **12 lessons** organized into **6 chapters**:\n\n1. **Foundations** -- How Zig programs are structured, variables, types, and printing output.\n2. **Control Flow** -- Conditionals with `if`/`else` and `switch`. Loops with `while` and `for`.\n3. **Functions** -- Function declarations, error unions, and error handling.\n4. **Data Structures** -- Arrays, slices, and structs with methods.\n5. **Memory** -- Pointers, allocators, and manual memory management.\n6. **Advanced** -- Compile-time execution, optionals, and tagged unions.\n\nEach lesson explains a concept, demonstrates it with code examples, and gives you an exercise to practice.\n\nLet's get started.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## Congratulations\n\nYou have completed all twelve lessons. You now have a solid foundation in Zig's core features: variables, control flow, functions, error handling, arrays, structs, pointers, allocators, comptime, and optionals.\n\nThat is a real accomplishment. You understand the key ideas that make Zig unique among systems languages.\n\n## What to Explore Next\n\nHere are topics to dive deeper into:\n\n- **Async/Await** -- Zig has built-in support for async functions and event loops.\n- **SIMD and Vectors** -- Zig exposes SIMD operations through its vector types.\n- **C Interop** -- Import and use C libraries directly in Zig code with `@cImport`.\n- **Build System** -- Zig's `build.zig` replaces Makefiles and CMake with Zig code.\n- **Testing** -- Zig has built-in test blocks that run with `zig test`.\n\n## Build Something\n\nThe best way to learn is to build. Some project ideas:\n\n- **A command-line tool** -- a file processor, argument parser, or system utility\n- **A simple HTTP server** -- using Zig's standard library networking\n- **A data structure library** -- implement a hash map, linked list, or B-tree\n- **A game** -- using a Zig game framework or raw SDL bindings\n\n## References\n\n- [Zig Language Reference](https://ziglang.org/documentation/master/) -- the official language documentation.\n- [Zig Standard Library Documentation](https://ziglang.org/documentation/master/std/) -- API docs for the standard library.\n- [Ziglings](https://codeberg.org/ziglings/exercises/) -- small exercises to learn Zig.\n- [Zig News](https://zig.news/) -- community articles and tutorials.\n- [Zig GitHub](https://github.com/ziglang/zig) -- the source code and issue tracker.\n"
+ },
+ "lessons": [
+  {
+   "id": "hello-world",
+   "title": "Hello, World!",
+   "chapterId": "foundations",
+   "content": "## The Anatomy of a Zig Program\n\nEvery Zig source file begins with imports. Unlike C, there is no preprocessor. Instead, Zig uses a built-in function called `@import` to bring in other modules and the standard library.\n\n```zig\nconst std = @import(\"std\");\n```\n\nThis single line gives you access to the entire standard library through the `std` namespace. The `const` keyword means `std` cannot be reassigned. In Zig, everything is explicit and there are no hidden allocations or control flow.\n\n> Think of this as your \"first contact\" with Zig --- much like the Federation encountering a new species, the key is following the protocol exactly.\n\n### The Entry Point\n\nThe entry point of a Zig program is the `pub fn main` function. The `pub` keyword makes it public, meaning the runtime can find and call it:\n\n```zig\npub fn main() void {\n    std.debug.print(\"Hello, World!\\n\", .{});\n}\n```\n\nThe return type `void` means the function returns nothing. If your `main` function needs to signal errors, you can use `!void` instead, which we will cover in a later lesson.\n\n### Printing Output\n\nZig does not have a `println` function like Go or Python. Instead, you use `std.debug.print`, which takes a format string and a tuple of arguments:\n\n```zig\nstd.debug.print(\"Hello, {s}!\\n\", .{\"World\"});\n```\n\nThe `.{}` syntax creates an anonymous tuple. When you have no format arguments, you pass an empty tuple: `.{}`.\n\nThe `\\n` at the end of the format string adds a newline character. Unlike `fmt.Println` in Go, `std.debug.print` does not automatically add a newline, so you must include one yourself.\n\n### Format Specifiers\n\nZig's format strings use curly braces `{}` as placeholders:\n\n| Specifier | Description |\n|-----------|-------------|\n| `{}` | Default formatting |\n| `{s}` | String |\n| `{d}` | Integer |\n| `{any}` | Debug formatting for any type |\n\n### No Hidden Control Flow\n\nOne of Zig's core design principles is \"no hidden control flow.\" There are no hidden function calls, no operator overloading, and no implicit type conversions. What you see in the code is exactly what the machine does.\n\n### Your Task\n\nWrite a program that prints exactly `Hello, World!` followed by a newline to the output.",
+   "starterCode": "const std = @import(\"std\");\n\npub fn main() void {\n\t// Your code here\n}\n",
+   "solution": "const std = @import(\"std\");\n\npub fn main() void {\n\tstd.debug.print(\"Hello, World!\\n\", .{});\n}\n",
+   "tests": [
+    {
+     "name": "prints Hello, World!",
+     "expected": "Hello, World!\n"
+    }
+   ]
+  },
+  {
+   "id": "variables-and-types",
+   "title": "Variables & Types",
+   "chapterId": "foundations",
+   "content": "## Variables in Zig\n\nZig has two ways to declare bindings: `const` and `var`. The distinction is simple and enforced by the compiler.\n\n### Constants with `const`\n\nA `const` binding cannot be changed after initialization. If you do not need to mutate a value, always use `const`. The compiler will warn you if you use `var` when `const` would suffice.\n\n```zig\nconst x: i32 = 42;\nconst name = \"Zig\"; // type inferred as *const [3:0]u8\n```\n\n### Variables with `var`\n\nA `var` binding can be reassigned:\n\n```zig\nvar count: u32 = 0;\ncount += 1;\n```\n\n### Type Annotations and Inference\n\nYou can explicitly annotate the type, or let the compiler infer it:\n\n```zig\nconst explicit: i32 = 10;  // explicitly typed\nconst inferred = @as(i32, 10); // @as for explicit coercion\n```\n\n### Basic Types\n\nZig has a rich set of primitive types. Unlike C, the sizes are explicit in the type name:\n\n| Type | Description |\n|------|-------------|\n| `u8`, `u16`, `u32`, `u64` | Unsigned integers |\n| `i8`, `i16`, `i32`, `i64` | Signed integers |\n| `f32`, `f64` | Floating-point numbers |\n| `bool` | Boolean (`true` or `false`) |\n| `usize` | Pointer-sized unsigned integer |\n| `comptime_int` | Compile-time known integer (no fixed size) |\n\nThe naming convention is clear: `i` for signed, `u` for unsigned, followed by the bit width. No ambiguity about sizes, ever.\n\n> As Spock would say: \"Fascinating.\" Zig's type precision is entirely logical --- no room for ambiguity when the bit width is right there in the name.\n\n### Integer Literals\n\nZig supports several literal formats:\n\n```zig\nconst decimal = 42;\nconst hex = 0xFF;\nconst octal = 0o77;\nconst binary = 0b1010;\nconst with_separators = 1_000_000; // underscores for readability\n```\n\n### Type Coercion\n\nZig does not perform implicit type widening. If you have a `u8` and need a `u32`, you must be explicit:\n\n```zig\nconst small: u8 = 10;\nconst big: u32 = small; // OK: safe widening from u8 to u32\n```\n\nWidening to a larger type is allowed implicitly because no data can be lost. Narrowing requires an explicit `@intCast`.\n\n### Undefined\n\nIn Zig, you can declare a variable without initializing it by assigning `undefined`:\n\n```zig\nvar buffer: [256]u8 = undefined;\n```\n\nThis is explicitly opting into uninitialized memory. Zig never hides dangerous behavior behind defaults.\n\n### Your Task\n\nWrite a function `describe` that takes three parameters: a `name` of type `[]const u8`, a `year` of type `u16`, and a `typed` boolean of type `bool`. The function should print them in the format:\n\n`name: <name>, year: <year>, typed: <typed>`\n\nfollowed by a newline.\n\nFor example, calling `describe(\"Zig\", 2016, true)` should print:\n`name: Zig, year: 2016, typed: true`",
+   "starterCode": "const std = @import(\"std\");\n\npub fn describe(name: []const u8, year: u16, typed: bool) void {\n\t// Your code here\n}\n\npub fn main() void {\n\tdescribe(\"Zig\", 2016, true);\n}\n",
+   "solution": "const std = @import(\"std\");\n\npub fn describe(name: []const u8, year: u16, typed: bool) void {\n\tstd.debug.print(\"name: {s}, year: {}, typed: {}\\n\", .{ name, year, typed });\n}\n\npub fn main() void {\n\tdescribe(\"Zig\", 2016, true);\n}\n",
+   "tests": [
+    {
+     "name": "describe Zig",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() void {\n\tdescribe(\"Zig\", 2016, true);\n}",
+     "expected": "name: Zig, year: 2016, typed: true\n"
+    },
+    {
+     "name": "describe Rust",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() void {\n\tdescribe(\"Rust\", 2010, true);\n}",
+     "expected": "name: Rust, year: 2010, typed: true\n"
+    },
+    {
+     "name": "describe Python with typed false",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() void {\n\tdescribe(\"Python\", 1991, false);\n}",
+     "expected": "name: Python, year: 1991, typed: false\n"
+    },
+    {
+     "name": "describe C",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() void {\n\tdescribe(\"C\", 1972, true);\n}",
+     "expected": "name: C, year: 1972, typed: true\n"
+    }
+   ]
+  },
+  {
+   "id": "conditionals",
+   "title": "Conditionals",
+   "chapterId": "control-flow",
+   "content": "## Making Decisions in Zig\n\n### If / Else\n\nZig's `if` statement is straightforward. No parentheses around the condition, and braces are mandatory:\n\n```zig\nif (x > 10) {\n    std.debug.print(\"big\\n\", .{});\n} else if (x > 5) {\n    std.debug.print(\"medium\\n\", .{});\n} else {\n    std.debug.print(\"small\\n\", .{});\n}\n```\n\nNote that Zig *does* require parentheses around the condition, unlike Go. This is one area where Zig follows C tradition.\n\n### If as an Expression\n\nOne of Zig's powerful features is that `if` can be used as an expression, not just a statement. This means `if` can return a value:\n\n```zig\nconst label = if (x > 10) \"big\" else \"small\";\n```\n\nThis is similar to the ternary operator in C (`? :`), but more readable. The `else` branch is mandatory when using `if` as an expression.\n\n### If with Optionals\n\nZig has a special `if` syntax for unwrapping optional values:\n\n```zig\nconst maybe_value: ?i32 = 42;\nif (maybe_value) |value| {\n    std.debug.print(\"got: {}\\n\", .{value});\n} else {\n    std.debug.print(\"no value\\n\", .{});\n}\n```\n\nThe `|value|` syntax captures the unwrapped non-null value. This eliminates null pointer errors at compile time.\n\n### Switch\n\nZig's `switch` is an expression, which means it always produces a value. It is exhaustive: you must handle every possible case or provide an `else` branch:\n\n```zig\nconst result = switch (day) {\n    .monday => \"start of the week\",\n    .friday => \"almost weekend\",\n    else => \"regular day\",\n};\n```\n\nSwitch on integers:\n\n```zig\nconst label = switch (score) {\n    0...59 => \"fail\",\n    60...79 => \"pass\",\n    80...100 => \"excellent\",\n    else => \"invalid\",\n};\n```\n\nThe `...` syntax defines an inclusive range. This is unique to Zig and makes range matching concise and clear.\n\n### Switch vs If-Else Chains\n\n> \"The needs of the many outweigh the needs of the few.\" --- Spock's logic applies to conditionals too: `switch` serves the many cases elegantly, while `if-else` handles the few complex ones.\n\nUse `switch` when you have multiple discrete values or ranges to match against. Use `if-else` chains when conditions are complex expressions that do not map cleanly to a single value.\n\n### Your Task\n\nWrite a function `classifyTemp` that takes an `i32` temperature in Celsius and returns a `[]const u8` string:\n- `\"freezing\"` if temp <= 0\n- `\"cold\"` if temp <= 15\n- `\"warm\"` if temp <= 30\n- `\"hot\"` if temp > 30",
+   "starterCode": "const std = @import(\"std\");\n\npub fn classifyTemp(temp: i32) []const u8 {\n\t// Your code here\n\treturn \"\";\n}\n\npub fn main() void {\n\tstd.debug.print(\"{s}\\n\", .{classifyTemp(-5)});\n\tstd.debug.print(\"{s}\\n\", .{classifyTemp(10)});\n\tstd.debug.print(\"{s}\\n\", .{classifyTemp(25)});\n\tstd.debug.print(\"{s}\\n\", .{classifyTemp(35)});\n}\n",
+   "solution": "const std = @import(\"std\");\n\npub fn classifyTemp(temp: i32) []const u8 {\n\tif (temp <= 0) {\n\t\treturn \"freezing\";\n\t} else if (temp <= 15) {\n\t\treturn \"cold\";\n\t} else if (temp <= 30) {\n\t\treturn \"warm\";\n\t} else {\n\t\treturn \"hot\";\n\t}\n}\n\npub fn main() void {\n\tstd.debug.print(\"{s}\\n\", .{classifyTemp(-5)});\n\tstd.debug.print(\"{s}\\n\", .{classifyTemp(10)});\n\tstd.debug.print(\"{s}\\n\", .{classifyTemp(25)});\n\tstd.debug.print(\"{s}\\n\", .{classifyTemp(35)});\n}\n",
+   "tests": [
+    {
+     "name": "freezing (-5)",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() void {\n\tstd.debug.print(\"{s}\\n\", .{classifyTemp(-5)});\n}",
+     "expected": "freezing\n"
+    },
+    {
+     "name": "cold (10)",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() void {\n\tstd.debug.print(\"{s}\\n\", .{classifyTemp(10)});\n}",
+     "expected": "cold\n"
+    },
+    {
+     "name": "warm (25)",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() void {\n\tstd.debug.print(\"{s}\\n\", .{classifyTemp(25)});\n}",
+     "expected": "warm\n"
+    },
+    {
+     "name": "hot (35)",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() void {\n\tstd.debug.print(\"{s}\\n\", .{classifyTemp(35)});\n}",
+     "expected": "hot\n"
+    },
+    {
+     "name": "edge case: exactly 0",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() void {\n\tstd.debug.print(\"{s}\\n\", .{classifyTemp(0)});\n}",
+     "expected": "freezing\n"
+    }
+   ]
+  },
+  {
+   "id": "loops",
+   "title": "Loops",
+   "chapterId": "control-flow",
+   "content": "## Looping in Zig\n\nZig has two loop constructs: `while` and `for`. There is no C-style three-component `for` loop. Instead, Zig's loops are minimal and explicit.\n\n### While Loops\n\nThe `while` loop executes as long as its condition is true:\n\n```zig\nvar i: u32 = 0;\nwhile (i < 5) {\n    std.debug.print(\"{}\\n\", .{i});\n    i += 1;\n}\n```\n\n### While with Continue Expression\n\nZig's `while` has an optional *continue expression* that runs at the end of each iteration, similar to the post-statement in a C `for` loop:\n\n```zig\nvar i: u32 = 0;\nwhile (i < 5) : (i += 1) {\n    std.debug.print(\"{}\\n\", .{i});\n}\n```\n\nThis is the idiomatic way to write a counting loop in Zig. The continue expression `(i += 1)` runs after each iteration, including when `continue` is used.\n\n> Loops gone wrong can feel like the TNG episode \"Cause and Effect\" --- the Enterprise stuck repeating the same disaster over and over. Always make sure your loop condition will eventually end!\n\n### For Loops\n\nZig's `for` loop iterates over slices and arrays. It does not count. If you want to count, use `while`:\n\n```zig\nconst names = [_][]const u8{ \"Alice\", \"Bob\", \"Charlie\" };\nfor (names) |name| {\n    std.debug.print(\"{s}\\n\", .{name});\n}\n```\n\nYou can also get the index:\n\n```zig\nfor (names, 0..) |name, i| {\n    std.debug.print(\"{}: {s}\\n\", .{ i, name });\n}\n```\n\n### Break and Continue\n\n`break` exits the loop immediately. `continue` skips to the next iteration:\n\n```zig\nvar i: u32 = 0;\nwhile (i < 10) : (i += 1) {\n    if (i == 5) break;\n    if (i % 2 == 0) continue;\n    std.debug.print(\"{}\\n\", .{i}); // prints 1, 3\n}\n```\n\n### Loops as Expressions\n\nLike `if`, Zig loops can be expressions. A `for` or `while` loop with an `else` branch returns a value:\n\n```zig\nconst target: u32 = 7;\nvar i: u32 = 0;\nconst result = while (i < 10) : (i += 1) {\n    if (i == target) break i;\n} else 0; // default if loop completes without breaking\n```\n\n### Ranges with `0..n`\n\nYou can iterate over a range by creating a range from a slice or using `0..n` syntax with `for`:\n\n```zig\nfor (0..5) |i| {\n    std.debug.print(\"{}\\n\", .{i}); // prints 0 through 4\n}\n```\n\n### Your Task\n\nWrite a function `fizzBuzz` that takes a `u32` parameter `n` and prints the numbers from 1 to `n` (inclusive), one per line, with these substitutions:\n- Print `\"FizzBuzz\"` if the number is divisible by both 3 and 5\n- Print `\"Fizz\"` if the number is divisible by 3\n- Print `\"Buzz\"` if the number is divisible by 5\n- Print the number otherwise",
+   "starterCode": "const std = @import(\"std\");\n\npub fn fizzBuzz(n: u32) void {\n\t// Your code here\n}\n\npub fn main() void {\n\tfizzBuzz(15);\n}\n",
+   "solution": "const std = @import(\"std\");\n\npub fn fizzBuzz(n: u32) void {\n\tvar i: u32 = 1;\n\twhile (i <= n) : (i += 1) {\n\t\tif (i % 15 == 0) {\n\t\t\tstd.debug.print(\"FizzBuzz\\n\", .{});\n\t\t} else if (i % 3 == 0) {\n\t\t\tstd.debug.print(\"Fizz\\n\", .{});\n\t\t} else if (i % 5 == 0) {\n\t\t\tstd.debug.print(\"Buzz\\n\", .{});\n\t\t} else {\n\t\t\tstd.debug.print(\"{}\\n\", .{i});\n\t\t}\n\t}\n}\n\npub fn main() void {\n\tfizzBuzz(15);\n}\n",
+   "tests": [
+    {
+     "name": "fizzBuzz(15)",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() void {\n\tfizzBuzz(15);\n}",
+     "expected": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz\n"
+    },
+    {
+     "name": "fizzBuzz(5)",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() void {\n\tfizzBuzz(5);\n}",
+     "expected": "1\n2\nFizz\n4\nBuzz\n"
+    },
+    {
+     "name": "fizzBuzz(1)",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() void {\n\tfizzBuzz(1);\n}",
+     "expected": "1\n"
+    },
+    {
+     "name": "fizzBuzz(3)",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() void {\n\tfizzBuzz(3);\n}",
+     "expected": "1\n2\nFizz\n"
+    }
+   ]
+  },
+  {
+   "id": "functions",
+   "title": "Functions",
+   "chapterId": "functions-chapter",
+   "content": "## Functions in Zig\n\nFunctions are declared with `fn`, followed by the name, parameters, and return type:\n\n```zig\nfn add(a: i32, b: i32) i32 {\n    return a + b;\n}\n```\n\nParameter types come after the parameter name, separated by a colon. Every parameter must have an explicit type. The return type follows the closing parenthesis.\n\n### Public Functions\n\nBy default, functions are private to their file. The `pub` keyword makes them accessible from other modules:\n\n```zig\npub fn greet(name: []const u8) void {\n    std.debug.print(\"Hello, {s}!\\n\", .{name});\n}\n```\n\n### Void Return Type\n\nFunctions that do not return a value use `void`:\n\n```zig\nfn logMessage(msg: []const u8) void {\n    std.debug.print(\"{s}\\n\", .{msg});\n}\n```\n\n### Implicit Return\n\nThe last expression in a function can be returned without the `return` keyword if the function body is a block expression. However, in practice, using explicit `return` statements is more common and idiomatic in Zig.\n\n### Comptime Parameters\n\nZig has a powerful feature called `comptime`. You can mark parameters as compile-time known:\n\n```zig\nfn multiply(comptime T: type, a: T, b: T) T {\n    return a * b;\n}\n\nconst result = multiply(i32, 5, 3); // 15\n```\n\nThis is Zig's approach to generics. Instead of a separate generics syntax, you pass types as compile-time parameters. The compiler generates specialized code for each type.\n\n> Like Scotty's engineering protocols on the Enterprise, every function should have a clear mission, well-defined inputs, and a predictable output. \"She cannae take any more, Captain!\" --- unless the function signature says she can.\n\n### Function Pointers\n\nFunctions are first-class values. You can store them in variables and pass them as arguments:\n\n```zig\nfn double(x: i32) i32 {\n    return x * 2;\n}\n\nfn apply(f: *const fn (i32) i32, value: i32) i32 {\n    return f(value);\n}\n\nconst result = apply(double, 5); // 10\n```\n\n### Multiple Return Values via Structs\n\nZig does not have built-in multiple return values like Go. Instead, you return a struct:\n\n```zig\nconst MinMax = struct { min: i32, max: i32 };\n\nfn minMax(values: []const i32) MinMax {\n    var min = values[0];\n    var max = values[0];\n    for (values[1..]) |v| {\n        if (v < min) min = v;\n        if (v > max) max = v;\n    }\n    return .{ .min = min, .max = max };\n}\n```\n\n### Your Task\n\nWrite two functions:\n\n1. `max` - takes two `i32` parameters and returns the larger one as `i32`\n2. `clamp` - takes three `i32` parameters (`value`, `lower`, `upper`) and returns the value clamped to the range `[lower, upper]`. If `value < lower`, return `lower`. If `value > upper`, return `upper`. Otherwise, return `value`.\n\nHint: you can call `max` from within `clamp`, or write `clamp` independently.",
+   "starterCode": "const std = @import(\"std\");\n\npub fn max(a: i32, b: i32) i32 {\n\t// Your code here\n\treturn 0;\n}\n\npub fn clamp(value: i32, lower: i32, upper: i32) i32 {\n\t// Your code here\n\treturn 0;\n}\n\npub fn main() void {\n\tstd.debug.print(\"max(3, 7) = {}\\n\", .{max(3, 7)});\n\tstd.debug.print(\"clamp(15, 0, 10) = {}\\n\", .{clamp(15, 0, 10)});\n}\n",
+   "solution": "const std = @import(\"std\");\n\npub fn max(a: i32, b: i32) i32 {\n\tif (a > b) {\n\t\treturn a;\n\t}\n\treturn b;\n}\n\npub fn clamp(value: i32, lower: i32, upper: i32) i32 {\n\tif (value < lower) {\n\t\treturn lower;\n\t}\n\tif (value > upper) {\n\t\treturn upper;\n\t}\n\treturn value;\n}\n\npub fn main() void {\n\tstd.debug.print(\"max(3, 7) = {}\\n\", .{max(3, 7)});\n\tstd.debug.print(\"clamp(15, 0, 10) = {}\\n\", .{clamp(15, 0, 10)});\n}\n",
+   "tests": [
+    {
+     "name": "max(3, 7) returns 7",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() void {\n\tstd.debug.print(\"{}\\n\", .{max(3, 7)});\n}",
+     "expected": "7\n"
+    },
+    {
+     "name": "max(-2, -5) returns -2",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() void {\n\tstd.debug.print(\"{}\\n\", .{max(-2, -5)});\n}",
+     "expected": "-2\n"
+    },
+    {
+     "name": "clamp(15, 0, 10) returns 10",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() void {\n\tstd.debug.print(\"{}\\n\", .{clamp(15, 0, 10)});\n}",
+     "expected": "10\n"
+    },
+    {
+     "name": "clamp(-5, 0, 10) returns 0",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() void {\n\tstd.debug.print(\"{}\\n\", .{clamp(-5, 0, 10)});\n}",
+     "expected": "0\n"
+    },
+    {
+     "name": "clamp(5, 0, 10) returns 5 (within range)",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() void {\n\tstd.debug.print(\"{}\\n\", .{clamp(5, 0, 10)});\n}",
+     "expected": "5\n"
+    }
+   ]
+  },
+  {
+   "id": "error-handling",
+   "title": "Error Handling",
+   "chapterId": "functions-chapter",
+   "content": "## Errors as Values in Zig\n\nZig does not have exceptions. Like Go, it treats errors as values. But Zig goes further: errors are a first-class part of the type system, enforced at compile time.\n\n### Error Sets\n\nAn error set is an enumeration of possible error values:\n\n```zig\nconst FileError = error{\n    NotFound,\n    PermissionDenied,\n    OutOfMemory,\n};\n```\n\nYou can also let the compiler infer the error set from a function's body by using `!` without naming a specific set.\n\n### Error Union Types\n\nAn error union combines a normal type with an error set. The syntax is `ErrorSet!ValueType`:\n\n```zig\nfn divide(a: f64, b: f64) error{DivisionByZero}!f64 {\n    if (b == 0.0) return error.DivisionByZero;\n    return a / b;\n}\n```\n\nThe inferred shorthand uses just `!`:\n\n```zig\nfn divide(a: f64, b: f64) !f64 {\n    if (b == 0.0) return error.DivisionByZero;\n    return a / b;\n}\n```\n\n### try\n\nThe `try` keyword unwraps an error union. If the value is an error, it immediately returns that error from the current function:\n\n```zig\nfn doWork() !void {\n    const result = try divide(10.0, 0.0);\n    // If divide returns an error, doWork returns that same error\n    std.debug.print(\"result: {}\\n\", .{result});\n}\n```\n\n`try x` is shorthand for `x catch |err| return err`. It propagates errors up the call stack without boilerplate.\n\n> Red alert! Error propagation in Zig works much like the Enterprise's alert system --- the problem is detected at the source and escalated up the chain of command until someone handles it.\n\n### catch\n\nThe `catch` keyword handles errors inline. You can provide a default value or run a block:\n\n```zig\nconst value = divide(10.0, 0.0) catch 0.0;\n// value is 0.0 if divide returned an error\n```\n\nWith a capture:\n\n```zig\nconst value = divide(10.0, 0.0) catch |err| {\n    std.debug.print(\"error: {}\\n\", .{err});\n    return;\n};\n```\n\n### Error in main\n\nThe `main` function can return `!void` to propagate errors. If an error reaches `main`, the program terminates with an error trace:\n\n```zig\npub fn main() !void {\n    const result = try divide(10.0, 3.0);\n    std.debug.print(\"{}\\n\", .{result});\n}\n```\n\n### Custom Error Sets\n\nYou can define descriptive error sets for your domain:\n\n```zig\nconst ValidationError = error{\n    TooShort,\n    TooLong,\n    InvalidCharacter,\n};\n\nfn validateUsername(name: []const u8) ValidationError!void {\n    if (name.len < 3) return error.TooShort;\n    if (name.len > 20) return error.TooLong;\n}\n```\n\n### Merging Error Sets\n\nError sets can be merged with `||`:\n\n```zig\nconst IoError = error{ ReadFailed, WriteFailed };\nconst ParseError = error{ InvalidFormat, UnexpectedToken };\nconst AppError = IoError || ParseError;\n```\n\n### Your Task\n\nWrite a function `validateAge` that takes an `i32` and returns `error{Negative,Unrealistic}!void`:\n\n- If age is negative, return `error.Negative`\n- If age is greater than 150, return `error.Unrealistic`\n- Otherwise, return normally (no error)\n\nThen write a helper function `checkAge` that takes an `i32`, calls `validateAge`, and prints:\n- `\"valid\"` if no error\n- `\"age cannot be negative\"` if the error is `Negative`\n- `\"age is unrealistic\"` if the error is `Unrealistic`\n\nEach message should be followed by a newline.",
+   "starterCode": "const std = @import(\"std\");\n\npub fn validateAge(age: i32) error{ Negative, Unrealistic }!void {\n\t// Your code here\n}\n\npub fn checkAge(age: i32) void {\n\t// Call validateAge and handle the result\n\t// Print \"valid\", \"age cannot be negative\", or \"age is unrealistic\"\n}\n\npub fn main() void {\n\tcheckAge(25);\n\tcheckAge(-1);\n\tcheckAge(200);\n}\n",
+   "solution": "const std = @import(\"std\");\n\npub fn validateAge(age: i32) error{ Negative, Unrealistic }!void {\n\tif (age < 0) return error.Negative;\n\tif (age > 150) return error.Unrealistic;\n}\n\npub fn checkAge(age: i32) void {\n\tvalidateAge(age) catch |err| {\n\t\tswitch (err) {\n\t\t\terror.Negative => std.debug.print(\"age cannot be negative\\n\", .{}),\n\t\t\terror.Unrealistic => std.debug.print(\"age is unrealistic\\n\", .{}),\n\t\t}\n\t\treturn;\n\t};\n\tstd.debug.print(\"valid\\n\", .{});\n}\n\npub fn main() void {\n\tcheckAge(25);\n\tcheckAge(-1);\n\tcheckAge(200);\n}\n",
+   "tests": [
+    {
+     "name": "valid age (25)",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() void {\n\tcheckAge(25);\n}",
+     "expected": "valid\n"
+    },
+    {
+     "name": "negative age (-1)",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() void {\n\tcheckAge(-1);\n}",
+     "expected": "age cannot be negative\n"
+    },
+    {
+     "name": "unrealistic age (200)",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() void {\n\tcheckAge(200);\n}",
+     "expected": "age is unrealistic\n"
+    },
+    {
+     "name": "edge case: age 0 is valid",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() void {\n\tcheckAge(0);\n}",
+     "expected": "valid\n"
+    },
+    {
+     "name": "edge case: age 150 is valid",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() void {\n\tcheckAge(150);\n}",
+     "expected": "valid\n"
+    }
+   ]
+  },
+  {
+   "id": "arrays-and-slices",
+   "title": "Arrays & Slices",
+   "chapterId": "data-structures",
+   "content": "## Fixed-Size Arrays and Flexible Slices\n\nZig provides two closely related sequence types: **arrays** with a compile-time known length, and **slices** that represent a view into a contiguous block of memory. Understanding the distinction is essential to writing correct Zig code.\n\n### Arrays\n\nAn array has a fixed size that is part of its type. `[5]u8` is a completely different type from `[3]u8`. The size is always known at compile time:\n\n```zig\n// Array literal with explicit type\nconst a: [5]u8 = .{ 1, 2, 3, 4, 5 };\n\n// The compiler can infer the length\nconst b = [_]u8{ 10, 20, 30 };\n\n// An array of 100 zeros\nconst zeros = [_]u8{0} ** 100;\n\n// An array initialized with a fill value\nvar buf: [256]u8 = undefined;\n```\n\nYou access elements with bracket notation, and the length is available through the `len` field:\n\n```zig\nconst arr = [_]i32{ 10, 20, 30, 40, 50 };\nconst first = arr[0];        // 10\nconst length = arr.len;      // 5\n```\n\nZig performs bounds checking at runtime in safe build modes. Accessing `arr[5]` on a 5-element array would trigger a panic, not silent undefined behavior.\n\n> Think of arrays like the Enterprise's photon torpedo banks --- each slot is indexed, loaded, and ready to fire. Try to access a tube that does not exist and the tactical officer will let you know.\n\n### Slices\n\nA slice is a pointer-and-length pair that refers to a portion of an array (or any contiguous memory). The type `[]const u8` means \"a slice of constant bytes.\" Slices do not own their memory; they borrow it.\n\n```zig\nconst arr = [_]i32{ 1, 2, 3, 4, 5 };\n\n// Slice the entire array\nconst all: []const i32 = &arr;\n\n// Slice a subrange: indices 1, 2, 3 (end is exclusive)\nconst middle: []const i32 = arr[1..4];\n```\n\nA mutable slice uses `[]T` instead of `[]const T`:\n\n```zig\nvar data = [_]u8{ 'h', 'e', 'l', 'l', 'o' };\nvar s: []u8 = &data;\ns[0] = 'H';  // modifies the original array\n```\n\n### Slice Length\n\nJust like arrays, slices have a `len` field:\n\n```zig\nconst nums = [_]i32{ 10, 20, 30, 40, 50 };\nconst s = nums[1..4];\nstd.debug.print(\"length: {}\\n\", .{s.len}); // length: 3\n```\n\n### Iterating Over Arrays and Slices\n\nUse a `for` loop to iterate. You can capture both the element and an optional index:\n\n```zig\nconst items = [_]i32{ 10, 20, 30 };\nfor (items) |item| {\n    std.debug.print(\"{}\\n\", .{item});\n}\n\n// With index\nfor (items, 0..) |item, i| {\n    std.debug.print(\"[{}] = {}\\n\", .{ i, item });\n}\n```\n\n### Passing Arrays to Functions\n\nFunctions typically accept slices rather than fixed-size arrays. This makes them generic over any length:\n\n```zig\nfn sum(values: []const i32) i32 {\n    var total: i32 = 0;\n    for (values) |v| {\n        total += v;\n    }\n    return total;\n}\n```\n\nTo pass an array to a function that takes a slice, use the address-of operator `&`:\n\n```zig\nconst arr = [_]i32{ 1, 2, 3 };\nconst result = sum(&arr);\n```\n\n### Your Task\n\nWrite two functions:\n\n- `sumSlice(values: []const i32) i32` --- returns the sum of all elements in the slice.\n- `countNonZero(values: []const i32) usize` --- returns the number of elements that are not zero.",
+   "starterCode": "const std = @import(\"std\");\n\nfn sumSlice(values: []const i32) i32 {\n\t// Your code here\n\treturn 0;\n}\n\nfn countNonZero(values: []const i32) usize {\n\t// Your code here\n\treturn 0;\n}\n\npub fn main() !void {\n\tconst arr = [_]i32{ 1, 2, 0, 4, 0, 6 };\n\tstd.debug.print(\"{}\\n\", .{sumSlice(&arr)});\n\tstd.debug.print(\"{}\\n\", .{countNonZero(&arr)});\n}\n",
+   "solution": "const std = @import(\"std\");\n\nfn sumSlice(values: []const i32) i32 {\n\tvar total: i32 = 0;\n\tfor (values) |v| {\n\t\ttotal += v;\n\t}\n\treturn total;\n}\n\nfn countNonZero(values: []const i32) usize {\n\tvar count: usize = 0;\n\tfor (values) |v| {\n\t\tif (v != 0) {\n\t\t\tcount += 1;\n\t\t}\n\t}\n\treturn count;\n}\n\npub fn main() !void {\n\tconst arr = [_]i32{ 1, 2, 0, 4, 0, 6 };\n\tstd.debug.print(\"{}\\n\", .{sumSlice(&arr)});\n\tstd.debug.print(\"{}\\n\", .{countNonZero(&arr)});\n}\n",
+   "tests": [
+    {
+     "name": "sumSlice of {1, 2, 0, 4, 0, 6}",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tconst arr = [_]i32{ 1, 2, 0, 4, 0, 6 };\n\tstd.debug.print(\"{}\\n\", .{sumSlice(&arr)});\n}\n",
+     "expected": "13\n"
+    },
+    {
+     "name": "sumSlice of empty slice",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tconst arr = [_]i32{};\n\tstd.debug.print(\"{}\\n\", .{sumSlice(&arr)});\n}\n",
+     "expected": "0\n"
+    },
+    {
+     "name": "countNonZero of {1, 2, 0, 4, 0, 6}",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tconst arr = [_]i32{ 1, 2, 0, 4, 0, 6 };\n\tstd.debug.print(\"{}\\n\", .{countNonZero(&arr)});\n}\n",
+     "expected": "4\n"
+    },
+    {
+     "name": "countNonZero of all zeros",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tconst arr = [_]i32{ 0, 0, 0 };\n\tstd.debug.print(\"{}\\n\", .{countNonZero(&arr)});\n}\n",
+     "expected": "0\n"
+    }
+   ]
+  },
+  {
+   "id": "structs",
+   "title": "Structs",
+   "chapterId": "data-structures",
+   "content": "## Grouping Data with Structs\n\nStructs are Zig's primary tool for defining custom composite types. They group related data together and can have methods attached to them. If you are coming from C, Zig structs will feel familiar but with significant improvements. If you are coming from an object-oriented language, structs replace classes but without inheritance.\n\n### Defining a Struct\n\n```zig\nconst Point = struct {\n    x: f64,\n    y: f64,\n};\n```\n\nNote the trailing comma after the last field. Zig encourages this style because it makes diffs cleaner when you add or remove fields.\n\n### Creating Instances\n\n```zig\nconst p = Point{ .x = 3.0, .y = 4.0 };\n```\n\nFields are always initialized with the `.` prefix syntax. There is no positional initialization: you must name every field. This is a deliberate design choice that keeps code readable as structs evolve.\n\n> Every starship needs a well-defined blueprint before it leaves the shipyard. A Zig struct is no different --- every field must be accounted for, or the compiler refuses to let it launch.\n\n### Default Values\n\nFields can have default values. Any field with a default can be omitted when constructing the struct:\n\n```zig\nconst Config = struct {\n    width: u32 = 800,\n    height: u32 = 600,\n    fullscreen: bool = false,\n};\n\nconst c = Config{ .fullscreen = true };\n// c.width is 800, c.height is 600\n```\n\n### Methods\n\nMethods in Zig are functions declared inside a struct that take `self` (or `*self` for mutation) as their first parameter:\n\n```zig\nconst Point = struct {\n    x: f64,\n    y: f64,\n\n    fn distanceFromOrigin(self: Point) f64 {\n        return @sqrt(self.x * self.x + self.y * self.y);\n    }\n\n    fn translate(self: *Point, dx: f64, dy: f64) void {\n        self.x += dx;\n        self.y += dy;\n    }\n};\n```\n\nCall methods with dot syntax:\n\n```zig\nvar p = Point{ .x = 3.0, .y = 4.0 };\nconst d = p.distanceFromOrigin(); // 5.0\np.translate(1.0, 1.0);           // p is now {4.0, 5.0}\n```\n\nWhen the method does not need to modify the struct, use `self: Point` (value). When it does, use `self: *Point` (pointer).\n\n### Namespace Functions\n\nStructs can also contain functions that do not take `self`. These act as namespace-scoped functions, similar to static methods:\n\n```zig\nconst Point = struct {\n    x: f64,\n    y: f64,\n\n    fn origin() Point {\n        return Point{ .x = 0, .y = 0 };\n    }\n};\n\nconst p = Point.origin();\n```\n\n### Packed Structs\n\nZig also supports `packed struct` when you need exact control over memory layout, such as when mapping hardware registers or binary protocols:\n\n```zig\nconst Flags = packed struct {\n    read: bool,\n    write: bool,\n    execute: bool,\n    _padding: u5 = 0,\n};\n```\n\nA `packed struct` has no padding between fields and guarantees a specific bit layout.\n\n### Your Task\n\nDefine a `Rectangle` struct with fields `width` and `height` (both `f64`).\n\nAdd two methods:\n- `area(self: Rectangle) f64` --- returns the area (width times height).\n- `scale(self: *Rectangle, factor: f64) void` --- multiplies both width and height by the given factor.",
+   "starterCode": "const std = @import(\"std\");\n\n// Define your Rectangle struct here with width and height fields\n// Add area() and scale() methods\n\npub fn main() !void {\n\tvar r = Rectangle{ .width = 5.0, .height = 3.0 };\n\tstd.debug.print(\"{d:.1}\\n\", .{r.area()});\n\tr.scale(2.0);\n\tstd.debug.print(\"{d:.1}\\n\", .{r.area()});\n}\n",
+   "solution": "const std = @import(\"std\");\n\nconst Rectangle = struct {\n\twidth: f64,\n\theight: f64,\n\n\tfn area(self: Rectangle) f64 {\n\t\treturn self.width * self.height;\n\t}\n\n\tfn scale(self: *Rectangle, factor: f64) void {\n\t\tself.width *= factor;\n\t\tself.height *= factor;\n\t}\n};\n\npub fn main() !void {\n\tvar r = Rectangle{ .width = 5.0, .height = 3.0 };\n\tstd.debug.print(\"{d:.1}\\n\", .{r.area()});\n\tr.scale(2.0);\n\tstd.debug.print(\"{d:.1}\\n\", .{r.area()});\n}\n",
+   "tests": [
+    {
+     "name": "area of 5x3",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tconst r = Rectangle{ .width = 5.0, .height = 3.0 };\n\tstd.debug.print(\"{d:.1}\\n\", .{r.area()});\n}\n",
+     "expected": "15.0\n"
+    },
+    {
+     "name": "area of 1x1",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tconst r = Rectangle{ .width = 1.0, .height = 1.0 };\n\tstd.debug.print(\"{d:.1}\\n\", .{r.area()});\n}\n",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "scale by 2 then area",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tvar r = Rectangle{ .width = 5.0, .height = 3.0 };\n\tr.scale(2.0);\n\tstd.debug.print(\"{d:.1}\\n\", .{r.area()});\n}\n",
+     "expected": "60.0\n"
+    },
+    {
+     "name": "scale by 0.5 then area",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tvar r = Rectangle{ .width = 10.0, .height = 4.0 };\n\tr.scale(0.5);\n\tstd.debug.print(\"{d:.1}\\n\", .{r.area()});\n}\n",
+     "expected": "10.0\n"
+    }
+   ]
+  },
+  {
+   "id": "recursive-data-structures",
+   "title": "Recursive Data Structures",
+   "chapterId": "data-structures",
+   "content": "## Building Linked Lists and Trees in Zig\n\nRecursive data structures --- where a type refers to itself --- are fundamental in computer science. Linked lists, trees, and graphs all depend on them. In Zig, building these structures requires combining several concepts you have already learned: structs, optional pointers, and allocators.\n\n### The Problem with Direct Recursion\n\nIn many languages, you can write something like `struct Node { value: i32, next: Node }`. In Zig, this is illegal because the compiler needs to know the size of every type, and a struct that contains itself would be infinitely large:\n\n```zig\n// COMPILE ERROR: struct has infinite size\nconst Node = struct {\n    value: i32,\n    next: Node,\n};\n```\n\n### The Solution: Optional Pointers\n\nThe fix is to use a pointer instead. A pointer has a fixed size (8 bytes on a 64-bit system) regardless of what it points to. Combined with optionals, you get a nullable link:\n\n```zig\nconst Node = struct {\n    value: i32,\n    next: ?*Node,\n};\n```\n\nThe type `?*Node` means \"either a pointer to a Node, or null.\" This is how you represent the end of a linked list.\n\n> In the Delta Quadrant, Voyager's supply chain was a linked list of trading posts --- each one pointing to the next, until the chain ended with null (or a hostile species).\n\n### Creating Nodes on the Heap\n\nSince recursive structures have unknown depth, you typically allocate nodes on the heap using an allocator:\n\n```zig\nconst std = @import(\"std\");\n\nconst Node = struct {\n    value: i32,\n    next: ?*Node,\n};\n\npub fn main() !void {\n    const allocator = std.heap.page_allocator;\n\n    const node3 = try allocator.create(Node);\n    node3.* = Node{ .value = 30, .next = null };\n\n    const node2 = try allocator.create(Node);\n    node2.* = Node{ .value = 20, .next = node3 };\n\n    const node1 = try allocator.create(Node);\n    node1.* = Node{ .value = 10, .next = node2 };\n\n    // Traverse: 10 -> 20 -> 30\n    var current: ?*Node = node1;\n    while (current) |node| {\n        std.debug.print(\"{}\\n\", .{node.value});\n        current = node.next;\n    }\n}\n```\n\n### Traversal Pattern\n\nThe idiomatic traversal uses `while` with optional unwrapping:\n\n```zig\nvar current: ?*Node = head;\nwhile (current) |node| {\n    // process node.value\n    current = node.next;\n}\n```\n\nThis is safe: the loop body only runs when `current` is non-null, and `node` is the unwrapped pointer. The loop ends when `current` becomes `null`.\n\n### Binary Trees\n\nThe same pattern extends to binary trees by using two optional pointers:\n\n```zig\nconst TreeNode = struct {\n    value: i32,\n    left: ?*TreeNode,\n    right: ?*TreeNode,\n};\n```\n\nYou can then write recursive functions that operate on trees:\n\n```zig\nfn treeSum(node: ?*const TreeNode) i32 {\n    const n = node orelse return 0;\n    return n.value + treeSum(n.left) + treeSum(n.right);\n}\n```\n\n### Freeing Recursive Structures\n\nWhen you allocate nodes on the heap, you must free them. For a linked list, traverse and destroy each node:\n\n```zig\nfn freeList(allocator: std.mem.Allocator, head: ?*Node) void {\n    var current = head;\n    while (current) |node| {\n        const next = node.next;\n        allocator.destroy(node);\n        current = next;\n    }\n}\n```\n\nNote that you must save `node.next` before destroying the node, since the memory becomes invalid after `destroy`.\n\n### Your Task\n\nDefine a `Node` struct with fields `value: i32` and `next: ?*Node`.\n\nWrite two functions:\n\n- `listLength(head: ?*const Node) u32` --- returns the number of nodes in the linked list. If `head` is null, return 0.\n- `listSum(head: ?*const Node) i32` --- returns the sum of all values in the linked list. If `head` is null, return 0.",
+   "starterCode": "const std = @import(\"std\");\n\nconst Node = struct {\n\tvalue: i32,\n\tnext: ?*Node,\n};\n\nfn listLength(head: ?*const Node) u32 {\n\t// Your code here: count the nodes\n\t_ = head;\n\treturn 0;\n}\n\nfn listSum(head: ?*const Node) i32 {\n\t// Your code here: sum the values\n\t_ = head;\n\treturn 0;\n}\n\npub fn main() !void {\n\tconst allocator = std.heap.page_allocator;\n\n\tconst n3 = try allocator.create(Node);\n\tn3.* = Node{ .value = 30, .next = null };\n\n\tconst n2 = try allocator.create(Node);\n\tn2.* = Node{ .value = 20, .next = n3 };\n\n\tconst n1 = try allocator.create(Node);\n\tn1.* = Node{ .value = 10, .next = n2 };\n\n\tstd.debug.print(\"{}\\n\", .{listLength(n1)});\n\tstd.debug.print(\"{}\\n\", .{listSum(n1)});\n}\n",
+   "solution": "const std = @import(\"std\");\n\nconst Node = struct {\n\tvalue: i32,\n\tnext: ?*Node,\n};\n\nfn listLength(head: ?*const Node) u32 {\n\tvar count: u32 = 0;\n\tvar current = head;\n\twhile (current) |node| {\n\t\tcount += 1;\n\t\tcurrent = node.next;\n\t}\n\treturn count;\n}\n\nfn listSum(head: ?*const Node) i32 {\n\tvar total: i32 = 0;\n\tvar current = head;\n\twhile (current) |node| {\n\t\ttotal += node.value;\n\t\tcurrent = node.next;\n\t}\n\treturn total;\n}\n\npub fn main() !void {\n\tconst allocator = std.heap.page_allocator;\n\n\tconst n3 = try allocator.create(Node);\n\tn3.* = Node{ .value = 30, .next = null };\n\n\tconst n2 = try allocator.create(Node);\n\tn2.* = Node{ .value = 20, .next = n3 };\n\n\tconst n1 = try allocator.create(Node);\n\tn1.* = Node{ .value = 10, .next = n2 };\n\n\tstd.debug.print(\"{}\\n\", .{listLength(n1)});\n\tstd.debug.print(\"{}\\n\", .{listSum(n1)});\n}\n",
+   "tests": [
+    {
+     "name": "length of 3-node list is 3",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tconst allocator = std.heap.page_allocator;\n\tconst n3 = try allocator.create(Node);\n\tn3.* = Node{ .value = 30, .next = null };\n\tconst n2 = try allocator.create(Node);\n\tn2.* = Node{ .value = 20, .next = n3 };\n\tconst n1 = try allocator.create(Node);\n\tn1.* = Node{ .value = 10, .next = n2 };\n\tstd.debug.print(\"{}\\n\", .{listLength(n1)});\n}",
+     "expected": "3\n"
+    },
+    {
+     "name": "length of single node is 1",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tconst allocator = std.heap.page_allocator;\n\tconst n1 = try allocator.create(Node);\n\tn1.* = Node{ .value = 42, .next = null };\n\tstd.debug.print(\"{}\\n\", .{listLength(n1)});\n}",
+     "expected": "1\n"
+    },
+    {
+     "name": "length of null list is 0",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tstd.debug.print(\"{}\\n\", .{listLength(null)});\n}",
+     "expected": "0\n"
+    },
+    {
+     "name": "sum of 10+20+30 is 60",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tconst allocator = std.heap.page_allocator;\n\tconst n3 = try allocator.create(Node);\n\tn3.* = Node{ .value = 30, .next = null };\n\tconst n2 = try allocator.create(Node);\n\tn2.* = Node{ .value = 20, .next = n3 };\n\tconst n1 = try allocator.create(Node);\n\tn1.* = Node{ .value = 10, .next = n2 };\n\tstd.debug.print(\"{}\\n\", .{listSum(n1)});\n}",
+     "expected": "60\n"
+    },
+    {
+     "name": "sum of single node is its value",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tconst allocator = std.heap.page_allocator;\n\tconst n1 = try allocator.create(Node);\n\tn1.* = Node{ .value = 99, .next = null };\n\tstd.debug.print(\"{}\\n\", .{listSum(n1)});\n}",
+     "expected": "99\n"
+    },
+    {
+     "name": "sum of null list is 0",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tstd.debug.print(\"{}\\n\", .{listSum(null)});\n}",
+     "expected": "0\n"
+    }
+   ]
+  },
+  {
+   "id": "pointers",
+   "title": "Pointers",
+   "chapterId": "memory",
+   "content": "## Direct Memory Access with Pointers\n\nZig gives you direct control over memory through pointers. Unlike C, Zig's pointer system is designed with safety in mind: there are no null pointers for single-item pointers, pointer arithmetic is explicit, and the type system distinguishes between mutable and immutable access.\n\n### Single-Item Pointers\n\nThe type `*T` is a pointer to a single value of type `T`. You get a pointer to a variable using the `&` operator, and you dereference it with `.*`:\n\n```zig\nvar x: i32 = 42;\nconst ptr: *i32 = &x;\n\n// Read through the pointer\nconst value = ptr.*;  // 42\n\n// Write through the pointer\nptr.* = 100;\n// x is now 100\n```\n\nNote the `.*` syntax for dereferencing. This is different from C's `*ptr`. Zig uses a postfix operator to keep the syntax consistent and unambiguous.\n\n> \"Set coordinates, Mr. Sulu.\" Pointers navigate to exact memory locations just like warp coordinates --- you need the right address, or you end up somewhere you really did not want to be.\n\n### Const Pointers\n\nA `*const T` pointer allows reading but not writing. You get a const pointer when you take the address of a `const` variable:\n\n```zig\nconst y: i32 = 10;\nconst ptr: *const i32 = &y;\nconst value = ptr.*;  // 10\n// ptr.* = 20;  // ERROR: cannot assign to constant\n```\n\nA `*T` (mutable pointer) can be implicitly coerced to `*const T`, but not the other way around. This means functions that only need to read data should accept `*const T` for maximum flexibility.\n\n### Passing Pointers to Functions\n\nPointers let functions modify the caller's data. Without a pointer, Zig passes values by copy:\n\n```zig\nfn increment(ptr: *i32) void {\n    ptr.* += 1;\n}\n\nvar n: i32 = 5;\nincrement(&n);\n// n is now 6\n```\n\n### Pointers and Structs\n\nWhen you have a pointer to a struct, you access fields the same way. Zig automatically dereferences through the pointer:\n\n```zig\nconst Point = struct { x: i32, y: i32 };\n\nfn moveRight(p: *Point, amount: i32) void {\n    p.x += amount;\n}\n\nvar p = Point{ .x = 0, .y = 0 };\nmoveRight(&p, 5);\n// p.x is now 5\n```\n\n### Pointer Arithmetic and Slices\n\nZig does not allow arbitrary pointer arithmetic on single-item pointers. If you need to work with contiguous memory, use slices (`[]T`) or many-item pointers (`[*]T`). This prevents an entire class of bugs common in C programs.\n\n### When to Use Pointers\n\nUse pointers when you need to:\n- **Modify the caller's data** --- the most common use case\n- **Avoid copying large values** --- passing a pointer is cheaper than copying a large struct\n- **Interface with C code** --- Zig's C interop uses pointer types\n\n### Your Task\n\nWrite two functions:\n- `swap(a: *i32, b: *i32) void` --- swaps the values that `a` and `b` point to.\n- `doubleAll(values: []i32) void` --- doubles every element in the slice in place.",
+   "starterCode": "const std = @import(\"std\");\n\nfn swap(a: *i32, b: *i32) void {\n\t// Your code here\n}\n\nfn doubleAll(values: []i32) void {\n\t// Your code here\n}\n\npub fn main() !void {\n\tvar x: i32 = 3;\n\tvar y: i32 = 7;\n\tswap(&x, &y);\n\tstd.debug.print(\"{} {}\\n\", .{ x, y });\n\n\tvar arr = [_]i32{ 1, 2, 3 };\n\tdoubleAll(&arr);\n\tfor (arr) |v| {\n\t\tstd.debug.print(\"{} \", .{v});\n\t}\n\tstd.debug.print(\"\\n\", .{});\n}\n",
+   "solution": "const std = @import(\"std\");\n\nfn swap(a: *i32, b: *i32) void {\n\tconst tmp = a.*;\n\ta.* = b.*;\n\tb.* = tmp;\n}\n\nfn doubleAll(values: []i32) void {\n\tfor (values) |*v| {\n\t\tv.* *= 2;\n\t}\n}\n\npub fn main() !void {\n\tvar x: i32 = 3;\n\tvar y: i32 = 7;\n\tswap(&x, &y);\n\tstd.debug.print(\"{} {}\\n\", .{ x, y });\n\n\tvar arr = [_]i32{ 1, 2, 3 };\n\tdoubleAll(&arr);\n\tfor (arr) |v| {\n\t\tstd.debug.print(\"{} \", .{v});\n\t}\n\tstd.debug.print(\"\\n\", .{});\n}\n",
+   "tests": [
+    {
+     "name": "swap(3, 7) gives 7 3",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tvar a: i32 = 3;\n\tvar b: i32 = 7;\n\tswap(&a, &b);\n\tstd.debug.print(\"{} {}\\n\", .{ a, b });\n}\n",
+     "expected": "7 3\n"
+    },
+    {
+     "name": "swap(-1, 1) gives 1 -1",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tvar a: i32 = -1;\n\tvar b: i32 = 1;\n\tswap(&a, &b);\n\tstd.debug.print(\"{} {}\\n\", .{ a, b });\n}\n",
+     "expected": "1 -1\n"
+    },
+    {
+     "name": "doubleAll {1, 2, 3} gives 2 4 6",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tvar arr = [_]i32{ 1, 2, 3 };\n\tdoubleAll(&arr);\n\tfor (arr) |v| {\n\t\tstd.debug.print(\"{} \", .{v});\n\t}\n\tstd.debug.print(\"\\n\", .{});\n}\n",
+     "expected": "2 4 6 \n"
+    },
+    {
+     "name": "doubleAll {0, -5, 10} gives 0 -10 20",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tvar arr = [_]i32{ 0, -5, 10 };\n\tdoubleAll(&arr);\n\tfor (arr) |v| {\n\t\tstd.debug.print(\"{} \", .{v});\n\t}\n\tstd.debug.print(\"\\n\", .{});\n}\n",
+     "expected": "0 -10 20 \n"
+    }
+   ]
+  },
+  {
+   "id": "comptime",
+   "title": "Comptime",
+   "chapterId": "advanced",
+   "content": "## Compile-Time Evaluation\n\nZig's `comptime` feature is one of the language's most powerful tools. It allows you to run arbitrary Zig code at compile time, eliminating the need for macros, code generation, or template metaprogramming. The same language you use at runtime works at compile time.\n\n### The comptime Keyword\n\nWhen you mark a variable or expression with `comptime`, Zig evaluates it during compilation rather than at runtime:\n\n```zig\nconst x = comptime blk: {\n    var result: i32 = 0;\n    for (0..10) |i| {\n        result += @as(i32, @intCast(i));\n    }\n    break :blk result;\n};\n// x is 45, computed at compile time\n```\n\n### comptime Parameters\n\nFunctions can accept `comptime` parameters. These must be known at compile time, and the compiler generates specialized code for each unique value:\n\n```zig\nfn repeat(comptime n: usize, value: i32) [n]i32 {\n    return [_]i32{value} ** n;\n}\n\nconst arr = repeat(5, 42); // [42, 42, 42, 42, 42]\n```\n\nNotice that the return type uses `n` --- a comptime parameter can appear in types. This is how Zig achieves generics without a separate generics syntax.\n\n> Comptime is the Q of Zig --- omnipotent and knowing everything before runtime even begins. Unlike Q, though, it is actually on your side.\n\n### Type as a First-Class Value\n\nIn Zig, types are values of type `type`, and they can be manipulated at compile time:\n\n```zig\nfn maxValue(comptime T: type) T {\n    return switch (@typeInfo(T)) {\n        .int => |info| if (info.signedness == .signed)\n            @as(T, (1 << (info.bits - 1)) - 1)\n        else\n            @as(T, @bitCast(@as(std.meta.Int(.unsigned, info.bits), std.math.maxInt(T)))),\n        else => @compileError(\"unsupported type\"),\n    };\n}\n```\n\nMore practically, you can write generic data structures:\n\n```zig\nfn Pair(comptime T: type) type {\n    return struct {\n        first: T,\n        second: T,\n    };\n}\n\nconst IntPair = Pair(i32);\nconst p = IntPair{ .first = 10, .second = 20 };\n```\n\n### Compile-Time Conditionals\n\nSince `if` and `switch` can operate on comptime values, you get conditional compilation without preprocessor directives:\n\n```zig\nfn toBytes(comptime T: type, value: T) [@sizeOf(T)]u8 {\n    return @bitCast(value);\n}\n```\n\n### comptime vs const\n\nIt is important to understand the distinction:\n- `const` means the variable cannot be reassigned, but its value might be computed at runtime\n- `comptime` means the value must be known at compile time\n\n```zig\nconst runtime_val: i32 = someRuntimeFunction(); // OK, value computed at runtime\ncomptime var ct_val: i32 = 42;                   // Must be comptime-known\n```\n\n### Practical Uses\n\nComptime is used everywhere in Zig:\n- **Format strings** in `std.debug.print` are comptime-checked\n- **Generic types** like `ArrayList(T)` use comptime type parameters\n- **Compile-time validation** catches errors before your program ever runs\n- **Lookup tables** can be precomputed at compile time\n\n### Your Task\n\nWrite a function `comptime fn fibonacci(comptime n: u32) u32` that computes the nth Fibonacci number at compile time (F(0) = 0, F(1) = 1, F(n) = F(n-1) + F(n-2)).\n\nAlso write a function `fn comptimePow(comptime base: i64, comptime exp: u32) i64` that computes `base` raised to the power `exp` at compile time.",
+   "starterCode": "const std = @import(\"std\");\n\nfn fibonacci(comptime n: u32) comptime_int {\n\t// Your code here: return the nth Fibonacci number\n\t// F(0) = 0, F(1) = 1, F(n) = F(n-1) + F(n-2)\n\t_ = n;\n\treturn 0;\n}\n\nfn comptimePow(comptime base: i64, comptime exp: u32) i64 {\n\t// Your code here: return base^exp\n\t_ = base;\n\t_ = exp;\n\treturn 0;\n}\n\npub fn main() !void {\n\tconst fib10 = comptime fibonacci(10);\n\tstd.debug.print(\"{}\\n\", .{fib10});\n\n\tconst result = comptime comptimePow(2, 10);\n\tstd.debug.print(\"{}\\n\", .{result});\n}\n",
+   "solution": "const std = @import(\"std\");\n\nfn fibonacci(comptime n: u32) comptime_int {\n\tif (n == 0) return 0;\n\tif (n == 1) return 1;\n\treturn fibonacci(n - 1) + fibonacci(n - 2);\n}\n\nfn comptimePow(comptime base: i64, comptime exp: u32) i64 {\n\tif (exp == 0) return 1;\n\treturn base * comptimePow(base, exp - 1);\n}\n\npub fn main() !void {\n\tconst fib10 = comptime fibonacci(10);\n\tstd.debug.print(\"{}\\n\", .{fib10});\n\n\tconst result = comptime comptimePow(2, 10);\n\tstd.debug.print(\"{}\\n\", .{result});\n}\n",
+   "tests": [
+    {
+     "name": "fibonacci(0) is 0",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tconst result = comptime fibonacci(0);\n\tstd.debug.print(\"{}\\n\", .{result});\n}\n",
+     "expected": "0\n"
+    },
+    {
+     "name": "fibonacci(10) is 55",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tconst result = comptime fibonacci(10);\n\tstd.debug.print(\"{}\\n\", .{result});\n}\n",
+     "expected": "55\n"
+    },
+    {
+     "name": "comptimePow(2, 10) is 1024",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tconst result = comptime comptimePow(2, 10);\n\tstd.debug.print(\"{}\\n\", .{result});\n}\n",
+     "expected": "1024\n"
+    },
+    {
+     "name": "comptimePow(3, 0) is 1",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tconst result = comptime comptimePow(3, 0);\n\tstd.debug.print(\"{}\\n\", .{result});\n}\n",
+     "expected": "1\n"
+    }
+   ]
+  },
+  {
+   "id": "comptime-generics",
+   "title": "Comptime Generics",
+   "chapterId": "advanced",
+   "content": "## Generic Programming via Comptime\n\nZig does not have a separate generics syntax like C++ templates or Java generics. Instead, it uses `comptime` type parameters to achieve the same result --- and more, since you can run arbitrary code at compile time to generate types and functions.\n\n### Generic Functions\n\nA generic function accepts a `comptime T: type` parameter and uses `T` in its signature and body:\n\n```zig\nfn max(comptime T: type, a: T, b: T) T {\n    return if (a > b) a else b;\n}\n\n// Usage:\nconst m = max(i32, 10, 20); // 20\nconst n = max(f64, 3.14, 2.71); // 3.14\n```\n\nThe compiler generates a specialized version for each type used. There is no runtime overhead.\n\n### Generic Data Structures\n\nFunctions that return `type` are Zig's way of defining generic structs. The returned struct is a completely normal type:\n\n```zig\nfn Stack(comptime T: type) type {\n    return struct {\n        items: [256]T = undefined,\n        len: usize = 0,\n\n        const Self = @This();\n\n        pub fn push(self: *Self, value: T) void {\n            self.items[self.len] = value;\n            self.len += 1;\n        }\n\n        pub fn pop(self: *Self) T {\n            self.len -= 1;\n            return self.items[self.len];\n        }\n    };\n}\n\nvar stack = Stack(i32){};\nstack.push(42);\nconst val = stack.pop(); // 42\n```\n\n### @TypeOf and Type Reflection\n\n`@TypeOf(expr)` returns the compile-time type of any expression. Combined with `@typeInfo`, you can inspect types and branch on their properties:\n\n```zig\nfn isInteger(comptime T: type) bool {\n    return switch (@typeInfo(T)) {\n        .int, .comptime_int => true,\n        else => false,\n    };\n}\n```\n\n`@TypeOf` is particularly useful for writing helper functions that adapt to their input:\n\n```zig\nfn double(value: anytype) @TypeOf(value) {\n    return value * 2;\n}\n\nconst a = double(@as(i32, 5));   // i32: 10\nconst b = double(@as(f64, 2.5)); // f64: 5.0\n```\n\n### anytype Parameters\n\nThe `anytype` keyword tells the compiler to infer the type from the call site. It is syntactic sugar that avoids an explicit `comptime T: type` parameter when you only need one inferred type:\n\n```zig\nfn debugPrint(value: anytype) void {\n    const T = @TypeOf(value);\n    if (@typeInfo(T) == .int) {\n        std.debug.print(\"int: {}\\n\", .{value});\n    } else {\n        std.debug.print(\"other\\n\", .{});\n    }\n}\n```\n\n### Your Task\n\n1. Write a generic function `fn Pair(comptime T: type) type` that returns a struct with two fields: `first: T` and `second: T`, and a method `pub fn sum(self: @This()) T` that returns `self.first + self.second`.\n\n2. Write a function `fn typeName(comptime T: type) []const u8` that returns `\"integer\"` if `T` is an integer type, `\"float\"` if it is a floating-point type, or `\"other\"` otherwise. Use `@typeInfo` to inspect the type.",
+   "starterCode": "const std = @import(\"std\");\n\nfn Pair(comptime T: type) type {\n\treturn struct {\n\t\tfirst: T,\n\t\tsecond: T,\n\n\t\t// Add a sum method that returns first + second\n\t};\n}\n\nfn typeName(comptime T: type) []const u8 {\n\t// Return \"integer\", \"float\", or \"other\" based on T\n\t_ = T;\n\treturn \"other\";\n}\n\npub fn main() !void {\n\tconst p = Pair(i32){ .first = 10, .second = 20 };\n\tstd.debug.print(\"{}\\n\", .{p.sum()});\n\n\tstd.debug.print(\"{s}\\n\", .{typeName(i32)});\n\tstd.debug.print(\"{s}\\n\", .{typeName(f64)});\n\tstd.debug.print(\"{s}\\n\", .{typeName(bool)});\n}\n",
+   "solution": "const std = @import(\"std\");\n\nfn Pair(comptime T: type) type {\n\treturn struct {\n\t\tfirst: T,\n\t\tsecond: T,\n\n\t\tpub fn sum(self: @This()) T {\n\t\t\treturn self.first + self.second;\n\t\t}\n\t};\n}\n\nfn typeName(comptime T: type) []const u8 {\n\treturn switch (@typeInfo(T)) {\n\t\t.int, .comptime_int => \"integer\",\n\t\t.float, .comptime_float => \"float\",\n\t\telse => \"other\",\n\t};\n}\n\npub fn main() !void {\n\tconst p = Pair(i32){ .first = 10, .second = 20 };\n\tstd.debug.print(\"{}\\n\", .{p.sum()});\n\n\tstd.debug.print(\"{s}\\n\", .{typeName(i32)});\n\tstd.debug.print(\"{s}\\n\", .{typeName(f64)});\n\tstd.debug.print(\"{s}\\n\", .{typeName(bool)});\n}\n",
+   "tests": [
+    {
+     "name": "Pair(i32).sum() returns 30",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tconst p = Pair(i32){ .first = 10, .second = 20 };\n\tstd.debug.print(\"{}\\n\", .{p.sum()});\n}\n",
+     "expected": "30\n"
+    },
+    {
+     "name": "typeName identifies integer, float, and other",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tstd.debug.print(\"{s}\\n\", .{typeName(i32)});\n\tstd.debug.print(\"{s}\\n\", .{typeName(f64)});\n\tstd.debug.print(\"{s}\\n\", .{typeName(bool)});\n}\n",
+     "expected": "integer\nfloat\nother\n"
+    }
+   ]
+  },
+  {
+   "id": "optionals-and-unions",
+   "title": "Optionals & Unions",
+   "chapterId": "advanced",
+   "content": "## Handling Absence and Variant Types\n\nZig provides two powerful type system features for modeling data that can take on different forms: **optionals** for values that might be absent, and **tagged unions** for values that can be one of several types. Together, they eliminate entire categories of bugs that plague C and similar languages.\n\n### Optional Types\n\nAn optional type `?T` can hold either a value of type `T` or `null`. This is Zig's replacement for null pointers and sentinel values:\n\n```zig\nvar maybe_number: ?i32 = 42;\nmaybe_number = null;  // Now it holds no value\n```\n\n### Unwrapping Optionals with orelse\n\nThe `orelse` operator provides a default value when the optional is `null`:\n\n```zig\nconst value: ?i32 = null;\nconst result = value orelse 0;  // result is 0\n\nconst other: ?i32 = 42;\nconst result2 = other orelse 0;  // result2 is 42\n```\n\n### Unwrapping with if\n\nYou can use `if` to unwrap an optional and access its payload:\n\n```zig\nconst maybe: ?i32 = 42;\n\nif (maybe) |val| {\n    std.debug.print(\"Got: {}\\n\", .{val});\n} else {\n    std.debug.print(\"Nothing\\n\", .{});\n}\n```\n\nThe variable `val` only exists inside the `if` block and contains the unwrapped value. This pattern guarantees you never accidentally use `null`.\n\n> Like Schrodinger's tribble, an optional value both exists and does not exist until you unwrap it. At least in Zig, the compiler makes sure you check before petting it.\n\n### Optional Pointers\n\nOptional pointers `?*T` are particularly useful. Unlike C, where any pointer might be null, Zig's `*T` is guaranteed non-null. When you need a nullable pointer, you opt in explicitly with `?*T`:\n\n```zig\nfn findFirst(items: []const i32, target: i32) ?usize {\n    for (items, 0..) |item, i| {\n        if (item == target) return i;\n    }\n    return null;\n}\n```\n\n### Tagged Unions\n\nA tagged union can hold one of several types, and Zig tracks which one is active. This is similar to sum types or algebraic data types in functional languages:\n\n```zig\nconst Shape = union(enum) {\n    circle: f64,       // radius\n    rectangle: struct { width: f64, height: f64 },\n    triangle: struct { base: f64, height: f64 },\n};\n```\n\n### Creating Union Values\n\n```zig\nconst s1 = Shape{ .circle = 5.0 };\nconst s2 = Shape{ .rectangle = .{ .width = 4.0, .height = 3.0 } };\n```\n\n### Switching on Unions\n\nThe `switch` statement is the primary way to work with tagged unions. Zig requires that you handle every variant, preventing you from forgetting a case:\n\n```zig\nfn area(shape: Shape) f64 {\n    return switch (shape) {\n        .circle => |r| std.math.pi * r * r,\n        .rectangle => |rect| rect.width * rect.height,\n        .triangle => |tri| 0.5 * tri.base * tri.height,\n    };\n}\n```\n\nIf you add a new variant to the union later, the compiler will force you to handle it in every switch statement. This is one of the strongest guarantees a type system can provide.\n\n### Combining Optionals and Unions\n\nYou can return optional union values, giving you expressive APIs:\n\n```zig\nfn parseCommand(input: []const u8) ?Command {\n    if (std.mem.eql(u8, input, \"quit\")) return .quit;\n    return null;\n}\n```\n\n### Your Task\n\n**Part 1 — Optionals:** Write a function `safeDivide(a: i32, b: i32) ?i32` that returns `a / b` as an optional. If `b` is zero, return `null`.\n\nFor division, use Zig's `@divTrunc(a, b)` builtin, which performs integer division and truncates toward zero. Zig does not allow the `/` operator on signed integers because the truncation behavior is implicit; `@divTrunc` makes it explicit.\n\n**Part 2 — Tagged Unions:** Define a tagged union `NumberKind` with three variants:\n\n- `.positive: i32` — stores the positive value\n- `.negative: i32` — stores the negative value\n- `.zero: void` — no payload\n\nThen write a function `classifyNumber(n: i32) NumberKind` that returns the appropriate variant. Finally, write a function `describeKind(kind: NumberKind) []const u8` that switches on the union and returns `\"positive\"`, `\"negative\"`, or `\"zero\"`.",
+   "starterCode": "const std = @import(\"std\");\n\nfn safeDivide(a: i32, b: i32) ?i32 {\n\t// Your code here: return null if b is zero\n\t_ = a;\n\t_ = b;\n\treturn null;\n}\n\nconst NumberKind = union(enum) {\n\t// Your code here: define positive, negative, zero variants\n\tplaceholder: void,\n};\n\nfn classifyNumber(n: i32) NumberKind {\n\t// Your code here: return the appropriate variant\n\t_ = n;\n\treturn .{ .placeholder = {} };\n}\n\nfn describeKind(kind: NumberKind) []const u8 {\n\t// Your code here: switch on kind and return a string\n\t_ = kind;\n\treturn \"unknown\";\n}\n\npub fn main() !void {\n\tconst result = safeDivide(10, 3);\n\tif (result) |val| {\n\t\tstd.debug.print(\"{}\\n\", .{val});\n\t} else {\n\t\tstd.debug.print(\"division by zero\\n\", .{});\n\t}\n\n\tconst kind = classifyNumber(42);\n\tstd.debug.print(\"{s}\\n\", .{describeKind(kind)});\n}\n",
+   "solution": "const std = @import(\"std\");\n\nfn safeDivide(a: i32, b: i32) ?i32 {\n\tif (b == 0) return null;\n\treturn @divTrunc(a, b);\n}\n\nconst NumberKind = union(enum) {\n\tpositive: i32,\n\tnegative: i32,\n\tzero: void,\n};\n\nfn classifyNumber(n: i32) NumberKind {\n\tif (n > 0) return .{ .positive = n };\n\tif (n < 0) return .{ .negative = n };\n\treturn .zero;\n}\n\nfn describeKind(kind: NumberKind) []const u8 {\n\treturn switch (kind) {\n\t\t.positive => \"positive\",\n\t\t.negative => \"negative\",\n\t\t.zero => \"zero\",\n\t};\n}\n\npub fn main() !void {\n\tconst result = safeDivide(10, 3);\n\tif (result) |val| {\n\t\tstd.debug.print(\"{}\\n\", .{val});\n\t} else {\n\t\tstd.debug.print(\"division by zero\\n\", .{});\n\t}\n\n\tconst kind = classifyNumber(42);\n\tstd.debug.print(\"{s}\\n\", .{describeKind(kind)});\n}\n",
+   "tests": [
+    {
+     "name": "safeDivide(10, 3) is 3",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tconst result = safeDivide(10, 3) orelse -1;\n\tstd.debug.print(\"{}\\n\", .{result});\n}\n",
+     "expected": "3\n"
+    },
+    {
+     "name": "safeDivide(10, 0) is null",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tconst result = safeDivide(10, 0);\n\tif (result) |_| {\n\t\tstd.debug.print(\"has value\\n\", .{});\n\t} else {\n\t\tstd.debug.print(\"null\\n\", .{});\n\t}\n}\n",
+     "expected": "null\n"
+    },
+    {
+     "name": "classifyNumber(42) described as positive",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tconst kind = classifyNumber(42);\n\tstd.debug.print(\"{s}\\n\", .{describeKind(kind)});\n}\n",
+     "expected": "positive\n"
+    },
+    {
+     "name": "classifyNumber(-5) described as negative",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tconst kind = classifyNumber(-5);\n\tstd.debug.print(\"{s}\\n\", .{describeKind(kind)});\n}\n",
+     "expected": "negative\n"
+    },
+    {
+     "name": "classifyNumber(0) described as zero",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tconst kind = classifyNumber(0);\n\tstd.debug.print(\"{s}\\n\", .{describeKind(kind)});\n}\n",
+     "expected": "zero\n"
+    },
+    {
+     "name": "classifyNumber(7) carries value 7",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tconst kind = classifyNumber(7);\n\tswitch (kind) {\n\t\t.positive => |val| std.debug.print(\"{}\\n\", .{val}),\n\t\t.negative => |val| std.debug.print(\"{}\\n\", .{val}),\n\t\t.zero => std.debug.print(\"0\\n\", .{}),\n\t}\n}\n",
+     "expected": "7\n"
+    }
+   ]
+  },
+  {
+   "id": "safety-build-modes",
+   "title": "Safety & Build Modes",
+   "chapterId": "advanced",
+   "content": "## Safety Checks and Build Modes\n\nZig's design philosophy is \"detectable illegal behavior.\" The compiler and runtime work together to catch bugs early, and you control how aggressively they do so through build modes. Understanding these modes is essential for writing production Zig code.\n\n### The Four Build Modes\n\nZig provides four optimization modes, each with different trade-offs between safety, performance, and binary size:\n\n**Debug** (default)\n- No optimizations applied\n- Runtime safety checks enabled: integer overflow detection, out-of-bounds indexing, null pointer dereference on optionals, and unreachable code detection\n- Full stack traces on panic\n- Best for development and debugging\n\n**ReleaseSafe**\n- Optimizations enabled (like `-O2` in C)\n- Runtime safety checks still enabled\n- Best for production code where correctness matters more than peak performance\n- This is what most server software should use\n\n**ReleaseFast**\n- Aggressive optimizations (like `-O3` in C)\n- All runtime safety checks removed\n- Best for performance-critical inner loops, games, or code that has been thoroughly tested\n- Undefined behavior is possible if your code has bugs\n\n**ReleaseSmall**\n- Optimized for binary size\n- Safety checks removed\n- Best for embedded systems or WebAssembly where code size is constrained\n\nYou select the mode when building:\n\n```\nzig build -Doptimize=Debug\nzig build -Doptimize=ReleaseSafe\nzig build -Doptimize=ReleaseFast\nzig build -Doptimize=ReleaseSmall\n```\n\n### Runtime Safety Checks\n\nIn Debug and ReleaseSafe modes, Zig performs several checks at runtime:\n\n**Integer overflow:** Arithmetic that overflows panics instead of silently wrapping:\n\n```zig\nvar x: u8 = 255;\nx += 1; // PANIC in Debug/ReleaseSafe, wraps to 0 in ReleaseFast\n```\n\nIf you intentionally want wrapping arithmetic, use the wrapping operators:\n\n```zig\nvar x: u8 = 255;\nx +%= 1; // Always wraps: x is now 0\n```\n\n**Out-of-bounds:** Indexing past the end of an array or slice panics:\n\n```zig\nconst arr = [_]i32{ 1, 2, 3 };\nconst val = arr[5]; // PANIC: index out of bounds\n```\n\n**Unreachable:** The `unreachable` keyword tells the compiler that a code path should never execute. In safe modes, reaching it panics. In fast modes, it is undefined behavior:\n\n```zig\nfn classify(n: u8) []const u8 {\n    if (n < 128) return \"low\";\n    if (n >= 128) return \"high\";\n    unreachable; // Safe modes: panic. Fast modes: UB.\n}\n```\n\n### @setRuntimeSafety\n\nYou can override the build mode's safety setting for a specific scope using `@setRuntimeSafety`:\n\n```zig\nfn fastUncheckedAdd(a: u32, b: u32) u32 {\n    @setRuntimeSafety(false);\n    return a + b; // No overflow check even in Debug mode\n}\n\nfn alwaysSafeAdd(a: u32, b: u32) u32 {\n    @setRuntimeSafety(true);\n    return a + b; // Overflow check even in ReleaseFast mode\n}\n```\n\nThis is useful when:\n- A hot inner loop needs to skip bounds checks after you have proven correctness\n- A critical function should always be checked regardless of build mode\n\n### Wrapping vs Saturating Arithmetic\n\nZig provides explicit operators for non-standard arithmetic:\n\n| Operator | Meaning | Example |\n|----------|---------|---------|\n| `+`  | Checked add (panics on overflow) | `200 + 200` panics for u8 |\n| `+%` | Wrapping add | `255 +% 1 = 0` for u8 |\n| `+|` | Saturating add | `250 +| 10 = 255` for u8 |\n\nThe same variants exist for subtraction (`-`, `-%`, `-|`) and multiplication (`*`, `*%`, `*|`).\n\n> \"Safety protocols engaged, Captain.\" In Debug mode, Zig's shields are at maximum --- every out-of-bounds access, every overflow is caught. In ReleaseFast mode, the shields are down: you gain speed but lose protection.\n\n### Your Task\n\nWrite three functions that demonstrate different arithmetic behaviors:\n\n- `checkedAdd(a: u8, b: u8) ?u16` --- adds `a` and `b` and returns the result as a `u16`. If the sum would exceed 255, return `null`. Otherwise, return the sum. (This simulates what a safety check does, but as a function you control.)\n- `wrappingAdd(a: u8, b: u8) u8` --- adds `a` and `b` using wrapping arithmetic (`+%`). Always succeeds, wraps on overflow.\n- `saturatingAdd(a: u8, b: u8) u8` --- adds `a` and `b` using saturating arithmetic (`+|`). Clamps to 255 instead of overflowing.",
+   "starterCode": "const std = @import(\"std\");\n\nfn checkedAdd(a: u8, b: u8) ?u16 {\n\t// Return null if a + b > 255, else return the sum as u16\n\t_ = a;\n\t_ = b;\n\treturn null;\n}\n\nfn wrappingAdd(a: u8, b: u8) u8 {\n\t// Use +% for wrapping addition\n\t_ = a;\n\t_ = b;\n\treturn 0;\n}\n\nfn saturatingAdd(a: u8, b: u8) u8 {\n\t// Use +| for saturating addition\n\t_ = a;\n\t_ = b;\n\treturn 0;\n}\n\npub fn main() !void {\n\tconst checked = checkedAdd(200, 100);\n\tif (checked) |val| {\n\t\tstd.debug.print(\"checked: {}\\n\", .{val});\n\t} else {\n\t\tstd.debug.print(\"checked: overflow\\n\", .{});\n\t}\n\n\tstd.debug.print(\"wrapping: {}\\n\", .{wrappingAdd(200, 100)});\n\tstd.debug.print(\"saturating: {}\\n\", .{saturatingAdd(200, 100)});\n}\n",
+   "solution": "const std = @import(\"std\");\n\nfn checkedAdd(a: u8, b: u8) ?u16 {\n\tconst wide_a: u16 = a;\n\tconst wide_b: u16 = b;\n\tconst sum = wide_a + wide_b;\n\tif (sum > 255) return null;\n\treturn sum;\n}\n\nfn wrappingAdd(a: u8, b: u8) u8 {\n\treturn a +% b;\n}\n\nfn saturatingAdd(a: u8, b: u8) u8 {\n\treturn a +| b;\n}\n\npub fn main() !void {\n\tconst checked = checkedAdd(200, 100);\n\tif (checked) |val| {\n\t\tstd.debug.print(\"checked: {}\\n\", .{val});\n\t} else {\n\t\tstd.debug.print(\"checked: overflow\\n\", .{});\n\t}\n\n\tstd.debug.print(\"wrapping: {}\\n\", .{wrappingAdd(200, 100)});\n\tstd.debug.print(\"saturating: {}\\n\", .{saturatingAdd(200, 100)});\n}\n",
+   "tests": [
+    {
+     "name": "checkedAdd(100, 50) is 150",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tconst result = checkedAdd(100, 50) orelse 9999;\n\tstd.debug.print(\"{}\\n\", .{result});\n}",
+     "expected": "150\n"
+    },
+    {
+     "name": "checkedAdd(200, 100) is null (overflow)",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tconst result = checkedAdd(200, 100);\n\tif (result) |_| {\n\t\tstd.debug.print(\"has value\\n\", .{});\n\t} else {\n\t\tstd.debug.print(\"null\\n\", .{});\n\t}\n}",
+     "expected": "null\n"
+    },
+    {
+     "name": "checkedAdd(255, 0) is 255",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tconst result = checkedAdd(255, 0) orelse 9999;\n\tstd.debug.print(\"{}\\n\", .{result});\n}",
+     "expected": "255\n"
+    },
+    {
+     "name": "wrappingAdd(200, 100) wraps to 44",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tstd.debug.print(\"{}\\n\", .{wrappingAdd(200, 100)});\n}",
+     "expected": "44\n"
+    },
+    {
+     "name": "wrappingAdd(255, 1) wraps to 0",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tstd.debug.print(\"{}\\n\", .{wrappingAdd(255, 1)});\n}",
+     "expected": "0\n"
+    },
+    {
+     "name": "saturatingAdd(200, 100) saturates to 255",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tstd.debug.print(\"{}\\n\", .{saturatingAdd(200, 100)});\n}",
+     "expected": "255\n"
+    },
+    {
+     "name": "saturatingAdd(100, 50) is 150 (no saturation)",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tstd.debug.print(\"{}\\n\", .{saturatingAdd(100, 50)});\n}",
+     "expected": "150\n"
+    }
+   ]
+  },
+  {
+   "id": "allocators",
+   "title": "Allocators",
+   "chapterId": "memory",
+   "content": "## Explicit Memory Management with Allocators\n\nOne of Zig's most distinctive features is its allocator interface. Unlike C, which hides memory allocation behind `malloc` and `free`, and unlike garbage-collected languages that handle it automatically, Zig makes every allocation explicit and customizable. Every data structure that needs heap memory takes an allocator as a parameter.\n\n### Why Allocators?\n\nThe allocator pattern gives you:\n- **Transparency** --- you always know when memory is being allocated\n- **Testability** --- you can swap in a testing allocator that tracks leaks\n- **Flexibility** --- different parts of your program can use different allocation strategies\n- **No hidden behavior** --- there is no global allocator lurking behind the scenes\n\n> \"Tea, Earl Grey, hot.\" Even Picard's replicator must allocate energy before materializing that cup. In Zig, every allocation is just as deliberate --- nothing appears out of thin air.\n\n### The Page Allocator\n\nThe simplest allocator is `std.heap.page_allocator`. It requests memory directly from the operating system:\n\n```zig\nconst std = @import(\"std\");\nconst allocator = std.heap.page_allocator;\n\npub fn main() !void {\n    const buf = try allocator.alloc(u8, 1024);\n    defer allocator.free(buf);\n\n    // Use buf...\n}\n```\n\nThe `try` keyword handles the possibility that allocation fails (out of memory). The `defer` keyword ensures the memory is freed when the current scope exits, no matter how it exits. This is Zig's answer to RAII and try-finally patterns.\n\n### ArrayList\n\n`std.ArrayList` is Zig's dynamic array, similar to `std::vector` in C++ or `Vec` in Rust. In Zig, the allocator is passed explicitly to every operation that might allocate:\n\n```zig\nconst std = @import(\"std\");\n\npub fn main() !void {\n    const allocator = std.heap.page_allocator;\n    var list: std.ArrayList(i32) = .empty;\n    defer list.deinit(allocator);\n\n    try list.append(allocator, 10);\n    try list.append(allocator, 20);\n    try list.append(allocator, 30);\n\n    for (list.items) |item| {\n        std.debug.print(\"{}\\n\", .{item});\n    }\n}\n```\n\nKey ArrayList operations:\n- `.empty` --- create an empty list (no allocator stored)\n- `deinit(allocator)` --- free all memory (always pair with `defer`)\n- `append(allocator, value)` --- add an element (may allocate, hence `try`)\n- `items` --- access the underlying slice\n- `items.len` --- get the current number of elements\n\nNotice that the allocator is passed to `append` and `deinit` rather than being stored in the list. This makes allocation points explicit in your code and keeps the struct smaller.\n\n### The defer Pattern\n\n`defer` is essential for resource management in Zig. It guarantees cleanup code runs when the scope exits:\n\n```zig\nvar list: std.ArrayList(u8) = .empty;\ndefer list.deinit(allocator);  // Runs when function returns\n\n// Even if an error occurs below, deinit() still runs\ntry list.append(allocator, 42);\ntry list.append(allocator, 99);\n```\n\nMultiple `defer` statements execute in reverse order (last defer runs first), which naturally handles nested resource acquisition.\n\n### Allocating Single Values\n\nYou can allocate a single value on the heap with `create` and free it with `destroy`:\n\n```zig\nconst ptr = try allocator.create(i32);\ndefer allocator.destroy(ptr);\n\nptr.* = 42;\n```\n\n### Your Task\n\nWrite a function `buildRange(allocator: std.mem.Allocator, start: i32, end: i32) !std.ArrayList(i32)` that creates an ArrayList containing all integers from `start` (inclusive) to `end` (exclusive).\n\nAlso write a function `sumList(list: std.ArrayList(i32)) i32` that returns the sum of all elements in the ArrayList.",
+   "starterCode": "const std = @import(\"std\");\n\nfn buildRange(allocator: std.mem.Allocator, start: i32, end: i32) !std.ArrayList(i32) {\n\tvar list: std.ArrayList(i32) = .empty;\n\t// Your code here: append integers from start to end (exclusive)\n\treturn list;\n}\n\nfn sumList(list: std.ArrayList(i32)) i32 {\n\t// Your code here: sum all elements in list.items\n\treturn 0;\n}\n\npub fn main() !void {\n\tconst allocator = std.heap.page_allocator;\n\tvar list = try buildRange(allocator, 1, 6);\n\tdefer list.deinit(allocator);\n\n\tstd.debug.print(\"{}\\n\", .{sumList(list)});\n}\n",
+   "solution": "const std = @import(\"std\");\n\nfn buildRange(allocator: std.mem.Allocator, start: i32, end: i32) !std.ArrayList(i32) {\n\tvar list: std.ArrayList(i32) = .empty;\n\tvar i = start;\n\twhile (i < end) : (i += 1) {\n\t\ttry list.append(allocator, i);\n\t}\n\treturn list;\n}\n\nfn sumList(list: std.ArrayList(i32)) i32 {\n\tvar total: i32 = 0;\n\tfor (list.items) |item| {\n\t\ttotal += item;\n\t}\n\treturn total;\n}\n\npub fn main() !void {\n\tconst allocator = std.heap.page_allocator;\n\tvar list = try buildRange(allocator, 1, 6);\n\tdefer list.deinit(allocator);\n\n\tstd.debug.print(\"{}\\n\", .{sumList(list)});\n}\n",
+   "tests": [
+    {
+     "name": "buildRange(1, 6) summed is 15",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tconst allocator = std.heap.page_allocator;\n\tvar list = try buildRange(allocator, 1, 6);\n\tdefer list.deinit(allocator);\n\tstd.debug.print(\"{}\\n\", .{sumList(list)});\n}\n",
+     "expected": "15\n"
+    },
+    {
+     "name": "buildRange(0, 1) summed is 0",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tconst allocator = std.heap.page_allocator;\n\tvar list = try buildRange(allocator, 0, 1);\n\tdefer list.deinit(allocator);\n\tstd.debug.print(\"{}\\n\", .{sumList(list)});\n}\n",
+     "expected": "0\n"
+    },
+    {
+     "name": "buildRange(1, 1) is empty, sum is 0",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tconst allocator = std.heap.page_allocator;\n\tvar list = try buildRange(allocator, 1, 1);\n\tdefer list.deinit(allocator);\n\tstd.debug.print(\"{}\\n\", .{sumList(list)});\n}\n",
+     "expected": "0\n"
+    },
+    {
+     "name": "buildRange(1, 11) has 10 elements",
+     "code": "const std = @import(\"std\");\n\n{{FUNC}}\n\npub fn main() !void {\n\tconst allocator = std.heap.page_allocator;\n\tvar list = try buildRange(allocator, 1, 11);\n\tdefer list.deinit(allocator);\n\tstd.debug.print(\"{}\\n\", .{list.items.len});\n}\n",
+     "expected": "10\n"
+    }
+   ]
+  }
+ ]
+}

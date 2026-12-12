@@ -1,0 +1,456 @@
+{
+ "id": "distributed-systems",
+ "title": "Distributed Systems",
+ "description": "Learn distributed systems by implementing them. Build Lamport clocks, consistent hashing, quorum replication, CRDTs, Bloom filters, circuit breakers, and more — in JavaScript.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><circle cx=\"16\" cy=\"6\" r=\"4\" fill=\"currentColor\" fill-opacity=\"0.2\"></circle><circle cx=\"5\" cy=\"25\" r=\"4\" fill=\"currentColor\" fill-opacity=\"0.2\"></circle><circle cx=\"27\" cy=\"25\" r=\"4\" fill=\"currentColor\" fill-opacity=\"0.2\"></circle><line x1=\"16\" y1=\"10\" x2=\"5\" y2=\"21\"></line><line x1=\"16\" y1=\"10\" x2=\"27\" y2=\"21\"></line><line x1=\"9\" y1=\"25\" x2=\"23\" y2=\"25\"></line></svg>",
+ "language": "javascript",
+ "runtimeLabel": "JavaScript",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "clocks",
+   "title": "Clocks & Ordering"
+  },
+  {
+   "id": "data-distribution",
+   "title": "Data Distribution"
+  },
+  {
+   "id": "consensus",
+   "title": "Consensus"
+  },
+  {
+   "id": "replication",
+   "title": "Replication"
+  },
+  {
+   "id": "probabilistic",
+   "title": "Probabilistic Structures"
+  },
+  {
+   "id": "fault-tolerance",
+   "title": "Fault Tolerance"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Distributed Systems?\n\nWhen a single machine is not enough — too slow, too small, or too unreliable — you distribute the workload across multiple machines. This is how every major internet service operates: Google, Amazon, Netflix, and WhatsApp all run on distributed systems.\n\n- **Scale** -- distribute load across hundreds or thousands of machines. No single machine can serve a billion users.\n- **Fault tolerance** -- when one machine fails (and it will), the system keeps running. Replication and consensus protocols keep data safe.\n- **Latency** -- serve users from servers close to them. Data replicated globally means fast reads everywhere.\n\nBut distribution introduces hard problems: machines fail, networks partition, clocks drift, and messages are lost or delayed. Every distributed system must make trade-offs between consistency, availability, and partition tolerance — the famous **CAP theorem**.\n\n## What You Will Build\n\nIn this course, you will implement the core algorithms and data structures that power real distributed systems — in JavaScript:\n\n- **Lamport clocks and vector clocks** — how to order events when there is no global clock.\n- **Consistent hashing** — how DynamoDB and Cassandra distribute data across nodes without reshuffling everything when a node is added or removed.\n- **Leader election** — how Kafka and Kubernetes elect a coordinator.\n- **Quorum-based replication** — how to guarantee strong consistency with N replicas.\n- **CRDTs** — conflict-free data structures that merge automatically in eventually consistent systems.\n- **Bloom filters** — probabilistic membership tests used in Cassandra, Chrome, and Bitcoin.\n- **Rate limiting** — the token bucket algorithm used by every production API.\n- **Circuit breakers** — the pattern that prevents cascading failures in microservices.\n- **LRU caches** — the eviction policy behind CPU caches, Redis, and database buffer pools.\n- **Gossip protocols** — how Cassandra and DynamoDB propagate cluster membership.\n- **Two-phase commit** — the atomic protocol for distributed transactions.\n\n## What You Will Learn\n\nThis course contains **12 lessons** organized into **6 chapters**:\n\n1. **Clocks & Ordering** -- Lamport clocks and vector clocks for logical time.\n2. **Data Distribution** -- Consistent hashing for distributing data across nodes.\n3. **Consensus** -- Leader election and two-phase commit for coordination.\n4. **Replication** -- Quorum-based operations, G-Counter CRDTs, and gossip protocols.\n5. **Probabilistic Structures** -- Bloom filters for space-efficient membership testing.\n6. **Fault Tolerance** -- Rate limiting, circuit breakers, and LRU caching.\n\nEach lesson explains the concept, shows the algorithm, and gives you an exercise to implement it in JavaScript.\n\nLet's get started.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## Congratulations\n\nYou have completed all 12 lessons. You now understand Lamport clocks, vector clocks, consistent hashing, leader election, two-phase commit, quorums, CRDTs, gossip protocols, Bloom filters, rate limiting, circuit breakers, and LRU caches.\n\nThese are the algorithms and patterns that power Amazon, Google, Netflix, and every other major distributed system.\n\n## What to Explore Next\n\nYou have covered the foundational algorithms. Here is where to go deeper:\n\n- **Raft consensus** -- The readable alternative to Paxos. A leader is elected per term; all writes go through the leader. Implemented by etcd (Kubernetes), CockroachDB, and TiKV.\n- **Paxos** -- The original consensus protocol by Lamport. Notoriously difficult to understand but foundational to Google Chubby and Spanner.\n- **MVCC (Multi-Version Concurrency Control)** -- How databases like PostgreSQL and CockroachDB implement snapshot isolation without locking.\n- **Saga pattern** -- Managing long-running distributed transactions without 2PC.\n- **Consistent Hashing with Virtual Nodes** -- How Cassandra and DynamoDB use virtual nodes for better load balancing.\n- **Replication logs** -- WAL shipping, statement-based replication, and row-based replication.\n\n## Build Something\n\n- **A key-value store** -- implement a simple distributed key-value store with consistent hashing and replication.\n- **A rate-limited API server** -- build a Node.js server with per-client rate limiting backed by Redis.\n- **A Raft implementation** -- implement the Raft leader election protocol across multiple processes.\n\n## References\n\n- *Designing Data-Intensive Applications* by Martin Kleppmann (O'Reilly, 2017) -- the best book on distributed systems for practitioners. Covers replication, partitioning, transactions, consistency, and consensus with clarity and depth.\n- [The Raft Paper](https://raft.github.io/raft.pdf) -- \"In Search of an Understandable Consensus Algorithm\" by Ongaro and Ousterhout. Readable and complete.\n- [Amazon DynamoDB Paper](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf) -- the original Dynamo paper. Consistent hashing, quorums, and vector clocks in production.\n- [Google Bigtable Paper](https://research.google/pubs/bigtable-a-distributed-storage-system-for-structured-data/) -- how Google stores petabytes of structured data.\n- [Jepsen](https://jepsen.io/) -- Kyle Kingsbury's analyses of consistency and failure modes in distributed databases.\n- [Martin Kleppmann's Blog](https://martin.kleppmann.com/) -- deep dives into distributed systems research.\n"
+ },
+ "lessons": [
+  {
+   "id": "lamport-clocks",
+   "title": "Lamport Clocks",
+   "chapterId": "clocks",
+   "content": "## Lamport Clocks\n\nIn a distributed system, there is no global clock. Machines run at different speeds, clocks drift, and network delays are unpredictable. How do we order events?\n\n**Leslie Lamport** introduced logical clocks in 1978. The core idea: if event A caused event B (A **happened-before** B), then `timestamp(A) < timestamp(B)`.\n\n### The Rules\n\nEach process maintains an integer counter:\n\n1. **Before sending a message:** increment your clock.\n2. **On receiving a message:** set your clock to `max(local, received) + 1`.\n3. **For any other event:** increment your clock.\n\n```js\nclass LamportClock {\n  constructor() {\n    this.time = 0;\n  }\n\n  tick() {\n    this.time++;\n    return this.time;\n  }\n\n  send() {\n    this.time++;\n    return this.time; // attach this to the message\n  }\n\n  receive(timestamp) {\n    this.time = Math.max(this.time, timestamp) + 1;\n    return this.time;\n  }\n}\n```\n\n### Example\n\n```js\nconst p1 = new LamportClock();\nconst p2 = new LamportClock();\n\nconst t1 = p1.send();       // p1 sends at time 1\nconst t2 = p2.receive(t1);  // p2 receives: max(0, 1) + 1 = 2\nconst t3 = p2.send();       // p2 sends at time 3\nconst t4 = p1.receive(t3);  // p1 receives: max(1, 3) + 1 = 4\n```\n\n### Limitation\n\nLamport clocks provide **partial ordering**: if A happened-before B, then `ts(A) < ts(B)`. But the converse is not guaranteed — `ts(A) < ts(B)` does not mean A caused B. For that, you need vector clocks.\n\n### Your Task\n\nImplement a `LamportClock` class with `tick()`, `send()`, and `receive(timestamp)` methods. Each should return the new clock value.",
+   "starterCode": "class LamportClock {\n\tconstructor() {\n\t\tthis.time = 0;\n\t}\n\n\ttick() {\n\t\t// Increment clock by 1, return new value\n\t}\n\n\tsend() {\n\t\t// Increment before sending, return timestamp to attach to message\n\t}\n\n\treceive(timestamp) {\n\t\t// Update clock: max(local, received) + 1\n\t}\n}\n\nconst p1 = new LamportClock();\nconst p2 = new LamportClock();\n\nconst t1 = p1.send();\nconsole.log(\"p1 sends:\", t1);\n\nconst t2 = p2.receive(t1);\nconsole.log(\"p2 receives:\", t2);\n\nconst t3 = p2.send();\nconsole.log(\"p2 sends:\", t3);\n\nconst t4 = p1.receive(t3);\nconsole.log(\"p1 receives:\", t4);\n",
+   "solution": "class LamportClock {\n\tconstructor() {\n\t\tthis.time = 0;\n\t}\n\n\ttick() {\n\t\tthis.time++;\n\t\treturn this.time;\n\t}\n\n\tsend() {\n\t\tthis.time++;\n\t\treturn this.time;\n\t}\n\n\treceive(timestamp) {\n\t\tthis.time = Math.max(this.time, timestamp) + 1;\n\t\treturn this.time;\n\t}\n}\n\nconst p1 = new LamportClock();\nconst p2 = new LamportClock();\n\nconst t1 = p1.send();\nconsole.log(\"p1 sends:\", t1);\n\nconst t2 = p2.receive(t1);\nconsole.log(\"p2 receives:\", t2);\n\nconst t3 = p2.send();\nconsole.log(\"p2 sends:\", t3);\n\nconst t4 = p1.receive(t3);\nconsole.log(\"p1 receives:\", t4);\n",
+   "tests": [
+    {
+     "name": "p1 sends:1, p2 receives:2, p2 sends:3, p1 receives:4",
+     "expected": "p1 sends: 1\np2 receives: 2\np2 sends: 3\np1 receives: 4\n"
+    },
+    {
+     "name": "receive with larger timestamp wins",
+     "code": "{{FUNC}}\nconst c = new LamportClock();\nc.tick(); c.tick(); // time = 2\nconst t = c.receive(10); // max(2,10)+1 = 11\nconsole.log(t);",
+     "expected": "11\n"
+    },
+    {
+     "name": "tick increments by 1",
+     "code": "{{FUNC}}\nconst c = new LamportClock();\nconsole.log(c.tick());\nconsole.log(c.tick());\nconsole.log(c.tick());",
+     "expected": "1\n2\n3\n"
+    },
+    {
+     "name": "receive with smaller timestamp: local wins",
+     "code": "{{FUNC}}\nconst c = new LamportClock();\nc.tick(); c.tick(); c.tick(); // time = 3\nconst t = c.receive(1); // max(3,1)+1 = 4\nconsole.log(t);",
+     "expected": "4\n"
+    }
+   ]
+  },
+  {
+   "id": "vector-clocks",
+   "title": "Vector Clocks",
+   "chapterId": "clocks",
+   "content": "## Vector Clocks\n\nLamport clocks tell us event ordering, but not **causality** in both directions. Vector clocks solve this: they can determine whether two events are causally related or **concurrent** (neither caused the other).\n\n### How It Works\n\nEach process maintains a vector — an array of counters, one per process. For N processes, each process `i` has a vector `[c₀, c₁, ..., cₙ₋₁]`.\n\n**Rules:**\n1. **On internal event:** increment your own counter: `vc[i]++`.\n2. **Before sending:** increment your counter, then attach your vector.\n3. **On receiving:** merge by taking the element-wise max, then increment your own counter.\n\n```js\nclass VectorClock {\n  constructor(id, n) {\n    this.id = id;       // this process's index\n    this.vc = new Array(n).fill(0);\n  }\n\n  tick() {\n    this.vc[this.id]++;\n    return [...this.vc];\n  }\n\n  send() {\n    this.vc[this.id]++;\n    return [...this.vc];\n  }\n\n  receive(remoteVc) {\n    for (let i = 0; i < this.vc.length; i++) {\n      this.vc[i] = Math.max(this.vc[i], remoteVc[i]);\n    }\n    this.vc[this.id]++;\n    return [...this.vc];\n  }\n}\n```\n\n### Comparing Vectors\n\nGiven two vectors A and B:\n- **A happened-before B** if every `A[i] <= B[i]` and at least one `A[i] < B[i]`.\n- **A and B are concurrent** if neither happened-before the other.\n\nThis is exactly what systems like DynamoDB and Riak use to detect **write conflicts**.\n\n### Your Task\n\nImplement a `VectorClock` class for a system of `n` processes. Process `id` (0-indexed) maintains the vector.",
+   "starterCode": "class VectorClock {\n\tconstructor(id, n) {\n\t\tthis.id = id;\n\t\tthis.vc = new Array(n).fill(0);\n\t}\n\n\ttick() {\n\t\t// Increment own counter, return a copy of the vector\n\t}\n\n\tsend() {\n\t\t// Increment own counter, return copy (attach to message)\n\t}\n\n\treceive(remoteVc) {\n\t\t// Element-wise max, then increment own counter\n\t\t// Return copy\n\t}\n}\n\n// 3 processes: p0, p1, p2\nconst p0 = new VectorClock(0, 3);\nconst p1 = new VectorClock(1, 3);\n\nconst msg1 = p0.send();\nconsole.log(\"p0 sends:\", msg1.join(\",\"));\n\nconst after = p1.receive(msg1);\nconsole.log(\"p1 receives:\", after.join(\",\"));\n\np1.tick();\nconsole.log(\"p1 ticks:\", p1.vc.join(\",\"));\n",
+   "solution": "class VectorClock {\n\tconstructor(id, n) {\n\t\tthis.id = id;\n\t\tthis.vc = new Array(n).fill(0);\n\t}\n\n\ttick() {\n\t\tthis.vc[this.id]++;\n\t\treturn [...this.vc];\n\t}\n\n\tsend() {\n\t\tthis.vc[this.id]++;\n\t\treturn [...this.vc];\n\t}\n\n\treceive(remoteVc) {\n\t\tfor (let i = 0; i < this.vc.length; i++) {\n\t\t\tthis.vc[i] = Math.max(this.vc[i], remoteVc[i]);\n\t\t}\n\t\tthis.vc[this.id]++;\n\t\treturn [...this.vc];\n\t}\n}\n\nconst p0 = new VectorClock(0, 3);\nconst p1 = new VectorClock(1, 3);\n\nconst msg1 = p0.send();\nconsole.log(\"p0 sends:\", msg1.join(\",\"));\n\nconst after = p1.receive(msg1);\nconsole.log(\"p1 receives:\", after.join(\",\"));\n\np1.tick();\nconsole.log(\"p1 ticks:\", p1.vc.join(\",\"));\n",
+   "tests": [
+    {
+     "name": "p0 sends [1,0,0], p1 receives [1,1,0], p1 ticks [1,2,0]",
+     "expected": "p0 sends: 1,0,0\np1 receives: 1,1,0\np1 ticks: 1,2,0\n"
+    },
+    {
+     "name": "tick increments only own slot",
+     "code": "{{FUNC}}\nconst p = new VectorClock(2, 3);\np.tick();\np.tick();\nconsole.log(p.vc.join(\",\"));",
+     "expected": "0,0,2\n"
+    },
+    {
+     "name": "receive takes element-wise max",
+     "code": "{{FUNC}}\nconst p = new VectorClock(1, 3);\np.tick(); // [0,1,0]\nconst remote = [5, 0, 3];\np.receive(remote); // max([0,1,0],[5,0,3]) = [5,1,3], +1 own = [5,2,3]\nconsole.log(p.vc.join(\",\"));",
+     "expected": "5,2,3\n"
+    }
+   ]
+  },
+  {
+   "id": "consistent-hashing",
+   "title": "Consistent Hashing",
+   "chapterId": "data-distribution",
+   "content": "## Consistent Hashing\n\nWhen distributing data across N servers, naive hashing (`key % N`) means adding or removing a server reshuffles almost every key. **Consistent hashing** minimizes this disruption.\n\n### The Hash Ring\n\nImagine a ring of integers from 0 to MAX. Each server is placed at one or more points on the ring by hashing its name. To find which server owns a key, hash the key and walk **clockwise** until you hit a server.\n\nWhen a server is added, only the keys between the new server and its predecessor need to move. When removed, only its keys move to the next server. On average, only `K/N` keys move (K = total keys, N = servers).\n\n```js\nfunction hashCode(str) {\n  let hash = 0;\n  for (let i = 0; i < str.length; i++) {\n    hash = (hash * 31 + str.charCodeAt(i)) >>> 0;\n  }\n  return hash % 1000; // ring size 1000\n}\n\nclass ConsistentHashRing {\n  constructor() {\n    this.ring = {}; // position -> server\n    this.sortedPositions = [];\n  }\n\n  addServer(server) {\n    const pos = hashCode(server);\n    this.ring[pos] = server;\n    this.sortedPositions.push(pos);\n    this.sortedPositions.sort((a, b) => a - b);\n  }\n\n  removeServer(server) {\n    const pos = hashCode(server);\n    delete this.ring[pos];\n    this.sortedPositions = this.sortedPositions.filter(p => p !== pos);\n  }\n\n  getServer(key) {\n    if (this.sortedPositions.length === 0) return null;\n    const hash = hashCode(key);\n    for (const pos of this.sortedPositions) {\n      if (hash <= pos) return this.ring[pos];\n    }\n    return this.ring[this.sortedPositions[0]]; // wrap around\n  }\n}\n```\n\n### Used By\n\n- **Amazon DynamoDB**, **Apache Cassandra**, **Riak** — distribute partitions across nodes.\n- **CDN cache servers** — route requests to the nearest cache.\n- **Load balancers** — consistent session routing.\n\n### Your Task\n\nImplement a `ConsistentHashRing` class using the `hashCode` function provided. Implement `addServer`, `removeServer`, and `getServer`.",
+   "starterCode": "function hashCode(str) {\n\tlet hash = 0;\n\tfor (let i = 0; i < str.length; i++) {\n\t\thash = (hash * 31 + str.charCodeAt(i)) >>> 0;\n\t}\n\treturn hash % 1000;\n}\n\nclass ConsistentHashRing {\n\tconstructor() {\n\t\tthis.ring = {};\n\t\tthis.sortedPositions = [];\n\t}\n\n\taddServer(server) {\n\t\t// Place server at its hash position\n\t\t// Keep sortedPositions sorted\n\t}\n\n\tremoveServer(server) {\n\t\t// Remove server from ring and sortedPositions\n\t}\n\n\tgetServer(key) {\n\t\t// Find first server at or after key's hash position (wrap around)\n\t}\n}\n\nconst ring = new ConsistentHashRing();\nring.addServer(\"server-A\");\nring.addServer(\"server-B\");\nring.addServer(\"server-C\");\n\nconsole.log(ring.getServer(\"user:1001\"));\nconsole.log(ring.getServer(\"user:1002\"));\nring.removeServer(\"server-B\");\nconsole.log(ring.getServer(\"user:1001\"));\n",
+   "solution": "function hashCode(str) {\n\tlet hash = 0;\n\tfor (let i = 0; i < str.length; i++) {\n\t\thash = (hash * 31 + str.charCodeAt(i)) >>> 0;\n\t}\n\treturn hash % 1000;\n}\n\nclass ConsistentHashRing {\n\tconstructor() {\n\t\tthis.ring = {};\n\t\tthis.sortedPositions = [];\n\t}\n\n\taddServer(server) {\n\t\tconst pos = hashCode(server);\n\t\tthis.ring[pos] = server;\n\t\tthis.sortedPositions.push(pos);\n\t\tthis.sortedPositions.sort((a, b) => a - b);\n\t}\n\n\tremoveServer(server) {\n\t\tconst pos = hashCode(server);\n\t\tdelete this.ring[pos];\n\t\tthis.sortedPositions = this.sortedPositions.filter(p => p !== pos);\n\t}\n\n\tgetServer(key) {\n\t\tif (this.sortedPositions.length === 0) return null;\n\t\tconst hash = hashCode(key);\n\t\tfor (const pos of this.sortedPositions) {\n\t\t\tif (hash <= pos) return this.ring[pos];\n\t\t}\n\t\treturn this.ring[this.sortedPositions[0]];\n\t}\n}\n\nconst ring = new ConsistentHashRing();\nring.addServer(\"server-A\");\nring.addServer(\"server-B\");\nring.addServer(\"server-C\");\n\nconsole.log(ring.getServer(\"user:1001\"));\nconsole.log(ring.getServer(\"user:1002\"));\nring.removeServer(\"server-B\");\nconsole.log(ring.getServer(\"user:1001\"));\n",
+   "tests": [
+    {
+     "name": "routes keys to consistent servers",
+     "expected": "server-A\nserver-A\nserver-A\n"
+    },
+    {
+     "name": "empty ring returns null",
+     "code": "{{FUNC}}\nconst ring = new ConsistentHashRing();\nconsole.log(ring.getServer(\"key\"));",
+     "expected": "null\n"
+    },
+    {
+     "name": "single server gets all keys",
+     "code": "{{FUNC}}\nconst ring = new ConsistentHashRing();\nring.addServer(\"only-server\");\nconsole.log(ring.getServer(\"anything\"));\nconsole.log(ring.getServer(\"something-else\"));",
+     "expected": "only-server\nonly-server\n"
+    }
+   ]
+  },
+  {
+   "id": "leader-election",
+   "title": "Leader Election",
+   "chapterId": "consensus",
+   "content": "## Leader Election\n\nMany distributed systems need a single coordinator — a **leader** — to make decisions, coordinate writes, or manage state. When the current leader fails, the remaining nodes must elect a new one.\n\n### The Bully Algorithm\n\nThe Bully Algorithm is one of the simplest election algorithms. Each node has a unique ID. When a node detects that the leader is down, it starts an election by contacting all nodes with **higher IDs**:\n\n- If a higher-ID node responds, it takes over the election.\n- If no higher-ID node responds, the current node declares itself leader.\n\nThe node with the **highest ID** always wins — hence \"bully.\"\n\n```js\nfunction bullyElection(nodes, failedLeaderId) {\n  // Remove the failed leader\n  const alive = nodes.filter(id => id !== failedLeaderId);\n  if (alive.length === 0) return null;\n  // The highest ID among alive nodes wins\n  return Math.max(...alive);\n}\n```\n\n### The Ring Algorithm\n\nIn a ring topology, nodes are arranged in a logical ring. When a node starts an election, it sends an election message around the ring. Each node appends its ID. When the message returns to the initiator, the node with the highest ID is declared leader.\n\n```js\nfunction ringElection(ring, startIdx) {\n  // The ring is an array of node IDs in order\n  // We simulate: collect all alive IDs and pick the max\n  const seen = new Set();\n  let maxId = -1;\n  for (let i = 0; i < ring.length; i++) {\n    const id = ring[(startIdx + i) % ring.length];\n    if (!seen.has(id)) {\n      seen.add(id);\n      maxId = Math.max(maxId, id);\n    }\n  }\n  return maxId;\n}\n```\n\n### Used By\n\n- **Apache ZooKeeper** — uses a leader election protocol based on Paxos.\n- **Raft consensus** — each term starts with an election; candidates request votes.\n- **Kafka** — a controller node is elected among brokers.\n- **Kubernetes** — controller-manager uses leader election via leases.\n\n### Your Task\n\nImplement `electLeader(nodes, failedId)` that takes an array of node IDs and the ID of the failed node, removes the failed node, and returns the highest remaining ID as the new leader. Return `null` if no nodes remain.",
+   "starterCode": "function electLeader(nodes, failedId) {\n\t// Remove failedId from the list\n\t// Return the highest remaining ID\n\t// Return null if no nodes remain\n}\n\nconsole.log(electLeader([1, 2, 3, 4, 5], 5));\nconsole.log(electLeader([1, 2, 3, 4, 5], 3));\nconsole.log(electLeader([42], 42));\n",
+   "solution": "function electLeader(nodes, failedId) {\n\tconst alive = nodes.filter(id => id !== failedId);\n\tif (alive.length === 0) return null;\n\treturn Math.max(...alive);\n}\n\nconsole.log(electLeader([1, 2, 3, 4, 5], 5));\nconsole.log(electLeader([1, 2, 3, 4, 5], 3));\nconsole.log(electLeader([42], 42));\n",
+   "tests": [
+    {
+     "name": "fails leader 5 → elects 4; fails 3 → elects 5; sole node fails → null",
+     "expected": "4\n5\nnull\n"
+    },
+    {
+     "name": "two nodes, leader fails",
+     "code": "{{FUNC}}\nconsole.log(electLeader([10, 20], 20));",
+     "expected": "10\n"
+    },
+    {
+     "name": "lowest id fails",
+     "code": "{{FUNC}}\nconsole.log(electLeader([1, 5, 3, 7, 2], 1));",
+     "expected": "7\n"
+    },
+    {
+     "name": "non-existent id returns max",
+     "code": "{{FUNC}}\nconsole.log(electLeader([3, 1, 4, 1, 5], 99));",
+     "expected": "5\n"
+    }
+   ]
+  },
+  {
+   "id": "two-phase-commit",
+   "title": "Two-Phase Commit",
+   "chapterId": "consensus",
+   "content": "## Two-Phase Commit (2PC)\n\nA **distributed transaction** must either commit on all participating nodes or abort on all of them — never a partial commit. **Two-Phase Commit (2PC)** is the classic protocol to achieve this.\n\n### The Two Phases\n\n**Phase 1 — Prepare (Voting):**\n1. The **coordinator** sends a PREPARE message to all **participants**.\n2. Each participant checks if it can commit (checks its local state, writes to a WAL).\n3. Each participant votes YES (ready) or NO (abort).\n\n**Phase 2 — Commit (Decision):**\n- If all votes are YES: coordinator sends COMMIT to all participants.\n- If any vote is NO (or a timeout): coordinator sends ABORT to all participants.\n\n```\nCoordinator          Participant A      Participant B\n    │── PREPARE ──────────►│                 │\n    │── PREPARE ───────────────────────────►│\n    │◄── YES ──────────────│                 │\n    │◄── YES ──────────────────────────────│\n    │── COMMIT ────────────►│                │\n    │── COMMIT ────────────────────────────►│\n```\n\n### The Problem\n\n2PC has a **blocking failure mode**: if the coordinator crashes after Phase 1 but before sending the commit/abort decision, participants are stuck — they cannot commit or abort without the coordinator. Modern protocols like **3PC** and **Paxos/Raft** solve this.\n\n### Your Task\n\nImplement a `TwoPhaseCommit` coordinator class. It should:\n- Accept a list of participant functions (each returns `true` for YES or `false` for NO when prepared).\n- `prepare()` — call all participants, collect votes.\n- `commit()` — if all voted YES, commit (return `\"COMMITTED\"`). Otherwise abort (return `\"ABORTED\"`).",
+   "starterCode": "class TwoPhaseCommit {\n\tconstructor(participants) {\n\t\t// participants: array of functions () => boolean (true=YES, false=NO)\n\t\tthis.participants = participants;\n\t\tthis.votes = [];\n\t}\n\n\tprepare() {\n\t\t// Call each participant and collect their vote (true/false)\n\t\t// Store votes in this.votes\n\t}\n\n\tcommit() {\n\t\t// If all votes are true, return \"COMMITTED\"\n\t\t// Otherwise return \"ABORTED\"\n\t}\n}\n\n// All participants vote YES\nconst allYes = new TwoPhaseCommit([\n\t() => true,\n\t() => true,\n\t() => true,\n]);\nallYes.prepare();\nconsole.log(allYes.commit());\n\n// One participant votes NO\nconst oneNo = new TwoPhaseCommit([\n\t() => true,\n\t() => false,\n\t() => true,\n]);\noneNo.prepare();\nconsole.log(oneNo.commit());\n",
+   "solution": "class TwoPhaseCommit {\n\tconstructor(participants) {\n\t\tthis.participants = participants;\n\t\tthis.votes = [];\n\t}\n\n\tprepare() {\n\t\tthis.votes = this.participants.map(p => p());\n\t}\n\n\tcommit() {\n\t\tif (this.votes.every(v => v === true)) {\n\t\t\treturn \"COMMITTED\";\n\t\t}\n\t\treturn \"ABORTED\";\n\t}\n}\n\nconst allYes = new TwoPhaseCommit([\n\t() => true,\n\t() => true,\n\t() => true,\n]);\nallYes.prepare();\nconsole.log(allYes.commit());\n\nconst oneNo = new TwoPhaseCommit([\n\t() => true,\n\t() => false,\n\t() => true,\n]);\noneNo.prepare();\nconsole.log(oneNo.commit());\n",
+   "tests": [
+    {
+     "name": "all YES → COMMITTED, one NO → ABORTED",
+     "expected": "COMMITTED\nABORTED\n"
+    },
+    {
+     "name": "single participant YES",
+     "code": "{{FUNC}}\nconst t = new TwoPhaseCommit([() => true]);\nt.prepare();\nconsole.log(t.commit());",
+     "expected": "COMMITTED\n"
+    },
+    {
+     "name": "single participant NO",
+     "code": "{{FUNC}}\nconst t = new TwoPhaseCommit([() => false]);\nt.prepare();\nconsole.log(t.commit());",
+     "expected": "ABORTED\n"
+    },
+    {
+     "name": "all NO → ABORTED",
+     "code": "{{FUNC}}\nconst t = new TwoPhaseCommit([() => false, () => false, () => false]);\nt.prepare();\nconsole.log(t.commit());",
+     "expected": "ABORTED\n"
+    }
+   ]
+  },
+  {
+   "id": "quorum",
+   "title": "Quorum-Based Replication",
+   "chapterId": "replication",
+   "content": "## Quorum-Based Replication\n\nWhen data is replicated across N nodes, a **quorum** is the minimum number of nodes that must agree for an operation to succeed. Quorums ensure consistency even when some nodes are unavailable.\n\n### The Quorum Rule\n\nFor N replica nodes:\n- **Write quorum (W):** minimum nodes that must acknowledge a write.\n- **Read quorum (R):** minimum nodes that must respond to a read.\n\nFor **strong consistency:** `W + R > N`\n\nThis guarantees that every read will overlap with at least one write, so reads always see the latest write.\n\n### Common Configurations (N = 3)\n\n| W | R | Guarantee |\n|---|---|-----------|\n| 2 | 2 | Strong consistency (W+R=4 > 3) |\n| 3 | 1 | Strong consistency, slow writes |\n| 1 | 3 | Strong consistency, slow reads |\n| 1 | 1 | Fast but inconsistent |\n\n```js\nfunction hasQuorum(n, w, r) {\n  return w + r > n;\n}\n\nfunction canWrite(n, w, availableNodes) {\n  return availableNodes >= w;\n}\n\nfunction canRead(n, r, availableNodes) {\n  return availableNodes >= r;\n}\n```\n\n### Dynamo-Style Quorums\n\nAmazon DynamoDB uses quorums with N=3. Default settings are W=2, R=2, providing strong consistency while tolerating 1 node failure for both reads and writes.\n\nIf you need lower latency, you can use W=1, R=1 (eventual consistency) or W=3, R=1 (all writes acknowledged, fast reads).\n\n### Your Task\n\nImplement three functions:\n- `hasQuorum(n, w, r)` — returns true if `W + R > N` (strong consistency guaranteed)\n- `canWrite(n, w, available)` — returns true if enough nodes are available to complete a write\n- `canRead(n, r, available)` — returns true if enough nodes are available to complete a read",
+   "starterCode": "function hasQuorum(n, w, r) {\n\t// Returns true if W + R > N\n}\n\nfunction canWrite(n, w, available) {\n\t// Returns true if available >= w\n}\n\nfunction canRead(n, r, available) {\n\t// Returns true if available >= r\n}\n\n// N=3 replicas, W=2, R=2\nconsole.log(hasQuorum(3, 2, 2));  // true: 2+2=4 > 3\nconsole.log(hasQuorum(3, 1, 1));  // false: 1+1=2 <= 3\n\n// 1 node is down (2 available)\nconsole.log(canWrite(3, 2, 2));   // true: can still write\nconsole.log(canRead(3, 2, 2));    // true: can still read\nconsole.log(canWrite(3, 2, 1));   // false: not enough nodes\n",
+   "solution": "function hasQuorum(n, w, r) {\n\treturn w + r > n;\n}\n\nfunction canWrite(n, w, available) {\n\treturn available >= w;\n}\n\nfunction canRead(n, r, available) {\n\treturn available >= r;\n}\n\nconsole.log(hasQuorum(3, 2, 2));\nconsole.log(hasQuorum(3, 1, 1));\n\nconsole.log(canWrite(3, 2, 2));\nconsole.log(canRead(3, 2, 2));\nconsole.log(canWrite(3, 2, 1));\n",
+   "tests": [
+    {
+     "name": "quorum checks: true, false, true, true, false",
+     "expected": "true\nfalse\ntrue\ntrue\nfalse\n"
+    },
+    {
+     "name": "N=5, W=3, R=3 has strong consistency",
+     "code": "{{FUNC}}\nconsole.log(hasQuorum(5, 3, 3));",
+     "expected": "true\n"
+    },
+    {
+     "name": "N=5, W=1, R=1 is eventually consistent",
+     "code": "{{FUNC}}\nconsole.log(hasQuorum(5, 1, 1));",
+     "expected": "false\n"
+    },
+    {
+     "name": "canRead with exact quorum",
+     "code": "{{FUNC}}\nconsole.log(canRead(5, 3, 3));\nconsole.log(canRead(5, 3, 2));",
+     "expected": "true\nfalse\n"
+    },
+    {
+     "name": "canWrite with all nodes available",
+     "code": "{{FUNC}}\nconsole.log(canWrite(5, 3, 5));\nconsole.log(canWrite(5, 3, 3));\nconsole.log(canWrite(5, 3, 2));",
+     "expected": "true\ntrue\nfalse\n"
+    },
+    {
+     "name": "N=7 quorum configurations",
+     "code": "{{FUNC}}\nconsole.log(hasQuorum(7, 4, 4));\nconsole.log(hasQuorum(7, 3, 4));\nconsole.log(hasQuorum(7, 3, 3));",
+     "expected": "true\nfalse\nfalse\n"
+    }
+   ]
+  },
+  {
+   "id": "crdt",
+   "title": "CRDTs: G-Counter",
+   "chapterId": "replication",
+   "content": "## Conflict-Free Replicated Data Types (CRDTs)\n\nIn an eventually consistent distributed system, replicas can accept writes independently and sync later. This creates **conflicts**: two replicas might have different values for the same key.\n\n**CRDTs** (Conflict-Free Replicated Data Types) are data structures designed so that all conflicts can be resolved automatically — merging is always deterministic and produces the correct result.\n\n### The G-Counter (Grow-Only Counter)\n\nThe simplest CRDT is the G-Counter. It is a distributed counter that can only be incremented. Each node maintains an array of counters — one slot per node. A node only increments its own slot.\n\n```js\nclass GCounter {\n  constructor(nodeId, numNodes) {\n    this.nodeId = nodeId;\n    this.counts = new Array(numNodes).fill(0);\n  }\n\n  increment() {\n    this.counts[this.nodeId]++;\n  }\n\n  value() {\n    return this.counts.reduce((sum, c) => sum + c, 0);\n  }\n\n  merge(other) {\n    // Element-wise maximum\n    for (let i = 0; i < this.counts.length; i++) {\n      this.counts[i] = Math.max(this.counts[i], other.counts[i]);\n    }\n  }\n}\n```\n\n### Why It Works\n\n- **No conflicts:** Each node writes to its own slot — no contention.\n- **Merge is idempotent:** merging twice gives the same result as once.\n- **Merge is commutative:** merging A into B gives the same result as merging B into A.\n- **Merge is associative:** (A merge B) merge C = A merge (B merge C).\n\nThese properties mean replicas can sync in any order, at any time, and always converge to the same value.\n\n### Real-World Uses\n\n- **Redis CRDT** — distributed Redis instances use CRDTs for conflict-free replication.\n- **Riak** — uses CRDTs for sets, maps, and counters.\n- **Collaborative editing** — operational transforms and CRDTs power Google Docs-style real-time collaboration.\n\n### Your Task\n\nImplement a `GCounter` class with `increment()`, `value()`, and `merge(other)` methods.",
+   "starterCode": "class GCounter {\n\tconstructor(nodeId, numNodes) {\n\t\tthis.nodeId = nodeId;\n\t\tthis.counts = new Array(numNodes).fill(0);\n\t}\n\n\tincrement() {\n\t\t// Increment only this node's slot\n\t}\n\n\tvalue() {\n\t\t// Sum all counts\n\t}\n\n\tmerge(other) {\n\t\t// Element-wise max of counts\n\t}\n}\n\n// Simulate 3 nodes\nconst node0 = new GCounter(0, 3);\nconst node1 = new GCounter(1, 3);\nconst node2 = new GCounter(2, 3);\n\nnode0.increment();\nnode0.increment();\nnode1.increment();\nnode2.increment();\nnode2.increment();\nnode2.increment();\n\n// Merge all into node0\nnode0.merge(node1);\nnode0.merge(node2);\n\nconsole.log(\"Total count:\", node0.value());\n",
+   "solution": "class GCounter {\n\tconstructor(nodeId, numNodes) {\n\t\tthis.nodeId = nodeId;\n\t\tthis.counts = new Array(numNodes).fill(0);\n\t}\n\n\tincrement() {\n\t\tthis.counts[this.nodeId]++;\n\t}\n\n\tvalue() {\n\t\treturn this.counts.reduce((sum, c) => sum + c, 0);\n\t}\n\n\tmerge(other) {\n\t\tfor (let i = 0; i < this.counts.length; i++) {\n\t\t\tthis.counts[i] = Math.max(this.counts[i], other.counts[i]);\n\t\t}\n\t}\n}\n\nconst node0 = new GCounter(0, 3);\nconst node1 = new GCounter(1, 3);\nconst node2 = new GCounter(2, 3);\n\nnode0.increment();\nnode0.increment();\nnode1.increment();\nnode2.increment();\nnode2.increment();\nnode2.increment();\n\nnode0.merge(node1);\nnode0.merge(node2);\n\nconsole.log(\"Total count:\", node0.value());\n",
+   "tests": [
+    {
+     "name": "3 nodes: 2+1+3 increments = 6 total",
+     "expected": "Total count: 6\n"
+    },
+    {
+     "name": "single node counter",
+     "code": "{{FUNC}}\nconst c = new GCounter(0, 1);\nc.increment();\nc.increment();\nc.increment();\nconsole.log(c.value());",
+     "expected": "3\n"
+    },
+    {
+     "name": "merge is idempotent",
+     "code": "{{FUNC}}\nconst a = new GCounter(0, 2);\nconst b = new GCounter(1, 2);\na.increment();\nb.increment();\na.merge(b);\na.merge(b); // merge again\nconsole.log(a.value());",
+     "expected": "2\n"
+    },
+    {
+     "name": "merge is commutative",
+     "code": "{{FUNC}}\nconst a = new GCounter(0, 2);\nconst b = new GCounter(1, 2);\na.increment(); a.increment();\nb.increment();\nconst copyA = new GCounter(0, 2);\ncopyA.counts = [...a.counts];\nconst copyB = new GCounter(1, 2);\ncopyB.counts = [...b.counts];\na.merge(b);\ncopyB.merge(copyA);\nconsole.log(a.value() === copyB.value());",
+     "expected": "true\n"
+    }
+   ]
+  },
+  {
+   "id": "gossip-protocol",
+   "title": "Gossip Protocol",
+   "chapterId": "replication",
+   "content": "## Gossip Protocol\n\nA Gossip Protocol (also called epidemic protocol) is a way for nodes in a distributed system to **disseminate information** to all other nodes — without any central coordinator. Each round, every node picks one or more random peers and exchanges state.\n\n### Why Gossip?\n\n- **Decentralized** — no single point of failure.\n- **Scalable** — information spreads logarithmically. With N nodes, it takes O(log N) rounds for all nodes to have the information.\n- **Fault-tolerant** — nodes can fail without stopping propagation.\n\n### How It Works\n\nEach node maintains a version number for each piece of information. When two nodes gossip:\n1. Each sends its known state to the other.\n2. Both update their state by taking the **maximum version** for each key.\n\n```js\nfunction gossipRound(nodes, sourceIdx, targetIdx) {\n  const source = nodes[sourceIdx];\n  const target = nodes[targetIdx];\n\n  // Merge: take max version for each key\n  for (const key in source.state) {\n    if (!target.state[key] || source.state[key].version > target.state[key].version) {\n      target.state[key] = { ...source.state[key] };\n    }\n  }\n  for (const key in target.state) {\n    if (!source.state[key] || target.state[key].version > source.state[key].version) {\n      source.state[key] = { ...target.state[key] };\n    }\n  }\n}\n```\n\n### Convergence\n\nIn each round, any node that knows a piece of information can spread it to one random node. The probability that after `r` rounds ALL nodes know the information follows the epidemic model — it spreads exponentially fast.\n\n### Real-World Uses\n\n- **Amazon DynamoDB** — nodes gossip to propagate ring membership changes.\n- **Apache Cassandra** — uses gossip for node health, schema, and token ring changes.\n- **Bitcoin** — transactions propagate via gossip over the peer-to-peer network.\n- **Redis Cluster** — cluster topology changes propagate via gossip.\n\n### Your Task\n\nImplement `gossipRound(nodes, sourceIdx, targetIdx)` that merges state between two nodes. Each node has a `state` object mapping keys to `{ value, version }` objects. Take the higher version for each key.\n\nAlso implement `spreadInfo(nodes, key, value, fromIdx)` that sets a value on one node and simulates 3 rounds of gossip to all other nodes sequentially.",
+   "starterCode": "function gossipRound(nodes, sourceIdx, targetIdx) {\n\tconst source = nodes[sourceIdx];\n\tconst target = nodes[targetIdx];\n\n\t// For each key in source: if source has higher version, update target\n\t// For each key in target: if target has higher version, update source\n}\n\nfunction spreadInfo(nodes, key, value, fromIdx) {\n\t// Set the value on nodes[fromIdx] with version 1\n\t// Simulate gossip: for each other node, do a gossipRound between fromIdx and that node\n}\n\n// 4 nodes, each starts with empty state\nconst nodes = [\n\t{ id: 0, state: {} },\n\t{ id: 1, state: {} },\n\t{ id: 2, state: {} },\n\t{ id: 3, state: {} },\n];\n\nspreadInfo(nodes, \"leader\", \"node-0\", 0);\n\n// All nodes should now know the leader\nfor (const node of nodes) {\n\tconsole.log(`node-${node.id} leader: ${node.state[\"leader\"]?.value}`);\n}\n",
+   "solution": "function gossipRound(nodes, sourceIdx, targetIdx) {\n\tconst source = nodes[sourceIdx];\n\tconst target = nodes[targetIdx];\n\n\tfor (const key in source.state) {\n\t\tif (!target.state[key] || source.state[key].version > target.state[key].version) {\n\t\t\ttarget.state[key] = { ...source.state[key] };\n\t\t}\n\t}\n\tfor (const key in target.state) {\n\t\tif (!source.state[key] || target.state[key].version > source.state[key].version) {\n\t\t\tsource.state[key] = { ...target.state[key] };\n\t\t}\n\t}\n}\n\nfunction spreadInfo(nodes, key, value, fromIdx) {\n\tnodes[fromIdx].state[key] = { value, version: 1 };\n\tfor (let i = 0; i < nodes.length; i++) {\n\t\tif (i !== fromIdx) {\n\t\t\tgossipRound(nodes, fromIdx, i);\n\t\t}\n\t}\n}\n\nconst nodes = [\n\t{ id: 0, state: {} },\n\t{ id: 1, state: {} },\n\t{ id: 2, state: {} },\n\t{ id: 3, state: {} },\n];\n\nspreadInfo(nodes, \"leader\", \"node-0\", 0);\n\nfor (const node of nodes) {\n\tconsole.log(`node-${node.id} leader: ${node.state[\"leader\"]?.value}`);\n}\n",
+   "tests": [
+    {
+     "name": "all 4 nodes learn the leader after spreading",
+     "expected": "node-0 leader: node-0\nnode-1 leader: node-0\nnode-2 leader: node-0\nnode-3 leader: node-0\n"
+    },
+    {
+     "name": "gossipRound merges newer version",
+     "code": "{{FUNC}}\nconst nodes = [\n\t{ id: 0, state: { x: { value: \"old\", version: 1 } } },\n\t{ id: 1, state: { x: { value: \"new\", version: 2 } } },\n];\ngossipRound(nodes, 1, 0);\nconsole.log(nodes[0].state.x.value);",
+     "expected": "new\n"
+    },
+    {
+     "name": "gossipRound keeps higher version",
+     "code": "{{FUNC}}\nconst nodes = [\n\t{ id: 0, state: { y: { value: \"v3\", version: 3 } } },\n\t{ id: 1, state: { y: { value: \"v1\", version: 1 } } },\n];\ngossipRound(nodes, 0, 1);\nconsole.log(nodes[1].state.y.value);",
+     "expected": "v3\n"
+    },
+    {
+     "name": "gossipRound merges disjoint keys from both nodes",
+     "code": "{{FUNC}}\nconst nodes = [\n\t{ id: 0, state: { a: { value: \"alpha\", version: 1 } } },\n\t{ id: 1, state: { b: { value: \"beta\", version: 1 } } },\n];\ngossipRound(nodes, 0, 1);\nconsole.log(nodes[0].state.b.value);\nconsole.log(nodes[1].state.a.value);",
+     "expected": "beta\nalpha\n"
+    },
+    {
+     "name": "spreadInfo propagates to all 6 nodes",
+     "code": "{{FUNC}}\nconst nodes = [];\nfor (let i = 0; i < 6; i++) nodes.push({ id: i, state: {} });\nspreadInfo(nodes, \"config\", \"v2\", 2);\nlet allHave = true;\nfor (const n of nodes) {\n\tif (!n.state.config || n.state.config.value !== \"v2\") allHave = false;\n}\nconsole.log(allHave);",
+     "expected": "true\n"
+    }
+   ]
+  },
+  {
+   "id": "bloom-filter",
+   "title": "Bloom Filter",
+   "chapterId": "probabilistic",
+   "content": "## Bloom Filter\n\nA Bloom Filter is a space-efficient probabilistic data structure that answers: **\"Is this element in the set?\"**\n\n- If it says **NO**, the element is definitely not in the set.\n- If it says **YES**, the element is **probably** in the set (false positives are possible).\n\nNo false negatives. Possible false positives. No storage of actual elements.\n\n### How It Works\n\nA Bloom filter is a **bit array** of size `m`, initialized to all zeros. You also have `k` independent hash functions.\n\n**Adding an element:**\n1. Hash the element with each of the `k` hash functions.\n2. Set bits at each of the `k` positions to 1.\n\n**Checking membership:**\n1. Hash the element with each of the `k` hash functions.\n2. If ALL `k` positions are 1, the element is **probably** in the set.\n3. If ANY position is 0, the element is **definitely not** in the set.\n\n```js\nclass BloomFilter {\n  constructor(size) {\n    this.size = size;\n    this.bits = new Array(size).fill(0);\n  }\n\n  // Simple hash functions using different multipliers\n  hash1(str) {\n    let h = 0;\n    for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;\n    return h % this.size;\n  }\n\n  hash2(str) {\n    let h = 5381;\n    for (let i = 0; i < str.length; i++) h = (h * 33 + str.charCodeAt(i)) >>> 0;\n    return h % this.size;\n  }\n\n  hash3(str) {\n    let h = 0;\n    for (let i = 0; i < str.length; i++) h = (h * 37 + str.charCodeAt(i)) >>> 0;\n    return h % this.size;\n  }\n\n  add(item) {\n    this.bits[this.hash1(item)] = 1;\n    this.bits[this.hash2(item)] = 1;\n    this.bits[this.hash3(item)] = 1;\n  }\n\n  mightContain(item) {\n    return this.bits[this.hash1(item)] === 1\n        && this.bits[this.hash2(item)] === 1\n        && this.bits[this.hash3(item)] === 1;\n  }\n}\n```\n\n### Real-World Uses\n\n- **Google Chrome** — checks if a URL is malicious before sending it to Google's servers (saves bandwidth for the 99.9% of safe URLs).\n- **Apache Cassandra** — avoids disk lookups for keys that definitely do not exist.\n- **Medium** — tracks which articles each user has already seen.\n- **Bitcoin** — SPV clients use Bloom filters to request only relevant transactions.\n\n### Your Task\n\nImplement a `BloomFilter` class using the three hash functions provided. Add `add(item)` and `mightContain(item)` methods.",
+   "starterCode": "class BloomFilter {\n\tconstructor(size) {\n\t\tthis.size = size;\n\t\tthis.bits = new Array(size).fill(0);\n\t}\n\n\thash1(str) {\n\t\tlet h = 0;\n\t\tfor (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;\n\t\treturn h % this.size;\n\t}\n\n\thash2(str) {\n\t\tlet h = 5381;\n\t\tfor (let i = 0; i < str.length; i++) h = (h * 33 + str.charCodeAt(i)) >>> 0;\n\t\treturn h % this.size;\n\t}\n\n\thash3(str) {\n\t\tlet h = 0;\n\t\tfor (let i = 0; i < str.length; i++) h = (h * 37 + str.charCodeAt(i)) >>> 0;\n\t\treturn h % this.size;\n\t}\n\n\tadd(item) {\n\t\t// Set the 3 hash positions to 1\n\t}\n\n\tmightContain(item) {\n\t\t// Return true only if all 3 hash positions are 1\n\t}\n}\n\nconst bf = new BloomFilter(100);\nbf.add(\"apple\");\nbf.add(\"banana\");\nbf.add(\"cherry\");\n\nconsole.log(bf.mightContain(\"apple\"));\nconsole.log(bf.mightContain(\"banana\"));\nconsole.log(bf.mightContain(\"grape\"));\n",
+   "solution": "class BloomFilter {\n\tconstructor(size) {\n\t\tthis.size = size;\n\t\tthis.bits = new Array(size).fill(0);\n\t}\n\n\thash1(str) {\n\t\tlet h = 0;\n\t\tfor (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;\n\t\treturn h % this.size;\n\t}\n\n\thash2(str) {\n\t\tlet h = 5381;\n\t\tfor (let i = 0; i < str.length; i++) h = (h * 33 + str.charCodeAt(i)) >>> 0;\n\t\treturn h % this.size;\n\t}\n\n\thash3(str) {\n\t\tlet h = 0;\n\t\tfor (let i = 0; i < str.length; i++) h = (h * 37 + str.charCodeAt(i)) >>> 0;\n\t\treturn h % this.size;\n\t}\n\n\tadd(item) {\n\t\tthis.bits[this.hash1(item)] = 1;\n\t\tthis.bits[this.hash2(item)] = 1;\n\t\tthis.bits[this.hash3(item)] = 1;\n\t}\n\n\tmightContain(item) {\n\t\treturn this.bits[this.hash1(item)] === 1\n\t\t\t&& this.bits[this.hash2(item)] === 1\n\t\t\t&& this.bits[this.hash3(item)] === 1;\n\t}\n}\n\nconst bf = new BloomFilter(100);\nbf.add(\"apple\");\nbf.add(\"banana\");\nbf.add(\"cherry\");\n\nconsole.log(bf.mightContain(\"apple\"));\nconsole.log(bf.mightContain(\"banana\"));\nconsole.log(bf.mightContain(\"grape\"));\n",
+   "tests": [
+    {
+     "name": "added items return true, non-added returns false",
+     "expected": "true\ntrue\nfalse\n"
+    },
+    {
+     "name": "empty filter returns false",
+     "code": "{{FUNC}}\nconst bf = new BloomFilter(200);\nconsole.log(bf.mightContain(\"anything\"));",
+     "expected": "false\n"
+    },
+    {
+     "name": "added item is always found",
+     "code": "{{FUNC}}\nconst bf = new BloomFilter(50);\nbf.add(\"test-key\");\nconsole.log(bf.mightContain(\"test-key\"));",
+     "expected": "true\n"
+    },
+    {
+     "name": "no false negatives for multiple added items",
+     "code": "{{FUNC}}\nconst bf = new BloomFilter(1000);\nconst items = [\"cat\", \"dog\", \"fish\", \"bird\", \"snake\"];\nfor (const item of items) bf.add(item);\nlet allFound = true;\nfor (const item of items) {\n\tif (!bf.mightContain(item)) allFound = false;\n}\nconsole.log(allFound);",
+     "expected": "true\n"
+    },
+    {
+     "name": "large filter has no false positives for these items",
+     "code": "{{FUNC}}\nconst bf = new BloomFilter(10000);\nbf.add(\"inserted-a\");\nbf.add(\"inserted-b\");\nconsole.log(bf.mightContain(\"not-inserted-x\"));\nconsole.log(bf.mightContain(\"not-inserted-y\"));\nconsole.log(bf.mightContain(\"not-inserted-z\"));",
+     "expected": "false\nfalse\nfalse\n"
+    }
+   ]
+  },
+  {
+   "id": "rate-limiter",
+   "title": "Rate Limiter (Token Bucket)",
+   "chapterId": "fault-tolerance",
+   "content": "## Rate Limiting: Token Bucket\n\nRate limiting controls how many requests a client can make in a given period. It protects services from being overwhelmed by traffic spikes, abuse, or runaway clients.\n\n### The Token Bucket Algorithm\n\nImagine a bucket that holds tokens. Tokens are added at a fixed **refill rate**. Each request consumes one token. If the bucket is empty, the request is rejected.\n\n- **Burst tolerance:** the bucket can hold up to `capacity` tokens, so short bursts above the refill rate are allowed.\n- **Sustained rate:** over time, the average rate cannot exceed the refill rate.\n\n```js\nclass TokenBucket {\n  constructor(capacity, refillRate) {\n    this.capacity = capacity;   // max tokens\n    this.tokens = capacity;     // start full\n    this.refillRate = refillRate; // tokens per second\n    this.lastRefill = Date.now();\n  }\n\n  refill() {\n    const now = Date.now();\n    const elapsed = (now - this.lastRefill) / 1000; // seconds\n    this.tokens = Math.min(this.capacity, this.tokens + elapsed * this.refillRate);\n    this.lastRefill = now;\n  }\n\n  consume(count = 1) {\n    this.refill();\n    if (this.tokens >= count) {\n      this.tokens -= count;\n      return true;  // allowed\n    }\n    return false;   // rejected\n  }\n}\n```\n\nSince we are testing without real time, we will use a simulated version with an explicit `addTokens` method:\n\n```js\nclass TokenBucket {\n  constructor(capacity) {\n    this.capacity = capacity;\n    this.tokens = capacity;\n  }\n\n  addTokens(n) {\n    this.tokens = Math.min(this.capacity, this.tokens + n);\n  }\n\n  consume() {\n    if (this.tokens >= 1) {\n      this.tokens--;\n      return true;\n    }\n    return false;\n  }\n}\n```\n\n### Other Rate Limiting Algorithms\n\n- **Fixed Window Counter** — count requests in fixed time windows (e.g., 100 req/min).\n- **Sliding Window Log** — track exact timestamps of requests in a rolling window.\n- **Leaky Bucket** — requests drain at a constant rate; excess is queued or dropped.\n\n### Used By\n\n- **Stripe, Twilio, GitHub APIs** — rate limit by API key.\n- **Nginx** — `limit_req` directive implements a leaky bucket.\n- **AWS API Gateway** — token bucket per endpoint.\n- **Redis** — often used as the backing store for distributed rate limiters.\n\n### Your Task\n\nImplement a `TokenBucket` class with a `capacity`, `addTokens(n)`, and `consume()` method.",
+   "starterCode": "class TokenBucket {\n\tconstructor(capacity) {\n\t\tthis.capacity = capacity;\n\t\tthis.tokens = capacity; // start full\n\t}\n\n\taddTokens(n) {\n\t\t// Add n tokens, but do not exceed capacity\n\t}\n\n\tconsume() {\n\t\t// If tokens >= 1, decrement and return true\n\t\t// Otherwise return false\n\t}\n}\n\nconst bucket = new TokenBucket(3);\nconsole.log(bucket.consume()); // true\nconsole.log(bucket.consume()); // true\nconsole.log(bucket.consume()); // true\nconsole.log(bucket.consume()); // false (empty)\nbucket.addTokens(2);\nconsole.log(bucket.consume()); // true\nconsole.log(bucket.consume()); // true\nconsole.log(bucket.consume()); // false (empty again)\n",
+   "solution": "class TokenBucket {\n\tconstructor(capacity) {\n\t\tthis.capacity = capacity;\n\t\tthis.tokens = capacity;\n\t}\n\n\taddTokens(n) {\n\t\tthis.tokens = Math.min(this.capacity, this.tokens + n);\n\t}\n\n\tconsume() {\n\t\tif (this.tokens >= 1) {\n\t\t\tthis.tokens--;\n\t\t\treturn true;\n\t\t}\n\t\treturn false;\n\t}\n}\n\nconst bucket = new TokenBucket(3);\nconsole.log(bucket.consume());\nconsole.log(bucket.consume());\nconsole.log(bucket.consume());\nconsole.log(bucket.consume());\nbucket.addTokens(2);\nconsole.log(bucket.consume());\nconsole.log(bucket.consume());\nconsole.log(bucket.consume());\n",
+   "tests": [
+    {
+     "name": "3 consumes succeed, 4th fails, refill 2, 2 succeed, 3rd fails",
+     "expected": "true\ntrue\ntrue\nfalse\ntrue\ntrue\nfalse\n"
+    },
+    {
+     "name": "addTokens respects capacity",
+     "code": "{{FUNC}}\nconst b = new TokenBucket(5);\nb.consume(); b.consume(); b.consume(); // tokens = 2\nb.addTokens(10); // capped at 5\nconsole.log(b.tokens);",
+     "expected": "5\n"
+    },
+    {
+     "name": "empty bucket rejects",
+     "code": "{{FUNC}}\nconst b = new TokenBucket(1);\nb.consume();\nconsole.log(b.consume());",
+     "expected": "false\n"
+    },
+    {
+     "name": "addTokens then consume",
+     "code": "{{FUNC}}\nconst b = new TokenBucket(10);\nfor (let i = 0; i < 10; i++) b.consume(); // drain\nb.addTokens(3);\nconsole.log(b.consume());\nconsole.log(b.consume());\nconsole.log(b.consume());\nconsole.log(b.consume());",
+     "expected": "true\ntrue\ntrue\nfalse\n"
+    }
+   ]
+  },
+  {
+   "id": "circuit-breaker",
+   "title": "Circuit Breaker",
+   "chapterId": "fault-tolerance",
+   "content": "## Circuit Breaker\n\nWhen a downstream service is failing, continuously retrying just makes things worse — it wastes resources and prevents recovery. The **Circuit Breaker** pattern stops sending requests to a failing service and lets it recover.\n\n### The Three States\n\n```\n  success     too many failures    timeout elapsed\nCLOSED  ──────────────────────►  OPEN  ──────────►  HALF-OPEN\n  ◄─────────────────────────────────────────────────\n               success                    │  failure\n                                          ▼\n                                         OPEN\n```\n\n- **CLOSED** — normal operation. Requests pass through. Track failures.\n- **OPEN** — service is down. Reject all requests immediately. Start a timeout.\n- **HALF-OPEN** — tentatively try one request. If it succeeds, go CLOSED. If it fails, go back OPEN.\n\n```js\nclass CircuitBreaker {\n  constructor(threshold, timeout) {\n    this.threshold = threshold;  // failures before opening\n    this.timeout = timeout;      // ms before trying again\n    this.failures = 0;\n    this.state = \"CLOSED\";\n    this.openedAt = null;\n  }\n\n  call(fn) {\n    if (this.state === \"OPEN\") {\n      if (Date.now() - this.openedAt >= this.timeout) {\n        this.state = \"HALF-OPEN\";\n      } else {\n        throw new Error(\"Circuit OPEN\");\n      }\n    }\n    try {\n      const result = fn();\n      this.onSuccess();\n      return result;\n    } catch (err) {\n      this.onFailure();\n      throw err;\n    }\n  }\n\n  onSuccess() {\n    this.failures = 0;\n    this.state = \"CLOSED\";\n  }\n\n  onFailure() {\n    this.failures++;\n    if (this.failures >= this.threshold) {\n      this.state = \"OPEN\";\n      this.openedAt = Date.now();\n    }\n  }\n}\n```\n\n### Used By\n\n- **Netflix Hystrix** — the original circuit breaker library for microservices.\n- **Resilience4j** — modern Java circuit breaker.\n- **AWS SDK** — built-in retries with exponential backoff and jitter.\n- **Envoy/Istio** — service mesh with circuit breaking at the proxy level.\n\n### Your Task\n\nImplement a `CircuitBreaker` class. For testing purposes, use a `callsAttempted` counter instead of real time — the circuit opens after `threshold` failures and allows a retry after `timeout` additional calls.",
+   "starterCode": "class CircuitBreaker {\n\tconstructor(threshold, timeout) {\n\t\tthis.threshold = threshold;   // failures before opening\n\t\tthis.timeout = timeout;       // calls to wait before trying again\n\t\tthis.failures = 0;\n\t\tthis.state = \"CLOSED\";\n\t\tthis.openedAtCall = 0;\n\t\tthis.totalCalls = 0;\n\t}\n\n\tcall(fn) {\n\t\tthis.totalCalls++;\n\n\t\tif (this.state === \"OPEN\") {\n\t\t\tif (this.totalCalls - this.openedAtCall >= this.timeout) {\n\t\t\t\tthis.state = \"HALF-OPEN\";\n\t\t\t} else {\n\t\t\t\treturn \"REJECTED\";\n\t\t\t}\n\t\t}\n\n\t\ttry {\n\t\t\tconst result = fn();\n\t\t\t// On success: reset failures, close circuit\n\t\t\tthis.failures = 0;\n\t\t\tthis.state = \"CLOSED\";\n\t\t\treturn result;\n\t\t} catch (e) {\n\t\t\t// On failure: increment failures, open if threshold reached\n\t\t\tthis.failures++;\n\t\t\tif (this.failures >= this.threshold) {\n\t\t\t\tthis.state = \"OPEN\";\n\t\t\t\tthis.openedAtCall = this.totalCalls;\n\t\t\t}\n\t\t\treturn \"FAILED\";\n\t\t}\n\t}\n}\n\nconst cb = new CircuitBreaker(3, 5);\n\n// Simulate 3 failures → circuit opens\nconsole.log(cb.call(() => { throw new Error(); })); // FAILED\nconsole.log(cb.call(() => { throw new Error(); })); // FAILED\nconsole.log(cb.call(() => { throw new Error(); })); // FAILED (opens circuit)\nconsole.log(cb.state);                              // OPEN\n\n// Next calls rejected while open\nconsole.log(cb.call(() => \"ok\"));   // REJECTED\nconsole.log(cb.call(() => \"ok\"));   // REJECTED\nconsole.log(cb.call(() => \"ok\"));   // REJECTED\nconsole.log(cb.call(() => \"ok\"));   // REJECTED\nconsole.log(cb.call(() => \"ok\"));   // REJECTED (timeout=5, now HALF-OPEN, succeeds)\nconsole.log(cb.state);              // CLOSED\n",
+   "solution": "class CircuitBreaker {\n\tconstructor(threshold, timeout) {\n\t\tthis.threshold = threshold;\n\t\tthis.timeout = timeout;\n\t\tthis.failures = 0;\n\t\tthis.state = \"CLOSED\";\n\t\tthis.openedAtCall = 0;\n\t\tthis.totalCalls = 0;\n\t}\n\n\tcall(fn) {\n\t\tthis.totalCalls++;\n\n\t\tif (this.state === \"OPEN\") {\n\t\t\tif (this.totalCalls - this.openedAtCall >= this.timeout) {\n\t\t\t\tthis.state = \"HALF-OPEN\";\n\t\t\t} else {\n\t\t\t\treturn \"REJECTED\";\n\t\t\t}\n\t\t}\n\n\t\ttry {\n\t\t\tconst result = fn();\n\t\t\tthis.failures = 0;\n\t\t\tthis.state = \"CLOSED\";\n\t\t\treturn result;\n\t\t} catch (e) {\n\t\t\tthis.failures++;\n\t\t\tif (this.failures >= this.threshold) {\n\t\t\t\tthis.state = \"OPEN\";\n\t\t\t\tthis.openedAtCall = this.totalCalls;\n\t\t\t}\n\t\t\treturn \"FAILED\";\n\t\t}\n\t}\n}\n\nconst cb = new CircuitBreaker(3, 5);\n\nconsole.log(cb.call(() => { throw new Error(); }));\nconsole.log(cb.call(() => { throw new Error(); }));\nconsole.log(cb.call(() => { throw new Error(); }));\nconsole.log(cb.state);\n\nconsole.log(cb.call(() => \"ok\"));\nconsole.log(cb.call(() => \"ok\"));\nconsole.log(cb.call(() => \"ok\"));\nconsole.log(cb.call(() => \"ok\"));\nconsole.log(cb.call(() => \"ok\"));\nconsole.log(cb.state);\n",
+   "tests": [
+    {
+     "name": "opens after 3 failures, rejects, recovers after 5 calls",
+     "expected": "FAILED\nFAILED\nFAILED\nOPEN\nREJECTED\nREJECTED\nREJECTED\nREJECTED\nok\nCLOSED\n"
+    },
+    {
+     "name": "stays closed on success",
+     "code": "{{FUNC}}\nconst cb = new CircuitBreaker(3, 5);\nconsole.log(cb.call(() => \"hello\"));\nconsole.log(cb.state);",
+     "expected": "hello\nCLOSED\n"
+    },
+    {
+     "name": "resets failure count on success",
+     "code": "{{FUNC}}\nconst cb = new CircuitBreaker(3, 5);\ncb.call(() => { throw new Error(); }); // 1 failure\ncb.call(() => { throw new Error(); }); // 2 failures\ncb.call(() => \"ok\");                   // success, resets to 0\ncb.call(() => { throw new Error(); }); // 1 failure\ncb.call(() => { throw new Error(); }); // 2 failures\nconsole.log(cb.state);                 // still CLOSED",
+     "expected": "CLOSED\n"
+    },
+    {
+     "name": "half-open goes back to open on failure",
+     "code": "{{FUNC}}\nconst cb = new CircuitBreaker(2, 3);\ncb.call(() => { throw new Error(); });\ncb.call(() => { throw new Error(); });\n// now OPEN, wait 3 calls\ncb.call(() => \"x\"); // REJECTED\ncb.call(() => \"x\"); // REJECTED\n// next call triggers HALF-OPEN, but fails → back to OPEN\nconsole.log(cb.call(() => { throw new Error(); }));\nconsole.log(cb.state);",
+     "expected": "FAILED\nOPEN\n"
+    },
+    {
+     "name": "half-open goes to closed on success",
+     "code": "{{FUNC}}\nconst cb = new CircuitBreaker(2, 3);\ncb.call(() => { throw new Error(); });\ncb.call(() => { throw new Error(); });\ncb.call(() => \"x\"); // REJECTED\ncb.call(() => \"x\"); // REJECTED\n// next call triggers HALF-OPEN, succeeds → CLOSED\nconsole.log(cb.call(() => \"recovered\"));\nconsole.log(cb.state);",
+     "expected": "recovered\nCLOSED\n"
+    }
+   ]
+  },
+  {
+   "id": "lru-cache",
+   "title": "LRU Cache",
+   "chapterId": "fault-tolerance",
+   "content": "## LRU Cache\n\nA **Least Recently Used (LRU) Cache** is a fixed-capacity cache that evicts the least recently used item when it is full. This is one of the most important data structures in distributed systems.\n\n### Why LRU?\n\nCaches hold a small amount of frequently used data to avoid expensive operations (database queries, API calls, disk reads). LRU is based on temporal locality: if you accessed something recently, you are likely to access it again soon.\n\n### Implementation Strategy\n\nThe classic LRU cache is implemented with two data structures:\n\n1. **HashMap** — for O(1) lookups by key.\n2. **Doubly Linked List** — to track recency. Most recent at front, least recent at back.\n\nIn JavaScript, a **Map** preserves insertion order and provides O(1) access — making it perfect for LRU:\n\n```js\nclass LRUCache {\n  constructor(capacity) {\n    this.capacity = capacity;\n    this.cache = new Map();\n  }\n\n  get(key) {\n    if (!this.cache.has(key)) return -1;\n    const value = this.cache.get(key);\n    // Move to most recent: delete and re-insert\n    this.cache.delete(key);\n    this.cache.set(key, value);\n    return value;\n  }\n\n  put(key, value) {\n    if (this.cache.has(key)) {\n      this.cache.delete(key);  // remove to update position\n    } else if (this.cache.size >= this.capacity) {\n      // Evict least recently used (first entry in Map)\n      const lruKey = this.cache.keys().next().value;\n      this.cache.delete(lruKey);\n    }\n    this.cache.set(key, value);\n  }\n}\n```\n\n**Time complexity:** O(1) for both `get` and `put`.\n\n### Real-World Uses\n\n- **CPU L1/L2/L3 caches** — hardware implements LRU (or approximations of it).\n- **Database buffer pools** — MySQL and PostgreSQL use LRU to manage page caches.\n- **Redis** — can be configured with LRU or LFU eviction policies.\n- **CDN edge servers** — cached content is evicted LRU when storage is full.\n- **Browser cache** — tab memory management.\n\n### Your Task\n\nImplement an `LRUCache` class with `get(key)` (returns value or `-1`) and `put(key, value)` methods. The cache should have a fixed `capacity` and evict the least recently used item when full.",
+   "starterCode": "class LRUCache {\n\tconstructor(capacity) {\n\t\tthis.capacity = capacity;\n\t\tthis.cache = new Map();\n\t}\n\n\tget(key) {\n\t\t// Return -1 if not found\n\t\t// Otherwise move to most recent and return value\n\t}\n\n\tput(key, value) {\n\t\t// If key exists, remove it (to update position)\n\t\t// If at capacity, evict the least recently used (first Map entry)\n\t\t// Insert the new key-value\n\t}\n}\n\nconst cache = new LRUCache(3);\ncache.put(\"a\", 1);\ncache.put(\"b\", 2);\ncache.put(\"c\", 3);\nconsole.log(cache.get(\"a\")); // 1  (a is now most recent)\ncache.put(\"d\", 4);           // evicts \"b\" (least recently used)\nconsole.log(cache.get(\"b\")); // -1 (evicted)\nconsole.log(cache.get(\"c\")); // 3\nconsole.log(cache.get(\"d\")); // 4\n",
+   "solution": "class LRUCache {\n\tconstructor(capacity) {\n\t\tthis.capacity = capacity;\n\t\tthis.cache = new Map();\n\t}\n\n\tget(key) {\n\t\tif (!this.cache.has(key)) return -1;\n\t\tconst value = this.cache.get(key);\n\t\tthis.cache.delete(key);\n\t\tthis.cache.set(key, value);\n\t\treturn value;\n\t}\n\n\tput(key, value) {\n\t\tif (this.cache.has(key)) {\n\t\t\tthis.cache.delete(key);\n\t\t} else if (this.cache.size >= this.capacity) {\n\t\t\tconst lruKey = this.cache.keys().next().value;\n\t\t\tthis.cache.delete(lruKey);\n\t\t}\n\t\tthis.cache.set(key, value);\n\t}\n}\n\nconst cache = new LRUCache(3);\ncache.put(\"a\", 1);\ncache.put(\"b\", 2);\ncache.put(\"c\", 3);\nconsole.log(cache.get(\"a\"));\ncache.put(\"d\", 4);\nconsole.log(cache.get(\"b\"));\nconsole.log(cache.get(\"c\"));\nconsole.log(cache.get(\"d\"));\n",
+   "tests": [
+    {
+     "name": "get returns 1, evicts b, b returns -1, c and d return values",
+     "expected": "1\n-1\n3\n4\n"
+    },
+    {
+     "name": "capacity of 1 evicts on every put",
+     "code": "{{FUNC}}\nconst c = new LRUCache(1);\nc.put(\"x\", 10);\nc.put(\"y\", 20);\nconsole.log(c.get(\"x\"));\nconsole.log(c.get(\"y\"));",
+     "expected": "-1\n20\n"
+    },
+    {
+     "name": "get updates recency",
+     "code": "{{FUNC}}\nconst c = new LRUCache(2);\nc.put(\"a\", 1);\nc.put(\"b\", 2);\nc.get(\"a\");    // a is now most recent\nc.put(\"c\", 3); // evicts b (not a)\nconsole.log(c.get(\"a\"));\nconsole.log(c.get(\"b\"));",
+     "expected": "1\n-1\n"
+    },
+    {
+     "name": "put overwrites existing key",
+     "code": "{{FUNC}}\nconst c = new LRUCache(2);\nc.put(\"k\", 1);\nc.put(\"k\", 99);\nconsole.log(c.get(\"k\"));",
+     "expected": "99\n"
+    }
+   ]
+  },
+  {
+   "id": "cap-theorem",
+   "title": "CAP Theorem",
+   "chapterId": "fault-tolerance",
+   "content": "## CAP Theorem\n\nThe **CAP theorem** (Brewer's theorem, 2000) states that a distributed data store can provide at most **two out of three** guarantees simultaneously:\n\n- **Consistency (C):** Every read receives the most recent write or an error. All nodes see the same data at the same time.\n- **Availability (A):** Every request receives a non-error response, without guaranteeing it reflects the most recent write.\n- **Partition Tolerance (P):** The system continues to operate despite arbitrary message loss or failure between nodes.\n\n### Why You Can Only Pick Two\n\nIn any real network, **partitions will happen** — cables get cut, switches fail, packets get lost. So partition tolerance is not optional. This means the real choice is between **CP** and **AP**:\n\n```\n         C\n        / \\\n       /   \\\n     CP     CA ← only possible if no partitions (single datacenter)\n     /       \\\n    P ─── AP ─ A\n```\n\n**Proof intuition:** Suppose nodes A and B are partitioned. A client writes value `v2` to node A. Another client reads from node B.\n- If we guarantee **consistency**, B must return `v2`, but B cannot reach A → we must reject the read (sacrifice **availability**) → **CP**.\n- If we guarantee **availability**, B must respond, but it only has stale `v1` → we sacrifice **consistency** → **AP**.\n- You cannot have both during a partition.\n\n### Real-World Systems\n\n| System | Type | Behavior During Partition |\n|--------|------|--------------------------|\n| **HBase**, **MongoDB** (default) | **CP** | Rejects writes/reads to minority partition; guarantees consistency |\n| **DynamoDB**, **Cassandra** | **AP** | Accepts reads/writes on all nodes; resolves conflicts later (eventual consistency) |\n| **Traditional RDBMS** (single-node PostgreSQL) | **CA** | No partition tolerance; fully consistent and available on one machine |\n\n### Your Task\n\nImplement a `CAPSimulator` class that models a two-node distributed system. It should:\n- Store a value on each node (`nodeA`, `nodeB`).\n- Support `write(value)` which writes to node A. If not partitioned, it replicates to node B.\n- Support `read(node)` which returns the value at the given node — but behavior depends on the mode:\n  - In **\"cp\"** mode: during a partition, reading from node B throws an error (consistency over availability).\n  - In **\"ap\"** mode: during a partition, reading from node B returns its (possibly stale) value (availability over consistency).\n- `partition()` and `heal()` toggle the network partition. When healed, node B syncs to node A's value.",
+   "starterCode": "class CAPSimulator {\n\tconstructor(mode) {\n\t\t// mode: \"cp\" or \"ap\"\n\t\tthis.mode = mode;\n\t\tthis.nodeA = null;\n\t\tthis.nodeB = null;\n\t\tthis.partitioned = false;\n\t}\n\n\twrite(value) {\n\t\t// Write to node A\n\t\t// If not partitioned, replicate to node B\n\t}\n\n\tread(node) {\n\t\t// node: \"A\" or \"B\"\n\t\t// In CP mode + partitioned + reading B → throw Error(\"UNAVAILABLE\")\n\t\t// In AP mode + partitioned + reading B → return stale nodeB value\n\t\t// Otherwise return the node's current value\n\t}\n\n\tpartition() {\n\t\t// Simulate a network partition\n\t}\n\n\theal() {\n\t\t// Heal the partition and sync node B to node A's value\n\t}\n}\n\n// CP mode test\nconst cp = new CAPSimulator(\"cp\");\ncp.write(\"v1\");\nconsole.log(cp.read(\"A\"), cp.read(\"B\"));\ncp.partition();\ncp.write(\"v2\");\nconsole.log(cp.read(\"A\"));\ntry { cp.read(\"B\"); } catch(e) { console.log(e.message); }\ncp.heal();\nconsole.log(cp.read(\"B\"));\n\n// AP mode test\nconst ap = new CAPSimulator(\"ap\");\nap.write(\"v1\");\nap.partition();\nap.write(\"v2\");\nconsole.log(ap.read(\"A\"), ap.read(\"B\"));\nap.heal();\nconsole.log(ap.read(\"B\"));\n",
+   "solution": "class CAPSimulator {\n\tconstructor(mode) {\n\t\tthis.mode = mode;\n\t\tthis.nodeA = null;\n\t\tthis.nodeB = null;\n\t\tthis.partitioned = false;\n\t}\n\n\twrite(value) {\n\t\tthis.nodeA = value;\n\t\tif (!this.partitioned) {\n\t\t\tthis.nodeB = value;\n\t\t}\n\t}\n\n\tread(node) {\n\t\tif (node === \"A\") {\n\t\t\treturn this.nodeA;\n\t\t}\n\t\tif (this.partitioned && this.mode === \"cp\") {\n\t\t\tthrow new Error(\"UNAVAILABLE\");\n\t\t}\n\t\treturn this.nodeB;\n\t}\n\n\tpartition() {\n\t\tthis.partitioned = true;\n\t}\n\n\theal() {\n\t\tthis.partitioned = false;\n\t\tthis.nodeB = this.nodeA;\n\t}\n}\n\nconst cp = new CAPSimulator(\"cp\");\ncp.write(\"v1\");\nconsole.log(cp.read(\"A\"), cp.read(\"B\"));\ncp.partition();\ncp.write(\"v2\");\nconsole.log(cp.read(\"A\"));\ntry { cp.read(\"B\"); } catch(e) { console.log(e.message); }\ncp.heal();\nconsole.log(cp.read(\"B\"));\n\nconst ap = new CAPSimulator(\"ap\");\nap.write(\"v1\");\nap.partition();\nap.write(\"v2\");\nconsole.log(ap.read(\"A\"), ap.read(\"B\"));\nap.heal();\nconsole.log(ap.read(\"B\"));\n",
+   "tests": [
+    {
+     "name": "CP and AP default behavior",
+     "expected": "v1 v1\nv2\nUNAVAILABLE\nv2\nv2 v1\nv2\n"
+    },
+    {
+     "name": "CP mode rejects partitioned reads from B",
+     "code": "{{FUNC}}\nconst sim = new CAPSimulator(\"cp\");\nsim.write(\"x\");\nsim.partition();\nsim.write(\"y\");\nconsole.log(sim.read(\"A\"));\ntry { sim.read(\"B\"); console.log(\"NO ERROR\"); } catch(e) { console.log(e.message); }\nsim.heal();\nconsole.log(sim.read(\"A\"), sim.read(\"B\"));",
+     "expected": "y\nUNAVAILABLE\ny y\n"
+    },
+    {
+     "name": "AP mode returns stale data during partition",
+     "code": "{{FUNC}}\nconst sim = new CAPSimulator(\"ap\");\nsim.write(\"first\");\nsim.partition();\nsim.write(\"second\");\nsim.write(\"third\");\nconsole.log(sim.read(\"A\"));\nconsole.log(sim.read(\"B\"));\nsim.heal();\nconsole.log(sim.read(\"B\"));",
+     "expected": "third\nfirst\nthird\n"
+    }
+   ]
+  },
+  {
+   "id": "time-synchronization",
+   "title": "Time Synchronization",
+   "chapterId": "clocks",
+   "content": "## Time Synchronization\n\nIn distributed systems, each node has its own physical clock that drifts over time. **Time synchronization** algorithms keep these clocks close enough to agree on ordering and deadlines.\n\n### Clock Skew and Drift\n\n- **Clock skew:** The difference between two clocks at a given instant.\n- **Clock drift:** The rate at which a clock deviates from real time (typically 10–100 ppm for quartz oscillators — that is 1–10 ms per 100 seconds).\n\nWithout synchronization, clocks diverge unboundedly, breaking log ordering, lease expiry, cache TTLs, and causality assumptions.\n\n### Cristian's Algorithm (1989)\n\nA client asks a **time server** for the current time:\n\n1. Client records `t0` (local time before request).\n2. Server replies with its time `T_server`.\n3. Client records `t1` (local time after response).\n4. Client estimates round-trip time: `RTT = t1 - t0`.\n5. Client sets its clock to: `T_server + RTT / 2`.\n\nThe `RTT / 2` term estimates one-way network delay (assuming symmetric paths).\n\n```\nClient  ──── request (t0) ────▶  Server\n        ◀── T_server reply ───  Server\nClient records t1\nNew client time = T_server + (t1 - t0) / 2\n```\n\n**Accuracy:** ±RTT/2 in the best case. Outlier RTTs can be discarded.\n\n### Berkeley Algorithm (1989)\n\nUnlike Cristian's (which uses an external time source), the **Berkeley algorithm** synchronizes clocks **among peers** with no authoritative server:\n\n1. A **coordinator** polls all nodes for their clock values.\n2. The coordinator computes the **average** of all times (including its own), discarding outliers.\n3. The coordinator sends each node the **offset** (adjustment) needed to reach the average.\n4. Each node adjusts its clock by the offset.\n\nThis does not give accurate real time — it gives **agreement** among nodes, which is often sufficient for internal coordination.\n\n### NTP (Network Time Protocol)\n\nNTP is the internet standard (RFC 5905). It uses a hierarchy of **strata**:\n\n- **Stratum 0:** Atomic clocks, GPS receivers (reference clocks).\n- **Stratum 1:** Servers directly connected to stratum 0.\n- **Stratum 2:** Servers synced to stratum 1, and so on.\n\nNTP estimates offset and delay from **four timestamps** (similar to Cristian's but with more filtering and a hierarchical trust model). It achieves sub-millisecond accuracy on LANs and ~10 ms over the internet.\n\n### Your Task\n\nImplement two functions:\n\n1. `cristian(t0, serverTime, t1)` — returns the estimated synchronized time using Cristian's algorithm: `serverTime + (t1 - t0) / 2`.\n\n2. `berkeley(times)` — takes an array of clock values (first element is the coordinator), computes the average, and returns an array of offsets each node must apply. Each offset is `average - nodeTime`, rounded to 2 decimal places.",
+   "starterCode": "function cristian(t0, serverTime, t1) {\n\t// Return serverTime + estimated one-way delay\n\t// One-way delay ≈ RTT / 2 = (t1 - t0) / 2\n}\n\nfunction berkeley(times) {\n\t// 1. Compute the average of all clock values\n\t// 2. Return an array of offsets: average - times[i]\n\t// Round each offset to 2 decimal places\n}\n\n// Cristian's algorithm\nconsole.log(cristian(100, 500, 120));\nconsole.log(cristian(0, 1000, 30));\n\n// Berkeley algorithm\nconsole.log(berkeley([300, 310, 290]).join(\", \"));\nconsole.log(berkeley([10, 20, 30, 40]).join(\", \"));\n",
+   "solution": "function cristian(t0, serverTime, t1) {\n\treturn serverTime + (t1 - t0) / 2;\n}\n\nfunction berkeley(times) {\n\tconst avg = times.reduce((a, b) => a + b, 0) / times.length;\n\treturn times.map(t => Math.round((avg - t) * 100) / 100);\n}\n\n// Cristian's algorithm\nconsole.log(cristian(100, 500, 120));\nconsole.log(cristian(0, 1000, 30));\n\n// Berkeley algorithm\nconsole.log(berkeley([300, 310, 290]).join(\", \"));\nconsole.log(berkeley([10, 20, 30, 40]).join(\", \"));\n",
+   "tests": [
+    {
+     "name": "Cristian's algorithm and Berkeley offsets",
+     "expected": "510\n1015\n0, -10, 10\n15, 5, -5, -15\n"
+    },
+    {
+     "name": "Cristian's with asymmetric RTT values",
+     "code": "{{FUNC}}\nconsole.log(cristian(50, 200, 60));\nconsole.log(cristian(0, 0, 100));\nconsole.log(cristian(10, 999, 10));",
+     "expected": "205\n50\n999\n"
+    },
+    {
+     "name": "Berkeley algorithm with varied inputs",
+     "code": "{{FUNC}}\nconsole.log(berkeley([100]).join(\", \"));\nconsole.log(berkeley([10, 30]).join(\", \"));\nconsole.log(berkeley([1, 2, 3, 4, 5]).join(\", \"));",
+     "expected": "0\n10, -10\n2, 1, 0, -1, -2\n"
+    }
+   ]
+  }
+ ]
+}

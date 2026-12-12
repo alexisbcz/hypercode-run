@@ -1,0 +1,402 @@
+{
+ "id": "digital-logic",
+ "title": "Digital Logic",
+ "description": "Digital LogicLearn the building blocks of digital circuits in JavaScript. Implement logic gates, Boolean algebra, De Morgan's laws, truth tables, adders, multiplexers, decoders, latches, and binary counters — the foundations of every CPU, FPGA, and microcontroller.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"10\" y=\"9\" width=\"12\" height=\"14\" rx=\"1\"></rect><path d=\"M6 13 H10\"></path><path d=\"M6 16 H10\"></path><path d=\"M6 19 H10\"></path><path d=\"M22 13 H26\"></path><path d=\"M22 19 H26\"></path></svg>",
+ "language": "javascript",
+ "runtimeLabel": "JavaScript",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "logic-gates",
+   "title": "Logic Gates"
+  },
+  {
+   "id": "boolean-algebra",
+   "title": "Boolean Algebra"
+  },
+  {
+   "id": "combinational-circuits",
+   "title": "Combinational Circuits"
+  },
+  {
+   "id": "sequential-circuits",
+   "title": "Sequential Circuits"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why Digital Logic?\n\nEvery digital system — from a microcontroller to a server CPU — is built from the same fundamental building blocks: logic gates. Understanding digital logic is the foundation of electronics, computer architecture, and hardware design.\n\nThis course teaches you to implement and simulate digital circuits in JavaScript. Rather than abstract theory, you will write real functions that replicate the behavior of actual hardware gates and circuits.\n\nYou will implement:\n\n- **Logic Gates** — AND, OR, NOT, NAND, NOR, XOR, XNOR and their truth tables\n- **Universal Gates** — How to build any logic function from NAND gates alone\n- **Boolean Algebra** — De Morgan's laws, sum-of-products canonical form, truth table generation\n- **Combinational Circuits** — Half adder, full adder, ripple carry adder, 4-to-1 multiplexer, 2-to-4 decoder\n- **Sequential Circuits** — SR latch, and 4-bit binary counter\n\nThis is exactly the knowledge behind tools like [tscircuit](https://tscircuit.com/) — where digital components are assembled into real PCB designs using TypeScript and React."
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## What's Next\n\n- **PCB Design** — Apply digital logic to real board layout: trace impedance, via design, and signal integrity\n- **Circuits** — Analog circuit analysis: Ohm's law, RC transients, and filter design\n- **Embedded Systems** — Put digital logic into practice with GPIO, timers, and communication protocols\n"
+ },
+ "lessons": [
+  {
+   "id": "and-gate",
+   "title": "AND Gate",
+   "chapterId": "logic-gates",
+   "content": "## The AND Gate\n\nA logic gate is a basic building block of digital circuits. The **AND gate** outputs `1` only when **all** inputs are `1`. For any other combination, the output is `0`.\n\n| A | B | A AND B |\n|---|---|---------|\n| 0 | 0 |    0    |\n| 0 | 1 |    0    |\n| 1 | 0 |    0    |\n| 1 | 1 |    1    |\n\nIn JavaScript, the bitwise AND operator `&` performs this operation on individual bits:\n\n```js\n1 & 1 // 1\n1 & 0 // 0\n0 & 1 // 0\n0 & 0 // 0\n```\n\n### Your Task\n\nImplement `and(a, b)` that returns `1` if both inputs are `1`, and `0` otherwise. Then print the output for all four input combinations.",
+   "starterCode": "function and(a, b) {\n  // Return 1 if both a and b are 1, else 0\n}\n\nconsole.log(and(0, 0));\nconsole.log(and(0, 1));\nconsole.log(and(1, 0));\nconsole.log(and(1, 1));\n",
+   "solution": "function and(a, b) {\n  return a & b;\n}\n\nconsole.log(and(0, 0));\nconsole.log(and(0, 1));\nconsole.log(and(1, 0));\nconsole.log(and(1, 1));\n",
+   "tests": [
+    {
+     "name": "full truth table",
+     "expected": "0\n0\n0\n1\n"
+    },
+    {
+     "name": "and(1,1) returns 1",
+     "code": "{{FUNC}}\nconsole.log(and(1, 1));",
+     "expected": "1\n"
+    },
+    {
+     "name": "and(1,0) returns 0",
+     "code": "{{FUNC}}\nconsole.log(and(1, 0));",
+     "expected": "0\n"
+    }
+   ]
+  },
+  {
+   "id": "or-not-gates",
+   "title": "OR & NOT Gates",
+   "chapterId": "logic-gates",
+   "content": "## OR and NOT Gates\n\nThe **OR gate** outputs `1` when **at least one** input is `1`:\n\n| A | B | A OR B |\n|---|---|--------|\n| 0 | 0 |   0    |\n| 0 | 1 |   1    |\n| 1 | 0 |   1    |\n| 1 | 1 |   1    |\n\nThe **NOT gate** (inverter) has a single input and flips it:\n\n| A | NOT A |\n|---|-------|\n| 0 |   1   |\n| 1 |   0   |\n\nIn JavaScript:\n- OR uses the bitwise OR operator `|`\n- NOT can be done with XOR: `a ^ 1` (flips the last bit)\n\n```js\n1 | 0  // 1\n0 | 0  // 0\n1 ^ 1  // 0  (NOT 1)\n0 ^ 1  // 1  (NOT 0)\n```\n\n### Your Task\n\nImplement `or(a, b)` and `not(a)`, then print:\n- `or(0, 0)`, `or(0, 1)`, `or(1, 1)`\n- `not(0)`, `not(1)`",
+   "starterCode": "function or(a, b) {\n  // Return 1 if at least one input is 1\n}\n\nfunction not(a) {\n  // Flip the bit: 0 -> 1, 1 -> 0\n}\n\nconsole.log(or(0, 0));\nconsole.log(or(0, 1));\nconsole.log(or(1, 1));\nconsole.log(not(0));\nconsole.log(not(1));\n",
+   "solution": "function or(a, b) {\n  return a | b;\n}\n\nfunction not(a) {\n  return a ^ 1;\n}\n\nconsole.log(or(0, 0));\nconsole.log(or(0, 1));\nconsole.log(or(1, 1));\nconsole.log(not(0));\nconsole.log(not(1));\n",
+   "tests": [
+    {
+     "name": "or and not truth tables",
+     "expected": "0\n1\n1\n1\n0\n"
+    },
+    {
+     "name": "or(1,0) returns 1",
+     "code": "{{FUNC}}\nconsole.log(or(1, 0));",
+     "expected": "1\n"
+    },
+    {
+     "name": "not(0) returns 1",
+     "code": "{{FUNC}}\nconsole.log(not(0));",
+     "expected": "1\n"
+    }
+   ]
+  },
+  {
+   "id": "nand-nor-gates",
+   "title": "NAND & NOR Gates",
+   "chapterId": "logic-gates",
+   "content": "## NAND and NOR Gates\n\n**NAND** is NOT-AND: it outputs `0` only when **all** inputs are `1`.\n**NOR** is NOT-OR: it outputs `1` only when **all** inputs are `0`.\n\n| A | B | NAND | NOR |\n|---|---|------|-----|\n| 0 | 0 |  1   |  1  |\n| 0 | 1 |  1   |  0  |\n| 1 | 0 |  1   |  0  |\n| 1 | 1 |  0   |  0  |\n\nNAND and NOR are called **universal gates** — you can build any other gate using only NAND (or only NOR) gates.\n\nIn JavaScript, using bitwise operators:\n\n```js\n// NAND(a, b) = NOT(AND(a, b))\n(a & b) ^ 1\n\n// NOR(a, b) = NOT(OR(a, b))\n(a | b) ^ 1\n```\n\n### Your Task\n\nImplement `nand(a, b)` and `nor(a, b)`, then print all four combinations for each.",
+   "starterCode": "function nand(a, b) {\n  // NOT(AND(a, b))\n}\n\nfunction nor(a, b) {\n  // NOT(OR(a, b))\n}\n\nconsole.log(nand(0, 0), nand(0, 1), nand(1, 0), nand(1, 1));\nconsole.log(nor(0, 0), nor(0, 1), nor(1, 0), nor(1, 1));\n",
+   "solution": "function nand(a, b) {\n  return (a & b) ^ 1;\n}\n\nfunction nor(a, b) {\n  return (a | b) ^ 1;\n}\n\nconsole.log(nand(0, 0), nand(0, 1), nand(1, 0), nand(1, 1));\nconsole.log(nor(0, 0), nor(0, 1), nor(1, 0), nor(1, 1));\n",
+   "tests": [
+    {
+     "name": "nand and nor truth tables",
+     "expected": "1 1 1 0\n1 0 0 0\n"
+    },
+    {
+     "name": "nand(1,1) returns 0",
+     "code": "{{FUNC}}\nconsole.log(nand(1, 1));",
+     "expected": "0\n"
+    },
+    {
+     "name": "nor(0,0) returns 1",
+     "code": "{{FUNC}}\nconsole.log(nor(0, 0));",
+     "expected": "1\n"
+    }
+   ]
+  },
+  {
+   "id": "xor-xnor-gates",
+   "title": "XOR & XNOR Gates",
+   "chapterId": "logic-gates",
+   "content": "## XOR and XNOR Gates\n\n**XOR** (Exclusive OR) outputs `1` when inputs are **different**:\n\n| A | B | XOR | XNOR |\n|---|---|-----|------|\n| 0 | 0 |  0  |  1   |\n| 0 | 1 |  1  |  0   |\n| 1 | 0 |  1  |  0   |\n| 1 | 1 |  0  |  1   |\n\n**XNOR** is the complement of XOR — it outputs `1` when inputs are **equal**.\n\nXOR is fundamental in digital arithmetic:\n- **Half adder**: sum bit = A XOR B\n- **Parity checker**: XOR of all bits tells you if count of 1s is odd\n- **Comparator**: A XNOR B tells you if two bits are equal\n\nIn JavaScript, XOR is the `^` operator:\n```js\n1 ^ 0  // 1\n1 ^ 1  // 0\n```\n\n### Your Task\n\nImplement `xor(a, b)` and `xnor(a, b)`, then print all four combinations for each.",
+   "starterCode": "function xor(a, b) {\n  // Return 1 when inputs differ\n}\n\nfunction xnor(a, b) {\n  // Return 1 when inputs are equal\n}\n\nconsole.log(xor(0, 0), xor(0, 1), xor(1, 0), xor(1, 1));\nconsole.log(xnor(0, 0), xnor(0, 1), xnor(1, 0), xnor(1, 1));\n",
+   "solution": "function xor(a, b) {\n  return a ^ b;\n}\n\nfunction xnor(a, b) {\n  return (a ^ b) ^ 1;\n}\n\nconsole.log(xor(0, 0), xor(0, 1), xor(1, 0), xor(1, 1));\nconsole.log(xnor(0, 0), xnor(0, 1), xnor(1, 0), xnor(1, 1));\n",
+   "tests": [
+    {
+     "name": "xor and xnor truth tables",
+     "expected": "0 1 1 0\n1 0 0 1\n"
+    },
+    {
+     "name": "xor(1,1) returns 0",
+     "code": "{{FUNC}}\nconsole.log(xor(1, 1));",
+     "expected": "0\n"
+    },
+    {
+     "name": "xnor(0,0) returns 1",
+     "code": "{{FUNC}}\nconsole.log(xnor(0, 0));",
+     "expected": "1\n"
+    }
+   ]
+  },
+  {
+   "id": "universal-gates",
+   "title": "Universal Gates",
+   "chapterId": "logic-gates",
+   "content": "## Universal Gates\n\nNAND is called a **universal gate** because you can build any logic function using only NAND gates:\n\n```\nNOT(A)      = NAND(A, A)\nAND(A, B)   = NAND(NAND(A, B), NAND(A, B))  = NOT(NAND(A,B))\nOR(A, B)    = NAND(NAND(A, A), NAND(B, B))  = NAND(NOT(A), NOT(B))\n```\n\nThis matters for chip manufacturing: a factory that can make NAND gates can make any digital circuit.\n\nLet's verify De Morgan's law for NAND:\n> **NAND(A, B) = NOT(A) OR NOT(B)**\n\n| A | B | NAND | NOT(A) OR NOT(B) |\n|---|---|------|-----------------|\n| 0 | 0 |  1   |      1          |\n| 0 | 1 |  1   |      1          |\n| 1 | 0 |  1   |      1          |\n| 1 | 1 |  0   |      0          |\n\n### Your Task\n\nUsing only `nand(a, b)`, implement:\n- `notFromNand(a)` — NOT using only NAND\n- `andFromNand(a, b)` — AND using only NAND\n- `orFromNand(a, b)` — OR using only NAND\n\nThen print the full truth table for `orFromNand`.",
+   "starterCode": "function nand(a, b) {\n  return (a & b) ^ 1;\n}\n\nfunction notFromNand(a) {\n  // Hint: NAND(A, A)\n}\n\nfunction andFromNand(a, b) {\n  // Hint: NOT(NAND(A, B))\n}\n\nfunction orFromNand(a, b) {\n  // Hint: NAND(NOT(A), NOT(B))\n}\n\nconsole.log(orFromNand(0, 0), orFromNand(0, 1), orFromNand(1, 0), orFromNand(1, 1));\n",
+   "solution": "function nand(a, b) {\n  return (a & b) ^ 1;\n}\n\nfunction notFromNand(a) {\n  return nand(a, a);\n}\n\nfunction andFromNand(a, b) {\n  return notFromNand(nand(a, b));\n}\n\nfunction orFromNand(a, b) {\n  return nand(notFromNand(a), notFromNand(b));\n}\n\nconsole.log(orFromNand(0, 0), orFromNand(0, 1), orFromNand(1, 0), orFromNand(1, 1));\n",
+   "tests": [
+    {
+     "name": "orFromNand truth table",
+     "expected": "0 1 1 1\n"
+    },
+    {
+     "name": "notFromNand(1) returns 0",
+     "code": "{{FUNC}}\nconsole.log(notFromNand(1));",
+     "expected": "0\n"
+    },
+    {
+     "name": "andFromNand(1,1) returns 1",
+     "code": "{{FUNC}}\nconsole.log(andFromNand(1, 1));",
+     "expected": "1\n"
+    },
+    {
+     "name": "andFromNand(1,0) returns 0",
+     "code": "{{FUNC}}\nconsole.log(andFromNand(1, 0));",
+     "expected": "0\n"
+    }
+   ]
+  },
+  {
+   "id": "de-morgans-law",
+   "title": "De Morgan's Laws",
+   "chapterId": "boolean-algebra",
+   "content": "## De Morgan's Laws\n\nDe Morgan's laws are two identities that connect AND, OR, and NOT:\n\n**Law 1:** NOT(A AND B) = NOT(A) OR NOT(B)\n**Law 2:** NOT(A OR B) = NOT(A) AND NOT(B)\n\nThese are essential for simplifying Boolean expressions and for circuit optimization. For example, a NAND gate directly implements Law 1.\n\n### Verifying Law 1\n\n| A | B | NOT(A AND B) | NOT(A) OR NOT(B) |\n|---|---|-------------|-----------------|\n| 0 | 0 |      1      |        1        |\n| 0 | 1 |      1      |        1        |\n| 1 | 0 |      1      |        1        |\n| 1 | 1 |      0      |        0        |\n\nBoth columns are identical — the law holds for all inputs.\n\n### Your Task\n\nImplement two functions:\n- `deMorgan1(a, b)` — computes NOT(A AND B) and NOT(A) OR NOT(B), then returns `1` if they are equal (law verified), `0` otherwise\n- `deMorgan2(a, b)` — same verification for Law 2: NOT(A OR B) vs NOT(A) AND NOT(B)\n\nPrint verification for all four input combinations for each law.",
+   "starterCode": "function not(a) { return a ^ 1; }\nfunction and(a, b) { return a & b; }\nfunction or(a, b) { return a | b; }\n\nfunction deMorgan1(a, b) {\n  // Return 1 if NOT(A AND B) === NOT(A) OR NOT(B)\n}\n\nfunction deMorgan2(a, b) {\n  // Return 1 if NOT(A OR B) === NOT(A) AND NOT(B)\n}\n\nfor (let a = 0; a <= 1; a++)\n  for (let b = 0; b <= 1; b++)\n    console.log(deMorgan1(a, b), deMorgan2(a, b));\n",
+   "solution": "function not(a) { return a ^ 1; }\nfunction and(a, b) { return a & b; }\nfunction or(a, b) { return a | b; }\n\nfunction deMorgan1(a, b) {\n  return not(and(a, b)) === or(not(a), not(b)) ? 1 : 0;\n}\n\nfunction deMorgan2(a, b) {\n  return not(or(a, b)) === and(not(a), not(b)) ? 1 : 0;\n}\n\nfor (let a = 0; a <= 1; a++)\n  for (let b = 0; b <= 1; b++)\n    console.log(deMorgan1(a, b), deMorgan2(a, b));\n",
+   "tests": [
+    {
+     "name": "both laws hold for all inputs",
+     "expected": "1 1\n1 1\n1 1\n1 1\n"
+    },
+    {
+     "name": "deMorgan1(1,1) is 1",
+     "code": "{{FUNC}}\nconsole.log(deMorgan1(1, 1));",
+     "expected": "1\n"
+    },
+    {
+     "name": "deMorgan2(0,0) is 1",
+     "code": "{{FUNC}}\nconsole.log(deMorgan2(0, 0));",
+     "expected": "1\n"
+    }
+   ]
+  },
+  {
+   "id": "truth-table-generator",
+   "title": "Truth Table Generator",
+   "chapterId": "boolean-algebra",
+   "content": "## Truth Table Generator\n\nA truth table lists all possible input combinations and the corresponding output. For `n` inputs, there are `2^n` rows.\n\nFor a 2-input function, the rows are:\n```\nA  B  | output\n0  0  |  ?\n0  1  |  ?\n1  0  |  ?\n1  1  |  ?\n```\n\nTo generate all combinations programmatically, iterate `i` from `0` to `2^n - 1`, and extract each input bit with a right-shift and mask:\n\n```js\n// For n=2, i=3 (binary: 11):\n// input 0 (MSB) = (3 >> 1) & 1 = 1\n// input 1 (LSB) = (3 >> 0) & 1 = 1\n```\n\n### Your Task\n\nImplement `truthTable(fn, n)` where:\n- `fn` is a function that takes `n` bit arguments (0 or 1)\n- `n` is the number of inputs\n\nReturn an array of arrays. Each inner array contains the `n` inputs followed by the output.\n\nThen generate and print the truth table for XOR (2 inputs), printing each row as `\"A B => out\"`.",
+   "starterCode": "function truthTable(fn, n) {\n  // Generate all 2^n input combinations\n  // Return array of [...inputs, output]\n}\n\nconst xor = (a, b) => a ^ b;\nconst table = truthTable(xor, 2);\ntable.forEach(row => {\n  const inputs = row.slice(0, -1).join(\" \");\n  const output = row[row.length - 1];\n  console.log(inputs + \" => \" + output);\n});\n",
+   "solution": "function truthTable(fn, n) {\n  const rows = 1 << n;\n  const result = [];\n  for (let i = 0; i < rows; i++) {\n    const inputs = [];\n    for (let j = n - 1; j >= 0; j--) {\n      inputs.push((i >> j) & 1);\n    }\n    result.push([...inputs, fn(...inputs)]);\n  }\n  return result;\n}\n\nconst xor = (a, b) => a ^ b;\nconst table = truthTable(xor, 2);\ntable.forEach(row => {\n  const inputs = row.slice(0, -1).join(\" \");\n  const output = row[row.length - 1];\n  console.log(inputs + \" => \" + output);\n});\n",
+   "tests": [
+    {
+     "name": "XOR truth table",
+     "expected": "0 0 => 0\n0 1 => 1\n1 0 => 1\n1 1 => 0\n"
+    },
+    {
+     "name": "AND truth table",
+     "code": "{{FUNC}}\nconst andFn = (a, b) => a & b;\nconst t = truthTable(andFn, 2);\nt.forEach(row => {\n  const inputs = row.slice(0, -1).join(\" \");\n  const output = row[row.length - 1];\n  console.log(inputs + \" => \" + output);\n});",
+     "expected": "0 0 => 0\n0 1 => 0\n1 0 => 0\n1 1 => 1\n"
+    },
+    {
+     "name": "NOT truth table (1 input)",
+     "code": "{{FUNC}}\nconst notFn = (a) => a ^ 1;\nconst t = truthTable(notFn, 1);\nt.forEach(row => console.log(row.join(\" => \")));",
+     "expected": "0 => 1\n1 => 0\n"
+    }
+   ]
+  },
+  {
+   "id": "sum-of-products",
+   "title": "Sum of Products",
+   "chapterId": "boolean-algebra",
+   "content": "## Sum of Products (SOP) Form\n\nAny Boolean function can be expressed as a **Sum of Products** (SOP) — an OR of AND terms.\n\nEach AND term is called a **minterm**. A minterm corresponds to a row in the truth table where the output is `1`. It's the product (AND) of all input variables, where each variable appears either uncomplemented or complemented.\n\nFor example, if a 2-input function outputs `1` only at row `10` (A=1, B=0):\n- Minterm = A AND NOT(B) = A·B'\n\nThe **canonical SOP** is formed by ORing all minterms.\n\n### Finding Minterms\n\nGiven the truth table output array `[0, 0, 1, 1]` for inputs ordered 00, 01, 10, 11:\n- Row 0 (00) → 0 (not a minterm)\n- Row 1 (01) → 0 (not a minterm)\n- Row 2 (10) → 1 → **minterm 2**\n- Row 3 (11) → 1 → **minterm 3**\n\nMinterms: [2, 3]\n\n### Your Task\n\nImplement `minterms(outputs)` that takes an array of truth-table outputs (length must be a power of 2) and returns an array of minterm indices (rows where output is `1`).\n\nThen implement `evalSOP(minterms, n, inputs)` that evaluates a function at given inputs using its minterm list: return `1` if the input combination index is in minterms, else `0`.",
+   "starterCode": "function minterms(outputs) {\n  // Return indices where outputs[i] === 1\n}\n\nfunction evalSOP(minterms, n, ...inputs) {\n  // Convert inputs to row index, return 1 if in minterms\n}\n\nconst outputs = [0, 0, 1, 1]; // A OR B truth table starting from 00\nconsole.log(minterms(outputs).join(\", \"));\nconsole.log(evalSOP(minterms(outputs), 2, 1, 0));\nconsole.log(evalSOP(minterms(outputs), 2, 0, 0));\n",
+   "solution": "function minterms(outputs) {\n  return outputs.reduce((acc, v, i) => {\n    if (v === 1) acc.push(i);\n    return acc;\n  }, []);\n}\n\nfunction evalSOP(mts, n, ...inputs) {\n  let idx = 0;\n  for (let i = 0; i < n; i++) {\n    idx = (idx << 1) | inputs[i];\n  }\n  return mts.includes(idx) ? 1 : 0;\n}\n\nconst outputs = [0, 0, 1, 1];\nconsole.log(minterms(outputs).join(\", \"));\nconsole.log(evalSOP(minterms(outputs), 2, 1, 0));\nconsole.log(evalSOP(minterms(outputs), 2, 0, 0));\n",
+   "tests": [
+    {
+     "name": "minterms of [0,0,1,1]",
+     "expected": "2, 3\n1\n0\n"
+    },
+    {
+     "name": "minterms of XOR",
+     "code": "{{FUNC}}\nconst xorOutputs = [0, 1, 1, 0];\nconsole.log(minterms(xorOutputs).join(\", \"));",
+     "expected": "1, 2\n"
+    },
+    {
+     "name": "evalSOP for AND function",
+     "code": "{{FUNC}}\nconst andMts = [3];\nconsole.log(evalSOP(andMts, 2, 1, 1));\nconsole.log(evalSOP(andMts, 2, 1, 0));",
+     "expected": "1\n0\n"
+    }
+   ]
+  },
+  {
+   "id": "half-adder",
+   "title": "Half Adder",
+   "chapterId": "combinational-circuits",
+   "content": "## Half Adder\n\nA **half adder** adds two single bits and produces two outputs:\n- **Sum (S)**: the XOR of the inputs — the result bit\n- **Carry (C)**: the AND of the inputs — the carry to the next bit position\n\n| A | B | Sum | Carry |\n|---|---|-----|-------|\n| 0 | 0 |  0  |   0   |\n| 0 | 1 |  1  |   0   |\n| 1 | 0 |  1  |   0   |\n| 1 | 1 |  0  |   1   |\n\nWhen 1 + 1 = 2 in binary is `10`: sum bit is `0`, carry bit is `1`.\n\nThe half adder is called \"half\" because it cannot handle a carry-in from a previous addition — for that, you need a **full adder**.\n\n### Circuit\n\n```\nS = A XOR B\nC = A AND B\n```\n\n### Your Task\n\nImplement `halfAdder(a, b)` that returns an object `{ sum, carry }`.\n\nThen print the result of adding 1+1 and 1+0.",
+   "starterCode": "function halfAdder(a, b) {\n  // Return { sum: A XOR B, carry: A AND B }\n}\n\nconst r1 = halfAdder(1, 1);\nconsole.log(\"1+1: sum=\" + r1.sum + \" carry=\" + r1.carry);\nconst r2 = halfAdder(1, 0);\nconsole.log(\"1+0: sum=\" + r2.sum + \" carry=\" + r2.carry);\n",
+   "solution": "function halfAdder(a, b) {\n  return { sum: a ^ b, carry: a & b };\n}\n\nconst r1 = halfAdder(1, 1);\nconsole.log(\"1+1: sum=\" + r1.sum + \" carry=\" + r1.carry);\nconst r2 = halfAdder(1, 0);\nconsole.log(\"1+0: sum=\" + r2.sum + \" carry=\" + r2.carry);\n",
+   "tests": [
+    {
+     "name": "1+1 and 1+0",
+     "expected": "1+1: sum=0 carry=1\n1+0: sum=1 carry=0\n"
+    },
+    {
+     "name": "halfAdder(0,0)",
+     "code": "{{FUNC}}\nconst r = halfAdder(0, 0);\nconsole.log(r.sum, r.carry);",
+     "expected": "0 0\n"
+    },
+    {
+     "name": "halfAdder(0,1)",
+     "code": "{{FUNC}}\nconst r = halfAdder(0, 1);\nconsole.log(r.sum, r.carry);",
+     "expected": "1 0\n"
+    }
+   ]
+  },
+  {
+   "id": "full-adder",
+   "title": "Full Adder",
+   "chapterId": "combinational-circuits",
+   "content": "## Full Adder\n\nA **full adder** adds three bits: two inputs **A**, **B**, and a **carry-in** (Cin). It produces a **sum** and a **carry-out** (Cout).\n\n| A | B | Cin | Sum | Cout |\n|---|---|-----|-----|------|\n| 0 | 0 |  0  |  0  |  0   |\n| 0 | 0 |  1  |  1  |  0   |\n| 0 | 1 |  0  |  1  |  0   |\n| 0 | 1 |  1  |  0  |  1   |\n| 1 | 0 |  0  |  1  |  0   |\n| 1 | 0 |  1  |  0  |  1   |\n| 1 | 1 |  0  |  0  |  1   |\n| 1 | 1 |  1  |  1  |  1   |\n\nThe full adder is built from two half adders:\n\n```\nstep1 = halfAdder(A, B)        → {sum: s1, carry: c1}\nstep2 = halfAdder(s1, Cin)     → {sum: S, carry: c2}\nCout  = c1 OR c2\n```\n\n### Your Task\n\nImplement `fullAdder(a, b, cin)` that returns `{ sum, carry }`. Use your half adder internally.",
+   "starterCode": "function halfAdder(a, b) {\n  return { sum: a ^ b, carry: a & b };\n}\n\nfunction fullAdder(a, b, cin) {\n  // Use two halfAdders, combine carries with OR\n}\n\nconsole.log(JSON.stringify(fullAdder(1, 1, 0)));\nconsole.log(JSON.stringify(fullAdder(1, 1, 1)));\n",
+   "solution": "function halfAdder(a, b) {\n  return { sum: a ^ b, carry: a & b };\n}\n\nfunction fullAdder(a, b, cin) {\n  const step1 = halfAdder(a, b);\n  const step2 = halfAdder(step1.sum, cin);\n  return { sum: step2.sum, carry: step1.carry | step2.carry };\n}\n\nconsole.log(JSON.stringify(fullAdder(1, 1, 0)));\nconsole.log(JSON.stringify(fullAdder(1, 1, 1)));\n",
+   "tests": [
+    {
+     "name": "1+1+0 and 1+1+1",
+     "expected": "{\"sum\":0,\"carry\":1}\n{\"sum\":1,\"carry\":1}\n"
+    },
+    {
+     "name": "fullAdder(0,1,1)",
+     "code": "{{FUNC}}\nconsole.log(JSON.stringify(fullAdder(0, 1, 1)));",
+     "expected": "{\"sum\":0,\"carry\":1}\n"
+    },
+    {
+     "name": "fullAdder(0,0,0)",
+     "code": "{{FUNC}}\nconsole.log(JSON.stringify(fullAdder(0, 0, 0)));",
+     "expected": "{\"sum\":0,\"carry\":0}\n"
+    }
+   ]
+  },
+  {
+   "id": "ripple-carry-adder",
+   "title": "Ripple Carry Adder",
+   "chapterId": "combinational-circuits",
+   "content": "## Ripple Carry Adder\n\nA **ripple carry adder** chains `n` full adders to add two n-bit numbers. The carry **ripples** from the least significant bit to the most significant bit.\n\nTo add two 4-bit numbers A = 0101 (5) and B = 0011 (3):\n\n```\nBit 0: FA(1, 1, 0) → sum=0, carry=1\nBit 1: FA(0, 1, 1) → sum=0, carry=1\nBit 2: FA(1, 0, 1) → sum=0, carry=1\nBit 3: FA(0, 0, 1) → sum=1, carry=0\nResult: 1000 = 8  ✓\n```\n\nThe inputs `a` and `b` are arrays of bits with index 0 = LSB.\n\n### Your Task\n\nImplement `rippleCarryAdder(aBits, bBits)` where:\n- `aBits` and `bBits` are arrays of bits, LSB first\n- Returns `{ sum: [...bits], carry: finalCarry }`\n\nThen add 5 (0101) and 3 (0011) as 4-bit numbers and print the sum bits and the decimal result.",
+   "starterCode": "function fullAdder(a, b, cin) {\n  const s1 = a ^ b;\n  const c1 = a & b;\n  const sum = s1 ^ cin;\n  const carry = c1 | (s1 & cin);\n  return { sum, carry };\n}\n\nfunction rippleCarryAdder(aBits, bBits) {\n  // Chain fullAdders, propagate carry from LSB to MSB\n}\n\n// 5 = 0101, 3 = 0011, LSB first = [1,0,1,0] and [1,1,0,0]\nconst result = rippleCarryAdder([1,0,1,0], [1,1,0,0]);\nconsole.log(result.sum.join(\"\"));\nconst decimal = result.sum.reduce((acc, bit, i) => acc + bit * (1 << i), 0);\nconsole.log(decimal);\n",
+   "solution": "function fullAdder(a, b, cin) {\n  const s1 = a ^ b;\n  const c1 = a & b;\n  const sum = s1 ^ cin;\n  const carry = c1 | (s1 & cin);\n  return { sum, carry };\n}\n\nfunction rippleCarryAdder(aBits, bBits) {\n  let carry = 0;\n  const sumBits = [];\n  for (let i = 0; i < aBits.length; i++) {\n    const fa = fullAdder(aBits[i], bBits[i], carry);\n    sumBits.push(fa.sum);\n    carry = fa.carry;\n  }\n  return { sum: sumBits, carry };\n}\n\nconst result = rippleCarryAdder([1,0,1,0], [1,1,0,0]);\nconsole.log(result.sum.join(\"\"));\nconst decimal = result.sum.reduce((acc, bit, i) => acc + bit * (1 << i), 0);\nconsole.log(decimal);\n",
+   "tests": [
+    {
+     "name": "5+3=8",
+     "expected": "0001\n8\n"
+    },
+    {
+     "name": "3+4=7",
+     "code": "{{FUNC}}\n// 3 = 0011, 4 = 0100 (LSB first)\nconst r = rippleCarryAdder([1,1,0,0], [0,0,1,0]);\nconst d = r.sum.reduce((acc, bit, i) => acc + bit * (1 << i), 0);\nconsole.log(d);",
+     "expected": "7\n"
+    },
+    {
+     "name": "7+7=14",
+     "code": "{{FUNC}}\n// 7 = 0111 (LSB first)\nconst r = rippleCarryAdder([1,1,1,0], [1,1,1,0]);\nconst d = r.sum.reduce((acc, bit, i) => acc + bit * (1 << i), 0) + r.carry * 16;\nconsole.log(d);",
+     "expected": "14\n"
+    }
+   ]
+  },
+  {
+   "id": "multiplexer",
+   "title": "Multiplexer",
+   "chapterId": "combinational-circuits",
+   "content": "## Multiplexer (MUX)\n\nA **multiplexer** (MUX) selects one of several input signals and routes it to the output, based on **select lines**.\n\nA **4-to-1 MUX** has:\n- 4 data inputs: D0, D1, D2, D3\n- 2 select lines: S1, S0\n- 1 output Y\n\n| S1 | S0 | Y  |\n|----|----|----|\n| 0  | 0  | D0 |\n| 0  | 1  | D1 |\n| 1  | 0  | D2 |\n| 1  | 1  | D3 |\n\nThe select lines form a 2-bit binary address: S1 is the MSB, S0 is the LSB. Together they select which input to pass through.\n\nMultiplexers are used everywhere: bus arbitration, data routing, function generators, and implementing any Boolean function using a single MUX.\n\n### Your Task\n\nImplement `mux4to1(d0, d1, d2, d3, s1, s0)` that returns the selected input based on the select lines.",
+   "starterCode": "function mux4to1(d0, d1, d2, d3, s1, s0) {\n  // Select one of d0..d3 based on (s1, s0)\n}\n\nconsole.log(mux4to1(0, 1, 0, 1, 0, 0)); // D0 = 0\nconsole.log(mux4to1(0, 1, 0, 1, 0, 1)); // D1 = 1\nconsole.log(mux4to1(0, 1, 0, 1, 1, 0)); // D2 = 0\nconsole.log(mux4to1(0, 1, 0, 1, 1, 1)); // D3 = 1\n",
+   "solution": "function mux4to1(d0, d1, d2, d3, s1, s0) {\n  const sel = (s1 << 1) | s0;\n  const inputs = [d0, d1, d2, d3];\n  return inputs[sel];\n}\n\nconsole.log(mux4to1(0, 1, 0, 1, 0, 0));\nconsole.log(mux4to1(0, 1, 0, 1, 0, 1));\nconsole.log(mux4to1(0, 1, 0, 1, 1, 0));\nconsole.log(mux4to1(0, 1, 0, 1, 1, 1));\n",
+   "tests": [
+    {
+     "name": "4-to-1 MUX selection",
+     "expected": "0\n1\n0\n1\n"
+    },
+    {
+     "name": "mux4to1 selects D2",
+     "code": "{{FUNC}}\nconsole.log(mux4to1(10, 20, 30, 40, 1, 0));",
+     "expected": "30\n"
+    },
+    {
+     "name": "mux4to1 selects D3",
+     "code": "{{FUNC}}\nconsole.log(mux4to1(10, 20, 30, 40, 1, 1));",
+     "expected": "40\n"
+    }
+   ]
+  },
+  {
+   "id": "decoder",
+   "title": "Decoder",
+   "chapterId": "combinational-circuits",
+   "content": "## Decoder\n\nA **decoder** converts a binary code into one-hot output — exactly one output line goes high for each input combination.\n\nA **2-to-4 decoder** has:\n- 2 input lines: A1, A0\n- 4 output lines: Y0, Y1, Y2, Y3\n- Exactly one Yi is `1` for each input\n\n| A1 | A0 | Y0 | Y1 | Y2 | Y3 |\n|----|----|----|----|----|-----|\n| 0  | 0  | 1  | 0  | 0  | 0  |\n| 0  | 1  | 0  | 1  | 0  | 0  |\n| 1  | 0  | 0  | 0  | 1  | 0  |\n| 1  | 1  | 0  | 0  | 0  | 1  |\n\nThe selected output Yi = 1 when the binary address equals i.\n\nDecoders are used for memory address decoding (selecting which memory chip to activate), instruction decoding in CPUs, and driving 7-segment displays.\n\n### Your Task\n\nImplement `decoder2to4(a1, a0)` that returns an array `[Y0, Y1, Y2, Y3]` where exactly one element is `1`.",
+   "starterCode": "function decoder2to4(a1, a0) {\n  // Return [Y0, Y1, Y2, Y3] with exactly one 1\n}\n\nconsole.log(decoder2to4(0, 0).join(\" \"));\nconsole.log(decoder2to4(0, 1).join(\" \"));\nconsole.log(decoder2to4(1, 0).join(\" \"));\nconsole.log(decoder2to4(1, 1).join(\" \"));\n",
+   "solution": "function decoder2to4(a1, a0) {\n  const sel = (a1 << 1) | a0;\n  return [0, 1, 2, 3].map(i => i === sel ? 1 : 0);\n}\n\nconsole.log(decoder2to4(0, 0).join(\" \"));\nconsole.log(decoder2to4(0, 1).join(\" \"));\nconsole.log(decoder2to4(1, 0).join(\" \"));\nconsole.log(decoder2to4(1, 1).join(\" \"));\n",
+   "tests": [
+    {
+     "name": "2-to-4 decoder truth table",
+     "expected": "1 0 0 0\n0 1 0 0\n0 0 1 0\n0 0 0 1\n"
+    },
+    {
+     "name": "decoder2to4(1,0) activates Y2",
+     "code": "{{FUNC}}\nconst out = decoder2to4(1, 0);\nconsole.log(out[2]);",
+     "expected": "1\n"
+    },
+    {
+     "name": "only one output is 1",
+     "code": "{{FUNC}}\nconst out = decoder2to4(1, 1);\nconsole.log(out.reduce((a, b) => a + b, 0));",
+     "expected": "1\n"
+    }
+   ]
+  },
+  {
+   "id": "sr-latch",
+   "title": "SR Latch",
+   "chapterId": "sequential-circuits",
+   "content": "## SR Latch\n\nA **latch** is the simplest sequential (memory) element. Unlike combinational circuits, its output depends on both current inputs **and** previous state.\n\nThe **SR latch** has two inputs:\n- **S** (Set): forces output Q to `1`\n- **R** (Reset): forces output Q to `0`\n\n| S | R | Q (next) | Notes        |\n|---|---|----------|--------------|\n| 0 | 0 | Q (hold) | no change    |\n| 1 | 0 |    1     | set          |\n| 0 | 1 |    0     | reset        |\n| 1 | 1 |    ?     | invalid (forbidden) |\n\nThe SR latch **holds** its state when both inputs are `0`. This is how single-bit memory works in digital circuits.\n\nA function model takes the current state `q` and returns the next state:\n\n```js\nfunction srLatch(s, r, q) {\n  if (s === 1 && r === 0) return 1;  // set\n  if (s === 0 && r === 1) return 0;  // reset\n  if (s === 0 && r === 0) return q;  // hold\n  return -1; // invalid\n}\n```\n\n### Your Task\n\nImplement `srLatch(s, r, q)` that returns the next Q state (or -1 for invalid S=R=1).\n\nThen simulate a sequence: start Q=0, apply Set, hold, hold, Reset, hold.",
+   "starterCode": "function srLatch(s, r, q) {\n  // Return next state or -1 for invalid\n}\n\nlet q = 0;\nconst inputs = [[1,0],[0,0],[0,0],[0,1],[0,0]];\ninputs.forEach(([s, r]) => {\n  q = srLatch(s, r, q);\n  console.log(\"S=\" + s + \" R=\" + r + \" Q=\" + q);\n});\n",
+   "solution": "function srLatch(s, r, q) {\n  if (s === 1 && r === 0) return 1;\n  if (s === 0 && r === 1) return 0;\n  if (s === 0 && r === 0) return q;\n  return -1;\n}\n\nlet q = 0;\nconst inputs = [[1,0],[0,0],[0,0],[0,1],[0,0]];\ninputs.forEach(([s, r]) => {\n  q = srLatch(s, r, q);\n  console.log(\"S=\" + s + \" R=\" + r + \" Q=\" + q);\n});\n",
+   "tests": [
+    {
+     "name": "set hold hold reset hold sequence",
+     "expected": "S=1 R=0 Q=1\nS=0 R=0 Q=1\nS=0 R=0 Q=1\nS=0 R=1 Q=0\nS=0 R=0 Q=0\n"
+    },
+    {
+     "name": "invalid state returns -1",
+     "code": "{{FUNC}}\nconsole.log(srLatch(1, 1, 0));",
+     "expected": "-1\n"
+    },
+    {
+     "name": "hold preserves state 1",
+     "code": "{{FUNC}}\nconsole.log(srLatch(0, 0, 1));",
+     "expected": "1\n"
+    }
+   ]
+  },
+  {
+   "id": "binary-counter",
+   "title": "4-Bit Binary Counter",
+   "chapterId": "sequential-circuits",
+   "content": "## 4-Bit Binary Counter\n\nA **binary counter** increments its stored value by 1 on each clock edge. A 4-bit counter counts from `0` to `15` (0000 to 1111 in binary), then wraps back to `0`.\n\nThis is the fundamental building block for:\n- Timing circuits (counting clock pulses)\n- Address generators (for memory access)\n- Frequency dividers (output bit N toggles every 2^N clocks)\n- PWM generators\n\nThe 4-bit counter state transitions:\n```\n0 → 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → 11 → 12 → 13 → 14 → 15 → 0 → ...\n```\n\nTo convert the state to a 4-bit binary array (MSB first):\n```js\nfunction toBits(n) {\n  return [(n>>3)&1, (n>>2)&1, (n>>1)&1, n&1];\n}\n```\n\n### Your Task\n\nImplement:\n- `nextCount(state)`: returns `(state + 1) % 16`\n- `countSequence(n)`: returns array of `n+1` states starting at `0`\n\nPrint the first 8 states as 4-bit binary strings.",
+   "starterCode": "function nextCount(state) {\n  // Increment with wraparound at 16\n}\n\nfunction countSequence(n) {\n  // Return [0, 1, 2, ..., n] with wraparound\n}\n\nfunction toBits(n) {\n  return [(n>>3)&1, (n>>2)&1, (n>>1)&1, n&1].join(\"\");\n}\n\ncountSequence(7).forEach(s => console.log(toBits(s)));\n",
+   "solution": "function nextCount(state) {\n  return (state + 1) % 16;\n}\n\nfunction countSequence(n) {\n  const seq = [0];\n  for (let i = 0; i < n; i++) seq.push(nextCount(seq[seq.length - 1]));\n  return seq;\n}\n\nfunction toBits(n) {\n  return [(n>>3)&1, (n>>2)&1, (n>>1)&1, n&1].join(\"\");\n}\n\ncountSequence(7).forEach(s => console.log(toBits(s)));\n",
+   "tests": [
+    {
+     "name": "first 8 binary counts",
+     "expected": "0000\n0001\n0010\n0011\n0100\n0101\n0110\n0111\n"
+    },
+    {
+     "name": "wraps at 16",
+     "code": "{{FUNC}}\nconsole.log(nextCount(15));",
+     "expected": "0\n"
+    },
+    {
+     "name": "countSequence(3) is [0,1,2,3]",
+     "code": "{{FUNC}}\nconsole.log(countSequence(3).join(\",\"));",
+     "expected": "0,1,2,3\n"
+    }
+   ]
+  }
+ ]
+}

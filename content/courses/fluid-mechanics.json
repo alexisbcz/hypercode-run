@@ -1,0 +1,537 @@
+{
+ "id": "fluid-mechanics",
+ "title": "Fluid Mechanics in Python",
+ "description": "Fluid Mechanics in PythonLearn fluid mechanics by implementing the equations in Python. Compute density, hydrostatic pressure, buoyancy, continuity, Bernoulli flow, Reynolds numbers, drag forces, viscous pipe flow, Stokes drag, and Mach numbers from scratch.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><path d=\"M4 10 Q8 14 12 10 Q16 6 20 10 Q24 14 28 10\"></path><path d=\"M4 17 Q8 21 12 17 Q16 13 20 17 Q24 21 28 17\"></path><path d=\"M4 24 Q8 28 12 24 Q16 20 20 24 Q24 28 28 24\"></path><polyline points=\"26,14.5 28,17 26,19.5\" stroke-width=\"1.2\"></polyline></svg>",
+ "language": "python",
+ "runtimeLabel": "Python runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "fundamentals",
+   "title": "Fundamentals"
+  },
+  {
+   "id": "statics",
+   "title": "Fluid Statics"
+  },
+  {
+   "id": "dynamics",
+   "title": "Flow Dynamics"
+  },
+  {
+   "id": "viscous",
+   "title": "Viscous Flow"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Fluid Mechanics?\n\nFluid mechanics governs the flow of water through pipes, the lift on aircraft wings, the pumping of blood through arteries, and the movement of the atmosphere. It is one of the richest branches of classical physics — simple equations that produce astonishing complexity.\n\n## How This Course Works\n\nYou will implement the core equations of fluid mechanics in pure Python. Each lesson introduces one concept — a physical law or empirical formula — explains the math, and asks you to write the equation as a function. All constants (gravitational acceleration $g = 9.81$ m/s², water density $\\rho_w = 1000$ kg/m³) are defined inside each function for clarity.\n\n## What You Will Learn\n\nThis course contains **16 lessons** organized into **4 chapters**:\n\n1. **Fluid Fundamentals** — Density, pressure, and the gauge/absolute pressure distinction.\n2. **Fluid Statics** — Hydrostatic pressure, Archimedes' principle, buoyancy, and manometers.\n3. **Fluid Dynamics** — The continuity equation, Bernoulli's theorem, the Reynolds number, drag force, Venturi meters, Pitot tubes, and Mach numbers.\n4. **Viscous Flow** — Newton's law of viscosity, Hagen-Poiseuille flow, Darcy-Weisbach pipe losses, Stokes' law, and surface tension.\n\nLet's start with density.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## What's Next\n\nYou have implemented the foundational equations of fluid mechanics. Here are natural next steps:\n\n- **Computational Fluid Dynamics** — Solve the Navier-Stokes equations numerically with finite-difference or finite-element methods.\n- **Thermodynamics** — Compressible flow connects fluid mechanics with thermodynamics; Mach numbers, shock waves, and isentropic relations.\n- **Aerodynamics** — Lift, drag, boundary layers, and the Kutta-Joukowski theorem build on Bernoulli and viscous flow.\n- **Hydraulics and Pipe Networks** — Real-world pipe systems use the Darcy-Weisbach equation and iterative solvers.\n\n## Further Reading\n\n- **Fluid Mechanics** by Frank White — Comprehensive, well-structured, the standard undergraduate text.\n- **Introduction to Fluid Mechanics** by Fox, McDonald & Pritchard — Strong on worked examples and problem sets.\n- **Viscous Fluid Flow** by Frank White — Advanced treatment of viscosity, boundary layers, and turbulence.\n- [MIT OpenCourseWare 2.20](https://ocw.mit.edu/courses/2-20-marine-hydrodynamics-13-021-spring-2005/) — Marine hydrodynamics lecture notes, free.\n"
+ },
+ "lessons": [
+  {
+   "id": "density",
+   "title": "Density and Specific Gravity",
+   "chapterId": "fundamentals",
+   "content": "# Density and Specific Gravity\n\n**Density** is the mass per unit volume of a substance:\n\n$$\\rho = \\frac{m}{V}$$\n\nwhere $m$ is mass in kilograms and $V$ is volume in cubic metres. The SI unit of density is kg/m³.\n\n## Common Densities\n\n| Substance | Density (kg/m³) |\n|-----------|----------------|\n| Air (sea level) | 1.225 |\n| Ethanol | 789 |\n| Water (4 °C) | 1000 |\n| Seawater | ~1025 |\n| Mercury | 13 546 |\n\n## Specific Gravity\n\n**Specific gravity** (SG) is the dimensionless ratio of a substance's density to that of pure water at standard conditions ($\\rho_{\\text{water}} = 1000\\,\\text{kg/m}^3$):\n\n$$SG = \\frac{\\rho}{\\rho_{\\text{water}}}$$\n\nA specific gravity greater than 1 means the substance is denser than water and will sink; less than 1 means it will float.\n\n### Examples\n\n| Substance | $\\rho$ (kg/m³) | SG |\n|-----------|----------------|-----|\n| Ethanol | 789 | 0.789 |\n| Water | 1000 | 1.000 |\n| Mercury | 13 546 | 13.546 |\n\n## Your Task\n\nImplement `density(mass, volume)` that returns density in kg/m³, and `specific_gravity(rho)` that returns the dimensionless specific gravity relative to water.\n",
+   "starterCode": "def density(mass, volume):\n    # Return mass / volume in kg/m³\n    pass\n\ndef specific_gravity(rho):\n    # Return rho / rho_water (rho_water = 1000.0 kg/m³)\n    pass\n",
+   "solution": "def density(mass, volume):\n    return mass / volume\n\ndef specific_gravity(rho):\n    rho_water = 1000.0\n    return rho / rho_water\n",
+   "tests": [
+    {
+     "name": "density(10.0, 0.01) = 1000.0 kg/m³",
+     "code": "{{FUNC}}\nprint(density(10.0, 0.01))",
+     "expected": "1000.0\n"
+    },
+    {
+     "name": "density(5.0, 0.005) = 1000.0 kg/m³",
+     "code": "{{FUNC}}\nprint(density(5.0, 0.005))",
+     "expected": "1000.0\n"
+    },
+    {
+     "name": "specific_gravity of mercury (13546 kg/m³) = 13.546",
+     "code": "{{FUNC}}\nprint(specific_gravity(13546.0))",
+     "expected": "13.546\n"
+    },
+    {
+     "name": "specific_gravity of ethanol (789 kg/m³) = 0.789",
+     "code": "{{FUNC}}\nprint(specific_gravity(789.0))",
+     "expected": "0.789\n"
+    }
+   ]
+  },
+  {
+   "id": "pressure",
+   "title": "Pressure and the Atmosphere",
+   "chapterId": "fundamentals",
+   "content": "# Pressure\n\n**Pressure** is the normal force exerted per unit area:\n\n$$P = \\frac{F}{A}$$\n\nwhere $F$ is force in Newtons and $A$ is area in m². The SI unit of pressure is the **Pascal** (Pa = N/m²).\n\n## Standard Atmosphere\n\nStandard atmospheric pressure at sea level is defined as:\n\n$$P_{\\text{atm}} = 101\\,325\\,\\text{Pa} = 101.325\\,\\text{kPa} \\approx 1\\,\\text{bar}$$\n\n## Absolute vs Gauge Pressure\n\nMost pressure gauges measure **gauge pressure** — pressure relative to the local atmosphere. **Absolute pressure** is the total pressure including the atmosphere:\n\n$$P_{\\text{abs}} = P_{\\text{gauge}} + P_{\\text{atm}}$$\n\n$$P_{\\text{gauge}} = P_{\\text{abs}} - P_{\\text{atm}}$$\n\nA gauge reading of zero means the pressure equals atmospheric — not a vacuum.\n\n### Conversion Examples\n\n| Gauge (Pa) | Absolute (Pa) |\n|-----------|--------------|\n| 0 | 101 325 |\n| 100 000 | 201 325 |\n| −50 000 | 51 325 |\n\n## Your Task\n\nImplement:\n- `pressure(F, A)` — force divided by area (Pa)\n- `gauge_to_absolute(P_gauge)` — add atmospheric pressure\n- `absolute_to_gauge(P_abs)` — subtract atmospheric pressure\n",
+   "starterCode": "def pressure(F, A):\n    # Return F / A in Pascals\n    pass\n\ndef gauge_to_absolute(P_gauge):\n    # P_atm = 101325.0 Pa\n    pass\n\ndef absolute_to_gauge(P_abs):\n    # P_atm = 101325.0 Pa\n    pass\n",
+   "solution": "def pressure(F, A):\n    return F / A\n\ndef gauge_to_absolute(P_gauge):\n    P_atm = 101325.0\n    return P_gauge + P_atm\n\ndef absolute_to_gauge(P_abs):\n    P_atm = 101325.0\n    return P_abs - P_atm\n",
+   "tests": [
+    {
+     "name": "pressure(100.0, 0.01) = 10000.0 Pa",
+     "code": "{{FUNC}}\nprint(pressure(100.0, 0.01))",
+     "expected": "10000.0\n"
+    },
+    {
+     "name": "gauge_to_absolute(0) = 101325.0 Pa (zero gauge = 1 atm)",
+     "code": "{{FUNC}}\nprint(gauge_to_absolute(0))",
+     "expected": "101325.0\n"
+    },
+    {
+     "name": "gauge_to_absolute(100000) = 201325.0 Pa",
+     "code": "{{FUNC}}\nprint(gauge_to_absolute(100000))",
+     "expected": "201325.0\n"
+    },
+    {
+     "name": "absolute_to_gauge(101325.0) = 0.0 Pa",
+     "code": "{{FUNC}}\nprint(absolute_to_gauge(101325.0))",
+     "expected": "0.0\n"
+    }
+   ]
+  },
+  {
+   "id": "hydrostatic-pressure",
+   "title": "Hydrostatic Pressure",
+   "chapterId": "statics",
+   "content": "# Hydrostatic Pressure\n\nA fluid at rest exerts pressure that increases with depth. This **hydrostatic pressure** arises from the weight of fluid above a given point:\n\n$$P = \\rho g h$$\n\nwhere:\n- $\\rho$ is fluid density (kg/m³)\n- $g = 9.81\\,\\text{m/s}^2$ is gravitational acceleration\n- $h$ is depth below the free surface (m)\n\n## Total Absolute Pressure at Depth\n\nAdding atmospheric pressure gives the total (absolute) pressure at depth $h$:\n\n$$P_{\\text{total}} = P_{\\text{atm}} + \\rho g h$$\n\nwhere $P_{\\text{atm}} = 101\\,325\\,\\text{Pa}$.\n\n## Hydrostatic Force on a Horizontal Surface\n\nThe hydrostatic force on a horizontal flat surface of area $A$ at depth $h$ is simply:\n\n$$F = P \\cdot A = \\rho g h A$$\n\n### Examples\n\n| Fluid | Depth (m) | Gauge Pressure (Pa) |\n|-------|-----------|-------------------|\n| Water (1000 kg/m³) | 10 | 98 100 |\n| Water (1000 kg/m³) | 100 | 981 000 |\n| Seawater (1025 kg/m³) | 10 | 100 552.5 |\n\n## Your Task\n\nImplement:\n- `hydrostatic_pressure(rho, h)` — gauge pressure at depth $h$ (Pa)\n- `total_pressure(rho, h)` — absolute pressure at depth $h$ (Pa)\n- `hydrostatic_force(rho, h, A)` — force on a horizontal surface (N)\n",
+   "starterCode": "def hydrostatic_pressure(rho, h):\n    # g = 9.81 m/s²; return rho * g * h\n    pass\n\ndef total_pressure(rho, h):\n    # P_atm = 101325.0 Pa; return P_atm + rho * g * h\n    pass\n\ndef hydrostatic_force(rho, h, A):\n    # return rho * g * h * A\n    pass\n",
+   "solution": "def hydrostatic_pressure(rho, h):\n    g = 9.81\n    return rho * g * h\n\ndef total_pressure(rho, h):\n    g = 9.81\n    P_atm = 101325.0\n    return P_atm + rho * g * h\n\ndef hydrostatic_force(rho, h, A):\n    g = 9.81\n    return rho * g * h * A\n",
+   "tests": [
+    {
+     "name": "hydrostatic_pressure(1000.0, 10.0) = 98100.0 Pa (10 m water column)",
+     "code": "{{FUNC}}\nprint(hydrostatic_pressure(1000.0, 10.0))",
+     "expected": "98100.0\n"
+    },
+    {
+     "name": "total_pressure(1000.0, 10.0) = 199425.0 Pa",
+     "code": "{{FUNC}}\nprint(round(total_pressure(1000.0, 10.0), 1))",
+     "expected": "199425.0\n"
+    },
+    {
+     "name": "hydrostatic_pressure(1000.0, 100.0) = 981000.0 Pa (100 m depth)",
+     "code": "{{FUNC}}\nprint(hydrostatic_pressure(1000.0, 100.0))",
+     "expected": "981000.0\n"
+    },
+    {
+     "name": "hydrostatic_force(1000.0, 5.0, 2.0) = 98100.0 N",
+     "code": "{{FUNC}}\nprint(hydrostatic_force(1000.0, 5.0, 2.0))",
+     "expected": "98100.0\n"
+    }
+   ]
+  },
+  {
+   "id": "buoyancy",
+   "title": "Buoyancy and Archimedes' Principle",
+   "chapterId": "statics",
+   "content": "# Buoyancy and Archimedes' Principle\n\n**Archimedes' Principle** states that any object fully or partially submerged in a fluid experiences an upward buoyant force equal to the weight of the fluid it displaces:\n\n$$F_b = \\rho_{\\text{fluid}} \\cdot g \\cdot V_{\\text{submerged}}$$\n\nwhere $g = 9.81\\,\\text{m/s}^2$.\n\n## Floating and Sinking\n\nAn object **floats** when the buoyant force equals or exceeds its weight ($F_b \\geq mg$). For a floating object in equilibrium, the fraction of its volume that is submerged equals the ratio of its density to the fluid density:\n\n$$\\frac{V_{\\text{sub}}}{V_{\\text{total}}} = \\frac{\\rho_{\\text{object}}}{\\rho_{\\text{fluid}}}$$\n\nIf this ratio exceeds 1, the object sinks (it cannot displace enough fluid to support its own weight).\n\n## Net Force\n\nThe **net vertical force** on a fully submerged object (positive = upward) acting downward is:\n\n$$F_{\\text{net}} = W - F_b = mg - \\rho_{\\text{fluid}} \\cdot g \\cdot V_{\\text{total}}$$\n\nA negative net force means the buoyant force exceeds gravity — the object will rise or float.\n\n### Examples\n\n| Object | $\\rho_{\\text{obj}}$ | $\\rho_{\\text{fluid}}$ | Submerged fraction |\n|--------|---------|---------|---------|\n| Wood | 800 kg/m³ | 1000 (water) | 0.80 |\n| Ice | 917 kg/m³ | 1000 (water) | 0.917 |\n| Mercury | 13 546 kg/m³ | 1000 (water) | 13.546 (sinks) |\n\n## Your Task\n\nImplement:\n- `buoyancy_force(rho_fluid, V_submerged)` — upward buoyant force (N)\n- `submerged_fraction(rho_object, rho_fluid)` — fraction of volume submerged\n- `net_force(mass, rho_fluid, V_total)` — net downward force on a fully submerged object (N)\n",
+   "starterCode": "def buoyancy_force(rho_fluid, V_submerged):\n    # g = 9.81; return rho_fluid * g * V_submerged\n    pass\n\ndef submerged_fraction(rho_object, rho_fluid):\n    # return rho_object / rho_fluid\n    pass\n\ndef net_force(mass, rho_fluid, V_total):\n    # g = 9.81; return weight - buoyancy\n    pass\n",
+   "solution": "def buoyancy_force(rho_fluid, V_submerged):\n    g = 9.81\n    return rho_fluid * g * V_submerged\n\ndef submerged_fraction(rho_object, rho_fluid):\n    return rho_object / rho_fluid\n\ndef net_force(mass, rho_fluid, V_total):\n    g = 9.81\n    weight = mass * g\n    buoyancy = rho_fluid * g * V_total\n    return weight - buoyancy\n",
+   "tests": [
+    {
+     "name": "buoyancy_force(1000.0, 0.001) = 9.81 N (1 litre of water displaced)",
+     "code": "{{FUNC}}\nprint(buoyancy_force(1000.0, 0.001))",
+     "expected": "9.81\n"
+    },
+    {
+     "name": "submerged_fraction(800.0, 1000.0) = 0.8 (wood floats 80% submerged)",
+     "code": "{{FUNC}}\nprint(submerged_fraction(800.0, 1000.0))",
+     "expected": "0.8\n"
+    },
+    {
+     "name": "submerged_fraction(13546.0, 1000.0) = 13.546 (mercury sinks in water)",
+     "code": "{{FUNC}}\nprint(submerged_fraction(13546.0, 1000.0))",
+     "expected": "13.546\n"
+    },
+    {
+     "name": "net_force(0.5, 1000.0, 0.001) = -4.905 N (buoyancy exceeds weight)",
+     "code": "{{FUNC}}\nprint(round(net_force(0.5, 1000.0, 0.001), 4))",
+     "expected": "-4.905\n"
+    }
+   ]
+  },
+  {
+   "id": "manometer",
+   "title": "Manometers",
+   "chapterId": "statics",
+   "content": "# Manometers\n\nA **manometer** is a device that uses a liquid column to measure pressure differences. The simplest form is the **U-tube manometer**, where a dense indicating fluid (often mercury, $\\rho = 13\\,546\\,\\text{kg/m}^3$) fills the bottom of a U-shaped tube.\n\n## Simple U-Tube Manometer\n\nFor a U-tube connecting a pressure source on one side to atmosphere on the other, the gauge pressure at the source equals:\n\n$$\\Delta P = \\rho_m \\, g \\, \\Delta h$$\n\nwhere $\\rho_m$ is the manometer fluid density and $\\Delta h$ is the height difference between the two fluid columns.\n\n## Differential Manometer\n\nWhen connecting two pipes at different elevations, the pressure difference accounting for both the manometer fluid and the pipe fluid is:\n\n$$P_1 - P_2 = \\rho_m \\, g \\, h_m - \\rho_f \\, g \\, (z_2 - z_1)$$\n\nwhere:\n- $\\rho_m$ — manometer fluid density (kg/m³)\n- $h_m$ — manometer reading (height difference, m)\n- $\\rho_f$ — pipe fluid density (kg/m³)\n- $z_1, z_2$ — elevations of the two pipe centrelines (m)\n\nWhen the pipes are at the same elevation ($z_1 = z_2$), this reduces to the simple formula $\\Delta P = \\rho_m g h_m$.\n\n### Example: Mercury Manometer\n\nA mercury manometer ($\\rho_m = 13\\,546\\,\\text{kg/m}^3$) reads $\\Delta h = 0.1\\,\\text{m}$:\n\n$$\\Delta P = 13\\,546 \\times 9.81 \\times 0.1 = 13\\,288.6\\,\\text{Pa}$$\n\n## Your Task\n\nImplement:\n- `manometer_pressure(rho_m, delta_h)` — pressure difference for a simple U-tube (Pa)\n- `gauge_pressure_manometer(rho_m, h_m, rho_fluid, z1, z2)` — differential manometer reading (Pa)\n",
+   "starterCode": "def manometer_pressure(rho_m, delta_h):\n    # g = 9.81; return rho_m * g * delta_h\n    pass\n\ndef gauge_pressure_manometer(rho_m, h_m, rho_fluid, z1, z2):\n    # g = 9.81; return rho_m*g*h_m - rho_fluid*g*(z2 - z1)\n    pass\n",
+   "solution": "def manometer_pressure(rho_m, delta_h):\n    g = 9.81\n    return rho_m * g * delta_h\n\ndef gauge_pressure_manometer(rho_m, h_m, rho_fluid, z1, z2):\n    g = 9.81\n    return rho_m * g * h_m - rho_fluid * g * (z2 - z1)\n",
+   "tests": [
+    {
+     "name": "manometer_pressure(13546.0, 0.1) = 13288.626 Pa (10 cm mercury column)",
+     "code": "{{FUNC}}\nprint(round(manometer_pressure(13546.0, 0.1), 3))",
+     "expected": "13288.626\n"
+    },
+    {
+     "name": "manometer_pressure(1000.0, 0.5) = 4905.0 Pa (50 cm water column)",
+     "code": "{{FUNC}}\nprint(manometer_pressure(1000.0, 0.5))",
+     "expected": "4905.0\n"
+    },
+    {
+     "name": "gauge_pressure_manometer same elevation equals manometer_pressure",
+     "code": "{{FUNC}}\nprint(round(gauge_pressure_manometer(13546.0, 0.1, 1000.0, 0.0, 0.0), 3))",
+     "expected": "13288.626\n"
+    },
+    {
+     "name": "gauge_pressure_manometer(13546.0, 0.2, 1000.0, 0.0, 0.1) = 25596.252 Pa",
+     "code": "{{FUNC}}\nprint(round(gauge_pressure_manometer(13546.0, 0.2, 1000.0, 0.0, 0.1), 3))",
+     "expected": "25596.252\n"
+    }
+   ]
+  },
+  {
+   "id": "continuity-equation",
+   "title": "The Continuity Equation",
+   "chapterId": "dynamics",
+   "content": "# The Continuity Equation\n\nFor an **incompressible fluid** (constant density), conservation of mass requires that the **volume flow rate** $Q$ is constant along a streamtube:\n\n$$A_1 v_1 = A_2 v_2 \\implies Q = Av = \\text{const}$$\n\nThis is the **continuity equation** — what flows in must flow out.\n\n## Volume Flow Rate\n\nThe volume flow rate $Q$ is the volume of fluid passing a cross-section per unit time:\n\n$$Q = Av$$\n\nwhere $A$ is the cross-sectional area (m²) and $v$ is the flow velocity (m/s). Units: m³/s.\n\n## Exit Velocity\n\nRearranging the continuity equation gives the velocity at any cross-section:\n\n$$v_2 = \\frac{A_1 v_1}{A_2}$$\n\nA **narrowing pipe** ($A_2 < A_1$) produces a **higher velocity** — this is why water speeds up at a garden hose nozzle. A widening pipe slows the flow.\n\n## Mass Flow Rate\n\nThe **mass flow rate** $\\dot{m}$ accounts for fluid density $\\rho$ (kg/m³):\n\n$$\\dot{m} = \\rho Q = \\rho A v$$\n\nUnits: kg/s. For an incompressible fluid, $\\dot{m}$ is also conserved along a streamtube.\n\n## Your Task\n\nImplement the following functions:\n\n- `flow_rate(A, v)` — returns volume flow rate $Q = Av$ in m³/s\n- `exit_velocity(A1, v1, A2)` — returns exit velocity $v_2 = A_1 v_1 / A_2$ in m/s\n- `mass_flow_rate(rho, A, v)` — returns mass flow rate $\\dot{m} = \\rho A v$ in kg/s\n",
+   "starterCode": "def flow_rate(A, v):\n    # Return Q = A * v in m³/s\n    pass\n\ndef exit_velocity(A1, v1, A2):\n    # Return v2 = A1 * v1 / A2 in m/s\n    pass\n\ndef mass_flow_rate(rho, A, v):\n    # Return m_dot = rho * A * v in kg/s\n    pass\n",
+   "solution": "def flow_rate(A, v):\n    return A * v\n\ndef exit_velocity(A1, v1, A2):\n    return A1 * v1 / A2\n\ndef mass_flow_rate(rho, A, v):\n    return rho * A * v\n",
+   "tests": [
+    {
+     "name": "flow_rate(0.01, 5.0) = 0.05 m³/s",
+     "code": "{{FUNC}}\nprint(flow_rate(0.01, 5.0))",
+     "expected": "0.05\n"
+    },
+    {
+     "name": "exit_velocity(0.1, 2.0, 0.05) = 4.0 m/s (pipe narrows, velocity doubles)",
+     "code": "{{FUNC}}\nprint(exit_velocity(0.1, 2.0, 0.05))",
+     "expected": "4.0\n"
+    },
+    {
+     "name": "exit_velocity(0.05, 4.0, 0.1) = 2.0 m/s (pipe widens, velocity halves)",
+     "code": "{{FUNC}}\nprint(exit_velocity(0.05, 4.0, 0.1))",
+     "expected": "2.0\n"
+    },
+    {
+     "name": "mass_flow_rate(1000.0, 0.01, 5.0) = 50.0 kg/s",
+     "code": "{{FUNC}}\nprint(mass_flow_rate(1000.0, 0.01, 5.0))",
+     "expected": "50.0\n"
+    }
+   ]
+  },
+  {
+   "id": "bernoulli-equation",
+   "title": "Bernoulli's Equation",
+   "chapterId": "dynamics",
+   "content": "# Bernoulli's Equation\n\n**Bernoulli's equation** expresses conservation of energy for an ideal (inviscid), incompressible, steady flow along a streamline:\n\n$$P_1 + \\frac{1}{2}\\rho v_1^2 + \\rho g z_1 = P_2 + \\frac{1}{2}\\rho v_2^2 + \\rho g z_2$$\n\nThe three terms represent **pressure energy**, **kinetic energy**, and **potential energy** per unit volume. Their sum is constant along any streamline.\n\n## Solving for Downstream Pressure\n\nRearranging for the pressure at point 2:\n\n$$P_2 = P_1 + \\frac{1}{2}\\rho(v_1^2 - v_2^2) + \\rho g(z_1 - z_2)$$\n\nwhere $g = 9.81$ m/s² is gravitational acceleration, $z$ is elevation (m), and $\rho$ is fluid density (kg/m³).\n\n**Key insight:** speed and pressure trade off. A faster-moving fluid exerts less static pressure — the basis of the Venturi effect and aircraft lift.\n\n## Torricelli's Theorem\n\nFor a large open tank draining through a small hole at depth $h$ below the surface, we set $v_1 \\approx 0$ (large tank, surface barely moves) and $P_1 = P_2 = P_{\\text{atm}}$. Bernoulli's equation simplifies to:\n\n$$v_2 = \\sqrt{2gh}$$\n\nThis is **Torricelli's theorem** — the exit velocity equals the free-fall speed from height $h$.\n\n## Your Task\n\nImplement:\n\n- `bernoulli_pressure(P1, rho, v1, z1, v2, z2)` — pressure at point 2 (Pa). Use $g = 9.81$ m/s² inside the function.\n- `torricelli_velocity(h)` — drain velocity (m/s) for a tank with head $h$. Use $g = 9.81$ m/s² inside the function.\n",
+   "starterCode": "import math\n\ndef bernoulli_pressure(P1, rho, v1, z1, v2, z2):\n    # g = 9.81 m/s²\n    # P2 = P1 + 0.5 * rho * (v1² - v2²) + rho * g * (z1 - z2)\n    pass\n\ndef torricelli_velocity(h):\n    # g = 9.81 m/s²\n    # v = sqrt(2 * g * h)\n    pass\n",
+   "solution": "import math\n\ndef bernoulli_pressure(P1, rho, v1, z1, v2, z2):\n    g = 9.81\n    return P1 + 0.5 * rho * (v1**2 - v2**2) + rho * g * (z1 - z2)\n\ndef torricelli_velocity(h):\n    g = 9.81\n    return math.sqrt(2 * g * h)\n",
+   "tests": [
+    {
+     "name": "torricelli_velocity(5.0) ≈ 9.9045 m/s",
+     "code": "{{FUNC}}\nprint(round(torricelli_velocity(5.0), 4))",
+     "expected": "9.9045\n"
+    },
+    {
+     "name": "torricelli_velocity(10.0) ≈ 14.0071 m/s",
+     "code": "{{FUNC}}\nprint(round(torricelli_velocity(10.0), 4))",
+     "expected": "14.0071\n"
+    },
+    {
+     "name": "bernoulli_pressure: high elevation, slow upstream → 186925.0 Pa",
+     "code": "{{FUNC}}\nprint(bernoulli_pressure(101325.0, 1000.0, 0.0, 10.0, 5.0, 0.0))",
+     "expected": "186925.0\n"
+    },
+    {
+     "name": "bernoulli_pressure: same elevation, faster downstream → lower pressure",
+     "code": "{{FUNC}}\nprint(bernoulli_pressure(200000.0, 1000.0, 2.0, 0.0, 4.0, 0.0))",
+     "expected": "194000.0\n"
+    }
+   ]
+  },
+  {
+   "id": "reynolds-number",
+   "title": "The Reynolds Number",
+   "chapterId": "dynamics",
+   "content": "# The Reynolds Number\n\nThe **Reynolds number** $Re$ is a dimensionless ratio of inertial forces to viscous forces in a flow:\n\n$$Re = \\frac{\\rho v L}{\\mu} = \\frac{v L}{\\nu}$$\n\nwhere:\n- $\\rho$ — fluid density (kg/m³)\n- $v$ — flow velocity (m/s)\n- $L$ — characteristic length (m); for a pipe, use the inner diameter\n- $\\mu$ — dynamic viscosity (Pa·s)\n- $\\nu = \\mu / \\rho$ — kinematic viscosity (m²/s)\n\n## Flow Regimes\n\nThe Reynolds number predicts whether flow is orderly or chaotic:\n\n| $Re$ | Regime |\n|------|--------|\n| $< 2300$ | **Laminar** — smooth, layered flow; viscosity dominates |\n| $2300$ to $4000$ | **Transitional** — unstable, intermittent turbulence |\n| $> 4000$ | **Turbulent** — chaotic mixing; inertia dominates |\n\n## Reference Viscosities\n\n| Fluid | $\\mu$ (Pa·s) |\n|-------|--------------|\n| Water at 20 °C | $1.002 \\times 10^{-3}$ |\n| Water at 80 °C | $3.54 \\times 10^{-4}$ |\n| Air at 20 °C | $1.81 \\times 10^{-5}$ |\n| Honey | $\\sim 2$ to $10$ |\n\nFor water in a 50 mm pipe at 0.1 m/s: $Re = (1000)(0.1)(0.05) / 1.002 \\times 10^{-3} \\approx 4990$ — turbulent.\n\n## Your Task\n\nImplement:\n\n- `reynolds_number(rho, v, L, mu)` — returns the Reynolds number (dimensionless)\n- `flow_regime(Re)` — returns `\"laminar\"`, `\"transitional\"`, or `\"turbulent\"`\n",
+   "starterCode": "def reynolds_number(rho, v, L, mu):\n    # Re = rho * v * L / mu\n    pass\n\ndef flow_regime(Re):\n    # Re < 2300: \"laminar\"\n    # 2300 <= Re <= 4000: \"transitional\"\n    # Re > 4000: \"turbulent\"\n    pass\n",
+   "solution": "def reynolds_number(rho, v, L, mu):\n    return rho * v * L / mu\n\ndef flow_regime(Re):\n    if Re < 2300:\n        return \"laminar\"\n    elif Re <= 4000:\n        return \"transitional\"\n    else:\n        return \"turbulent\"\n",
+   "tests": [
+    {
+     "name": "reynolds_number(1000.0, 0.1, 0.05, 1.002e-3) ≈ 4990.0",
+     "code": "{{FUNC}}\nprint(round(reynolds_number(1000.0, 0.1, 0.05, 1.002e-3), 1))",
+     "expected": "4990.0\n"
+    },
+    {
+     "name": "flow_regime(1000) = laminar",
+     "code": "{{FUNC}}\nprint(flow_regime(1000))",
+     "expected": "laminar\n"
+    },
+    {
+     "name": "flow_regime(3000) = transitional",
+     "code": "{{FUNC}}\nprint(flow_regime(3000))",
+     "expected": "transitional\n"
+    },
+    {
+     "name": "flow_regime(50000) = turbulent",
+     "code": "{{FUNC}}\nprint(flow_regime(50000))",
+     "expected": "turbulent\n"
+    }
+   ]
+  },
+  {
+   "id": "drag-force",
+   "title": "Drag Force",
+   "chapterId": "dynamics",
+   "content": "# Drag Force\n\nWhen an object moves through a fluid, the fluid exerts a **drag force** opposing the motion. For turbulent/high-$Re$ flow the drag is dominated by **pressure drag** and follows the quadratic drag law:\n\n$$F_D = \\frac{1}{2} \\rho v^2 C_D A$$\n\nwhere:\n- $\\rho$ — fluid density (kg/m³)\n- $v$ — velocity of the object relative to the fluid (m/s)\n- $C_D$ — **drag coefficient** (dimensionless), depends on shape and flow regime\n- $A$ — **reference area** (m²), usually the frontal (projected) area\n\nNote that drag grows with $v^2$ — doubling speed quadruples drag.\n\n## Common Drag Coefficients\n\n| Object | $C_D$ |\n|--------|-------|\n| Streamlined airfoil | $\\sim 0.04$ |\n| Modern car | $\\sim 0.3$ |\n| Sphere | $\\sim 0.47$ |\n| Cube | $\\sim 1.05$ |\n| Flat plate (broadside) | $\\sim 1.28$ |\n\n## Terminal Velocity\n\nAn object falling through a fluid accelerates until drag equals gravity ($F_D = mg$). Solving for this **terminal velocity**:\n\n$$v_t = \\sqrt{\\frac{2mg}{\\rho C_D A}}$$\n\nA skydiver ($m = 70$ kg, $C_D = 1.0$, $A = 0.5$ m²) reaches about 47 m/s (~170 km/h) in air.\n\n## Your Task\n\nImplement:\n\n- `drag_force(rho, v, Cd, A)` — returns drag force $F_D$ in newtons\n- `terminal_velocity(m, rho, Cd, A)` — returns terminal velocity $v_t$ in m/s. Use $g = 9.81$ m/s² inside the function.\n",
+   "starterCode": "import math\n\ndef drag_force(rho, v, Cd, A):\n    # F_D = 0.5 * rho * v² * Cd * A\n    pass\n\ndef terminal_velocity(m, rho, Cd, A):\n    # g = 9.81 m/s²\n    # v_t = sqrt(2 * m * g / (rho * Cd * A))\n    pass\n",
+   "solution": "import math\n\ndef drag_force(rho, v, Cd, A):\n    return 0.5 * rho * v**2 * Cd * A\n\ndef terminal_velocity(m, rho, Cd, A):\n    g = 9.81\n    return math.sqrt(2 * m * g / (rho * Cd * A))\n",
+   "tests": [
+    {
+     "name": "drag_force(1.225, 30.0, 0.3, 2.5) = 413.4375 N (car at 108 km/h)",
+     "code": "{{FUNC}}\nprint(drag_force(1.225, 30.0, 0.3, 2.5))",
+     "expected": "413.4375\n"
+    },
+    {
+     "name": "drag_force(1000.0, 2.0, 0.47, 0.05) = 47.0 N (sphere in water)",
+     "code": "{{FUNC}}\nprint(drag_force(1000.0, 2.0, 0.47, 0.05))",
+     "expected": "47.0\n"
+    },
+    {
+     "name": "terminal_velocity(1.0, 1.225, 0.47, 0.1) ≈ 18.46 m/s",
+     "code": "{{FUNC}}\nprint(round(terminal_velocity(1.0, 1.225, 0.47, 0.1), 2))",
+     "expected": "18.46\n"
+    },
+    {
+     "name": "terminal_velocity(70.0, 1.225, 1.0, 0.5) ≈ 47.35 m/s (skydiver)",
+     "code": "{{FUNC}}\nprint(round(terminal_velocity(70.0, 1.225, 1.0, 0.5), 2))",
+     "expected": "47.35\n"
+    }
+   ]
+  },
+  {
+   "id": "viscosity",
+   "title": "Viscosity and Shear Stress",
+   "chapterId": "viscous",
+   "content": "# Viscosity and Shear Stress\n\n**Viscosity** is a fluid's resistance to shear deformation — its internal \"stickiness\". Honey is highly viscous; water is only mildly so; air has very low viscosity.\n\n## Newton's Law of Viscosity\n\nFor a **Newtonian fluid**, shear stress $\\tau$ is proportional to the velocity gradient perpendicular to the flow:\n\n$$\\tau = \\mu \\frac{du}{dy}$$\n\nwhere:\n- $\\tau$ — shear stress (Pa)\n- $\\mu$ — **dynamic viscosity** (Pa·s), also written mPa·s or cP\n- $du/dy$ — velocity gradient (s⁻¹); how fast velocity changes across the fluid layer\n\nThe shear **force** on an area $A$ is simply:\n\n$$F = \\tau A = \\mu \\frac{du}{dy} A$$\n\n## Kinematic Viscosity\n\n**Kinematic viscosity** $\\nu$ normalises dynamic viscosity by density:\n\n$$\\nu = \\frac{\\mu}{\\rho}$$\n\nUnits: m²/s (also written as cSt, where 1 cSt = 10⁻⁶ m²/s). It appears naturally in the Reynolds number $Re = vL/\\nu$.\n\n## Temperature Dependence\n\n| Fluid | $T$ (°C) | $\\mu$ (Pa·s) |\n|-------|----------|--------------|\n| Water | 20 | $1.002 \\times 10^{-3}$ |\n| Water | 80 | $3.54 \\times 10^{-4}$ |\n| Air | 20 | $1.81 \\times 10^{-5}$ |\n\n**Liquids** become less viscous as temperature rises (thermal agitation breaks intermolecular bonds). **Gases** become more viscous as temperature rises (more molecular collisions transfer momentum).\n\n## Your Task\n\nImplement:\n\n- `shear_stress(mu, du_dy)` — returns shear stress $\\tau = \\mu \\cdot (du/dy)$ in Pa\n- `kinematic_viscosity(mu, rho)` — returns $\\nu = \\mu / \\rho$ in m²/s\n- `shear_force(mu, du_dy, A)` — returns shear force $F = \\mu \\cdot (du/dy) \\cdot A$ in N\n",
+   "starterCode": "def shear_stress(mu, du_dy):\n    # tau = mu * du_dy\n    pass\n\ndef kinematic_viscosity(mu, rho):\n    # nu = mu / rho\n    pass\n\ndef shear_force(mu, du_dy, A):\n    # F = mu * du_dy * A\n    pass\n",
+   "solution": "def shear_stress(mu, du_dy):\n    return mu * du_dy\n\ndef kinematic_viscosity(mu, rho):\n    return mu / rho\n\ndef shear_force(mu, du_dy, A):\n    return mu * du_dy * A\n",
+   "tests": [
+    {
+     "name": "shear_stress(1.002e-3, 100.0) = 0.1002 Pa (water, steep gradient)",
+     "code": "{{FUNC}}\nprint(round(shear_stress(1.002e-3, 100.0), 4))",
+     "expected": "0.1002\n"
+    },
+    {
+     "name": "kinematic_viscosity(1.002e-3, 1000.0) = 1.002e-06 m²/s (water at 20°C)",
+     "code": "{{FUNC}}\nprint(round(kinematic_viscosity(1.002e-3, 1000.0), 9))",
+     "expected": "1.002e-06\n"
+    },
+    {
+     "name": "shear_stress(1.81e-5, 500.0) = 0.00905 Pa (air, high gradient)",
+     "code": "{{FUNC}}\nprint(round(shear_stress(1.81e-5, 500.0), 5))",
+     "expected": "0.00905\n"
+    },
+    {
+     "name": "shear_force(1.002e-3, 100.0, 0.5) = 0.0501 N",
+     "code": "{{FUNC}}\nprint(round(shear_force(1.002e-3, 100.0, 0.5), 4))",
+     "expected": "0.0501\n"
+    }
+   ]
+  },
+  {
+   "id": "poiseuille-flow",
+   "title": "Hagen-Poiseuille Flow",
+   "chapterId": "viscous",
+   "content": "# Hagen-Poiseuille Flow\n\n**Hagen-Poiseuille flow** describes steady, fully-developed laminar flow of a viscous fluid through a straight circular pipe driven by a pressure difference.\n\n## Volumetric Flow Rate\n\nThe flow rate $Q$ (m³/s) is:\n\n$$Q = \\frac{\\pi r^4 \\Delta P}{8 \\mu L}$$\n\nwhere:\n- $r$ — pipe radius (m)\n- $\\Delta P$ — pressure difference $P_1 - P_2$ (Pa)\n- $\\mu$ — dynamic viscosity (Pa·s)\n- $L$ — pipe length (m)\n\nNotice the strong $r^4$ dependence — halving the radius reduces flow by a factor of 16.\n\n## Mean and Maximum Velocity\n\nThe **mean (average) velocity** across the cross-section:\n\n$$\\bar{v} = \\frac{Q}{\\pi r^2} = \\frac{r^2 \\Delta P}{8 \\mu L}$$\n\nThe velocity profile is parabolic, with the **maximum velocity at the centreline** being exactly twice the mean:\n\n$$v_{\\max} = 2\\bar{v} = \\frac{r^2 \\Delta P}{4 \\mu L}$$\n\n## Validity\n\nThis law applies only to **laminar flow**, which requires $Re < 2300$. For turbulent flow a different (empirical) approach is needed.\n\n## Your Task\n\nImplement:\n\n- `poiseuille_flow(r, delta_P, mu, L)` — volumetric flow rate $Q$ (m³/s)\n- `mean_velocity(r, delta_P, mu, L)` — mean velocity $\\bar{v}$ (m/s)\n- `max_velocity(r, delta_P, mu, L)` — centreline velocity $v_{\\max}$ (m/s)\n",
+   "starterCode": "import math\n\ndef poiseuille_flow(r, delta_P, mu, L):\n    # Q = pi * r^4 * delta_P / (8 * mu * L)\n    pass\n\ndef mean_velocity(r, delta_P, mu, L):\n    # v_mean = r^2 * delta_P / (8 * mu * L)\n    pass\n\ndef max_velocity(r, delta_P, mu, L):\n    # v_max = r^2 * delta_P / (4 * mu * L)\n    pass\n",
+   "solution": "import math\n\ndef poiseuille_flow(r, delta_P, mu, L):\n    return math.pi * r**4 * delta_P / (8 * mu * L)\n\ndef mean_velocity(r, delta_P, mu, L):\n    return r**2 * delta_P / (8 * mu * L)\n\ndef max_velocity(r, delta_P, mu, L):\n    return r**2 * delta_P / (4 * mu * L)\n",
+   "tests": [
+    {
+     "name": "poiseuille_flow(0.01, 1000.0, 1.002e-3, 1.0) ≈ 0.003919 m³/s (water in 1 cm pipe)",
+     "code": "{{FUNC}}\nprint(round(poiseuille_flow(0.01, 1000.0, 1.002e-3, 1.0), 6))",
+     "expected": "0.003919\n"
+    },
+    {
+     "name": "mean_velocity(0.01, 1000.0, 1.002e-3, 1.0) ≈ 12.475 m/s",
+     "code": "{{FUNC}}\nprint(round(mean_velocity(0.01, 1000.0, 1.002e-3, 1.0), 4))",
+     "expected": "12.475\n"
+    },
+    {
+     "name": "max_velocity(0.01, 1000.0, 1.002e-3, 1.0) ≈ 24.9501 m/s (twice mean)",
+     "code": "{{FUNC}}\nprint(round(max_velocity(0.01, 1000.0, 1.002e-3, 1.0), 4))",
+     "expected": "24.9501\n"
+    },
+    {
+     "name": "poiseuille_flow(0.1, 100.0, 1.0, 1.0) ≈ 0.003927 m³/s (unit viscosity)",
+     "code": "{{FUNC}}\nprint(round(poiseuille_flow(0.1, 100.0, 1.0, 1.0), 6))",
+     "expected": "0.003927\n"
+    }
+   ]
+  },
+  {
+   "id": "pipe-losses",
+   "title": "Pipe Friction Losses",
+   "chapterId": "viscous",
+   "content": "# Pipe Friction Losses\n\nReal pipe flow loses energy to viscous friction. The **Darcy-Weisbach equation** quantifies this as a **head loss** $h_f$ (metres of fluid):\n\n$$h_f = f \\frac{L}{D} \\frac{v^2}{2g}$$\n\nwhere:\n- $f$ — Darcy friction factor (dimensionless)\n- $L$ — pipe length (m)\n- $D$ — pipe diameter (m)\n- $v$ — mean flow velocity (m/s)\n- $g = 9.81$ m/s²\n\nHead loss is the height a fluid column would need to fall to supply the same energy. It is proportional to $v^2$, so turbulent flow is expensive.\n\n## Friction Factor for Laminar Flow\n\nFor laminar flow ($Re < 2300$) the friction factor has an exact analytical value:\n\n$$f = \\frac{64}{Re}$$\n\nFor turbulent flow, empirical correlations such as the **Moody chart** or the **Colebrook equation** are used instead.\n\n## Pressure Drop\n\nHead loss converts to a **pressure drop** via:\n\n$$\\Delta P = \\rho g h_f$$\n\nThis is the pressure the pump must provide to maintain the flow.\n\n## Your Task\n\nImplement:\n\n- `head_loss(f, L, D, v)` — returns $h_f$ (m). Use $g = 9.81$ m/s² inside the function.\n- `friction_factor_laminar(Re)` — returns Darcy $f = 64/Re$ for laminar flow\n- `pressure_drop(rho, h_f)` — returns $\\Delta P$ (Pa). Use $g = 9.81$ m/s² inside the function.\n",
+   "starterCode": "def head_loss(f, L, D, v):\n    # g = 9.81 m/s²\n    # h_f = f * (L/D) * v^2 / (2*g)\n    pass\n\ndef friction_factor_laminar(Re):\n    # f = 64 / Re\n    pass\n\ndef pressure_drop(rho, h_f):\n    # g = 9.81 m/s²\n    # delta_P = rho * g * h_f\n    pass\n",
+   "solution": "def head_loss(f, L, D, v):\n    g = 9.81\n    return f * (L / D) * (v**2 / (2 * g))\n\ndef friction_factor_laminar(Re):\n    return 64.0 / Re\n\ndef pressure_drop(rho, h_f):\n    g = 9.81\n    return rho * g * h_f\n",
+   "tests": [
+    {
+     "name": "head_loss(0.02, 100.0, 0.1, 3.0) = 9.1743 m (100 m pipe, 3 m/s flow)",
+     "code": "{{FUNC}}\nprint(round(head_loss(0.02, 100.0, 0.1, 3.0), 4))",
+     "expected": "9.1743\n"
+    },
+    {
+     "name": "friction_factor_laminar(1600) = 0.04 (laminar water flow)",
+     "code": "{{FUNC}}\nprint(friction_factor_laminar(1600))",
+     "expected": "0.04\n"
+    },
+    {
+     "name": "friction_factor_laminar(2000) = 0.032",
+     "code": "{{FUNC}}\nprint(friction_factor_laminar(2000))",
+     "expected": "0.032\n"
+    },
+    {
+     "name": "pressure_drop(1000.0, 5.0) = 49050.0 Pa (water, 5 m head loss)",
+     "code": "{{FUNC}}\nprint(round(pressure_drop(1000.0, 5.0), 2))",
+     "expected": "49050.0\n"
+    }
+   ]
+  },
+  {
+   "id": "stokes-law",
+   "title": "Stokes' Law and Sedimentation",
+   "chapterId": "viscous",
+   "content": "# Stokes' Law and Sedimentation\n\nWhen a small sphere moves slowly through a viscous fluid ($Re \\ll 1$), the drag is dominated by viscous forces rather than inertia. **Stokes' law** gives an exact analytical result:\n\n$$F_D = 6\\pi\\mu r v$$\n\nwhere:\n- $\\mu$ — dynamic viscosity of the fluid (Pa·s)\n- $r$ — radius of the sphere (m)\n- $v$ — velocity of the sphere relative to the fluid (m/s)\n\nThis is linear in velocity — very different from the quadratic drag seen at high Reynolds numbers.\n\n## Terminal Velocity (Sedimentation)\n\nA particle settling through a fluid under gravity reaches a constant **terminal velocity** when the net downward force (weight minus buoyancy) balances the Stokes drag:\n\n$$6\\pi\\mu r v_t = \\frac{4}{3}\\pi r^3(\\rho_p - \\rho_f)g$$\n\nSolving for $v_t$:\n\n$$v_t = \\frac{2r^2(\\rho_p - \\rho_f)g}{9\\mu}$$\n\nwhere $\\rho_p$ is the particle density and $\\rho_f$ is the fluid density.\n\n## Applications\n\n- **Viscometry**: measuring $\\mu$ by timing a sphere's fall\n- **Sedimentation**: designing centrifuges and settling tanks\n- **Aerosol science**: predicting how dust or droplets settle in air\n\n## Your Task\n\nImplement:\n\n- `stokes_drag(mu, r, v)` — Stokes drag force $F_D$ (N)\n- `stokes_terminal_velocity(r, rho_particle, rho_fluid, mu)` — terminal velocity $v_t$ (m/s). Use $g = 9.81$ m/s² inside the function.\n",
+   "starterCode": "import math\n\ndef stokes_drag(mu, r, v):\n    # F_D = 6 * pi * mu * r * v\n    pass\n\ndef stokes_terminal_velocity(r, rho_particle, rho_fluid, mu):\n    # g = 9.81 m/s²\n    # v_t = 2 * r^2 * (rho_particle - rho_fluid) * g / (9 * mu)\n    pass\n",
+   "solution": "import math\n\ndef stokes_drag(mu, r, v):\n    return 6 * math.pi * mu * r * v\n\ndef stokes_terminal_velocity(r, rho_particle, rho_fluid, mu):\n    g = 9.81\n    return 2 * r**2 * (rho_particle - rho_fluid) * g / (9 * mu)\n",
+   "tests": [
+    {
+     "name": "stokes_drag(1.0, 1.0, 1.0) = 6π ≈ 18.8496 N (unit sphere, unit fluid)",
+     "code": "{{FUNC}}\nprint(round(stokes_drag(1.0, 1.0, 1.0), 4))",
+     "expected": "18.8496\n"
+    },
+    {
+     "name": "stokes_drag(0.1, 0.1, 1.0) ≈ 0.1885 N (smaller sphere and viscosity)",
+     "code": "{{FUNC}}\nprint(round(stokes_drag(0.1, 0.1, 1.0), 4))",
+     "expected": "0.1885\n"
+    },
+    {
+     "name": "stokes_terminal_velocity(0.001, 2500.0, 1000.0, 1.002e-3) ≈ 3.2635 m/s (sand in water)",
+     "code": "{{FUNC}}\nprint(round(stokes_terminal_velocity(0.001, 2500.0, 1000.0, 1.002e-3), 4))",
+     "expected": "3.2635\n"
+    },
+    {
+     "name": "stokes_terminal_velocity(0.0005, 7874.0, 1000.0, 1.002e-3) ≈ 3.7389 m/s (iron particle)",
+     "code": "{{FUNC}}\nprint(round(stokes_terminal_velocity(0.0005, 7874.0, 1000.0, 1.002e-3), 4))",
+     "expected": "3.7389\n"
+    }
+   ]
+  },
+  {
+   "id": "surface-tension",
+   "title": "Surface Tension and Capillarity",
+   "chapterId": "viscous",
+   "content": "# Surface Tension and Capillarity\n\n**Surface tension** $\\gamma$ (N/m) arises because molecules at a fluid surface have fewer neighbours than those in the bulk, creating a net inward force. The surface behaves like an elastic membrane that resists stretching.\n\n| Fluid | $T$ (°C) | $\\gamma$ (N/m) |\n|-------|----------|----------------|\n| Water | 20 | 0.0728 |\n| Water | 80 | 0.0627 |\n| Mercury | 20 | 0.487 |\n| Ethanol | 20 | 0.0223 |\n\n## Capillary Rise\n\nA liquid in a narrow tube rises (or falls) due to the balance between surface tension and gravity. The equilibrium height is:\n\n$$h = \\frac{2\\gamma\\cos\\theta}{\\rho g r}$$\n\nwhere:\n- $\\gamma$ — surface tension (N/m)\n- $\\theta$ — contact angle between the liquid and the tube wall\n- $\\rho$ — liquid density (kg/m³)\n- $g = 9.81$ m/s²\n- $r$ — tube radius (m)\n\nWater on glass has $\\theta \\approx 0°$ ($\\cos\\theta = 1$), so it rises. Mercury on glass has $\\theta \\approx 140°$ ($\\cos\\theta < 0$), so it is depressed.\n\n## Pressure Inside Curved Surfaces\n\nSurface tension creates a **pressure jump** across a curved interface (Young-Laplace equation). For a **spherical bubble** in a liquid (two surfaces):\n\n$$\\Delta P = \\frac{4\\gamma}{r}$$\n\nFor a **spherical drop** in air (one surface):\n\n$$\\Delta P = \\frac{2\\gamma}{r}$$\n\n## Your Task\n\nImplement:\n\n- `capillary_rise(gamma, theta_deg, rho, r)` — capillary rise height $h$ (m). Accept $\\theta$ in degrees. Use $g = 9.81$ m/s² inside the function.\n- `bubble_pressure(gamma, r)` — excess pressure inside a bubble $\\Delta P$ (Pa)\n- `drop_pressure(gamma, r)` — excess pressure inside a drop $\\Delta P$ (Pa)\n",
+   "starterCode": "import math\n\ndef capillary_rise(gamma, theta_deg, rho, r):\n    # g = 9.81 m/s²\n    # h = 2 * gamma * cos(theta) / (rho * g * r)\n    pass\n\ndef bubble_pressure(gamma, r):\n    # delta_P = 4 * gamma / r\n    pass\n\ndef drop_pressure(gamma, r):\n    # delta_P = 2 * gamma / r\n    pass\n",
+   "solution": "import math\n\ndef capillary_rise(gamma, theta_deg, rho, r):\n    g = 9.81\n    theta = math.radians(theta_deg)\n    return 2 * gamma * math.cos(theta) / (rho * g * r)\n\ndef bubble_pressure(gamma, r):\n    return 4 * gamma / r\n\ndef drop_pressure(gamma, r):\n    return 2 * gamma / r\n",
+   "tests": [
+    {
+     "name": "capillary_rise(0.0728, 0, 1000.0, 0.001) ≈ 0.014842 m (water in 1 mm glass tube)",
+     "code": "{{FUNC}}\nprint(round(capillary_rise(0.0728, 0, 1000.0, 0.001), 6))",
+     "expected": "0.014842\n"
+    },
+    {
+     "name": "bubble_pressure(0.0728, 0.001) = 291.2 Pa (1 mm radius soap bubble)",
+     "code": "{{FUNC}}\nprint(bubble_pressure(0.0728, 0.001))",
+     "expected": "291.2\n"
+    },
+    {
+     "name": "drop_pressure(0.0728, 0.001) = 145.6 Pa (1 mm radius water drop)",
+     "code": "{{FUNC}}\nprint(drop_pressure(0.0728, 0.001))",
+     "expected": "145.6\n"
+    },
+    {
+     "name": "capillary_rise(0.0728, 60, 1000.0, 0.001) ≈ 0.007421 m (60° contact angle)",
+     "code": "{{FUNC}}\nprint(round(capillary_rise(0.0728, 60, 1000.0, 0.001), 6))",
+     "expected": "0.007421\n"
+    }
+   ]
+  },
+  {
+   "id": "flow-measurement",
+   "title": "Flow Measurement Devices",
+   "chapterId": "dynamics",
+   "content": "# Flow Measurement Devices\n\nBernoulli's equation is the basis for many practical flow measurement instruments. By measuring the pressure difference between two points, the velocity or flow rate can be inferred.\n\n## Venturi Meter\n\nA **Venturi meter** is a converging-diverging tube inserted in a pipe. Flow accelerates at the narrowest section (the throat), dropping the pressure. Applying Bernoulli and continuity between the inlet ($A_1$) and throat ($A_2$):\n\n$$Q = A_2\\sqrt{\\frac{2\\Delta P}{\\rho\\left(1 - \\left(\\dfrac{A_2}{A_1}\\right)^2\\right)}}$$\n\nwhere $\\Delta P = P_1 - P_2$ is the measured pressure difference.\n\nThe throat-to-inlet area ratio $A_2/A_1$ is typically 0.25–0.75. Smaller ratios give a larger $\\Delta P$ signal but higher permanent pressure loss.\n\nIn practice a **discharge coefficient** $C_d \\approx 0.98$ accounts for viscous losses, but we omit it here for clarity.\n\n## Pitot Tube\n\nA **Pitot tube** points directly into the flow. It measures the **stagnation pressure** $P_0$ at its tip (where the fluid is brought to rest) against the **static pressure** $P_s$ from a side port. Bernoulli gives:\n\n$$v = \\sqrt{\\frac{2(P_0 - P_s)}{\\rho}}$$\n\nPitot tubes are used on aircraft to measure airspeed. The pressure difference for a 100 m/s aircraft in air ($\\rho = 1.225$ kg/m³) is about 6 kPa.\n\n## Your Task\n\nImplement:\n\n- `venturi_flow(A1, A2, delta_P, rho)` — volumetric flow rate $Q$ (m³/s)\n- `pitot_velocity(P_stagnation, P_static, rho)` — flow velocity $v$ (m/s)\n",
+   "starterCode": "import math\n\ndef venturi_flow(A1, A2, delta_P, rho):\n    # Q = A2 * sqrt(2 * delta_P / (rho * (1 - (A2/A1)^2)))\n    pass\n\ndef pitot_velocity(P_stagnation, P_static, rho):\n    # v = sqrt(2 * (P_stagnation - P_static) / rho)\n    pass\n",
+   "solution": "import math\n\ndef venturi_flow(A1, A2, delta_P, rho):\n    return A2 * math.sqrt(2 * delta_P / (rho * (1 - (A2/A1)**2)))\n\ndef pitot_velocity(P_stagnation, P_static, rho):\n    return math.sqrt(2 * (P_stagnation - P_static) / rho)\n",
+   "tests": [
+    {
+     "name": "pitot_velocity(101825.0, 101325.0, 1.225) ≈ 28.5714 m/s (aircraft airspeed)",
+     "code": "{{FUNC}}\nprint(round(pitot_velocity(101825.0, 101325.0, 1.225), 4))",
+     "expected": "28.5714\n"
+    },
+    {
+     "name": "pitot_velocity(102325.0, 101325.0, 1.000) ≈ 44.7214 m/s (1000 Pa difference)",
+     "code": "{{FUNC}}\nprint(round(pitot_velocity(102325.0, 101325.0, 1.000), 4))",
+     "expected": "44.7214\n"
+    },
+    {
+     "name": "venturi_flow(0.01, 0.005, 10000.0, 1000.0) ≈ 0.02582 m³/s",
+     "code": "{{FUNC}}\nprint(round(venturi_flow(0.01, 0.005, 10000.0, 1000.0), 6))",
+     "expected": "0.02582\n"
+    },
+    {
+     "name": "venturi_flow(0.05, 0.02, 50000.0, 1000.0) ≈ 0.2182 m³/s",
+     "code": "{{FUNC}}\nprint(round(venturi_flow(0.05, 0.02, 50000.0, 1000.0), 4))",
+     "expected": "0.2182\n"
+    }
+   ]
+  },
+  {
+   "id": "mach-number",
+   "title": "Mach Number and Compressible Flow",
+   "chapterId": "dynamics",
+   "content": "# Mach Number and Compressible Flow\n\nAt high speeds, compressibility effects become important. The **Mach number** characterises how fast a flow moves relative to the local speed of sound.\n\n## Speed of Sound\n\nIn an ideal gas, the speed of sound depends only on temperature:\n\n$$c = \\sqrt{\\gamma R T}$$\n\nwhere:\n- $\\gamma = 1.4$ — ratio of specific heats for air (diatomic ideal gas)\n- $R = 287\\,\\text{J/(kg·K)}$ — specific gas constant for air\n- $T$ — absolute temperature in kelvin (K)\n\nAt 20 °C (293.15 K), $c \\approx 343$ m/s. Sound travels faster in warmer air because higher temperature means faster molecular motion.\n\n## Mach Number\n\nThe **Mach number** $M$ is the ratio of flow speed $v$ to the local speed of sound $c$:\n\n$$M = \\frac{v}{c}$$\n\n| Regime | Mach Range |\n|--------|-----------|\n| Subsonic | $M < 1$ |\n| Transonic | $M \\approx 1$ |\n| Supersonic | $M > 1$ |\n| Hypersonic | $M > 5$ |\n\n## Mach Cone\n\nWhen an object moves at supersonic speed ($M > 1$), it outruns the pressure waves it creates. These waves pile up into a **Mach cone** (shock wave). The half-angle $\\alpha$ of the cone satisfies:\n\n$$\\sin \\alpha = \\frac{1}{M} \\quad (M > 1)$$\n\n$$\\alpha = \\arcsin\\!\\left(\\frac{1}{M}\\right)$$\n\nAt $M = 2$, $\\alpha = 30°$. Higher Mach numbers produce narrower cones.\n\n## Your Task\n\nImplement:\n\n- `speed_of_sound(T)` — speed of sound in m/s for air at temperature $T$ (K). Use $\\gamma = 1.4$, $R = 287$ J/(kg·K).\n- `mach_number(v, T)` — Mach number for flow speed $v$ (m/s) at temperature $T$ (K).\n- `mach_angle_deg(M)` — Mach cone half-angle in degrees for $M > 1$; return `None` if $M \\leq 1$.\n",
+   "starterCode": "import math\n\ndef speed_of_sound(T):\n    # gamma = 1.4, R = 287 J/(kg·K)\n    # c = sqrt(gamma * R * T)\n    pass\n\ndef mach_number(v, T):\n    # M = v / speed_of_sound(T)\n    pass\n\ndef mach_angle_deg(M):\n    # sin(alpha) = 1/M for M > 1; return None if M <= 1\n    pass\n",
+   "solution": "import math\n\ndef speed_of_sound(T):\n    gamma = 1.4\n    R = 287.0\n    return math.sqrt(gamma * R * T)\n\ndef mach_number(v, T):\n    return v / speed_of_sound(T)\n\ndef mach_angle_deg(M):\n    if M <= 1:\n        return None\n    return math.degrees(math.asin(1.0 / M))\n",
+   "tests": [
+    {
+     "name": "speed_of_sound(293.15) ≈ 343.2021 m/s (20 °C)",
+     "code": "{{FUNC}}\nprint(round(speed_of_sound(293.15), 4))",
+     "expected": "343.2021\n"
+    },
+    {
+     "name": "speed_of_sound(273.15) ≈ 331.2879 m/s (0 °C)",
+     "code": "{{FUNC}}\nprint(round(speed_of_sound(273.15), 4))",
+     "expected": "331.2879\n"
+    },
+    {
+     "name": "mach_number(686.0, 293.15) ≈ 1.9988 (roughly Mach 2 at 20 °C)",
+     "code": "{{FUNC}}\nprint(round(mach_number(686.0, 293.15), 4))",
+     "expected": "1.9988\n"
+    },
+    {
+     "name": "mach_number(100.0, 300.0) ≈ 0.288 (subsonic)",
+     "code": "{{FUNC}}\nprint(round(mach_number(100.0, 300.0), 4))",
+     "expected": "0.288\n"
+    },
+    {
+     "name": "mach_angle_deg(2.0) = 30.0° (Mach 2 cone half-angle)",
+     "code": "{{FUNC}}\nprint(round(mach_angle_deg(2.0), 4))",
+     "expected": "30.0\n"
+    },
+    {
+     "name": "mach_angle_deg(1.5) ≈ 41.8103°",
+     "code": "{{FUNC}}\nprint(round(mach_angle_deg(1.5), 4))",
+     "expected": "41.8103\n"
+    },
+    {
+     "name": "mach_angle_deg(3.0) ≈ 19.4712°",
+     "code": "{{FUNC}}\nprint(round(mach_angle_deg(3.0), 4))",
+     "expected": "19.4712\n"
+    },
+    {
+     "name": "mach_angle_deg(0.8) returns None (subsonic — no Mach cone)",
+     "code": "{{FUNC}}\nprint(mach_angle_deg(0.8))",
+     "expected": "None\n"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,416 @@
+{
+ "id": "javascript",
+ "title": "JavaScript",
+ "description": "JavaScriptLearn JavaScript from scratch. Master variables, functions, closures, arrays, and objects — the foundation of the web's most popular language.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\"><rect width=\"32\" height=\"32\" rx=\"3\" fill=\"#F7DF1E\"></rect><path d=\"M8 22.5c.5 1 1.3 1.5 2.5 1.5 1.2 0 2-.6 2-1.8V15h2.5v7.4c0 2.7-1.6 4-3.9 4-2.1 0-3.3-1.1-3.9-2.5zM17.5 22c.6 1 1.6 1.7 3 1.7 1.3 0 2.2-.6 2.2-1.6 0-1-.8-1.4-2.2-2l-.7-.3c-2.2-.9-3.6-2-3.6-4.4 0-2.2 1.7-3.9 4.4-3.9 1.9 0 3.2.7 4.2 2.4l-2.2 1.4c-.5-.9-1-1.2-1.9-1.2-.9 0-1.5.5-1.5 1.2 0 .8.5 1.2 1.8 1.7l.7.3c2.5 1.1 3.9 2.2 3.9 4.6 0 2.7-2 4.1-4.8 4.1-2.7 0-4.5-1.3-5.3-3z\" fill=\"#000\"></path></svg>",
+ "language": "javascript",
+ "runtimeLabel": "JavaScript",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "basics",
+   "title": "Basics"
+  },
+  {
+   "id": "control-flow",
+   "title": "Control Flow"
+  },
+  {
+   "id": "functions",
+   "title": "Functions"
+  },
+  {
+   "id": "arrays",
+   "title": "Arrays"
+  },
+  {
+   "id": "objects",
+   "title": "Objects"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why JavaScript?\n\nJavaScript is the language of the web. It runs in every browser, powers millions of websites and apps, and is consistently one of the most popular programming languages in the world.\n\n- **Everywhere** -- Every browser runs JavaScript natively. No install, no compile step, no runtime to set up. Open the console and start coding.\n- **Full-stack** -- With Node.js, JavaScript runs on servers too. One language for frontend, backend, scripting, and tooling.\n- **Huge ecosystem** -- npm hosts over 2 million packages. Whatever you need to build, there is probably a library for it.\n- **Fast enough** -- Modern JavaScript engines (V8, SpiderMonkey) use JIT compilation. JavaScript is fast enough for games, real-time apps, and data processing.\n- **Expressive** -- First-class functions, closures, destructuring, and the rest of the modern ES6+ syntax make JavaScript surprisingly elegant.\n\n## The Story\n\nJavaScript was created by Brendan Eich in just 10 days in May 1995 while working at Netscape. Originally called Mocha, then LiveScript, it was renamed JavaScript as a marketing move to capitalize on Java's popularity — despite having almost nothing to do with Java.\n\nThe language was standardized in 1997 as ECMAScript (ES1). For years, browser incompatibilities made JavaScript painful to write. The release of ES6 (ES2015) transformed the language: `let`, `const`, arrow functions, classes, modules, Promises, and much more arrived all at once.\n\nToday, JavaScript evolves yearly, with new features added through TC39, the standards committee. Engines like Google's V8 (used in Chrome and Node.js) make it one of the fastest dynamic languages in existence.\n\n## Who Uses JavaScript\n\nPractically everyone in web development:\n\n- **React, Vue, Angular** -- the dominant frontend frameworks are all JavaScript.\n- **Node.js** -- JavaScript on the server, powering Netflix, LinkedIn, and Uber.\n- **Electron** -- VS Code, Slack, and Figma are built with JavaScript.\n- **React Native** -- mobile apps from a single JavaScript codebase.\n\n## What You Will Learn\n\nThis course contains **15 lessons** organized into **5 chapters**:\n\n1. **Basics** -- `console.log`, variables with `let` and `const`, and string operations.\n2. **Control Flow** -- Conditionals with `if`/`else`, `for` loops, and `while` loops.\n3. **Functions** -- Declaring functions, arrow functions, and closures.\n4. **Arrays** -- Creating and modifying arrays, then `map`, `filter`, and `reduce`.\n5. **Objects** -- Key-value pairs, property access, and destructuring.\n\nEach lesson explains a concept, shows examples, and gives you an exercise to write and run in your browser.\n\nLet's get started.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## Congratulations\n\nYou have completed all 15 lessons. You now know JavaScript's core language: variables, types, control flow, functions, closures, arrays, higher-order functions, objects, and destructuring.\n\nThat is a real foundation. You can read and write JavaScript, understand most code you encounter, and start building your own projects.\n\n## What to Explore Next\n\nHere are the natural next steps:\n\n- **The DOM** -- `document.querySelector`, event listeners, and updating the page dynamically. This is how JavaScript makes web pages interactive.\n- **Fetch API** -- Make HTTP requests with `fetch()` to load data from APIs. Return JSON and display it on a page.\n- **Promises and async/await** -- Handle asynchronous operations cleanly. Essential for working with APIs and databases.\n- **ES6+ Features** -- Spread (`...`), rest parameters, optional chaining (`?.`), nullish coalescing (`??`), and template literals.\n- **Modules** -- `import` and `export` to organize code across files.\n- **TypeScript** -- Add static types to JavaScript for better tooling and fewer bugs at scale.\n\n## Build Something\n\nThe best way to learn is to build. Some project ideas:\n\n- **A todo app** -- add, complete, and delete tasks. Store them in localStorage.\n- **A weather app** -- fetch data from a public weather API and display it.\n- **A quiz game** -- questions and answers, score tracking, and a timer.\n- **A markdown previewer** -- type markdown on the left, see HTML on the right.\n\n## References\n\n- [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/JavaScript) -- the definitive JavaScript reference. Every built-in function, every API, with examples.\n- [javascript.info](https://javascript.info/) -- the best free JavaScript tutorial. Comprehensive, modern, well-explained.\n- [Eloquent JavaScript](https://eloquentjavascript.net/) by Marijn Haverbeke -- a free book that goes deep into the language.\n- [You Don't Know JS](https://github.com/getify/You-Dont-Know-JS) by Kyle Simpson -- six books explaining JavaScript's quirks and internals in depth.\n- [The Modern JavaScript Tutorial](https://javascript.info/) -- practical, modern, and thorough.\n"
+ },
+ "lessons": [
+  {
+   "id": "hello-world",
+   "title": "Hello, World!",
+   "chapterId": "basics",
+   "content": "## Your First JavaScript Program\n\nJavaScript's built-in function for printing output is `console.log()`:\n\n```js\nconsole.log(\"Hello, World!\");\n```\n\nThis prints the string to the console, followed by a newline. You can log any value — strings, numbers, booleans:\n\n```js\nconsole.log(\"hello\");   // hello\nconsole.log(42);        // 42\nconsole.log(true);      // true\n```\n\n### Comments\n\nSingle-line comments start with `//`. Everything after `//` on the same line is ignored:\n\n```js\n// This is a comment\nconsole.log(\"code\");  // This is also a comment\n```\n\nMulti-line comments use `/* ... */`:\n\n```js\n/* This spans\n   multiple lines */\nconsole.log(\"done\");\n```\n\n### Your Task\n\nPrint exactly `Hello, World!` using `console.log`.",
+   "starterCode": "// Print \"Hello, World!\"\n",
+   "solution": "console.log(\"Hello, World!\");\n",
+   "tests": [
+    {
+     "name": "prints Hello, World!",
+     "expected": "Hello, World!\n"
+    }
+   ]
+  },
+  {
+   "id": "variables",
+   "title": "Variables",
+   "chapterId": "basics",
+   "content": "## Variables\n\nJavaScript has two modern ways to declare variables: `let` and `const`.\n\n### let\n\n`let` declares a variable you can reassign:\n\n```js\nlet score = 0;\nscore = 10;    // OK — reassigning\nscore = score + 5;  // OK\nconsole.log(score);  // 15\n```\n\n### const\n\n`const` declares a constant that cannot be reassigned:\n\n```js\nconst pi = 3.14159;\nconst name = \"Alice\";\n// pi = 3;  // Error: Assignment to constant variable\n```\n\nUse `const` by default. Use `let` only when you need to reassign.\n\n### Types\n\nVariables in JavaScript can hold any type:\n\n```js\nlet count = 42;          // number\nlet price = 9.99;        // number (no separate int/float)\nlet message = \"hello\";   // string\nlet active = true;       // boolean\nlet empty = null;        // null — intentional absence of value\nlet missing;             // undefined — no value assigned yet\n```\n\n### Your Task\n\nDeclare three variables: `city` (string `\"Paris\"`), `population` (number `2161000`), and `capital` (boolean `true`). Print each one.",
+   "starterCode": "// Declare and print city, population, capital\n",
+   "solution": "const city = \"Paris\";\nconst population = 2161000;\nconst capital = true;\n\nconsole.log(city);\nconsole.log(population);\nconsole.log(capital);\n",
+   "tests": [
+    {
+     "name": "prints city, population, capital",
+     "expected": "Paris\n2161000\ntrue\n"
+    }
+   ]
+  },
+  {
+   "id": "strings",
+   "title": "Strings",
+   "chapterId": "basics",
+   "content": "## Strings\n\nStrings hold text. You can write them with double quotes, single quotes, or backticks:\n\n```js\nlet a = \"hello\";\nlet b = 'world';\nlet c = `hello world`;  // template literal\n```\n\n### Concatenation\n\nUse `+` to join strings together:\n\n```js\nlet first = \"Hello\";\nlet second = \"World\";\nconsole.log(first + \", \" + second + \"!\");  // Hello, World!\n```\n\n### Template Literals\n\nBacktick strings let you embed expressions with `${...}`:\n\n```js\nlet name = \"Alice\";\nlet age = 30;\nconsole.log(`${name} is ${age} years old`);  // Alice is 30 years old\n```\n\n### Useful Methods\n\n```js\nlet s = \"Hello, World!\";\nconsole.log(s.length);           // 13\nconsole.log(s.toUpperCase());    // HELLO, WORLD!\nconsole.log(s.toLowerCase());    // hello, world!\nconsole.log(s.includes(\"World\")); // true\nconsole.log(s.slice(7, 12));      // World\n```\n\n### Your Task\n\nDeclare a `greeting` variable with value `\"Hello, JavaScript!\"`. Print the greeting, its length, and its uppercase version.",
+   "starterCode": "// Declare greeting and print it, its length, and its uppercase\n",
+   "solution": "const greeting = \"Hello, JavaScript!\";\nconsole.log(greeting);\nconsole.log(greeting.length);\nconsole.log(greeting.toUpperCase());\n",
+   "tests": [
+    {
+     "name": "prints greeting, length, uppercase",
+     "expected": "Hello, JavaScript!\n18\nHELLO, JAVASCRIPT!\n"
+    }
+   ]
+  },
+  {
+   "id": "conditionals",
+   "title": "Conditionals",
+   "chapterId": "control-flow",
+   "content": "## Conditionals\n\n`if`/`else` lets your program take different paths based on a condition:\n\n```js\nif (temperature > 30) {\n    console.log(\"hot\");\n} else if (temperature > 15) {\n    console.log(\"warm\");\n} else {\n    console.log(\"cold\");\n}\n```\n\n### Comparison Operators\n\n```js\nx === y   // strictly equal (same type and value)\nx !== y   // strictly not equal\nx > y     // greater than\nx < y     // less than\nx >= y    // greater than or equal\nx <= y    // less than or equal\n```\n\nAlways use `===` (triple equals) instead of `==` (double equals) in JavaScript. `==` does type coercion and produces surprising results.\n\n### Logical Operators\n\n```js\na && b    // true if both are true\na || b    // true if either is true\n!a        // true if a is false\n```\n\n### Your Task\n\nWrite `function classify(n)` that returns:\n- `\"positive\"` if `n > 0`\n- `\"negative\"` if `n < 0`\n- `\"zero\"` if `n === 0`",
+   "starterCode": "function classify(n) {\n\t// Return \"positive\", \"negative\", or \"zero\"\n}\n\nconsole.log(classify(5));\nconsole.log(classify(-3));\nconsole.log(classify(0));\n",
+   "solution": "function classify(n) {\n\tif (n > 0) {\n\t\treturn \"positive\";\n\t} else if (n < 0) {\n\t\treturn \"negative\";\n\t} else {\n\t\treturn \"zero\";\n\t}\n}\n\nconsole.log(classify(5));\nconsole.log(classify(-3));\nconsole.log(classify(0));\n",
+   "tests": [
+    {
+     "name": "classify 5, -3, 0",
+     "expected": "positive\nnegative\nzero\n"
+    },
+    {
+     "name": "classify positive number",
+     "code": "{{FUNC}}\nconsole.log(classify(42));",
+     "expected": "positive\n"
+    },
+    {
+     "name": "classify negative number",
+     "code": "{{FUNC}}\nconsole.log(classify(-100));",
+     "expected": "negative\n"
+    },
+    {
+     "name": "classify zero",
+     "code": "{{FUNC}}\nconsole.log(classify(0));",
+     "expected": "zero\n"
+    }
+   ]
+  },
+  {
+   "id": "for-loops",
+   "title": "For Loops",
+   "chapterId": "control-flow",
+   "content": "## For Loops\n\nThe classic `for` loop has three parts: initializer, condition, and update:\n\n```js\nfor (let i = 0; i < 5; i++) {\n    console.log(i);\n}\n// prints 0, 1, 2, 3, 4\n```\n\n1. `let i = 0` — runs once at the start\n2. `i < 5` — checked before each iteration; loop stops when false\n3. `i++` — runs after each iteration\n\n### Summing Numbers\n\n```js\nlet total = 0;\nfor (let i = 1; i <= 10; i++) {\n    total += i;\n}\nconsole.log(total);  // 55\n```\n\n### for...of\n\n`for...of` iterates over the values in an array:\n\n```js\nconst fruits = [\"apple\", \"banana\", \"cherry\"];\nfor (const fruit of fruits) {\n    console.log(fruit);\n}\n```\n\n### Your Task\n\nWrite `function sumTo(n)` that returns the sum of all integers from 1 to `n` (inclusive). Use a `for` loop.",
+   "starterCode": "function sumTo(n) {\n\t// Return the sum 1 + 2 + ... + n\n}\n\nconsole.log(sumTo(5));\nconsole.log(sumTo(10));\nconsole.log(sumTo(100));\n",
+   "solution": "function sumTo(n) {\n\tlet total = 0;\n\tfor (let i = 1; i <= n; i++) {\n\t\ttotal += i;\n\t}\n\treturn total;\n}\n\nconsole.log(sumTo(5));\nconsole.log(sumTo(10));\nconsole.log(sumTo(100));\n",
+   "tests": [
+    {
+     "name": "sumTo(5)=15, sumTo(10)=55, sumTo(100)=5050",
+     "expected": "15\n55\n5050\n"
+    },
+    {
+     "name": "sumTo(1) = 1",
+     "code": "{{FUNC}}\nconsole.log(sumTo(1));",
+     "expected": "1\n"
+    },
+    {
+     "name": "sumTo(0) = 0",
+     "code": "{{FUNC}}\nconsole.log(sumTo(0));",
+     "expected": "0\n"
+    },
+    {
+     "name": "sumTo(3) = 6",
+     "code": "{{FUNC}}\nconsole.log(sumTo(3));",
+     "expected": "6\n"
+    }
+   ]
+  },
+  {
+   "id": "while-loops",
+   "title": "While Loops",
+   "chapterId": "control-flow",
+   "content": "## While Loops\n\nA `while` loop keeps running as long as its condition is true:\n\n```js\nlet n = 1;\nwhile (n <= 4) {\n    console.log(n);\n    n++;\n}\n// prints 1, 2, 3, 4\n```\n\nUse `while` when you do not know in advance how many iterations you need.\n\n### Halving a Number\n\n```js\nfunction halvingSteps(n) {\n    let steps = 0;\n    while (n > 1) {\n        n = Math.floor(n / 2);\n        steps++;\n    }\n    return steps;\n}\nconsole.log(halvingSteps(8));   // 3  (8→4→2→1)\nconsole.log(halvingSteps(100)); // 6\n```\n\n### Your Task\n\nWrite `function countDigits(n)` that returns the number of digits in `n`. Use a `while` loop that divides by 10 until nothing remains.\n\nSpecial case: `countDigits(0)` should return `1`.",
+   "starterCode": "function countDigits(n) {\n\t// Return the number of digits in n\n}\n\nconsole.log(countDigits(0));\nconsole.log(countDigits(5));\nconsole.log(countDigits(42));\nconsole.log(countDigits(1000));\n",
+   "solution": "function countDigits(n) {\n\tif (n === 0) return 1;\n\tlet count = 0;\n\twhile (n > 0) {\n\t\tcount++;\n\t\tn = Math.floor(n / 10);\n\t}\n\treturn count;\n}\n\nconsole.log(countDigits(0));\nconsole.log(countDigits(5));\nconsole.log(countDigits(42));\nconsole.log(countDigits(1000));\n",
+   "tests": [
+    {
+     "name": "0→1, 5→1, 42→2, 1000→4",
+     "expected": "1\n1\n2\n4\n"
+    },
+    {
+     "name": "countDigits(999) = 3",
+     "code": "{{FUNC}}\nconsole.log(countDigits(999));",
+     "expected": "3\n"
+    },
+    {
+     "name": "countDigits(1) = 1",
+     "code": "{{FUNC}}\nconsole.log(countDigits(1));",
+     "expected": "1\n"
+    },
+    {
+     "name": "countDigits(100000) = 6",
+     "code": "{{FUNC}}\nconsole.log(countDigits(100000));",
+     "expected": "6\n"
+    }
+   ]
+  },
+  {
+   "id": "functions",
+   "title": "Functions",
+   "chapterId": "functions",
+   "content": "## Functions\n\nFunctions are reusable blocks of code. Declare them with the `function` keyword:\n\n```js\nfunction add(a, b) {\n    return a + b;\n}\n\nconsole.log(add(3, 4));   // 7\nconsole.log(add(10, 20)); // 30\n```\n\n### Default Parameters\n\nParameters can have default values, used when the caller omits the argument:\n\n```js\nfunction greet(name, greeting) {\n    if (greeting === undefined) greeting = \"Hello\";\n    return greeting + \", \" + name + \"!\";\n}\n\nconsole.log(greet(\"Alice\"));          // Hello, Alice!\nconsole.log(greet(\"Bob\", \"Hi\"));      // Hi, Bob!\n```\n\nOr with the shorthand default syntax:\n\n```js\nfunction greet(name, greeting = \"Hello\") {\n    return greeting + \", \" + name + \"!\";\n}\n```\n\n### Return Values\n\nEvery function returns a value. Without an explicit `return`, it returns `undefined`.\n\n```js\nfunction square(n) {\n    return n * n;\n}\nconsole.log(square(5));   // 25\nconsole.log(square(12));  // 144\n```\n\n### Your Task\n\nWrite `function power(base, exp)` that returns `base` raised to the power `exp`. Use a loop — do not use `Math.pow`.",
+   "starterCode": "function power(base, exp) {\n\t// Return base raised to the power exp\n}\n\nconsole.log(power(2, 10));\nconsole.log(power(3, 4));\nconsole.log(power(5, 0));\n",
+   "solution": "function power(base, exp) {\n\tlet result = 1;\n\tfor (let i = 0; i < exp; i++) {\n\t\tresult *= base;\n\t}\n\treturn result;\n}\n\nconsole.log(power(2, 10));\nconsole.log(power(3, 4));\nconsole.log(power(5, 0));\n",
+   "tests": [
+    {
+     "name": "2^10=1024, 3^4=81, 5^0=1",
+     "expected": "1024\n81\n1\n"
+    },
+    {
+     "name": "power(2, 1) = 2",
+     "code": "{{FUNC}}\nconsole.log(power(2, 1));",
+     "expected": "2\n"
+    },
+    {
+     "name": "power(10, 3) = 1000",
+     "code": "{{FUNC}}\nconsole.log(power(10, 3));",
+     "expected": "1000\n"
+    },
+    {
+     "name": "power(2, 8) = 256",
+     "code": "{{FUNC}}\nconsole.log(power(2, 8));",
+     "expected": "256\n"
+    }
+   ]
+  },
+  {
+   "id": "arrow-functions",
+   "title": "Arrow Functions",
+   "chapterId": "functions",
+   "content": "## Arrow Functions\n\nArrow functions are a shorter syntax for writing functions:\n\n```js\n// Traditional function\nfunction double(n) {\n    return n * 2;\n}\n\n// Arrow function — same behavior, shorter syntax\nconst double = (n) => n * 2;\n\n// Single parameter — parentheses optional\nconst double = n => n * 2;\n\n// Multiple parameters — parentheses required\nconst add = (a, b) => a + b;\n```\n\nWhen the body is a single expression, the result is returned automatically. No `return` keyword needed.\n\n### Multi-line Arrow Functions\n\nFor more complex logic, use curly braces with an explicit `return`:\n\n```js\nconst factorial = (n) => {\n    let result = 1;\n    for (let i = 2; i <= n; i++) result *= i;\n    return result;\n};\n```\n\n### Arrow Functions as Arguments\n\nArrow functions shine when passed as arguments to other functions:\n\n```js\nconst numbers = [1, 2, 3, 4, 5];\nconst squares = numbers.map(n => n * n);\nconsole.log(squares);  // [1, 4, 9, 16, 25]\n```\n\n### Your Task\n\nWrite two arrow functions:\n- `const double` — takes a number, returns double\n- `const square` — takes a number, returns its square\n\nThen print `double(7)` and `square(6)`.",
+   "starterCode": "const double = (n) => // your expression here\nconst square = (n) => // your expression here\n\nconsole.log(double(7));\nconsole.log(square(6));\n",
+   "solution": "const double = (n) => n * 2;\nconst square = (n) => n * n;\n\nconsole.log(double(7));\nconsole.log(square(6));\n",
+   "tests": [
+    {
+     "name": "double(7)=14, square(6)=36",
+     "expected": "14\n36\n"
+    },
+    {
+     "name": "double(0) = 0",
+     "code": "{{FUNC}}\nconsole.log(double(0));",
+     "expected": "0\n"
+    },
+    {
+     "name": "square(5) = 25",
+     "code": "{{FUNC}}\nconsole.log(square(5));",
+     "expected": "25\n"
+    },
+    {
+     "name": "double(100) = 200",
+     "code": "{{FUNC}}\nconsole.log(double(100));",
+     "expected": "200\n"
+    }
+   ]
+  },
+  {
+   "id": "closures",
+   "title": "Closures",
+   "chapterId": "functions",
+   "content": "## Closures\n\nA closure is a function that **remembers** the variables from the scope where it was created, even after that scope has finished.\n\n```js\nfunction makeCounter() {\n    let count = 0;\n    return function() {\n        count++;\n        return count;\n    };\n}\n\nconst counter = makeCounter();\nconsole.log(counter());  // 1\nconsole.log(counter());  // 2\nconsole.log(counter());  // 3\n```\n\nEach call to `counter()` increments `count`. The inner function has a reference to `count` — it closes over it. This is a **closure**.\n\n### Function Factories\n\nClosures let you create customized functions:\n\n```js\nfunction makeMultiplier(factor) {\n    return n => n * factor;\n}\n\nconst triple = makeMultiplier(3);\nconst quadruple = makeMultiplier(4);\n\nconsole.log(triple(5));    // 15\nconsole.log(quadruple(5)); // 20\n```\n\nEach returned function closes over its own `factor`.\n\n### Your Task\n\nWrite `function makeAdder(x)` that returns a new function. The returned function takes a number `y` and returns `x + y`.\n\n```js\nconst add5 = makeAdder(5);\nconsole.log(add5(3));   // 8\nconsole.log(add5(10));  // 15\n```",
+   "starterCode": "function makeAdder(x) {\n\t// Return a function that adds x to its argument\n}\n\nconst add5 = makeAdder(5);\nconsole.log(add5(3));\nconsole.log(add5(10));\n",
+   "solution": "function makeAdder(x) {\n\treturn function(y) {\n\t\treturn x + y;\n\t};\n}\n\nconst add5 = makeAdder(5);\nconsole.log(add5(3));\nconsole.log(add5(10));\n",
+   "tests": [
+    {
+     "name": "add5(3)=8, add5(10)=15",
+     "expected": "8\n15\n"
+    },
+    {
+     "name": "makeAdder(0) adds 0",
+     "code": "{{FUNC}}\nconst add0 = makeAdder(0);\nconsole.log(add0(7));",
+     "expected": "7\n"
+    },
+    {
+     "name": "makeAdder(100) adds 100",
+     "code": "{{FUNC}}\nconst add100 = makeAdder(100);\nconsole.log(add100(1));\nconsole.log(add100(99));",
+     "expected": "101\n199\n"
+    },
+    {
+     "name": "multiple independent adders",
+     "code": "{{FUNC}}\nconst add1 = makeAdder(1);\nconst add2 = makeAdder(2);\nconsole.log(add1(10));\nconsole.log(add2(10));",
+     "expected": "11\n12\n"
+    }
+   ]
+  },
+  {
+   "id": "arrays",
+   "title": "Arrays",
+   "chapterId": "arrays",
+   "content": "## Arrays\n\nAn array is an ordered list of values. Create one with square brackets:\n\n```js\nconst fruits = [\"apple\", \"banana\", \"cherry\"];\n```\n\n### Accessing Elements\n\nArrays are zero-indexed — the first element is at index 0:\n\n```js\nconsole.log(fruits[0]);  // apple\nconsole.log(fruits[1]);  // banana\nconsole.log(fruits[2]);  // cherry\n```\n\n### Length\n\n```js\nconsole.log(fruits.length);  // 3\n```\n\n### Modifying Arrays\n\n`push` adds to the end, `pop` removes from the end:\n\n```js\nfruits.push(\"date\");\nconsole.log(fruits.length);  // 4\nconsole.log(fruits[3]);      // date\n\nconst last = fruits.pop();\nconsole.log(last);            // date\nconsole.log(fruits.length);  // 3\n```\n\n### Iterating\n\n```js\nfor (const fruit of fruits) {\n    console.log(fruit);\n}\n```\n\n### Your Task\n\nCreate an array `primes` containing `[2, 3, 5, 7, 11]`. Print the first element, the last element, and the length.",
+   "starterCode": "// Create primes array and print first element, last element, length\n",
+   "solution": "const primes = [2, 3, 5, 7, 11];\nconsole.log(primes[0]);\nconsole.log(primes[primes.length - 1]);\nconsole.log(primes.length);\n",
+   "tests": [
+    {
+     "name": "prints 2, 11, 5",
+     "expected": "2\n11\n5\n"
+    }
+   ]
+  },
+  {
+   "id": "map",
+   "title": "Array.map",
+   "chapterId": "arrays",
+   "content": "## Array.map\n\n`map` transforms every element of an array and returns a new array:\n\n```js\nconst numbers = [1, 2, 3, 4, 5];\nconst doubled = numbers.map(n => n * 2);\nconsole.log(doubled);  // [2, 4, 6, 8, 10]\n```\n\nThe original array is unchanged — `map` creates a **new** array and never mutates the input. This immutability makes your code easier to reason about and avoids accidental side-effects. `map` always returns an array of the same length.\n\n### How it Works\n\n`map` calls the function you provide once for each element, passing:\n1. The element's value\n2. Its index (optional)\n3. The whole array (optional)\n\n```js\nconst words = [\"hello\", \"world\"];\nconst lengths = words.map(w => w.length);\nconsole.log(lengths);  // [5, 5]\n```\n\n### Your Task\n\nWrite `function squareAll(numbers)` that takes an array of numbers and returns a new array where each number is squared.\n\nUse `.map()` and print the result with `.join(\", \")`.",
+   "starterCode": "function squareAll(numbers) {\n\t// Return a new array with each number squared\n}\n\nconsole.log(squareAll([1, 2, 3, 4, 5]).join(\", \"));\nconsole.log(squareAll([3, 5, 7]).join(\", \"));\n",
+   "solution": "function squareAll(numbers) {\n\treturn numbers.map(n => n * n);\n}\n\nconsole.log(squareAll([1, 2, 3, 4, 5]).join(\", \"));\nconsole.log(squareAll([3, 5, 7]).join(\", \"));\n",
+   "tests": [
+    {
+     "name": "squares [1,2,3,4,5] and [3,5,7]",
+     "expected": "1, 4, 9, 16, 25\n9, 25, 49\n"
+    },
+    {
+     "name": "squareAll([0, 1]) = [0, 1]",
+     "code": "{{FUNC}}\nconsole.log(squareAll([0, 1]).join(\", \"));",
+     "expected": "0, 1\n"
+    },
+    {
+     "name": "squareAll([10]) = [100]",
+     "code": "{{FUNC}}\nconsole.log(squareAll([10]).join(\", \"));",
+     "expected": "100\n"
+    },
+    {
+     "name": "squareAll([2, 3, 4]) = [4, 9, 16]",
+     "code": "{{FUNC}}\nconsole.log(squareAll([2, 3, 4]).join(\", \"));",
+     "expected": "4, 9, 16\n"
+    }
+   ]
+  },
+  {
+   "id": "filter",
+   "title": "Array.filter",
+   "chapterId": "arrays",
+   "content": "## Array.filter\n\n`filter` keeps only the elements that pass a test:\n\n```js\nconst numbers = [1, 2, 3, 4, 5, 6];\nconst evens = numbers.filter(n => n % 2 === 0);\nconsole.log(evens);  // [2, 4, 6]\n```\n\nLike `map`, `filter` returns a **new** array — the original is never modified. This immutability means you can safely filter without worrying about changing the source data.\n\nThe function you pass must return `true` (keep) or `false` (discard). The result may be shorter than the original.\n\n### Chaining\n\n`map` and `filter` can be chained:\n\n```js\nconst result = [1, 2, 3, 4, 5]\n    .filter(n => n % 2 !== 0)   // keep odds: [1, 3, 5]\n    .map(n => n * n);            // square them: [1, 9, 25]\nconsole.log(result);\n```\n\n### Filtering Strings\n\n```js\nconst words = [\"apple\", \"ant\", \"banana\", \"avocado\", \"cherry\"];\nconst aWords = words.filter(w => w.startsWith(\"a\"));\nconsole.log(aWords);  // [\"apple\", \"ant\", \"avocado\"]\n```\n\n### Your Task\n\nWrite `function positives(numbers)` that returns only the positive numbers (greater than 0) from the array.",
+   "starterCode": "function positives(numbers) {\n\t// Return only numbers greater than 0\n}\n\nconsole.log(positives([1, -2, 3, -4, 5]).join(\", \"));\nconsole.log(positives([-1, -2, -3]).join(\", \"));\n",
+   "solution": "function positives(numbers) {\n\treturn numbers.filter(n => n > 0);\n}\n\nconsole.log(positives([1, -2, 3, -4, 5]).join(\", \"));\nconsole.log(positives([-1, -2, -3]).join(\", \"));\n",
+   "tests": [
+    {
+     "name": "filters [1,-2,3,-4,5] and [-1,-2,-3]",
+     "expected": "1, 3, 5\n\n"
+    },
+    {
+     "name": "all positive",
+     "code": "{{FUNC}}\nconsole.log(positives([10, 20, 30]).join(\", \"));",
+     "expected": "10, 20, 30\n"
+    },
+    {
+     "name": "mixed with zero",
+     "code": "{{FUNC}}\nconsole.log(positives([0, 1, -1, 2]).join(\", \"));",
+     "expected": "1, 2\n"
+    },
+    {
+     "name": "single positive",
+     "code": "{{FUNC}}\nconsole.log(positives([42]).join(\", \"));",
+     "expected": "42\n"
+    }
+   ]
+  },
+  {
+   "id": "reduce",
+   "title": "Array.reduce",
+   "chapterId": "arrays",
+   "content": "## Array.reduce\n\n`reduce` collapses an array to a single value by applying a function repeatedly:\n\n```js\nconst numbers = [1, 2, 3, 4, 5];\nconst sum = numbers.reduce((acc, n) => acc + n, 0);\nconsole.log(sum);  // 15\n```\n\nThe callback receives two arguments:\n- `acc` — the **accumulator**, carrying the running result\n- `n` — the current element\n\nThe second argument (`0` here) is the **initial value** of `acc`.\n\n### How it Works\n\n```\nacc=0,  n=1  →  acc=1\nacc=1,  n=2  →  acc=3\nacc=3,  n=3  →  acc=6\nacc=6,  n=4  →  acc=10\nacc=10, n=5  →  acc=15\n```\n\n### Finding the Maximum\n\n```js\nconst max = [3, 1, 4, 1, 5, 9, 2, 6].reduce(\n    (best, n) => n > best ? n : best,\n    -Infinity\n);\nconsole.log(max);  // 9\n```\n\n### Your Task\n\nWrite `function product(numbers)` that returns the product (multiplication) of all elements.",
+   "starterCode": "function product(numbers) {\n\t// Return the product of all numbers\n}\n\nconsole.log(product([1, 2, 3, 4, 5]));\nconsole.log(product([2, 10]));\nconsole.log(product([7]));\n",
+   "solution": "function product(numbers) {\n\treturn numbers.reduce((acc, n) => acc * n, 1);\n}\n\nconsole.log(product([1, 2, 3, 4, 5]));\nconsole.log(product([2, 10]));\nconsole.log(product([7]));\n",
+   "tests": [
+    {
+     "name": "product of [1,2,3,4,5]=120, [2,10]=20, [7]=7",
+     "expected": "120\n20\n7\n"
+    },
+    {
+     "name": "product([1]) = 1",
+     "code": "{{FUNC}}\nconsole.log(product([1]));",
+     "expected": "1\n"
+    },
+    {
+     "name": "product([3, 3, 3]) = 27",
+     "code": "{{FUNC}}\nconsole.log(product([3, 3, 3]));",
+     "expected": "27\n"
+    },
+    {
+     "name": "product([1, 1, 1, 1]) = 1",
+     "code": "{{FUNC}}\nconsole.log(product([1, 1, 1, 1]));",
+     "expected": "1\n"
+    }
+   ]
+  },
+  {
+   "id": "objects",
+   "title": "Objects",
+   "chapterId": "objects",
+   "content": "## Objects\n\nObjects store key-value pairs. Keys are strings (called **properties**), values can be anything:\n\n```js\nconst person = {\n    name: \"Alice\",\n    age: 30,\n    active: true,\n};\n```\n\n### Accessing Properties\n\nUse dot notation or bracket notation:\n\n```js\nconsole.log(person.name);       // Alice\nconsole.log(person[\"age\"]);     // 30\n```\n\n### Modifying Objects\n\n```js\nperson.age = 31;          // update\nperson.email = \"a@b.com\"; // add new property\n```\n\n### Methods\n\nObjects can have functions as properties — these are called **methods**:\n\n```js\nconst circle = {\n    radius: 5,\n    area: function() {\n        return Math.PI * this.radius * this.radius;\n    },\n};\nconsole.log(circle.area().toFixed(2));  // 78.54\n```\n\n### Your Task\n\nWrite `function fullName(person)` that returns the person's full name by joining `person.first` and `person.last` with a space.",
+   "starterCode": "function fullName(person) {\n\t// Return first + \" \" + last\n}\n\nconsole.log(fullName({ first: \"Ada\", last: \"Lovelace\" }));\nconsole.log(fullName({ first: \"Alan\", last: \"Turing\" }));\n",
+   "solution": "function fullName(person) {\n\treturn person.first + \" \" + person.last;\n}\n\nconsole.log(fullName({ first: \"Ada\", last: \"Lovelace\" }));\nconsole.log(fullName({ first: \"Alan\", last: \"Turing\" }));\n",
+   "tests": [
+    {
+     "name": "Ada Lovelace, Alan Turing",
+     "expected": "Ada Lovelace\nAlan Turing\n"
+    },
+    {
+     "name": "single name parts",
+     "code": "{{FUNC}}\nconsole.log(fullName({ first: \"Grace\", last: \"Hopper\" }));",
+     "expected": "Grace Hopper\n"
+    },
+    {
+     "name": "short names",
+     "code": "{{FUNC}}\nconsole.log(fullName({ first: \"A\", last: \"B\" }));",
+     "expected": "A B\n"
+    },
+    {
+     "name": "Dennis Ritchie",
+     "code": "{{FUNC}}\nconsole.log(fullName({ first: \"Dennis\", last: \"Ritchie\" }));",
+     "expected": "Dennis Ritchie\n"
+    }
+   ]
+  },
+  {
+   "id": "destructuring",
+   "title": "Destructuring",
+   "chapterId": "objects",
+   "content": "## Destructuring\n\nDestructuring extracts values from arrays or objects into named variables in a single statement.\n\n### Array Destructuring\n\n```js\nconst [first, second, third] = [10, 20, 30];\nconsole.log(first);   // 10\nconsole.log(second);  // 20\n```\n\nSkip elements with commas:\n\n```js\nconst [, , last] = [1, 2, 3];\nconsole.log(last);  // 3\n```\n\n### Object Destructuring\n\n```js\nconst person = { name: \"Alice\", age: 30, city: \"Paris\" };\nconst { name, age } = person;\nconsole.log(name);  // Alice\nconsole.log(age);   // 30\n```\n\n### Default Values\n\n```js\nconst { x = 0, y = 0 } = { x: 5 };\nconsole.log(x);  // 5\nconsole.log(y);  // 0  (default)\n```\n\n### Your Task\n\nWrite `function coordinates(point)` that destructures `point.x` and `point.y` from the object argument and returns the string `\"(x, y)\"`.",
+   "starterCode": "function coordinates(point) {\n\t// Destructure x and y, return \"(x, y)\"\n}\n\nconsole.log(coordinates({ x: 3, y: 4 }));\nconsole.log(coordinates({ x: -1, y: 2 }));\n",
+   "solution": "function coordinates(point) {\n\tconst { x, y } = point;\n\treturn \"(\" + x + \", \" + y + \")\";\n}\n\nconsole.log(coordinates({ x: 3, y: 4 }));\nconsole.log(coordinates({ x: -1, y: 2 }));\n",
+   "tests": [
+    {
+     "name": "(3, 4) and (-1, 2)",
+     "expected": "(3, 4)\n(-1, 2)\n"
+    },
+    {
+     "name": "origin (0, 0)",
+     "code": "{{FUNC}}\nconsole.log(coordinates({ x: 0, y: 0 }));",
+     "expected": "(0, 0)\n"
+    },
+    {
+     "name": "negative coordinates",
+     "code": "{{FUNC}}\nconsole.log(coordinates({ x: -5, y: -10 }));",
+     "expected": "(-5, -10)\n"
+    },
+    {
+     "name": "large coordinates",
+     "code": "{{FUNC}}\nconsole.log(coordinates({ x: 100, y: 200 }));",
+     "expected": "(100, 200)\n"
+    }
+   ]
+  }
+ ]
+}

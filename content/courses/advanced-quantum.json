@@ -1,0 +1,472 @@
+{
+ "id": "advanced-quantum",
+ "title": "Advanced Quantum Computing",
+ "description": "Go beyond basic qubits and gates. Implement advanced single-qubit gates, the quantum Fourier transform, quantum teleportation, superdense coding, Bell inequality, VQE, and QAOA for MaxCut — all in pure Python with NumPy.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><text x=\"2\" y=\"22\" font-size=\"16\" font-family=\"Georgia, serif\" fill=\"#A8B9CC\">|ψ⟩</text></svg>",
+ "language": "python",
+ "runtimeLabel": "Python runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "advanced-gates",
+   "title": "Advanced Quantum Gates"
+  },
+  {
+   "id": "qft",
+   "title": "Quantum Fourier Transform"
+  },
+  {
+   "id": "protocols",
+   "title": "Quantum Protocols"
+  },
+  {
+   "id": "variational",
+   "title": "Variational Quantum Computing"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Advanced Quantum Computing?\n\nYou know qubits, gates, and basic algorithms. Now it is time to go deeper.\n\nThis course covers the techniques that power real quantum algorithms: advanced single-qubit gates, multi-qubit operations, the quantum Fourier transform, quantum protocols, and variational hybrid methods. These are the building blocks of Shor's algorithm, quantum error correction, quantum chemistry simulation, and combinatorial optimization.\n\n## What You Will Build\n\nEvery lesson is hands-on. You implement the quantum operations directly as matrix math in Python — no simulator library, just NumPy. By the end you will have built:\n\n- **Advanced gates** — S, T, Rx/Ry/Rz, Toffoli, SWAP, controlled-phase\n- **Quantum Fourier Transform** — forward and inverse, from scratch\n- **Quantum protocols** — teleportation, superdense coding, Bell/CHSH inequality\n- **Variational algorithms** — VQE and QAOA for MaxCut\n\n## How This Course Works\n\nEach lesson provides a short theory section with the math, then asks you to implement a single function. The expected output is printed to stdout and checked automatically.\n\n## What You Will Learn\n\nThis course contains **15 lessons** organized into **4 chapters**:\n\n1. **Advanced Quantum Gates** — S, T, rotation gates, Bloch sphere, Toffoli, SWAP, controlled-phase\n2. **Quantum Fourier Transform** — QFT, inverse QFT, and phase estimation\n3. **Quantum Protocols** — Teleportation, superdense coding, and Bell inequality\n4. **Variational Quantum Computing** — Pauli expectation values, VQE, and QAOA\n\nLet's go deeper.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## What's Next\n\nYou have implemented the core techniques of advanced quantum computing. Here are natural next steps:\n\n- **Shor's Algorithm** — Use the QFT and phase estimation you built to factor integers in polynomial time.\n- **Quantum Error Correction** — Protect logical qubits with the Shor code, Steane code, or surface codes.\n- **Real Hardware** — Run circuits on IBM Quantum (free tier) using Qiskit, or on Google's devices via Cirq.\n- **Quantum Machine Learning** — Combine variational circuits with classical gradients using PennyLane.\n\n## Frameworks and Libraries\n\n- [Qiskit](https://qiskit.org/) — IBM's open-source quantum SDK. Most widely used, best hardware access.\n- [Cirq](https://quantumai.google/cirq) — Google's framework, excellent for NISQ algorithms.\n- [PennyLane](https://pennylane.ai/) — Differentiable quantum programming for QML.\n- [Strawberry Fields](https://strawberryfields.ai/) — Photonic quantum computing from Xanadu.\n\n## Further Reading\n\n- **Quantum Computation and Quantum Information** by Nielsen & Chuang — the definitive textbook.\n- **An Introduction to Quantum Computing** by Kaye, Laflamme & Mosca — more concise and accessible.\n- [Qiskit Textbook](https://qiskit.org/learn/) — Free, interactive, with real hardware exercises.\n- [PennyLane Demos](https://pennylane.ai/qml/demonstrations/) — Hands-on variational algorithm tutorials.\n"
+ },
+ "lessons": [
+  {
+   "id": "s-t-gates",
+   "title": "S and T Phase Gates",
+   "chapterId": "advanced-gates",
+   "content": "## S and T Phase Gates\n\nThe **S gate** (also called the phase gate or $\\sqrt{Z}$) and **T gate** ($\\sqrt{S} = \\sqrt[4]{Z}$) are fundamental single-qubit phase gates.\n\n### S Gate\n\nThe S gate applies a $\\frac{\\pi}{2}$ phase to $|1\\rangle$:\n\n$$S = \\begin{pmatrix} 1 & 0 \\\\ 0 & i \\end{pmatrix}$$\n\n$$S|0\\rangle = |0\\rangle \\qquad S|1\\rangle = i|1\\rangle$$\n\n### T Gate\n\nThe T gate applies a $\\frac{\\pi}{4}$ phase to $|1\\rangle$:\n\n$$T = \\begin{pmatrix} 1 & 0 \\\\ 0 & e^{i\\pi/4} \\end{pmatrix}$$\n\n$$T|1\\rangle = e^{i\\pi/4}|1\\rangle = \\frac{1+i}{\\sqrt{2}}|1\\rangle$$\n\n### Why These Gates Matter\n\nPhase gates do not change measurement probabilities on their own — $|\\alpha|^2$ and $|\\beta|^2$ are unchanged. Their power lies in **interference**: applying S or T before a Hadamard creates a different superposition.\n\nThe T gate, combined with H and CNOT, forms a **universal gate set** for quantum computation.\n\n### The S² = Z Relationship\n\nApplying S twice gives the Pauli-Z gate:\n\n$$S^2 = \\begin{pmatrix} 1 & 0 \\\\ 0 & i^2 \\end{pmatrix} = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix} = Z$$\n\n### Implementation\n\nTo apply S to a state $[\\alpha, \\beta]$:\n\n$$S[\\alpha, \\beta] = [\\alpha,\\ i\\beta]$$\n\nTo apply T to a state $[\\alpha, \\beta]$:\n\n$$T[\\alpha, \\beta] = [\\alpha,\\ e^{i\\pi/4}\\beta]$$\n\n```python\nimport cmath, math\n\ndef s_gate(state):\n    return [complex(state[0]), state[1] * 1j]\n\ndef t_gate(state):\n    return [complex(state[0]), state[1] * cmath.exp(1j * math.pi / 4)]\n```\n\n### Your Task\n\nImplement `s_gate(state)` and `t_gate(state)` that apply the S and T gates to a 2-element complex state vector.",
+   "starterCode": "import cmath, math\n\ndef s_gate(state):\n    # S = [[1,0],[0,i]]\n    pass\n\ndef t_gate(state):\n    # T = [[1,0],[0,e^(i*pi/4)]]\n    pass\n\nsq2 = 1/math.sqrt(2)\nresult = s_gate([sq2, sq2])\nprint(round(abs(result[0]), 4))\nprint(round(abs(result[1]), 4))\n",
+   "solution": "import cmath, math\n\ndef s_gate(state):\n    return [complex(state[0]), state[1] * 1j]\n\ndef t_gate(state):\n    return [complex(state[0]), state[1] * cmath.exp(1j * math.pi / 4)]\n\nsq2 = 1/math.sqrt(2)\nresult = s_gate([sq2, sq2])\nprint(round(abs(result[0]), 4))\nprint(round(abs(result[1]), 4))\n",
+   "tests": [
+    {
+     "name": "S on |+⟩ preserves amplitudes",
+     "expected": "0.7071\n0.7071\n"
+    },
+    {
+     "name": "S on |0⟩ is unchanged",
+     "code": "{{FUNC}}\nresult = s_gate([1, 0])\nprint(round(abs(result[0]), 4))\nprint(round(abs(result[1]), 4))",
+     "expected": "1.0\n0.0\n"
+    },
+    {
+     "name": "T on |1⟩ preserves norm",
+     "code": "{{FUNC}}\nresult = t_gate([0, 1])\nprint(round(abs(result[0]), 4))\nprint(round(abs(result[1]), 4))",
+     "expected": "0.0\n1.0\n"
+    },
+    {
+     "name": "S² = Z: S(S(|1⟩)) = -|1⟩",
+     "code": "{{FUNC}}\nresult = s_gate(s_gate([0, 1]))\nprint(round(result[0].real, 4))\nprint(round(result[1].real, 4))",
+     "expected": "0.0\n-1.0\n"
+    }
+   ]
+  },
+  {
+   "id": "rotation-gates",
+   "title": "Rotation Gates Rx, Ry, Rz",
+   "chapterId": "advanced-gates",
+   "content": "## Rotation Gates\n\nThe **rotation gates** $R_x$, $R_y$, and $R_z$ rotate the qubit state around the X, Y, and Z axes of the Bloch sphere by an angle $\\theta$.\n\n### Rx Gate\n\n$$R_x(\\theta) = \\begin{pmatrix} \\cos\\frac{\\theta}{2} & -i\\sin\\frac{\\theta}{2} \\\\ -i\\sin\\frac{\\theta}{2} & \\cos\\frac{\\theta}{2} \\end{pmatrix}$$\n\nApplied to $[\\alpha, \\beta]$:\n\n$$R_x(\\theta)[\\alpha, \\beta] = \\left[\\cos\\tfrac{\\theta}{2}\\,\\alpha - i\\sin\\tfrac{\\theta}{2}\\,\\beta,\\ -i\\sin\\tfrac{\\theta}{2}\\,\\alpha + \\cos\\tfrac{\\theta}{2}\\,\\beta\\right]$$\n\n### Ry Gate\n\n$$R_y(\\theta) = \\begin{pmatrix} \\cos\\frac{\\theta}{2} & -\\sin\\frac{\\theta}{2} \\\\ \\sin\\frac{\\theta}{2} & \\cos\\frac{\\theta}{2} \\end{pmatrix}$$\n\nApplied to $[\\alpha, \\beta]$:\n\n$$R_y(\\theta)[\\alpha, \\beta] = \\left[\\cos\\tfrac{\\theta}{2}\\,\\alpha - \\sin\\tfrac{\\theta}{2}\\,\\beta,\\ \\sin\\tfrac{\\theta}{2}\\,\\alpha + \\cos\\tfrac{\\theta}{2}\\,\\beta\\right]$$\n\n### Rz Gate\n\n$$R_z(\\theta) = \\begin{pmatrix} e^{-i\\theta/2} & 0 \\\\ 0 & e^{i\\theta/2} \\end{pmatrix}$$\n\nApplied to $[\\alpha, \\beta]$:\n\n$$R_z(\\theta)[\\alpha, \\beta] = \\left[e^{-i\\theta/2}\\,\\alpha,\\ e^{i\\theta/2}\\,\\beta\\right]$$\n\n### Special Cases\n\nAt $\\theta = \\pi$, these gates recover familiar Pauli gates (up to global phase):\n\n- $R_x(\\pi) \\propto X$ (bit flip with imaginary phase)\n- $R_y(\\pi) \\propto Y$ (bit flip, real entries)\n- $R_z(\\pi) \\propto Z$ (phase flip, no amplitude change)\n\nNote that $R_z$ only changes phases, never measurement probabilities.\n\n### Implementation\n\n```python\nimport cmath, math\n\ndef rx(theta, state):\n    c = math.cos(theta / 2)\n    s = math.sin(theta / 2)\n    return [\n        c * complex(state[0]) + (-1j * s) * complex(state[1]),\n        (-1j * s) * complex(state[0]) + c * complex(state[1])\n    ]\n\ndef ry(theta, state):\n    c = math.cos(theta / 2)\n    s = math.sin(theta / 2)\n    return [\n        c * complex(state[0]) + (-s) * complex(state[1]),\n        s * complex(state[0]) + c * complex(state[1])\n    ]\n\ndef rz(theta, state):\n    return [\n        cmath.exp(-1j * theta / 2) * complex(state[0]),\n        cmath.exp(1j * theta / 2) * complex(state[1])\n    ]\n```\n\n### Your Task\n\nImplement `rx(theta, state)`, `ry(theta, state)`, and `rz(theta, state)`.",
+   "starterCode": "import cmath, math\n\ndef rx(theta, state):\n    # Rx(theta) = [[cos(t/2), -i*sin(t/2)], [-i*sin(t/2), cos(t/2)]]\n    pass\n\ndef ry(theta, state):\n    # Ry(theta) = [[cos(t/2), -sin(t/2)], [sin(t/2), cos(t/2)]]\n    pass\n\ndef rz(theta, state):\n    # Rz(theta) = [[e^(-i*t/2), 0], [0, e^(i*t/2)]]\n    pass\n\nresult = ry(math.pi, [1, 0])\nprint(round(abs(result[0]), 4))\nprint(round(abs(result[1]), 4))\n",
+   "solution": "import cmath, math\n\ndef rx(theta, state):\n    c = math.cos(theta / 2)\n    s = math.sin(theta / 2)\n    return [\n        c * complex(state[0]) + (-1j * s) * complex(state[1]),\n        (-1j * s) * complex(state[0]) + c * complex(state[1])\n    ]\n\ndef ry(theta, state):\n    c = math.cos(theta / 2)\n    s = math.sin(theta / 2)\n    return [\n        c * complex(state[0]) + (-s) * complex(state[1]),\n        s * complex(state[0]) + c * complex(state[1])\n    ]\n\ndef rz(theta, state):\n    return [\n        cmath.exp(-1j * theta / 2) * complex(state[0]),\n        cmath.exp(1j * theta / 2) * complex(state[1])\n    ]\n\nresult = ry(math.pi, [1, 0])\nprint(round(abs(result[0]), 4))\nprint(round(abs(result[1]), 4))\n",
+   "tests": [
+    {
+     "name": "Ry(π)|0⟩ = |1⟩",
+     "expected": "0.0\n1.0\n"
+    },
+    {
+     "name": "Rx(π)|0⟩ flips to |1⟩ (with phase -i)",
+     "code": "{{FUNC}}\nresult = rx(math.pi, [1, 0])\nprint(round(abs(result[0]), 4))\nprint(round(abs(result[1]), 4))",
+     "expected": "0.0\n1.0\n"
+    },
+    {
+     "name": "Rz(π)|0⟩ changes phase only, amplitude unchanged",
+     "code": "{{FUNC}}\nresult = rz(math.pi, [1, 0])\nprint(round(abs(result[0]), 4))\nprint(round(abs(result[1]), 4))",
+     "expected": "1.0\n0.0\n"
+    },
+    {
+     "name": "Rx(π/2)|0⟩ creates equal superposition",
+     "code": "{{FUNC}}\nresult = rx(math.pi / 2, [1, 0])\nprint(round(abs(result[0]), 4))\nprint(round(abs(result[1]), 4))",
+     "expected": "0.7071\n0.7071\n"
+    }
+   ]
+  },
+  {
+   "id": "bloch-sphere",
+   "title": "Bloch Sphere Coordinates",
+   "chapterId": "advanced-gates",
+   "content": "## The Bloch Sphere\n\nEvery pure single-qubit state can be represented as a point on the surface of the **Bloch sphere** — a unit sphere in 3D space.\n\n### Parametrization\n\nAny normalized qubit state can be written as:\n\n$$|\\psi\\rangle = \\cos\\frac{\\theta}{2}|0\\rangle + e^{i\\phi}\\sin\\frac{\\theta}{2}|1\\rangle$$\n\nwhere:\n- $\\theta \\in [0, \\pi]$ is the **polar angle** (latitude from the north pole)\n- $\\phi \\in [0, 2\\pi)$ is the **azimuthal angle** (longitude)\n\n### Key Points on the Bloch Sphere\n\n| State | $\\theta$ | $\\phi$ | Location |\n|-------|-----------|---------|----------|\n| $|0\\rangle$ | $0$ | any | North pole |\n| $|1\\rangle$ | $\\pi$ | any | South pole |\n| $|+\\rangle = \\frac{|0\\rangle+|1\\rangle}{\\sqrt{2}}$ | $\\frac{\\pi}{2}$ | $0$ | $+X$ axis |\n| $|-\\rangle = \\frac{|0\\rangle-|1\\rangle}{\\sqrt{2}}$ | $\\frac{\\pi}{2}$ | $\\pi$ | $-X$ axis |\n| $|L\\rangle = \\frac{|0\\rangle+i|1\\rangle}{\\sqrt{2}}$ | $\\frac{\\pi}{2}$ | $\\frac{\\pi}{2}$ | $+Y$ axis |\n| $|R\\rangle = \\frac{|0\\rangle-i|1\\rangle}{\\sqrt{2}}$ | $\\frac{\\pi}{2}$ | $\\frac{3\\pi}{2}$ | $-Y$ axis |\n\n### Extracting Angles from a State\n\nGiven a normalized state $[\\alpha, \\beta]$:\n\n$$\\theta = 2\\arccos(|\\alpha|)$$\n\n$$\\phi = \\arg(\\beta) - \\arg(\\alpha) \\pmod{2\\pi}$$\n\nWhen $|\\alpha| \\approx 0$ (i.e., the state is near $|1\\rangle$), $\\alpha$ has no well-defined argument, so we set $\\phi = 0$ by convention.\n\n### Implementation\n\n```python\nimport cmath, math\n\ndef bloch_angles(state):\n    alpha = complex(state[0])\n    beta = complex(state[1])\n    theta = 2 * math.acos(min(abs(alpha), 1.0))\n    if abs(alpha) < 1e-10:\n        phi = 0.0\n    else:\n        phi = (cmath.phase(beta) - cmath.phase(alpha)) % (2 * math.pi)\n    return (theta, phi)\n```\n\n### Why the Bloch Sphere Matters\n\n- **Gate actions** become geometric rotations: X is a $\\pi$-rotation around the X axis, H is a $\\pi$-rotation around the $(X+Z)/\\sqrt{2}$ axis.\n- **Decoherence** contracts the Bloch sphere inward — mixed states live inside the sphere.\n- **Visualization** makes it easy to reason about the effect of gate sequences.\n\n### Your Task\n\nImplement `bloch_angles(state)` that returns `(theta, phi)` for a normalized qubit state.",
+   "starterCode": "import cmath, math\n\ndef bloch_angles(state):\n    # theta = 2 * acos(|alpha|)\n    # phi = (arg(beta) - arg(alpha)) mod 2*pi  (0.0 if |alpha| < 1e-10)\n    pass\n\ntheta, phi = bloch_angles([1, 0])\nprint(round(theta, 4))\nprint(round(phi, 4))\n",
+   "solution": "import cmath, math\n\ndef bloch_angles(state):\n    alpha = complex(state[0])\n    beta = complex(state[1])\n    theta = 2 * math.acos(min(abs(alpha), 1.0))\n    if abs(alpha) < 1e-10:\n        phi = 0.0\n    else:\n        phi = (cmath.phase(beta) - cmath.phase(alpha)) % (2 * math.pi)\n    return (theta, phi)\n\ntheta, phi = bloch_angles([1, 0])\nprint(round(theta, 4))\nprint(round(phi, 4))\n",
+   "tests": [
+    {
+     "name": "|0⟩ is at the north pole (θ=0, φ=0)",
+     "expected": "0.0\n0.0\n"
+    },
+    {
+     "name": "|1⟩ is at the south pole (θ=π)",
+     "code": "{{FUNC}}\ntheta, phi = bloch_angles([0, 1])\nprint(round(theta, 4))\nprint(round(phi, 4))",
+     "expected": "3.1416\n0.0\n"
+    },
+    {
+     "name": "|+⟩ lies on the equator (θ=π/2, φ=0)",
+     "code": "{{FUNC}}\nimport math\nsq2 = 1/math.sqrt(2)\ntheta, phi = bloch_angles([sq2, sq2])\nprint(round(theta, 4))\nprint(round(phi, 4))",
+     "expected": "1.5708\n0.0\n"
+    },
+    {
+     "name": "|L⟩ = (|0⟩+i|1⟩)/√2 has φ=π/2",
+     "code": "{{FUNC}}\nimport math\nsq2 = 1/math.sqrt(2)\ntheta, phi = bloch_angles([sq2, 1j*sq2])\nprint(round(theta, 4))\nprint(round(phi, 4))",
+     "expected": "1.5708\n1.5708\n"
+    }
+   ]
+  },
+  {
+   "id": "toffoli",
+   "title": "The Toffoli Gate (CCNOT)",
+   "chapterId": "multi-qubit-gates",
+   "content": "## The Toffoli Gate\n\nThe **Toffoli gate** (also called CCNOT or controlled-controlled-NOT) is a universal reversible 3-qubit gate. It flips the **target** qubit if and only if both **control** qubits are in state $|1\\rangle$.\n\n### Truth Table\n\n| $q_0$ | $q_1$ | $q_2$ (target) | Output $q_2$ |\n|--------|--------|-----------------|--------------|\n| 0 | 0 | 0 | 0 |\n| 0 | 0 | 1 | 1 |\n| 0 | 1 | 0 | 0 |\n| 0 | 1 | 1 | 1 |\n| 1 | 0 | 0 | 0 |\n| 1 | 0 | 1 | 1 |\n| 1 | 1 | 0 | **1** ← flipped |\n| 1 | 1 | 1 | **0** ← flipped |\n\n### State Vector Representation\n\nA 3-qubit system has $2^3 = 8$ basis states. We index them as:\n\n$$\\text{index} = q_0 \\cdot 4 + q_1 \\cdot 2 + q_2$$\n\nSo the basis states map to indices:\n\n| Index | State |\n|-------|-------|\n| 0 | $|000\\rangle$ |\n| 1 | $|001\\rangle$ |\n| 2 | $|010\\rangle$ |\n| 3 | $|011\\rangle$ |\n| 4 | $|100\\rangle$ |\n| 5 | $|101\\rangle$ |\n| 6 | $|110\\rangle$ |\n| 7 | $|111\\rangle$ |\n\nThe Toffoli gate **swaps amplitudes at indices 6 and 7** — it exchanges $|110\\rangle \\leftrightarrow |111\\rangle$.\n\n### Universality\n\nThe Toffoli gate is **classically universal**: any Boolean function can be computed reversibly using Toffoli gates. Combined with the Hadamard gate, it is also **quantum universal**.\n\n### Self-Inverse\n\nLike CNOT, the Toffoli gate is its own inverse: applying it twice returns to the original state.\n\n$$\\text{Toffoli}^2 = I$$\n\n### Implementation\n\n```python\ndef toffoli(state):\n    result = list(state)\n    result[6], result[7] = state[7], state[6]\n    return result\n```\n\n### Your Task\n\nImplement `toffoli(state)` for an 8-element state vector that swaps the amplitudes of $|110\\rangle$ and $|111\\rangle$.",
+   "starterCode": "def toffoli(state):\n    # Swap amplitudes at indices 6 (|110>) and 7 (|111>)\n    pass\n\n# |110> should become |111>\nresult = toffoli([0,0,0,0,0,0,1,0])\nprint(result[7])\nprint(result[6])\n",
+   "solution": "def toffoli(state):\n    result = list(state)\n    result[6], result[7] = state[7], state[6]\n    return result\n\n# |110> should become |111>\nresult = toffoli([0,0,0,0,0,0,1,0])\nprint(result[7])\nprint(result[6])\n",
+   "tests": [
+    {
+     "name": "Toffoli maps |110⟩ → |111⟩",
+     "expected": "1\n0\n"
+    },
+    {
+     "name": "Toffoli maps |111⟩ → |110⟩",
+     "code": "{{FUNC}}\nresult = toffoli([0,0,0,0,0,0,0,1])\nprint(result[6])",
+     "expected": "1\n"
+    },
+    {
+     "name": "Toffoli leaves |010⟩ unchanged",
+     "code": "{{FUNC}}\nresult = toffoli([0,0,1,0,0,0,0,0])\nprint(result[2])",
+     "expected": "1\n"
+    },
+    {
+     "name": "Toffoli is self-inverse",
+     "code": "{{FUNC}}\nresult = toffoli(toffoli([0,0,0,0,0,0,1,0]))\nprint(result[6])",
+     "expected": "1\n"
+    }
+   ]
+  },
+  {
+   "id": "swap",
+   "title": "The SWAP Gate",
+   "chapterId": "multi-qubit-gates",
+   "content": "## The SWAP Gate\n\nThe **SWAP gate** exchanges the states of two qubits:\n\n$$\\text{SWAP}|01\\rangle = |10\\rangle \\qquad \\text{SWAP}|10\\rangle = |01\\rangle$$\n\nIt leaves $|00\\rangle$ and $|11\\rangle$ unchanged.\n\n### Matrix Representation\n\n$$\\text{SWAP} = \\begin{pmatrix} 1 & 0 & 0 & 0 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 1 & 0 & 0 \\\\ 0 & 0 & 0 & 1 \\end{pmatrix}$$\n\n### State Vector Indexing\n\nA 2-qubit system has 4 basis states indexed as $q_0 \\cdot 2 + q_1$:\n\n| Index | State |\n|-------|-------|\n| 0 | $|00\\rangle$ |\n| 1 | $|01\\rangle$ |\n| 2 | $|10\\rangle$ |\n| 3 | $|11\\rangle$ |\n\nSWAP exchanges the amplitudes at **indices 1 and 2** — swapping $|01\\rangle \\leftrightarrow |10\\rangle$.\n\n### Decomposition into CNOTs\n\nThe SWAP gate can be decomposed into three CNOT gates:\n\n$$\\text{SWAP} = \\text{CNOT}_{01} \\cdot \\text{CNOT}_{10} \\cdot \\text{CNOT}_{01}$$\n\nThis decomposition is useful in hardware where direct qubit-qubit connectivity is limited.\n\n### Self-Inverse\n\nLike CNOT and Toffoli, SWAP is its own inverse:\n\n$$\\text{SWAP}^2 = I$$\n\n### Applications\n\n- **Qubit routing**: moving quantum information between non-adjacent qubits in hardware\n- **Quantum sorting networks**: sorting qubit registers\n- **iSWAP**: a variant $\\text{iSWAP}|01\\rangle = i|10\\rangle$ used in superconducting processors\n\n### Implementation\n\n```python\ndef swap_gate(state):\n    result = list(state)\n    result[1], result[2] = state[2], state[1]\n    return result\n```\n\n### Your Task\n\nImplement `swap_gate(state)` for a 4-element 2-qubit state vector that swaps the amplitudes of $|01\\rangle$ (index 1) and $|10\\rangle$ (index 2).",
+   "starterCode": "def swap_gate(state):\n    # Swap amplitudes at indices 1 (|01>) and 2 (|10>)\n    pass\n\n# |01> should become |10>\nresult = swap_gate([0.0, 1.0, 0.0, 0.0])\nprint(result[2])\nprint(result[1])\n",
+   "solution": "def swap_gate(state):\n    result = list(state)\n    result[1], result[2] = state[2], state[1]\n    return result\n\n# |01> should become |10>\nresult = swap_gate([0.0, 1.0, 0.0, 0.0])\nprint(result[2])\nprint(result[1])\n",
+   "tests": [
+    {
+     "name": "SWAP maps |01⟩ → |10⟩",
+     "expected": "1.0\n0.0\n"
+    },
+    {
+     "name": "SWAP maps |10⟩ → |01⟩",
+     "code": "{{FUNC}}\nresult = swap_gate([0.0, 0.0, 1.0, 0.0])\nprint(result[1])",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "SWAP leaves |00⟩ unchanged",
+     "code": "{{FUNC}}\nresult = swap_gate([1.0, 0.0, 0.0, 0.0])\nprint(result[0])",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "SWAP leaves |11⟩ unchanged",
+     "code": "{{FUNC}}\nresult = swap_gate([0.0, 0.0, 0.0, 1.0])\nprint(result[3])",
+     "expected": "1.0\n"
+    }
+   ]
+  },
+  {
+   "id": "controlled-phase",
+   "title": "Controlled-Phase Gate",
+   "chapterId": "qft",
+   "content": "## The Controlled-Phase Gate $CR_k$\n\nThe **controlled-phase gate** $CR_k$ is fundamental to the Quantum Fourier Transform. It applies a phase $e^{2\\pi i/2^k}$ to the $|11\\rangle$ component only, leaving all other basis states unchanged:\n\n$$CR_k = \\begin{pmatrix}1&0&0&0\\\\0&1&0&0\\\\0&0&1&0\\\\0&0&0&e^{2\\pi i/2^k}\\end{pmatrix}$$\n\nThe state vector for a 2-qubit system is represented as a 4-element list ordered by basis state:\n\n$$|\\psi\\rangle = c_{00}|00\\rangle + c_{01}|01\\rangle + c_{10}|10\\rangle + c_{11}|11\\rangle$$\n\nSo the list `[c00, c01, c10, c11]` maps index 0 → $|00\\rangle$, index 1 → $|01\\rangle$, index 2 → $|10\\rangle$, index 3 → $|11\\rangle$.\n\n### Special Cases\n\n- $k=1$: phase $= e^{i\\pi} = -1$ (a $Z$ gate on the target, conditioned on control)\n- $k=2$: phase $= e^{i\\pi/2} = i$ (the $S$ gate, conditioned)\n- $k=3$: phase $= e^{i\\pi/4} = \\frac{1+i}{\\sqrt{2}}$ (the $T$ gate, conditioned)\n\n```python\nimport cmath, math\n\ndef cphase(k, state):\n    phase = cmath.exp(2j * math.pi / (2**k))\n    result = list(state)\n    result[3] = state[3] * phase\n    return result\n\n# k=1 applies e^(iπ) = -1 to |11⟩ amplitude\nresult = cphase(1, [0, 0, 0, 1.0])\nprint(round(abs(result[3]), 4))    # 1.0\nprint(round(result[3].real, 4))    # -1.0\n```\n\n### Why CR_k Matters\n\nIn the QFT circuit, $CR_k$ gates with increasing $k$ build up finer phase increments. The $k$-th gate contributes a phase of $2\\pi / 2^k$ radians, so larger $k$ values give smaller phase kicks — encoding higher-frequency information into the transform.\n\n### Your Task\n\nImplement `cphase(k, state)` where:\n- `k` is a positive integer (the phase order)\n- `state` is a 4-element list representing amplitudes $[c_{00}, c_{01}, c_{10}, c_{11}]$\n\nThe function returns a new list with the $|11\\rangle$ amplitude multiplied by $e^{2\\pi i/2^k}$.",
+   "starterCode": "import cmath, math\n\ndef cphase(k, state):\n    # Apply phase e^(2πi/2^k) to the |11⟩ component (index 3)\n    pass\n\nresult = cphase(1, [0, 0, 0, 1.0])\nprint(round(abs(result[3]), 4))\nprint(round(result[3].real, 4))\n",
+   "solution": "import cmath, math\n\ndef cphase(k, state):\n    phase = cmath.exp(2j * math.pi / (2**k))\n    result = list(state)\n    result[3] = state[3] * phase\n    return result\n\nresult = cphase(1, [0, 0, 0, 1.0])\nprint(round(abs(result[3]), 4))\nprint(round(result[3].real, 4))\n",
+   "tests": [
+    {
+     "name": "cphase(1, [0,0,0,1.0]) applies e^(iπ)=-1: abs=1.0, real=-1.0",
+     "expected": "1.0\n-1.0\n"
+    },
+    {
+     "name": "cphase(2, [0,0,0,1.0]) applies e^(iπ/2)=i: abs=1.0, imag=1.0",
+     "code": "{{FUNC}}\nresult = cphase(2, [0, 0, 0, 1.0])\nprint(round(abs(result[3]), 4))\nprint(round(result[3].imag, 4))",
+     "expected": "1.0\n1.0\n"
+    },
+    {
+     "name": "cphase(1, [1.0,0,0,0]) leaves |00⟩ unchanged: abs=1.0",
+     "code": "{{FUNC}}\nresult = cphase(1, [1.0, 0, 0, 0])\nprint(round(abs(result[0]), 4))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "cphase(3, [0,0,0,1.0]) applies e^(iπ/4): abs=1.0, real=0.7071",
+     "code": "{{FUNC}}\nresult = cphase(3, [0, 0, 0, 1.0])\nprint(round(abs(result[3]), 4))\nprint(round(result[3].real, 4))",
+     "expected": "1.0\n0.7071\n"
+    }
+   ]
+  },
+  {
+   "id": "qft",
+   "title": "Quantum Fourier Transform",
+   "chapterId": "qft",
+   "content": "## The Quantum Fourier Transform\n\nThe **Quantum Fourier Transform (QFT)** is the quantum analogue of the Discrete Fourier Transform. It is a unitary operation that maps basis states as:\n\n$$\\text{QFT}|j\\rangle = \\frac{1}{\\sqrt{N}}\\sum_{k=0}^{N-1} e^{2\\pi i jk/N}|k\\rangle$$\n\nwhere $N = 2^n$ for an $n$-qubit system.\n\nFor a general superposition $|\\psi\\rangle = \\sum_j c_j|j\\rangle$, linearity gives the $k$-th output amplitude:\n\n$$\\text{QFT}|\\psi\\rangle_k = \\frac{1}{\\sqrt{N}}\\sum_{j=0}^{N-1} c_j\\, e^{2\\pi ijk/N}$$\n\n### Connection to the Hadamard Gate\n\nFor a single qubit ($N=2$), the QFT is exactly the **Hadamard gate** $H$:\n\n$$H = \\frac{1}{\\sqrt{2}}\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix}$$\n\nApplying $H$ to $|0\\rangle = [1, 0]$ gives $[1/\\sqrt{2},\\, 1/\\sqrt{2}]$ — equal superposition.\n\n### Unitarity\n\nThe QFT is **unitary**: it preserves the norm of the state vector. If $\\sum_j |c_j|^2 = 1$, then $\\sum_k |\\text{QFT}(\\psi)_k|^2 = 1$.\n\n```python\nimport cmath, math\n\ndef qft(state):\n    N = len(state)\n    result = []\n    for k in range(N):\n        amp = sum(state[j] * cmath.exp(2j * math.pi * j * k / N)\n                  for j in range(N))\n        result.append(amp / math.sqrt(N))\n    return result\n\n# QFT on |0⟩ is the Hadamard: each amplitude = 1/√2\nresult = qft([1.0, 0.0])\nprint(round(abs(result[0]), 4))  # 0.7071\nprint(round(abs(result[1]), 4))  # 0.7071\n```\n\n### Applications\n\nThe QFT is a key subroutine in:\n- **Shor's algorithm** — integer factorization in polynomial time\n- **Quantum phase estimation** — extracting eigenphases of unitary operators\n- **Hidden subgroup problems** — a broad class of quantum speedups\n\n### Your Task\n\nImplement `qft(state)` that takes an $N$-element amplitude list and returns the QFT output as a list of complex amplitudes. Use the formula:\n\n$$\\text{result}[k] = \\frac{1}{\\sqrt{N}}\\sum_{j=0}^{N-1} \\text{state}[j]\\cdot e^{2\\pi ijk/N}$$",
+   "starterCode": "import cmath, math\n\ndef qft(state):\n    # Compute the Quantum Fourier Transform of state\n    pass\n\nresult = qft([1.0, 0.0])\nprint(round(abs(result[0]), 4))\nprint(round(abs(result[1]), 4))\n",
+   "solution": "import cmath, math\n\ndef qft(state):\n    N = len(state)\n    result = []\n    for k in range(N):\n        amp = sum(state[j] * cmath.exp(2j * math.pi * j * k / N) for j in range(N))\n        result.append(amp / math.sqrt(N))\n    return result\n\nresult = qft([1.0, 0.0])\nprint(round(abs(result[0]), 4))\nprint(round(abs(result[1]), 4))\n",
+   "tests": [
+    {
+     "name": "qft([1.0, 0.0]) → Hadamard on |0⟩: both amplitudes 0.7071",
+     "expected": "0.7071\n0.7071\n"
+    },
+    {
+     "name": "qft([1.0,0.0,0.0,0.0]) → uniform superposition: all abs = 0.5",
+     "code": "{{FUNC}}\nresult = qft([1.0, 0.0, 0.0, 0.0])\nfor x in result:\n    print(round(abs(x), 4))",
+     "expected": "0.5\n0.5\n0.5\n0.5\n"
+    },
+    {
+     "name": "qft preserves norm: sum of |amp|² = 1.0",
+     "code": "{{FUNC}}\nstate = [0.5, 0.5, 0.5, 0.5]\nresult = qft(state)\nprint(round(sum(abs(x)**2 for x in result), 4))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "qft([0.0, 1.0]) → QFT on |1⟩: both abs = 0.7071",
+     "code": "{{FUNC}}\nresult = qft([0.0, 1.0])\nprint(round(abs(result[0]), 4))\nprint(round(abs(result[1]), 4))",
+     "expected": "0.7071\n0.7071\n"
+    }
+   ]
+  },
+  {
+   "id": "inverse-qft",
+   "title": "Inverse Quantum Fourier Transform",
+   "chapterId": "qft",
+   "content": "## The Inverse QFT\n\nThe **Inverse Quantum Fourier Transform (IQFT)** is the conjugate transpose (adjoint) of the QFT. Since the QFT is unitary, its inverse is obtained by negating the exponent:\n\n$$\\text{IQFT}(\\psi)_k = \\frac{1}{\\sqrt{N}}\\sum_{j=0}^{N-1} c_j\\, e^{-2\\pi ijk/N}$$\n\nThis is the defining property of a unitary operator: $U^\\dagger U = I$.\n\n### Round-Trip Identity\n\nApplying QFT then IQFT recovers the original state (up to floating-point precision):\n\n$$\\text{IQFT}(\\text{QFT}(|\\psi\\rangle)) = |\\psi\\rangle$$\n\n### Example: Recovering $|0\\rangle$\n\nThe QFT of $|0\\rangle = [1,0,0,0]$ is the uniform superposition $[\\tfrac{1}{2}, \\tfrac{1}{2}, \\tfrac{1}{2}, \\tfrac{1}{2}]$.\n\nApplying IQFT to this uniform superposition:\n\n$$\\text{IQFT}(\\psi)_0 = \\frac{1}{2}\\sum_{j=0}^{3} \\frac{1}{2} \\cdot e^{0} = \\frac{1}{2} \\cdot \\frac{4}{2} = 1$$\n\n$$\\text{IQFT}(\\psi)_1 = \\frac{1}{2}\\sum_{j=0}^{3} \\frac{1}{2} \\cdot e^{-2\\pi ij/4} = \\frac{1}{4}(1 + (-i) + (-1) + i) = 0$$\n\nAll higher components vanish similarly — returning $|0\\rangle$ exactly.\n\n```python\nimport cmath, math\n\ndef iqft(state):\n    N = len(state)\n    result = []\n    for k in range(N):\n        amp = sum(state[j] * cmath.exp(-2j * math.pi * j * k / N)\n                  for j in range(N))\n        result.append(amp / math.sqrt(N))\n    return result\n\n# IQFT of uniform superposition recovers |0⟩\nresult = iqft([0.5, 0.5, 0.5, 0.5])\nprint(round(abs(result[0]), 4))  # 1.0\nprint(round(abs(result[1]), 4))  # 0.0\n```\n\n### Role in Quantum Algorithms\n\nThe IQFT is used in **Quantum Phase Estimation**: after building up phase information in the ancilla register via controlled-$U$ operations, the IQFT converts that phase into a readable binary fraction.\n\n### Your Task\n\nImplement `iqft(state)` using the formula above (note the negative sign in the exponent compared to QFT).",
+   "starterCode": "import cmath, math\n\ndef iqft(state):\n    # Compute the Inverse QFT: use -2πi in the exponent\n    pass\n\nresult = iqft([0.5, 0.5, 0.5, 0.5])\nprint(round(abs(result[0]), 4))\nprint(round(abs(result[1]), 4))\n",
+   "solution": "import cmath, math\n\ndef iqft(state):\n    N = len(state)\n    result = []\n    for k in range(N):\n        amp = sum(state[j] * cmath.exp(-2j * math.pi * j * k / N) for j in range(N))\n        result.append(amp / math.sqrt(N))\n    return result\n\nresult = iqft([0.5, 0.5, 0.5, 0.5])\nprint(round(abs(result[0]), 4))\nprint(round(abs(result[1]), 4))\n",
+   "tests": [
+    {
+     "name": "iqft([0.5,0.5,0.5,0.5]) → recovers |0⟩: abs[0]=1.0, abs[1]=0.0",
+     "expected": "1.0\n0.0\n"
+    },
+    {
+     "name": "iqft(qft([1,0,0,0])) round-trip → [1,0,0,0]: abs[0]=1.0, abs[1]=0.0",
+     "code": "{{FUNC}}\nimport cmath, math\n\ndef qft(state):\n    N = len(state)\n    result = []\n    for k in range(N):\n        amp = sum(state[j] * cmath.exp(2j * math.pi * j * k / N) for j in range(N))\n        result.append(amp / math.sqrt(N))\n    return result\n\nstate = [1.0, 0.0, 0.0, 0.0]\nrecovered = iqft(qft(state))\nprint(round(abs(recovered[0]), 4))\nprint(round(abs(recovered[1]), 4))",
+     "expected": "1.0\n0.0\n"
+    },
+    {
+     "name": "iqft([1.0, 0.0]) → uniform superposition: both abs = 0.7071",
+     "code": "{{FUNC}}\nresult = iqft([1.0, 0.0])\nprint(round(abs(result[0]), 4))\nprint(round(abs(result[1]), 4))",
+     "expected": "0.7071\n0.7071\n"
+    },
+    {
+     "name": "iqft preserves norm: sum of |amp|² = 1.0",
+     "code": "{{FUNC}}\nstate = [0.6, 0.0, 0.8, 0.0]\nresult = iqft(state)\nprint(round(sum(abs(x)**2 for x in result), 4))",
+     "expected": "1.0\n"
+    }
+   ]
+  },
+  {
+   "id": "phase-estimation",
+   "title": "Quantum Phase Estimation",
+   "chapterId": "qft",
+   "content": "## Quantum Phase Estimation (QPE)\n\n**Quantum Phase Estimation** solves a fundamental problem: given a unitary operator $U$ and one of its eigenstates $|\\psi\\rangle$, estimate the eigenphase $\\phi$ such that:\n\n$$U|\\psi\\rangle = e^{2\\pi i\\phi}|\\psi\\rangle$$\n\nThe algorithm uses $n$ ancilla qubits, giving precision $1/2^n$.\n\n### The QPE State\n\nAfter the QFT-based interference step, the amplitude for measuring outcome $m$ is:\n\n$$\\text{amplitude}(m) = \\frac{1}{N}\\sum_{k=0}^{N-1} e^{2\\pi i(\\phi N - m)k/N}$$\n\nwhere $N = 2^n$. This is a geometric series that peaks sharply when $m = \\phi N$.\n\n**When $\\phi N$ is an integer** (exact case), the sum equals 1 for $m = \\phi N$ and 0 for all other $m$ — perfect estimation!\n\nFor example, with $\\phi = 0.25$ and $n = 2$ bits ($N=4$):\n- $\\phi N = 1$, so amplitude is 1 for $m=1$ and 0 for $m \\in \\{0, 2, 3\\}$\n- Measurement returns 1 with certainty; estimate $= 1/4 = 0.25$ ✓\n\n### Algorithm Summary\n\n1. Initialize $n$ ancilla qubits in $|0\\rangle^{\\otimes n}$\n2. Apply Hadamard to each ancilla → uniform superposition\n3. Apply controlled-$U^{2^k}$ for $k = 0, 1, \\ldots, n-1$\n4. Apply inverse QFT to ancilla register\n5. Measure ancilla → outcome $m$; estimate $\\hat{\\phi} = m / 2^n$\n\n```python\nimport cmath, math\n\ndef qpe_state(phase, n_bits):\n    N = 2 ** n_bits\n    amplitudes = []\n    for m in range(N):\n        amp = 0\n        for k in range(N):\n            amp += cmath.exp(2j * math.pi * (phase * N - m) * k / N)\n        amp /= N\n        amplitudes.append(amp)\n    return amplitudes\n\ndef phase_estimation(phase, n_bits):\n    amps = qpe_state(phase, n_bits)\n    probs = [abs(a)**2 for a in amps]\n    best = max(range(len(probs)), key=lambda i: probs[i])\n    return best / (2**n_bits)\n\nprint(phase_estimation(0.25, 2))  # 0.25\n```\n\n### Precision Scaling\n\nWith $n$ ancilla bits, QPE can distinguish phases that differ by at least $1/2^n$. Doubling precision requires one extra qubit — an exponential improvement over classical repeated sampling.\n\n### Your Task\n\nImplement both functions:\n- `qpe_state(phase, n_bits)` — returns the $N = 2^{n}$ complex amplitudes\n- `phase_estimation(phase, n_bits)` — returns the estimated phase as a float",
+   "starterCode": "import cmath, math\n\ndef qpe_state(phase, n_bits):\n    # Compute amplitudes: for each m, sum over k of exp(2πi*(phase*N - m)*k/N) / N\n    pass\n\ndef phase_estimation(phase, n_bits):\n    # Return best / N where best is the most probable measurement outcome\n    pass\n\nprint(phase_estimation(0.25, 2))\n",
+   "solution": "import cmath, math\n\ndef qpe_state(phase, n_bits):\n    N = 2 ** n_bits\n    amplitudes = []\n    for m in range(N):\n        amp = 0\n        for k in range(N):\n            amp += cmath.exp(2j * math.pi * (phase * N - m) * k / N)\n        amp /= N\n        amplitudes.append(amp)\n    return amplitudes\n\ndef phase_estimation(phase, n_bits):\n    amps = qpe_state(phase, n_bits)\n    probs = [abs(a)**2 for a in amps]\n    best = max(range(len(probs)), key=lambda i: probs[i])\n    return best / (2**n_bits)\n\nprint(phase_estimation(0.25, 2))\n",
+   "tests": [
+    {
+     "name": "phase_estimation(0.25, 2) → 0.25 exactly",
+     "expected": "0.25\n"
+    },
+    {
+     "name": "phase_estimation(0.5, 3) → 0.5",
+     "code": "{{FUNC}}\nprint(phase_estimation(0.5, 3))",
+     "expected": "0.5\n"
+    },
+    {
+     "name": "phase_estimation(0.125, 4) → 0.125",
+     "code": "{{FUNC}}\nprint(phase_estimation(0.125, 4))",
+     "expected": "0.125\n"
+    },
+    {
+     "name": "phase_estimation(0.75, 2) → 0.75",
+     "code": "{{FUNC}}\nprint(phase_estimation(0.75, 2))",
+     "expected": "0.75\n"
+    }
+   ]
+  },
+  {
+   "id": "teleportation",
+   "title": "Quantum Teleportation",
+   "chapterId": "protocols",
+   "content": "## Quantum Teleportation\n\n**Quantum teleportation** transmits an unknown qubit state $|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle$ from Alice to Bob using only a pre-shared Bell pair and 2 classical bits of communication.\n\nCrucially, no quantum channel is used after the setup — only classical communication. The quantum information \"teleports\" because the entanglement carries the correlations.\n\n### The Protocol\n\n**Setup:** Alice and Bob share the Bell pair $|\\Phi^+\\rangle = \\frac{|00\\rangle + |11\\rangle}{\\sqrt{2}}$.\n\n**Step 1 — Bell Measurement:** Alice performs a joint measurement on her target qubit and her half of the Bell pair. This projects onto one of four Bell states, yielding two classical bits $(m_0, m_1)$.\n\n**Step 2 — Classical Communication:** Alice sends $(m_0, m_1)$ to Bob.\n\n**Step 3 — Correction:** Bob applies $X^{m_1} Z^{m_0}$ to his qubit.\n\n### Bob's State Before Correction\n\n| $(m_0, m_1)$ | Bob's qubit |\n|---|---|\n| $(0, 0)$ | $\\alpha|0\\rangle + \\beta|1\\rangle$ |\n| $(0, 1)$ | $\\beta|0\\rangle + \\alpha|1\\rangle$ |\n| $(1, 0)$ | $\\alpha|0\\rangle - \\beta|1\\rangle$ |\n| $(1, 1)$ | $-\\beta|0\\rangle + \\alpha|1\\rangle$ |\n\n### Applying the Correction\n\nThe $X$ gate swaps amplitudes; the $Z$ gate negates the second:\n\n- $m_1 = 1$: swap $\\alpha \\leftrightarrow \\beta$\n- $m_0 = 1$: negate $\\beta$\n\nAfter both corrections, Bob always holds the original $|\\psi\\rangle$.\n\n```python\nimport math\n\ndef teleport_correction(bob_state, m0, m1):\n    alpha, beta = complex(bob_state[0]), complex(bob_state[1])\n    if m1:\n        alpha, beta = beta, alpha   # X gate\n    if m0:\n        beta = -beta                # Z gate\n    norm = math.sqrt(abs(alpha)**2 + abs(beta)**2)\n    return [alpha / norm, beta / norm]\n\ndef teleport(state):\n    alpha, beta = complex(state[0]), complex(state[1])\n    sq2 = 1 / math.sqrt(2)\n    raw = [alpha * sq2, beta * sq2]\n    norm = math.sqrt(abs(raw[0])**2 + abs(raw[1])**2)\n    return [raw[0]/norm, raw[1]/norm]\n\nresult = teleport([1, 0])\nprint(round(abs(result[0]), 4))  # 1.0\nprint(round(abs(result[1]), 4))  # 0.0\n```\n\n### No-Cloning Theorem\n\nTeleportation does not violate the **no-cloning theorem**: Alice's original qubit is destroyed by her Bell measurement. The state is transferred, not copied.\n\n### Your Task\n\nImplement two functions:\n\n1. `teleport_correction(bob_state, m0, m1)` — applies $X^{m_1} Z^{m_0}$ to Bob's 2-element state list, then normalizes.\n2. `teleport(state)` — simulates the deterministic $(0,0)$ outcome path, returning the normalized recovered state.",
+   "starterCode": "import math\n\ndef teleport_correction(bob_state, m0, m1):\n    # Apply X if m1=1 (swap amplitudes), Z if m0=1 (negate second), then normalize\n    pass\n\ndef teleport(state):\n    # Simulate (0,0) outcome: scale by 1/√2 then normalize\n    pass\n\nresult = teleport([1, 0])\nprint(round(abs(result[0]), 4))\nprint(round(abs(result[1]), 4))\n",
+   "solution": "import math\n\ndef teleport_correction(bob_state, m0, m1):\n    alpha, beta = complex(bob_state[0]), complex(bob_state[1])\n    if m1:\n        alpha, beta = beta, alpha\n    if m0:\n        beta = -beta\n    norm = math.sqrt(abs(alpha)**2 + abs(beta)**2)\n    return [alpha / norm, beta / norm]\n\ndef teleport(state):\n    alpha, beta = complex(state[0]), complex(state[1])\n    sq2 = 1 / math.sqrt(2)\n    raw = [alpha * sq2, beta * sq2]\n    norm = math.sqrt(abs(raw[0])**2 + abs(raw[1])**2)\n    return [raw[0]/norm, raw[1]/norm]\n\nresult = teleport([1, 0])\nprint(round(abs(result[0]), 4))\nprint(round(abs(result[1]), 4))\n",
+   "tests": [
+    {
+     "name": "teleport([1, 0]) → |0⟩ recovered: abs[0]=1.0, abs[1]=0.0",
+     "expected": "1.0\n0.0\n"
+    },
+    {
+     "name": "teleport([0, 1]) → |1⟩ recovered: abs[0]=0.0, abs[1]=1.0",
+     "code": "{{FUNC}}\nresult = teleport([0, 1])\nprint(round(abs(result[0]), 4))\nprint(round(abs(result[1]), 4))",
+     "expected": "0.0\n1.0\n"
+    },
+    {
+     "name": "teleport([1/√2, 1/√2]) → |+⟩ recovered: both abs = 0.7071",
+     "code": "{{FUNC}}\nimport math\nsq2 = 1 / math.sqrt(2)\nresult = teleport([sq2, sq2])\nprint(round(abs(result[0]), 4))\nprint(round(abs(result[1]), 4))",
+     "expected": "0.7071\n0.7071\n"
+    },
+    {
+     "name": "teleport_correction([-1/√2, 1/√2], 1, 1) → [0.7071, 0.7071]",
+     "code": "{{FUNC}}\nimport math\nsq2 = 1 / math.sqrt(2)\ncorrected = teleport_correction([-sq2, sq2], 1, 1)\nprint(round(abs(corrected[0]), 4))\nprint(round(abs(corrected[1]), 4))",
+     "expected": "0.7071\n0.7071\n"
+    }
+   ]
+  },
+  {
+   "id": "superdense-coding",
+   "title": "Superdense Coding",
+   "chapterId": "protocols",
+   "content": "## Superdense Coding\n\n**Superdense coding** is the quantum-classical dual of teleportation: where teleportation sends 1 qubit using 2 classical bits, superdense coding sends **2 classical bits using only 1 qubit** — provided Alice and Bob share a pre-established Bell pair.\n\nThis result is remarkable: no classical protocol can transmit 2 bits of information by sending a single bit. Entanglement is the resource that makes it possible.\n\n### The Bell Pair\n\nAlice and Bob start by sharing the Bell state:\n\n$$|\\Phi^+\\rangle = \\frac{|00\\rangle + |11\\rangle}{\\sqrt{2}}$$\n\nAlice holds qubit 0 (the first qubit); Bob holds qubit 1.\n\n### Encoding\n\nAlice encodes two classical bits $(b_0, b_1)$ by applying a gate to her qubit only:\n\n| $(b_0,\\, b_1)$ | Alice's gate | Resulting shared state |\n|---|---|---|\n| $(0, 0)$ | $I$ | $\\frac{\\|00\\rangle + \\|11\\rangle}{\\sqrt{2}} = |\\Phi^+\\rangle$ |\n| $(0, 1)$ | $X$ | $\\frac{\\|10\\rangle + \\|01\\rangle}{\\sqrt{2}} = |\\Psi^+\\rangle$ |\n| $(1, 0)$ | $Z$ | $\\frac{\\|00\\rangle - \\|11\\rangle}{\\sqrt{2}} = |\\Phi^-\\rangle$ |\n| $(1, 1)$ | $XZ$ | $\\frac{\\|10\\rangle - \\|01\\rangle}{\\sqrt{2}} = |\\Psi^-\\rangle$ |\n\nThe four resulting states are the four **Bell states** — an orthonormal basis.\n\n### Decoding\n\nBob receives Alice's qubit and applies:\n1. **CNOT** (Alice's qubit as control, Bob's as target)\n2. **Hadamard** on Alice's qubit\n\nThis uncomputes the Bell circuit and leaves the two qubits in one of $|00\\rangle$, $|01\\rangle$, $|10\\rangle$, $|11\\rangle$, which Bob measures directly.\n\n### State-Vector Convention\n\nIndex the 2-qubit computational basis as:\n$$[|00\\rangle,\\; |01\\rangle,\\; |10\\rangle,\\; |11\\rangle]$$\n\nso `state[i]` is the amplitude of the basis state whose binary representation is $i$.\n\n### Verifying the Decode Circuit\n\nFor each encoded Bell state, CNOT maps $|10\\rangle \\to |11\\rangle$ and $|11\\rangle \\to |10\\rangle$ (swaps entries 2 and 3), then $H$ on qubit 0 maps:\n$$\\frac{|0x\\rangle \\pm |1x\\rangle}{\\sqrt{2}} \\to |0x\\rangle \\text{ or } |1x\\rangle$$\n\nYou can verify all four cases in the solution walkthrough above.\n\n### Your Task\n\nImplement two functions:\n\n1. `encode_superdense(b0, b1)` — return the 4-element complex state vector after Alice applies her encoding gate to $|\\Phi^+\\rangle$.\n2. `decode_superdense(state)` — apply the CNOT + H decode circuit and return the recovered bits as a tuple `(b0, b1)`.",
+   "starterCode": "import math\n\ndef encode_superdense(b0, b1):\n    # Start from |Φ+⟩ and apply Alice's gate based on (b0, b1)\n    # Return 4-element list [amp_00, amp_01, amp_10, amp_11]\n    pass\n\ndef decode_superdense(state):\n    # Apply CNOT (swap indices 2 and 3), then H on qubit 0\n    # Return (b0, b1) from the dominant basis state\n    pass\n\nb0, b1 = decode_superdense(encode_superdense(0, 0))\nprint(b0, b1)\n",
+   "solution": "import math\n\ndef encode_superdense(b0, b1):\n    sq2 = 1 / math.sqrt(2)\n    if b0 == 0 and b1 == 0:\n        return [sq2, 0, 0, sq2]\n    elif b0 == 0 and b1 == 1:\n        return [0, sq2, sq2, 0]\n    elif b0 == 1 and b1 == 0:\n        return [sq2, 0, 0, -sq2]\n    else:\n        return [0, sq2, -sq2, 0]\n\ndef decode_superdense(state):\n    # CNOT: swap amplitudes of |10⟩ and |11⟩ (indices 2 and 3)\n    after_cnot = [state[0], state[1], state[3], state[2]]\n    # H on qubit 0: mix (|0x⟩, |1x⟩) pairs\n    sq2 = 1 / math.sqrt(2)\n    after_h = [\n        sq2 * (after_cnot[0] + after_cnot[2]),\n        sq2 * (after_cnot[1] + after_cnot[3]),\n        sq2 * (after_cnot[0] - after_cnot[2]),\n        sq2 * (after_cnot[1] - after_cnot[3]),\n    ]\n    probs = [abs(x) ** 2 for x in after_h]\n    best = max(range(4), key=lambda i: probs[i])\n    b0 = (best >> 1) & 1\n    b1 = best & 1\n    return (b0, b1)\n\nb0, b1 = decode_superdense(encode_superdense(0, 0))\nprint(b0, b1)\n",
+   "tests": [
+    {
+     "name": "encode/decode (0,0) → '0 0'",
+     "expected": "0 0\n"
+    },
+    {
+     "name": "encode/decode (0,1) → '0 1'",
+     "code": "{{FUNC}}\nb0, b1 = decode_superdense(encode_superdense(0, 1))\nprint(b0, b1)",
+     "expected": "0 1\n"
+    },
+    {
+     "name": "encode/decode (1,0) → '1 0'",
+     "code": "{{FUNC}}\nb0, b1 = decode_superdense(encode_superdense(1, 0))\nprint(b0, b1)",
+     "expected": "1 0\n"
+    },
+    {
+     "name": "encode/decode (1,1) → '1 1'",
+     "code": "{{FUNC}}\nb0, b1 = decode_superdense(encode_superdense(1, 1))\nprint(b0, b1)",
+     "expected": "1 1\n"
+    }
+   ]
+  },
+  {
+   "id": "bell-inequality",
+   "title": "Bell Inequalities & CHSH",
+   "chapterId": "protocols",
+   "content": "## Bell Inequalities & the CHSH Test\n\n**Bell's theorem** (1964) proves that no theory of local hidden variables can reproduce all predictions of quantum mechanics. The **CHSH inequality** (Clauser–Horne–Shimony–Holt) provides a practical experimental test.\n\n### Setup\n\nAlice and Bob each receive one qubit of a shared Bell pair. They independently choose measurement angles from sets $\\{a, a'\\}$ and $\\{b, b'\\}$ respectively. Each measurement outcome is $\\pm 1$.\n\nThe **correlation function** for angles $a$ and $b$ is:\n\n$$E(a, b) = \\langle A(a)\\, B(b) \\rangle$$\n\nwhere $A(a), B(b) \\in \\{+1, -1\\}$ are the measurement results.\n\n### The CHSH Inequality\n\nAny local hidden variable (LHV) theory must satisfy:\n\n$$|S| = |E(a,b) - E(a,b') + E(a',b) + E(a',b')| \\leq 2$$\n\nThis is the **classical bound**. If $|S| > 2$, the correlations cannot come from any LHV theory.\n\n### Quantum Prediction\n\nFor a maximally entangled Bell pair, the quantum correlation function is:\n\n$$E(a, b) = -\\cos\\!\\bigl(2(a - b)\\bigr)$$\n\nThe **Tsirelson bound** gives the maximum quantum value:\n\n$$|S|_{\\text{max}} = 2\\sqrt{2} \\approx 2.828$$\n\nThis is achieved with the optimal angle settings:\n\n$$a = 0,\\quad b = \\frac{\\pi}{8},\\quad a' = \\frac{\\pi}{4},\\quad b' = \\frac{3\\pi}{8}$$\n\n### Verifying the Optimal CHSH Value\n\nAt these angles:\n\n$$E\\!\\left(0, \\tfrac{\\pi}{8}\\right) = -\\cos\\!\\left(-\\tfrac{\\pi}{4}\\right) = -\\frac{1}{\\sqrt{2}}$$\n\n$$E\\!\\left(0, \\tfrac{3\\pi}{8}\\right) = -\\cos\\!\\left(-\\tfrac{3\\pi}{4}\\right) = +\\frac{1}{\\sqrt{2}}$$\n\n$$E\\!\\left(\\tfrac{\\pi}{4}, \\tfrac{\\pi}{8}\\right) = -\\cos\\!\\left(\\tfrac{\\pi}{4}\\right) = -\\frac{1}{\\sqrt{2}}$$\n\n$$E\\!\\left(\\tfrac{\\pi}{4}, \\tfrac{3\\pi}{8}\\right) = -\\cos\\!\\left(-\\tfrac{\\pi}{4}\\right) = -\\frac{1}{\\sqrt{2}}$$\n\n$$S = \\left(-\\frac{1}{\\sqrt{2}}\\right) - \\left(+\\frac{1}{\\sqrt{2}}\\right) + \\left(-\\frac{1}{\\sqrt{2}}\\right) + \\left(-\\frac{1}{\\sqrt{2}}\\right) = -2\\sqrt{2}$$\n\n$$|S| = 2\\sqrt{2} \\approx 2.8284 \\quad \\checkmark$$\n\n### Physical Significance\n\nExperiments (Aspect 1982, and many since) consistently measure $|S| \\approx 2.8$, ruling out local hidden variables. **Quantum entanglement is not just a computational trick — it is a fundamental feature of nature that cannot be explained classically.**\n\n### Your Task\n\nImplement:\n\n1. `bell_correlation(a, b)` — return $E(a, b) = -\\cos(2(a - b))$\n2. `chsh_value(a, b, a_prime, b_prime)` — return $S = E(a,b) - E(a,b') + E(a',b) + E(a',b')$",
+   "starterCode": "import math\n\ndef bell_correlation(a, b):\n    # Quantum correlation: -cos(2*(a - b))\n    pass\n\ndef chsh_value(a, b, a_prime, b_prime):\n    # CHSH expression: E(a,b) - E(a,b') + E(a',b) + E(a',b')\n    pass\n\nprint(round(bell_correlation(0, 0), 4))\n",
+   "solution": "import math\n\ndef bell_correlation(a, b):\n    return -math.cos(2 * (a - b))\n\ndef chsh_value(a, b, a_prime, b_prime):\n    return (bell_correlation(a, b) - bell_correlation(a, b_prime) +\n            bell_correlation(a_prime, b) + bell_correlation(a_prime, b_prime))\n\nprint(round(bell_correlation(0, 0), 4))\n",
+   "tests": [
+    {
+     "name": "bell_correlation(0, 0) = -cos(0) = -1.0",
+     "expected": "-1.0\n"
+    },
+    {
+     "name": "bell_correlation(0, π/4) = -cos(π/2) ≈ 0.0",
+     "code": "{{FUNC}}\nprint(round(abs(bell_correlation(0, math.pi / 4)), 4))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "bell_correlation(0, π/2) = -cos(π) = 1.0",
+     "code": "{{FUNC}}\nprint(round(bell_correlation(0, math.pi / 2), 4))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "chsh_value at optimal angles → |S| = 2√2 ≈ 2.8284",
+     "code": "{{FUNC}}\nv = chsh_value(0, math.pi / 8, math.pi / 4, 3 * math.pi / 8)\nprint(round(abs(v), 4))",
+     "expected": "2.8284\n"
+    }
+   ]
+  },
+  {
+   "id": "pauli-expectation",
+   "title": "Pauli Expectation Values",
+   "chapterId": "variational",
+   "content": "## Pauli Expectation Values\n\nThe **expectation value** of an observable $H$ in quantum state $|\\psi\\rangle$ is:\n\n$$\\langle H \\rangle = \\langle\\psi|\\, H\\, |\\psi\\rangle$$\n\nThis is the average outcome of measuring $H$ many times when the system is in state $|\\psi\\rangle$. Expectation values are the fundamental output of variational quantum algorithms such as VQE and QAOA.\n\n### The Pauli Matrices\n\nEvery single-qubit Hermitian observable can be written as a linear combination of the three **Pauli matrices** and the identity:\n\n$$X = \\begin{pmatrix}0 & 1 \\\\ 1 & 0\\end{pmatrix}, \\qquad Y = \\begin{pmatrix}0 & -i \\\\ i & 0\\end{pmatrix}, \\qquad Z = \\begin{pmatrix}1 & 0 \\\\ 0 & -1\\end{pmatrix}$$\n\nEach has eigenvalues $\\pm 1$.\n\n### Computing Expectation Values\n\nFor a qubit state $|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle$, write out the matrix products:\n\n**Z expectation:**\n\n$$\\langle Z \\rangle = \\langle\\psi|Z|\\psi\\rangle = |\\alpha|^2 - |\\beta|^2$$\n\nThis is simply the probability of measuring $|0\\rangle$ minus the probability of measuring $|1\\rangle$.\n\n**X expectation:**\n\n$$\\langle X \\rangle = \\langle\\psi|X|\\psi\\rangle = \\alpha^* \\beta + \\beta^* \\alpha = 2\\,\\text{Re}(\\alpha^*\\beta)$$\n\n**Y expectation:**\n\n$$\\langle Y \\rangle = \\langle\\psi|Y|\\psi\\rangle = i(\\beta^*\\alpha - \\alpha^*\\beta) = 2\\,\\text{Im}(\\alpha^*\\beta)$$\n\n### Special States\n\n| State | $\\langle Z \\rangle$ | $\\langle X \\rangle$ | $\\langle Y \\rangle$ |\n|---|---|---|---|\n| $|0\\rangle = (1, 0)$ | $+1$ | $0$ | $0$ |\n| $|1\\rangle = (0, 1)$ | $-1$ | $0$ | $0$ |\n| $|+\\rangle = \\frac{1}{\\sqrt{2}}(1, 1)$ | $0$ | $+1$ | $0$ |\n| $|-\\rangle = \\frac{1}{\\sqrt{2}}(1, -1)$ | $0$ | $-1$ | $0$ |\n| $|+i\\rangle = \\frac{1}{\\sqrt{2}}(1, i)$ | $0$ | $0$ | $+1$ |\n\nThese correspond exactly to the six face-centres of the Bloch sphere: states aligned with the positive and negative $X$, $Y$, and $Z$ axes have expectation value $+1$ or $-1$ along their axis and $0$ along the others.\n\n### Bloch Sphere Connection\n\nA pure state on the Bloch sphere at polar angle $\\theta$ and azimuthal angle $\\phi$ is:\n\n$$|\\psi\\rangle = \\cos\\frac{\\theta}{2}|0\\rangle + e^{i\\phi}\\sin\\frac{\\theta}{2}|1\\rangle$$\n\nIts Pauli expectation values give the Cartesian coordinates of the Bloch vector:\n\n$$\\langle X \\rangle = \\sin\\theta\\cos\\phi,\\qquad \\langle Y \\rangle = \\sin\\theta\\sin\\phi,\\qquad \\langle Z \\rangle = \\cos\\theta$$\n\n### Your Task\n\nImplement `pauli_expectation(state, pauli)` where `state` is a 2-element list $[\\alpha, \\beta]$ (possibly complex) and `pauli` is `'X'`, `'Y'`, or `'Z'`. Return the real-valued expectation value.",
+   "starterCode": "def pauli_expectation(state, pauli):\n    # state = [alpha, beta] (may be complex)\n    # Return <psi|P|psi> for P in {'X', 'Y', 'Z'}\n    pass\n\nprint(pauli_expectation([1, 0], 'Z'))\n",
+   "solution": "def pauli_expectation(state, pauli):\n    alpha, beta = complex(state[0]), complex(state[1])\n    if pauli == 'Z':\n        return (abs(alpha) ** 2 - abs(beta) ** 2).real\n    elif pauli == 'X':\n        return (alpha.conjugate() * beta + beta.conjugate() * alpha).real\n    elif pauli == 'Y':\n        return (1j * (beta.conjugate() * alpha - alpha.conjugate() * beta)).real\n    return 0.0\n\nprint(pauli_expectation([1, 0], 'Z'))\n",
+   "tests": [
+    {
+     "name": "⟨0|Z|0⟩ = 1.0",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "⟨1|Z|1⟩ = -1.0",
+     "code": "{{FUNC}}\nprint(pauli_expectation([0, 1], 'Z'))",
+     "expected": "-1.0\n"
+    },
+    {
+     "name": "⟨+|X|+⟩ = 1.0",
+     "code": "{{FUNC}}\nimport math\nsq2 = 1 / math.sqrt(2)\nprint(round(pauli_expectation([sq2, sq2], 'X'), 4))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "⟨0|X|0⟩ = 0.0",
+     "code": "{{FUNC}}\nprint(pauli_expectation([1, 0], 'X'))",
+     "expected": "0.0\n"
+    }
+   ]
+  },
+  {
+   "id": "vqe",
+   "title": "Variational Quantum Eigensolver (VQE)",
+   "chapterId": "variational",
+   "content": "## Variational Quantum Eigensolver (VQE)\n\nThe **Variational Quantum Eigensolver** is the prototypical hybrid quantum-classical algorithm. It uses a quantum computer to evaluate an energy function and a classical optimizer to minimize it, finding the ground state of a Hamiltonian.\n\n### The Variational Principle\n\nThe key mathematical foundation is the **Rayleigh–Ritz variational principle**: for any normalized trial state $|\\psi(\\theta)\\rangle$,\n\n$$E(\\theta) = \\langle\\psi(\\theta)|\\, H\\, |\\psi(\\theta)\\rangle \\geq E_0$$\n\nwhere $E_0$ is the true ground state energy. Minimizing $E(\\theta)$ over the parameters $\\theta$ gives the best approximation within the ansatz family.\n\n### The Ansatz\n\nFor the simplest case $H = Z$, we use the single-parameter ansatz:\n\n$$|\\psi(\\theta)\\rangle = R_y(\\theta)|0\\rangle = \\cos\\frac{\\theta}{2}|0\\rangle + \\sin\\frac{\\theta}{2}|1\\rangle$$\n\nThe $R_y$ gate rotates the Bloch vector within the $XZ$-plane, covering all real-amplitude states from $|0\\rangle$ (at $\\theta=0$) to $|1\\rangle$ (at $\\theta=\\pi$).\n\n### Energy Landscape\n\nSubstituting into the $Z$ expectation value formula from the previous lesson:\n\n$$E(\\theta) = \\langle\\psi(\\theta)|Z|\\psi(\\theta)\\rangle = \\cos^2\\frac{\\theta}{2} - \\sin^2\\frac{\\theta}{2} = \\cos\\theta$$\n\nThe energy landscape is a simple cosine:\n\n- Maximum at $\\theta = 0$: $E = +1$ (state $|0\\rangle$, eigenvalue $+1$ of $Z$)\n- Minimum at $\\theta = \\pi$: $E = -1$ (state $|1\\rangle$, eigenvalue $-1$ of $Z$, the ground state)\n\n### Gradient Descent Optimization\n\nThe classical optimizer computes the gradient:\n\n$$\\frac{dE}{d\\theta} = -\\sin\\theta$$\n\nand updates:\n\n$$\\theta \\leftarrow \\theta - \\eta \\cdot \\frac{dE}{d\\theta} = \\theta + \\eta\\sin\\theta$$\n\nStarting near $\\theta = 0$ and running gradient descent converges to $\\theta = \\pi$.\n\n**Note:** On a real quantum computer, the gradient is estimated using the **parameter shift rule**: $\\frac{dE}{d\\theta} = \\frac{1}{2}[E(\\theta + \\pi/2) - E(\\theta - \\pi/2)]$, which requires only two extra circuit evaluations.\n\n### VQE Workflow\n\n```\nInitialize θ randomly\nRepeat:\n  1. Prepare |ψ(θ)⟩ on quantum hardware\n  2. Measure ⟨H⟩ = E(θ)         ← quantum step\n  3. Compute gradient classically\n  4. Update θ ← θ - η·∇E        ← classical step\nUntil convergence\n```\n\n### Scaling to Real Problems\n\nFor molecular Hamiltonians like $H_2$, VQE expresses $H$ as a sum of Pauli strings (e.g., $H = c_0 I + c_1 Z_0 + c_2 Z_1 + c_3 Z_0 Z_1 + c_4 X_0 X_1$) and measures each term separately. The ansatz uses chemically motivated circuits (UCCSD). VQE is expected to show quantum advantage for strongly correlated molecules beyond the reach of classical methods.\n\n### Your Task\n\nImplement:\n\n1. `energy(theta)` — return $E(\\theta) = \\cos\\theta$\n2. `vqe_minimize()` — run gradient descent for 100 steps with learning rate 0.3 starting at $\\theta = 0.1$, and return the minimized energy rounded to 4 decimal places",
+   "starterCode": "import math\n\ndef energy(theta):\n    # Energy of Ry(theta)|0⟩ under H = Z: cos(theta)\n    pass\n\ndef vqe_minimize():\n    # Gradient descent: dE/dtheta = -sin(theta)\n    # 100 steps, lr=0.3, start at theta=0.1\n    # Return round(energy(theta), 4)\n    pass\n\nprint(energy(0))\n",
+   "solution": "import math\n\ndef energy(theta):\n    return math.cos(theta)\n\ndef vqe_minimize():\n    theta = 0.1\n    lr = 0.3\n    for _ in range(100):\n        grad = -math.sin(theta)\n        theta -= lr * grad\n    return round(energy(theta), 4)\n\nprint(energy(0))\n",
+   "tests": [
+    {
+     "name": "energy(0) = cos(0) = 1.0",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "energy(π) = cos(π) = -1.0",
+     "code": "{{FUNC}}\nprint(energy(math.pi))",
+     "expected": "-1.0\n"
+    },
+    {
+     "name": "energy(π/2) = cos(π/2) ≈ 0.0",
+     "code": "{{FUNC}}\nprint(round(energy(math.pi / 2), 4))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "vqe_minimize() converges to ground state energy -1.0",
+     "code": "{{FUNC}}\nprint(vqe_minimize())",
+     "expected": "-1.0\n"
+    }
+   ]
+  },
+  {
+   "id": "qaoa",
+   "title": "QAOA: Quantum Approximate Optimization",
+   "chapterId": "variational",
+   "content": "## QAOA: Quantum Approximate Optimization Algorithm\n\nThe **Quantum Approximate Optimization Algorithm** (QAOA), introduced by Farhi, Goldstone, and Gutmann (2014), is a leading candidate for demonstrating quantum advantage on combinatorial optimization problems.\n\n### The MaxCut Problem\n\nGiven a graph $G = (V, E)$, **MaxCut** asks for a partition of vertices into two sets $S$ and $\\bar{S}$ that maximizes the number of edges crossing between them.\n\nMaxCut is NP-hard in general, but QAOA provides a systematic quantum approximation scheme that improves with the number of layers $p$.\n\n### Cost Hamiltonian\n\nFor each edge $(u, v)$, the cost Hamiltonian encodes a +1 energy whenever the edge is cut:\n\n$$C = \\sum_{(u,v) \\in E} \\frac{1 - Z_u Z_v}{2}$$\n\nWhen qubits $u$ and $v$ are in different states ($Z_u Z_v = -1$), this contributes 1; when in the same state ($Z_u Z_v = +1$), it contributes 0. So $\\langle C \\rangle$ is exactly the expected number of cut edges.\n\n### The QAOA Circuit\n\nStarting from the uniform superposition $|+\\rangle^{\\otimes n}$ (all vertices equally in both sets), QAOA applies $p$ alternating layers:\n\n$$|\\gamma, \\beta\\rangle = e^{-i\\beta_p B}\\, e^{-i\\gamma_p C} \\cdots e^{-i\\beta_1 B}\\, e^{-i\\gamma_1 C}\\, |+\\rangle^{\\otimes n}$$\n\n- **Phase separator** $e^{-i\\gamma C}$: applies phase $e^{-i\\gamma}$ to basis states where edge $(u,v)$ is cut\n- **Mixer** $e^{-i\\beta B}$ where $B = \\sum_u X_u$: applies $R_x(2\\beta)$ independently to each qubit, exploring the superposition\n\nAs $p \\to \\infty$ with optimal parameters, QAOA converges to the exact MaxCut solution.\n\n### 2-Node Example (p=1)\n\nFor the simplest graph with one edge $(0, 1)$, the MaxCut optimum is 1 (the edge is always cut when the two nodes are in opposite sets).\n\nThe QAOA state-vector evolution for basis states $|00\\rangle, |01\\rangle, |10\\rangle, |11\\rangle$:\n\n**Initial:** $\\tfrac{1}{2}(|00\\rangle + |01\\rangle + |10\\rangle + |11\\rangle)$\n\n**After phase separator** (cost = 1 for $|01\\rangle$ and $|10\\rangle$, cost = 0 for $|00\\rangle$ and $|11\\rangle$):\n\n$$\\tfrac{1}{2}\\bigl(|00\\rangle + e^{-i\\gamma}|01\\rangle + e^{-i\\gamma}|10\\rangle + |11\\rangle\\bigr)$$\n\n**After mixer** $R_x(2\\beta) \\otimes R_x(2\\beta)$: each qubit independently mixed via:\n\n$$R_x(2\\beta) = \\begin{pmatrix}\\cos\\beta & -i\\sin\\beta \\\\ -i\\sin\\beta & \\cos\\beta\\end{pmatrix}$$\n\n**Optimal parameters:** $\\gamma = \\pi/2$, $\\beta = \\pi/8$ achieve $\\langle C \\rangle = 1$ — the exact maximum cut!\n\n### Why QAOA Finds the Optimum Here\n\nAt $\\gamma = \\pi/2$ the phase separator applies $e^{-i\\pi/2} = -i$ to the cut states, creating destructive interference for the non-cut states $|00\\rangle$ and $|11\\rangle$ after the mixer. At $\\beta = \\pi/8$ the mixer balances the interference precisely so that all probability flows into $|01\\rangle$ and $|10\\rangle$.\n\n### Your Task\n\nImplement:\n\n1. `qaoa_maxcut(gamma, beta)` — simulate the p=1 QAOA circuit on a 2-node graph with edge (0,1), returning the expected cut value $\\langle C \\rangle = P(|01\\rangle) + P(|10\\rangle)$\n2. `qaoa_optimize()` — grid-search over $\\gamma \\in [0, \\pi)$ and $\\beta \\in [0, \\pi/2)$ (20 steps each) to find the maximum $\\langle C \\rangle$, returned rounded to 4 decimal places",
+   "starterCode": "import math, cmath\n\ndef qaoa_maxcut(gamma, beta):\n    # Initial |+⟩⊗|+⟩ state: amplitudes for |00⟩, |01⟩, |10⟩, |11⟩\n    A, B, C, D = complex(0.5), complex(0.5), complex(0.5), complex(0.5)\n    # Phase separator: apply e^(-i*gamma) to |01⟩ and |10⟩\n    # Mixer: Rx(2*beta) on qubit 0, then Rx(2*beta) on qubit 1\n    # Return P(|01⟩) + P(|10⟩)\n    pass\n\ndef qaoa_optimize():\n    # Grid search: gamma in [0, pi), beta in [0, pi/2), 20 steps each\n    # Return round(best, 4)\n    pass\n\nprint(round(qaoa_maxcut(0, math.pi / 4), 4))\n",
+   "solution": "import math, cmath\n\ndef qaoa_maxcut(gamma, beta):\n    A, B, C, D = complex(0.5), complex(0.5), complex(0.5), complex(0.5)\n\n    # Phase separator: e^(-i*gamma) on |01⟩ (B) and |10⟩ (C)\n    B *= cmath.exp(-1j * gamma)\n    C *= cmath.exp(-1j * gamma)\n\n    # Mixer: Rx(2*beta) ⊗ Rx(2*beta)\n    c = math.cos(beta)\n    s = -1j * math.sin(beta)\n\n    # Apply Rx to qubit 0 (MSB): mixes |0x⟩ with |1x⟩\n    A, C = c * A + s * C, s * A + c * C\n    B, D = c * B + s * D, s * B + c * D\n\n    # Apply Rx to qubit 1 (LSB): mixes |x0⟩ with |x1⟩\n    A, B = c * A + s * B, s * A + c * B\n    C, D = c * C + s * D, s * C + c * D\n\n    return abs(B) ** 2 + abs(C) ** 2\n\ndef qaoa_optimize():\n    best = 0.0\n    for g in range(20):\n        for b in range(20):\n            val = qaoa_maxcut(g * math.pi / 20, b * math.pi / 40)\n            if val > best:\n                best = val\n    return round(best, 4)\n\nprint(round(qaoa_maxcut(0, math.pi / 4), 4))\n",
+   "tests": [
+    {
+     "name": "qaoa_maxcut(0, π/4) = 0.5 (no phase separation)",
+     "expected": "0.5\n"
+    },
+    {
+     "name": "qaoa_maxcut(π/2, π/8) = 1.0 (optimal parameters)",
+     "code": "{{FUNC}}\nprint(round(qaoa_maxcut(math.pi / 2, math.pi / 8), 4))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "qaoa_optimize() finds max cut value 1.0",
+     "code": "{{FUNC}}\nprint(qaoa_optimize())",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "qaoa_maxcut(π, π/4) = 0.5",
+     "code": "{{FUNC}}\nprint(round(qaoa_maxcut(math.pi, math.pi / 4), 4))",
+     "expected": "0.5\n"
+    }
+   ]
+  }
+ ]
+}

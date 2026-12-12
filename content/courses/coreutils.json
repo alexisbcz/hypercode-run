@@ -1,0 +1,704 @@
+{
+ "id": "coreutils",
+ "title": "coreutils",
+ "description": "Learn why Coreutils in C is worth learning and what this interactive course covers.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><rect x=\"3\" y=\"5\" width=\"26\" height=\"22\" rx=\"3\"></rect><line x1=\"8\" y1=\"12\" x2=\"18\" y2=\"12\"></line><line x1=\"8\" y1=\"16\" x2=\"22\" y2=\"16\"></line><line x1=\"8\" y1=\"20\" x2=\"14\" y2=\"20\"></line><polyline points=\"19,18 22,16 19,14\" stroke-width=\"1.2\"></polyline></svg>",
+ "language": "c",
+ "runtimeLabel": "TCC compiler",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "output",
+   "title": "Output"
+  },
+  {
+   "id": "counting",
+   "title": "Counting"
+  },
+  {
+   "id": "filtering",
+   "title": "Filtering"
+  },
+  {
+   "id": "transformation",
+   "title": "Transformation"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Build the Tools You Use Every Day\n\nEvery command you ran in the Linux course — `cat`, `grep`, `wc`, `head`, `tail`, `tr`, `uniq` — is a C program. These programs are part of the **GNU coreutils** package, and they have been powering Unix systems for decades.\n\nThis course asks one question: **can you build them yourself?**\n\nEach lesson gives you a coreutils command and asks you to implement its core logic as a C function. Not the full command with every flag and edge case — just the essential algorithm.\n\n- `cat` → print a string character by character\n- `wc -l` → count newlines\n- `grep` → find lines containing a substring\n- `tail` → print the last N lines\n- `tac` → print lines in reverse order\n\nSimple descriptions. Interesting implementations.\n\n## Why This Matters\n\nWriting these tools from scratch forces you to think about problems that are usually hidden:\n\n- **How does `wc -w` know where one word ends and another begins?** A state machine.\n- **How does `tail` know where the last N lines start without reading the file twice?** Scanning backwards.\n- **How does `grep` check every position in a line?** A nested loop over all starting positions.\n\nThese are real algorithms running on millions of machines every day. You will understand them after implementing them.\n\n## The Connection\n\nThis course is designed to follow the **Linux** and **C** courses on this platform:\n\n- The Linux course taught you to *use* these commands from the shell.\n- The C course taught you the language they are written in.\n- This course connects both: rewrite the commands in C.\n\n## What You Will Learn\n\nThis course contains **13 lessons** organized into **4 chapters**:\n\n1. **Output** -- `echo`, `cat`, `rev`. Print strings, character by character, and reversed.\n2. **Counting** -- `wc -c`, `wc -l`, `wc -w`. Count characters, lines, and words using pointer arithmetic and state machines.\n3. **Filtering** -- `head`, `tail`, `grep`. Select lines from the start, end, or by pattern.\n4. **Transformation** -- `toupper`, `tr`, `uniq`, `tac`. Modify and reorder text.\n\nEach lesson explains the command, walks through the algorithm, and gives you a C function to implement and test.\n\nLet's build coreutils.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## Congratulations\n\nYou have reimplemented 13 coreutils in C: `echo`, `cat`, `rev`, `wc -c/l/w`, `head`, `tail`, `grep`, `toupper`, `tr`, `uniq`, and `tac`.\n\nThat is real systems programming. These are the same algorithms that run on every Linux server in the world.\n\n## What to Explore Next\n\nYou have built the core. Here are ways to go deeper:\n\n- **Add the missing flags** -- `head -n N` with `atoi` to parse the argument; `grep -i` for case-insensitive matching; `uniq -c` to count occurrences.\n- **Read from stdin** -- Real coreutils read from `stdin` (or files given as arguments). Add `fgets` or `getchar` loops to handle real input.\n- **Handle multiple files** -- `cat file1 file2` opens and concatenates multiple files using `fopen`, `fread`, `fclose`.\n- **Add error handling** -- What happens when a file does not exist? `fprintf(stderr, ...)` and non-zero exit codes.\n- **Implement sort** -- Sorting lines requires either dynamic memory (`malloc`) or a fixed buffer. A classic exercise.\n\n## Build Something Real\n\nThe ultimate exercise: **write a complete coreutil that works on your system**.\n\n```c\n// mycat.c\n#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    if (argc < 2) {\n        // read from stdin\n        int c;\n        while ((c = getchar()) != EOF) putchar(c);\n        return 0;\n    }\n    for (int i = 1; i < argc; i++) {\n        FILE *f = fopen(argv[i], \"r\");\n        if (!f) { fprintf(stderr, \"mycat: %s: No such file\\n\", argv[i]); return 1; }\n        int c;\n        while ((c = fgetc(f)) != EOF) putchar(c);\n        fclose(f);\n    }\n    return 0;\n}\n```\n\nCompile with `gcc mycat.c -o mycat` and test it on real files. This is software you actually built, running on real hardware.\n\n## References\n\n- [GNU coreutils source code](https://github.com/coreutils/coreutils) -- Read the real implementations. `src/cat.c` is ~700 lines. `src/wc.c` handles UTF-8. See how far your implementations got.\n- [The C Programming Language](https://www.cs.princeton.edu/~bwk/cbook.html) by Kernighan & Ritchie -- The original book. Chapter 7 on I/O is directly relevant.\n- [Beej's Guide to C](https://beej.us/guide/bgc/) -- Free, comprehensive, practical.\n- `man 1 coreutils` -- On any Linux system, `man cat`, `man grep`, etc. document every flag.\n"
+ },
+ "lessons": [
+  {
+   "id": "echo",
+   "title": "echo",
+   "chapterId": "output",
+   "content": "## The `echo` Command\n\nEvery Linux system has an `echo` command. It prints its argument to stdout followed by a newline. Here is how it works:\n\n```bash\n$ echo \"hello\"\nhello\n```\n\nSimple — but it is a real compiled C program, part of the **GNU coreutils** package. Your task in this course is to reimplement each of these tools from scratch in C.\n\n### Your Implementation\n\nWrite a function `void my_echo(const char *s)` that prints the string `s` followed by a newline character.\n\n```c\nvoid my_echo(const char *s) {\n    printf(\"%s\\n\", s);\n}\n```\n\n`printf` with `%s\\n` is all you need. The real `echo` handles flags like `-n` (no newline) and `-e` (escape sequences), but start with the core behavior.\n\n### Why Rewrite Coreutils?\n\nThe tools you used in the Linux course — `cat`, `grep`, `wc`, `head`, `tail` — are all C programs. They are small (a few hundred lines each), focused, and brilliant. Reimplementing them teaches you:\n\n- How to process strings with pointer arithmetic\n- How to build state machines for text parsing\n- How C programs actually work under the hood\n- Why the Unix philosophy (\"do one thing well\") produces great software\n\n### Your Task\n\nImplement `my_echo` so it prints the string followed by a newline.",
+   "starterCode": "#include <stdio.h>\n\nvoid my_echo(const char *s) {\n\t// Print s followed by a newline\n}\n\nint main() {\n\tmy_echo(\"Hello, World!\");\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\nvoid my_echo(const char *s) {\n\tprintf(\"%s\\n\", s);\n}\n\nint main() {\n\tmy_echo(\"Hello, World!\");\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "my_echo prints Hello, World!",
+     "expected": "Hello, World!\n"
+    },
+    {
+     "name": "my_echo prints coreutils",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_echo(\"coreutils\");\n\treturn 0;\n}",
+     "expected": "coreutils\n"
+    },
+    {
+     "name": "my_echo with empty string prints blank line",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_echo(\"\");\n\treturn 0;\n}",
+     "expected": "\n"
+    },
+    {
+     "name": "my_echo prints string with spaces",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_echo(\"hello world 123\");\n\treturn 0;\n}",
+     "expected": "hello world 123\n"
+    }
+   ]
+  },
+  {
+   "id": "cat",
+   "title": "cat",
+   "chapterId": "output",
+   "content": "## The `cat` Command\n\n`cat` (short for **concatenate**) reads files and writes their contents to stdout. In its simplest form:\n\n```bash\n$ cat notes.txt\nLearn Linux\nPractice daily\nHave fun\n```\n\nThe real `cat` reads from files or stdin, but the core operation is: take a string, print it unchanged.\n\n### Your Implementation\n\nWrite `void my_cat(const char *s)` that prints `s` exactly as-is — no extra newlines, no modifications.\n\nThe key difference from `echo`: `cat` does **not** add a newline. The string already contains its own newlines:\n\n```c\nvoid my_cat(const char *s) {\n    printf(\"%s\", s);     // No \\n — the content has its own\n}\n```\n\n### Walking Character by Character\n\nYou could also print one character at a time:\n\n```c\nvoid my_cat(const char *s) {\n    while (*s) {\n        putchar(*s);\n        s++;\n    }\n}\n```\n\nBoth work. The `putchar` version shows you how `cat` actually works under the hood — it reads bytes from input and writes bytes to output, one at a time.\n\n### Your Task\n\nImplement `my_cat` so it prints the string exactly as given.",
+   "starterCode": "#include <stdio.h>\n\nvoid my_cat(const char *s) {\n\t// Print s exactly as-is (no extra newline)\n}\n\nint main() {\n\tmy_cat(\"Learn Linux\\nPractice daily\\nHave fun\\n\");\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\nvoid my_cat(const char *s) {\n\twhile (*s) {\n\t\tputchar(*s);\n\t\ts++;\n\t}\n}\n\nint main() {\n\tmy_cat(\"Learn Linux\\nPractice daily\\nHave fun\\n\");\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "my_cat prints multi-line string unchanged",
+     "expected": "Learn Linux\nPractice daily\nHave fun\n"
+    },
+    {
+     "name": "my_cat with single line",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_cat(\"hello world\\n\");\n\treturn 0;\n}",
+     "expected": "hello world\n"
+    },
+    {
+     "name": "my_cat with two lines",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_cat(\"foo\\nbar\\n\");\n\treturn 0;\n}",
+     "expected": "foo\nbar\n"
+    },
+    {
+     "name": "my_cat with empty string prints nothing",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_cat(\"\");\n\treturn 0;\n}",
+     "expected": ""
+    }
+   ]
+  },
+  {
+   "id": "rev",
+   "title": "rev",
+   "chapterId": "output",
+   "content": "## The `rev` Command\n\n`rev` reverses each line of its input. Each line is printed backwards; the line order stays the same.\n\n```bash\n$ echo \"hello\" | rev\nolleh\n\n$ printf \"cat\\ndog\\n\" | rev\ntac\ngod\n```\n\n### Your Implementation\n\nWrite `void my_rev(const char *s)` that reverses each line.\n\nThe algorithm: scan forward through the string. When you hit a `\\n` (or end of string), you know where the current line ends. Walk backwards from end to start, printing each character, then print the newline.\n\n```c\nvoid my_rev(const char *s) {\n    const char *line_start = s;\n\n    while (*s) {\n        if (*s == '\\n') {\n            // Print characters from (s-1) down to line_start\n            const char *p = s - 1;\n            while (p >= line_start) {\n                putchar(*p);\n                p--;\n            }\n            putchar('\\n');\n            line_start = s + 1;\n        }\n        s++;\n    }\n}\n```\n\n### Pointer Arithmetic\n\nThis lesson is about **pointer arithmetic** — a core C skill:\n- `const char *line_start = s` — pointer to the start of the current line\n- `const char *p = s - 1` — pointer one character before the `\\n`\n- `p--` — move the pointer one character earlier\n- `p >= line_start` — stop when we have passed the start\n\nPointers and array indices are interchangeable in C: `p[0]` and `*p` are the same thing.\n\n### Your Task\n\nImplement `my_rev` so it prints each line reversed.",
+   "starterCode": "#include <stdio.h>\n\nvoid my_rev(const char *s) {\n\t// Reverse each line and print it\n}\n\nint main() {\n\tmy_rev(\"hello\\nworld\\n\");\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\nvoid my_rev(const char *s) {\n\tconst char *line_start = s;\n\n\twhile (*s) {\n\t\tif (*s == '\\n') {\n\t\t\tconst char *p = s - 1;\n\t\t\twhile (p >= line_start) {\n\t\t\t\tputchar(*p);\n\t\t\t\tp--;\n\t\t\t}\n\t\t\tputchar('\\n');\n\t\t\tline_start = s + 1;\n\t\t}\n\t\ts++;\n\t}\n}\n\nint main() {\n\tmy_rev(\"hello\\nworld\\n\");\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "reverses two lines",
+     "expected": "olleh\ndlrow\n"
+    },
+    {
+     "name": "reverses single word",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_rev(\"coreutils\\n\");\n\treturn 0;\n}",
+     "expected": "slitueroc\n"
+    },
+    {
+     "name": "reverses cat and dog",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_rev(\"cat\\ndog\\n\");\n\treturn 0;\n}",
+     "expected": "tac\ngod\n"
+    },
+    {
+     "name": "reverses single character lines",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_rev(\"a\\nb\\nc\\n\");\n\treturn 0;\n}",
+     "expected": "a\nb\nc\n"
+    }
+   ]
+  },
+  {
+   "id": "wc-c",
+   "title": "wc -c",
+   "chapterId": "counting",
+   "content": "## wc -c: Count Characters\n\n`wc` (**word count**) counts lines, words, and characters in a file. With `-c` it counts bytes (characters):\n\n```bash\n$ echo \"Hello\" | wc -c\n6\n```\n\nSix because \"Hello\" is 5 characters plus the newline `echo` appends.\n\n### Your Implementation\n\nWrite `int count_chars(const char *s)` that returns the total number of characters in the string, including newlines.\n\n```c\nint count_chars(const char *s) {\n    int n = 0;\n    while (*s++) n++;\n    return n;\n}\n```\n\nThis is essentially `strlen` — walk the string until the null terminator, counting each step.\n\n### The Null Terminator\n\nC strings end with a `'\\0'` byte. The pointer arithmetic `while (*s++)` works because:\n1. `*s` dereferences the pointer to get the current character\n2. `s++` advances the pointer (but evaluates before incrementing, so we read the character first)\n3. When `*s` is `'\\0'` (zero / false), the loop ends\n\n### Your Task\n\nImplement `count_chars` that returns the number of characters in the string.",
+   "starterCode": "#include <stdio.h>\n\nint count_chars(const char *s) {\n\t// Count all characters (including newlines)\n\treturn 0;\n}\n\nint main() {\n\tprintf(\"%d\\n\", count_chars(\"Hello\\n\"));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\nint count_chars(const char *s) {\n\tint n = 0;\n\twhile (*s++) n++;\n\treturn n;\n}\n\nint main() {\n\tprintf(\"%d\\n\", count_chars(\"Hello\\n\"));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "count_chars(\"Hello\\n\") = 6",
+     "expected": "6\n"
+    },
+    {
+     "name": "count_chars(\"abc\") = 3",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%d\\n\", count_chars(\"abc\"));\n\treturn 0;\n}",
+     "expected": "3\n"
+    },
+    {
+     "name": "count_chars(\"\") = 0",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%d\\n\", count_chars(\"\"));\n\treturn 0;\n}",
+     "expected": "0\n"
+    },
+    {
+     "name": "count_chars with newlines",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%d\\n\", count_chars(\"a\\nb\\nc\\n\"));\n\treturn 0;\n}",
+     "expected": "6\n"
+    }
+   ]
+  },
+  {
+   "id": "wc-l",
+   "title": "wc -l",
+   "chapterId": "counting",
+   "content": "## wc -l: Count Lines\n\n`wc -l` counts the number of lines in a file:\n\n```bash\n$ wc -l notes.txt\n3 notes.txt\n```\n\nA \"line\" in Unix means a string terminated by a newline character `'\\n'`. A file with 3 newlines has 3 lines.\n\n### Your Implementation\n\nWrite `int count_lines(const char *s)` that counts the number of newline characters in the string.\n\n```c\nint count_lines(const char *s) {\n    int n = 0;\n    while (*s) {\n        if (*s == '\\n') n++;\n        s++;\n    }\n    return n;\n}\n```\n\nSimple: walk the string, increment the counter every time you see `'\\n'`.\n\n### A Common Use Case\n\nCounting lines is incredibly useful in pipelines:\n\n```bash\nls | wc -l          # how many files?\ngrep \"error\" log | wc -l    # how many errors?\n```\n\nThe output of one command flows into `wc -l`, which tells you how many lines (i.e., how many results) there were.\n\n### Your Task\n\nImplement `count_lines` that returns the number of newline characters.",
+   "starterCode": "#include <stdio.h>\n\nint count_lines(const char *s) {\n\t// Count newline characters\n\treturn 0;\n}\n\nint main() {\n\tprintf(\"%d\\n\", count_lines(\"Learn Linux\\nPractice daily\\nHave fun\\n\"));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\nint count_lines(const char *s) {\n\tint n = 0;\n\twhile (*s) {\n\t\tif (*s == '\\n') n++;\n\t\ts++;\n\t}\n\treturn n;\n}\n\nint main() {\n\tprintf(\"%d\\n\", count_lines(\"Learn Linux\\nPractice daily\\nHave fun\\n\"));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "count_lines with 3 lines",
+     "expected": "3\n"
+    },
+    {
+     "name": "count_lines(\"\") = 0",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%d\\n\", count_lines(\"\"));\n\treturn 0;\n}",
+     "expected": "0\n"
+    },
+    {
+     "name": "count_lines with 1 line",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%d\\n\", count_lines(\"hello\\n\"));\n\treturn 0;\n}",
+     "expected": "1\n"
+    },
+    {
+     "name": "count_lines with 5 lines",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%d\\n\", count_lines(\"a\\nb\\nc\\nd\\ne\\n\"));\n\treturn 0;\n}",
+     "expected": "5\n"
+    }
+   ]
+  },
+  {
+   "id": "wc-w",
+   "title": "wc -w",
+   "chapterId": "counting",
+   "content": "## wc -w: Count Words\n\n`wc -w` counts the number of words. A word is a sequence of non-whitespace characters separated by spaces, tabs, or newlines:\n\n```bash\n$ echo \"hello world foo\" | wc -w\n3\n```\n\n### Your Implementation\n\nWrite `int count_words(const char *s)` that counts the words using a **state machine**: track whether you are currently inside a word or between words.\n\n```c\nint count_words(const char *s) {\n    int n = 0;\n    int in_word = 0;\n\n    while (*s) {\n        if (*s == ' ' || *s == '\\t' || *s == '\\n') {\n            in_word = 0;\n        } else if (!in_word) {\n            in_word = 1;\n            n++;    // first character of a new word\n        }\n        s++;\n    }\n    return n;\n}\n```\n\nThe key insight: you increment the counter **once per word**, at the moment you transition from \"not in word\" to \"in word\". Without the `in_word` flag, you would count each character.\n\n### State Machines in C\n\nThis two-state model (in_word / not_in_word) is a classic example of a **finite state machine** implemented with a boolean flag. Many text processing problems in C follow this pattern:\n\n- `wc -w`: count transitions into \"word\" state\n- Tokenizers: accumulate characters while in \"token\" state\n- Parsers: track whether you are inside a string, comment, etc.\n\n### Your Task\n\nImplement `count_words` using the state machine approach.",
+   "starterCode": "#include <stdio.h>\n\nint count_words(const char *s) {\n\t// Count words using a state machine\n\treturn 0;\n}\n\nint main() {\n\tprintf(\"%d\\n\", count_words(\"hello world foo\\n\"));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\nint count_words(const char *s) {\n\tint n = 0;\n\tint in_word = 0;\n\n\twhile (*s) {\n\t\tif (*s == ' ' || *s == '\\t' || *s == '\\n') {\n\t\t\tin_word = 0;\n\t\t} else if (!in_word) {\n\t\t\tin_word = 1;\n\t\t\tn++;\n\t\t}\n\t\ts++;\n\t}\n\treturn n;\n}\n\nint main() {\n\tprintf(\"%d\\n\", count_words(\"hello world foo\\n\"));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "count_words with 3 words",
+     "expected": "3\n"
+    },
+    {
+     "name": "count_words(\"\") = 0",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%d\\n\", count_words(\"\"));\n\treturn 0;\n}",
+     "expected": "0\n"
+    },
+    {
+     "name": "count_words with 1 word",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%d\\n\", count_words(\"linux\\n\"));\n\treturn 0;\n}",
+     "expected": "1\n"
+    },
+    {
+     "name": "count_words with extra spaces",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%d\\n\", count_words(\"  one   two  three  \\n\"));\n\treturn 0;\n}",
+     "expected": "3\n"
+    }
+   ]
+  },
+  {
+   "id": "head",
+   "title": "head",
+   "chapterId": "filtering",
+   "content": "## The `head` Command\n\n`head -n N` prints the first N lines of its input:\n\n```bash\n$ head -n 2 notes.txt\nLearn Linux\nPractice daily\n```\n\n### Your Implementation\n\nWrite `void my_head(const char *s, int n)` that prints the first `n` lines.\n\nThe algorithm: walk the string, printing each character. Keep a counter of how many newlines you have seen. Stop when you have printed `n` complete lines.\n\n```c\nvoid my_head(const char *s, int n) {\n    int lines = 0;\n    while (*s && lines < n) {\n        putchar(*s);\n        if (*s == '\\n') lines++;\n        s++;\n    }\n}\n```\n\nNotice that the line count increments **after** printing the newline — so the newline is included in the output. This means \"printing a line\" includes its terminating `\\n`.\n\n### Early Exit\n\nThe `while (*s && lines < n)` condition exits as soon as either:\n- We reach the end of the string (`*s == '\\0'`)\n- We have printed `n` complete lines (`lines == n`)\n\nThis is more efficient than the real `head`, which exits as soon as N lines have been written so that `cat hugefile.txt | head -n 1` does not read the whole file.\n\n### Your Task\n\nImplement `my_head` that prints the first `n` lines of the string.",
+   "starterCode": "#include <stdio.h>\n\nvoid my_head(const char *s, int n) {\n\t// Print the first n lines\n}\n\nint main() {\n\tmy_head(\"Learn Linux\\nPractice daily\\nHave fun\\n\", 2);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\nvoid my_head(const char *s, int n) {\n\tint lines = 0;\n\twhile (*s && lines < n) {\n\t\tputchar(*s);\n\t\tif (*s == '\\n') lines++;\n\t\ts++;\n\t}\n}\n\nint main() {\n\tmy_head(\"Learn Linux\\nPractice daily\\nHave fun\\n\", 2);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "head -n 2 prints first 2 lines",
+     "expected": "Learn Linux\nPractice daily\n"
+    },
+    {
+     "name": "head -n 1",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_head(\"a\\nb\\nc\\n\", 1);\n\treturn 0;\n}",
+     "expected": "a\n"
+    },
+    {
+     "name": "head -n 3 prints all 3 lines",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_head(\"a\\nb\\nc\\n\", 3);\n\treturn 0;\n}",
+     "expected": "a\nb\nc\n"
+    },
+    {
+     "name": "head -n 0 prints nothing",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_head(\"a\\nb\\nc\\n\", 0);\n\treturn 0;\n}",
+     "expected": ""
+    }
+   ]
+  },
+  {
+   "id": "tail",
+   "title": "tail",
+   "chapterId": "filtering",
+   "content": "## The `tail` Command\n\n`tail -n N` prints the **last** N lines of its input:\n\n```bash\n$ tail -n 2 notes.txt\nPractice daily\nHave fun\n```\n\n### Your Implementation\n\nWrite `void my_tail(const char *s, int n)` that prints the last `n` lines.\n\n`head` was easy: scan forward, stop after N newlines. `tail` is harder because you do not know where the last N lines start until you have seen the whole string.\n\nThe approach:\n1. Find the length of the string\n2. Scan **backwards** from the end (skipping the trailing newline), counting newlines\n3. Once you have counted `n` newlines, everything after that position is the last `n` lines\n\n```c\nvoid my_tail(const char *s, int n) {\n    int len = 0;\n    while (s[len]) len++;\n\n    // Skip trailing newline for counting\n    int end = (len > 0 && s[len - 1] == '\\n') ? len - 1 : len;\n\n    int count = 0;\n    int start = 0;\n    for (int i = end - 1; i >= 0; i--) {\n        if (s[i] == '\\n') {\n            count++;\n            if (count == n) {\n                start = i + 1;\n                break;\n            }\n        }\n    }\n    printf(\"%s\", s + start);\n}\n```\n\n### Two Passes\n\nThis is a **two-pass** algorithm: first pass finds the length, second pass scans backwards. The real `tail` uses a circular buffer to do it in one pass, but the two-pass approach is clear and correct.\n\n### Your Task\n\nImplement `my_tail` that prints the last `n` lines.",
+   "starterCode": "#include <stdio.h>\n\nvoid my_tail(const char *s, int n) {\n\t// Print the last n lines\n}\n\nint main() {\n\tmy_tail(\"Learn Linux\\nPractice daily\\nHave fun\\n\", 2);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\nvoid my_tail(const char *s, int n) {\n\tint len = 0;\n\twhile (s[len]) len++;\n\n\tint end = (len > 0 && s[len - 1] == '\\n') ? len - 1 : len;\n\n\tint count = 0;\n\tint start = 0;\n\tfor (int i = end - 1; i >= 0; i--) {\n\t\tif (s[i] == '\\n') {\n\t\t\tcount++;\n\t\t\tif (count == n) {\n\t\t\t\tstart = i + 1;\n\t\t\t\tbreak;\n\t\t\t}\n\t\t}\n\t}\n\tprintf(\"%s\", s + start);\n}\n\nint main() {\n\tmy_tail(\"Learn Linux\\nPractice daily\\nHave fun\\n\", 2);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "tail -n 2 prints last 2 lines",
+     "expected": "Practice daily\nHave fun\n"
+    },
+    {
+     "name": "tail -n 1",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_tail(\"a\\nb\\nc\\n\", 1);\n\treturn 0;\n}",
+     "expected": "c\n"
+    },
+    {
+     "name": "tail -n 3 prints all lines",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_tail(\"a\\nb\\nc\\n\", 3);\n\treturn 0;\n}",
+     "expected": "a\nb\nc\n"
+    },
+    {
+     "name": "tail -n 2 of 4 lines",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_tail(\"w\\nx\\ny\\nz\\n\", 2);\n\treturn 0;\n}",
+     "expected": "y\nz\n"
+    }
+   ]
+  },
+  {
+   "id": "grep",
+   "title": "grep",
+   "chapterId": "filtering",
+   "content": "## The `grep` Command\n\n`grep` searches for a pattern in text and prints every line that contains it:\n\n```bash\n$ grep \"Linux\" notes.txt\nLearn Linux\n```\n\nOnly lines containing \"Linux\" are printed. Lines without it are discarded.\n\n### Your Implementation\n\nWrite `void my_grep(const char *s, const char *pat)` that prints every line in `s` that contains the substring `pat`.\n\nYou need two sub-problems:\n1. **Split the input into lines** (scan for `'\\n'`)\n2. **Check if a line contains the pattern** (substring search)\n\nFor substring search, use two pointers — one walking the haystack, one walking the needle:\n\n```c\nint contains(const char *hay, const char *needle) {\n    for (; *hay; hay++) {\n        const char *h = hay, *n = needle;\n        while (*n && *h == *n) { h++; n++; }\n        if (!*n) return 1;\n    }\n    return 0;\n}\n```\n\nFor each position in `hay`, try to match the full `needle` starting there. If `n` reaches the null terminator, the full needle matched.\n\nThen collect each line into a buffer with a pointer, check if it contains the pattern, and print it if so.\n\n### Why Nested Loops?\n\nThe `contains` function is **O(n × m)** where n is the line length and m is the pattern length. For every position in the haystack, it tries to match the full needle. This is the naive algorithm.\n\nReal `grep` uses algorithms like **Boyer-Moore** or **Knuth-Morris-Pratt** that are faster in practice, but for learning purposes, the nested loop is perfectly clear.\n\n### Your Task\n\nImplement `my_grep` that prints lines containing the given pattern.",
+   "starterCode": "#include <stdio.h>\n\nvoid my_grep(const char *s, const char *pat) {\n\t// Print lines in s that contain pat\n}\n\nint main() {\n\tmy_grep(\"Learn Linux\\nPractice daily\\nHave fun\\n\", \"Linux\");\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\nint contains(const char *hay, const char *needle) {\n\tfor (; *hay; hay++) {\n\t\tconst char *h = hay, *n = needle;\n\t\twhile (*n && *h == *n) { h++; n++; }\n\t\tif (!*n) return 1;\n\t}\n\treturn 0;\n}\n\nvoid my_grep(const char *s, const char *pat) {\n\tchar line[256];\n\twhile (*s) {\n\t\tchar *out = line;\n\t\twhile (*s && *s != '\\n') { *out++ = *s++; }\n\t\t*out = '\\0';\n\t\tif (*s == '\\n') s++;\n\t\tif (contains(line, pat)) printf(\"%s\\n\", line);\n\t}\n}\n\nint main() {\n\tmy_grep(\"Learn Linux\\nPractice daily\\nHave fun\\n\", \"Linux\");\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "grep finds Linux",
+     "expected": "Learn Linux\n"
+    },
+    {
+     "name": "grep finds daily",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_grep(\"Learn Linux\\nPractice daily\\nHave fun\\n\", \"daily\");\n\treturn 0;\n}",
+     "expected": "Practice daily\n"
+    },
+    {
+     "name": "grep with no match prints nothing",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_grep(\"hello\\nworld\\n\", \"xyz\");\n\treturn 0;\n}",
+     "expected": ""
+    },
+    {
+     "name": "grep finds multiple matching lines",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_grep(\"foo bar\\nbaz\\nfoo qux\\n\", \"foo\");\n\treturn 0;\n}",
+     "expected": "foo bar\nfoo qux\n"
+    }
+   ]
+  },
+  {
+   "id": "cut",
+   "title": "cut",
+   "chapterId": "filtering",
+   "content": "## The `cut` Command\n\n`cut` extracts a specific field from each line of delimited text:\n\n```bash\n$ printf \"alice:30:engineer\\nbob:25:designer\\n\" | cut -d: -f2\n30\n25\n```\n\n`-d:` sets the delimiter to `:`, and `-f2` selects the second field. Fields are 1-indexed.\n\n### Your Implementation\n\nWrite `void my_cut(const char *s, char delim, int field)` that prints the given field from each line.\n\nThe algorithm: for each line, count delimiter occurrences to track which field you are in. When you reach the target field, print its characters.\n\n```c\nvoid my_cut(const char *s, char delim, int field) {\n    while (*s) {\n        int cur = 1;\n        while (*s && *s != '\\n') {\n            if (*s == delim) {\n                cur++;\n            } else if (cur == field) {\n                putchar(*s);\n            }\n            s++;\n        }\n        putchar('\\n');\n        if (*s == '\\n') s++;\n    }\n}\n```\n\n### Counting Fields\n\nEach time you encounter the delimiter, move to the next field (`cur++`). When `cur == field`, the current character belongs to the target field — print it. Delimiter characters themselves are never printed.\n\n### Your Task\n\nImplement `my_cut` that prints the specified field from each line using the given delimiter.",
+   "starterCode": "#include <stdio.h>\n\nvoid my_cut(const char *s, char delim, int field) {\n\t// Print the given field from each line\n}\n\nint main() {\n\tmy_cut(\"alice:30:engineer\\nbob:25:designer\\n\", ':', 2);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\nvoid my_cut(const char *s, char delim, int field) {\n\twhile (*s) {\n\t\tint cur = 1;\n\t\twhile (*s && *s != '\\n') {\n\t\t\tif (*s == delim) {\n\t\t\t\tcur++;\n\t\t\t} else if (cur == field) {\n\t\t\t\tputchar(*s);\n\t\t\t}\n\t\t\ts++;\n\t\t}\n\t\tputchar('\\n');\n\t\tif (*s == '\\n') s++;\n\t}\n}\n\nint main() {\n\tmy_cut(\"alice:30:engineer\\nbob:25:designer\\n\", ':', 2);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "cuts second colon-delimited field",
+     "expected": "30\n25\n"
+    },
+    {
+     "name": "cuts first field",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_cut(\"alice:30:engineer\\nbob:25:designer\\n\", ':', 1);\n\treturn 0;\n}",
+     "expected": "alice\nbob\n"
+    },
+    {
+     "name": "cuts third field",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_cut(\"alice:30:engineer\\nbob:25:designer\\n\", ':', 3);\n\treturn 0;\n}",
+     "expected": "engineer\ndesigner\n"
+    },
+    {
+     "name": "works with comma delimiter",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_cut(\"one,two,three\\nfour,five,six\\n\", ',', 2);\n\treturn 0;\n}",
+     "expected": "two\nfive\n"
+    }
+   ]
+  },
+  {
+   "id": "toupper",
+   "title": "toupper",
+   "chapterId": "transformation",
+   "content": "## Uppercasing Text\n\nThere is no standard `toupper` coreutil, but it is a classic C exercise that shows how character manipulation works at the ASCII level.\n\nThe task: print a string with every lowercase letter converted to uppercase. All other characters (spaces, digits, punctuation, newlines) pass through unchanged.\n\n### ASCII and Character Arithmetic\n\nIn ASCII, the lowercase letters `a`–`z` have codes 97–122. The uppercase letters `A`–`Z` have codes 65–90. The difference is exactly 32.\n\nSo to uppercase a character:\n\n```c\nif (c >= 'a' && c <= 'z') c = c - 'a' + 'A';\n```\n\nOr equivalently: `c -= 32` (since `'a' - 'A' == 32`). The first form is clearer.\n\n### Your Implementation\n\n```c\nvoid to_upper(const char *s) {\n    while (*s) {\n        char c = *s;\n        if (c >= 'a' && c <= 'z') c = c - 'a' + 'A';\n        putchar(c);\n        s++;\n    }\n}\n```\n\nNo library functions needed — just arithmetic on character codes.\n\n### The Real tr Command\n\nYou can actually do this in the shell with `tr`:\n\n```bash\n$ echo \"hello\" | tr 'a-z' 'A-Z'\nHELLO\n```\n\nYou will implement a simplified version of `tr` in the next lesson.\n\n### Your Task\n\nImplement `to_upper` that converts lowercase letters to uppercase, passing everything else through unchanged.",
+   "starterCode": "#include <stdio.h>\n\nvoid to_upper(const char *s) {\n\t// Print s with lowercase letters converted to uppercase\n}\n\nint main() {\n\tto_upper(\"hello, world!\\n\");\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\nvoid to_upper(const char *s) {\n\twhile (*s) {\n\t\tchar c = *s;\n\t\tif (c >= 'a' && c <= 'z') c = c - 'a' + 'A';\n\t\tputchar(c);\n\t\ts++;\n\t}\n}\n\nint main() {\n\tto_upper(\"hello, world!\\n\");\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "uppercases hello, world!",
+     "expected": "HELLO, WORLD!\n"
+    },
+    {
+     "name": "all caps stays all caps",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tto_upper(\"LINUX\\n\");\n\treturn 0;\n}",
+     "expected": "LINUX\n"
+    },
+    {
+     "name": "mixed case",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tto_upper(\"Hello, C!\\n\");\n\treturn 0;\n}",
+     "expected": "HELLO, C!\n"
+    },
+    {
+     "name": "preserves non-letter characters",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tto_upper(\"abc123xyz\\n\");\n\treturn 0;\n}",
+     "expected": "ABC123XYZ\n"
+    }
+   ]
+  },
+  {
+   "id": "tr",
+   "title": "tr",
+   "chapterId": "transformation",
+   "content": "## The `tr` Command\n\n`tr` (**translate**) maps every character in `from` to the corresponding character in `to`:\n\n```bash\n$ echo \"hello\" | tr 'aeiou' 'AEIOU'\nhEllO\n$ echo \"hello world\" | tr 'a-z' 'A-Z'\nHELLO WORLD\n```\n\nEach character in `from[i]` is replaced by `to[i]`. Characters not in `from` pass through unchanged.\n\n### Your Implementation\n\nWrite `void my_tr(const char *s, const char *from, const char *to)` that translates characters.\n\nFor each character in `s`, search for it in `from`. If found at position `i`, print `to[i]`. Otherwise print the character as-is.\n\n```c\nvoid my_tr(const char *s, const char *from, const char *to) {\n    while (*s) {\n        char c = *s;\n        for (int i = 0; from[i] && to[i]; i++) {\n            if (c == from[i]) { c = to[i]; break; }\n        }\n        putchar(c);\n        s++;\n    }\n}\n```\n\n### Why a Loop Instead of a Ternary?\n\nThe single-char version used `*s == from ? to : *s`. With a string mapping you need to search the full `from` table for a match. The inner `for` loop does this — it walks both `from` and `to` together, stopping when it finds a match or reaches the end.\n\n### Your Task\n\nImplement `my_tr` that translates every character in `s` according to the `from` → `to` mapping.",
+   "starterCode": "#include <stdio.h>\n\nvoid my_tr(const char *s, const char *from, const char *to) {\n\t// Replace each character found in from with the corresponding char in to\n}\n\nint main() {\n\tmy_tr(\"hello world\\n\", \"aeiou\", \"AEIOU\");\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\nvoid my_tr(const char *s, const char *from, const char *to) {\n\twhile (*s) {\n\t\tchar c = *s;\n\t\tfor (int i = 0; from[i] && to[i]; i++) {\n\t\t\tif (c == from[i]) { c = to[i]; break; }\n\t\t}\n\t\tputchar(c);\n\t\ts++;\n\t}\n}\n\nint main() {\n\tmy_tr(\"hello world\\n\", \"aeiou\", \"AEIOU\");\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "replaces vowels with uppercase",
+     "expected": "hEllO wOrld\n"
+    },
+    {
+     "name": "replaces spaces with underscores",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_tr(\"hello world\\n\", \" \", \"_\");\n\treturn 0;\n}",
+     "expected": "hello_world\n"
+    },
+    {
+     "name": "no match passes through",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_tr(\"abcdef\\n\", \"xyz\", \"XYZ\");\n\treturn 0;\n}",
+     "expected": "abcdef\n"
+    },
+    {
+     "name": "maps multiple characters",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_tr(\"banana\\n\", \"abc\", \"ABC\");\n\treturn 0;\n}",
+     "expected": "BAnAnA\n"
+    }
+   ]
+  },
+  {
+   "id": "uniq",
+   "title": "uniq",
+   "chapterId": "transformation",
+   "content": "## The `uniq` Command\n\n`uniq` removes **consecutive duplicate lines**. Only adjacent duplicates are removed — non-adjacent duplicates are kept:\n\n```bash\n$ printf \"apple\\napple\\nbanana\\nbanana\\napple\\n\" | uniq\napple\nbanana\napple\n```\n\nThe first two `apple` lines collapse into one. The final `apple` stays because it is not adjacent to another `apple`.\n\n### Your Implementation\n\nWrite `void my_uniq(const char *s)` that prints deduplicated lines.\n\nYou need to remember the **previous line** and compare it to the current one. If they are different, print the current line. If they are the same, skip it.\n\n```c\nvoid my_uniq(const char *s) {\n    char prev[256];\n    char line[256];\n    prev[0] = '\\0';\n\n    while (*s) {\n        char *out = line;\n        while (*s && *s != '\\n') { *out++ = *s++; }\n        *out = '\\0';\n        if (*s == '\\n') s++;\n\n        // Compare line with prev using pointer arithmetic\n        const char *a = line, *b = prev;\n        while (*a && *a == *b) { a++; b++; }\n        if (*a != *b) {\n            printf(\"%s\\n\", line);\n            // Copy line into prev\n            char *d = prev;\n            const char *c = line;\n            while (*c) *d++ = *c++;\n            *d = '\\0';\n        }\n    }\n}\n```\n\n### Pointer-based String Compare and Copy\n\nInstead of `strcmp` and `strcpy` from `<string.h>`, we compare and copy with pointer loops:\n\n- **Compare**: walk both pointers together until a mismatch or end. If the final characters differ, the strings differ.\n- **Copy**: walk `src` and write each character to `dest` until the null terminator.\n\nThis is exactly what `strcmp` and `strcpy` do internally — writing them yourself is great practice.\n\n### Your Task\n\nImplement `my_uniq` that removes consecutive duplicate lines.",
+   "starterCode": "#include <stdio.h>\n\nvoid my_uniq(const char *s) {\n\t// Remove consecutive duplicate lines\n}\n\nint main() {\n\tmy_uniq(\"apple\\napple\\nbanana\\nbanana\\napple\\n\");\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\nvoid my_uniq(const char *s) {\n\tchar prev[256];\n\tchar line[256];\n\tprev[0] = '\\0';\n\n\twhile (*s) {\n\t\tchar *out = line;\n\t\twhile (*s && *s != '\\n') { *out++ = *s++; }\n\t\t*out = '\\0';\n\t\tif (*s == '\\n') s++;\n\n\t\tconst char *a = line, *b = prev;\n\t\twhile (*a && *a == *b) { a++; b++; }\n\t\tif (*a != *b) {\n\t\t\tprintf(\"%s\\n\", line);\n\t\t\tchar *d = prev;\n\t\t\tconst char *c = line;\n\t\t\twhile (*c) *d++ = *c++;\n\t\t\t*d = '\\0';\n\t\t}\n\t}\n}\n\nint main() {\n\tmy_uniq(\"apple\\napple\\nbanana\\nbanana\\napple\\n\");\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "removes consecutive duplicates",
+     "expected": "apple\nbanana\napple\n"
+    },
+    {
+     "name": "no duplicates passes through",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_uniq(\"a\\nb\\nc\\n\");\n\treturn 0;\n}",
+     "expected": "a\nb\nc\n"
+    },
+    {
+     "name": "all same collapses to one",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_uniq(\"x\\nx\\nx\\n\");\n\treturn 0;\n}",
+     "expected": "x\n"
+    },
+    {
+     "name": "alternating keeps all",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_uniq(\"a\\nb\\na\\nb\\n\");\n\treturn 0;\n}",
+     "expected": "a\nb\na\nb\n"
+    }
+   ]
+  },
+  {
+   "id": "tac",
+   "title": "tac",
+   "chapterId": "transformation",
+   "content": "## The `tac` Command\n\n`tac` is `cat` spelled backward — it prints lines in **reverse order**:\n\n```bash\n$ printf \"a\\nb\\nc\\n\" | tac\nc\nb\na\n```\n\nThe last line becomes the first. The characters within each line are unchanged.\n\n### Your Implementation\n\nWrite `void my_tac(const char *s)` that prints lines in reverse order.\n\nThe challenge: you do not know the last line until you have scanned through the entire string. You need to store the line positions first, then print them in reverse.\n\n```c\nvoid my_tac(const char *s) {\n    const char *starts[64];   // pointer to start of each line\n    int count = 0;\n\n    const char *p = s;\n    const char *line_start = s;\n\n    while (*p) {\n        if (*p == '\\n') {\n            starts[count++] = line_start;\n            line_start = p + 1;\n        }\n        p++;\n    }\n\n    for (int i = count - 1; i >= 0; i--) {\n        const char *q = starts[i];\n        while (*q && *q != '\\n') { putchar(*q); q++; }\n        putchar('\\n');\n    }\n}\n```\n\n### Pointers as Array Entries\n\n`starts[count] = line_start` stores a **pointer** (a memory address) in an array. Later, we use `const char *q = starts[i]` and walk forward with `q++` until we hit `'\\n'`.\n\nThis is a key C pattern: an array of pointers pointing into a larger buffer. It is how `argv` works — `argv[0]`, `argv[1]`, etc. are pointers into the program's argument memory.\n\n### Your Task\n\nImplement `my_tac` that prints lines in reverse order. You can assume the input has at most 64 lines.",
+   "starterCode": "#include <stdio.h>\n\nvoid my_tac(const char *s) {\n\t// Print lines in reverse order\n}\n\nint main() {\n\tmy_tac(\"a\\nb\\nc\\n\");\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\nvoid my_tac(const char *s) {\n\tconst char *starts[64];\n\tint count = 0;\n\n\tconst char *p = s;\n\tconst char *line_start = s;\n\n\twhile (*p) {\n\t\tif (*p == '\\n') {\n\t\t\tstarts[count++] = line_start;\n\t\t\tline_start = p + 1;\n\t\t}\n\t\tp++;\n\t}\n\n\tfor (int i = count - 1; i >= 0; i--) {\n\t\tconst char *q = starts[i];\n\t\twhile (*q && *q != '\\n') { putchar(*q); q++; }\n\t\tputchar('\\n');\n\t}\n}\n\nint main() {\n\tmy_tac(\"a\\nb\\nc\\n\");\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "reverses line order",
+     "expected": "c\nb\na\n"
+    },
+    {
+     "name": "single line stays the same",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_tac(\"hello\\n\");\n\treturn 0;\n}",
+     "expected": "hello\n"
+    },
+    {
+     "name": "reverses two lines",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_tac(\"first\\nsecond\\n\");\n\treturn 0;\n}",
+     "expected": "second\nfirst\n"
+    },
+    {
+     "name": "reverses four lines",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_tac(\"w\\nx\\ny\\nz\\n\");\n\treturn 0;\n}",
+     "expected": "z\ny\nx\nw\n"
+    }
+   ]
+  },
+  {
+   "id": "seq",
+   "title": "seq",
+   "chapterId": "output",
+   "content": "## The `seq` Command\n\n`seq` prints a sequence of numbers, one per line:\n\n```bash\n$ seq 1 5\n1\n2\n3\n4\n5\n```\n\nIt takes a first and last value and counts up from one to the other.\n\n### Your Implementation\n\nWrite `void my_seq(int first, int last)` that prints integers from `first` to `last` inclusive, one per line.\n\n```c\nvoid my_seq(int first, int last) {\n    for (int i = first; i <= last; i++)\n        printf(\"%d\\n\", i);\n}\n```\n\nThat is all there is to it. A simple `for` loop.\n\n### Going Backwards\n\nThe real `seq` also supports counting down when `first > last` by accepting a negative step:\n\n```bash\n$ seq 5 -1 1\n5\n4\n3\n2\n1\n```\n\nOur version keeps it simple — just `first` to `last` counting upward.\n\n### Your Task\n\nImplement `my_seq` that prints integers from `first` to `last`, one per line.",
+   "starterCode": "#include <stdio.h>\n\nvoid my_seq(int first, int last) {\n\t// Print integers from first to last, one per line\n}\n\nint main() {\n\tmy_seq(1, 5);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\nvoid my_seq(int first, int last) {\n\tfor (int i = first; i <= last; i++)\n\t\tprintf(\"%d\\n\", i);\n}\n\nint main() {\n\tmy_seq(1, 5);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "seq 1 5",
+     "expected": "1\n2\n3\n4\n5\n"
+    },
+    {
+     "name": "seq 1 1 prints a single number",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_seq(1, 1);\n\treturn 0;\n}",
+     "expected": "1\n"
+    },
+    {
+     "name": "seq 3 7",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_seq(3, 7);\n\treturn 0;\n}",
+     "expected": "3\n4\n5\n6\n7\n"
+    },
+    {
+     "name": "seq 0 3",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_seq(0, 3);\n\treturn 0;\n}",
+     "expected": "0\n1\n2\n3\n"
+    }
+   ]
+  },
+  {
+   "id": "sort",
+   "title": "sort",
+   "chapterId": "transformation",
+   "content": "## The `sort` Command\n\n`sort` reads lines and prints them in alphabetical order:\n\n```bash\n$ printf \"banana\\napple\\ncherry\\n\" | sort\napple\nbanana\ncherry\n```\n\n### Your Implementation\n\nWrite `void my_sort(const char *s)` that prints lines in sorted order.\n\nThe approach: first collect every line into a 2D array, then sort that array with **bubble sort**, then print.\n\n```c\nvoid my_sort(const char *s) {\n    char lines[64][256];\n    int count = 0;\n\n    // Collect lines\n    while (*s) {\n        char *out = lines[count];\n        while (*s && *s != '\\n') { *out++ = *s++; }\n        *out = '\\0';\n        if (*s == '\\n') s++;\n        count++;\n    }\n\n    // Bubble sort\n    for (int i = 0; i < count - 1; i++) {\n        for (int j = 0; j < count - 1 - i; j++) {\n            const char *a = lines[j], *b = lines[j + 1];\n            while (*a && *a == *b) { a++; b++; }\n            if (*a > *b) {\n                char tmp[256];\n                // swap lines[j] and lines[j+1]\n                ...\n            }\n        }\n    }\n\n    for (int i = 0; i < count; i++) printf(\"%s\\n\", lines[i]);\n}\n```\n\n### Bubble Sort\n\nBubble sort repeatedly walks adjacent pairs and swaps them if out of order. After each pass the largest unsorted element \"bubbles\" to its final position.\n\n**Comparing strings** without `strcmp`: walk both pointers together while characters match, then compare the diverging characters. If `*a > *b`, line `a` sorts after line `b`.\n\n**Swapping strings** without `strcpy`: copy into a temporary buffer, then overwrite each direction. Since each line is stored as a fixed-size `char[256]`, swapping means copying the bytes of one into `tmp`, copying the other into the first, then copying `tmp` into the second.\n\n### Your Task\n\nImplement `my_sort` that prints lines in ascending alphabetical order.",
+   "starterCode": "#include <stdio.h>\n\nvoid my_sort(const char *s) {\n\t// Print lines in sorted order\n}\n\nint main() {\n\tmy_sort(\"banana\\napple\\ncherry\\n\");\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\nvoid my_sort(const char *s) {\n\tchar lines[64][256];\n\tint count = 0;\n\n\twhile (*s) {\n\t\tchar *out = lines[count];\n\t\twhile (*s && *s != '\\n') { *out++ = *s++; }\n\t\t*out = '\\0';\n\t\tif (*s == '\\n') s++;\n\t\tcount++;\n\t}\n\n\tfor (int i = 0; i < count - 1; i++) {\n\t\tfor (int j = 0; j < count - 1 - i; j++) {\n\t\t\tconst char *a = lines[j], *b = lines[j + 1];\n\t\t\twhile (*a && *a == *b) { a++; b++; }\n\t\t\tif (*a > *b) {\n\t\t\t\tchar tmp[256];\n\t\t\t\tchar *t = tmp; const char *c = lines[j];\n\t\t\t\twhile (*c) *t++ = *c++; *t = '\\0';\n\t\t\t\tt = lines[j]; c = lines[j + 1];\n\t\t\t\twhile (*c) *t++ = *c++; *t = '\\0';\n\t\t\t\tt = lines[j + 1]; c = tmp;\n\t\t\t\twhile (*c) *t++ = *c++; *t = '\\0';\n\t\t\t}\n\t\t}\n\t}\n\n\tfor (int i = 0; i < count; i++) printf(\"%s\\n\", lines[i]);\n}\n\nint main() {\n\tmy_sort(\"banana\\napple\\ncherry\\n\");\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "sorts alphabetically",
+     "expected": "apple\nbanana\ncherry\n"
+    },
+    {
+     "name": "already sorted stays the same",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_sort(\"a\\nb\\nc\\n\");\n\treturn 0;\n}",
+     "expected": "a\nb\nc\n"
+    },
+    {
+     "name": "reverse order gets sorted",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_sort(\"c\\nb\\na\\n\");\n\treturn 0;\n}",
+     "expected": "a\nb\nc\n"
+    },
+    {
+     "name": "single line unchanged",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_sort(\"only\\n\");\n\treturn 0;\n}",
+     "expected": "only\n"
+    }
+   ]
+  },
+  {
+   "id": "nl",
+   "title": "nl",
+   "chapterId": "transformation",
+   "content": "## The `nl` Command\n\n`nl` numbers the lines of its input:\n\n```bash\n$ printf \"apple\\nbanana\\ncherry\\n\" | nl\n     1\tapple\n     2\tbanana\n     3\tcherry\n```\n\nEach line is prefixed with a right-justified line number in a 6-character field, followed by a tab. The real `nl` uses `%6d\\t` — our version will match that format by computing the padding manually.\n\n### Your Implementation\n\nWrite `void my_nl(const char *s)` that numbers and prints lines.\n\nTo right-justify a number in 6 characters:\n1. Count its digits\n2. Print `6 - digits` spaces\n3. Print the number with `printf(\"%d\\t\", n)`\n\n```c\nvoid my_nl(const char *s) {\n    int n = 1;\n    while (*s) {\n        // Count digits of n\n        int tmp = n, digits = 0;\n        do { digits++; tmp /= 10; } while (tmp);\n        // Pad to width 6\n        for (int i = digits; i < 6; i++) putchar(' ');\n        printf(\"%d\\t\", n++);\n        while (*s && *s != '\\n') { putchar(*s); s++; }\n        putchar('\\n');\n        if (*s == '\\n') s++;\n    }\n}\n```\n\n### Counting Digits\n\nThe `do { digits++; tmp /= 10; } while (tmp);` loop counts digits by repeatedly dividing by 10. A `do…while` is used so that 0 is counted as 1 digit.\n\n### Your Task\n\nImplement `my_nl` that prints each line prefixed with its right-justified line number in a 6-character field followed by a tab.",
+   "starterCode": "#include <stdio.h>\n\nvoid my_nl(const char *s) {\n\t// Number each line, right-justified in 6 chars, followed by a tab\n}\n\nint main() {\n\tmy_nl(\"apple\\nbanana\\ncherry\\n\");\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\nvoid my_nl(const char *s) {\n\tint n = 1;\n\twhile (*s) {\n\t\tint tmp = n, digits = 0;\n\t\tdo { digits++; tmp /= 10; } while (tmp);\n\t\tfor (int i = digits; i < 6; i++) putchar(' ');\n\t\tprintf(\"%d\\t\", n++);\n\t\twhile (*s && *s != '\\n') { putchar(*s); s++; }\n\t\tputchar('\\n');\n\t\tif (*s == '\\n') s++;\n\t}\n}\n\nint main() {\n\tmy_nl(\"apple\\nbanana\\ncherry\\n\");\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "numbers three lines",
+     "expected": "     1\tapple\n     2\tbanana\n     3\tcherry\n"
+    },
+    {
+     "name": "single line gets number 1",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_nl(\"hello\\n\");\n\treturn 0;\n}",
+     "expected": "     1\thello\n"
+    },
+    {
+     "name": "two lines numbered correctly",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_nl(\"foo\\nbar\\n\");\n\treturn 0;\n}",
+     "expected": "     1\tfoo\n     2\tbar\n"
+    },
+    {
+     "name": "numbers ten lines",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_nl(\"a\\nb\\nc\\nd\\ne\\nf\\ng\\nh\\ni\\nj\\n\");\n\treturn 0;\n}",
+     "expected": "     1\ta\n     2\tb\n     3\tc\n     4\td\n     5\te\n     6\tf\n     7\tg\n     8\th\n     9\ti\n    10\tj\n"
+    }
+   ]
+  },
+  {
+   "id": "basename",
+   "title": "basename",
+   "chapterId": "filtering",
+   "content": "## The `basename` Command\n\n`basename` strips the directory prefix from a path, leaving just the filename:\n\n```bash\n$ basename /usr/bin/ls\nls\n$ basename ./src/main.c\nmain.c\n```\n\nEverything up to and including the last `/` is discarded.\n\n### Your Implementation\n\nWrite `void my_basename(const char *path)` that prints the filename component.\n\nThe algorithm: scan the entire string tracking the position right after the last `/`. At the end, print from that position.\n\n```c\nvoid my_basename(const char *path) {\n    const char *last = path;\n    for (const char *p = path; *p; p++)\n        if (*p == '/') last = p + 1;\n    printf(\"%s\\n\", last);\n}\n```\n\nStart `last` pointing at the beginning of the string. Each time a `/` is found, advance `last` to the character after it. When the loop ends, `last` points at the start of the final component.\n\n### Edge Cases\n\n- `/usr/bin/ls` → `ls` (normal case)\n- `ls` → `ls` (no slash — the whole string is the basename)\n- `/` → empty string (trailing slash after root — real `basename` returns `/`, but we keep it simple)\n\n### Your Task\n\nImplement `my_basename` that prints the last path component.",
+   "starterCode": "#include <stdio.h>\n\nvoid my_basename(const char *path) {\n\t// Print the filename component of path\n}\n\nint main() {\n\tmy_basename(\"/usr/bin/ls\");\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\nvoid my_basename(const char *path) {\n\tconst char *last = path;\n\tfor (const char *p = path; *p; p++)\n\t\tif (*p == '/') last = p + 1;\n\tprintf(\"%s\\n\", last);\n}\n\nint main() {\n\tmy_basename(\"/usr/bin/ls\");\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "strips full path",
+     "expected": "ls\n"
+    },
+    {
+     "name": "strips single directory",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_basename(\"./src/main.c\");\n\treturn 0;\n}",
+     "expected": "main.c\n"
+    },
+    {
+     "name": "no slash returns the whole string",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_basename(\"README.md\");\n\treturn 0;\n}",
+     "expected": "README.md\n"
+    },
+    {
+     "name": "deeply nested path",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_basename(\"/a/b/c/d/e\");\n\treturn 0;\n}",
+     "expected": "e\n"
+    }
+   ]
+  },
+  {
+   "id": "dirname",
+   "title": "dirname",
+   "chapterId": "filtering",
+   "content": "## The `dirname` Command\n\n`dirname` is the complement of `basename` — it prints everything except the last path component:\n\n```bash\n$ dirname /usr/bin/ls\n/usr/bin\n$ dirname ./src/main.c\n./src\n```\n\n### Your Implementation\n\nWrite `void my_dirname(const char *path)` that prints the directory component.\n\nThere are three cases to handle:\n\n1. **No slash in path** → print `.` (the current directory)\n2. **Slash is the first character only** → print `/` (root)\n3. **Otherwise** → print everything up to (but not including) the last `/`\n\n```c\nvoid my_dirname(const char *path) {\n    int len = 0;\n    while (path[len]) len++;\n\n    // Find last slash\n    int last = -1;\n    for (int i = 0; i < len; i++)\n        if (path[i] == '/') last = i;\n\n    if (last == -1) {\n        printf(\".\\n\");          // no slash → current dir\n    } else if (last == 0) {\n        printf(\"/\\n\");          // leading slash only → root\n    } else {\n        for (int i = 0; i < last; i++) putchar(path[i]);\n        putchar('\\n');\n    }\n}\n```\n\n### Why Three Cases?\n\n- `ls` has no slash → `dirname` returns `.` by POSIX convention\n- `/ls` has a slash only at position 0 → the directory is `/` itself\n- `/usr/bin/ls` → last slash is at index 8 → print chars 0–7: `/usr/bin`\n\n### Your Task\n\nImplement `my_dirname` that prints the directory portion of a path.",
+   "starterCode": "#include <stdio.h>\n\nvoid my_dirname(const char *path) {\n\t// Print the directory component of path\n}\n\nint main() {\n\tmy_dirname(\"/usr/bin/ls\");\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\nvoid my_dirname(const char *path) {\n\tint len = 0;\n\twhile (path[len]) len++;\n\n\tint last = -1;\n\tfor (int i = 0; i < len; i++)\n\t\tif (path[i] == '/') last = i;\n\n\tif (last == -1) {\n\t\tprintf(\".\\n\");\n\t} else if (last == 0) {\n\t\tprintf(\"/\\n\");\n\t} else {\n\t\tfor (int i = 0; i < last; i++) putchar(path[i]);\n\t\tputchar('\\n');\n\t}\n}\n\nint main() {\n\tmy_dirname(\"/usr/bin/ls\");\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "strips filename from full path",
+     "expected": "/usr/bin\n"
+    },
+    {
+     "name": "single directory level",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_dirname(\"./src/main.c\");\n\treturn 0;\n}",
+     "expected": "./src\n"
+    },
+    {
+     "name": "no slash returns dot",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_dirname(\"README.md\");\n\treturn 0;\n}",
+     "expected": ".\n"
+    },
+    {
+     "name": "root-level file returns slash",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_dirname(\"/etc\");\n\treturn 0;\n}",
+     "expected": "/\n"
+    }
+   ]
+  },
+  {
+   "id": "ls",
+   "title": "ls",
+   "chapterId": "filtering",
+   "content": "## The `ls` Command\n\n`ls` lists the contents of a directory, sorted alphabetically. By default it **skips hidden files** — those whose names begin with a dot:\n\n```bash\n$ ls\nMakefile  README.md  src  tests\n```\n\nFiles like `.git` and `.env` are present on disk but not shown without the `-a` flag.\n\n### Your Implementation\n\nWrite `void my_ls(const char *entries)` that takes a newline-separated list of filenames (unsorted, may contain hidden files), skips any that start with `.`, sorts the rest, and prints them one per line.\n\nThis combines two operations you have already built:\n\n1. **Filter** — skip entries whose first character is `.`\n2. **Sort** — print the remaining entries in alphabetical order\n\n```c\nvoid my_ls(const char *entries) {\n    char lines[64][256];\n    int count = 0;\n\n    // Parse lines, skipping hidden files\n    while (*entries) {\n        char *out = lines[count];\n        const char *start = entries;\n        while (*entries && *entries != '\\n') { *out++ = *entries++; }\n        *out = '\\0';\n        if (*entries == '\\n') entries++;\n        if (start[0] != '.') count++;  // keep only non-hidden\n    }\n\n    // Bubble sort\n    ...\n\n    for (int i = 0; i < count; i++) printf(\"%s\\n\", lines[i]);\n}\n```\n\n### Your Task\n\nImplement `my_ls` that filters hidden entries and prints the rest sorted alphabetically.",
+   "starterCode": "#include <stdio.h>\n\nvoid my_ls(const char *entries) {\n\t// Skip hidden files (starting with '.'), sort the rest, print one per line\n}\n\nint main() {\n\tmy_ls(\"README.md\\n.git\\nsrc\\n.env\\nMakefile\\n\");\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\nvoid my_ls(const char *entries) {\n\tchar lines[64][256];\n\tint count = 0;\n\n\twhile (*entries) {\n\t\tchar *out = lines[count];\n\t\tconst char *start = entries;\n\t\twhile (*entries && *entries != '\\n') { *out++ = *entries++; }\n\t\t*out = '\\0';\n\t\tif (*entries == '\\n') entries++;\n\t\tif (start[0] != '.') count++;\n\t}\n\n\tfor (int i = 0; i < count - 1; i++) {\n\t\tfor (int j = 0; j < count - 1 - i; j++) {\n\t\t\tconst char *a = lines[j], *b = lines[j + 1];\n\t\t\twhile (*a && *a == *b) { a++; b++; }\n\t\t\tif (*a > *b) {\n\t\t\t\tchar tmp[256];\n\t\t\t\tchar *t = tmp; const char *c = lines[j];\n\t\t\t\twhile (*c) *t++ = *c++; *t = '\\0';\n\t\t\t\tt = lines[j]; c = lines[j + 1];\n\t\t\t\twhile (*c) *t++ = *c++; *t = '\\0';\n\t\t\t\tt = lines[j + 1]; c = tmp;\n\t\t\t\twhile (*c) *t++ = *c++; *t = '\\0';\n\t\t\t}\n\t\t}\n\t}\n\n\tfor (int i = 0; i < count; i++) printf(\"%s\\n\", lines[i]);\n}\n\nint main() {\n\tmy_ls(\"README.md\\n.git\\nsrc\\n.env\\nMakefile\\n\");\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "filters hidden files and sorts",
+     "expected": "Makefile\nREADME.md\nsrc\n"
+    },
+    {
+     "name": "no hidden files — just sorts",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_ls(\"zebra\\napple\\nmango\\n\");\n\treturn 0;\n}",
+     "expected": "apple\nmango\nzebra\n"
+    },
+    {
+     "name": "all hidden — prints nothing",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_ls(\".git\\n.env\\n.DS_Store\\n\");\n\treturn 0;\n}",
+     "expected": ""
+    },
+    {
+     "name": "mixed hidden and visible",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_ls(\"main.c\\n.gitignore\\nlib.c\\n.env\\nREADME.md\\n\");\n\treturn 0;\n}",
+     "expected": "README.md\nlib.c\nmain.c\n"
+    }
+   ]
+  },
+  {
+   "id": "paste",
+   "title": "paste",
+   "chapterId": "transformation",
+   "content": "## The `paste` Command\n\n`paste` merges corresponding lines from two inputs side-by-side with a delimiter:\n\n```bash\n$ paste -d: names.txt ages.txt\nalice:30\nbob:25\ncarol:35\n```\n\nLine 1 of `names.txt` is joined to line 1 of `ages.txt` with `:`, and so on.\n\n### Your Implementation\n\nWrite `void my_paste(const char *a, const char *b, char delim)` that merges lines from `a` and `b` with `delim`.\n\nThe algorithm: advance through both strings simultaneously. For each pair of lines, print the line from `a`, then the delimiter, then the line from `b`, then a newline.\n\n```c\nvoid my_paste(const char *a, const char *b, char delim) {\n    while (*a || *b) {\n        while (*a && *a != '\\n') { putchar(*a); a++; }\n        putchar(delim);\n        while (*b && *b != '\\n') { putchar(*b); b++; }\n        putchar('\\n');\n        if (*a == '\\n') a++;\n        if (*b == '\\n') b++;\n    }\n}\n```\n\n### Two Pointers, One Loop\n\nUnlike previous tools that operate on a single string, `paste` walks two strings at once. The `while (*a || *b)` condition continues as long as either string still has content — so if one is longer, its extra lines still appear (with an empty other side).\n\n### Your Task\n\nImplement `my_paste` that merges lines from `a` and `b` with the given delimiter.",
+   "starterCode": "#include <stdio.h>\n\nvoid my_paste(const char *a, const char *b, char delim) {\n\t// Merge lines from a and b with delim\n}\n\nint main() {\n\tmy_paste(\"alice\\nbob\\ncarol\\n\", \"30\\n25\\n35\\n\", ':');\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\nvoid my_paste(const char *a, const char *b, char delim) {\n\twhile (*a || *b) {\n\t\twhile (*a && *a != '\\n') { putchar(*a); a++; }\n\t\tputchar(delim);\n\t\twhile (*b && *b != '\\n') { putchar(*b); b++; }\n\t\tputchar('\\n');\n\t\tif (*a == '\\n') a++;\n\t\tif (*b == '\\n') b++;\n\t}\n}\n\nint main() {\n\tmy_paste(\"alice\\nbob\\ncarol\\n\", \"30\\n25\\n35\\n\", ':');\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "merges names and ages with colon",
+     "expected": "alice:30\nbob:25\ncarol:35\n"
+    },
+    {
+     "name": "merges with tab delimiter",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_paste(\"one\\ntwo\\n\", \"1\\n2\\n\", '\\t');\n\treturn 0;\n}",
+     "expected": "one\t1\ntwo\t2\n"
+    },
+    {
+     "name": "merges with comma",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_paste(\"a\\nb\\nc\\n\", \"x\\ny\\nz\\n\", ',');\n\treturn 0;\n}",
+     "expected": "a,x\nb,y\nc,z\n"
+    },
+    {
+     "name": "single line merge",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_paste(\"hello\\n\", \"world\\n\", '-');\n\treturn 0;\n}",
+     "expected": "hello-world\n"
+    }
+   ]
+  },
+  {
+   "id": "fold",
+   "title": "fold",
+   "chapterId": "transformation",
+   "content": "## The `fold` Command\n\n`fold` wraps long lines by inserting a newline after every `width` characters:\n\n```bash\n$ echo \"hello world\" | fold -w 5\nhello\n worl\nd\n```\n\nIt is a pure character-level wrap — it does not care about words. Every `width` characters, a newline is inserted.\n\n### Your Implementation\n\nWrite `void my_fold(const char *s, int width)` that wraps lines at `width` characters.\n\nTrack a column counter. Print each character and increment the counter. When the counter reaches `width`, print a newline and reset it. Reset the counter also whenever the input has a real newline.\n\n```c\nvoid my_fold(const char *s, int width) {\n    int col = 0;\n    while (*s) {\n        if (*s == '\\n') {\n            putchar('\\n');\n            col = 0;\n        } else {\n            if (col == width) { putchar('\\n'); col = 0; }\n            putchar(*s);\n            col++;\n        }\n        s++;\n    }\n}\n```\n\n### Column Counter\n\n`col` tracks how many characters have been printed on the current line. When it hits `width`, inject a newline and reset. Existing newlines in the input also reset the counter — the output preserves paragraph breaks.\n\n### Your Task\n\nImplement `my_fold` that wraps text at `width` characters.",
+   "starterCode": "#include <stdio.h>\n\nvoid my_fold(const char *s, int width) {\n\t// Wrap lines at width characters\n}\n\nint main() {\n\tmy_fold(\"hello world\", 5);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\nvoid my_fold(const char *s, int width) {\n\tint col = 0;\n\twhile (*s) {\n\t\tif (*s == '\\n') {\n\t\t\tputchar('\\n');\n\t\t\tcol = 0;\n\t\t} else {\n\t\t\tif (col == width) { putchar('\\n'); col = 0; }\n\t\t\tputchar(*s);\n\t\t\tcol++;\n\t\t}\n\t\ts++;\n\t}\n}\n\nint main() {\n\tmy_fold(\"hello world\", 5);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "wraps at 5 characters",
+     "expected": "hello\n worl\nd"
+    },
+    {
+     "name": "wraps at 4 characters",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_fold(\"abcdefgh\", 4);\n\treturn 0;\n}",
+     "expected": "abcd\nefgh"
+    },
+    {
+     "name": "short string fits on one line",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_fold(\"hi\", 10);\n\treturn 0;\n}",
+     "expected": "hi"
+    },
+    {
+     "name": "preserves existing newlines",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_fold(\"abc\\ndef\", 5);\n\treturn 0;\n}",
+     "expected": "abc\ndef"
+    }
+   ]
+  },
+  {
+   "id": "tree",
+   "title": "tree",
+   "chapterId": "output",
+   "content": "## The `tree` Command\n\n`tree` prints a directory hierarchy with connectors showing which items belong together:\n\n```\n.\n+-- Makefile\n+-- README.md\n+-- src\n|   +-- lib.c\n|   '-- main.c\n'-- tests\n    '-- test.c\n```\n\n### Your Implementation\n\nWrite `void my_tree(const char *paths)` that takes a newline-separated, sorted list of paths and prints them as a tree.\n\nThe input uses `/` as a separator: `\"src/lib.c\"` means `lib.c` lives inside `src`. The output is always rooted at `.`.\n\nThe key insight: **recursive helper function**. `print_dir` receives the full path array and finds all direct children of a given prefix, then recurses into any subdirectories.\n\n```c\nint has_prefix(char lines[][256], int i, const char *pre, int plen) {\n    for (int k = 0; k < plen; k++)\n        if (lines[i][k] != pre[k]) return 0;\n    return 1;\n}\n\nvoid print_dir(char lines[][256], int n,\n               const char *parent, int plen, const char *indent) {\n    // Collect direct children: start with parent, no '/' in remainder\n    int ch[64], cc = 0;\n    for (int i = 0; i < n; i++) {\n        if (!has_prefix(lines, i, parent, plen)) continue;\n        const char *rest = lines[i] + plen;\n        int slash = 0;\n        while (*rest) { if (*rest == '/') { slash = 1; break; } rest++; }\n        if (!slash) ch[cc++] = i;\n    }\n    for (int ci = 0; ci < cc; ci++) {\n        int i = ch[ci];\n        int last = (ci == cc - 1);\n        printf(\"%s%s %s\\n\", indent, last ? \"'--\" : \"+--\", lines[i] + plen);\n        // Build child prefix: path + '/'\n        char np[256]; int npl = 0;\n        while (lines[i][npl]) { np[npl] = lines[i][npl]; npl++; }\n        np[npl++] = '/'; np[npl] = '\\0';\n        // Recurse if it has children\n        int has_ch = 0;\n        for (int j = 0; j < n; j++)\n            if (has_prefix(lines, j, np, npl)) { has_ch = 1; break; }\n        if (has_ch) {\n            char ni[256]; int ii = 0;\n            while (indent[ii]) { ni[ii] = indent[ii]; ii++; }\n            const char *ext = last ? \"    \" : \"|   \";\n            while (*ext) ni[ii++] = *ext++;\n            ni[ii] = '\\0';\n            print_dir(lines, n, np, npl, ni);\n        }\n    }\n}\n\nvoid my_tree(const char *paths) {\n    char lines[64][256];\n    int n = 0;\n    while (*paths) {\n        char *out = lines[n];\n        while (*paths && *paths != '\\n') *out++ = *paths++;\n        *out = '\\0';\n        if (*paths == '\\n') paths++;\n        n++;\n    }\n    printf(\".\\n\");\n    print_dir(lines, n, \"\", 0, \"\");\n}\n```\n\n### How It Works\n\n1. **Parse** paths into a local 2D array `lines[64][256]`\n2. **print_dir** receives the full array and its size, plus the current prefix and indent\n3. It finds direct children — entries starting with `prefix` that have no extra `/` in the remainder\n4. For each child: print `+--` or `'--`, then recurse if it has children, extending the indent with `\"|   \"` (non-last) or `\"    \"` (last)\n\nPassing `lines` and `n` as parameters (rather than globals) keeps all state local to `my_tree`.\n\n### Your Task\n\nImplement `my_tree` that prints the path list as a directory tree rooted at `.`.",
+   "starterCode": "#include <stdio.h>\n\nint has_prefix(char lines[][256], int i, const char *pre, int plen) {\n\t// Return 1 if lines[i] starts with pre[0..plen-1]\n\treturn 0;\n}\n\nvoid print_dir(char lines[][256], int n,\n               const char *parent, int plen, const char *indent) {\n\t// Find direct children of parent and print with connectors\n}\n\nvoid my_tree(const char *paths) {\n\t// Parse paths into lines[][], print \".\", call print_dir\n}\n\nint main() {\n\tmy_tree(\"Makefile\\nREADME.md\\nsrc\\nsrc/lib.c\\nsrc/main.c\\ntests\\ntests/test.c\\n\");\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\nint has_prefix(char lines[][256], int i, const char *pre, int plen) {\n\tfor (int k = 0; k < plen; k++)\n\t\tif (lines[i][k] != pre[k]) return 0;\n\treturn 1;\n}\n\nvoid print_dir(char lines[][256], int n,\n               const char *parent, int plen, const char *indent) {\n\tint ch[64], cc = 0;\n\tfor (int i = 0; i < n; i++) {\n\t\tif (!has_prefix(lines, i, parent, plen)) continue;\n\t\tconst char *rest = lines[i] + plen;\n\t\tint slash = 0;\n\t\twhile (*rest) { if (*rest == '/') { slash = 1; break; } rest++; }\n\t\tif (!slash) ch[cc++] = i;\n\t}\n\tfor (int ci = 0; ci < cc; ci++) {\n\t\tint i = ch[ci];\n\t\tint last = (ci == cc - 1);\n\t\tprintf(\"%s%s %s\\n\", indent, last ? \"'--\" : \"+--\", lines[i] + plen);\n\t\tchar np[256]; int npl = 0;\n\t\twhile (lines[i][npl]) { np[npl] = lines[i][npl]; npl++; }\n\t\tnp[npl++] = '/'; np[npl] = '\\0';\n\t\tint has_ch = 0;\n\t\tfor (int j = 0; j < n; j++)\n\t\t\tif (has_prefix(lines, j, np, npl)) { has_ch = 1; break; }\n\t\tif (has_ch) {\n\t\t\tchar ni[256]; int ii = 0;\n\t\t\twhile (indent[ii]) { ni[ii] = indent[ii]; ii++; }\n\t\t\tconst char *ext = last ? \"    \" : \"|   \";\n\t\t\twhile (*ext) ni[ii++] = *ext++;\n\t\t\tni[ii] = '\\0';\n\t\t\tprint_dir(lines, n, np, npl, ni);\n\t\t}\n\t}\n}\n\nvoid my_tree(const char *paths) {\n\tchar lines[64][256];\n\tint n = 0;\n\twhile (*paths) {\n\t\tchar *out = lines[n];\n\t\twhile (*paths && *paths != '\\n') *out++ = *paths++;\n\t\t*out = '\\0';\n\t\tif (*paths == '\\n') paths++;\n\t\tn++;\n\t}\n\tprintf(\".\\n\");\n\tprint_dir(lines, n, \"\", 0, \"\");\n}\n\nint main() {\n\tmy_tree(\"Makefile\\nREADME.md\\nsrc\\nsrc/lib.c\\nsrc/main.c\\ntests\\ntests/test.c\\n\");\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "prints two-level tree",
+     "expected": ".\n+-- Makefile\n+-- README.md\n+-- src\n|   +-- lib.c\n|   '-- main.c\n'-- tests\n    '-- test.c\n"
+    },
+    {
+     "name": "flat list with no subdirectories",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_tree(\"a\\nb\\nc\\n\");\n\treturn 0;\n}",
+     "expected": ".\n+-- a\n+-- b\n'-- c\n"
+    },
+    {
+     "name": "single file",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_tree(\"README.md\\n\");\n\treturn 0;\n}",
+     "expected": ".\n'-- README.md\n"
+    },
+    {
+     "name": "three-level nesting",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tmy_tree(\"src\\nsrc/lib\\nsrc/lib/util.c\\nsrc/main.c\\n\");\n\treturn 0;\n}",
+     "expected": ".\n'-- src\n    +-- lib\n    |   '-- util.c\n    '-- main.c\n"
+    }
+   ]
+  }
+ ]
+}

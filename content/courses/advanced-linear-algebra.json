@@ -1,0 +1,487 @@
+{
+ "id": "advanced-linear-algebra",
+ "title": "Advanced Linear Algebra in Python",
+ "description": "Go beyond the basics of linear algebra by implementing QR decomposition, LU factorisation, Cholesky, power iteration, PCA, matrix exponentials, and the conjugate gradient method in pure Python from scratch.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"#A8B9CC\" stroke-width=\"1.5\"><rect x=\"4\" y=\"4\" width=\"11\" height=\"11\" rx=\"1\"></rect><rect x=\"17\" y=\"4\" width=\"11\" height=\"11\" rx=\"1\"></rect><rect x=\"4\" y=\"17\" width=\"11\" height=\"11\" rx=\"1\"></rect><rect x=\"17\" y=\"17\" width=\"11\" height=\"11\" rx=\"1\"></rect><text x=\"7.5\" y=\"13\" font-size=\"8\" font-family=\"Georgia, serif\" fill=\"#A8B9CC\" stroke=\"none\">λ</text></svg>",
+ "language": "python",
+ "runtimeLabel": "Python runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "orthogonality",
+   "title": "Orthogonality & Projections"
+  },
+  {
+   "id": "decompositions",
+   "title": "Matrix Decompositions"
+  },
+  {
+   "id": "matrix-analysis",
+   "title": "Matrix Analysis"
+  },
+  {
+   "id": "applications",
+   "title": "Advanced Applications"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Advanced Linear Algebra in Python\n\nLinear algebra is the backbone of machine learning, scientific computing, and engineering. This course takes you beyond the basics — from orthogonal projections to eigenvalue algorithms — implementing each idea in pure Python from scratch.\n\nYou will build:\n- **QR decomposition** via Gram-Schmidt — the numerically stable way to factor any matrix\n- **LU and Cholesky decompositions** — the workhorses of direct linear solvers\n- **Power iteration and deflation** — extracting eigenvalues one by one\n- **The pseudoinverse** — solving underdetermined and overdetermined systems\n- **PCA** — finding the directions of maximum variance in data\n- **The matrix exponential** — bridging linear algebra and differential equations\n- **Conjugate Gradient** — the iterative solver behind large-scale machine learning\n\nAll implementations use only Python's standard `math` module — no NumPy, no shortcuts. When you finish, you will understand exactly what those library functions do under the hood.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## What's Next\n\nYou have built linear algebra from the ground up. Here are natural next steps:\n\n- **MicroGPT** — Apply what you learned: attention is matrix multiplication, training is least-squares, and the model is a function of eigenvalues of the Hessian\n- **Statistics in Python** — Regression, PCA in practice, and hypothesis testing built on these foundations\n- **Quantum Computing** — Quantum states are unit vectors; quantum gates are unitary matrices; measurement is eigenvalue decomposition\n\n### Further Reading\n\n- [Introduction to Linear Algebra — Strang](https://math.mit.edu/~gs/linearalgebra/) — The classic MIT textbook, free lectures online\n- [Numerical Linear Algebra — Trefethen & Bau](https://people.maths.ox.ac.uk/trefethen/text.html) — Algorithms with numerical stability analysis\n- [Matrix Computations — Golub & Van Loan](https://jhupbooks.press.jhu.edu/title/matrix-computations) — The definitive reference for numerical algorithms\n"
+ },
+ "lessons": [
+  {
+   "id": "vector-projection",
+   "title": "Vector Projection",
+   "chapterId": "orthogonality",
+   "content": "## Vector Projection\n\nThe **projection of v onto u** is the component of v that lies in the direction of u:\n\n$$\\text{proj}_{\\mathbf{u}}\\mathbf{v} = \\frac{\\mathbf{v} \\cdot \\mathbf{u}}{\\mathbf{u} \\cdot \\mathbf{u}} \\, \\mathbf{u}$$\n\nThe scalar coefficient $\\frac{\\mathbf{v} \\cdot \\mathbf{u}}{\\mathbf{u} \\cdot \\mathbf{u}}$ scales **u** to exactly the \"shadow\" of **v** along **u**.\n\n### Geometric Intuition\n\nImagine shining a light perpendicular to **u** — the shadow of **v** cast onto the line through **u** is exactly the projection. The perpendicular component $\\mathbf{v} - \\text{proj}_{\\mathbf{u}}\\mathbf{v}$ is orthogonal to **u**.\n\n### Examples\n\n| v | u | proj_u(v) |\n|---|---|-----------|\n| [3, 4, 0] | [1, 0, 0] | [3.0000, 0.0000, 0.0000] |\n| [1, 2, 3] | [1, 1, 1] | [2.0000, 2.0000, 2.0000] |\n| [0, 5] | [3, 4] | [2.4000, 3.2000] |\n\n**Note:** For [1,2,3] onto [1,1,1]: the sum is 6, so the coefficient is $6/3 = 2$, giving [2, 2, 2].\n\n### Your Task\n\nImplement `dot(a, b)` returning the dot product of two vectors, and `project(v, u)` returning the projection of v onto u.",
+   "starterCode": "def dot(a, b):\n    # Sum of elementwise products\n    return 0\n\ndef project(v, u):\n    # proj_u(v) = (v·u / u·u) × u\n    return [0.0] * len(u)\n\nv1, u1 = [3, 4, 0], [1, 0, 0]\np1 = project(v1, u1)\nprint(\" \".join(f\"{x:.4f}\" for x in p1))\n\nv2, u2 = [1, 2, 3], [1, 1, 1]\np2 = project(v2, u2)\nprint(\" \".join(f\"{x:.4f}\" for x in p2))\n",
+   "solution": "def dot(a, b):\n    return sum(x * y for x, y in zip(a, b))\n\ndef project(v, u):\n    coeff = dot(v, u) / dot(u, u)\n    return [coeff * x for x in u]\n\nv1, u1 = [3, 4, 0], [1, 0, 0]\np1 = project(v1, u1)\nprint(\" \".join(f\"{x:.4f}\" for x in p1))\n\nv2, u2 = [1, 2, 3], [1, 1, 1]\np2 = project(v2, u2)\nprint(\" \".join(f\"{x:.4f}\" for x in p2))\n",
+   "tests": [
+    {
+     "name": "project [3,4,0] onto [1,0,0] → [3,0,0]",
+     "code": "{{FUNC}}\np = project([3, 4, 0], [1, 0, 0])\nprint(\" \".join(f\"{x:.4f}\" for x in p))",
+     "expected": "3.0000 0.0000 0.0000\n"
+    },
+    {
+     "name": "project [1,2,3] onto [1,1,1] → [2,2,2]",
+     "code": "{{FUNC}}\np = project([1, 2, 3], [1, 1, 1])\nprint(\" \".join(f\"{x:.4f}\" for x in p))",
+     "expected": "2.0000 2.0000 2.0000\n"
+    },
+    {
+     "name": "project [0,5] onto [3,4] → [2.4, 3.2]",
+     "code": "{{FUNC}}\np = project([0, 5], [3, 4])\nprint(\" \".join(f\"{x:.4f}\" for x in p))",
+     "expected": "2.4000 3.2000\n"
+    },
+    {
+     "name": "dot product [1,2,3]·[4,5,6] = 32",
+     "code": "{{FUNC}}\nprint(dot([1, 2, 3], [4, 5, 6]))",
+     "expected": "32\n"
+    }
+   ]
+  },
+  {
+   "id": "gram-schmidt",
+   "title": "Gram-Schmidt Orthogonalization",
+   "chapterId": "orthogonality",
+   "content": "## Gram-Schmidt Orthogonalization\n\nGiven a set of linearly independent vectors, Gram-Schmidt produces an **orthonormal basis** — a set of vectors that are mutually perpendicular and each have unit length.\n\n### Algorithm\n\nFor each vector **v** in turn:\n1. Subtract its projection onto every previously found basis vector\n2. Normalize the result\n\n$$\\mathbf{q}_{1} = \\frac{\\mathbf{v}_{1}}{\\|\\mathbf{v}_{1}\\|}$$\n\nFor $i = 2, 3, \\ldots$:\n\n$$\\mathbf{w}_{i} = \\mathbf{v}_{i} - \\sum_{j < i} (\\mathbf{v}_{i} \\cdot \\mathbf{q}_{j})\\, \\mathbf{q}_{j}, \\qquad \\mathbf{q}_{i} = \\frac{\\mathbf{w}_{i}}{\\|\\mathbf{w}_{i}\\|}$$\n\nSince each $\\mathbf{q}_{j}$ is already normalized (length 1), the projection coefficient simplifies to just $\\mathbf{v}_{i} \\cdot \\mathbf{q}_{j}$.\n\n### Example\n\nInput vectors: [1,1,0], [1,0,1], [0,1,1]\n\n| Step | Result |\n|------|--------|\n| $\\mathbf{q}_{1} = [1,1,0]/\\sqrt{2}$ | [0.7071, 0.7071, 0.0000] |\n| $\\mathbf{q}_{2}$ from [1,0,1] | [0.4082, -0.4082, 0.8165] |\n| $\\mathbf{q}_{3}$ from [0,1,1] | [-0.5774, 0.5774, 0.5774] |\n\n### Your Task\n\nImplement `gram_schmidt(vecs)` that takes a list of linearly independent vectors and returns an orthonormal basis.",
+   "starterCode": "import math\n\ndef dot(a, b):\n    return sum(x * y for x, y in zip(a, b))\n\ndef gram_schmidt(vecs):\n    basis = []\n    for v in vecs:\n        w = list(v)\n        for q in basis:\n            # Subtract projection of w onto q\n            pass\n        # Normalize w and add to basis\n        pass\n    return basis\n\nQ = gram_schmidt([[1, 1, 0], [1, 0, 1], [0, 1, 1]])\nfor q in Q:\n    print(\" \".join(f\"{x:.4f}\" for x in q))\n",
+   "solution": "import math\n\ndef dot(a, b):\n    return sum(x * y for x, y in zip(a, b))\n\ndef gram_schmidt(vecs):\n    basis = []\n    for v in vecs:\n        w = list(v)\n        for q in basis:\n            coeff = dot(w, q)\n            w = [w[i] - coeff * q[i] for i in range(len(w))]\n        n = math.sqrt(dot(w, w))\n        basis.append([x / n for x in w])\n    return basis\n\nQ = gram_schmidt([[1, 1, 0], [1, 0, 1], [0, 1, 1]])\nfor q in Q:\n    print(\" \".join(f\"{x:.4f}\" for x in q))\n",
+   "tests": [
+    {
+     "name": "gram_schmidt([[1,1,0],[1,0,1],[0,1,1]]) — first vector",
+     "code": "{{FUNC}}\nQ = gram_schmidt([[1, 1, 0], [1, 0, 1], [0, 1, 1]])\nprint(\" \".join(f\"{x:.4f}\" for x in Q[0]))",
+     "expected": "0.7071 0.7071 0.0000\n"
+    },
+    {
+     "name": "gram_schmidt — second vector",
+     "code": "{{FUNC}}\nQ = gram_schmidt([[1, 1, 0], [1, 0, 1], [0, 1, 1]])\nprint(\" \".join(f\"{x:.4f}\" for x in Q[1]))",
+     "expected": "0.4082 -0.4082 0.8165\n"
+    },
+    {
+     "name": "gram_schmidt — third vector",
+     "code": "{{FUNC}}\nQ = gram_schmidt([[1, 1, 0], [1, 0, 1], [0, 1, 1]])\nprint(\" \".join(f\"{x:.4f}\" for x in Q[2]))",
+     "expected": "-0.5774 0.5774 0.5774\n"
+    },
+    {
+     "name": "gram_schmidt([[1,0],[1,1]]) — orthonormal 2D basis",
+     "code": "{{FUNC}}\nQ = gram_schmidt([[1, 0], [1, 1]])\nfor q in Q:\n    print(\" \".join(f\"{x:.4f}\" for x in q))",
+     "expected": "1.0000 0.0000\n0.0000 1.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "qr-decomposition",
+   "title": "QR Decomposition",
+   "chapterId": "orthogonality",
+   "content": "## QR Decomposition\n\nEvery matrix $A$ can be factored as $A = QR$ where:\n- $Q$ has orthonormal columns ($Q^T Q = I$)\n- $R$ is upper triangular with positive diagonal entries\n\nQR decomposition is the foundation for numerically stable least-squares, eigenvalue algorithms, and more.\n\n### Algorithm via Gram-Schmidt\n\nProcess each column of $A$ left-to-right:\n- Apply Gram-Schmidt to produce orthonormal column $\\mathbf{q}_{j}$\n- $R_{ij} = \\mathbf{a}_{j} \\cdot \\mathbf{q}_{i}$ for $i < j$ (how much of each previous $\\mathbf{q}$ is in $\\mathbf{a}_{j}$)\n- $R_{jj} = \\|\\mathbf{w}_{j}\\|$ (the norm of the residual)\n\n### Example\n\n$$A = \\begin{pmatrix} 3 & 2 \\\\ 1 & 2 \\end{pmatrix}, \\quad Q = \\begin{pmatrix} 0.9487 & -0.3162 \\\\ 0.3162 & 0.9487 \\end{pmatrix}, \\quad R = \\begin{pmatrix} 3.1623 & 2.5298 \\\\ 0 & 1.2649 \\end{pmatrix}$$\n\nVerify: $Q^T Q = I$ and $Q \\times R = A$.\n\n### Your Task\n\nImplement `qr_decompose(A)` returning `(Q, R)`. Use Gram-Schmidt on the columns of A.",
+   "starterCode": "import math\n\ndef dot(a, b):\n    return sum(x * y for x, y in zip(a, b))\n\ndef qr_decompose(A):\n    m, n = len(A), len(A[0])\n    cols = [[A[i][j] for i in range(m)] for j in range(n)]\n    Q_cols = []\n    R = [[0.0] * n for _ in range(n)]\n    for j, col in enumerate(cols):\n        v = list(col)\n        for i, q in enumerate(Q_cols):\n            # R[i][j] = dot(col, q); subtract projection from v\n            pass\n        # R[j][j] = norm of v; normalize v and add to Q_cols\n        pass\n    Q = [[Q_cols[j][i] for j in range(n)] for i in range(m)]\n    return Q, R\n\nA = [[3, 2], [1, 2]]\nQ, R = qr_decompose(A)\nfor row in Q:\n    print(\" \".join(f\"{x:.4f}\" for x in row))\nprint(\"---\")\nfor row in R:\n    print(\" \".join(f\"{x:.4f}\" for x in row))\n",
+   "solution": "import math\n\ndef dot(a, b):\n    return sum(x * y for x, y in zip(a, b))\n\ndef qr_decompose(A):\n    m, n = len(A), len(A[0])\n    cols = [[A[i][j] for i in range(m)] for j in range(n)]\n    Q_cols = []\n    R = [[0.0] * n for _ in range(n)]\n    for j, col in enumerate(cols):\n        v = list(col)\n        for i, q in enumerate(Q_cols):\n            r = dot(col, q)\n            R[i][j] = r\n            v = [v[k] - r * q[k] for k in range(m)]\n        norm = math.sqrt(dot(v, v))\n        R[j][j] = norm\n        Q_cols.append([x / norm for x in v])\n    Q = [[Q_cols[j][i] for j in range(n)] for i in range(m)]\n    return Q, R\n\nA = [[3, 2], [1, 2]]\nQ, R = qr_decompose(A)\nfor row in Q:\n    print(\" \".join(f\"{x:.4f}\" for x in row))\nprint(\"---\")\nfor row in R:\n    print(\" \".join(f\"{x:.4f}\" for x in row))\n",
+   "tests": [
+    {
+     "name": "Q matrix of [[3,2],[1,2]]",
+     "code": "{{FUNC}}\nQ, R = qr_decompose([[3, 2], [1, 2]])\nfor row in Q:\n    print(\" \".join(f\"{x:.4f}\" for x in row))",
+     "expected": "0.9487 -0.3162\n0.3162 0.9487\n"
+    },
+    {
+     "name": "R matrix of [[3,2],[1,2]]",
+     "code": "{{FUNC}}\nQ, R = qr_decompose([[3, 2], [1, 2]])\nfor row in R:\n    print(\" \".join(f\"{x:.4f}\" for x in row))",
+     "expected": "3.1623 2.5298\n0.0000 1.2649\n"
+    },
+    {
+     "name": "Q^T Q = I for [[3,2],[1,2]]",
+     "code": "{{FUNC}}\nQ, R = qr_decompose([[3, 2], [1, 2]])\nn = len(Q[0])\nQtQ = [[sum(Q[k][i]*Q[k][j] for k in range(len(Q))) for j in range(n)] for i in range(n)]\nfor row in QtQ:\n    print(\" \".join(f\"{x:.4f}\" for x in row))",
+     "expected": "1.0000 0.0000\n0.0000 1.0000\n"
+    },
+    {
+     "name": "QR = A for [[3,2],[1,2]]",
+     "code": "{{FUNC}}\nA = [[3, 2], [1, 2]]\nQ, R = qr_decompose(A)\nn = len(R)\nQR = [[sum(Q[i][k]*R[k][j] for k in range(n)) for j in range(n)] for i in range(len(Q))]\nfor row in QR:\n    print(\" \".join(f\"{x:.4f}\" for x in row))",
+     "expected": "3.0000 2.0000\n1.0000 2.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "least-squares-qr",
+   "title": "Least Squares via QR",
+   "chapterId": "orthogonality",
+   "content": "## Least Squares via QR\n\nFor an overdetermined system $Ax \\approx b$ (more equations than unknowns), the least-squares solution minimises $\\|Ax - b\\|^2$.\n\n### Why QR?\n\nThe normal equations ($A^T A x = A^T b$) work but are numerically unstable — squaring $A$ doubles the condition number. QR decomposition solves the same problem with far better numerical stability.\n\n### Algorithm\n\nGiven thin QR decomposition $A = QR$ ($Q$ is $m \\times n$, $R$ is $n \\times n$):\n\n$$Rx = Q^T b$$\n\nSolve this upper-triangular system via back-substitution — done.\n\n### Example\n\nFit $y = a + bx$ to data: $(1, 2),\\ (2, 4),\\ (3, 5),\\ (4, 4)$\n\n$$A = \\begin{pmatrix} 1 & 1 \\\\ 1 & 2 \\\\ 1 & 3 \\\\ 1 & 4 \\end{pmatrix}, \\quad b = \\begin{pmatrix} 2 \\\\ 4 \\\\ 5 \\\\ 4 \\end{pmatrix}, \\quad \\text{Solution: } a = 2.0000,\\ b = 0.7000$$\n\nThe best-fit line is $y = 2.0 + 0.7x$.\n\n### Your Task\n\nImplement `least_squares_qr(A, b)` that solves the least-squares problem using QR decomposition. Build on `qr_decompose` and add `backward_sub` for back-substitution.",
+   "starterCode": "import math\n\ndef dot(a, b):\n    return sum(x * y for x, y in zip(a, b))\n\ndef qr_decompose(A):\n    m, n = len(A), len(A[0])\n    cols = [[A[i][j] for i in range(m)] for j in range(n)]\n    Q_cols = []\n    R = [[0.0] * n for _ in range(n)]\n    for j, col in enumerate(cols):\n        v = list(col)\n        for i, q in enumerate(Q_cols):\n            r = dot(col, q)\n            R[i][j] = r\n            v = [v[k] - r * q[k] for k in range(m)]\n        norm = math.sqrt(dot(v, v))\n        R[j][j] = norm\n        Q_cols.append([x / norm for x in v])\n    Q = [[Q_cols[j][i] for j in range(n)] for i in range(m)]\n    return Q, R\n\ndef backward_sub(U, b):\n    # Solve upper-triangular system Ux = b\n    n = len(b)\n    x = [0.0] * n\n    for i in range(n - 1, -1, -1):\n        x[i] = b[i]\n        # subtract already-solved components\n    return x\n\ndef least_squares_qr(A, b):\n    Q, R = qr_decompose(A)\n    m, n = len(Q), len(Q[0])\n    # Compute Q^T b: element j = sum_i Q[i][j] * b[i]\n    Qtb = [0.0] * n\n    return backward_sub(R, Qtb)\n\nA = [[1, 1], [1, 2], [1, 3], [1, 4]]\nb = [2, 4, 5, 4]\nx = least_squares_qr(A, b)\nprint(f\"{x[0]:.4f}\")\nprint(f\"{x[1]:.4f}\")\n",
+   "solution": "import math\n\ndef dot(a, b):\n    return sum(x * y for x, y in zip(a, b))\n\ndef qr_decompose(A):\n    m, n = len(A), len(A[0])\n    cols = [[A[i][j] for i in range(m)] for j in range(n)]\n    Q_cols = []\n    R = [[0.0] * n for _ in range(n)]\n    for j, col in enumerate(cols):\n        v = list(col)\n        for i, q in enumerate(Q_cols):\n            r = dot(col, q)\n            R[i][j] = r\n            v = [v[k] - r * q[k] for k in range(m)]\n        norm = math.sqrt(dot(v, v))\n        R[j][j] = norm\n        Q_cols.append([x / norm for x in v])\n    Q = [[Q_cols[j][i] for j in range(n)] for i in range(m)]\n    return Q, R\n\ndef backward_sub(U, b):\n    n = len(b)\n    x = [0.0] * n\n    for i in range(n - 1, -1, -1):\n        x[i] = (b[i] - sum(U[i][j] * x[j] for j in range(i + 1, n))) / U[i][i]\n    return x\n\ndef least_squares_qr(A, b):\n    Q, R = qr_decompose(A)\n    m, n = len(Q), len(Q[0])\n    Qtb = [sum(Q[i][j] * b[i] for i in range(m)) for j in range(n)]\n    return backward_sub(R, Qtb)\n\nA = [[1, 1], [1, 2], [1, 3], [1, 4]]\nb = [2, 4, 5, 4]\nx = least_squares_qr(A, b)\nprint(f\"{x[0]:.4f}\")\nprint(f\"{x[1]:.4f}\")\n",
+   "tests": [
+    {
+     "name": "fit y=a+bx to (1,2),(2,4),(3,5),(4,4) — intercept a=2.0",
+     "code": "{{FUNC}}\nA = [[1, 1], [1, 2], [1, 3], [1, 4]]\nb = [2, 4, 5, 4]\nx = least_squares_qr(A, b)\nprint(f\"{x[0]:.4f}\")",
+     "expected": "2.0000\n"
+    },
+    {
+     "name": "fit y=a+bx to (1,2),(2,4),(3,5),(4,4) — slope b=0.7",
+     "code": "{{FUNC}}\nA = [[1, 1], [1, 2], [1, 3], [1, 4]]\nb = [2, 4, 5, 4]\nx = least_squares_qr(A, b)\nprint(f\"{x[1]:.4f}\")",
+     "expected": "0.7000\n"
+    },
+    {
+     "name": "exact system [[1,0],[0,1]] x = [3,5] → x=[3,5]",
+     "code": "{{FUNC}}\nA = [[1, 0], [0, 1]]\nb = [3, 5]\nx = least_squares_qr(A, b)\nprint(f\"{x[0]:.4f}\")\nprint(f\"{x[1]:.4f}\")",
+     "expected": "3.0000\n5.0000\n"
+    },
+    {
+     "name": "fit y=bx (no intercept) to (1,2),(2,4),(3,6) — slope=2",
+     "code": "{{FUNC}}\nA = [[1], [2], [3]]\nb = [2, 4, 6]\nx = least_squares_qr(A, b)\nprint(f\"{x[0]:.4f}\")",
+     "expected": "2.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "lu-decomposition",
+   "title": "LU Decomposition",
+   "chapterId": "decompositions",
+   "content": "## LU Decomposition\n\nEvery square matrix $A$ (with non-zero pivots) can be factored as $A = LU$ where:\n- $L$ is lower triangular with 1s on the diagonal\n- $U$ is upper triangular\n\nThis is Gaussian elimination written as a matrix product.\n\n### Algorithm\n\nFor each pivot column $k$, eliminate below the diagonal by subtracting scaled rows:\n\n$$\\text{factor} = \\frac{U_{ik}}{U_{kk}}, \\quad L_{ik} = \\text{factor}, \\quad U_{i} \\leftarrow U_{i} - \\text{factor} \\cdot U_{k}$$\n\nThe multipliers become the entries of $L$.\n\n### Example\n\n$$A = \\begin{pmatrix} 2 & 1 & 1 \\\\ 4 & 3 & 3 \\\\ 8 & 7 & 9 \\end{pmatrix} = \\underbrace{\\begin{pmatrix} 1 & 0 & 0 \\\\ 2 & 1 & 0 \\\\ 4 & 3 & 1 \\end{pmatrix}}_{L} \\underbrace{\\begin{pmatrix} 2 & 1 & 1 \\\\ 0 & 1 & 1 \\\\ 0 & 0 & 2 \\end{pmatrix}}_{U}$$\n\n### Why LU?\n\nOnce $A = LU$, solving $Ax = b$ costs $O(n^2)$ — just two triangular solves — instead of rerunning Gaussian elimination for each new $b$.\n\n### Your Task\n\nImplement `lu_decompose(A)` returning `(L, U)`. Modify a copy of A in-place for U while recording multipliers in L.",
+   "starterCode": "def lu_decompose(A):\n    n = len(A)\n    L = [[1.0 if i == j else 0.0 for j in range(n)] for i in range(n)]\n    U = [row[:] for row in A]\n    for k in range(n):\n        for i in range(k + 1, n):\n            # Compute factor and store in L\n            factor = 0.0\n            L[i][k] = factor\n            for j in range(k, n):\n                U[i][j] -= factor * U[k][j]\n    return L, U\n\nA = [[2, 1, 1], [4, 3, 3], [8, 7, 9]]\nL, U = lu_decompose(A)\nfor row in L:\n    print(\" \".join(f\"{x:.4f}\" for x in row))\nprint(\"---\")\nfor row in U:\n    print(\" \".join(f\"{x:.4f}\" for x in row))\n",
+   "solution": "def lu_decompose(A):\n    n = len(A)\n    L = [[1.0 if i == j else 0.0 for j in range(n)] for i in range(n)]\n    U = [row[:] for row in A]\n    for k in range(n):\n        for i in range(k + 1, n):\n            factor = U[i][k] / U[k][k]\n            L[i][k] = factor\n            for j in range(k, n):\n                U[i][j] -= factor * U[k][j]\n    return L, U\n\nA = [[2, 1, 1], [4, 3, 3], [8, 7, 9]]\nL, U = lu_decompose(A)\nfor row in L:\n    print(\" \".join(f\"{x:.4f}\" for x in row))\nprint(\"---\")\nfor row in U:\n    print(\" \".join(f\"{x:.4f}\" for x in row))\n",
+   "tests": [
+    {
+     "name": "L matrix of [[2,1,1],[4,3,3],[8,7,9]]",
+     "code": "{{FUNC}}\nL, U = lu_decompose([[2, 1, 1], [4, 3, 3], [8, 7, 9]])\nfor row in L:\n    print(\" \".join(f\"{x:.4f}\" for x in row))",
+     "expected": "1.0000 0.0000 0.0000\n2.0000 1.0000 0.0000\n4.0000 3.0000 1.0000\n"
+    },
+    {
+     "name": "U matrix of [[2,1,1],[4,3,3],[8,7,9]]",
+     "code": "{{FUNC}}\nL, U = lu_decompose([[2, 1, 1], [4, 3, 3], [8, 7, 9]])\nfor row in U:\n    print(\" \".join(f\"{x:.4f}\" for x in row))",
+     "expected": "2.0000 1.0000 1.0000\n0.0000 1.0000 1.0000\n0.0000 0.0000 2.0000\n"
+    },
+    {
+     "name": "LU = A (reconstruction check)",
+     "code": "{{FUNC}}\nA = [[2, 1, 1], [4, 3, 3], [8, 7, 9]]\nL, U = lu_decompose(A)\nn = len(A)\nLU = [[sum(L[i][k]*U[k][j] for k in range(n)) for j in range(n)] for i in range(n)]\nfor row in LU:\n    print(\" \".join(f\"{x:.4f}\" for x in row))",
+     "expected": "2.0000 1.0000 1.0000\n4.0000 3.0000 3.0000\n8.0000 7.0000 9.0000\n"
+    },
+    {
+     "name": "LU of 2×2 [[4,3],[6,3]]",
+     "code": "{{FUNC}}\nL, U = lu_decompose([[4, 3], [6, 3]])\nfor row in L:\n    print(\" \".join(f\"{x:.4f}\" for x in row))\nfor row in U:\n    print(\" \".join(f\"{x:.4f}\" for x in row))",
+     "expected": "1.0000 0.0000\n1.5000 1.0000\n4.0000 3.0000\n0.0000 -1.5000\n"
+    }
+   ]
+  },
+  {
+   "id": "triangular-solvers",
+   "title": "Triangular System Solvers",
+   "chapterId": "decompositions",
+   "content": "## Triangular System Solvers\n\nAfter LU decomposition, solving $Ax = b$ reduces to two cheap triangular solves:\n\n$$A = LU \\ \\Rightarrow \\ LUx = b$$\n\n- Step 1: $Ly = b$ (forward substitution)\n- Step 2: $Ux = y$ (backward substitution)\n\n### Forward Substitution ($Ly = b$)\n\n$L$ is lower triangular, so solve top-to-bottom:\n\n$$y_{0} = \\frac{b_{0}}{L_{00}}, \\qquad y_{i} = \\frac{b_{i} - \\sum_{j < i} L_{ij}\\, y_{j}}{L_{ii}}$$\n\n### Backward Substitution ($Ux = y$)\n\n$U$ is upper triangular, so solve bottom-to-top:\n\n$$x_{n-1} = \\frac{y_{n-1}}{U_{n-1,n-1}}, \\qquad x_{i} = \\frac{y_{i} - \\sum_{j > i} U_{ij}\\, x_{j}}{U_{ii}}$$\n\n### Example\n\n$$L = \\begin{pmatrix} 1&0&0\\\\2&1&0\\\\4&3&1 \\end{pmatrix}, \\quad U = \\begin{pmatrix} 2&1&1\\\\0&1&1\\\\0&0&2 \\end{pmatrix}, \\quad b = \\begin{pmatrix} 1\\\\3\\\\9 \\end{pmatrix}$$\n\n$$Ly = b \\;\\ \\Rightarrow \\;\\ y = \\begin{pmatrix}1.0\\\\1.0\\\\2.0\\end{pmatrix}, \\qquad Ux = y \\;\\ \\Rightarrow \\;\\ x = \\begin{pmatrix}0.0\\\\0.0\\\\1.0\\end{pmatrix}$$\n\n### Your Task\n\nImplement `forward_sub(L, b)` and `backward_sub(U, b)`, then combine them in `solve_lu(L, U, b)`.",
+   "starterCode": "def forward_sub(L, b):\n    n = len(b)\n    x = [0.0] * n\n    for i in range(n):\n        x[i] = (b[i] - sum(L[i][j] * x[j] for j in range(i))) / L[i][i]\n    return x\n\ndef backward_sub(U, b):\n    n = len(b)\n    x = [0.0] * n\n    for i in range(n - 1, -1, -1):\n        # Fill in back-substitution\n        pass\n    return x\n\ndef solve_lu(L, U, b):\n    y = forward_sub(L, b)\n    return backward_sub(U, y)\n\nL = [[1, 0, 0], [2, 1, 0], [4, 3, 1]]\nU = [[2, 1, 1], [0, 1, 1], [0, 0, 2]]\nb = [1, 3, 9]\nx = solve_lu(L, U, b)\nprint(\" \".join(f\"{v:.4f}\" for v in x))\n",
+   "solution": "def forward_sub(L, b):\n    n = len(b)\n    x = [0.0] * n\n    for i in range(n):\n        x[i] = (b[i] - sum(L[i][j] * x[j] for j in range(i))) / L[i][i]\n    return x\n\ndef backward_sub(U, b):\n    n = len(b)\n    x = [0.0] * n\n    for i in range(n - 1, -1, -1):\n        x[i] = (b[i] - sum(U[i][j] * x[j] for j in range(i + 1, n))) / U[i][i]\n    return x\n\ndef solve_lu(L, U, b):\n    y = forward_sub(L, b)\n    return backward_sub(U, y)\n\nL = [[1, 0, 0], [2, 1, 0], [4, 3, 1]]\nU = [[2, 1, 1], [0, 1, 1], [0, 0, 2]]\nb = [1, 3, 9]\nx = solve_lu(L, U, b)\nprint(\" \".join(f\"{v:.4f}\" for v in x))\n",
+   "tests": [
+    {
+     "name": "solve_lu for L=[[1,0,0],[2,1,0],[4,3,1]], U=[[2,1,1],[0,1,1],[0,0,2]], b=[1,3,9]",
+     "code": "{{FUNC}}\nL = [[1, 0, 0], [2, 1, 0], [4, 3, 1]]\nU = [[2, 1, 1], [0, 1, 1], [0, 0, 2]]\nb = [1, 3, 9]\nx = solve_lu(L, U, b)\nprint(\" \".join(f\"{v:.4f}\" for v in x))",
+     "expected": "0.0000 0.0000 1.0000\n"
+    },
+    {
+     "name": "forward_sub [[1,0],[2,1]] b=[2,8] → y=[2,4]",
+     "code": "{{FUNC}}\ny = forward_sub([[1, 0], [2, 1]], [2, 8])\nprint(\" \".join(f\"{v:.4f}\" for v in y))",
+     "expected": "2.0000 4.0000\n"
+    },
+    {
+     "name": "backward_sub [[2,1],[0,3]] b=[8,6] → x=[3,2]",
+     "code": "{{FUNC}}\nx = backward_sub([[2, 1], [0, 3]], [8, 6])\nprint(\" \".join(f\"{v:.4f}\" for v in x))",
+     "expected": "3.0000 2.0000\n"
+    },
+    {
+     "name": "solve 2×2 system [[2,1],[4,3]]x=[4,10] → x=[1,2]",
+     "code": "{{FUNC}}\nL = [[1, 0], [2, 1]]\nU = [[2, 1], [0, 1]]\nb = [4, 10]\nx = solve_lu(L, U, b)\nprint(\" \".join(f\"{v:.4f}\" for v in x))",
+     "expected": "1.0000 2.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "cholesky",
+   "title": "Cholesky Decomposition",
+   "chapterId": "decompositions",
+   "content": "## Cholesky Decomposition\n\nFor a **symmetric positive definite (SPD)** matrix $A$, the Cholesky decomposition gives:\n\n$$A = L L^T$$\n\nwhere $L$ is lower triangular with positive diagonal entries.\n\n### Why Cholesky?\n\n- Twice as fast as LU (exploits symmetry)\n- Numerically more stable\n- The positive diagonal entries confirm $A$ is truly SPD\n\n### Algorithm\n\n$$L_{ij} = \\frac{A_{ij} - \\sum_{k < j} L_{ik}\\, L_{jk}}{L_{jj}} \\quad (i > j, \\text{ off-diagonal})$$\n\n$$L_{jj} = \\sqrt{A_{jj} - \\sum_{k < j} L_{jk}^2} \\quad (\\text{diagonal})$$\n\n### Example\n\n$$A = \\begin{pmatrix} 4 & 2 & 2 \\\\ 2 & 5 & 3 \\\\ 2 & 3 & 6 \\end{pmatrix}, \\quad L = \\begin{pmatrix} 2 & 0 & 0 \\\\ 1 & 2 & 0 \\\\ 1 & 1 & 2 \\end{pmatrix}$$\n\nCheck: $L L^T = A$.\n\n### Your Task\n\nImplement `cholesky(A)` returning the lower triangular factor L.",
+   "starterCode": "import math\n\ndef cholesky(A):\n    n = len(A)\n    L = [[0.0] * n for _ in range(n)]\n    for i in range(n):\n        for j in range(i + 1):\n            s = sum(L[i][k] * L[j][k] for k in range(j))\n            if i == j:\n                L[i][j] = math.sqrt(A[i][i] - s)\n            else:\n                L[i][j] = 0.0  # replace with correct formula\n    return L\n\nA = [[4, 2, 2], [2, 5, 3], [2, 3, 6]]\nL = cholesky(A)\nfor row in L:\n    print(\" \".join(f\"{x:.4f}\" for x in row))\n",
+   "solution": "import math\n\ndef cholesky(A):\n    n = len(A)\n    L = [[0.0] * n for _ in range(n)]\n    for i in range(n):\n        for j in range(i + 1):\n            s = sum(L[i][k] * L[j][k] for k in range(j))\n            if i == j:\n                L[i][j] = math.sqrt(A[i][i] - s)\n            else:\n                L[i][j] = (A[i][j] - s) / L[j][j]\n    return L\n\nA = [[4, 2, 2], [2, 5, 3], [2, 3, 6]]\nL = cholesky(A)\nfor row in L:\n    print(\" \".join(f\"{x:.4f}\" for x in row))\n",
+   "tests": [
+    {
+     "name": "cholesky([[4,2,2],[2,5,3],[2,3,6]]) — first row",
+     "code": "{{FUNC}}\nL = cholesky([[4, 2, 2], [2, 5, 3], [2, 3, 6]])\nprint(\" \".join(f\"{x:.4f}\" for x in L[0]))",
+     "expected": "2.0000 0.0000 0.0000\n"
+    },
+    {
+     "name": "cholesky([[4,2,2],[2,5,3],[2,3,6]]) — second row",
+     "code": "{{FUNC}}\nL = cholesky([[4, 2, 2], [2, 5, 3], [2, 3, 6]])\nprint(\" \".join(f\"{x:.4f}\" for x in L[1]))",
+     "expected": "1.0000 2.0000 0.0000\n"
+    },
+    {
+     "name": "cholesky([[4,2,2],[2,5,3],[2,3,6]]) — third row",
+     "code": "{{FUNC}}\nL = cholesky([[4, 2, 2], [2, 5, 3], [2, 3, 6]])\nprint(\" \".join(f\"{x:.4f}\" for x in L[2]))",
+     "expected": "1.0000 1.0000 2.0000\n"
+    },
+    {
+     "name": "cholesky([[9,3],[3,5]]) diagonal",
+     "code": "{{FUNC}}\nL = cholesky([[9, 3], [3, 5]])\nprint(f\"{L[0][0]:.4f}\")\nprint(f\"{L[1][1]:.4f}\")",
+     "expected": "3.0000\n2.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "power-iteration",
+   "title": "Power Iteration",
+   "chapterId": "decompositions",
+   "content": "## Power Iteration\n\nPower iteration finds the **dominant eigenvalue** (largest in magnitude) and its eigenvector by repeated matrix-vector multiplication:\n\n$$\\mathbf{v}_{0} = \\text{random unit vector}, \\qquad \\mathbf{v}_{k+1} = \\frac{A\\mathbf{v}_{k}}{\\|A\\mathbf{v}_{k}\\|}, \\qquad \\lambda = \\mathbf{v}^T A \\mathbf{v} \\; (\\text{Rayleigh quotient})$$\n\n### Why It Works\n\nExpand $\\mathbf{v}_{0}$ in the eigenbasis: $\\mathbf{v}_{0} = \\sum_i c_i \\mathbf{u}_{i}$. After $k$ multiplications:\n\n$$A^k \\mathbf{v}_{0} = \\sum_i c_i \\lambda_i^k \\mathbf{u}_{i} \\approx c_1 \\lambda_1^k \\mathbf{u}_{1} \\quad (\\text{since } |\\lambda_1| > |\\lambda_2| \\geq \\ldots)$$\n\nThe dominant component grows fastest and eventually dominates.\n\n### Convergence\n\nThe rate is $|\\lambda_2 / \\lambda_1|$. If the second eigenvalue is small relative to the first, convergence is fast.\n\n### Example\n\n$$A = \\begin{pmatrix} 4 & 1 \\\\ 2 & 3 \\end{pmatrix}, \\quad \\text{eigenvalues: } 5, 2, \\quad \\text{dominant eigenvector: } [0.7071,\\ 0.7071]$$\n\n### Your Task\n\nImplement `power_iteration(A, iterations=100)` returning `(eigenvalue, eigenvector)`.",
+   "starterCode": "import math\n\ndef dot(a, b):\n    return sum(x * y for x, y in zip(a, b))\n\ndef matvec(A, v):\n    return [sum(A[i][j] * v[j] for j in range(len(v))) for i in range(len(A))]\n\ndef normalize(v):\n    n = math.sqrt(dot(v, v))\n    return [x / n for x in v]\n\ndef power_iteration(A, iterations=100):\n    n = len(A)\n    v = normalize([1.0] * n)\n    eigenvalue = 0.0\n    for _ in range(iterations):\n        w = matvec(A, v)\n        eigenvalue = dot(w, v)\n        v = normalize(w)\n    return eigenvalue, v\n\nA = [[4, 1], [2, 3]]\neigenvalue, eigenvec = power_iteration(A)\nprint(f\"{eigenvalue:.4f}\")\nprint(\" \".join(f\"{x:.4f}\" for x in eigenvec))\n",
+   "solution": "import math\n\ndef dot(a, b):\n    return sum(x * y for x, y in zip(a, b))\n\ndef matvec(A, v):\n    return [sum(A[i][j] * v[j] for j in range(len(v))) for i in range(len(A))]\n\ndef normalize(v):\n    n = math.sqrt(dot(v, v))\n    return [x / n for x in v]\n\ndef power_iteration(A, iterations=100):\n    n = len(A)\n    v = normalize([1.0] * n)\n    eigenvalue = 0.0\n    for _ in range(iterations):\n        w = matvec(A, v)\n        eigenvalue = dot(w, v)\n        v = normalize(w)\n    return eigenvalue, v\n\nA = [[4, 1], [2, 3]]\neigenvalue, eigenvec = power_iteration(A)\nprint(f\"{eigenvalue:.4f}\")\nprint(\" \".join(f\"{x:.4f}\" for x in eigenvec))\n",
+   "tests": [
+    {
+     "name": "dominant eigenvalue of [[4,1],[2,3]] = 5",
+     "code": "{{FUNC}}\nlam, v = power_iteration([[4, 1], [2, 3]])\nprint(f\"{lam:.4f}\")",
+     "expected": "5.0000\n"
+    },
+    {
+     "name": "dominant eigenvector of [[4,1],[2,3]]",
+     "code": "{{FUNC}}\nlam, v = power_iteration([[4, 1], [2, 3]])\nprint(\" \".join(f\"{x:.4f}\" for x in v))",
+     "expected": "0.7071 0.7071\n"
+    },
+    {
+     "name": "dominant eigenvalue of [[3,0],[0,2]] = 3",
+     "code": "{{FUNC}}\nlam, v = power_iteration([[3, 0], [0, 2]])\nprint(f\"{lam:.4f}\")",
+     "expected": "3.0000\n"
+    },
+    {
+     "name": "dominant eigenvalue of [[6,2],[2,3]] = 7",
+     "code": "{{FUNC}}\nlam, v = power_iteration([[6, 2], [2, 3]])\nprint(f\"{lam:.4f}\")",
+     "expected": "7.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "deflation",
+   "title": "Eigenvalue Deflation",
+   "chapterId": "decompositions",
+   "content": "## Eigenvalue Deflation\n\nPower iteration finds only the dominant eigenvalue. **Deflation** lets you find all eigenvalues one by one.\n\n### Idea\n\nAfter finding $(\\lambda_1, \\mathbf{v}_1)$, subtract its contribution from $A$:\n\n$$A' = A - \\lambda_1 \\mathbf{v}_1 \\mathbf{v}_1^T$$\n\nFor symmetric $A$, $A'$ has the same eigenvectors as $A$ but eigenvalue $\\lambda_1$ becomes 0. Applying power iteration to $A'$ now converges to $\\lambda_2$.\n\n### Why This Works\n\nIf $\\mathbf{u}$ is an eigenvector of $A$ with eigenvalue $\\lambda \\neq \\lambda_1$:\n\n$$A'\\mathbf{u} = A\\mathbf{u} - \\lambda_1 (\\mathbf{v}_1 \\cdot \\mathbf{u})\\mathbf{v}_1 = \\lambda\\mathbf{u} - 0 = \\lambda\\mathbf{u}$$\n\n(Since eigenvectors of a symmetric matrix are orthogonal: $\\mathbf{v}_1 \\cdot \\mathbf{u} = 0$.)\n\n### Example\n\n$$A = \\begin{pmatrix} 6 & 2 \\\\ 2 & 3 \\end{pmatrix}, \\quad \\text{eigenvalues: } 7, 2$$\n\nAfter deflation by $\\lambda_1 = 7$, $\\mathbf{v}_1 = [0.8944,\\ 0.4472]$:\n\n$$A' = \\begin{pmatrix} 0.4 & -0.8 \\\\ -0.8 & 1.6 \\end{pmatrix} \\quad \\Rightarrow \\quad \\text{dominant eigenvalue} = 2$$\n\n### Your Task\n\nImplement `deflate(A, lam, v)` that removes the $(\\lambda, \\mathbf{v})$ component from $A$, then use it with power iteration to extract the second eigenvalue.",
+   "starterCode": "import math\n\ndef dot(a, b):\n    return sum(x * y for x, y in zip(a, b))\n\ndef matvec(A, v):\n    return [sum(A[i][j] * v[j] for j in range(len(v))) for i in range(len(A))]\n\ndef normalize(v):\n    n = math.sqrt(dot(v, v))\n    return [x / n for x in v]\n\ndef power_iteration(A, iterations=200):\n    n = len(A)\n    v = normalize([1.0] * n)\n    eigenvalue = 0.0\n    for _ in range(iterations):\n        w = matvec(A, v)\n        eigenvalue = dot(w, v)\n        v = normalize(w)\n    return eigenvalue, v\n\ndef deflate(A, lam, v):\n    # A' = A - lam * v * v^T\n    n = len(A)\n    return [[A[i][j] - lam * v[i] * v[j] for j in range(n)] for i in range(n)]\n\nA = [[6, 2], [2, 3]]\nlam1, v1 = power_iteration(A)\nA2 = deflate(A, lam1, v1)\nlam2, v2 = power_iteration(A2)\nprint(f\"{lam1:.4f}\")\nprint(f\"{lam2:.4f}\")\n",
+   "solution": "import math\n\ndef dot(a, b):\n    return sum(x * y for x, y in zip(a, b))\n\ndef matvec(A, v):\n    return [sum(A[i][j] * v[j] for j in range(len(v))) for i in range(len(A))]\n\ndef normalize(v):\n    n = math.sqrt(dot(v, v))\n    return [x / n for x in v]\n\ndef power_iteration(A, iterations=200):\n    n = len(A)\n    v = normalize([1.0] * n)\n    eigenvalue = 0.0\n    for _ in range(iterations):\n        w = matvec(A, v)\n        eigenvalue = dot(w, v)\n        v = normalize(w)\n    return eigenvalue, v\n\ndef deflate(A, lam, v):\n    n = len(A)\n    return [[A[i][j] - lam * v[i] * v[j] for j in range(n)] for i in range(n)]\n\nA = [[6, 2], [2, 3]]\nlam1, v1 = power_iteration(A)\nA2 = deflate(A, lam1, v1)\nlam2, v2 = power_iteration(A2)\nprint(f\"{lam1:.4f}\")\nprint(f\"{lam2:.4f}\")\n",
+   "tests": [
+    {
+     "name": "first eigenvalue of [[6,2],[2,3]] = 7",
+     "code": "{{FUNC}}\nA = [[6, 2], [2, 3]]\nlam1, v1 = power_iteration(A)\nprint(f\"{lam1:.4f}\")",
+     "expected": "7.0000\n"
+    },
+    {
+     "name": "second eigenvalue of [[6,2],[2,3]] via deflation = 2",
+     "code": "{{FUNC}}\nA = [[6, 2], [2, 3]]\nlam1, v1 = power_iteration(A)\nA2 = deflate(A, lam1, v1)\nlam2, v2 = power_iteration(A2)\nprint(f\"{lam2:.4f}\")",
+     "expected": "2.0000\n"
+    },
+    {
+     "name": "both eigenvalues of [[7,2],[2,4]] (eigenvalues 8,3)",
+     "code": "{{FUNC}}\nA = [[7, 2], [2, 4]]\nlam1, v1 = power_iteration(A)\nA2 = deflate(A, lam1, v1)\nlam2, v2 = power_iteration(A2)\neigs = sorted([lam1, lam2], reverse=True)\nprint(f\"{eigs[0]:.4f}\")\nprint(f\"{eigs[1]:.4f}\")",
+     "expected": "8.0000\n3.0000\n"
+    },
+    {
+     "name": "deflation preserves other eigenvalue",
+     "code": "{{FUNC}}\nA = [[4, 0], [0, 1]]\nlam1, v1 = power_iteration(A)\nA2 = deflate(A, lam1, v1)\nlam2, v2 = power_iteration(A2)\nprint(f\"{lam1:.4f}\")\nprint(f\"{lam2:.4f}\")",
+     "expected": "4.0000\n1.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "matrix-norms",
+   "title": "Matrix Norms",
+   "chapterId": "matrix-analysis",
+   "content": "## Matrix Norms\n\nA matrix norm $\\|A\\|$ measures the \"size\" of a matrix. Different norms capture different aspects of the matrix.\n\n### Frobenius Norm\n\nThe most common: sum of squares of all entries, then square root.\n\n$$\\|A\\|_F = \\sqrt{\\sum_{i,j} a_{ij}^2}$$\n\nAnalogous to the Euclidean length of the vector of all entries.\n\n### Infinity Norm (Max Row Sum)\n\nThe maximum absolute row sum — the worst-case amplification when multiplying a vector with $\\|\\mathbf{v}\\|_\\infty \\leq 1$.\n\n$$\\|A\\|_\\infty = \\max_i \\sum_j |a_{ij}|$$\n\n### 1-Norm (Max Column Sum)\n\nThe maximum absolute column sum.\n\n$$\\|A\\|_1 = \\max_j \\sum_i |a_{ij}|$$\n\n### Example\n\n$$A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}$$\n\n$$\\|A\\|_F = \\sqrt{1+4+9+16} = \\sqrt{30} \\approx 5.4772$$\n\n$$\\|A\\|_\\infty = \\max(1+2,\\ 3+4) = 7.0000, \\qquad \\|A\\|_1 = \\max(1+3,\\ 2+4) = 6.0000$$\n\n### Your Task\n\nImplement `frobenius_norm(A)`, `infinity_norm(A)`, and `one_norm(A)`.",
+   "starterCode": "import math\n\ndef frobenius_norm(A):\n    return math.sqrt(sum(A[i][j]**2\n                        for i in range(len(A))\n                        for j in range(len(A[0]))))\n\ndef infinity_norm(A):\n    # max absolute row sum\n    return 0.0\n\ndef one_norm(A):\n    # max absolute column sum\n    return 0.0\n\nA = [[1, 2], [3, 4]]\nprint(f\"{frobenius_norm(A):.4f}\")\nprint(f\"{infinity_norm(A):.4f}\")\nprint(f\"{one_norm(A):.4f}\")\n",
+   "solution": "import math\n\ndef frobenius_norm(A):\n    return math.sqrt(sum(A[i][j]**2\n                        for i in range(len(A))\n                        for j in range(len(A[0]))))\n\ndef infinity_norm(A):\n    return max(sum(abs(A[i][j]) for j in range(len(A[0])))\n               for i in range(len(A)))\n\ndef one_norm(A):\n    return max(sum(abs(A[i][j]) for i in range(len(A)))\n               for j in range(len(A[0])))\n\nA = [[1, 2], [3, 4]]\nprint(f\"{frobenius_norm(A):.4f}\")\nprint(f\"{infinity_norm(A):.4f}\")\nprint(f\"{one_norm(A):.4f}\")\n",
+   "tests": [
+    {
+     "name": "frobenius_norm([[1,2],[3,4]]) = sqrt(30) ≈ 5.4772",
+     "code": "{{FUNC}}\nprint(f\"{frobenius_norm([[1, 2], [3, 4]]):.4f}\")",
+     "expected": "5.4772\n"
+    },
+    {
+     "name": "infinity_norm([[1,2],[3,4]]) = 7",
+     "code": "{{FUNC}}\nprint(f\"{infinity_norm([[1, 2], [3, 4]]):.4f}\")",
+     "expected": "7.0000\n"
+    },
+    {
+     "name": "one_norm([[1,2],[3,4]]) = 6",
+     "code": "{{FUNC}}\nprint(f\"{one_norm([[1, 2], [3, 4]]):.4f}\")",
+     "expected": "6.0000\n"
+    },
+    {
+     "name": "frobenius_norm of identity 3×3 = sqrt(3)",
+     "code": "{{FUNC}}\nI = [[1,0,0],[0,1,0],[0,0,1]]\nprint(f\"{frobenius_norm(I):.4f}\")",
+     "expected": "1.7321\n"
+    }
+   ]
+  },
+  {
+   "id": "condition-number",
+   "title": "Condition Number",
+   "chapterId": "matrix-analysis",
+   "content": "## Condition Number\n\nThe **condition number** $\\kappa(A)$ measures how sensitive a linear system $Ax = b$ is to small perturbations:\n\n$$\\kappa(A) = \\frac{\\lambda_{\\max}}{\\lambda_{\\min}} \\quad (\\text{for symmetric positive definite matrices})$$\n\nA large condition number means the system is **ill-conditioned**: tiny errors in $b$ can cause enormous errors in $x$.\n\n### 2×2 Eigenvalues via Trace and Determinant\n\nFor a 2×2 symmetric matrix, eigenvalues are:\n\n$$\\lambda = \\frac{\\text{tr} \\pm \\sqrt{\\text{tr}^2 - 4 \\cdot \\det}}{2}$$\n\nwhere $\\text{tr} = A_{00} + A_{11}$ and $\\det = A_{00} A_{11} - A_{01} A_{10}$.\n\n### Interpretation\n\n| $\\kappa(A)$ | Meaning |\n|------|---------|\n| $\\approx 1$ | Well-conditioned; safe to solve |\n| $\\approx 10^6$ | Lose about 6 digits of precision |\n| $\\approx 10^{16}$ | Essentially singular on 64-bit floats |\n\n### Examples\n\n$$A = \\begin{pmatrix}3&1\\\\1&3\\end{pmatrix}: \\; \\text{tr}=6,\\ \\det=8,\\ \\lambda = \\tfrac{6\\pm2}{2} = 4, 2 \\;\\ \\Rightarrow \\;\\ \\kappa = 2.0$$\n\n$$B = \\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}: \\; \\text{tr}=4,\\ \\det=3,\\ \\lambda = 3, 1 \\;\\ \\Rightarrow \\;\\ \\kappa = 3.0$$\n\n$$C = I: \\; \\lambda = 1, 1 \\;\\ \\Rightarrow \\;\\ \\kappa = 1.0$$\n\n### Your Task\n\nImplement `condition_number_2x2(A)` that computes $\\kappa = \\lambda_{\\max} / \\lambda_{\\min}$ for a 2×2 symmetric positive definite matrix using the trace-determinant formula.",
+   "starterCode": "import math\n\ndef condition_number_2x2(A):\n    tr = A[0][0] + A[1][1]\n    det = A[0][0] * A[1][1] - A[0][1] * A[1][0]\n    disc = math.sqrt(tr * tr - 4 * det)\n    lam_max = (tr + disc) / 2\n    lam_min = (tr - disc) / 2\n    return lam_max / lam_min\n\nprint(f\"{condition_number_2x2([[3, 1], [1, 3]]):.4f}\")\nprint(f\"{condition_number_2x2([[1, 0], [0, 1]]):.4f}\")\n",
+   "solution": "import math\n\ndef condition_number_2x2(A):\n    tr = A[0][0] + A[1][1]\n    det = A[0][0] * A[1][1] - A[0][1] * A[1][0]\n    disc = math.sqrt(tr * tr - 4 * det)\n    lam_max = (tr + disc) / 2\n    lam_min = (tr - disc) / 2\n    return lam_max / lam_min\n\nprint(f\"{condition_number_2x2([[3, 1], [1, 3]]):.4f}\")\nprint(f\"{condition_number_2x2([[1, 0], [0, 1]]):.4f}\")\n",
+   "tests": [
+    {
+     "name": "condition_number_2x2([[3,1],[1,3]]) = 2",
+     "code": "{{FUNC}}\nprint(f\"{condition_number_2x2([[3, 1], [1, 3]]):.4f}\")",
+     "expected": "2.0000\n"
+    },
+    {
+     "name": "condition_number_2x2([[1,0],[0,1]]) = 1",
+     "code": "{{FUNC}}\nprint(f\"{condition_number_2x2([[1, 0], [0, 1]]):.4f}\")",
+     "expected": "1.0000\n"
+    },
+    {
+     "name": "condition_number_2x2([[2,0],[0,8]]) = 4",
+     "code": "{{FUNC}}\nprint(f\"{condition_number_2x2([[2, 0], [0, 8]]):.4f}\")",
+     "expected": "4.0000\n"
+    },
+    {
+     "name": "condition_number_2x2([[2,1],[1,2]]) = 3",
+     "code": "{{FUNC}}\nprint(f\"{condition_number_2x2([[2, 1], [1, 2]]):.4f}\")",
+     "expected": "3.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "pseudoinverse",
+   "title": "Pseudoinverse",
+   "chapterId": "matrix-analysis",
+   "content": "## Moore-Penrose Pseudoinverse\n\nThe **pseudoinverse** $A^+$ generalises the matrix inverse to non-square and singular matrices. It gives the minimum-norm least-squares solution to $Ax = b$:\n\n$$x = A^+ b$$\n\n### For Full Column Rank ($m \\geq n$, rank $n$)\n\nWhen $A$ has full column rank, the pseudoinverse is:\n\n$$A^+ = (A^T A)^{-1} A^T$$\n\nThis is exactly the least-squares formula.\n\n### For Square Invertible $A$\n\n$$A^+ = A^{-1}$$\n\n### Example\n\n$$A = \\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\\\ 0 & 0 \\end{pmatrix}, \\quad A^T A = \\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}, \\quad A^+ = (A^T A)^{-1} A^T = A^T = \\begin{pmatrix}1&0&0\\\\0&1&0\\end{pmatrix}$$\n\n### Your Task\n\nImplement `pseudoinverse(A)` for matrices with full column rank using the formula $A^+ = (A^T A)^{-1} A^T$. The helper `inv_square` handles both 1×1 and 2×2 square matrices.",
+   "starterCode": "def transpose(A):\n    return [[A[j][i] for j in range(len(A))] for i in range(len(A[0]))]\n\ndef matmul(A, B):\n    m, n, p = len(A), len(A[0]), len(B[0])\n    return [[sum(A[i][k] * B[k][j] for k in range(n))\n             for j in range(p)] for i in range(m)]\n\ndef inv_square(A):\n    n = len(A)\n    if n == 1:\n        return [[1.0 / A[0][0]]]\n    det = A[0][0] * A[1][1] - A[0][1] * A[1][0]\n    return [[A[1][1]/det, -A[0][1]/det],\n            [-A[1][0]/det, A[0][0]/det]]\n\ndef pseudoinverse(A):\n    At = transpose(A)\n    AtA = matmul(At, A)\n    AtA_inv = inv_square(AtA)\n    return matmul(AtA_inv, At)\n\nA = [[1, 0], [0, 1], [0, 0]]\nAp = pseudoinverse(A)\nfor row in Ap:\n    print(\" \".join(f\"{x:.4f}\" for x in row))\n",
+   "solution": "def transpose(A):\n    return [[A[j][i] for j in range(len(A))] for i in range(len(A[0]))]\n\ndef matmul(A, B):\n    m, n, p = len(A), len(A[0]), len(B[0])\n    return [[sum(A[i][k] * B[k][j] for k in range(n))\n             for j in range(p)] for i in range(m)]\n\ndef inv_square(A):\n    n = len(A)\n    if n == 1:\n        return [[1.0 / A[0][0]]]\n    det = A[0][0] * A[1][1] - A[0][1] * A[1][0]\n    return [[A[1][1]/det, -A[0][1]/det],\n            [-A[1][0]/det, A[0][0]/det]]\n\ndef pseudoinverse(A):\n    At = transpose(A)\n    AtA = matmul(At, A)\n    AtA_inv = inv_square(AtA)\n    return matmul(AtA_inv, At)\n\nA = [[1, 0], [0, 1], [0, 0]]\nAp = pseudoinverse(A)\nfor row in Ap:\n    print(\" \".join(f\"{x:.4f}\" for x in row))\n",
+   "tests": [
+    {
+     "name": "pseudoinverse of [[1,0],[0,1],[0,0]] → [[1,0,0],[0,1,0]]",
+     "code": "{{FUNC}}\nAp = pseudoinverse([[1, 0], [0, 1], [0, 0]])\nfor row in Ap:\n    print(\" \".join(f\"{x:.4f}\" for x in row))",
+     "expected": "1.0000 0.0000 0.0000\n0.0000 1.0000 0.0000\n"
+    },
+    {
+     "name": "A⁺ A = I for [[1,0],[0,1],[0,0]]",
+     "code": "{{FUNC}}\nA = [[1, 0], [0, 1], [0, 0]]\nAp = pseudoinverse(A)\nApA = matmul(Ap, A)\nfor row in ApA:\n    print(\" \".join(f\"{x:.4f}\" for x in row))",
+     "expected": "1.0000 0.0000\n0.0000 1.0000\n"
+    },
+    {
+     "name": "pseudoinverse of [[2],[3]] = [[2/13, 3/13]]",
+     "code": "{{FUNC}}\nAp = pseudoinverse([[2], [3]])\nfor row in Ap:\n    print(\" \".join(f\"{x:.4f}\" for x in row))",
+     "expected": "0.1538 0.2308\n"
+    },
+    {
+     "name": "pseudoinverse of square [[2,0],[0,4]] = [[0.5,0],[0,0.25]]",
+     "code": "{{FUNC}}\nAp = pseudoinverse([[2, 0], [0, 4]])\nfor row in Ap:\n    print(\" \".join(f\"{x:.4f}\" for x in row))",
+     "expected": "0.5000 0.0000\n0.0000 0.2500\n"
+    }
+   ]
+  },
+  {
+   "id": "pca",
+   "title": "Principal Component Analysis",
+   "chapterId": "applications",
+   "content": "## Principal Component Analysis (PCA)\n\nPCA finds the directions of maximum variance in data — the **principal components**. The first PC is the direction along which the data varies most.\n\n### Algorithm\n\n1. **Centre** the data by subtracting the mean\n2. **Compute the covariance matrix** $C = \\frac{1}{n} X^T X$\n3. **Find the dominant eigenvector** of $C$ via power iteration\n\nThe dominant eigenvector is the first principal component.\n\n### Example\n\nData: $(2,1),\\ (4,2),\\ (6,3),\\ (8,4)$ — perfectly collinear along $y = x/2$\n\nAfter centring, the covariance matrix is:\n\n$$C = \\begin{pmatrix} 5.0 & 2.5 \\\\ 2.5 & 1.25 \\end{pmatrix}$$\n\nThe first PC (dominant eigenvector) points along $[2,\\ 1]/\\sqrt{5}$:\n\n$$\\text{PC}_{1} = [0.8944,\\ 0.4472]$$\n\n### Your Task\n\nImplement `pca_first_component(data)` that returns the first principal component (unit vector) of a list of 2D points.",
+   "starterCode": "import math\n\ndef dot(a, b):\n    return sum(x * y for x, y in zip(a, b))\n\ndef matvec(A, v):\n    return [sum(A[i][j] * v[j] for j in range(len(v))) for i in range(len(A))]\n\ndef normalize(v):\n    n = math.sqrt(dot(v, v))\n    return [x / n for x in v]\n\ndef power_iteration(A, iterations=200):\n    n = len(A)\n    v = normalize([1.0] * n)\n    eigenvalue = 0.0\n    for _ in range(iterations):\n        w = matvec(A, v)\n        eigenvalue = dot(w, v)\n        v = normalize(w)\n    return eigenvalue, v\n\ndef pca_first_component(data):\n    n = len(data)\n    mx = sum(p[0] for p in data) / n\n    my = sum(p[1] for p in data) / n\n    centered = [[p[0] - mx, p[1] - my] for p in data]\n    # Compute 2x2 covariance matrix\n    cxx = sum(c[0]**2 for c in centered) / n\n    cxy = sum(c[0]*c[1] for c in centered) / n\n    cyy = sum(c[1]**2 for c in centered) / n\n    cov = [[cxx, cxy], [cxy, cyy]]\n    _, pc = power_iteration(cov)\n    if pc[0] < 0:\n        pc = [-x for x in pc]\n    return pc\n\ndata = [[2, 1], [4, 2], [6, 3], [8, 4]]\npc = pca_first_component(data)\nprint(\" \".join(f\"{x:.4f}\" for x in pc))\n",
+   "solution": "import math\n\ndef dot(a, b):\n    return sum(x * y for x, y in zip(a, b))\n\ndef matvec(A, v):\n    return [sum(A[i][j] * v[j] for j in range(len(v))) for i in range(len(A))]\n\ndef normalize(v):\n    n = math.sqrt(dot(v, v))\n    return [x / n for x in v]\n\ndef power_iteration(A, iterations=200):\n    n = len(A)\n    v = normalize([1.0] * n)\n    eigenvalue = 0.0\n    for _ in range(iterations):\n        w = matvec(A, v)\n        eigenvalue = dot(w, v)\n        v = normalize(w)\n    return eigenvalue, v\n\ndef pca_first_component(data):\n    n = len(data)\n    mx = sum(p[0] for p in data) / n\n    my = sum(p[1] for p in data) / n\n    centered = [[p[0] - mx, p[1] - my] for p in data]\n    cxx = sum(c[0]**2 for c in centered) / n\n    cxy = sum(c[0]*c[1] for c in centered) / n\n    cyy = sum(c[1]**2 for c in centered) / n\n    cov = [[cxx, cxy], [cxy, cyy]]\n    _, pc = power_iteration(cov)\n    if pc[0] < 0:\n        pc = [-x for x in pc]\n    return pc\n\ndata = [[2, 1], [4, 2], [6, 3], [8, 4]]\npc = pca_first_component(data)\nprint(\" \".join(f\"{x:.4f}\" for x in pc))\n",
+   "tests": [
+    {
+     "name": "PCA of collinear data (2,1),(4,2),(6,3),(8,4) → [0.8944, 0.4472]",
+     "code": "{{FUNC}}\ndata = [[2, 1], [4, 2], [6, 3], [8, 4]]\npc = pca_first_component(data)\nprint(\" \".join(f\"{x:.4f}\" for x in pc))",
+     "expected": "0.8944 0.4472\n"
+    },
+    {
+     "name": "PCA of horizontally spread data → PC along [1,0]",
+     "code": "{{FUNC}}\ndata = [[1, 0], [2, 0], [3, 0], [4, 0]]\npc = pca_first_component(data)\nprint(\" \".join(f\"{x:.4f}\" for x in pc))",
+     "expected": "1.0000 0.0000\n"
+    },
+    {
+     "name": "PCA of diagonally spread data → PC along [0.7071, 0.7071]",
+     "code": "{{FUNC}}\ndata = [[-2, -2], [-1, -1], [1, 1], [2, 2]]\npc = pca_first_component(data)\nprint(\" \".join(f\"{x:.4f}\" for x in pc))",
+     "expected": "0.7071 0.7071\n"
+    },
+    {
+     "name": "PCA first component is a unit vector",
+     "code": "{{FUNC}}\nimport math\ndata = [[1, 3], [2, 5], [3, 4], [4, 6]]\npc = pca_first_component(data)\nnorm = math.sqrt(sum(x**2 for x in pc))\nprint(f\"{norm:.4f}\")",
+     "expected": "1.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "matrix-exponential",
+   "title": "Matrix Exponential",
+   "chapterId": "applications",
+   "content": "## Matrix Exponential\n\nThe **matrix exponential** $e^A$ extends the scalar exponential to matrices via the Taylor series:\n\n$$e^A = I + A + \\frac{A^2}{2!} + \\frac{A^3}{3!} + \\frac{A^4}{4!} + \\cdots$$\n\n### Applications\n\n- **Differential equations**: the solution to $\\dot{x} = Ax$ with $x(0) = x_0$ is $x(t) = e^{tA} x_0$\n- **Control theory**: state transition matrices\n- **Quantum mechanics**: time evolution operator\n\n### Algorithm\n\nAccumulate terms until convergence:\n\n$$\\text{result} = I, \\quad \\text{term} = I, \\quad \\text{for } k = 1, 2, 3, \\ldots: \\quad \\text{term} = \\text{term} \\times A / k, \\quad \\text{result} += \\text{term}$$\n\n### Example: Rotation Generator\n\nThe matrix $A = \\begin{pmatrix}0 & 1 \\\\ -1 & 0\\end{pmatrix}$ is the generator of 2D rotation. Its exponential is exactly the rotation matrix:\n\n$$e^A = \\begin{pmatrix}\\cos(1) & \\sin(1) \\\\ -\\sin(1) & \\cos(1)\\end{pmatrix} \\approx \\begin{pmatrix}0.5403 & 0.8415 \\\\ -0.8415 & 0.5403\\end{pmatrix}$$\n\n### Your Task\n\nImplement `mat_exp(A, terms=20)` using the Taylor series. Use matrix multiplication to compute successive powers of A.",
+   "starterCode": "def matmul(A, B):\n    n = len(A)\n    return [[sum(A[i][k] * B[k][j] for k in range(n))\n             for j in range(n)] for i in range(n)]\n\ndef mat_scale(A, s):\n    return [[x * s for x in row] for row in A]\n\ndef mat_add(A, B):\n    return [[A[i][j] + B[i][j] for j in range(len(A[0]))]\n            for i in range(len(A))]\n\ndef mat_exp(A, terms=20):\n    n = len(A)\n    result = [[1.0 if i == j else 0.0 for j in range(n)] for i in range(n)]\n    term   = [[1.0 if i == j else 0.0 for j in range(n)] for i in range(n)]\n    for k in range(1, terms):\n        term = mat_scale(matmul(term, A), 1.0 / k)\n        result = mat_add(result, term)\n    return result\n\nA = [[0, 1], [-1, 0]]\nE = mat_exp(A)\nfor row in E:\n    print(\" \".join(f\"{x:.4f}\" for x in row))\n",
+   "solution": "def matmul(A, B):\n    n = len(A)\n    return [[sum(A[i][k] * B[k][j] for k in range(n))\n             for j in range(n)] for i in range(n)]\n\ndef mat_scale(A, s):\n    return [[x * s for x in row] for row in A]\n\ndef mat_add(A, B):\n    return [[A[i][j] + B[i][j] for j in range(len(A[0]))]\n            for i in range(len(A))]\n\ndef mat_exp(A, terms=20):\n    n = len(A)\n    result = [[1.0 if i == j else 0.0 for j in range(n)] for i in range(n)]\n    term   = [[1.0 if i == j else 0.0 for j in range(n)] for i in range(n)]\n    for k in range(1, terms):\n        term = mat_scale(matmul(term, A), 1.0 / k)\n        result = mat_add(result, term)\n    return result\n\nA = [[0, 1], [-1, 0]]\nE = mat_exp(A)\nfor row in E:\n    print(\" \".join(f\"{x:.4f}\" for x in row))\n",
+   "tests": [
+    {
+     "name": "mat_exp([[0,1],[-1,0]]) = rotation by 1 rad — top row",
+     "code": "{{FUNC}}\nE = mat_exp([[0, 1], [-1, 0]])\nprint(\" \".join(f\"{x:.4f}\" for x in E[0]))",
+     "expected": "0.5403 0.8415\n"
+    },
+    {
+     "name": "mat_exp([[0,1],[-1,0]]) — bottom row",
+     "code": "{{FUNC}}\nE = mat_exp([[0, 1], [-1, 0]])\nprint(\" \".join(f\"{x:.4f}\" for x in E[1]))",
+     "expected": "-0.8415 0.5403\n"
+    },
+    {
+     "name": "mat_exp of zero matrix = identity",
+     "code": "{{FUNC}}\nE = mat_exp([[0, 0], [0, 0]])\nfor row in E:\n    print(\" \".join(f\"{x:.4f}\" for x in row))",
+     "expected": "1.0000 0.0000\n0.0000 1.0000\n"
+    },
+    {
+     "name": "mat_exp([[1,0],[0,2]]) diagonal = [e, e²]",
+     "code": "{{FUNC}}\nimport math\nE = mat_exp([[1, 0], [0, 2]])\nprint(f\"{E[0][0]:.4f}\")\nprint(f\"{E[1][1]:.4f}\")",
+     "expected": "2.7183\n7.3891\n"
+    }
+   ]
+  },
+  {
+   "id": "conjugate-gradient",
+   "title": "Conjugate Gradient Method",
+   "chapterId": "applications",
+   "content": "## Conjugate Gradient Method\n\nThe **Conjugate Gradient (CG)** method solves symmetric positive definite systems $Ax = b$ iteratively — without factoring $A$. It is the algorithm of choice for large sparse systems.\n\n### Key Idea\n\nCG builds a sequence of search directions $\\mathbf{p}_0, \\mathbf{p}_1, \\ldots$ that are **A-conjugate** (mutually orthogonal in the energy inner product $\\langle \\mathbf{u}, \\mathbf{v} \\rangle_A = \\mathbf{u}^T A \\mathbf{v}$). Each step minimises the error over an expanding Krylov subspace.\n\n### Algorithm\n\n$$\\mathbf{x}_0 = \\mathbf{0}, \\quad \\mathbf{r}_0 = b, \\quad \\mathbf{p}_0 = b$$\n\nFor $k = 0, 1, 2, \\ldots$:\n\n$$\\alpha_k = \\frac{\\mathbf{r}_k^T \\mathbf{r}_k}{\\mathbf{p}_k^T A \\mathbf{p}_k} \\quad (\\text{optimal step size})$$\n\n$$\\mathbf{x} \\leftarrow \\mathbf{x} + \\alpha_k \\mathbf{p}_k, \\qquad \\mathbf{r} \\leftarrow \\mathbf{r} - \\alpha_k A \\mathbf{p}_k$$\n\n$$\\beta_k = \\frac{\\mathbf{r}_{k+1}^T \\mathbf{r}_{k+1}}{\\mathbf{r}_k^T \\mathbf{r}_k} \\quad (\\text{correction factor}), \\qquad \\mathbf{p} \\leftarrow \\mathbf{r} + \\beta_k \\mathbf{p}_k$$\n\nFor an $n \\times n$ SPD system, CG converges in **at most $n$ iterations** (exactly, in exact arithmetic).\n\n### Example\n\n$$A = \\begin{pmatrix}4 & 1\\\\1 & 3\\end{pmatrix}, \\quad b = \\begin{pmatrix}1\\\\2\\end{pmatrix} \\quad \\Rightarrow \\quad x = \\begin{pmatrix}1/11\\\\7/11\\end{pmatrix} \\approx \\begin{pmatrix}0.0909\\\\0.6364\\end{pmatrix}$$\n\n### Your Task\n\nImplement `conjugate_gradient(A, b)` that solves $Ax = b$ for symmetric positive definite $A$.",
+   "starterCode": "def dot(a, b):\n    return sum(x * y for x, y in zip(a, b))\n\ndef matvec(A, v):\n    return [sum(A[i][j] * v[j] for j in range(len(v))) for i in range(len(A))]\n\ndef vec_axpy(a, x, b, y):\n    \"\"\"Compute a*x + b*y elementwise\"\"\"\n    return [a * xi + b * yi for xi, yi in zip(x, y)]\n\ndef conjugate_gradient(A, b, tol=1e-10):\n    n = len(b)\n    x = [0.0] * n\n    r = list(b)\n    p = list(r)\n    rs_old = dot(r, r)\n    for _ in range(n * 10):\n        Ap = matvec(A, p)\n        alpha = rs_old / dot(p, Ap)\n        x = vec_axpy(1.0, x, alpha, p)\n        r = vec_axpy(1.0, r, -alpha, Ap)\n        rs_new = dot(r, r)\n        if rs_new < tol:\n            break\n        beta = rs_new / rs_old\n        p = vec_axpy(1.0, r, beta, p)\n        rs_old = rs_new\n    return x\n\nA = [[4, 1], [1, 3]]\nb = [1, 2]\nx = conjugate_gradient(A, b)\nprint(\" \".join(f\"{v:.4f}\" for v in x))\n",
+   "solution": "def dot(a, b):\n    return sum(x * y for x, y in zip(a, b))\n\ndef matvec(A, v):\n    return [sum(A[i][j] * v[j] for j in range(len(v))) for i in range(len(A))]\n\ndef vec_axpy(a, x, b, y):\n    return [a * xi + b * yi for xi, yi in zip(x, y)]\n\ndef conjugate_gradient(A, b, tol=1e-10):\n    n = len(b)\n    x = [0.0] * n\n    r = list(b)\n    p = list(r)\n    rs_old = dot(r, r)\n    for _ in range(n * 10):\n        Ap = matvec(A, p)\n        alpha = rs_old / dot(p, Ap)\n        x = vec_axpy(1.0, x, alpha, p)\n        r = vec_axpy(1.0, r, -alpha, Ap)\n        rs_new = dot(r, r)\n        if rs_new < tol:\n            break\n        beta = rs_new / rs_old\n        p = vec_axpy(1.0, r, beta, p)\n        rs_old = rs_new\n    return x\n\nA = [[4, 1], [1, 3]]\nb = [1, 2]\nx = conjugate_gradient(A, b)\nprint(\" \".join(f\"{v:.4f}\" for v in x))\n",
+   "tests": [
+    {
+     "name": "solve [[4,1],[1,3]]x=[1,2] → x=[1/11, 7/11]",
+     "code": "{{FUNC}}\nx = conjugate_gradient([[4, 1], [1, 3]], [1, 2])\nprint(\" \".join(f\"{v:.4f}\" for v in x))",
+     "expected": "0.0909 0.6364\n"
+    },
+    {
+     "name": "solve identity system Ix=b → x=b",
+     "code": "{{FUNC}}\nx = conjugate_gradient([[1, 0], [0, 1]], [3, 7])\nprint(\" \".join(f\"{v:.4f}\" for v in x))",
+     "expected": "3.0000 7.0000\n"
+    },
+    {
+     "name": "solve 3×3 diagonal system",
+     "code": "{{FUNC}}\nA = [[2, 0, 0], [0, 3, 0], [0, 0, 4]]\nb = [4, 9, 8]\nx = conjugate_gradient(A, b)\nprint(\" \".join(f\"{v:.4f}\" for v in x))",
+     "expected": "2.0000 3.0000 2.0000\n"
+    },
+    {
+     "name": "solve [[3,1],[1,2]]x=[5,4] → x=[6/5, 7/5]",
+     "code": "{{FUNC}}\nx = conjugate_gradient([[3, 1], [1, 2]], [5, 4])\nprint(\" \".join(f\"{v:.4f}\" for v in x))",
+     "expected": "1.2000 1.4000\n"
+    }
+   ]
+  }
+ ]
+}

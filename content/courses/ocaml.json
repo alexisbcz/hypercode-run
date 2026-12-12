@@ -1,0 +1,372 @@
+{
+ "id": "ocaml",
+ "title": "OCaml",
+ "description": "Learn OCaml from scratch — let bindings, pattern matching, recursion, lists, options, and modules. Runs in your browser via a JS transpiler.",
+ "icon": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" class=\"shrink-0 text-muted-foreground/40 transition-all group-hover:text-foreground group-hover:translate-x-0.5\"><path d=\"M6 3.5L10.5 8L6 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+ "language": "ocaml",
+ "runtimeLabel": "JS Transpiler",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "basics",
+   "title": "Basics"
+  },
+  {
+   "id": "functions",
+   "title": "Functions"
+  },
+  {
+   "id": "data",
+   "title": "Data Structures"
+  },
+  {
+   "id": "types",
+   "title": "Types"
+  },
+  {
+   "id": "advanced",
+   "title": "Advanced"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why OCaml?\n\nOCaml is a statically typed functional programming language with a powerful type system, automatic memory management, and native code compilation. It is the language behind tools like the Coq proof assistant, MirageOS, and the original implementation of Rust's compiler.\n\n- **Strong type inference** — OCaml infers types so you rarely need annotations, yet the compiler catches errors at compile time.\n- **Pattern matching** — exhaustive pattern matching makes it easy to handle every case in your data.\n- **Algebraic data types** — variants and records let you model complex domains precisely.\n- **Functional core, imperative when needed** — OCaml is functional-first but supports mutable state and imperative loops.\n- **Fast native compilation** — OCaml compiles to efficient native code, with performance competitive with C.\n\n## What You Will Learn\n\n- Printing output with `print_endline`, `print_int`, and `print_newline`\n- Immutable bindings with `let`\n- Basic types: `int`, `float`, `string`, `bool`\n- Arithmetic and type conversions\n- Defining and calling functions\n- Recursion with `let rec`\n- Higher-order functions and `fun` lambdas\n- Lists with `[...]`, `::`, and the `List` module\n- Tuples and `fst`/`snd`\n- Pattern matching with `match ... with`\n- The `option` type (`Some`/`None`)\n- Modules and the pipe operator `|>`\n\n## Resources\n\n- [OCaml Official Site](https://ocaml.org/) — the official language site with tutorials and documentation.\n- [Real World OCaml](https://dev.realworldocaml.org/) — a comprehensive, freely available book.\n- [OCaml Manual](https://v2.ocaml.org/api/) — the standard library API reference.\n- [Exercism OCaml Track](https://exercism.org/tracks/ocaml) — practice problems with mentoring.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## What's Next\n\nYou have completed the OCaml course. You can now write idiomatic OCaml — defining functions, using pattern matching, transforming lists, and modeling data with tuples and options.\n\n## Go Deeper\n\n- **Algebraic data types** — define variants with data payloads and use exhaustive pattern matching.\n- **The module system** — signatures, functors, and first-class modules for abstraction at scale.\n- **Imperative features** — mutable references, arrays, for/while loops, and exceptions.\n- **The opam ecosystem** — `dune` build system, `lwt` for async I/O, `dream` for web servers, `cmdliner` for CLI tools.\n- **OCaml 5 effects** — algebraic effects and multicore parallelism.\n\n## Resources\n\n- [OCaml Official Site](https://ocaml.org/) — the official language site with tutorials and documentation.\n- [Real World OCaml](https://dev.realworldocaml.org/) — a comprehensive, freely available book.\n- [Cornell CS 3110](https://cs3110.github.io/textbook/) — an excellent OCaml-based programming textbook.\n- [Exercism OCaml Track](https://exercism.org/tracks/ocaml) — practice problems with mentoring.\n"
+ },
+ "lessons": [
+  {
+   "id": "hello-ocaml",
+   "title": "Hello, OCaml!",
+   "chapterId": "basics",
+   "content": "## Your First OCaml Program\n\nIn OCaml, `print_endline` prints a string followed by a newline:\n\n```ocaml\nprint_endline \"Hello, World!\"\n```\n\nYou can also print integers and floats with dedicated functions:\n\n```ocaml\nprint_int 42\nprint_newline ()\nprint_float 3.14\nprint_newline ()\n```\n\n### Comments\n\n```ocaml\n(* This is a comment *)\n\n(* Comments can\n   span multiple lines *)\n```\n\n### Your Task\n\nPrint exactly `Hello, World!`.",
+   "starterCode": "print_endline \"Hello, World!\"\n",
+   "solution": "print_endline \"Hello, World!\"\n",
+   "tests": [
+    {
+     "name": "prints Hello, World!",
+     "expected": "Hello, World!\n"
+    }
+   ]
+  },
+  {
+   "id": "let-bindings",
+   "title": "Let Bindings",
+   "chapterId": "basics",
+   "content": "## Let Bindings\n\nIn OCaml, you bind values with `let`:\n\n```ocaml\nlet x = 42\nlet name = \"Alice\"\n```\n\nBy default, bindings are **immutable** — you cannot reassign them.\n\n### Printing Values\n\nUse `print_endline` for strings, `print_int` for integers:\n\n```ocaml\nlet greeting = \"Hello\"\nlet age = 30\nprint_endline greeting\nprint_int age\nprint_newline ()\n```\n\n### String Concatenation\n\nUse `^` to concatenate strings:\n\n```ocaml\nlet full = \"Hello\" ^ \", \" ^ \"World!\"\nprint_endline full\n```\n\n### Your Task\n\nCreate a binding `language` with value `\"OCaml\"` and print `\"I love OCaml\"` using string concatenation.",
+   "starterCode": "let language = \"OCaml\"\nlet message = \"I love \" ^ language\nprint_endline message\n",
+   "solution": "let language = \"OCaml\"\nlet message = \"I love \" ^ language\nprint_endline message\n",
+   "tests": [
+    {
+     "name": "prints I love OCaml",
+     "expected": "I love OCaml\n"
+    }
+   ]
+  },
+  {
+   "id": "basic-types",
+   "title": "Basic Types",
+   "chapterId": "basics",
+   "content": "## Basic Types\n\nOCaml has several built-in types:\n\n| Type | Example |\n|------|---------|\n| `int` | `42`, `-7`, `0` |\n| `float` | `3.14`, `1.0` |\n| `string` | `\"hello\"` |\n| `bool` | `true`, `false` |\n| `char` | `'a'`, `'Z'` |\n| `unit` | `()` |\n\n### Type Conversions\n\nOCaml does **not** implicitly convert types. You must be explicit:\n\n```ocaml\nlet n = 42\nlet s = string_of_int n      (* \"42\" *)\nlet f = float_of_int n       (* 42.0 *)\nlet m = int_of_string \"100\"  (* 100 *)\n```\n\n### Boolean Operations\n\n```ocaml\nlet a = true && false   (* false *)\nlet b = true || false   (* true *)\nlet c = not true        (* false *)\n```\n\n### Your Task\n\nConvert the integer `255` to a string and print it concatenated with `\" is max byte\"`.",
+   "starterCode": "let n = 255\nlet msg = string_of_int n ^ \" is max byte\"\nprint_endline msg\n",
+   "solution": "let n = 255\nlet msg = string_of_int n ^ \" is max byte\"\nprint_endline msg\n",
+   "tests": [
+    {
+     "name": "prints 255 is max byte",
+     "expected": "255 is max byte\n"
+    }
+   ]
+  },
+  {
+   "id": "arithmetic",
+   "title": "Arithmetic",
+   "chapterId": "basics",
+   "content": "## Arithmetic Operations\n\nOCaml uses separate operators for integer and float arithmetic:\n\n### Integer Arithmetic\n\n```ocaml\nlet a = 10 + 3    (* 13 *)\nlet b = 10 - 3    (* 7 *)\nlet c = 10 * 3    (* 30 *)\nlet d = 10 / 3    (* 3 — integer division *)\nlet e = 10 mod 3  (* 1 — remainder *)\n```\n\n### Useful Functions\n\n```ocaml\nlet x = abs (-5)    (* 5 *)\nlet y = max 10 20   (* 20 *)\nlet z = min 10 20   (* 10 *)\nlet s = succ 5      (* 6 — successor *)\nlet p = pred 5      (* 4 — predecessor *)\n```\n\n### Your Task\n\nCompute the result of `(7 + 3) * (10 - 4)` and print it.",
+   "starterCode": "let result = (7 + 3) * (10 - 4)\nprint_int result\nprint_newline ()\n",
+   "solution": "let result = (7 + 3) * (10 - 4)\nprint_int result\nprint_newline ()\n",
+   "tests": [
+    {
+     "name": "prints 60",
+     "expected": "60\n"
+    }
+   ]
+  },
+  {
+   "id": "functions",
+   "title": "Functions",
+   "chapterId": "functions",
+   "content": "## Defining Functions\n\nIn OCaml, functions are defined with `let`:\n\n```ocaml\nlet greet name = \"Hello, \" ^ name ^ \"!\"\n\nlet () = print_endline (greet \"Alice\")\n```\n\nFunctions with multiple parameters:\n\n```ocaml\nlet add x y = x + y\n\nlet () = print_int (add 3 4)\n```\n\n### Anonymous Functions\n\nUse `fun` to create anonymous functions:\n\n```ocaml\nlet double = fun x -> x * 2\n```\n\n### If Expressions\n\n`if` is an expression in OCaml — it returns a value:\n\n```ocaml\nlet abs_val n = if n >= 0 then n else -n\n```\n\n### Your Task\n\nWrite a function `square` that returns the square of its argument, and a function `cube` that returns the cube. Print `square 5` and `cube 3`.",
+   "starterCode": "let square x = x * x\nlet cube x = x * x * x\n\nprint_int (square 5)\nprint_newline ()\nprint_int (cube 3)\nprint_newline ()\n",
+   "solution": "let square x = x * x\nlet cube x = x * x * x\n\nprint_int (square 5)\nprint_newline ()\nprint_int (cube 3)\nprint_newline ()\n",
+   "tests": [
+    {
+     "name": "square 5 = 25",
+     "expected": "25\n",
+     "code": "{{FUNC}}\nprint_int (square 5)\nprint_newline ()\n"
+    },
+    {
+     "name": "cube 3 = 27",
+     "expected": "27\n",
+     "code": "{{FUNC}}\nprint_int (cube 3)\nprint_newline ()\n"
+    },
+    {
+     "name": "square 0 = 0",
+     "expected": "0\n",
+     "code": "{{FUNC}}\nprint_int (square 0)\nprint_newline ()\n"
+    }
+   ]
+  },
+  {
+   "id": "recursion",
+   "title": "Recursion",
+   "chapterId": "functions",
+   "content": "## Recursion\n\nIn OCaml, recursive functions must be declared with `let rec`:\n\n```ocaml\nlet rec factorial n =\n  if n <= 1 then 1\n  else n * factorial (n - 1)\n\nlet () = print_int (factorial 5)   (* 120 *)\n```\n\n### Fibonacci\n\n```ocaml\nlet rec fib n =\n  if n <= 1 then n\n  else fib (n - 1) + fib (n - 2)\n\nlet () = print_int (fib 10)   (* 55 *)\n```\n\n### Your Task\n\nWrite a recursive function `power base exp` that computes `base` raised to `exp`. Assume `exp >= 0`.",
+   "starterCode": "let rec power base exp =\n  if exp = 0 then 1\n  else base * power base (exp - 1)\n\nprint_int (power 2 10)\nprint_newline ()\nprint_int (power 3 4)\nprint_newline ()\n",
+   "solution": "let rec power base exp =\n  if exp = 0 then 1\n  else base * power base (exp - 1)\n\nprint_int (power 2 10)\nprint_newline ()\nprint_int (power 3 4)\nprint_newline ()\n",
+   "tests": [
+    {
+     "name": "2^10 = 1024",
+     "expected": "1024\n",
+     "code": "{{FUNC}}\nprint_int (power 2 10)\nprint_newline ()\n"
+    },
+    {
+     "name": "3^4 = 81",
+     "expected": "81\n",
+     "code": "{{FUNC}}\nprint_int (power 3 4)\nprint_newline ()\n"
+    },
+    {
+     "name": "5^0 = 1",
+     "expected": "1\n",
+     "code": "{{FUNC}}\nprint_int (power 5 0)\nprint_newline ()\n"
+    }
+   ]
+  },
+  {
+   "id": "higher-order",
+   "title": "Higher-Order Functions",
+   "chapterId": "functions",
+   "content": "## Higher-Order Functions\n\nFunctions in OCaml are first-class — they can be passed as arguments and returned from other functions.\n\n### Passing Functions\n\n```ocaml\nlet apply f x = f x\nlet double x = x * 2\n\nlet () = print_int (apply double 5)   (* 10 *)\n```\n\n### Anonymous Functions\n\n```ocaml\nlet result = apply (fun x -> x + 10) 5   (* 15 *)\n```\n\n### Composition\n\n```ocaml\nlet compose f g x = f (g x)\n\nlet add1 x = x + 1\nlet double x = x * 2\n\nlet add1_then_double = compose double add1\nlet () = print_int (add1_then_double 3)   (* 8 *)\n```\n\n### Your Task\n\nWrite a function `apply_twice f x` that applies `f` to `x` twice (i.e., `f (f x)`). Test it with a doubling function.",
+   "starterCode": "let apply_twice f x = f (f x)\n\nlet double x = x * 2\n\nprint_int (apply_twice double 3)\nprint_newline ()\nprint_int (apply_twice double 5)\nprint_newline ()\n",
+   "solution": "let apply_twice f x = f (f x)\n\nlet double x = x * 2\n\nprint_int (apply_twice double 3)\nprint_newline ()\nprint_int (apply_twice double 5)\nprint_newline ()\n",
+   "tests": [
+    {
+     "name": "apply_twice double 3 = 12",
+     "expected": "12\n",
+     "code": "{{FUNC}}\nprint_int (apply_twice double 3)\nprint_newline ()\n"
+    },
+    {
+     "name": "apply_twice double 5 = 20",
+     "expected": "20\n",
+     "code": "{{FUNC}}\nprint_int (apply_twice double 5)\nprint_newline ()\n"
+    },
+    {
+     "name": "apply_twice succ 0 = 2",
+     "expected": "2\n",
+     "code": "{{FUNC}}\nprint_int (apply_twice succ 0)\nprint_newline ()\n"
+    }
+   ]
+  },
+  {
+   "id": "lists",
+   "title": "Lists",
+   "chapterId": "data",
+   "content": "## Lists\n\nOCaml lists are immutable, singly-linked, and homogeneous. Create them with square brackets and semicolons:\n\n```ocaml\nlet nums = [1; 2; 3; 4; 5]\n```\n\n### Basic Operations\n\n```ocaml\nlet first = List.hd nums         (* 1 *)\nlet rest = List.tl nums          (* [2; 3; 4; 5] *)\nlet len = List.length nums       (* 5 *)\nlet third = List.nth nums 2      (* 3 *)\n```\n\n### Cons Operator (`::`)\n\nPrepend an element to a list:\n\n```ocaml\nlet more = 0 :: nums   (* [0; 1; 2; 3; 4; 5] *)\n```\n\n### Append (`@`)\n\n```ocaml\nlet combined = [1; 2] @ [3; 4]   (* [1; 2; 3; 4] *)\n```\n\n### Your Task\n\nWrite a recursive function `sum_list` that computes the sum of a list of integers.",
+   "starterCode": "let rec sum_list lst =\n  if List.length lst = 0 then 0\n  else List.hd lst + sum_list (List.tl lst)\n\nprint_int (sum_list [1; 2; 3; 4; 5])\nprint_newline ()\nprint_int (sum_list [10; 20; 30])\nprint_newline ()\n",
+   "solution": "let rec sum_list lst =\n  if List.length lst = 0 then 0\n  else List.hd lst + sum_list (List.tl lst)\n\nprint_int (sum_list [1; 2; 3; 4; 5])\nprint_newline ()\nprint_int (sum_list [10; 20; 30])\nprint_newline ()\n",
+   "tests": [
+    {
+     "name": "sum [1;2;3;4;5] = 15",
+     "expected": "15\n",
+     "code": "{{FUNC}}\nprint_int (sum_list [1; 2; 3; 4; 5])\nprint_newline ()\n"
+    },
+    {
+     "name": "sum [10;20;30] = 60",
+     "expected": "60\n",
+     "code": "{{FUNC}}\nprint_int (sum_list [10; 20; 30])\nprint_newline ()\n"
+    },
+    {
+     "name": "sum [] = 0",
+     "expected": "0\n",
+     "code": "{{FUNC}}\nprint_int (sum_list [])\nprint_newline ()\n"
+    }
+   ]
+  },
+  {
+   "id": "tuples",
+   "title": "Tuples",
+   "chapterId": "data",
+   "content": "## Tuples\n\nTuples group a fixed number of values of possibly different types:\n\n```ocaml\nlet pair = (1, \"hello\")\nlet triple = (1, 2.0, \"three\")\n```\n\n### Accessing Elements\n\nFor pairs, use `fst` and `snd`:\n\n```ocaml\nlet p = (10, 20)\nlet a = fst p   (* 10 *)\nlet b = snd p   (* 20 *)\n```\n\n### Destructuring\n\nYou can pattern-match tuples directly:\n\n```ocaml\nlet (x, y) = (3, 4)\n(* x = 3, y = 4 *)\n```\n\n### Your Task\n\nWrite a function `swap` that takes a pair `(a, b)` and returns `(b, a)`. Print the swapped pair's elements.",
+   "starterCode": "let swap p = (snd p, fst p)\n\nlet result = swap (1, 2)\nprint_int (fst result)\nprint_newline ()\nprint_int (snd result)\nprint_newline ()\n",
+   "solution": "let swap p = (snd p, fst p)\n\nlet result = swap (1, 2)\nprint_int (fst result)\nprint_newline ()\nprint_int (snd result)\nprint_newline ()\n",
+   "tests": [
+    {
+     "name": "swap (1, 2) -> fst = 2",
+     "expected": "2\n",
+     "code": "{{FUNC}}\nlet result = swap (1, 2)\nprint_int (fst result)\nprint_newline ()\n"
+    },
+    {
+     "name": "swap (1, 2) -> snd = 1",
+     "expected": "1\n",
+     "code": "{{FUNC}}\nlet result = swap (1, 2)\nprint_int (snd result)\nprint_newline ()\n"
+    },
+    {
+     "name": "swap (10, 20) -> fst = 20",
+     "expected": "20\n",
+     "code": "{{FUNC}}\nlet result = swap (10, 20)\nprint_int (fst result)\nprint_newline ()\n"
+    }
+   ]
+  },
+  {
+   "id": "pattern-matching",
+   "title": "Pattern Matching",
+   "chapterId": "data",
+   "content": "## Pattern Matching\n\nPattern matching is one of OCaml's most powerful features. Use `match ... with`:\n\n```ocaml\nlet describe n =\n  match n with\n  | 0 -> \"zero\"\n  | 1 -> \"one\"\n  | _ -> \"other\"\n```\n\n### Matching Lists\n\n```ocaml\nlet rec length lst =\n  match lst with\n  | [] -> 0\n  | _ :: rest -> 1 + length rest\n```\n\n### The Wildcard `_`\n\nThe underscore matches anything and serves as a catch-all:\n\n```ocaml\nlet is_zero n =\n  match n with\n  | 0 -> true\n  | _ -> false\n```\n\n### Your Task\n\nWrite a function `describe_list` that returns `\"empty\"` for an empty list, `\"singleton\"` for a one-element list, and `\"long\"` for anything else.",
+   "starterCode": "let describe_list lst =\n  match lst with\n  | [] -> \"empty\"\n  | _ :: [] -> \"singleton\"\n  | _ -> \"long\"\n\nprint_endline (describe_list [])\nprint_endline (describe_list [1])\nprint_endline (describe_list [1; 2; 3])\n",
+   "solution": "let describe_list lst =\n  match lst with\n  | [] -> \"empty\"\n  | _ :: [] -> \"singleton\"\n  | _ -> \"long\"\n\nprint_endline (describe_list [])\nprint_endline (describe_list [1])\nprint_endline (describe_list [1; 2; 3])\n",
+   "tests": [
+    {
+     "name": "empty list",
+     "expected": "empty\n",
+     "code": "{{FUNC}}\nprint_endline (describe_list [])\n"
+    },
+    {
+     "name": "singleton list",
+     "expected": "singleton\n",
+     "code": "{{FUNC}}\nprint_endline (describe_list [42])\n"
+    },
+    {
+     "name": "long list",
+     "expected": "long\n",
+     "code": "{{FUNC}}\nprint_endline (describe_list [1; 2; 3])\n"
+    }
+   ]
+  },
+  {
+   "id": "variants",
+   "title": "Algebraic Types",
+   "chapterId": "types",
+   "content": "## Variant Types (Algebraic Data Types)\n\nOCaml lets you define custom types with `type`:\n\n```ocaml\ntype color = Red | Green | Blue\n```\n\nEach variant is a constructor. You match on them:\n\n```ocaml\nlet color_to_string c =\n  match c with\n  | Red -> \"red\"\n  | Green -> \"green\"\n  | Blue -> \"blue\"\n```\n\n### Variants with Data\n\nConstructors can carry data:\n\n```ocaml\ntype shape =\n  | Circle of float\n  | Rectangle of float * float\n```\n\nSince our transpiler erases types, we will work with simple integer-tagged variants for this lesson.\n\n### Your Task\n\nWrite a function `classify` that takes an integer and returns `\"negative\"`, `\"zero\"`, or `\"positive\"`.",
+   "starterCode": "let classify n =\n  if n < 0 then \"negative\"\n  else if n = 0 then \"zero\"\n  else \"positive\"\n\nprint_endline (classify (-5))\nprint_endline (classify 0)\nprint_endline (classify 42)\n",
+   "solution": "let classify n =\n  if n < 0 then \"negative\"\n  else if n = 0 then \"zero\"\n  else \"positive\"\n\nprint_endline (classify (-5))\nprint_endline (classify 0)\nprint_endline (classify 42)\n",
+   "tests": [
+    {
+     "name": "classify -5 = negative",
+     "expected": "negative\n",
+     "code": "{{FUNC}}\nprint_endline (classify (-5))\n"
+    },
+    {
+     "name": "classify 0 = zero",
+     "expected": "zero\n",
+     "code": "{{FUNC}}\nprint_endline (classify 0)\n"
+    },
+    {
+     "name": "classify 42 = positive",
+     "expected": "positive\n",
+     "code": "{{FUNC}}\nprint_endline (classify 42)\n"
+    }
+   ]
+  },
+  {
+   "id": "option-type",
+   "title": "Option Type",
+   "chapterId": "types",
+   "content": "## The Option Type\n\nOCaml uses `option` to represent values that might be absent — no null pointers!\n\n```ocaml\ntype 'a option = None | Some of 'a\n```\n\nA value is either `Some x` (present) or `None` (absent).\n\n### Pattern Matching on Options\n\n```ocaml\nlet describe opt =\n  match opt with\n  | None -> \"nothing\"\n  | Some x -> \"got: \" ^ string_of_int x\n```\n\n### Safe Operations\n\nOptions are perfect for operations that might fail. You can use `match` to safely extract values:\n\n```ocaml\nlet get_or_default opt d =\n  match opt with\n  | None -> d\n  | Some x -> x\n```\n\n### Your Task\n\nWrite a function `find_positive` that takes a list and returns the first positive number as a string, or `\"none\"` if no positive number exists. Use a helper `show_option` to convert the result.",
+   "starterCode": "let rec find_first_positive lst =\n  match lst with\n  | [] -> \"none\"\n  | x :: rest -> if x > 0 then string_of_int x else find_first_positive rest\n\nprint_endline (find_first_positive [10; 20; 30])\nprint_endline (find_first_positive [])\nprint_endline (find_first_positive [-1; -2; 5])\n",
+   "solution": "let rec find_first_positive lst =\n  match lst with\n  | [] -> \"none\"\n  | x :: rest -> if x > 0 then string_of_int x else find_first_positive rest\n\nprint_endline (find_first_positive [10; 20; 30])\nprint_endline (find_first_positive [])\nprint_endline (find_first_positive [-1; -2; 5])\n",
+   "tests": [
+    {
+     "name": "find in non-empty list",
+     "expected": "10\n",
+     "code": "{{FUNC}}\nprint_endline (find_first_positive [10; 20; 30])\n"
+    },
+    {
+     "name": "find in empty list",
+     "expected": "none\n",
+     "code": "{{FUNC}}\nprint_endline (find_first_positive [])\n"
+    },
+    {
+     "name": "find skips negatives",
+     "expected": "5\n",
+     "code": "{{FUNC}}\nprint_endline (find_first_positive [-1; -2; 5])\n"
+    }
+   ]
+  },
+  {
+   "id": "records",
+   "title": "Records",
+   "chapterId": "types",
+   "content": "## Records\n\nIn OCaml, records group named fields into a single value:\n\n```ocaml\ntype person = { name : string; age : int }\nlet alice = { name = \"Alice\"; age = 30 }\n```\n\nYou access fields with dot notation: `alice.name`.\n\n### Simulating Records\n\nSince our transpiler uses a simplified subset, we will represent records as tuples and use accessor functions — a common functional pattern:\n\n```ocaml\n(* person = (name, age) *)\nlet make_person name age = (name, age)\nlet person_name p = fst p\nlet person_age p = snd p\n```\n\nThis is how many functional programs work internally — records are syntactic sugar over tuples with named accessors.\n\n### Your Task\n\nCreate a \"point\" abstraction using tuples: `make_point`, `point_x`, `point_y`, and a `manhattan` function that computes the Manhattan distance between two points (`|x1-x2| + |y1-y2|`).",
+   "starterCode": "let make_point x y = (x, y)\nlet point_x p = fst p\nlet point_y p = snd p\n\nlet manhattan p1 p2 =\n  abs (point_x p1 - point_x p2) + abs (point_y p1 - point_y p2)\n\nprint_int (manhattan (make_point 1 2) (make_point 4 6))\nprint_newline ()\n",
+   "solution": "let make_point x y = (x, y)\nlet point_x p = fst p\nlet point_y p = snd p\n\nlet manhattan p1 p2 =\n  abs (point_x p1 - point_x p2) + abs (point_y p1 - point_y p2)\n\nprint_int (manhattan (make_point 1 2) (make_point 4 6))\nprint_newline ()\n",
+   "tests": [
+    {
+     "name": "manhattan (1,2) (4,6) = 7",
+     "expected": "7\n",
+     "code": "{{FUNC}}\nlet a = make_point 1 2\nlet b = make_point 4 6\nprint_int (manhattan a b)\nprint_newline ()\n"
+    },
+    {
+     "name": "manhattan (0,0) (0,0) = 0",
+     "expected": "0\n",
+     "code": "{{FUNC}}\nlet a = make_point 0 0\nlet b = make_point 0 0\nprint_int (manhattan a b)\nprint_newline ()\n"
+    },
+    {
+     "name": "point_x and point_y work",
+     "expected": "3\n5\n",
+     "code": "{{FUNC}}\nlet p = make_point 3 5\nprint_int (point_x p)\nprint_newline ()\nprint_int (point_y p)\nprint_newline ()\n"
+    }
+   ]
+  },
+  {
+   "id": "modules",
+   "title": "Modules",
+   "chapterId": "advanced",
+   "content": "## Modules\n\nOCaml's module system organizes code into namespaced units. You have already been using modules like `List` and `String`:\n\n```ocaml\nList.length [1; 2; 3]     (* 3 *)\nString.length \"hello\"     (* 5 *)\n```\n\n### Defining Modules\n\n```ocaml\nmodule Math = struct\n  let pi = 3.14159\n  let square x = x * x\nend\n\nlet () = print_int (Math.square 5)\n```\n\n### Module Signatures\n\nSignatures define the interface:\n\n```ocaml\nmodule type STACK = sig\n  type 'a t\n  val empty : 'a t\n  val push : 'a -> 'a t -> 'a t\n  val pop : 'a t -> 'a t\nend\n```\n\n### Practicing the Pattern\n\nSince our runtime uses a simplified OCaml subset, we will practice the module concept by building a small \"stack\" library using lists and functions — the same approach modules use internally.\n\n### Your Task\n\nImplement a stack using lists: `stack_empty`, `stack_push`, `stack_pop`, `stack_top`, and `stack_size`.",
+   "starterCode": "let stack_push x s = x :: s\n\nlet stack_pop s = List.tl s\n\nlet stack_top s = List.hd s\n\nlet stack_size s = List.length s\n\nprint_int (stack_top (stack_push 30 (stack_push 20 (stack_push 10 []))))\nprint_newline ()\nprint_int (stack_size (stack_push 30 (stack_push 20 (stack_push 10 []))))\nprint_newline ()\nprint_int (stack_top (stack_pop (stack_push 30 (stack_push 20 (stack_push 10 [])))))\nprint_newline ()\n",
+   "solution": "let stack_push x s = x :: s\n\nlet stack_pop s = List.tl s\n\nlet stack_top s = List.hd s\n\nlet stack_size s = List.length s\n\nprint_int (stack_top (stack_push 30 (stack_push 20 (stack_push 10 []))))\nprint_newline ()\nprint_int (stack_size (stack_push 30 (stack_push 20 (stack_push 10 []))))\nprint_newline ()\nprint_int (stack_top (stack_pop (stack_push 30 (stack_push 20 (stack_push 10 [])))))\nprint_newline ()\n",
+   "tests": [
+    {
+     "name": "top of stack is 30",
+     "expected": "30\n",
+     "code": "{{FUNC}}\nprint_int (stack_top (stack_push 30 (stack_push 20 (stack_push 10 []))))\nprint_newline ()\n"
+    },
+    {
+     "name": "stack size is 3",
+     "expected": "3\n",
+     "code": "{{FUNC}}\nprint_int (stack_size (stack_push 30 (stack_push 20 (stack_push 10 []))))\nprint_newline ()\n"
+    },
+    {
+     "name": "pop then top gives 20",
+     "expected": "20\n",
+     "code": "{{FUNC}}\nprint_int (stack_top (stack_pop (stack_push 30 (stack_push 20 (stack_push 10 [])))))\nprint_newline ()\n"
+    }
+   ]
+  },
+  {
+   "id": "functors",
+   "title": "Functors Overview",
+   "chapterId": "advanced",
+   "content": "## Functors\n\nA **functor** in OCaml is a module that takes another module as a parameter — essentially a function from modules to modules.\n\n```ocaml\nmodule type COMPARABLE = sig\n  type t\n  val compare : t -> t -> int\nend\n\nmodule MakeSorter (C : COMPARABLE) = struct\n  let sort lst = List.sort C.compare lst\nend\n```\n\nYou then instantiate it:\n\n```ocaml\nmodule IntSorter = MakeSorter(struct\n  type t = int\n  let compare a b = a - b\nend)\n```\n\n### The Functor Pattern\n\nThe key idea is **abstraction over behavior**: you write generic code that works with any module matching a signature. This is similar to generics in other languages but operates at the module level.\n\n### Practicing the Pattern\n\nWe can express the functor concept using higher-order functions — pass a comparison function to create specialized sort/search operations.\n\n### Your Task\n\nWrite a function `make_sorter` that takes a comparison function and returns a sorting function. Then use it to create `sort_asc` and `sort_desc`.",
+   "starterCode": "let make_sorter cmp = fun lst -> List.sort cmp lst\n\nlet sort_asc = make_sorter (fun a b -> compare a b)\nlet sort_desc = make_sorter (fun a b -> compare b a)\n\nlet rec show_list lst =\n  if List.length lst = 0 then print_newline ()\n  else (print_int (List.hd lst); print_string \" \"; show_list (List.tl lst))\n\nshow_list (sort_asc [3; 1; 4; 1; 5])\nshow_list (sort_desc [3; 1; 4; 1; 5])\n",
+   "solution": "let make_sorter cmp = fun lst -> List.sort cmp lst\n\nlet sort_asc = make_sorter (fun a b -> compare a b)\nlet sort_desc = make_sorter (fun a b -> compare b a)\n\nlet rec show_list lst =\n  if List.length lst = 0 then print_newline ()\n  else (print_int (List.hd lst); print_string \" \"; show_list (List.tl lst))\n\nshow_list (sort_asc [3; 1; 4; 1; 5])\nshow_list (sort_desc [3; 1; 4; 1; 5])\n",
+   "tests": [
+    {
+     "name": "sort ascending",
+     "expected": "1 1 3 4 5 \n",
+     "code": "{{FUNC}}\nshow_list (sort_asc [3; 1; 4; 1; 5])\n"
+    },
+    {
+     "name": "sort descending",
+     "expected": "5 4 3 1 1 \n",
+     "code": "{{FUNC}}\nshow_list (sort_desc [3; 1; 4; 1; 5])\n"
+    },
+    {
+     "name": "sort empty list",
+     "expected": "\n",
+     "code": "{{FUNC}}\nshow_list (sort_asc [])\n"
+    }
+   ]
+  }
+ ]
+}

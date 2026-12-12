@@ -1,0 +1,255 @@
+{
+ "id": "raytracer",
+ "title": "Ray Tracer",
+ "description": "Build a photorealistic 3D ray tracer from scratch in C++. Master the linear algebra of 3D graphics: vectors, matrices, transformations, ray-sphere intersection, and Phong lighting.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><circle cx=\"22\" cy=\"20\" r=\"7\"></circle><line x1=\"2\" y1=\"6\" x2=\"16\" y2=\"14.5\"></line><line x1=\"2\" y1=\"6\" x2=\"15.5\" y2=\"16.5\"></line><line x1=\"2\" y1=\"6\" x2=\"15.5\" y2=\"18.5\"></line><circle cx=\"2\" cy=\"6\" r=\"1.5\" fill=\"currentColor\" stroke=\"none\"></circle></svg>",
+ "language": "cpp",
+ "runtimeLabel": "JSCPP",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "vectors",
+   "title": "Vectors & Points"
+  },
+  {
+   "id": "colors",
+   "title": "Colors"
+  },
+  {
+   "id": "matrices",
+   "title": "Matrices"
+  },
+  {
+   "id": "transforms",
+   "title": "Transformations"
+  },
+  {
+   "id": "rays",
+   "title": "Rays & Spheres"
+  },
+  {
+   "id": "lighting",
+   "title": "Lighting"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## The Ray Tracer Challenge\n\nThis course follows *The Ray Tracer Challenge* by Jamis Buck — a test-driven guide to building a photorealistic 3D renderer from scratch using C++ and mathematics.\n\nA ray tracer works by casting rays from a virtual camera into a scene, computing intersections with objects, and calculating how light bounces to determine each pixel's color. The result is photorealistic rendering: shadows, reflections, refraction, and more.\n\n## What You Will Build\n\nEvery lesson adds one piece of the renderer:\n\n1. **Vectors & Points** — the fundamental 4-component tuple used for all positions and directions in 3D space.\n2. **Colors** — represent RGB color and compute lighting effects.\n3. **Matrices** — 4×4 matrices are the engine of all 3D transformations.\n4. **Transformations** — translation, scaling, and rotation let you position objects and cameras.\n5. **Rays & Spheres** — cast rays into the scene and solve for intersections with spheres.\n6. **Phong Lighting** — the classic ambient + diffuse + specular lighting model that makes 3D objects look real.\n\n## Why Build a Ray Tracer?\n\nRay tracers are one of the best projects in computer graphics because:\n\n- **The math is pure and beautiful** — linear algebra, geometry, and physics combine elegantly.\n- **The output is immediately visual** — your code produces images.\n- **It exercises everything** — classes, functions, floating-point math, recursion.\n- **The algorithm is timeless** — every rendering engine, from Pixar's to NVIDIA's RTX, builds on these ideas.\n\nLet's cast the first ray.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## Congratulations\n\nYou've built the mathematical foundation of a 3D ray tracer from scratch: vectors, colors, matrices, transformations, ray-sphere intersection, and Phong lighting.\n\n## Extend Your Ray Tracer\n\nThe book *The Ray Tracer Challenge* by Jamis Buck covers much more:\n\n- **Shadows** — cast shadow rays to determine if a point is blocked from the light.\n- **Planes** — add flat infinite surfaces alongside spheres.\n- **Patterns** — striped, gradient, ring, and checker textures on any surface.\n- **Reflection** — mirror-like surfaces with recursive ray casting.\n- **Refraction** — transparent materials bending light via Snell's law.\n- **Cubes and cylinders** — extend the shape vocabulary beyond spheres.\n- **CSG** — constructive solid geometry for union, intersection, and difference of shapes.\n\n## Full C++ Implementation\n\nTo build the complete ray tracer in real C++:\n\n- Use operator overloading (`+`, `*`, `==`) on Tuple and Matrix4 for cleaner code.\n- Add a `Canvas` class that writes PPM image files.\n- Implement matrix inverse for correct normal transformations on scaled shapes.\n- Use a `World` class to hold multiple objects and a point light source.\n- Add a `Camera` with `view_transform` for arbitrary scene positioning.\n\n## References\n\n- *The Ray Tracer Challenge* by Jamis Buck (Pragmatic Bookshelf) — the book this course is based on.\n- *Physically Based Rendering* by Pharr, Jakob & Humphreys — the definitive reference for production rendering.\n- [scratchapixel.com](https://www.scratchapixel.com/) — free in-depth tutorials on ray tracing and rendering.\n- [Ray Tracing in One Weekend](https://raytracing.github.io/) — a fast-paced C++ ray tracer series.\n"
+ },
+ "lessons": [
+  {
+   "id": "tuples",
+   "title": "Tuples: Points and Vectors",
+   "chapterId": "vectors",
+   "content": "## Tuples: Points and Vectors\n\nThe ray tracer is built on a single mathematical primitive: the **tuple**. A tuple is an ordered list of four numbers — `(x, y, z, w)`.\n\nThe `w` component is the key:\n- `w = 1` means the tuple is a **point** — a location in space\n- `w = 0` means the tuple is a **vector** — a direction with magnitude\n\nThis distinction matters because points and vectors behave differently under transformations. Translating a point moves it; translating a vector does nothing.\n\n### The Tuple Class\n\n```cpp\nclass Tuple {\npublic:\n    double x, y, z, w;\n    Tuple(double x, double y, double z, double w) : x(x), y(y), z(z), w(w) {}\n\n    bool isPoint() const { return this->w == 1.0; }\n    bool isVector() const { return this->w == 0.0; }\n};\n```\n\nMember variables are accessed with `this->` inside methods.\n\n### Floating-Point Equality\n\nSince coordinates are stored as `double`, comparing with `==` works for w (which is always exactly 0 or 1), but for other comparisons you'll use an epsilon:\n\n```cpp\nconst double EPSILON = 0.00001;\nbool equal(double a, double b) {\n    return abs(a - b) < EPSILON;\n}\n```\n\n### Your Task\n\nImplement the `Tuple` class with fields `x`, `y`, `z`, `w` and methods `isPoint()` and `isVector()`.\n\nThen create a point `p(4, -4, 3, 1)` and a vector `v(4, -4, 3, 0)` and print:\n- `p.w=1 isPoint=1`\n- `v.w=0 isVector=1`",
+   "starterCode": "#include <iostream>\nusing namespace std;\n\n// Define a Tuple class with:\n// - double x, y, z, w (four components)\n// - Constructor: Tuple(double x, double y, double z, double w)\n// - bool isPoint() const  — returns true if w == 1.0\n// - bool isVector() const — returns true if w == 0.0\n\nint main() {\n\tTuple p(4, -4, 3, 1);\n\tTuple v(4, -4, 3, 0);\n\tcout << \"p.w=\" << p.w << \" isPoint=\" << p.isPoint() << endl;\n\tcout << \"v.w=\" << v.w << \" isVector=\" << v.isVector() << endl;\n\treturn 0;\n}\n",
+   "solution": "#include <iostream>\nusing namespace std;\n\nclass Tuple {\npublic:\n\tdouble x, y, z, w;\n\tTuple(double x, double y, double z, double w) : x(x), y(y), z(z), w(w) {}\n\tbool isPoint() const { return this->w == 1.0; }\n\tbool isVector() const { return this->w == 0.0; }\n};\n\nint main() {\n\tTuple p(4, -4, 3, 1);\n\tTuple v(4, -4, 3, 0);\n\tcout << \"p.w=\" << p.w << \" isPoint=\" << p.isPoint() << endl;\n\tcout << \"v.w=\" << v.w << \" isVector=\" << v.isVector() << endl;\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "identifies points and vectors",
+     "expected": "p.w=1 isPoint=1\nv.w=0 isVector=1\n"
+    }
+   ]
+  },
+  {
+   "id": "add-subtract",
+   "title": "Adding and Subtracting Tuples",
+   "chapterId": "vectors",
+   "content": "## Adding and Subtracting Tuples\n\nTuples support component-wise arithmetic. Adding a vector to a point gives a new point. Subtracting two points gives a vector.\n\n### Addition\n\n```\npoint + vector = point  (w: 1 + 0 = 1)\nvector + vector = vector  (w: 0 + 0 = 0)\n```\n\n```cpp\n// Adding tuple(3,-2,5,1) + tuple(-2,3,1,0):\n// → tuple(1, 1, 6, 1)  (a point)\n```\n\n### Subtraction\n\n```\npoint - point = vector  (w: 1 - 1 = 0, a direction between two points)\npoint - vector = point  (w: 1 - 0 = 1)\n```\n\n```cpp\n// Subtracting point(3,2,1) - point(5,6,7):\n// → vector(-2, -4, -6, 0)\n```\n\n### Implementation\n\n```cpp\nTuple add(Tuple a, Tuple b) {\n    return Tuple(a.x + b.x, a.y + b.y, a.z + b.z, a.w + b.w);\n}\n\nTuple subtract(Tuple a, Tuple b) {\n    return Tuple(a.x - b.x, a.y - b.y, a.z - b.z, a.w - b.w);\n}\n```\n\n### Your Task\n\nImplement `add(Tuple a, Tuple b)` and `subtract(Tuple a, Tuple b)` free functions that return new Tuples.\n\nExpected output:\n```\n1 1 6 1\n-2 -4 -6 0\n```",
+   "starterCode": "#include <iostream>\nusing namespace std;\n\nclass Tuple {\npublic:\n\tdouble x, y, z, w;\n\tTuple(double x, double y, double z, double w) : x(x), y(y), z(z), w(w) {}\n};\n\n// Implement add(Tuple a, Tuple b) — component-wise addition\n// Implement subtract(Tuple a, Tuple b) — component-wise subtraction\n\nint main() {\n\tTuple a(3, -2, 5, 1);\n\tTuple b(-2, 3, 1, 0);\n\tTuple sum = add(a, b);\n\tcout << sum.x << \" \" << sum.y << \" \" << sum.z << \" \" << sum.w << endl;\n\n\tTuple p1(3, 2, 1, 1);\n\tTuple p2(5, 6, 7, 1);\n\tTuple diff = subtract(p1, p2);\n\tcout << diff.x << \" \" << diff.y << \" \" << diff.z << \" \" << diff.w << endl;\n\treturn 0;\n}\n",
+   "solution": "#include <iostream>\nusing namespace std;\n\nclass Tuple {\npublic:\n\tdouble x, y, z, w;\n\tTuple(double x, double y, double z, double w) : x(x), y(y), z(z), w(w) {}\n};\n\nTuple add(Tuple a, Tuple b) {\n\treturn Tuple(a.x + b.x, a.y + b.y, a.z + b.z, a.w + b.w);\n}\n\nTuple subtract(Tuple a, Tuple b) {\n\treturn Tuple(a.x - b.x, a.y - b.y, a.z - b.z, a.w - b.w);\n}\n\nint main() {\n\tTuple a(3, -2, 5, 1);\n\tTuple b(-2, 3, 1, 0);\n\tTuple sum = add(a, b);\n\tcout << sum.x << \" \" << sum.y << \" \" << sum.z << \" \" << sum.w << endl;\n\n\tTuple p1(3, 2, 1, 1);\n\tTuple p2(5, 6, 7, 1);\n\tTuple diff = subtract(p1, p2);\n\tcout << diff.x << \" \" << diff.y << \" \" << diff.z << \" \" << diff.w << endl;\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "adds and subtracts tuples",
+     "expected": "1 1 6 1\n-2 -4 -6 0\n"
+    }
+   ]
+  },
+  {
+   "id": "negate-scale",
+   "title": "Negating and Scaling Tuples",
+   "chapterId": "vectors",
+   "content": "## Negating and Scaling Tuples\n\nTwo more fundamental tuple operations: negation and scalar multiplication.\n\n### Negation\n\nNegating a tuple flips all components. For a vector, this reverses its direction:\n\n```cpp\n// -tuple(1, -2, 3, -4) = tuple(-1, 2, -3, 4)\nTuple negate(Tuple a) {\n    return Tuple(-a.x, -a.y, -a.z, -a.w);\n}\n```\n\n### Scalar Multiplication\n\nMultiplying by a scalar scales all components. For a vector, this changes its length:\n\n```cpp\n// tuple(1, -2, 3, -4) * 3.5 = tuple(3.5, -7, 10.5, -14)\nTuple scale(Tuple a, double t) {\n    return Tuple(a.x * t, a.y * t, a.z * t, a.w * t);\n}\n```\n\nYou can also divide by a scalar — just multiply by its reciprocal:\n```cpp\nTuple divide(Tuple a, double t) {\n    return scale(a, 1.0 / t);\n}\n```\n\n### Your Task\n\nImplement `negate(Tuple a)` and `scale(Tuple a, double t)`.\n\nExpected output:\n```\n-1 2 -3 4\n3.5 -7 10.5 -14\n```",
+   "starterCode": "#include <iostream>\nusing namespace std;\n\nclass Tuple {\npublic:\n\tdouble x, y, z, w;\n\tTuple(double x, double y, double z, double w) : x(x), y(y), z(z), w(w) {}\n};\n\n// Implement negate(Tuple a) — flip all signs\n// Implement scale(Tuple a, double t) — multiply each component by t\n\nint main() {\n\tTuple a(1, -2, 3, -4);\n\tTuple neg = negate(a);\n\tcout << neg.x << \" \" << neg.y << \" \" << neg.z << \" \" << neg.w << endl;\n\n\tTuple scaled = scale(a, 3.5);\n\tcout << scaled.x << \" \" << scaled.y << \" \" << scaled.z << \" \" << scaled.w << endl;\n\treturn 0;\n}\n",
+   "solution": "#include <iostream>\nusing namespace std;\n\nclass Tuple {\npublic:\n\tdouble x, y, z, w;\n\tTuple(double x, double y, double z, double w) : x(x), y(y), z(z), w(w) {}\n};\n\nTuple negate(Tuple a) {\n\treturn Tuple(-a.x, -a.y, -a.z, -a.w);\n}\n\nTuple scale(Tuple a, double t) {\n\treturn Tuple(a.x * t, a.y * t, a.z * t, a.w * t);\n}\n\nint main() {\n\tTuple a(1, -2, 3, -4);\n\tTuple neg = negate(a);\n\tcout << neg.x << \" \" << neg.y << \" \" << neg.z << \" \" << neg.w << endl;\n\n\tTuple scaled = scale(a, 3.5);\n\tcout << scaled.x << \" \" << scaled.y << \" \" << scaled.z << \" \" << scaled.w << endl;\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "negates and scales tuples",
+     "expected": "-1 2 -3 4\n3.5 -7 10.5 -14\n"
+    }
+   ]
+  },
+  {
+   "id": "magnitude",
+   "title": "Magnitude: The Length of a Vector",
+   "chapterId": "vectors",
+   "content": "## Magnitude: The Length of a Vector\n\nThe **magnitude** (or length) of a vector is computed using the Pythagorean theorem extended to 3D:\n\n```\n|v| = √(x² + y² + z²)\n```\n\nIn C++, use `sqrt` from `<cmath>`:\n\n```cpp\n#include <cmath>\n\ndouble magnitude(Tuple v) {\n    return sqrt(v.x*v.x + v.y*v.y + v.z*v.z + v.w*v.w);\n}\n```\n\nThe w component is included in the formula for completeness, though vectors always have w=0.\n\n### Examples\n\n```\nmagnitude(vector(1, 0, 0)) = 1\nmagnitude(vector(0, 1, 0)) = 1\nmagnitude(vector(3, 4, 0)) = √(9 + 16) = √25 = 5\nmagnitude(vector(1, 2, 3)) = √14 ≈ 3.7417\n```\n\nThe **3-4-5 right triangle** is useful: vectors with components 3 and 4 in any two axes have magnitude 5.\n\n### Your Task\n\nImplement `magnitude(Tuple v)` using `sqrt`.\n\nExpected output:\n```\n1\n5\n```",
+   "starterCode": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\nclass Tuple {\npublic:\n\tdouble x, y, z, w;\n\tTuple(double x, double y, double z, double w) : x(x), y(y), z(z), w(w) {}\n};\n\n// Implement magnitude(Tuple v)\n// Returns sqrt(x*x + y*y + z*z + w*w)\n\nint main() {\n\tTuple v1(1, 0, 0, 0);\n\tTuple v2(3, 4, 0, 0);\n\tcout << magnitude(v1) << endl;\n\tcout << magnitude(v2) << endl;\n\treturn 0;\n}\n",
+   "solution": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\nclass Tuple {\npublic:\n\tdouble x, y, z, w;\n\tTuple(double x, double y, double z, double w) : x(x), y(y), z(z), w(w) {}\n};\n\ndouble magnitude(Tuple v) {\n\treturn sqrt(v.x*v.x + v.y*v.y + v.z*v.z + v.w*v.w);\n}\n\nint main() {\n\tTuple v1(1, 0, 0, 0);\n\tTuple v2(3, 4, 0, 0);\n\tcout << magnitude(v1) << endl;\n\tcout << magnitude(v2) << endl;\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "computes vector magnitudes",
+     "expected": "1\n5\n"
+    }
+   ]
+  },
+  {
+   "id": "normalize",
+   "title": "Normalizing a Vector",
+   "chapterId": "vectors",
+   "content": "## Normalizing a Vector\n\nA **unit vector** (or normalized vector) has a magnitude of 1. Normalizing converts any vector to a unit vector pointing in the same direction.\n\n```cpp\nTuple normalize(Tuple v) {\n    double m = magnitude(v);\n    return Tuple(v.x / m, v.y / m, v.z / m, v.w / m);\n}\n```\n\n### Why Normalize?\n\nMany ray tracer computations require unit vectors — lighting calculations, ray directions, surface normals. Normalizing keeps geometry calculations consistent regardless of the original vector's length.\n\n### Examples\n\n```\nnormalize(vector(4, 0, 0)) = vector(1, 0, 0)\nnormalize(vector(1, 2, 3)) ≈ vector(0.26726, 0.53452, 0.80178)\n```\n\nAfter normalizing, the magnitude of the result should always be 1.\n\n### Your Task\n\nImplement `normalize(Tuple v)` using the `magnitude` function.\n\nExpected output:\n```\n1 0 0 0\n```",
+   "starterCode": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\nclass Tuple {\npublic:\n\tdouble x, y, z, w;\n\tTuple(double x, double y, double z, double w) : x(x), y(y), z(z), w(w) {}\n};\n\ndouble magnitude(Tuple v) {\n\treturn sqrt(v.x*v.x + v.y*v.y + v.z*v.z + v.w*v.w);\n}\n\n// Implement normalize(Tuple v)\n// Divide each component by magnitude(v)\n\nint main() {\n\tTuple v(4, 0, 0, 0);\n\tTuple n = normalize(v);\n\tcout << n.x << \" \" << n.y << \" \" << n.z << \" \" << n.w << endl;\n\treturn 0;\n}\n",
+   "solution": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\nclass Tuple {\npublic:\n\tdouble x, y, z, w;\n\tTuple(double x, double y, double z, double w) : x(x), y(y), z(z), w(w) {}\n};\n\ndouble magnitude(Tuple v) {\n\treturn sqrt(v.x*v.x + v.y*v.y + v.z*v.z + v.w*v.w);\n}\n\nTuple normalize(Tuple v) {\n\tdouble m = magnitude(v);\n\treturn Tuple(v.x / m, v.y / m, v.z / m, v.w / m);\n}\n\nint main() {\n\tTuple v(4, 0, 0, 0);\n\tTuple n = normalize(v);\n\tcout << n.x << \" \" << n.y << \" \" << n.z << \" \" << n.w << endl;\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "normalizes a vector",
+     "expected": "1 0 0 0\n"
+    }
+   ]
+  },
+  {
+   "id": "dot-cross",
+   "title": "Dot and Cross Products",
+   "chapterId": "vectors",
+   "content": "## Dot and Cross Products\n\nTwo fundamental vector operations power almost all lighting math in the ray tracer.\n\n### Dot Product\n\nThe dot product returns a **scalar** — the sum of component-wise products:\n\n```\ndot(a, b) = a.x*b.x + a.y*b.y + a.z*b.z\n```\n\n```cpp\ndouble dot(Tuple a, Tuple b) {\n    return a.x*b.x + a.y*b.y + a.z*b.z + a.w*b.w;\n}\n```\n\nThe dot product has a geometric meaning: `dot(a, b) = |a| * |b| * cos(θ)` where θ is the angle between them. For normalized vectors:\n- `dot = 1` → same direction\n- `dot = 0` → perpendicular\n- `dot = -1` → opposite directions\n\n### Cross Product\n\nThe cross product returns a **vector** perpendicular to both inputs:\n\n```\ncross(a, b).x = a.y*b.z - a.z*b.y\ncross(a, b).y = a.z*b.x - a.x*b.z\ncross(a, b).z = a.x*b.y - a.y*b.x\n```\n\n```cpp\nTuple cross(Tuple a, Tuple b) {\n    return Tuple(\n        a.y*b.z - a.z*b.y,\n        a.z*b.x - a.x*b.z,\n        a.x*b.y - a.y*b.x,\n        0\n    );\n}\n```\n\nNote: `cross(a, b) = -cross(b, a)`. Order matters!\n\n### Your Task\n\nImplement both `dot` and `cross` functions.\n\nExpected output:\n```\nDot: 20\nCross: -1 2 -1\n```",
+   "starterCode": "#include <iostream>\nusing namespace std;\n\nclass Tuple {\npublic:\n\tdouble x, y, z, w;\n\tTuple(double x, double y, double z, double w) : x(x), y(y), z(z), w(w) {}\n};\n\n// Implement double dot(Tuple a, Tuple b)\n// Implement Tuple cross(Tuple a, Tuple b)\n\nint main() {\n\tTuple a(1, 2, 3, 0);\n\tTuple b(2, 3, 4, 0);\n\tcout << \"Dot: \" << dot(a, b) << endl;\n\tTuple c = cross(a, b);\n\tcout << \"Cross: \" << c.x << \" \" << c.y << \" \" << c.z << endl;\n\treturn 0;\n}\n",
+   "solution": "#include <iostream>\nusing namespace std;\n\nclass Tuple {\npublic:\n\tdouble x, y, z, w;\n\tTuple(double x, double y, double z, double w) : x(x), y(y), z(z), w(w) {}\n};\n\ndouble dot(Tuple a, Tuple b) {\n\treturn a.x*b.x + a.y*b.y + a.z*b.z + a.w*b.w;\n}\n\nTuple cross(Tuple a, Tuple b) {\n\treturn Tuple(\n\t\ta.y*b.z - a.z*b.y,\n\t\ta.z*b.x - a.x*b.z,\n\t\ta.x*b.y - a.y*b.x,\n\t\t0\n\t);\n}\n\nint main() {\n\tTuple a(1, 2, 3, 0);\n\tTuple b(2, 3, 4, 0);\n\tcout << \"Dot: \" << dot(a, b) << endl;\n\tTuple c = cross(a, b);\n\tcout << \"Cross: \" << c.x << \" \" << c.y << \" \" << c.z << endl;\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "computes dot and cross products",
+     "expected": "Dot: 20\nCross: -1 2 -1\n"
+    }
+   ]
+  },
+  {
+   "id": "colors",
+   "title": "Colors",
+   "chapterId": "colors",
+   "content": "## Colors\n\nColors in the ray tracer are represented as `(red, green, blue)` triples where 0 is no intensity and 1 is full intensity. Values can exceed 1 (very bright) — they're clamped when writing to images.\n\n### The Color Class\n\n```cpp\nclass Color {\npublic:\n    double r, g, b;\n    Color(double r, double g, double b) : r(r), g(g), b(b) {}\n};\n```\n\n### Color Operations\n\nColors support the same arithmetic as tuples:\n\n```cpp\n// Addition: mix two lights\nColor addColors(Color a, Color b) {\n    return Color(a.r + b.r, a.g + b.g, a.b + b.b);\n}\n```\n\nThe **Hadamard product** (component-wise multiplication) blends a surface color with a light color:\n\n```cpp\n// Hadamard product: surface color filtered by light color\nColor hadamard(Color a, Color b) {\n    return Color(a.r * b.r, a.g * b.g, a.b * b.b);\n}\n```\n\n### Example\n\nA red surface `Color(1, 0, 0)` illuminated by white light `Color(1, 1, 1)`:\n```\nhadamard(red, white) = Color(1*1, 0*1, 0*1) = Color(1, 0, 0)\n```\nThe surface appears red. Under a green light `Color(0, 1, 0)`:\n```\nhadamard(red, green) = Color(1*0, 0*1, 0*0) = Color(0, 0, 0)\n```\nThe surface appears black — no reflected light.\n\n### Your Task\n\nImplement `addColors` and `hadamard`.\n\nExpected output:\n```\n1 1 0\n2 6 12\n```",
+   "starterCode": "#include <iostream>\nusing namespace std;\n\nclass Color {\npublic:\n\tdouble r, g, b;\n\tColor(double r, double g, double b) : r(r), g(g), b(b) {}\n};\n\n// Implement addColors(Color a, Color b) — component-wise addition\n// Implement hadamard(Color a, Color b) — component-wise multiplication\n\nint main() {\n\tColor c1(1, 0, 0);\n\tColor c2(0, 1, 0);\n\tColor sum = addColors(c1, c2);\n\tcout << sum.r << \" \" << sum.g << \" \" << sum.b << endl;\n\n\tColor c3(1, 2, 3);\n\tColor c4(2, 3, 4);\n\tColor prod = hadamard(c3, c4);\n\tcout << prod.r << \" \" << prod.g << \" \" << prod.b << endl;\n\treturn 0;\n}\n",
+   "solution": "#include <iostream>\nusing namespace std;\n\nclass Color {\npublic:\n\tdouble r, g, b;\n\tColor(double r, double g, double b) : r(r), g(g), b(b) {}\n};\n\nColor addColors(Color a, Color b) {\n\treturn Color(a.r + b.r, a.g + b.g, a.b + b.b);\n}\n\nColor hadamard(Color a, Color b) {\n\treturn Color(a.r * b.r, a.g * b.g, a.b * b.b);\n}\n\nint main() {\n\tColor c1(1, 0, 0);\n\tColor c2(0, 1, 0);\n\tColor sum = addColors(c1, c2);\n\tcout << sum.r << \" \" << sum.g << \" \" << sum.b << endl;\n\n\tColor c3(1, 2, 3);\n\tColor c4(2, 3, 4);\n\tColor prod = hadamard(c3, c4);\n\tcout << prod.r << \" \" << prod.g << \" \" << prod.b << endl;\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "adds colors and computes hadamard product",
+     "expected": "1 1 0\n2 6 12\n"
+    }
+   ]
+  },
+  {
+   "id": "matrices",
+   "title": "4×4 Matrices",
+   "chapterId": "matrices",
+   "content": "## 4×4 Matrices\n\nMatrices are the engine of 3D transformations. A 4×4 matrix transforms a tuple (a point or vector) by multiplying them together.\n\n### Storing a Matrix\n\nWe'll store a 4×4 matrix as 16 values in a flat array (row-major order):\n\n```cpp\nclass Matrix4 {\npublic:\n    Matrix4(double a, double b, double c, double d,\n            double e, double f, double g, double h,\n            double i, double j, double k, double l,\n            double m, double n, double o, double p) {\n        this->data = [a,b,c,d, e,f,g,h, i,j,k,l, m,n,o,p];\n    }\n    double get(int row, int col) const {\n        return this->data[row * 4 + col];\n    }\n};\n```\n\n`get(row, col)` retrieves element at row `row` and column `col`.\n\n### Matrix Multiplication\n\nMultiplying two 4×4 matrices: element `[row][col]` of the result is the dot product of row `row` from A with column `col` from B:\n\n```cpp\ndouble matElement(Matrix4 A, Matrix4 B, int row, int col) {\n    double sum = 0;\n    for (int k = 0; k < 4; k++) {\n        sum += A.get(row, k) * B.get(k, col);\n    }\n    return sum;\n}\n```\n\n### Your Task\n\nImplement `matElement(Matrix4 A, Matrix4 B, int row, int col)` that computes a single element of the matrix product A × B.\n\nFrom the book's test case:\n```\nA = [1,2,3,4; 5,6,7,8; 9,8,7,6; 5,4,3,2]\nB = [-2,1,2,3; 3,2,1,-1; 4,3,6,5; 1,2,7,8]\nA*B[0][0] = 20, A*B[1][2] = 114\n```\n\nExpected output:\n```\n20\n114\n```",
+   "starterCode": "#include <iostream>\nusing namespace std;\n\nclass Matrix4 {\npublic:\n\tMatrix4(double a, double b, double c, double d, double e, double f, double g, double h, double i, double j, double k, double l, double m, double n, double o, double p) {\n\t\tthis->data = [a,b,c,d, e,f,g,h, i,j,k,l, m,n,o,p];\n\t}\n\tdouble get(int row, int col) const {\n\t\treturn this->data[row * 4 + col];\n\t}\n};\n\n// Implement matElement(Matrix4 A, Matrix4 B, int row, int col)\n// Returns the [row][col] element of A * B\n// Hint: sum A.get(row, k) * B.get(k, col) for k = 0..3\n\nint main() {\n\tMatrix4 A(1,2,3,4, 5,6,7,8, 9,8,7,6, 5,4,3,2);\n\tMatrix4 B(-2,1,2,3, 3,2,1,-1, 4,3,6,5, 1,2,7,8);\n\tcout << matElement(A, B, 0, 0) << endl;\n\tcout << matElement(A, B, 1, 2) << endl;\n\treturn 0;\n}\n",
+   "solution": "#include <iostream>\nusing namespace std;\n\nclass Matrix4 {\npublic:\n\tMatrix4(double a, double b, double c, double d, double e, double f, double g, double h, double i, double j, double k, double l, double m, double n, double o, double p) {\n\t\tthis->data = [a,b,c,d, e,f,g,h, i,j,k,l, m,n,o,p];\n\t}\n\tdouble get(int row, int col) const {\n\t\treturn this->data[row * 4 + col];\n\t}\n};\n\ndouble matElement(Matrix4 A, Matrix4 B, int row, int col) {\n\tdouble sum = 0;\n\tfor (int k = 0; k < 4; k++) {\n\t\tsum += A.get(row, k) * B.get(k, col);\n\t}\n\treturn sum;\n}\n\nint main() {\n\tMatrix4 A(1,2,3,4, 5,6,7,8, 9,8,7,6, 5,4,3,2);\n\tMatrix4 B(-2,1,2,3, 3,2,1,-1, 4,3,6,5, 1,2,7,8);\n\tcout << matElement(A, B, 0, 0) << endl;\n\tcout << matElement(A, B, 1, 2) << endl;\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "computes matrix product elements",
+     "expected": "20\n114\n"
+    }
+   ]
+  },
+  {
+   "id": "transpose",
+   "title": "The Identity Matrix and Transpose",
+   "chapterId": "matrices",
+   "content": "## The Identity Matrix and Transpose\n\n### The Identity Matrix\n\nThe identity matrix is the matrix equivalent of the number 1 — multiplying any matrix or tuple by it returns the original:\n\n```\nI = [1 0 0 0]\n    [0 1 0 0]\n    [0 0 1 0]\n    [0 0 0 1]\n```\n\nA useful factory function:\n```cpp\nMatrix4 identity() {\n    return Matrix4(1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1);\n}\n```\n\n### Transposing a Matrix\n\nTransposing a matrix flips it along its diagonal — rows become columns:\n\n```\nM^T[i][j] = M[j][i]\n```\n\n```cpp\nMatrix4 transpose(Matrix4 M) {\n    return Matrix4(\n        M.get(0,0), M.get(1,0), M.get(2,0), M.get(3,0),\n        M.get(0,1), M.get(1,1), M.get(2,1), M.get(3,1),\n        M.get(0,2), M.get(1,2), M.get(2,2), M.get(3,2),\n        M.get(0,3), M.get(1,3), M.get(2,3), M.get(3,3)\n    );\n}\n```\n\nNote: `transpose(identity()) = identity()`.\n\nTransposing is used internally when computing surface normals for transformed shapes.\n\n### Your Task\n\nImplement `transpose(Matrix4 M)`.\n\nGiven `M = [1,2,3,4; 5,6,7,8; 9,8,7,6; 5,4,3,2]`:\n- `M^T[0][1]` should equal `M[1][0] = 5`\n- `M^T[1][0]` should equal `M[0][1] = 2`\n\nExpected output:\n```\n5\n2\n```",
+   "starterCode": "#include <iostream>\nusing namespace std;\n\nclass Matrix4 {\npublic:\n\tMatrix4(double a, double b, double c, double d, double e, double f, double g, double h, double i, double j, double k, double l, double m, double n, double o, double p) {\n\t\tthis->data = [a,b,c,d, e,f,g,h, i,j,k,l, m,n,o,p];\n\t}\n\tdouble get(int row, int col) const {\n\t\treturn this->data[row * 4 + col];\n\t}\n};\n\n// Implement transpose(Matrix4 M)\n// M^T[i][j] = M[j][i]\n\nint main() {\n\tMatrix4 M(1,2,3,4, 5,6,7,8, 9,8,7,6, 5,4,3,2);\n\tMatrix4 T = transpose(M);\n\tcout << T.get(0, 1) << endl;\n\tcout << T.get(1, 0) << endl;\n\treturn 0;\n}\n",
+   "solution": "#include <iostream>\nusing namespace std;\n\nclass Matrix4 {\npublic:\n\tMatrix4(double a, double b, double c, double d, double e, double f, double g, double h, double i, double j, double k, double l, double m, double n, double o, double p) {\n\t\tthis->data = [a,b,c,d, e,f,g,h, i,j,k,l, m,n,o,p];\n\t}\n\tdouble get(int row, int col) const {\n\t\treturn this->data[row * 4 + col];\n\t}\n};\n\nMatrix4 transpose(Matrix4 M) {\n\treturn Matrix4(\n\t\tM.get(0,0), M.get(1,0), M.get(2,0), M.get(3,0),\n\t\tM.get(0,1), M.get(1,1), M.get(2,1), M.get(3,1),\n\t\tM.get(0,2), M.get(1,2), M.get(2,2), M.get(3,2),\n\t\tM.get(0,3), M.get(1,3), M.get(2,3), M.get(3,3)\n\t);\n}\n\nint main() {\n\tMatrix4 M(1,2,3,4, 5,6,7,8, 9,8,7,6, 5,4,3,2);\n\tMatrix4 T = transpose(M);\n\tcout << T.get(0, 1) << endl;\n\tcout << T.get(1, 0) << endl;\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "transposes a matrix",
+     "expected": "5\n2\n"
+    }
+   ]
+  },
+  {
+   "id": "translation",
+   "title": "Translation",
+   "chapterId": "transforms",
+   "content": "## Translation\n\nA **translation** moves a point in space. In matrix form, a translation by (x, y, z) is:\n\n```\n[1 0 0 x]\n[0 1 0 y]\n[0 0 1 z]\n[0 0 0 1]\n```\n\n```cpp\nMatrix4 translation(double x, double y, double z) {\n    return Matrix4(1,0,0,x, 0,1,0,y, 0,0,1,z, 0,0,0,1);\n}\n```\n\n### Applying to Tuples\n\nMultiply the matrix by the tuple:\n\n```cpp\nTuple applyMatrix(Matrix4 M, Tuple t) {\n    return Tuple(\n        M.get(0,0)*t.x + M.get(0,1)*t.y + M.get(0,2)*t.z + M.get(0,3)*t.w,\n        M.get(1,0)*t.x + M.get(1,1)*t.y + M.get(1,2)*t.z + M.get(1,3)*t.w,\n        M.get(2,0)*t.x + M.get(2,1)*t.y + M.get(2,2)*t.z + M.get(2,3)*t.w,\n        M.get(3,0)*t.x + M.get(3,1)*t.y + M.get(3,2)*t.z + M.get(3,3)*t.w\n    );\n}\n```\n\n### Key Property: Vectors Are Unaffected\n\nSince vectors have `w = 0`, the translation terms (`x*w, y*w, z*w`) vanish. Translation only moves points, never directions.\n\n```\ntranslation(5,-3,2) * point(-3,4,5) = point(2, 1, 7)   ✓\ntranslation(5,-3,2) * vector(-3,4,5) = vector(-3, 4, 5) (unchanged!)\n```\n\n### Your Task\n\nImplement `translation(double x, double y, double z)` and `applyMatrix(Matrix4 M, Tuple t)`.\n\nExpected output:\n```\n2 1 7 1\n-3 4 5 0\n```",
+   "starterCode": "#include <iostream>\nusing namespace std;\n\nclass Matrix4 {\npublic:\n\tMatrix4(double a, double b, double c, double d, double e, double f, double g, double h, double i, double j, double k, double l, double m, double n, double o, double p) {\n\t\tthis->data = [a,b,c,d, e,f,g,h, i,j,k,l, m,n,o,p];\n\t}\n\tdouble get(int row, int col) const {\n\t\treturn this->data[row * 4 + col];\n\t}\n};\n\nclass Tuple {\npublic:\n\tdouble x, y, z, w;\n\tTuple(double x, double y, double z, double w) : x(x), y(y), z(z), w(w) {}\n};\n\n// Implement translation(double x, double y, double z)\n// Returns a Matrix4 that translates by (x, y, z)\n\n// Implement applyMatrix(Matrix4 M, Tuple t)\n// Returns M * t as a new Tuple\n\nint main() {\n\tMatrix4 T = translation(5, -3, 2);\n\tTuple p(-3, 4, 5, 1);\n\tTuple v(-3, 4, 5, 0);\n\n\tTuple tp = applyMatrix(T, p);\n\tcout << tp.x << \" \" << tp.y << \" \" << tp.z << \" \" << tp.w << endl;\n\n\tTuple tv = applyMatrix(T, v);\n\tcout << tv.x << \" \" << tv.y << \" \" << tv.z << \" \" << tv.w << endl;\n\treturn 0;\n}\n",
+   "solution": "#include <iostream>\nusing namespace std;\n\nclass Matrix4 {\npublic:\n\tMatrix4(double a, double b, double c, double d, double e, double f, double g, double h, double i, double j, double k, double l, double m, double n, double o, double p) {\n\t\tthis->data = [a,b,c,d, e,f,g,h, i,j,k,l, m,n,o,p];\n\t}\n\tdouble get(int row, int col) const {\n\t\treturn this->data[row * 4 + col];\n\t}\n};\n\nclass Tuple {\npublic:\n\tdouble x, y, z, w;\n\tTuple(double x, double y, double z, double w) : x(x), y(y), z(z), w(w) {}\n};\n\nMatrix4 translation(double x, double y, double z) {\n\treturn Matrix4(1,0,0,x, 0,1,0,y, 0,0,1,z, 0,0,0,1);\n}\n\nTuple applyMatrix(Matrix4 M, Tuple t) {\n\treturn Tuple(\n\t\tM.get(0,0)*t.x + M.get(0,1)*t.y + M.get(0,2)*t.z + M.get(0,3)*t.w,\n\t\tM.get(1,0)*t.x + M.get(1,1)*t.y + M.get(1,2)*t.z + M.get(1,3)*t.w,\n\t\tM.get(2,0)*t.x + M.get(2,1)*t.y + M.get(2,2)*t.z + M.get(2,3)*t.w,\n\t\tM.get(3,0)*t.x + M.get(3,1)*t.y + M.get(3,2)*t.z + M.get(3,3)*t.w\n\t);\n}\n\nint main() {\n\tMatrix4 T = translation(5, -3, 2);\n\tTuple p(-3, 4, 5, 1);\n\tTuple v(-3, 4, 5, 0);\n\n\tTuple tp = applyMatrix(T, p);\n\tcout << tp.x << \" \" << tp.y << \" \" << tp.z << \" \" << tp.w << endl;\n\n\tTuple tv = applyMatrix(T, v);\n\tcout << tv.x << \" \" << tv.y << \" \" << tv.z << \" \" << tv.w << endl;\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "translates a point but not a vector",
+     "expected": "2 1 7 1\n-3 4 5 0\n"
+    }
+   ]
+  },
+  {
+   "id": "scaling",
+   "title": "Scaling",
+   "chapterId": "transforms",
+   "content": "## Scaling\n\nA **scaling** transformation stretches or shrinks along each axis independently:\n\n```\n[x 0 0 0]\n[0 y 0 0]\n[0 0 z 0]\n[0 0 0 1]\n```\n\n```cpp\nMatrix4 scaling(double x, double y, double z) {\n    return Matrix4(x,0,0,0, 0,y,0,0, 0,0,z,0, 0,0,0,1);\n}\n```\n\n### Properties\n\n- **Uniform scaling**: use the same value for all three axes → sphere stays a sphere\n- **Non-uniform scaling**: different values → stretches a sphere into an ellipsoid\n- **Reflection**: use a negative scale factor to flip along an axis:\n  `scaling(-1, 1, 1)` reflects across the yz-plane\n\n### Scaling Vectors and Points\n\nUnlike translation, scaling affects **both** points and vectors:\n```\nscaling(2,3,4) * point(-4,6,8) = point(-8, 18, 32)\nscaling(2,3,4) * vector(-4,6,8) = vector(-8, 18, 32)\n```\n\n### Building Complex Objects\n\nCombine translation and scaling to position objects in your scene. A unit sphere at origin scaled by 2 gives a sphere of radius 2:\n```cpp\nMatrix4 transform = scaling(2, 2, 2);\n// Apply to each ray: transform the ray by the inverse transform instead\n```\n\n### Your Task\n\nImplement `scaling(double x, double y, double z)` using the Matrix4 and applyMatrix infrastructure from the previous lesson.\n\nExpected output:\n```\n-8 18 32 1\n```",
+   "starterCode": "#include <iostream>\nusing namespace std;\n\nclass Matrix4 {\npublic:\n\tMatrix4(double a, double b, double c, double d, double e, double f, double g, double h, double i, double j, double k, double l, double m, double n, double o, double p) {\n\t\tthis->data = [a,b,c,d, e,f,g,h, i,j,k,l, m,n,o,p];\n\t}\n\tdouble get(int row, int col) const {\n\t\treturn this->data[row * 4 + col];\n\t}\n};\n\nclass Tuple {\npublic:\n\tdouble x, y, z, w;\n\tTuple(double x, double y, double z, double w) : x(x), y(y), z(z), w(w) {}\n};\n\nTuple applyMatrix(Matrix4 M, Tuple t) {\n\treturn Tuple(\n\t\tM.get(0,0)*t.x + M.get(0,1)*t.y + M.get(0,2)*t.z + M.get(0,3)*t.w,\n\t\tM.get(1,0)*t.x + M.get(1,1)*t.y + M.get(1,2)*t.z + M.get(1,3)*t.w,\n\t\tM.get(2,0)*t.x + M.get(2,1)*t.y + M.get(2,2)*t.z + M.get(2,3)*t.w,\n\t\tM.get(3,0)*t.x + M.get(3,1)*t.y + M.get(3,2)*t.z + M.get(3,3)*t.w\n\t);\n}\n\n// Implement scaling(double x, double y, double z)\n\nint main() {\n\tMatrix4 S = scaling(2, 3, 4);\n\tTuple p(-4, 6, 8, 1);\n\tTuple result = applyMatrix(S, p);\n\tcout << result.x << \" \" << result.y << \" \" << result.z << \" \" << result.w << endl;\n\treturn 0;\n}\n",
+   "solution": "#include <iostream>\nusing namespace std;\n\nclass Matrix4 {\npublic:\n\tMatrix4(double a, double b, double c, double d, double e, double f, double g, double h, double i, double j, double k, double l, double m, double n, double o, double p) {\n\t\tthis->data = [a,b,c,d, e,f,g,h, i,j,k,l, m,n,o,p];\n\t}\n\tdouble get(int row, int col) const {\n\t\treturn this->data[row * 4 + col];\n\t}\n};\n\nclass Tuple {\npublic:\n\tdouble x, y, z, w;\n\tTuple(double x, double y, double z, double w) : x(x), y(y), z(z), w(w) {}\n};\n\nTuple applyMatrix(Matrix4 M, Tuple t) {\n\treturn Tuple(\n\t\tM.get(0,0)*t.x + M.get(0,1)*t.y + M.get(0,2)*t.z + M.get(0,3)*t.w,\n\t\tM.get(1,0)*t.x + M.get(1,1)*t.y + M.get(1,2)*t.z + M.get(1,3)*t.w,\n\t\tM.get(2,0)*t.x + M.get(2,1)*t.y + M.get(2,2)*t.z + M.get(2,3)*t.w,\n\t\tM.get(3,0)*t.x + M.get(3,1)*t.y + M.get(3,2)*t.z + M.get(3,3)*t.w\n\t);\n}\n\nMatrix4 scaling(double x, double y, double z) {\n\treturn Matrix4(x,0,0,0, 0,y,0,0, 0,0,z,0, 0,0,0,1);\n}\n\nint main() {\n\tMatrix4 S = scaling(2, 3, 4);\n\tTuple p(-4, 6, 8, 1);\n\tTuple result = applyMatrix(S, p);\n\tcout << result.x << \" \" << result.y << \" \" << result.z << \" \" << result.w << endl;\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "scales a point",
+     "expected": "-8 18 32 1\n"
+    }
+   ]
+  },
+  {
+   "id": "rotation",
+   "title": "Rotation",
+   "chapterId": "transforms",
+   "content": "## Rotation\n\nRotation matrices use sine and cosine to rotate points around the x, y, and z axes. C++ provides `cos` and `sin` from `<cmath>`, and the constant `M_PI` for π.\n\n### Rotation Around the Y Axis\n\n```\nrotation_y(θ) = [cos θ   0  sin θ  0]\n                [0       1  0      0]\n                [-sin θ  0  cos θ  0]\n                [0       0  0      1]\n```\n\n```cpp\nMatrix4 rotation_y(double radians) {\n    double c = cos(radians);\n    double s = sin(radians);\n    return Matrix4(c,0,s,0, 0,1,0,0, -s,0,c,0, 0,0,0,1);\n}\n```\n\nSimilarly for x and z axes:\n```cpp\nMatrix4 rotation_x(double radians) {\n    double c = cos(radians);\n    double s = sin(radians);\n    return Matrix4(1,0,0,0, 0,c,-s,0, 0,s,c,0, 0,0,0,1);\n}\n\nMatrix4 rotation_z(double radians) {\n    double c = cos(radians);\n    double s = sin(radians);\n    return Matrix4(c,-s,0,0, s,c,0,0, 0,0,1,0, 0,0,0,1);\n}\n```\n\n### Floating-Point Precision\n\nDue to floating-point arithmetic, `cos(π/2)` is not exactly 0. Use this helper to round small values:\n\n```cpp\ndouble round5(double x) {\n    return floor(x * 100000.0 + 0.5) / 100000.0;\n}\n```\n\n### Your Task\n\nImplement `rotation_y(double radians)`. Then rotate `point(0, 0, 1)` by π/2 radians (90°).\n\nExpected result: `point(1, 0, 0)`\n\nExpected output:\n```\n1 0 0\n```",
+   "starterCode": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\nclass Matrix4 {\npublic:\n\tMatrix4(double a, double b, double c, double d, double e, double f, double g, double h, double i, double j, double k, double l, double m, double n, double o, double p) {\n\t\tthis->data = [a,b,c,d, e,f,g,h, i,j,k,l, m,n,o,p];\n\t}\n\tdouble get(int row, int col) const {\n\t\treturn this->data[row * 4 + col];\n\t}\n};\n\nclass Tuple {\npublic:\n\tdouble x, y, z, w;\n\tTuple(double x, double y, double z, double w) : x(x), y(y), z(z), w(w) {}\n};\n\nTuple applyMatrix(Matrix4 M, Tuple t) {\n\treturn Tuple(\n\t\tM.get(0,0)*t.x + M.get(0,1)*t.y + M.get(0,2)*t.z + M.get(0,3)*t.w,\n\t\tM.get(1,0)*t.x + M.get(1,1)*t.y + M.get(1,2)*t.z + M.get(1,3)*t.w,\n\t\tM.get(2,0)*t.x + M.get(2,1)*t.y + M.get(2,2)*t.z + M.get(2,3)*t.w,\n\t\tM.get(3,0)*t.x + M.get(3,1)*t.y + M.get(3,2)*t.z + M.get(3,3)*t.w\n\t);\n}\n\ndouble round5(double x) {\n\treturn floor(x * 100000.0 + 0.5) / 100000.0;\n}\n\n// Implement rotation_y(double radians)\n// rotation_y matrix: [c,0,s,0, 0,1,0,0, -s,0,c,0, 0,0,0,1]\n// where c = cos(radians), s = sin(radians)\n\nint main() {\n\tTuple p(0, 0, 1, 1);\n\tMatrix4 R = rotation_y(M_PI / 2.0);\n\tTuple result = applyMatrix(R, p);\n\tcout << round5(result.x) << \" \" << round5(result.y) << \" \" << round5(result.z) << endl;\n\treturn 0;\n}\n",
+   "solution": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\nclass Matrix4 {\npublic:\n\tMatrix4(double a, double b, double c, double d, double e, double f, double g, double h, double i, double j, double k, double l, double m, double n, double o, double p) {\n\t\tthis->data = [a,b,c,d, e,f,g,h, i,j,k,l, m,n,o,p];\n\t}\n\tdouble get(int row, int col) const {\n\t\treturn this->data[row * 4 + col];\n\t}\n};\n\nclass Tuple {\npublic:\n\tdouble x, y, z, w;\n\tTuple(double x, double y, double z, double w) : x(x), y(y), z(z), w(w) {}\n};\n\nTuple applyMatrix(Matrix4 M, Tuple t) {\n\treturn Tuple(\n\t\tM.get(0,0)*t.x + M.get(0,1)*t.y + M.get(0,2)*t.z + M.get(0,3)*t.w,\n\t\tM.get(1,0)*t.x + M.get(1,1)*t.y + M.get(1,2)*t.z + M.get(1,3)*t.w,\n\t\tM.get(2,0)*t.x + M.get(2,1)*t.y + M.get(2,2)*t.z + M.get(2,3)*t.w,\n\t\tM.get(3,0)*t.x + M.get(3,1)*t.y + M.get(3,2)*t.z + M.get(3,3)*t.w\n\t);\n}\n\ndouble round5(double x) {\n\treturn floor(x * 100000.0 + 0.5) / 100000.0;\n}\n\nMatrix4 rotation_y(double radians) {\n\tdouble c = cos(radians);\n\tdouble s = sin(radians);\n\treturn Matrix4(c,0,s,0, 0,1,0,0, -s,0,c,0, 0,0,0,1);\n}\n\nint main() {\n\tTuple p(0, 0, 1, 1);\n\tMatrix4 R = rotation_y(M_PI / 2.0);\n\tTuple result = applyMatrix(R, p);\n\tcout << round5(result.x) << \" \" << round5(result.y) << \" \" << round5(result.z) << endl;\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "rotates a point 90 degrees around y-axis",
+     "expected": "1 0 0\n"
+    }
+   ]
+  },
+  {
+   "id": "rays",
+   "title": "Rays and Positions",
+   "chapterId": "rays",
+   "content": "## Rays and Positions\n\nA **ray** is a line with an origin and a direction:\n\n```\nray = origin + direction * t\n```\n\nThe parameter `t` moves you along the ray: `t = 0` is the origin, `t = 1` is one step in the direction, negative `t` is behind the origin.\n\n### The Ray Class\n\n```cpp\nclass Ray {\npublic:\n    double ox, oy, oz;  // origin\n    double dx, dy, dz;  // direction\n    Ray(double ox, double oy, double oz,\n        double dx, double dy, double dz)\n        : ox(ox), oy(oy), oz(oz), dx(dx), dy(dy), dz(dz) {}\n};\n```\n\n### Computing Position\n\n```cpp\n// Position along ray at parameter t\ndouble posX(Ray r, double t) { return r.ox + r.dx * t; }\ndouble posY(Ray r, double t) { return r.oy + r.dy * t; }\ndouble posZ(Ray r, double t) { return r.oz + r.dz * t; }\n```\n\nOr add position methods directly to the class:\n```cpp\ndouble posX(double t) const { return this->ox + this->dx * t; }\n```\n\n### Example\n\n```\nray(origin=point(2,3,4), direction=vector(1,0,0)):\n  position(0)   = point(2, 3, 4)   (origin)\n  position(1)   = point(3, 3, 4)   (one step right)\n  position(-1)  = point(1, 3, 4)   (one step left)\n  position(2.5) = point(4.5, 3, 4)\n```\n\n### Your Task\n\nAdd `posX`, `posY`, `posZ` methods to the Ray class.\n\nExpected output:\n```\n4.5 3 4\n```",
+   "starterCode": "#include <iostream>\nusing namespace std;\n\n// Add posX(double t), posY(double t), posZ(double t) methods\n// that compute the position along the ray at parameter t\n\nclass Ray {\npublic:\n\tdouble ox, oy, oz;\n\tdouble dx, dy, dz;\n\tRay(double ox, double oy, double oz, double dx, double dy, double dz) : ox(ox), oy(oy), oz(oz), dx(dx), dy(dy), dz(dz) {}\n};\n\nint main() {\n\tRay r(2, 3, 4, 1, 0, 0);\n\tcout << r.posX(2.5) << \" \" << r.posY(2.5) << \" \" << r.posZ(2.5) << endl;\n\treturn 0;\n}\n",
+   "solution": "#include <iostream>\nusing namespace std;\n\nclass Ray {\npublic:\n\tdouble ox, oy, oz;\n\tdouble dx, dy, dz;\n\tRay(double ox, double oy, double oz, double dx, double dy, double dz) : ox(ox), oy(oy), oz(oz), dx(dx), dy(dy), dz(dz) {}\n\tdouble posX(double t) const { return this->ox + this->dx * t; }\n\tdouble posY(double t) const { return this->oy + this->dy * t; }\n\tdouble posZ(double t) const { return this->oz + this->dz * t; }\n};\n\nint main() {\n\tRay r(2, 3, 4, 1, 0, 0);\n\tcout << r.posX(2.5) << \" \" << r.posY(2.5) << \" \" << r.posZ(2.5) << endl;\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "computes position along a ray",
+     "expected": "4.5 3 4\n"
+    }
+   ]
+  },
+  {
+   "id": "sphere-intersect",
+   "title": "Ray-Sphere Intersection",
+   "chapterId": "rays",
+   "content": "## Ray-Sphere Intersection\n\nThe heart of any ray tracer: does a ray hit an object? For a unit sphere centered at the origin, the math is elegant.\n\n### The Discriminant\n\nSubstituting the ray equation into the sphere equation `x² + y² + z² = 1` gives a quadratic in `t`:\n\n```\na*t² + b*t + c = 0\n```\n\nWhere:\n```\na = dot(direction, direction)\nb = 2 * dot(direction, sphere_to_ray)\nc = dot(sphere_to_ray, sphere_to_ray) - 1\nsphere_to_ray = ray.origin - point(0,0,0)\n```\n\nThe **discriminant** `b² - 4ac` tells you everything:\n- `< 0`: ray misses the sphere (no real solutions)\n- `= 0`: ray is tangent (one intersection)\n- `> 0`: ray passes through (two intersections)\n\n```cpp\nint intersectCount(double rox, double roy, double roz,\n                   double rdx, double rdy, double rdz) {\n    double a = rdx*rdx + rdy*rdy + rdz*rdz;\n    double b = 2*(rdx*rox + rdy*roy + rdz*roz);\n    double c = rox*rox + roy*roy + roz*roz - 1;\n    double disc = b*b - 4*a*c;\n    if (disc < 0) return 0;\n    return 2;\n}\n```\n\n### The Intersection Points\n\nIf `disc >= 0`:\n```\nt1 = (-b - sqrt(disc)) / (2*a)\nt2 = (-b + sqrt(disc)) / (2*a)\n```\n\nThe **hit** is the smallest non-negative t — the closest visible intersection.\n\n### Your Task\n\nImplement `intersectCount` that returns the number of intersections (0 or 2).\n\nExpected output:\n```\n2\n0\n```",
+   "starterCode": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\n// Implement intersectCount(rox, roy, roz, rdx, rdy, rdz)\n// Returns 2 if the ray hits the unit sphere, 0 if it misses\n// Compute: a = rdx^2 + rdy^2 + rdz^2\n//          b = 2*(rdx*rox + rdy*roy + rdz*roz)\n//          c = rox^2 + roy^2 + roz^2 - 1\n//          discriminant = b*b - 4*a*c\n// Return 0 if discriminant < 0, else 2\n\nint main() {\n\t// Ray through center: hits at t=4 and t=6\n\tcout << intersectCount(0, 0, -5, 0, 0, 1) << endl;\n\t// Ray misses: origin y=2 is outside sphere\n\tcout << intersectCount(0, 2, -5, 0, 0, 1) << endl;\n\treturn 0;\n}\n",
+   "solution": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\nint intersectCount(double rox, double roy, double roz,\n                   double rdx, double rdy, double rdz) {\n\tdouble a = rdx*rdx + rdy*rdy + rdz*rdz;\n\tdouble b = 2*(rdx*rox + rdy*roy + rdz*roz);\n\tdouble c = rox*rox + roy*roy + roz*roz - 1;\n\tdouble disc = b*b - 4*a*c;\n\tif (disc < 0) return 0;\n\treturn 2;\n}\n\nint main() {\n\tcout << intersectCount(0, 0, -5, 0, 0, 1) << endl;\n\tcout << intersectCount(0, 2, -5, 0, 0, 1) << endl;\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "counts ray-sphere intersections",
+     "expected": "2\n0\n"
+    }
+   ]
+  },
+  {
+   "id": "phong",
+   "title": "Phong Lighting",
+   "chapterId": "lighting",
+   "content": "## Phong Lighting\n\nThe **Phong reflection model** breaks lighting into three components:\n\n1. **Ambient** — constant background illumination (prevents pure black shadows)\n2. **Diffuse** — scattered light based on surface orientation toward light\n3. **Specular** — mirror-like highlight based on the reflection direction\n\n### The Formula\n\n```\ncolor = ambient + diffuse + specular\n```\n\nGiven:\n- **eyev**: unit vector from surface toward camera\n- **normalv**: unit normal vector of the surface\n- **lightv**: unit vector from surface toward light\n\n```\nambient = material.ambient\n\nlightDotNormal = dot(lightv, normalv)\nif (lightDotNormal < 0):\n    diffuse = 0  // light is behind the surface\nelse:\n    diffuse = material.diffuse * lightDotNormal\n\nreflectv = reflect(-lightv, normalv)  // mirror direction\nreflectDotEye = dot(reflectv, eyev)\nif (reflectDotEye <= 0):\n    specular = 0\nelse:\n    factor = pow(reflectDotEye, material.shininess)\n    specular = material.specular * factor\n```\n\n### Reflect Formula\n\n```\nreflect(in, normal) = in - normal * 2 * dot(in, normal)\n```\n\n### Test Cases from the Book\n\nUsing: color=(1,1,1), ambient=0.1, diffuse=0.9, specular=0.9, shininess=200\n\n| Scene | Result |\n|-------|--------|\n| Eye directly facing light, light directly above | **1.9** |\n| Light behind surface | **0.1** |\n\n### Your Task\n\nImplement `phong(eyex, eyey, eyez, nx, ny, nz, lx, ly, lz)` that returns the combined lighting intensity.\n\nExpected output:\n```\n1.9\n0.1\n```",
+   "starterCode": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\ndouble dot3(double ax, double ay, double az,\n            double bx, double by, double bz) {\n\treturn ax*bx + ay*by + az*bz;\n}\n\n// Implement phong(eyex, eyey, eyez, nx, ny, nz, lx, ly, lz)\n// Returns ambient + diffuse + specular\n// Material: ambient=0.1, diffuse=0.9, specular=0.9, shininess=200\n// Steps:\n//   1. Normalize light vector: lvx, lvy, lvz\n//   2. ldn = dot(lightv, normalv)\n//   3. if ldn < 0, return 0.1 (ambient only)\n//   4. diffuse = 0.9 * ldn\n//   5. inx, iny, inz = -lvx, -lvy, -lvz\n//   6. idn = dot(inv, normalv)\n//   7. reflx = inx - nx*2*idn, etc.\n//   8. rde = dot(reflv, eyev)\n//   9. if rde > 0: specular = 0.9 * pow(rde, 200)\n//  10. return 0.1 + diffuse + specular\n\nint main() {\n\t// Eye facing light, light in front of surface\n\tdouble r1 = phong(0, 0, -1, 0, 0, -1, 0, 0, -10);\n\tcout << r1 << endl;\n\n\t// Light behind surface\n\tdouble r2 = phong(0, 0, -1, 0, 0, -1, 0, 0, 10);\n\tcout << r2 << endl;\n\treturn 0;\n}\n",
+   "solution": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\ndouble dot3(double ax, double ay, double az,\n            double bx, double by, double bz) {\n\treturn ax*bx + ay*by + az*bz;\n}\n\ndouble phong(double ex, double ey, double ez,\n             double nx, double ny, double nz,\n             double lx, double ly, double lz) {\n\tdouble ambient = 0.1;\n\n\tdouble lightLen = sqrt(lx*lx + ly*ly + lz*lz);\n\tdouble lvx = lx / lightLen;\n\tdouble lvy = ly / lightLen;\n\tdouble lvz = lz / lightLen;\n\n\tdouble ldn = dot3(lvx, lvy, lvz, nx, ny, nz);\n\tif (ldn < 0) return ambient;\n\n\tdouble diffuse = 0.9 * ldn;\n\n\tdouble inx = -lvx, iny = -lvy, inz = -lvz;\n\tdouble idn = dot3(inx, iny, inz, nx, ny, nz);\n\tdouble reflx = inx - nx * 2.0 * idn;\n\tdouble refly = iny - ny * 2.0 * idn;\n\tdouble reflz = inz - nz * 2.0 * idn;\n\n\tdouble rde = dot3(reflx, refly, reflz, ex, ey, ez);\n\tdouble specular = 0;\n\tif (rde > 0) {\n\t\tdouble factor = pow(rde, 200.0);\n\t\tspecular = 0.9 * factor;\n\t}\n\n\treturn ambient + diffuse + specular;\n}\n\nint main() {\n\tdouble r1 = phong(0, 0, -1, 0, 0, -1, 0, 0, -10);\n\tcout << r1 << endl;\n\n\tdouble r2 = phong(0, 0, -1, 0, 0, -1, 0, 0, 10);\n\tcout << r2 << endl;\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "computes Phong lighting",
+     "expected": "1.9\n0.1\n"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,466 @@
+{
+ "id": "neural-networks",
+ "title": "Neural Networks from Scratch",
+ "description": "Learn why Neural Networks from Scratch is worth learning and what this interactive course covers.",
+ "icon": "",
+ "language": "python",
+ "runtimeLabel": "Python runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "foundations",
+   "title": "Foundations"
+  },
+  {
+   "id": "gradients",
+   "title": "Gradients"
+  },
+  {
+   "id": "backpropagation",
+   "title": "Backpropagation"
+  },
+  {
+   "id": "training",
+   "title": "Training"
+  },
+  {
+   "id": "advanced",
+   "title": "Advanced Techniques"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Neural Networks from Scratch?\n\nThe Machine Learning course taught you perceptrons and forward passes. MicroGPT jumps straight to transformers. This course bridges the gap — implementing **backpropagation** and multi-layer networks from the ground up, giving you the foundation every modern deep learning system rests on.\n\nUnderstanding backprop at the equation level transforms neural networks from black boxes into transparent computations. When you can derive $\\frac{\\partial \\mathcal{L}}{\\partial w}$ by hand and implement it in Python, every deep learning paper becomes readable.\n\n## How This Course Works\n\nEach lesson introduces one concept with its mathematical derivation, then asks you to implement it in pure Python — no NumPy, no PyTorch. Tests verify your implementation against exact expected outputs.\n\n## What You Will Build\n\n1. **Foundations** — Neurons, activation functions (sigmoid, ReLU, tanh), and loss functions (MSE, binary cross-entropy)\n2. **Gradients** — Numerical gradient estimation, activation derivatives, and single-layer backpropagation\n3. **Backpropagation** — Multi-layer backprop, dense layers, and network forward passes\n4. **Training** — Gradient descent updates, the training loop, Xavier initialization, and L2 regularization\n5. **Advanced Techniques** — The Adam optimizer and a two-layer network that solves XOR\n\nBy the end, you will have implemented every component needed to train a real neural network.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## What's Next\n\nYou have implemented backpropagation, multi-layer networks, weight initialization, regularization, and Adam from scratch. Here are the natural next steps:\n\n- **MicroGPT** — Build a transformer language model using an autograd engine. The Value class and backprop you just mastered are exactly what drives it\n- **Convolutional Networks** — 2D convolution, pooling layers, and feature maps for image classification\n- **Recurrent Networks** — LSTMs and GRUs for sequences, using the same backprop-through-time principle\n- **PyTorch** — Now that you understand what autograd does internally, using PyTorch will feel natural rather than magical\n\n## Further Reading\n\n- **Deep Learning** by Goodfellow, Bengio & Courville — The comprehensive textbook, freely available online\n- **Neural Networks and Deep Learning** by Michael Nielsen — Excellent visual explanations of backprop\n- [Andrej Karpathy's backprop video](https://www.youtube.com/watch?v=VMj-3S1tku0) — Builds micrograd live, the same approach as this course\n- **The Elements of Statistical Learning** — Chapter 11 covers neural networks in the statistical framework\n"
+ },
+ "lessons": [
+  {
+   "id": "neuron",
+   "title": "The Neuron",
+   "chapterId": "foundations",
+   "content": "## From Perceptron to Neuron\n\nThe perceptron you built in Machine Learning was a binary threshold unit. Real neural networks use a smoother model: the **artificial neuron**.\n\nA neuron computes a **weighted sum** of its inputs plus a **bias**, then passes the result through an activation function:\n\n$$z = \\sum_{i=1}^{n} w_i x_i + b = \\mathbf{w} \\cdot \\mathbf{x} + b$$\n\n$$a = f(z)$$\n\n- $\\mathbf{x}$ — input vector (features)\n- $\\mathbf{w}$ — weight vector (learned parameters)\n- $b$ — bias (a learnable scalar offset)\n- $f$ — activation function (next lesson)\n- $z$ — pre-activation (the weighted sum)\n- $a$ — activation (the neuron's output)\n\nThe **bias** lets the neuron fire even when all inputs are zero, shifting the activation function left or right.\n\n### Why Weighted Sums?\n\nEach weight $w_i$ controls how strongly input $x_i$ influences the output. A large positive weight means \"this input strongly activates me\". A large negative weight means \"this input suppresses me\". The bias is a free parameter that controls the threshold.\n\n### Your Task\n\nImplement `neuron(inputs, weights, bias)` that returns the pre-activation value $z = \\mathbf{w} \\cdot \\mathbf{x} + b$.\n\n(We will apply the activation function in the next lesson.)",
+   "starterCode": "def neuron(inputs, weights, bias):\n    # Compute the weighted sum: sum(w_i * x_i) + bias\n    return 0.0\n\nprint(neuron([1.0, 2.0], [0.5, -1.0], 0.1))   # -1.4\nprint(neuron([0.0, 0.0], [1.0, 1.0], 1.0))     # 1.0\nprint(neuron([1.0, 1.0, 1.0], [1.0, 1.0, 1.0], 0.0))  # 3.0\n",
+   "solution": "def neuron(inputs, weights, bias):\n    return sum(w * x for w, x in zip(weights, inputs)) + bias\n\nprint(neuron([1.0, 2.0], [0.5, -1.0], 0.1))\nprint(neuron([0.0, 0.0], [1.0, 1.0], 1.0))\nprint(neuron([1.0, 1.0, 1.0], [1.0, 1.0, 1.0], 0.0))\n",
+   "tests": [
+    {
+     "name": "basic weighted sum with bias",
+     "expected": "-1.4\n1.0\n3.0\n"
+    },
+    {
+     "name": "single input neuron",
+     "code": "{{FUNC}}\nprint(neuron([3.0], [2.0], -1.0))",
+     "expected": "5.0\n"
+    },
+    {
+     "name": "zero weights produce bias only",
+     "code": "{{FUNC}}\nprint(neuron([5.0, 10.0], [0.0, 0.0], 7.0))",
+     "expected": "7.0\n"
+    },
+    {
+     "name": "negative weights cancel positive inputs",
+     "code": "{{FUNC}}\nprint(neuron([1.0, 1.0], [-1.0, -1.0], 2.0))",
+     "expected": "0.0\n"
+    }
+   ]
+  },
+  {
+   "id": "activations",
+   "title": "Activation Functions",
+   "chapterId": "foundations",
+   "content": "## Why Activation Functions?\n\nWithout an activation function, stacking multiple layers collapses to a single linear transformation:\n\n$$W_2(W_1 x + b_1) + b_2 = (W_2 W_1)x + (W_2 b_1 + b_2)$$\n\nThis is just another linear function. A deep network of linear layers is no more powerful than a single layer. **Non-linearity** is what lets neural networks approximate any function.\n\n### The Three Classics\n\n**Sigmoid** — maps any input to $(0, 1)$, useful for probabilities:\n\n$$\\sigma(x) = \\frac{1}{1 + e^{-x}}$$\n\n> **Notation note:** Here $\\sigma$ denotes the sigmoid activation function. In statistics and finance, $\\sigma$ instead represents standard deviation or volatility.\n\n**ReLU** (Rectified Linear Unit) — the most widely used, fast and sparse:\n\n$$\\text{ReLU}(x) = \\max(0, x)$$\n\n**Tanh** — maps to $(-1, 1)$, zero-centered (often better than sigmoid for hidden layers):\n\n$$\\tanh(x) = \\frac{e^x - e^{-x}}{e^x + e^{-x}}$$\n\n### Modern Activations\n\n**GELU** (Gaussian Error Linear Unit) — used in GPT, BERT, and most modern transformers:\n\n$$\\text{GELU}(x) = x \\cdot \\Phi(x) \\approx 0.5 x \\left(1 + \\tanh\\left(\\sqrt{\\frac{2}{\\pi}}(x + 0.044715 x^3)\\right)\\right)$$\n\nUnlike ReLU's hard cutoff at 0, GELU provides a smooth, probabilistic gate — small negative inputs are attenuated rather than zeroed.\n\n**SiLU** (Sigmoid Linear Unit, a.k.a. **Swish**) — used in EfficientNet, LLaMA, and many vision models:\n\n$$\\text{SiLU}(x) = x \\cdot \\sigma(x) = \\frac{x}{1 + e^{-x}}$$\n\nSiLU is smooth and non-monotonic: it dips slightly below zero near $x \\approx -1.28$, which can help optimization.\n\n### Choosing an Activation\n\n- **Hidden layers**: ReLU (and variants) dominates modern networks — fast, avoids vanishing gradients\n- **Transformer hidden layers**: GELU is the standard choice (GPT, BERT)\n- **Output layer for binary classification**: Sigmoid (output is a probability)\n- **Output layer for regression**: No activation (linear output)\n- **Output layer for multi-class**: Softmax (next courses)\n\n### Your Task\n\nImplement `sigmoid(x)`, `relu(x)`, `tanh_act(x)`, `gelu(x)`, and `silu(x)`.",
+   "starterCode": "import math\n\ndef sigmoid(x):\n    # 1 / (1 + e^(-x))\n    return 0.0\n\ndef relu(x):\n    # max(0, x)\n    return 0.0\n\ndef tanh_act(x):\n    # math.tanh(x)\n    return 0.0\n\ndef gelu(x):\n    # 0.5 * x * (1 + tanh(sqrt(2/pi) * (x + 0.044715 * x^3)))\n    return 0.0\n\ndef silu(x):\n    # x * sigmoid(x)\n    return 0.0\n\nprint(round(sigmoid(0), 4))     # 0.5\nprint(round(sigmoid(2), 4))     # 0.8808\nprint(round(relu(-3.0), 4))     # 0.0\nprint(round(relu(3.0), 4))      # 3.0\nprint(round(tanh_act(1.0), 4))  # 0.7616\nprint(round(gelu(1.0), 4))      # 0.8412\nprint(round(silu(1.0), 4))      # 0.7311\n",
+   "solution": "import math\n\ndef sigmoid(x):\n    return 1 / (1 + math.exp(-x))\n\ndef relu(x):\n    return max(0.0, x)\n\ndef tanh_act(x):\n    return math.tanh(x)\n\ndef gelu(x):\n    return 0.5 * x * (1 + math.tanh(math.sqrt(2 / math.pi) * (x + 0.044715 * x ** 3)))\n\ndef silu(x):\n    return x * sigmoid(x)\n\nprint(round(sigmoid(0), 4))\nprint(round(sigmoid(2), 4))\nprint(round(relu(-3.0), 4))\nprint(round(relu(3.0), 4))\nprint(round(tanh_act(1.0), 4))\nprint(round(gelu(1.0), 4))\nprint(round(silu(1.0), 4))\n",
+   "tests": [
+    {
+     "name": "sigmoid, relu, tanh, gelu, silu at standard inputs",
+     "expected": "0.5\n0.8808\n0.0\n3.0\n0.7616\n0.8412\n0.7311\n"
+    },
+    {
+     "name": "sigmoid is symmetric around 0",
+     "code": "{{FUNC}}\nprint(round(sigmoid(0), 4))\nprint(round(sigmoid(-2), 4))\nprint(round(1 - sigmoid(2), 4))",
+     "expected": "0.5\n0.1192\n0.1192\n"
+    },
+    {
+     "name": "relu zeros out negatives",
+     "code": "{{FUNC}}\nfor x in [-10.0, -0.001, 0.0, 0.001, 10.0]:\n    print(relu(x))",
+     "expected": "0.0\n0.0\n0.0\n0.001\n10.0\n"
+    },
+    {
+     "name": "gelu approaches relu for large positive, attenuates negatives",
+     "code": "{{FUNC}}\n# For large positive x, GELU ≈ x (like ReLU)\nprint(round(gelu(3.0), 2))\n# For large negative x, GELU ≈ 0 (like ReLU)\nprint(round(gelu(-3.0), 4))\n# At 0, GELU = 0\nprint(round(gelu(0.0), 4))",
+     "expected": "3.0\n-0.0036\n0.0\n"
+    },
+    {
+     "name": "silu is smooth and non-monotonic",
+     "code": "{{FUNC}}\n# silu(0) = 0 * sigmoid(0) = 0\nprint(round(silu(0.0), 4))\n# silu is negative for some negative inputs\nprint(silu(-2.0) < 0)\n# For large x, silu ≈ x\nprint(round(silu(5.0), 2))",
+     "expected": "0.0\nTrue\n4.97\n"
+    }
+   ]
+  },
+  {
+   "id": "loss-functions",
+   "title": "Loss Functions",
+   "chapterId": "foundations",
+   "content": "## Measuring Error\n\nA **loss function** (also called a cost function or objective) measures how wrong our network's predictions are. Training reduces this number. The choice of loss function depends on the task.\n\n### Mean Squared Error (Regression)\n\nFor regression, we want predictions close to continuous target values:\n\n$$\\mathcal{L}_{\\text{MSE}} = \\frac{1}{n} \\sum_{i=1}^{n} (\\hat{y}_i - y_i)^2$$\n\nMSE penalizes large errors quadratically — a prediction off by 2 incurs 4× the loss of one off by 1.\n\n### Binary Cross-Entropy (Classification)\n\nFor binary classification where $\\hat{y}_i \\in (0,1)$ is a probability:\n\n$$\\mathcal{L}_{\\text{BCE}} = -\\frac{1}{n} \\sum_{i=1}^{n} \\left[ y_i \\log \\hat{y}_i + (1 - y_i) \\log(1 - \\hat{y}_i) \\right]$$\n\nThis is derived from maximum likelihood. When $y_i = 1$, only $\\log \\hat{y}_i$ matters — we want $\\hat{y}_i \\to 1$. When $y_i = 0$, only $\\log(1 - \\hat{y}_i)$ matters — we want $\\hat{y}_i \\to 0$.\n\nThe $\\varepsilon = 10^{-15}$ clip prevents $\\log(0) = -\\infty$.\n\n### Your Task\n\nImplement:\n- `mse(predictions, targets)` — mean squared error\n- `binary_cross_entropy(predictions, targets)` — binary cross-entropy with $\\varepsilon = 10^{-15}$",
+   "starterCode": "import math\n\ndef mse(predictions, targets):\n    # Mean of squared differences\n    return 0.0\n\ndef binary_cross_entropy(predictions, targets):\n    eps = 1e-15\n    # -mean(y*log(p+eps) + (1-y)*log(1-p+eps))\n    return 0.0\n\nprint(round(mse([1.0, 2.0, 3.0], [1.0, 2.0, 3.0]), 4))   # 0.0\nprint(round(mse([0.0, 0.0], [1.0, 1.0]), 4))               # 1.0\nprint(round(binary_cross_entropy([0.9, 0.1], [1, 0]), 4))  # 0.1054\n",
+   "solution": "import math\n\ndef mse(predictions, targets):\n    n = len(predictions)\n    return sum((p - t) ** 2 for p, t in zip(predictions, targets)) / n\n\ndef binary_cross_entropy(predictions, targets):\n    eps = 1e-15\n    total = 0.0\n    for p, t in zip(predictions, targets):\n        total += -(t * math.log(p + eps) + (1 - t) * math.log(1 - p + eps))\n    return total / len(predictions)\n\nprint(round(mse([1.0, 2.0, 3.0], [1.0, 2.0, 3.0]), 4))\nprint(round(mse([0.0, 0.0], [1.0, 1.0]), 4))\nprint(round(binary_cross_entropy([0.9, 0.1], [1, 0]), 4))\n",
+   "tests": [
+    {
+     "name": "mse perfect prediction, and binary cross-entropy",
+     "expected": "0.0\n1.0\n0.1054\n"
+    },
+    {
+     "name": "mse with partial error",
+     "code": "{{FUNC}}\nprint(round(mse([0.5, 0.5], [0.0, 1.0]), 4))",
+     "expected": "0.25\n"
+    },
+    {
+     "name": "binary_cross_entropy perfect prediction is near zero",
+     "code": "{{FUNC}}\nloss = binary_cross_entropy([0.9999, 0.0001], [1, 0])\nprint(loss < 0.001)",
+     "expected": "True\n"
+    },
+    {
+     "name": "binary_cross_entropy wrong prediction is high",
+     "code": "{{FUNC}}\nloss = binary_cross_entropy([0.01, 0.99], [1, 0])\nprint(loss > 4.0)",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "numerical-gradient",
+   "title": "Numerical Gradients",
+   "chapterId": "gradients",
+   "content": "## What Is a Gradient?\n\nThe **gradient** of a function $f$ at point $x$ tells us: *if I increase $x$ by a tiny amount, how much does $f(x)$ change?*\n\n$$\\frac{df}{dx} = \\lim_{h \\to 0} \\frac{f(x+h) - f(x)}{h}$$\n\nIn neural networks, we need gradients of the **loss** with respect to every **weight**. These gradients point in the direction of steepest ascent. We move in the *opposite* direction to minimize loss.\n\n### The Central Difference Approximation\n\nInstead of limits, we can estimate derivatives numerically using a small step $h$:\n\n$$\\frac{df}{dx} \\approx \\frac{f(x + h) - f(x - h)}{2h}$$\n\nThis **central difference** formula is more accurate than the one-sided version because its error is $O(h^2)$ rather than $O(h)$.\n\nUsing $h = 10^{-5}$ gives about 10 digits of precision for smooth functions.\n\n### Why Numerical Gradients Matter\n\nNumerical gradients are used to **verify** analytical backpropagation implementations. This is called a **gradient check**. Before trusting your backprop code, perturb each parameter and compare the numerical and analytical gradients — they should match to within $10^{-4}$.\n\n### Your Task\n\nImplement `numerical_gradient(f, x, h=1e-5)` using the central difference formula.",
+   "starterCode": "def numerical_gradient(f, x, h=1e-5):\n    # (f(x+h) - f(x-h)) / (2*h)\n    return 0.0\n\nprint(round(numerical_gradient(lambda x: x**2, 3.0), 4))   # 6.0\nprint(round(numerical_gradient(lambda x: x**3, 2.0), 4))   # 12.0\nprint(round(numerical_gradient(lambda x: x**2, 0.0), 4))   # 0.0\n",
+   "solution": "def numerical_gradient(f, x, h=1e-5):\n    return (f(x + h) - f(x - h)) / (2 * h)\n\nprint(round(numerical_gradient(lambda x: x**2, 3.0), 4))\nprint(round(numerical_gradient(lambda x: x**3, 2.0), 4))\nprint(round(numerical_gradient(lambda x: x**2, 0.0), 4))\n",
+   "tests": [
+    {
+     "name": "gradient of x^2 and x^3",
+     "expected": "6.0\n12.0\n0.0\n"
+    },
+    {
+     "name": "gradient of constant is zero",
+     "code": "{{FUNC}}\nprint(round(numerical_gradient(lambda x: 5.0, 3.0), 4))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "gradient of linear is slope",
+     "code": "{{FUNC}}\nprint(round(numerical_gradient(lambda x: 3*x + 7, 100.0), 4))",
+     "expected": "3.0\n"
+    }
+   ]
+  },
+  {
+   "id": "activation-derivatives",
+   "title": "Activation Derivatives",
+   "chapterId": "gradients",
+   "content": "## Differentiating Activations\n\nBackpropagation requires the derivative of each activation function. These derivatives appear in every gradient computation.\n\n### Sigmoid Derivative\n\nThe sigmoid has a beautiful self-referential derivative (recall that $\\sigma$ here is the sigmoid function, not the statistical standard deviation):\n\n$$\\frac{d\\sigma}{dx} = \\sigma(x)(1 - \\sigma(x))$$\n\n**Derivation**: Let $s = \\sigma(x) = (1 + e^{-x})^{-1}$.\n\n$$\\frac{ds}{dx} = \\frac{e^{-x}}{(1+e^{-x})^2} = \\frac{1}{1+e^{-x}} \\cdot \\frac{e^{-x}}{1+e^{-x}} = s(1-s)$$\n\nMaximum value is $\\frac{1}{4}$ at $x=0$. This \"saturation\" near 0 or 1 causes the **vanishing gradient** problem in deep networks.\n\n### ReLU Derivative\n\nReLU has a simple piecewise derivative:\n\n$$\\frac{d\\text{ReLU}}{dx} = \\begin{cases} 1 & x > 0 \\\\ 0 & x \\leq 0 \\end{cases}$$\n\nThis is just an indicator function. Units with $x \\leq 0$ contribute **zero gradient** — the \"dead ReLU\" problem. But for active units, the gradient flows through unchanged.\n\n### Your Task\n\nImplement:\n- `sigmoid_grad(x)` — derivative of sigmoid at $x$\n- `relu_grad(x)` — derivative of ReLU at $x$ (return `0.0` when $x \\leq 0$)",
+   "starterCode": "import math\n\ndef sigmoid(x):\n    return 1 / (1 + math.exp(-x))\n\ndef sigmoid_grad(x):\n    # sigmoid(x) * (1 - sigmoid(x))\n    return 0.0\n\ndef relu_grad(x):\n    # 1.0 if x > 0 else 0.0\n    return 0.0\n\nprint(round(sigmoid_grad(0), 4))     # 0.25\nprint(round(sigmoid_grad(1.0), 4))   # 0.1966\nprint(relu_grad(5.0))                # 1.0\nprint(relu_grad(-1.0))               # 0.0\n",
+   "solution": "import math\n\ndef sigmoid(x):\n    return 1 / (1 + math.exp(-x))\n\ndef sigmoid_grad(x):\n    s = sigmoid(x)\n    return s * (1 - s)\n\ndef relu_grad(x):\n    return 1.0 if x > 0 else 0.0\n\nprint(round(sigmoid_grad(0), 4))\nprint(round(sigmoid_grad(1.0), 4))\nprint(relu_grad(5.0))\nprint(relu_grad(-1.0))\n",
+   "tests": [
+    {
+     "name": "sigmoid_grad at 0 and 1, relu_grad positive and negative",
+     "expected": "0.25\n0.1966\n1.0\n0.0\n"
+    },
+    {
+     "name": "sigmoid_grad is symmetric",
+     "code": "{{FUNC}}\nprint(round(sigmoid_grad(-1.0), 4))",
+     "expected": "0.1966\n"
+    },
+    {
+     "name": "relu_grad exactly at zero returns 0",
+     "code": "{{FUNC}}\nprint(relu_grad(0.0))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "sigmoid_grad max is 0.25 at x=0",
+     "code": "{{FUNC}}\nvals = [sigmoid_grad(x) for x in [-5, -1, 0, 1, 5]]\nprint(max(vals) == sigmoid_grad(0))",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "layer-backward",
+   "title": "Layer Backpropagation",
+   "chapterId": "gradients",
+   "content": "## Gradients Through One Layer\n\nConsider a single neuron with sigmoid activation ($\\sigma$ = sigmoid function, not standard deviation) and MSE loss:\n\n$$z = \\mathbf{w} \\cdot \\mathbf{x} + b \\qquad a = \\sigma(z) \\qquad \\mathcal{L} = (a - y)^2$$\n\nTo update $\\mathbf{w}$ and $b$, we need $\\frac{\\partial \\mathcal{L}}{\\partial \\mathbf{w}}$ and $\\frac{\\partial \\mathcal{L}}{\\partial b}$.\n\n### Applying the Chain Rule\n\n$$\\frac{\\partial \\mathcal{L}}{\\partial w_i} = \\frac{\\partial \\mathcal{L}}{\\partial a} \\cdot \\frac{\\partial a}{\\partial z} \\cdot \\frac{\\partial z}{\\partial w_i}$$\n\nEach factor:\n\n$$\\frac{\\partial \\mathcal{L}}{\\partial a} = 2(a - y)$$\n\n$$\\frac{\\partial a}{\\partial z} = \\sigma'(z) = a(1-a)$$\n\n$$\\frac{\\partial z}{\\partial w_i} = x_i \\qquad \\frac{\\partial z}{\\partial b} = 1$$\n\nDefine the **error signal** $\\delta = \\frac{\\partial \\mathcal{L}}{\\partial a} \\cdot \\frac{\\partial a}{\\partial z} = 2(a-y) \\cdot a(1-a)$. Then:\n\n$$\\frac{\\partial \\mathcal{L}}{\\partial w_i} = \\delta \\cdot x_i \\qquad \\frac{\\partial \\mathcal{L}}{\\partial b} = \\delta$$\n\n### Your Task\n\nImplement `layer_backward(inputs, weights, bias, target)` that:\n1. Performs the forward pass to compute $a$\n2. Computes $\\delta = 2(a - y) \\cdot a(1-a)$\n3. Returns `(dw, db)` where `dw[i] = delta * inputs[i]`",
+   "starterCode": "import math\n\ndef sigmoid(x):\n    return 1 / (1 + math.exp(-x))\n\ndef layer_backward(inputs, weights, bias, target):\n    # Forward pass\n    z = sum(w * x for w, x in zip(weights, inputs)) + bias\n    a = sigmoid(z)\n    # Backward pass: dL/da = 2*(a-target), da/dz = a*(1-a)\n    # delta = dL/da * da/dz\n    # dw[i] = delta * inputs[i], db = delta\n    return [], 0.0\n\ndw, db = layer_backward([1.0], [0.0], 0.0, 1.0)\nprint(round(dw[0], 4))   # -0.25\nprint(round(db, 4))       # -0.25\n",
+   "solution": "import math\n\ndef sigmoid(x):\n    return 1 / (1 + math.exp(-x))\n\ndef layer_backward(inputs, weights, bias, target):\n    z = sum(w * x for w, x in zip(weights, inputs)) + bias\n    a = sigmoid(z)\n    dL_da = 2 * (a - target)\n    da_dz = a * (1 - a)\n    delta = dL_da * da_dz\n    dw = [delta * x for x in inputs]\n    db = delta\n    return dw, db\n\ndw, db = layer_backward([1.0], [0.0], 0.0, 1.0)\nprint(round(dw[0], 4))\nprint(round(db, 4))\n",
+   "tests": [
+    {
+     "name": "gradient at sigmoid midpoint (a=0.5, target=1)",
+     "expected": "-0.25\n-0.25\n"
+    },
+    {
+     "name": "zero input gives zero weight gradient",
+     "code": "{{FUNC}}\ndw, db = layer_backward([0.0], [1.0], 0.0, 0.0)\nprint(round(dw[0], 4))\nprint(round(db, 4))",
+     "expected": "0.0\n0.25\n"
+    },
+    {
+     "name": "gradient scales with input magnitude",
+     "code": "{{FUNC}}\ndw1, db1 = layer_backward([1.0, 2.0], [0.5, -0.5], 0.0, 0.0)\nprint([round(v, 4) for v in dw1])\nprint(round(db1, 4))",
+     "expected": "[0.1774, 0.3549]\n0.1774\n"
+    },
+    {
+     "name": "numerical gradient check matches analytical gradients",
+     "code": "{{FUNC}}\n# Numerical gradient check: verify analytical gradients via finite differences\ninputs = [1.5, -0.7]\nweights = [0.3, -0.8]\nbias = 0.2\ntarget = 0.9\nh = 1e-5\n\ndef loss_fn(inp, w, b, t):\n    z = sum(wi * xi for wi, xi in zip(w, inp)) + b\n    a = sigmoid(z)\n    return (a - t) ** 2\n\ndw_anal, db_anal = layer_backward(inputs, weights, bias, target)\n\n# Numerical gradient for each weight\nok = True\nfor i in range(len(weights)):\n    w_plus = list(weights)\n    w_minus = list(weights)\n    w_plus[i] += h\n    w_minus[i] -= h\n    dw_num = (loss_fn(inputs, w_plus, bias, target) - loss_fn(inputs, w_minus, bias, target)) / (2 * h)\n    if abs(dw_anal[i] - dw_num) > 1e-4:\n        ok = False\n\n# Numerical gradient for bias\nloss_plus = loss_fn(inputs, weights, bias + h, target)\nloss_minus = loss_fn(inputs, weights, bias - h, target)\ndb_num = (loss_plus - loss_minus) / (2 * h)\nif abs(db_anal - db_num) > 1e-4:\n    ok = False\n\nprint(ok)",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "dense-layer",
+   "title": "The Dense Layer",
+   "chapterId": "backpropagation",
+   "content": "## Vectorizing to Multiple Neurons\n\nA single neuron maps $\\mathbb{R}^n \\to \\mathbb{R}$. A **dense layer** (fully connected layer) stacks $m$ neurons in parallel, mapping $\\mathbb{R}^n \\to \\mathbb{R}^m$:\n\n$$\\mathbf{z} = W\\mathbf{x} + \\mathbf{b}$$\n\n- $W \\in \\mathbb{R}^{m \\times n}$ — weight matrix, row $j$ are the weights of neuron $j$\n- $\\mathbf{b} \\in \\mathbb{R}^m$ — bias vector\n- $\\mathbf{x} \\in \\mathbb{R}^n$ — input vector\n- $\\mathbf{z} \\in \\mathbb{R}^m$ — pre-activation outputs\n\nEach output $z_j = \\sum_{k=1}^n W_{jk} x_k + b_j$ is an independent neuron computation.\n\n### DenseLayer Class\n\nWe represent a layer as an object with:\n- `weights`: list of $m$ rows, each of length $n$\n- `biases`: list of $m$ scalars\n- `forward(inputs)`: computes $W\\mathbf{x} + \\mathbf{b}$\n\nWe initialize with small Gaussian weights (standard deviation 0.1) and zero biases. Large initial weights cause saturated activations that kill gradients.\n\n### Your Task\n\nImplement the `DenseLayer` class with:\n- `__init__(self, in_features, out_features)` — initialize weights with `random.gauss(0, 0.1)` (set `random.seed(42)` before the loop) and zero biases\n- `forward(self, inputs)` — compute and return the output vector",
+   "starterCode": "import random\n\nclass DenseLayer:\n    def __init__(self, in_features, out_features):\n        random.seed(42)\n        # weights: out_features rows, each of length in_features\n        # biases: out_features zeros\n        self.weights = []\n        self.biases = []\n\n    def forward(self, inputs):\n        # For each neuron j: sum(weights[j][k] * inputs[k]) + biases[j]\n        return []\n\nlayer = DenseLayer(2, 3)\nlayer.weights = [[1.0, 0.0], [0.0, 1.0], [0.5, 0.5]]\nlayer.biases = [0.1, 0.2, 0.3]\nout = layer.forward([2.0, 3.0])\nfor v in out:\n    print(round(v, 4))\n",
+   "solution": "import random\n\nclass DenseLayer:\n    def __init__(self, in_features, out_features):\n        random.seed(42)\n        self.weights = [[random.gauss(0, 0.1) for _ in range(in_features)] for _ in range(out_features)]\n        self.biases = [0.0] * out_features\n\n    def forward(self, inputs):\n        return [sum(w * x for w, x in zip(row, inputs)) + b\n                for row, b in zip(self.weights, self.biases)]\n\nlayer = DenseLayer(2, 3)\nlayer.weights = [[1.0, 0.0], [0.0, 1.0], [0.5, 0.5]]\nlayer.biases = [0.1, 0.2, 0.3]\nout = layer.forward([2.0, 3.0])\nfor v in out:\n    print(round(v, 4))\n",
+   "tests": [
+    {
+     "name": "dense layer forward pass with explicit weights",
+     "expected": "2.1\n3.2\n2.8\n"
+    },
+    {
+     "name": "identity layer",
+     "code": "{{FUNC}}\nlayer = DenseLayer(2, 2)\nlayer.weights = [[1.0, 0.0], [0.0, 1.0]]\nlayer.biases = [0.5, -0.5]\nout = layer.forward([3.0, 4.0])\nfor v in out:\n    print(round(v, 4))",
+     "expected": "3.5\n3.5\n"
+    },
+    {
+     "name": "output size matches out_features",
+     "code": "{{FUNC}}\nlayer = DenseLayer(4, 8)\nout = layer.forward([0.0]*4)\nprint(len(out))",
+     "expected": "8\n"
+    }
+   ]
+  },
+  {
+   "id": "two-layer-backprop",
+   "title": "Multi-Layer Backpropagation",
+   "chapterId": "backpropagation",
+   "content": "## Backprop Through Two Layers\n\nNow extend backpropagation to a two-layer network. The architecture:\n\n$$z_1 = w_1 x + b_1 \\qquad a_1 = \\text{ReLU}(z_1)$$\n\n$$z_2 = w_2 a_1 + b_2 \\qquad a_2 = \\sigma(z_2)$$\n\n$$\\mathcal{L} = (a_2 - y)^2$$\n\n### Forward Pass\n\nCompute $z_1 \\to a_1 \\to z_2 \\to a_2 \\to \\mathcal{L}$ in order.\n\n### Backward Pass\n\nWork backwards using the chain rule:\n\n$$\\frac{\\partial \\mathcal{L}}{\\partial w_2} = \\frac{\\partial \\mathcal{L}}{\\partial a_2} \\cdot \\frac{\\partial a_2}{\\partial z_2} \\cdot a_1$$\n\n$$\\frac{\\partial \\mathcal{L}}{\\partial b_2} = \\frac{\\partial \\mathcal{L}}{\\partial a_2} \\cdot \\frac{\\partial a_2}{\\partial z_2}$$\n\nTo reach layer 1, we propagate the error signal *through* $w_2$:\n\n$$\\frac{\\partial \\mathcal{L}}{\\partial a_1} = \\frac{\\partial \\mathcal{L}}{\\partial z_2} \\cdot w_2$$\n\n$$\\frac{\\partial \\mathcal{L}}{\\partial w_1} = \\frac{\\partial \\mathcal{L}}{\\partial a_1} \\cdot \\text{ReLU}'(z_1) \\cdot x$$\n\n$$\\frac{\\partial \\mathcal{L}}{\\partial b_1} = \\frac{\\partial \\mathcal{L}}{\\partial a_1} \\cdot \\text{ReLU}'(z_1)$$\n\nThis is the **backpropagation algorithm**: forward to compute activations, backward to propagate error signals.\n\n### Your Task\n\nImplement `two_layer_backward(x, w1, b1, w2, b2, y)` returning `(dw1, db1, dw2, db2)`.",
+   "starterCode": "import math\n\ndef sigmoid(x):\n    return 1 / (1 + math.exp(-x))\n\ndef relu(x):\n    return max(0.0, x)\n\ndef relu_grad(x):\n    return 1.0 if x > 0 else 0.0\n\ndef two_layer_backward(x, w1, b1, w2, b2, y):\n    # Forward\n    z1 = w1 * x + b1\n    a1 = relu(z1)\n    z2 = w2 * a1 + b2\n    a2 = sigmoid(z2)\n    # Backward — fill in the gradients\n    dw2, db2, dw1, db1 = 0.0, 0.0, 0.0, 0.0\n    return dw1, db1, dw2, db2\n\ndw1, db1, dw2, db2 = two_layer_backward(1.0, 0.0, 0.0, 1.0, 0.0, 0.0)\nprint(round(dw1, 4), round(db1, 4), round(dw2, 4), round(db2, 4))\n",
+   "solution": "import math\n\ndef sigmoid(x):\n    return 1 / (1 + math.exp(-x))\n\ndef relu(x):\n    return max(0.0, x)\n\ndef relu_grad(x):\n    return 1.0 if x > 0 else 0.0\n\ndef two_layer_backward(x, w1, b1, w2, b2, y):\n    z1 = w1 * x + b1\n    a1 = relu(z1)\n    z2 = w2 * a1 + b2\n    a2 = sigmoid(z2)\n    dL_da2 = 2 * (a2 - y)\n    da2_dz2 = a2 * (1 - a2)\n    dw2 = dL_da2 * da2_dz2 * a1\n    db2 = dL_da2 * da2_dz2\n    da1 = dL_da2 * da2_dz2 * w2\n    dz1 = da1 * relu_grad(z1)\n    dw1 = dz1 * x\n    db1 = dz1\n    return dw1, db1, dw2, db2\n\ndw1, db1, dw2, db2 = two_layer_backward(1.0, 0.0, 0.0, 1.0, 0.0, 0.0)\nprint(round(dw1, 4), round(db1, 4), round(dw2, 4), round(db2, 4))\n",
+   "tests": [
+    {
+     "name": "dead ReLU blocks gradient to layer 1",
+     "expected": "0.0 0.0 0.0 0.25\n"
+    },
+    {
+     "name": "active ReLU propagates gradient",
+     "code": "{{FUNC}}\ndw1, db1, dw2, db2 = two_layer_backward(1.0, 1.0, 0.0, 1.0, 0.0, 1.0)\nprint(round(dw1, 4), round(db1, 4), round(dw2, 4), round(db2, 4))",
+     "expected": "-0.1058 -0.1058 -0.1058 -0.1058\n"
+    },
+    {
+     "name": "dw2 scales with a1, dw1 scales with x",
+     "code": "{{FUNC}}\ndw1, db1, dw2, db2 = two_layer_backward(2.0, 1.0, 0.0, 1.0, 0.0, 0.0)\nprint(round(dw1, 4), round(db1, 4), round(dw2, 4), round(db2, 4))",
+     "expected": "0.3699 0.185 0.3699 0.185\n"
+    },
+    {
+     "name": "numerical gradient check matches analytical gradients",
+     "code": "{{FUNC}}\n# Numerical gradient check: verify all 4 analytical gradients via finite differences\nx_val = 1.5\nw1_val, b1_val = 0.8, -0.3\nw2_val, b2_val = -0.6, 0.4\ny_val = 0.7\nh = 1e-5\n\ndef loss_fn(x, w1, b1, w2, b2, y):\n    z1 = w1 * x + b1\n    a1 = relu(z1)\n    z2 = w2 * a1 + b2\n    a2 = sigmoid(z2)\n    return (a2 - y) ** 2\n\ndw1_a, db1_a, dw2_a, db2_a = two_layer_backward(x_val, w1_val, b1_val, w2_val, b2_val, y_val)\n\n# Numerical gradients for each parameter\ndw1_n = (loss_fn(x_val, w1_val+h, b1_val, w2_val, b2_val, y_val) - loss_fn(x_val, w1_val-h, b1_val, w2_val, b2_val, y_val)) / (2*h)\ndb1_n = (loss_fn(x_val, w1_val, b1_val+h, w2_val, b2_val, y_val) - loss_fn(x_val, w1_val, b1_val-h, w2_val, b2_val, y_val)) / (2*h)\ndw2_n = (loss_fn(x_val, w1_val, b1_val, w2_val+h, b2_val, y_val) - loss_fn(x_val, w1_val, b1_val, w2_val-h, b2_val, y_val)) / (2*h)\ndb2_n = (loss_fn(x_val, w1_val, b1_val, w2_val, b2_val+h, y_val) - loss_fn(x_val, w1_val, b1_val, w2_val, b2_val-h, y_val)) / (2*h)\n\nok = all(abs(a - n) < 1e-4 for a, n in [(dw1_a, dw1_n), (db1_a, db1_n), (dw2_a, dw2_n), (db2_a, db2_n)])\nprint(ok)",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "network-forward",
+   "title": "Network Forward Pass",
+   "chapterId": "backpropagation",
+   "content": "## Composing Layers\n\nA neural network is a sequence of layers. The forward pass is just function composition:\n\n$$\\mathbf{a}^{(0)} = \\mathbf{x}$$\n\n$$\\mathbf{a}^{(l)} = f^{(l)}(\\mathbf{a}^{(l-1)}) \\quad \\text{for } l = 1, 2, \\ldots, L$$\n\nWhere each $f^{(l)}$ is either a `DenseLayer` or an `ActivationLayer`.\n\n### Activation Layers\n\nAn `ActivationLayer` simply applies a scalar function element-wise to its input:\n\n$$\\mathbf{a} = [f(z_1), f(z_2), \\ldots, f(z_m)]$$\n\n### Network Architecture\n\nA typical two-hidden-layer network looks like:\n\n```\nInput → Dense(n, 64) → ReLU → Dense(64, 32) → ReLU → Dense(32, 1) → Sigmoid\n```\n\nEach `Dense` layer mixes features. Each `Activation` layer introduces non-linearity.\n\n### Your Task\n\nImplement:\n- `ActivationLayer(activation)` with a `forward(inputs)` method that applies `activation` element-wise\n- `Network(layers)` with a `forward(inputs)` method that passes data through each layer in sequence",
+   "starterCode": "import math\n\ndef sigmoid(x):\n    return 1 / (1 + math.exp(-x))\n\ndef relu(x):\n    return max(0.0, x)\n\nclass ActivationLayer:\n    def __init__(self, activation):\n        self.activation = activation\n\n    def forward(self, inputs):\n        # Apply self.activation to each element\n        return []\n\nclass Network:\n    def __init__(self, layers):\n        self.layers = layers\n\n    def forward(self, inputs):\n        # Pass inputs through each layer in sequence\n        return inputs\n\nnet = Network([ActivationLayer(relu), ActivationLayer(sigmoid)])\nout = net.forward([-1.0, 0.0, 2.0])\nfor v in out:\n    print(round(v, 4))\n",
+   "solution": "import math\n\ndef sigmoid(x):\n    return 1 / (1 + math.exp(-x))\n\ndef relu(x):\n    return max(0.0, x)\n\nclass ActivationLayer:\n    def __init__(self, activation):\n        self.activation = activation\n\n    def forward(self, inputs):\n        return [self.activation(x) for x in inputs]\n\nclass Network:\n    def __init__(self, layers):\n        self.layers = layers\n\n    def forward(self, inputs):\n        x = inputs\n        for layer in self.layers:\n            x = layer.forward(x)\n        return x\n\nnet = Network([ActivationLayer(relu), ActivationLayer(sigmoid)])\nout = net.forward([-1.0, 0.0, 2.0])\nfor v in out:\n    print(round(v, 4))\n",
+   "tests": [
+    {
+     "name": "relu then sigmoid pipeline",
+     "expected": "0.5\n0.5\n0.8808\n"
+    },
+    {
+     "name": "single activation layer",
+     "code": "{{FUNC}}\nlayer = ActivationLayer(relu)\nprint(layer.forward([-2.0, -1.0, 0.0, 1.0, 2.0]))",
+     "expected": "[0.0, 0.0, 0.0, 1.0, 2.0]\n"
+    },
+    {
+     "name": "identity network with no layers",
+     "code": "{{FUNC}}\nnet = Network([])\nprint(net.forward([1.0, 2.0, 3.0]))",
+     "expected": "[1.0, 2.0, 3.0]\n"
+    }
+   ]
+  },
+  {
+   "id": "gradient-step",
+   "title": "Gradient Descent Step",
+   "chapterId": "training",
+   "content": "## Updating the Weights\n\nOnce we have gradients $\\frac{\\partial \\mathcal{L}}{\\partial W}$ and $\\frac{\\partial \\mathcal{L}}{\\partial \\mathbf{b}}$, we update the parameters by taking a step **opposite** to the gradient:\n\n$$W \\leftarrow W - \\eta \\cdot \\frac{\\partial \\mathcal{L}}{\\partial W}$$\n\n$$\\mathbf{b} \\leftarrow \\mathbf{b} - \\eta \\cdot \\frac{\\partial \\mathcal{L}}{\\partial \\mathbf{b}}$$\n\nWhere $\\eta$ (eta) is the **learning rate** — how large a step to take.\n\n### Choosing the Learning Rate\n\n- **Too large**: loss oscillates or diverges (overshoot the minimum)\n- **Too small**: training is unnecessarily slow\n- **Just right**: loss decreases smoothly\n\nTypical starting values: $0.1$ for small networks, $10^{-3}$ for deep networks with Adam.\n\n### Gradient Descent Update\n\nFor a layer with weight matrix $W$ (shape $m \\times n$) and bias vector $\\mathbf{b}$ (length $m$):\n\n$$W_{jk} \\leftarrow W_{jk} - \\eta \\cdot \\frac{\\partial \\mathcal{L}}{\\partial W_{jk}}$$\n\n$$b_j \\leftarrow b_j - \\eta \\cdot \\frac{\\partial \\mathcal{L}}{\\partial b_j}$$\n\n### Your Task\n\nImplement `gradient_step(weights, biases, dw, db, lr)` that returns updated `(new_weights, new_biases)`.",
+   "starterCode": "def gradient_step(weights, biases, dw, db, lr):\n    # new_weights[j][k] = weights[j][k] - lr * dw[j][k]\n    # new_biases[j] = biases[j] - lr * db[j]\n    new_weights = weights\n    new_biases = biases\n    return new_weights, new_biases\n\nweights = [[1.0, 2.0], [3.0, 4.0]]\nbiases = [0.5, -0.5]\ndw = [[0.1, 0.2], [0.3, 0.4]]\ndb = [0.05, -0.1]\nlr = 0.1\n\nnw, nb = gradient_step(weights, biases, dw, db, lr)\nfor row in nw:\n    print([round(v, 4) for v in row])\nprint([round(v, 4) for v in nb])\n",
+   "solution": "def gradient_step(weights, biases, dw, db, lr):\n    new_weights = [[w - lr * g for w, g in zip(row_w, row_dw)]\n                   for row_w, row_dw in zip(weights, dw)]\n    new_biases = [b - lr * g for b, g in zip(biases, db)]\n    return new_weights, new_biases\n\nweights = [[1.0, 2.0], [3.0, 4.0]]\nbiases = [0.5, -0.5]\ndw = [[0.1, 0.2], [0.3, 0.4]]\ndb = [0.05, -0.1]\nlr = 0.1\n\nnw, nb = gradient_step(weights, biases, dw, db, lr)\nfor row in nw:\n    print([round(v, 4) for v in row])\nprint([round(v, 4) for v in nb])\n",
+   "tests": [
+    {
+     "name": "gradient descent updates weights and biases correctly",
+     "expected": "[0.99, 1.98]\n[2.97, 3.96]\n[0.495, -0.49]\n"
+    },
+    {
+     "name": "zero gradient leaves weights unchanged",
+     "code": "{{FUNC}}\nw = [[1.0, 2.0]]\nb = [0.5]\nnw, nb = gradient_step(w, b, [[0.0, 0.0]], [0.0], 0.5)\nprint(nw)\nprint(nb)",
+     "expected": "[[1.0, 2.0]]\n[0.5]\n"
+    },
+    {
+     "name": "larger learning rate takes bigger step",
+     "code": "{{FUNC}}\nw = [[1.0]]\nb = [0.0]\nnw1, _ = gradient_step(w, b, [[1.0]], [0.0], 0.1)\nnw2, _ = gradient_step(w, b, [[1.0]], [0.0], 0.5)\nprint(round(nw1[0][0], 4))\nprint(round(nw2[0][0], 4))",
+     "expected": "0.9\n0.5\n"
+    }
+   ]
+  },
+  {
+   "id": "training-loop",
+   "title": "The Training Loop",
+   "chapterId": "training",
+   "content": "## Putting It Together\n\nThe training loop is the core of all neural network learning:\n\n```\nfor epoch in range(num_epochs):\n    for (x, y) in training_data:\n        1. Forward pass  → compute prediction a\n        2. Compute loss  → L = (a - y)²\n        3. Backward pass → compute gradients dw, db\n        4. Update params → w -= lr * dw; b -= lr * db\n```\n\nThis is **stochastic gradient descent** (SGD) — we update after every single example.\n\n### Batch Processing\n\nIn practice, we rarely update after *every* sample. Instead, we group samples into **mini-batches**:\n\n- **Batch size 1** (SGD): Noisy gradients, fast updates, good for escaping local minima\n- **Full batch**: Stable gradients, but slow and memory-intensive\n- **Mini-batch** (typically 32–256): Best of both worlds — stable enough for convergence, small enough for speed\n\nWith mini-batches, we average the gradients across the batch before updating weights.\n\n### Convergence\n\nAfter enough iterations, the weights converge to values that minimize the loss on the training data. You can track this by printing the loss every few epochs.\n\n### Overfitting Prevention\n\nTwo key techniques prevent overfitting during training:\n\n**Dropout**: During training, randomly zero out a fraction $p$ of neuron activations each forward pass. This forces the network to learn redundant representations. At test time, all neurons are active but outputs are scaled by $(1-p)$. Typical dropout rates: 0.1–0.5.\n\n**Early stopping**: Monitor validation loss during training. When it stops improving for a set number of epochs (the \"patience\"), stop training and use the weights from the best epoch. This prevents the network from memorising the training data.\n\n### One Neuron, One Dimension\n\nWe will train the simplest possible network: a single sigmoid neuron on 1D data:\n\n$$z = w \\cdot x + b \\qquad a = \\sigma(z) \\qquad \\mathcal{L} = (a - y)^2$$\n\nThe backward pass: $\\delta = 2(a - y) \\cdot a(1-a)$, then $\\Delta w = \\delta \\cdot x$, $\\Delta b = \\delta$.\n\n### Your Task\n\nImplement:\n- `train(X, y, lr, epochs)` — SGD training (one sample at a time)\n- `train_batch(X, y, lr, epochs, batch_size)` — mini-batch training (average gradients over each batch)\n\nBoth initialise $w$ and $b$ to `0.0` and return `(w, b)` after training.",
+   "starterCode": "import math\n\ndef sigmoid(x):\n    return 1 / (1 + math.exp(-x))\n\ndef train(X, y, lr=0.5, epochs=20):\n    w = [0.0] * len(X[0])\n    b = 0.0\n    for epoch in range(epochs):\n        for xi, yi in zip(X, y):\n            # Forward\n            z = sum(wj * xij for wj, xij in zip(w, xi)) + b\n            a = sigmoid(z)\n            # Backward: delta = 2*(a-yi)*a*(1-a)\n            delta = 0.0\n            # Update\n            w = w\n            b = b\n    return w, b\n\ndef train_batch(X, y, lr=0.5, epochs=20, batch_size=2):\n    w = [0.0] * len(X[0])\n    b = 0.0\n    n = len(X)\n    for epoch in range(epochs):\n        for start in range(0, n, batch_size):\n            batch_X = X[start:start+batch_size]\n            batch_y = y[start:start+batch_size]\n            bs = len(batch_X)\n            # Accumulate gradients over batch, then average and update\n            # dw = [0.0] * len(w)\n            # db = 0.0\n            pass\n    return w, b\n\nX = [[0.0], [1.0]]\ny = [0.0, 1.0]\nw, b = train(X, y, lr=0.5, epochs=20)\nprint(round(w[0], 4))   # 1.6432\nprint(round(b, 4))       # -0.5592\n",
+   "solution": "import math\n\ndef sigmoid(x):\n    return 1 / (1 + math.exp(-x))\n\ndef train(X, y, lr=0.5, epochs=20):\n    w = [0.0] * len(X[0])\n    b = 0.0\n    for epoch in range(epochs):\n        for xi, yi in zip(X, y):\n            z = sum(wj * xij for wj, xij in zip(w, xi)) + b\n            a = sigmoid(z)\n            delta = 2 * (a - yi) * a * (1 - a)\n            w = [wj - lr * delta * xij for wj, xij in zip(w, xi)]\n            b = b - lr * delta\n    return w, b\n\ndef train_batch(X, y, lr=0.5, epochs=20, batch_size=2):\n    w = [0.0] * len(X[0])\n    b = 0.0\n    n = len(X)\n    for epoch in range(epochs):\n        for start in range(0, n, batch_size):\n            batch_X = X[start:start+batch_size]\n            batch_y = y[start:start+batch_size]\n            bs = len(batch_X)\n            dw = [0.0] * len(w)\n            db = 0.0\n            for xi, yi in zip(batch_X, batch_y):\n                z = sum(wj * xij for wj, xij in zip(w, xi)) + b\n                a = sigmoid(z)\n                delta = 2 * (a - yi) * a * (1 - a)\n                dw = [dwj + delta * xij for dwj, xij in zip(dw, xi)]\n                db += delta\n            w = [wj - lr * dwj / bs for wj, dwj in zip(w, dw)]\n            b = b - lr * db / bs\n    return w, b\n\nX = [[0.0], [1.0]]\ny = [0.0, 1.0]\nw, b = train(X, y, lr=0.5, epochs=20)\nprint(round(w[0], 4))\nprint(round(b, 4))\n",
+   "tests": [
+    {
+     "name": "training reduces error over 20 epochs",
+     "expected": "1.6432\n-0.5592\n"
+    },
+    {
+     "name": "trained network predicts reasonable outputs",
+     "code": "{{FUNC}}\nX = [[0.0], [1.0]]\ny = [0.0, 1.0]\nw, b = train(X, y, lr=0.5, epochs=20)\npred0 = sigmoid(w[0]*0.0 + b)\npred1 = sigmoid(w[0]*1.0 + b)\nprint(round(pred0, 4))\nprint(round(pred1, 4))",
+     "expected": "0.3637\n0.7473\n"
+    },
+    {
+     "name": "longer training converges further",
+     "code": "{{FUNC}}\nX = [[0.0], [1.0]]\ny = [0.0, 1.0]\nw20, b20 = train(X, y, lr=0.5, epochs=20)\nw50, b50 = train(X, y, lr=0.5, epochs=50)\n# Loss should be lower after more epochs\nloss20 = (sigmoid(w20[0]*1+b20)-1)**2 + (sigmoid(w20[0]*0+b20)-0)**2\nloss50 = (sigmoid(w50[0]*1+b50)-1)**2 + (sigmoid(w50[0]*0+b50)-0)**2\nprint(loss50 < loss20)",
+     "expected": "True\n"
+    },
+    {
+     "name": "batch training with batch_size=1 equals SGD",
+     "code": "{{FUNC}}\nX = [[0.0], [1.0]]\ny = [0.0, 1.0]\nw_sgd, b_sgd = train(X, y, lr=0.5, epochs=20)\nw_batch, b_batch = train_batch(X, y, lr=0.5, epochs=20, batch_size=1)\nprint(round(w_sgd[0], 4) == round(w_batch[0], 4))\nprint(round(b_sgd, 4) == round(b_batch, 4))",
+     "expected": "True\nTrue\n"
+    },
+    {
+     "name": "batch training converges on larger dataset",
+     "code": "{{FUNC}}\nX = [[0.0], [0.5], [1.0], [1.5]]\ny = [0.0, 0.0, 1.0, 1.0]\nw, b = train_batch(X, y, lr=1.0, epochs=50, batch_size=2)\n# Should classify correctly\npred_low = sigmoid(w[0]*0.25 + b)\npred_high = sigmoid(w[0]*1.25 + b)\nprint(pred_low < 0.5)\nprint(pred_high > 0.5)",
+     "expected": "True\nTrue\n"
+    }
+   ]
+  },
+  {
+   "id": "weight-init",
+   "title": "Weight Initialization",
+   "chapterId": "training",
+   "content": "## Why Initialization Matters\n\nAll-zero weights are catastrophic: every neuron in a layer computes the same gradient, and all weights update identically — this is the **symmetry problem**. We break symmetry with random initialization.\n\nBut the *scale* of initial weights matters too:\n- **Too large**: activations saturate (sigmoid outputs ≈ 0 or 1), gradients vanish\n- **Too small**: signals shrink through layers, gradients vanish from the other direction\n\n### Xavier / Glorot Initialization\n\nFor a layer with $n_{in}$ inputs and $n_{out}$ outputs, **Xavier initialization** draws weights uniformly from:\n\n$$w \\sim \\text{Uniform}\\left(-\\sqrt{\\frac{6}{n_{in} + n_{out}}}, \\;\\sqrt{\\frac{6}{n_{in} + n_{out}}}\\right)$$\n\nThis maintains the variance of activations across layers for sigmoid/tanh networks.\n\n### He Initialization\n\nFor ReLU networks, **He initialization** uses:\n\n$$w \\sim \\mathcal{N}\\left(0, \\sqrt{\\frac{2}{n_{in}}}\\right)$$\n\nReLU kills half its inputs (the negatives), so we double the variance to compensate.\n\n### When to Use Which\n\n- **Xavier/Glorot**: Best for sigmoid, tanh, and linear activations — assumes activations are symmetric around zero\n- **He**: Best for ReLU and its variants (Leaky ReLU, GELU, SiLU) — accounts for the fact that ReLU zeros out half the inputs\n\nUsing He initialization with ReLU networks prevents the \"dying neurons\" problem where activations shrink to zero in deep networks.\n\n### Your Task\n\nImplement:\n- `xavier_init(fan_in, fan_out, seed=42)` — weight matrix of shape `(fan_out, fan_in)` using uniform Xavier initialization\n- `he_init(fan_in, fan_out, seed=42)` — weight matrix of shape `(fan_out, fan_in)` using He (normal) initialization: `random.gauss(0, sqrt(2/fan_in))`",
+   "starterCode": "import math\nimport random\n\ndef xavier_init(fan_in, fan_out, seed=42):\n    random.seed(seed)\n    limit = math.sqrt(6.0 / (fan_in + fan_out))\n    # Return list of fan_out rows, each of length fan_in\n    # Each weight: random.uniform(-limit, limit)\n    return []\n\ndef he_init(fan_in, fan_out, seed=42):\n    random.seed(seed)\n    std = math.sqrt(2.0 / fan_in)\n    # Return list of fan_out rows, each of length fan_in\n    # Each weight: random.gauss(0, std)\n    return []\n\nweights = xavier_init(4, 3, seed=0)\nlimit = math.sqrt(6.0 / (4 + 3))\nall_in_range = all(-limit <= w <= limit for row in weights for w in row)\nprint(all_in_range)    # True\nprint(len(weights))    # 3\nprint(len(weights[0])) # 4\n\nhe_w = he_init(4, 3, seed=0)\nprint(len(he_w))       # 3\nprint(len(he_w[0]))    # 4\n",
+   "solution": "import math\nimport random\n\ndef xavier_init(fan_in, fan_out, seed=42):\n    random.seed(seed)\n    limit = math.sqrt(6.0 / (fan_in + fan_out))\n    return [[random.uniform(-limit, limit) for _ in range(fan_in)] for _ in range(fan_out)]\n\ndef he_init(fan_in, fan_out, seed=42):\n    random.seed(seed)\n    std = math.sqrt(2.0 / fan_in)\n    return [[random.gauss(0, std) for _ in range(fan_in)] for _ in range(fan_out)]\n\nweights = xavier_init(4, 3, seed=0)\nlimit = math.sqrt(6.0 / (4 + 3))\nall_in_range = all(-limit <= w <= limit for row in weights for w in row)\nprint(all_in_range)\nprint(len(weights))\nprint(len(weights[0]))\n\nhe_w = he_init(4, 3, seed=0)\nprint(len(he_w))\nprint(len(he_w[0]))\n",
+   "tests": [
+    {
+     "name": "xavier bounds and He shape correct",
+     "expected": "True\n3\n4\n3\n4\n"
+    },
+    {
+     "name": "larger network still in bounds",
+     "code": "{{FUNC}}\nw = xavier_init(100, 100, seed=7)\nimport math\nlimit = math.sqrt(6.0/200)\nall_ok = all(-limit <= v <= limit for row in w for v in row)\nprint(all_ok)\nprint(len(w))\nprint(len(w[0]))",
+     "expected": "True\n100\n100\n"
+    },
+    {
+     "name": "xavier range shrinks as layer size grows",
+     "code": "{{FUNC}}\nimport math\nw_small = xavier_init(4, 4, seed=0)\nw_large = xavier_init(100, 100, seed=0)\nlimit_small = math.sqrt(6.0/8)\nlimit_large = math.sqrt(6.0/200)\nprint(limit_small > limit_large)",
+     "expected": "True\n"
+    },
+    {
+     "name": "He init has larger variance than Xavier for ReLU layers",
+     "code": "{{FUNC}}\nimport math\n# For fan_in=100, He std = sqrt(2/100) ≈ 0.1414\n# Xavier limit = sqrt(6/200) ≈ 0.1732, but uniform var = limit^2/3 ≈ 0.01\n# He normal var = 2/fan_in = 0.02 — larger variance compensates for ReLU\nhe_w = he_init(100, 100, seed=0)\nxavier_w = xavier_init(100, 100, seed=0)\nhe_var = sum(v**2 for row in he_w for v in row) / 10000\nxavier_var = sum(v**2 for row in xavier_w for v in row) / 10000\nprint(he_var > xavier_var)\nprint(len(he_w))",
+     "expected": "True\n100\n"
+    },
+    {
+     "name": "He init std scales with 1/sqrt(fan_in)",
+     "code": "{{FUNC}}\nimport math\nhe_small = he_init(10, 10, seed=0)\nhe_large = he_init(1000, 10, seed=0)\nvar_small = sum(v**2 for row in he_small for v in row) / 100\nvar_large = sum(v**2 for row in he_large for v in row) / 10000\n# var_small should be ~0.2, var_large should be ~0.002\nprint(var_small > var_large)",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "l2-regularization",
+   "title": "L2 Regularization",
+   "chapterId": "training",
+   "content": "## Preventing Overfitting\n\nA network trained long enough on small data will **memorise** the training set — achieving near-zero training loss while generalising poorly. This is **overfitting**.\n\n**Regularization** adds a penalty for large weights to the loss function, pushing the model toward simpler solutions.\n\n### L2 Regularization (Weight Decay)\n\nAdd the squared norm of all weights to the loss:\n\n$$\\mathcal{L}_{\\text{reg}} = \\mathcal{L}_{\\text{data}} + \\lambda \\sum_{i} w_i^2$$\n\n$\\lambda$ (lambda) controls the trade-off between fitting the data and keeping weights small.\n\n### Effect on Gradients\n\nThe regularization term adds an extra gradient contribution for each weight:\n\n$$\\frac{\\partial \\mathcal{L}_{\\text{reg}}}{\\partial w_i} = \\frac{\\partial \\mathcal{L}_{\\text{data}}}{\\partial w_i} + 2\\lambda w_i$$\n\nThis pulls every weight toward zero on every update step — equivalent to multiplying weights by $(1 - 2\\lambda\\eta)$ before the gradient update, hence the name **weight decay**.\n\n### Intuition\n\nL2 regularization prefers many small weights over a few large ones. Geometrically, it constrains the weights to lie near the origin.\n\n### Your Task\n\nImplement:\n- `l2_loss(predictions, targets, weights_flat, lambda_)` — MSE plus L2 penalty\n- `l2_grad(weight, lambda_)` — gradient of $\\lambda w^2$ with respect to $w$",
+   "starterCode": "def l2_loss(predictions, targets, weights_flat, lambda_=0.01):\n    n = len(predictions)\n    mse = sum((p - t) ** 2 for p, t in zip(predictions, targets)) / n\n    # l2_penalty = lambda_ * sum(w**2 for w in weights_flat)\n    l2_penalty = 0.0\n    return mse + l2_penalty\n\ndef l2_grad(weight, lambda_=0.01):\n    # Gradient of lambda * w^2 is 2 * lambda * w\n    return 0.0\n\npreds = [0.9, 0.1, 0.8]\ntargets = [1.0, 0.0, 1.0]\nweights = [0.5, -0.3, 0.8]\nprint(round(l2_loss(preds, targets, weights, lambda_=0.1), 4))  # 0.118\nprint(round(l2_grad(0.5, lambda_=0.1), 4))                      # 0.1\n",
+   "solution": "def l2_loss(predictions, targets, weights_flat, lambda_=0.01):\n    n = len(predictions)\n    mse = sum((p - t) ** 2 for p, t in zip(predictions, targets)) / n\n    l2_penalty = lambda_ * sum(w ** 2 for w in weights_flat)\n    return mse + l2_penalty\n\ndef l2_grad(weight, lambda_=0.01):\n    return 2 * lambda_ * weight\n\npreds = [0.9, 0.1, 0.8]\ntargets = [1.0, 0.0, 1.0]\nweights = [0.5, -0.3, 0.8]\nprint(round(l2_loss(preds, targets, weights, lambda_=0.1), 4))\nprint(round(l2_grad(0.5, lambda_=0.1), 4))\n",
+   "tests": [
+    {
+     "name": "l2_loss and l2_grad basic values",
+     "expected": "0.118\n0.1\n"
+    },
+    {
+     "name": "zero lambda gives plain MSE",
+     "code": "{{FUNC}}\npreds = [0.5, 0.5]\ntargets = [0.0, 1.0]\nmse_only = l2_loss(preds, targets, [100.0, 200.0], lambda_=0.0)\nprint(round(mse_only, 4))",
+     "expected": "0.25\n"
+    },
+    {
+     "name": "l2_grad is proportional to weight",
+     "code": "{{FUNC}}\nprint(round(l2_grad(1.0, lambda_=0.5), 4))\nprint(round(l2_grad(2.0, lambda_=0.5), 4))",
+     "expected": "1.0\n2.0\n"
+    },
+    {
+     "name": "negative weight has negative gradient",
+     "code": "{{FUNC}}\nprint(round(l2_grad(-0.5, lambda_=0.1), 4))",
+     "expected": "-0.1\n"
+    }
+   ]
+  },
+  {
+   "id": "adam",
+   "title": "Adam Optimizer",
+   "chapterId": "advanced",
+   "content": "## Adaptive Moment Estimation\n\nPlain gradient descent uses the same learning rate for all parameters. **Adam** adapts the learning rate per-parameter by tracking two running statistics:\n\n- **$m_t$** — the first moment (exponential moving average of gradients)\n- **$v_t$** — the second moment (exponential moving average of squared gradients)\n\n### Update Rules\n\nAt step $t$, given gradient $g_t$:\n\n$$m_t = \\beta_1 m_{t-1} + (1 - \\beta_1) g_t$$\n\n$$v_t = \\beta_2 v_{t-1} + (1 - \\beta_2) g_t^2$$\n\n**Bias correction** (prevents large updates at $t=1$ when $m$ and $v$ start at 0):\n\n$$\\hat{m}_t = \\frac{m_t}{1 - \\beta_1^t} \\qquad \\hat{v}_t = \\frac{v_t}{1 - \\beta_2^t}$$\n\n**Parameter update**:\n\n$$\\theta_t = \\theta_{t-1} - \\eta \\cdot \\frac{\\hat{m}_t}{\\sqrt{\\hat{v}_t} + \\varepsilon}$$\n\n### Default Hyperparameters\n\nThe paper suggests: $\\beta_1 = 0.9$, $\\beta_2 = 0.999$, $\\varepsilon = 10^{-8}$, $\\eta = 0.001$.\n\n- $\\beta_1 = 0.9$: gradient momentum decays with a 10-step memory\n- $\\beta_2 = 0.999$: squared gradient has ~1000-step memory\n- $\\varepsilon$: prevents division by zero\n\nAdam is the default optimizer for most deep learning — it works well across a wide range of architectures and learning rates.\n\n### Your Task\n\nImplement `adam_update(param, grad, m, v, t, lr, beta1, beta2, eps)` returning `(new_param, new_m, new_v)`.",
+   "starterCode": "def adam_update(param, grad, m, v, t, lr=0.001, beta1=0.9, beta2=0.999, eps=1e-8):\n    # Update biased moments\n    m = beta1 * m + (1 - beta1) * grad\n    v = beta2 * v + (1 - beta2) * grad ** 2\n    # Bias-corrected estimates\n    m_hat = m / (1 - beta1 ** t)\n    v_hat = v / (1 - beta2 ** t)\n    # Update parameter\n    param = param  # TODO: apply the update\n    return param, m, v\n\nparam, m, v = 1.0, 0.0, 0.0\nparam, m, v = adam_update(param, 0.5, m, v, t=1)\nprint(round(param, 6))  # 0.999\nprint(round(m, 6))      # 0.05\nprint(round(v, 6))      # 0.00025\n",
+   "solution": "def adam_update(param, grad, m, v, t, lr=0.001, beta1=0.9, beta2=0.999, eps=1e-8):\n    m = beta1 * m + (1 - beta1) * grad\n    v = beta2 * v + (1 - beta2) * grad ** 2\n    m_hat = m / (1 - beta1 ** t)\n    v_hat = v / (1 - beta2 ** t)\n    param = param - lr * m_hat / (v_hat ** 0.5 + eps)\n    return param, m, v\n\nparam, m, v = 1.0, 0.0, 0.0\nparam, m, v = adam_update(param, 0.5, m, v, t=1)\nprint(round(param, 6))\nprint(round(m, 6))\nprint(round(v, 6))\n",
+   "tests": [
+    {
+     "name": "first Adam step: param, first moment, second moment",
+     "expected": "0.999\n0.05\n0.00025\n"
+    },
+    {
+     "name": "second Adam step continues descent",
+     "code": "{{FUNC}}\nparam, m, v = 1.0, 0.0, 0.0\nparam, m, v = adam_update(param, 0.5, m, v, t=1)\nparam, m, v = adam_update(param, 0.5, m, v, t=2)\nprint(round(param, 6))",
+     "expected": "0.998\n"
+    },
+    {
+     "name": "zero gradient leaves param unchanged",
+     "code": "{{FUNC}}\nparam, m, v = 5.0, 0.0, 0.0\nparam2, m2, v2 = adam_update(param, 0.0, m, v, t=1)\nprint(param2 == param)",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "xor-network",
+   "title": "Solving XOR",
+   "chapterId": "advanced",
+   "content": "## The XOR Problem\n\nThe **XOR problem** was historically significant. In 1969, Minsky & Papert proved that a single-layer perceptron *cannot* learn XOR — the function is not linearly separable:\n\n| $x_1$ | $x_2$ | XOR |\n|--------|--------|-----|\n| 0 | 0 | 0 |\n| 0 | 1 | 1 |\n| 1 | 0 | 1 |\n| 1 | 1 | 0 |\n\nNo single line can separate the 0s from the 1s. This insight contributed to the first \"AI winter\" — until multi-layer networks with backpropagation were rediscovered in the 1980s.\n\n### A Two-Layer Solution\n\nA 2-layer network with sigmoid activations can solve XOR exactly. Here is one such set of weights:\n\n```\nLayer 1 (2→2):\n  W1 = [[20, 20], [-20, -20]]\n  b1 = [-10, 30]\n\nLayer 2 (2→1):\n  W2 = [20, 20]\n  b2 = -30\n```\n\nIntuition: neuron 1 learns AND, neuron 2 learns NAND. The output neuron combines them to compute OR(AND, NAND) = XOR.\n\n### Your Task\n\nImplement `forward_xor(inputs, W1, b1, W2, b2)` that:\n1. Computes `hidden[j] = sigmoid(W1[j]·inputs + b1[j])` for each hidden neuron\n2. Computes `output = sigmoid(W2·hidden + b2)`\n3. Returns the scalar output",
+   "starterCode": "import math\n\ndef sigmoid(x):\n    return 1 / (1 + math.exp(-x))\n\ndef forward_xor(inputs, W1, b1, W2, b2):\n    # Layer 1: hidden[j] = sigmoid(dot(W1[j], inputs) + b1[j])\n    hidden = []\n    # Layer 2: output = sigmoid(dot(W2, hidden) + b2)\n    output = 0.0\n    return output\n\nW1 = [[20.0, 20.0], [-20.0, -20.0]]\nb1 = [-10.0, 30.0]\nW2 = [20.0, 20.0]\nb2 = -30.0\n\nfor inp in [[0, 0], [0, 1], [1, 0], [1, 1]]:\n    out = forward_xor(inp, W1, b1, W2, b2)\n    print(round(out, 0))\n",
+   "solution": "import math\n\ndef sigmoid(x):\n    return 1 / (1 + math.exp(-x))\n\ndef forward_xor(inputs, W1, b1, W2, b2):\n    hidden = [sigmoid(sum(W1[j][k] * inputs[k] for k in range(len(inputs))) + b1[j])\n              for j in range(len(W1))]\n    output = sigmoid(sum(W2[j] * hidden[j] for j in range(len(W2))) + b2)\n    return output\n\nW1 = [[20.0, 20.0], [-20.0, -20.0]]\nb1 = [-10.0, 30.0]\nW2 = [20.0, 20.0]\nb2 = -30.0\n\nfor inp in [[0, 0], [0, 1], [1, 0], [1, 1]]:\n    out = forward_xor(inp, W1, b1, W2, b2)\n    print(round(out, 0))\n",
+   "tests": [
+    {
+     "name": "XOR truth table: 0,1,1,0",
+     "expected": "0.0\n1.0\n1.0\n0.0\n"
+    },
+    {
+     "name": "all-zero input gives ~0",
+     "code": "{{FUNC}}\nW1 = [[20.0, 20.0], [-20.0, -20.0]]\nb1 = [-10.0, 30.0]\nW2 = [20.0, 20.0]\nb2 = -30.0\nout = forward_xor([0, 0], W1, b1, W2, b2)\nprint(out < 0.01)",
+     "expected": "True\n"
+    },
+    {
+     "name": "single-input gives ~1",
+     "code": "{{FUNC}}\nW1 = [[20.0, 20.0], [-20.0, -20.0]]\nb1 = [-10.0, 30.0]\nW2 = [20.0, 20.0]\nb2 = -30.0\nout = forward_xor([1, 0], W1, b1, W2, b2)\nprint(out > 0.99)",
+     "expected": "True\n"
+    },
+    {
+     "name": "all-one input gives ~0",
+     "code": "{{FUNC}}\nW1 = [[20.0, 20.0], [-20.0, -20.0]]\nb1 = [-10.0, 30.0]\nW2 = [20.0, 20.0]\nb2 = -30.0\nout = forward_xor([1, 1], W1, b1, W2, b2)\nprint(out < 0.01)",
+     "expected": "True\n"
+    }
+   ]
+  }
+ ]
+}

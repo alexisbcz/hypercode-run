@@ -1,0 +1,351 @@
+{
+ "id": "lean",
+ "title": "Lean",
+ "description": "Learn Lean 4, the language that bridges functional programming and formal mathematics. Master definitions, pattern matching, recursion, and higher-order functions — the foundation of machine-verified proofs.",
+ "icon": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" class=\"shrink-0 text-muted-foreground/40 transition-all group-hover:text-foreground group-hover:translate-x-0.5\"><path d=\"M6 3.5L10.5 8L6 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+ "language": "lean",
+ "runtimeLabel": "Lean",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "foundations",
+   "title": "Foundations"
+  },
+  {
+   "id": "functions",
+   "title": "Functions"
+  },
+  {
+   "id": "lists",
+   "title": "Lists & Pattern Matching"
+  },
+  {
+   "id": "functional",
+   "title": "Functional Programming"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why Lean?\n\nLean is a programming language and interactive theorem prover. It is used by mathematicians to write machine-verified proofs and by programmers who want the strongest possible guarantees about their code.\n\n- **Functional at its core** — Lean is a pure functional language with algebraic data types, pattern matching, and higher-order functions.\n- **Types as propositions** — In Lean, types and logical propositions are the same thing. A function that returns a proof is just a function.\n- **Mathlib** — The Lean community has formalized over 1,000,000 lines of mathematics. Real analysis, number theory, algebraic geometry — all machine-verified.\n- **Used in industry** — AWS uses Lean to verify the Cedar authorization language. Lean is increasingly used to verify critical software.\n\n## What You Will Learn\n\nThis course contains **15 lessons** organized into **4 chapters**:\n\n1. **Foundations** — The basics: output, numbers, strings, booleans, and named definitions.\n2. **Functions** — Defining functions, multiple parameters, conditionals, and recursion.\n3. **Lists & Pattern Matching** — Working with lists and matching on structure.\n4. **Functional Programming** — Lambdas, `map`, `filter`, and `foldl`.\n\nEach lesson introduces a concept, shows an example, and gives you a hands-on exercise.\n\nLet's get started.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## Congratulations\n\nYou have completed all 15 lessons. You now know the core of Lean 4 as a functional programming language: definitions, functions, recursion, pattern matching, and higher-order functions.\n\n## What to Explore Next\n\n- **Theorem proving** — Lean's real superpower. Start with the [Natural Number Game](https://adam.math.hhu.de/#/g/hhu-adam/NNG4) to learn tactic-based proving interactively.\n- **Dependent types** — Types that depend on values. `Vector Nat n` is a list of exactly `n` elements, verified at compile time.\n- **Mathlib** — The world's largest library of formalized mathematics. Contribute a proof.\n\n## References\n\n- [Lean 4 Documentation](https://lean-lang.org/lean4/doc/) — Official language reference.\n- [Functional Programming in Lean](https://leanprover.github.io/functional_programming_in_lean/) — Free book, covers Lean as a programming language.\n- [Mathematics in Lean](https://leanprover-community.github.io/mathematics_in_lean/) — Free book, the bridge from programming to formal proofs.\n- [Natural Number Game](https://adam.math.hhu.de/#/g/hhu-adam/NNG4) — The best hands-on introduction to Lean proofs.\n- [Mathlib4](https://leanprover-community.github.io/mathlib4_docs/) — 1M+ lines of formalized mathematics.\n"
+ },
+ "lessons": [
+  {
+   "id": "hello-world",
+   "title": "Hello, World!",
+   "chapterId": "foundations",
+   "content": "## Your First Lean Program\n\nLean 4 is both a functional programming language and an interactive **theorem prover**. What makes Lean unique among programming languages is its type system based on **dependent type theory** — types can depend on values, which lets you express precise specifications and mathematical proofs directly in code. Before we explore those advanced features, let's start with the basics — printing output.\n\nIn Lean, `IO.println` prints a string followed by a newline. To run it, wrap it in `#eval`:\n\n```lean\n#eval IO.println \"Hello, World!\"\n```\n\nThe `#eval` directive tells Lean to evaluate an expression and show the result. When the expression is an `IO` action like `IO.println`, it executes the action.\n\n## Your Turn\n\nPrint the message `Hello, Lean!` to the output.\n",
+   "starterCode": "-- Print \"Hello, Lean!\" using IO.println\n#eval IO.println \"\"\n",
+   "solution": "#eval IO.println \"Hello, Lean!\"\n",
+   "tests": [
+    {
+     "name": "prints \"Hello, Lean!\"",
+     "expected": "Hello, Lean!\n"
+    }
+   ]
+  },
+  {
+   "id": "numbers",
+   "title": "Numbers",
+   "chapterId": "foundations",
+   "content": "## Numbers in Lean\n\nLean has several numeric types. The most common is `Nat` — natural numbers (0, 1, 2, ...). Lean also has `Int` for integers, `Float` for decimals.\n\n`#eval` displays the value of a numeric expression:\n\n```lean\n#eval 2 + 3      -- 5\n#eval 10 * 4     -- 40\n#eval 20 - 7     -- 13\n#eval 15 / 3     -- 5 (integer division)\n#eval 7 % 3      -- 1 (remainder)\n```\n\nNat division always rounds down: `7 / 2 = 3`, not `3.5`.\n\n## Your Turn\n\nEvaluate the following expressions:\n1. `100 - 37`\n2. `6 * 7`\n3. `17 % 5`\n",
+   "starterCode": "-- Evaluate each expression with #eval\n#eval 100 - 37\n#eval 6 * 7\n#eval 17 % 5\n",
+   "solution": "#eval 100 - 37\n#eval 6 * 7\n#eval 17 % 5\n",
+   "tests": [
+    {
+     "name": "100 - 37 = 63",
+     "expected": "63\n42\n2\n"
+    }
+   ]
+  },
+  {
+   "id": "strings",
+   "title": "Strings",
+   "chapterId": "foundations",
+   "content": "## Strings in Lean\n\nStrings in Lean are written with double quotes. You can concatenate them with `++`:\n\n```lean\n#eval \"Hello\" ++ \", World!\"   -- \"Hello, World!\"\n```\n\nNote: `#eval` on a `String` shows it with quotes (that is Lean's display format for strings). Use `IO.println` to print without quotes.\n\nYou can get the length of a string using `.length`:\n\n```lean\n#eval \"Lean\".length    -- 4\n```\n\n## Your Turn\n\n1. Concatenate `\"Lean \"` and `\"is fun\"` and evaluate it\n2. Evaluate the length of `\"functional\"`\n",
+   "starterCode": "-- Concatenate two strings\n#eval \"Lean \" ++ \"is fun\"\n-- Get the length\n#eval \"functional\".length\n",
+   "solution": "#eval \"Lean \" ++ \"is fun\"\n#eval \"functional\".length\n",
+   "tests": [
+    {
+     "name": "concat and length",
+     "expected": "\"Lean is fun\"\n10\n"
+    }
+   ]
+  },
+  {
+   "id": "booleans",
+   "title": "Booleans",
+   "chapterId": "foundations",
+   "content": "## Booleans in Lean\n\nLean's `Bool` type has two values: `true` and `false` (lowercase, unlike Haskell).\n\nLogical operators:\n- `&&` — and\n- `||` — or\n- `!` — not (prefix)\n\nComparison operators return `Bool`:\n- `==`, `!=` — equality\n- `<`, `>`, `<=`, `>=` — comparisons\n\n```lean\n#eval true && false    -- false\n#eval true || false    -- true\n#eval !true            -- false\n#eval 5 > 3            -- true\n#eval 10 == 10         -- true\n```\n\n## Your Turn\n\nEvaluate:\n1. `true && true`\n2. `false || true`\n3. `!false`\n4. `7 < 3`\n",
+   "starterCode": "#eval true && true\n#eval false || true\n#eval !false\n#eval 7 < 3\n",
+   "solution": "#eval true && true\n#eval false || true\n#eval !false\n#eval 7 < 3\n",
+   "tests": [
+    {
+     "name": "boolean expressions",
+     "expected": "true\ntrue\ntrue\nfalse\n"
+    }
+   ]
+  },
+  {
+   "id": "variables",
+   "title": "Variables",
+   "chapterId": "foundations",
+   "content": "## Defining Names in Lean\n\nIn Lean, you define top-level names with `def`. These are immutable bindings (not mutable variables):\n\n```lean\ndef x : Nat := 42\ndef greeting : String := \"Hello, Lean!\"\ndef isPure : Bool := true\n\n#eval x           -- 42\n#eval greeting    -- \"Hello, Lean!\"\n#eval isPure      -- true\n```\n\nThe type annotation (`: Nat`, `: String`) is optional — Lean can infer types. But writing them makes code clearer.\n\nYou can also define names without type annotations:\n\n```lean\ndef answer := 42\n```\n\n## Types as First-Class Citizens\n\nAn important concept in Lean: **types are values too**. You can assign a type to a name just like any other value:\n\n```lean\ndef MyType := Nat\n```\n\nThis is the beginning of what makes Lean a **dependently typed** language. In most languages, types and values live in separate worlds. In Lean, there is no hard boundary — types can be computed, passed to functions, and returned from functions. This seemingly simple idea is what enables Lean to serve as both a programming language and a theorem prover. We will see more of this power in later lessons.\n\n## Your Turn\n\nDefine three constants:\n- `name` as the string `\"Lean\"`\n- `version` as the number `4`\n- `isFunctional` as `true`\n\nThen evaluate all three.\n",
+   "starterCode": "def name : String := \"Lean\"\ndef version : Nat := 4\ndef isFunctional : Bool := true\n\n#eval name\n#eval version\n#eval isFunctional\n",
+   "solution": "def name : String := \"Lean\"\ndef version : Nat := 4\ndef isFunctional : Bool := true\n\n#eval name\n#eval version\n#eval isFunctional\n",
+   "tests": [
+    {
+     "name": "name, version, isFunctional",
+     "expected": "\"Lean\"\n4\ntrue\n"
+    }
+   ]
+  },
+  {
+   "id": "functions",
+   "title": "Defining Functions",
+   "chapterId": "functions",
+   "content": "## Functions in Lean\n\nFunctions are defined with `def`, just like constants — but with parameters:\n\n```lean\ndef double (n : Nat) : Nat := n * 2\n```\n\n- `double` is the function name\n- `(n : Nat)` is a parameter with its type\n- `: Nat` is the return type\n- `n * 2` is the body\n\nCall the function by writing its name followed by the argument (no parentheses needed):\n\n```lean\n#eval double 5    -- 10\n#eval double 21   -- 42\n```\n\n## Dependent Types Preview\n\nIn Lean, function types can be **dependent** — the return type can refer to the input value. For example, a function could return a different type based on which argument it receives. The general function type `(x : A) → B x` says \"given an `x` of type `A`, return something of type `B x`\" where `B` may depend on `x`. When `B` does not depend on `x`, this simplifies to the ordinary function type `A → B`. This is what distinguishes Lean from languages like Haskell or OCaml.\n\n## Your Turn\n\nDefine a function `triple` that multiplies its argument by 3.\n",
+   "starterCode": "def triple (n : Nat) : Nat := n * 3\n\n#eval triple 5\n#eval triple 10\n#eval triple 0\n",
+   "solution": "def triple (n : Nat) : Nat := n * 3\n\n#eval triple 5\n#eval triple 10\n#eval triple 0\n",
+   "tests": [
+    {
+     "name": "triple 5 = 15",
+     "code": "{{FUNC}}\n#eval triple 5",
+     "expected": "15\n"
+    },
+    {
+     "name": "triple 10 = 30",
+     "code": "{{FUNC}}\n#eval triple 10",
+     "expected": "30\n"
+    },
+    {
+     "name": "triple 0 = 0",
+     "code": "{{FUNC}}\n#eval triple 0",
+     "expected": "0\n"
+    }
+   ]
+  },
+  {
+   "id": "multiple-params",
+   "title": "Multiple Parameters",
+   "chapterId": "functions",
+   "content": "## Functions with Multiple Parameters\n\nAdd more parameters by listing them in parentheses:\n\n```lean\ndef add (a : Nat) (b : Nat) : Nat := a + b\n\n#eval add 3 5    -- 8\n```\n\nParameters of the same type can be grouped:\n\n```lean\ndef multiply (x y : Nat) : Nat := x * y\n\n#eval multiply 6 7    -- 42\n```\n\nWhen calling a function, separate arguments with spaces:\n\n```lean\n#eval add 10 20    -- 30\n```\n\n## Your Turn\n\nDefine a function `power` that computes `base ^ exp` (base raised to the exponent).\n\nUse the `^` operator for exponentiation.\n",
+   "starterCode": "def power (base : Nat) (exp : Nat) : Nat := base ^ exp\n\n#eval power 2 10\n#eval power 3 4\n#eval power 5 0\n",
+   "solution": "def power (base : Nat) (exp : Nat) : Nat := base ^ exp\n\n#eval power 2 10\n#eval power 3 4\n#eval power 5 0\n",
+   "tests": [
+    {
+     "name": "power 2 10 = 1024",
+     "code": "{{FUNC}}\n#eval power 2 10",
+     "expected": "1024\n"
+    },
+    {
+     "name": "power 3 4 = 81",
+     "code": "{{FUNC}}\n#eval power 3 4",
+     "expected": "81\n"
+    },
+    {
+     "name": "power 5 0 = 1",
+     "code": "{{FUNC}}\n#eval power 5 0",
+     "expected": "1\n"
+    }
+   ]
+  },
+  {
+   "id": "if-then-else",
+   "title": "If-Then-Else",
+   "chapterId": "functions",
+   "content": "## Conditional Expressions\n\nIn Lean, `if`/`then`/`else` is an expression (not a statement), so it always returns a value:\n\n```lean\ndef max (a b : Nat) : Nat :=\n  if a >= b then a else b\n\n#eval max 10 20    -- 20\n#eval max 30 5     -- 30\n```\n\nBoth branches must have the same type.\n\nYou can nest if-then-else:\n\n```lean\ndef classify (n : Nat) : String :=\n  if n == 0 then \"zero\"\n  else if n < 10 then \"small\"\n  else \"large\"\n```\n\n## Your Turn\n\nDefine a function `isEven` that returns `true` if a number is even, `false` otherwise.\n\nHint: A number is even if `n % 2 == 0`.\n",
+   "starterCode": "def isEven (n : Nat) : Bool :=\n  if n % 2 == 0 then true else false\n\n#eval isEven 4\n#eval isEven 7\n#eval isEven 0\n",
+   "solution": "def isEven (n : Nat) : Bool :=\n  if n % 2 == 0 then true else false\n\n#eval isEven 4\n#eval isEven 7\n#eval isEven 0\n",
+   "tests": [
+    {
+     "name": "isEven 4 = true",
+     "code": "{{FUNC}}\n#eval isEven 4",
+     "expected": "true\n"
+    },
+    {
+     "name": "isEven 7 = false",
+     "code": "{{FUNC}}\n#eval isEven 7",
+     "expected": "false\n"
+    },
+    {
+     "name": "isEven 0 = true",
+     "code": "{{FUNC}}\n#eval isEven 0",
+     "expected": "true\n"
+    }
+   ]
+  },
+  {
+   "id": "recursion",
+   "title": "Recursion",
+   "chapterId": "functions",
+   "content": "## Recursive Functions\n\nIn Lean, functions can call themselves recursively. The key is having a base case that terminates the recursion:\n\n```lean\ndef factorial (n : Nat) : Nat :=\n  if n == 0 then 1 else n * factorial (n - 1)\n\n#eval factorial 5    -- 120\n#eval factorial 0    -- 1\n```\n\nThe Fibonacci sequence is another classic recursive function:\n\n```lean\ndef fibonacci (n : Nat) : Nat :=\n  if n <= 1 then n\n  else fibonacci (n - 1) + fibonacci (n - 2)\n```\n\nLean verifies that recursive functions terminate (for `Nat`, each recursive call must use a smaller number).\n\n## Termination and Proofs\n\nThis termination checking is actually connected to Lean's role as a **theorem prover**. In Lean's type theory, every function must be total (defined for all inputs and guaranteed to terminate). For recursive functions on `Nat`, Lean automatically checks that the argument decreases on each call — this is called **structural recursion**. If Lean cannot verify termination automatically, you can provide a `decreasing_by` proof using **tactics** (Lean's proof language). Tactics like `simp`, `omega`, and `exact` let you guide the prover step by step. This is a taste of how programming and proving intertwine in Lean.\n\n## Your Turn\n\nDefine a recursive function `sumTo` that computes the sum `1 + 2 + ... + n`.\n\nBase case: `sumTo 0 = 0`\nRecursive case: `sumTo n = n + sumTo (n - 1)`\n",
+   "starterCode": "def sumTo (n : Nat) : Nat :=\n  if n == 0 then 0 else n + sumTo (n - 1)\n\n#eval sumTo 5\n#eval sumTo 10\n#eval sumTo 0\n",
+   "solution": "def sumTo (n : Nat) : Nat :=\n  if n == 0 then 0 else n + sumTo (n - 1)\n\n#eval sumTo 5\n#eval sumTo 10\n#eval sumTo 0\n",
+   "tests": [
+    {
+     "name": "sumTo 5 = 15",
+     "code": "{{FUNC}}\n#eval sumTo 5",
+     "expected": "15\n"
+    },
+    {
+     "name": "sumTo 10 = 55",
+     "code": "{{FUNC}}\n#eval sumTo 10",
+     "expected": "55\n"
+    },
+    {
+     "name": "sumTo 0 = 0",
+     "code": "{{FUNC}}\n#eval sumTo 0",
+     "expected": "0\n"
+    }
+   ]
+  },
+  {
+   "id": "lists",
+   "title": "Lists",
+   "chapterId": "lists",
+   "content": "## Lists in Lean\n\nLists are written with square brackets and comma-separated elements:\n\n```lean\ndef nums := [1, 2, 3, 4, 5]\n```\n\nUseful operations:\n\n```lean\n#eval [1, 2, 3].length       -- 3\n#eval [1, 2] ++ [3, 4, 5]    -- [1, 2, 3, 4, 5]\n#eval [1, 2, 3].reverse      -- [3, 2, 1]\n```\n\nYou can also prepend an element using `::` (the cons operator):\n\n```lean\n#eval 0 :: [1, 2, 3]    -- [0, 1, 2, 3]\n```\n\n## Lists Are an Inductive Type\n\nUnder the hood, `List` in Lean is defined as an **inductive type**:\n\n```lean\ninductive List (α : Type) where\n  | nil  : List α\n  | cons : α → List α → List α\n```\n\nThis says a list is either empty (`nil`, written `[]`) or an element followed by another list (`cons`, written `x :: xs`). Inductive types are how Lean defines all data structures — natural numbers, booleans, option types, trees, and more. The `inductive` keyword tells Lean to generate pattern matching and recursion principles automatically. Notice that `List` takes a type parameter `α` — this is a **dependent type** in action: `List` is a function from types to types.\n\n## Your Turn\n\nEvaluate:\n1. The length of `[10, 20, 30, 40]`\n2. The concatenation of `[1, 2, 3]` and `[4, 5, 6]`\n3. The reverse of `[1, 2, 3, 4, 5]`\n",
+   "starterCode": "#eval [10, 20, 30, 40].length\n#eval [1, 2, 3] ++ [4, 5, 6]\n#eval [1, 2, 3, 4, 5].reverse\n",
+   "solution": "#eval [10, 20, 30, 40].length\n#eval [1, 2, 3] ++ [4, 5, 6]\n#eval [1, 2, 3, 4, 5].reverse\n",
+   "tests": [
+    {
+     "name": "length, append, and reverse on lists",
+     "expected": "4\n[1, 2, 3, 4, 5, 6]\n[5, 4, 3, 2, 1]\n"
+    }
+   ]
+  },
+  {
+   "id": "pattern-matching",
+   "title": "Pattern Matching",
+   "chapterId": "lists",
+   "content": "## Pattern Matching\n\nPattern matching is one of Lean's most powerful features. It lets you inspect a value and branch on its structure.\n\nUse `match` to pattern match:\n\n```lean\ndef describe (n : Nat) : String :=\n  match n with\n  | 0 => \"zero\"\n  | 1 => \"one\"\n  | _ => \"many\"\n\n#eval describe 0    -- \"zero\"\n#eval describe 1    -- \"one\"\n#eval describe 42   -- \"many\"\n```\n\nThe `_` pattern is a wildcard that matches anything.\n\nYou can also define functions with pattern matching directly:\n\n```lean\ndef isZero : Nat → Bool\n  | 0 => true\n  | _ => false\n```\n\n## Pattern Matching and Inductive Types\n\nPattern matching works hand-in-hand with **inductive types**. When you pattern match on a `Nat`, you are actually matching on its constructors: `Nat.zero` (written `0`) and `Nat.succ n` (written `n + 1`). This is because `Nat` is itself an inductive type:\n\n```lean\ninductive Nat where\n  | zero : Nat\n  | succ : Nat → Nat\n```\n\nEvery inductive type gets pattern matching for free — the compiler generates all the necessary machinery. This is also the foundation of **proof tactics** in Lean: the `cases` tactic performs case analysis (pattern matching) on a hypothesis, and the `induction` tactic generates recursive proof goals matching the constructors of an inductive type.\n\n## Your Turn\n\nDefine a function `grade` that takes a score (Nat) and returns a letter grade:\n- `90` or more → `\"A\"`\n- `80` or more → `\"B\"`\n- `70` or more → `\"C\"`\n- anything else → `\"F\"`\n\nUse `if-then-else` inside a `def`.\n",
+   "starterCode": "def grade (score : Nat) : String :=\n  if score >= 90 then \"A\"\n  else if score >= 80 then \"B\"\n  else if score >= 70 then \"C\"\n  else \"F\"\n\n#eval grade 95\n#eval grade 82\n#eval grade 71\n#eval grade 60\n",
+   "solution": "def grade (score : Nat) : String :=\n  if score >= 90 then \"A\"\n  else if score >= 80 then \"B\"\n  else if score >= 70 then \"C\"\n  else \"F\"\n\n#eval grade 95\n#eval grade 82\n#eval grade 71\n#eval grade 60\n",
+   "tests": [
+    {
+     "name": "grade 95 = \"A\"",
+     "code": "{{FUNC}}\n#eval grade 95",
+     "expected": "\"A\"\n"
+    },
+    {
+     "name": "grade 82 = \"B\"",
+     "code": "{{FUNC}}\n#eval grade 82",
+     "expected": "\"B\"\n"
+    },
+    {
+     "name": "grade 71 = \"C\"",
+     "code": "{{FUNC}}\n#eval grade 71",
+     "expected": "\"C\"\n"
+    },
+    {
+     "name": "grade 60 = \"F\"",
+     "code": "{{FUNC}}\n#eval grade 60",
+     "expected": "\"F\"\n"
+    }
+   ]
+  },
+  {
+   "id": "list-recursion",
+   "title": "Recursion on Lists",
+   "chapterId": "lists",
+   "content": "## Recursive Functions on Lists\n\nLists have two forms — empty (`[]`) and non-empty (`head :: tail`). You can match on these to write recursive functions:\n\n```lean\ndef mySum : List Nat → Nat\n  | [] => 0\n  | x :: xs => x + mySum xs\n\n#eval mySum [1, 2, 3, 4, 5]    -- 15\n```\n\nReading this:\n- If the list is empty (`[]`), the sum is `0`\n- Otherwise, the list is `x :: xs` — head `x` and tail `xs` — so the sum is `x + mySum xs`\n\nSimilarly for counting elements:\n\n```lean\ndef myLength : List Nat → Nat\n  | [] => 0\n  | _ :: xs => 1 + myLength xs\n```\n\n## Structural Recursion and the Induction Principle\n\nWhen you write a recursive function on a list by matching `[]` and `x :: xs`, you are performing **structural recursion** — each recursive call operates on a strictly smaller piece of the input. This pattern mirrors the **induction principle** for lists: to prove a property holds for all lists, prove it for the empty list (base case) and prove that if it holds for `xs` then it holds for `x :: xs` (inductive step).\n\nIn Lean's theorem-proving mode, the `induction` tactic automates exactly this pattern. For example, to prove that `myLength (xs ++ ys) = myLength xs + myLength ys`, you would use `induction xs` and Lean generates two goals matching the two constructors of `List`. Proof **tactics** like `simp`, `rfl`, and `induction` are the tools that make Lean a practical theorem prover.\n\n## Your Turn\n\nDefine `myProduct` that multiplies all elements in a list.\n- Empty list → `1` (the multiplicative identity)\n- Non-empty → first element times the product of the rest\n",
+   "starterCode": "def myProduct : List Nat → Nat\n  | [] => 1\n  | x :: xs => x * myProduct xs\n\n#eval myProduct [1, 2, 3, 4, 5]\n#eval myProduct [2, 3, 4]\n#eval myProduct []\n",
+   "solution": "def myProduct : List Nat → Nat\n  | [] => 1\n  | x :: xs => x * myProduct xs\n\n#eval myProduct [1, 2, 3, 4, 5]\n#eval myProduct [2, 3, 4]\n#eval myProduct []\n",
+   "tests": [
+    {
+     "name": "myProduct [1,2,3,4,5] = 120",
+     "code": "{{FUNC}}\n#eval myProduct [1, 2, 3, 4, 5]",
+     "expected": "120\n"
+    },
+    {
+     "name": "myProduct [2,3,4] = 24",
+     "code": "{{FUNC}}\n#eval myProduct [2, 3, 4]",
+     "expected": "24\n"
+    },
+    {
+     "name": "myProduct [] = 1",
+     "code": "{{FUNC}}\n#eval myProduct []",
+     "expected": "1\n"
+    }
+   ]
+  },
+  {
+   "id": "lambdas",
+   "title": "Lambda Functions",
+   "chapterId": "functional",
+   "content": "## Anonymous Functions (Lambdas)\n\nIn Lean, you can create functions without naming them using `fun`:\n\n```lean\nfun x => x * 2\n```\n\nThis creates a function that takes `x` and returns `x * 2`. You can assign it to a name:\n\n```lean\ndef double := fun (x : Nat) => x * 2\n\n#eval double 7    -- 14\n```\n\nLambdas with multiple parameters:\n\n```lean\ndef add := fun (x y : Nat) => x + y\n\n#eval add 3 4    -- 7\n```\n\nLambdas are most useful when you need to pass a function as an argument (which we will see in the next lessons).\n\n## Your Turn\n\nDefine `square` as a lambda that squares a number, and `negate` as a lambda that subtracts a number from 10.\n",
+   "starterCode": "def square := fun (x : Nat) => x * x\ndef addTen := fun (x : Nat) => x + 10\n\n#eval square 7\n#eval square 12\n#eval addTen 5\n#eval addTen 32\n",
+   "solution": "def square := fun (x : Nat) => x * x\ndef addTen := fun (x : Nat) => x + 10\n\n#eval square 7\n#eval square 12\n#eval addTen 5\n#eval addTen 32\n",
+   "tests": [
+    {
+     "name": "square 7 = 49",
+     "code": "{{FUNC}}\n#eval square 7",
+     "expected": "49\n"
+    },
+    {
+     "name": "square 12 = 144",
+     "code": "{{FUNC}}\n#eval square 12",
+     "expected": "144\n"
+    },
+    {
+     "name": "addTen 5 = 15",
+     "code": "{{FUNC}}\n#eval addTen 5",
+     "expected": "15\n"
+    },
+    {
+     "name": "addTen 32 = 42",
+     "code": "{{FUNC}}\n#eval addTen 32",
+     "expected": "42\n"
+    }
+   ]
+  },
+  {
+   "id": "map-filter",
+   "title": "Map and Filter",
+   "chapterId": "functional",
+   "content": "## Higher-Order Functions: Map and Filter\n\nHigher-order functions take other functions as arguments. Two of the most important are `map` and `filter`.\n\n**`map`** applies a function to every element of a list:\n\n```lean\n#eval [1, 2, 3, 4, 5].map (fun x => x * 2)\n-- [2, 4, 6, 8, 10]\n```\n\n**`filter`** keeps only elements that satisfy a predicate:\n\n```lean\n#eval [1, 2, 3, 4, 5, 6].filter (fun x => x % 2 == 0)\n-- [2, 4, 6]\n```\n\nYou can chain them together:\n\n```lean\n#eval [1, 2, 3, 4, 5, 6].filter (fun x => x % 2 == 0)\n       |>.map (fun x => x * x)\n-- [4, 16, 36]\n```\n\n## Your Turn\n\n1. Use `map` to square every element of `[1, 2, 3, 4, 5]`\n2. Use `filter` to keep only numbers greater than 3 from `[1, 2, 3, 4, 5, 6]`\n",
+   "starterCode": "#eval [1, 2, 3, 4, 5].map (fun x => x * x)\n#eval [1, 2, 3, 4, 5, 6].filter (fun x => x > 3)\n",
+   "solution": "#eval [1, 2, 3, 4, 5].map (fun x => x * x)\n#eval [1, 2, 3, 4, 5, 6].filter (fun x => x > 3)\n",
+   "tests": [
+    {
+     "name": "map squares",
+     "code": "#eval [1, 2, 3, 4, 5].map (fun x => x * x)",
+     "expected": "[1, 4, 9, 16, 25]\n"
+    },
+    {
+     "name": "filter > 3",
+     "code": "#eval [1, 2, 3, 4, 5, 6].filter (fun x => x > 3)",
+     "expected": "[4, 5, 6]\n"
+    }
+   ]
+  },
+  {
+   "id": "fold",
+   "title": "Fold",
+   "chapterId": "functional",
+   "content": "## Folding Lists\n\n`foldl` (fold left) reduces a list to a single value by applying a function repeatedly:\n\n```lean\n#eval [1, 2, 3, 4, 5].foldl (fun acc x => acc + x) 0\n-- 15\n```\n\nReading this: start with accumulator `0`, then for each element `x`, compute the new accumulator `acc + x`.\n\n`foldl` is the basis for many computations:\n\n```lean\n-- Sum\ndef mySum (xs : List Nat) : Nat := xs.foldl (fun acc x => acc + x) 0\n\n-- Product\ndef myProduct (xs : List Nat) : Nat := xs.foldl (fun acc x => acc * x) 1\n\n-- Maximum (given non-empty list)\ndef myMax (xs : List Nat) : Nat := xs.foldl (fun acc x => if x > acc then x else acc) 0\n```\n\n## Your Turn\n\nDefine `countEvens` that counts how many even numbers are in a list using `foldl`.\n\nHint: The accumulator starts at `0`, and for each element you add `1` if it's even, `0` otherwise.\n",
+   "starterCode": "def countEvens (xs : List Nat) : Nat :=\n  xs.foldl (fun acc x => if x % 2 == 0 then acc + 1 else acc) 0\n\n#eval countEvens [1, 2, 3, 4, 5, 6]\n#eval countEvens [1, 3, 5, 7]\n#eval countEvens [2, 4, 6, 8]\n",
+   "solution": "def countEvens (xs : List Nat) : Nat :=\n  xs.foldl (fun acc x => if x % 2 == 0 then acc + 1 else acc) 0\n\n#eval countEvens [1, 2, 3, 4, 5, 6]\n#eval countEvens [1, 3, 5, 7]\n#eval countEvens [2, 4, 6, 8]\n",
+   "tests": [
+    {
+     "name": "countEvens [1..6] = 3",
+     "code": "{{FUNC}}\n#eval countEvens [1, 2, 3, 4, 5, 6]",
+     "expected": "3\n"
+    },
+    {
+     "name": "countEvens all odd = 0",
+     "code": "{{FUNC}}\n#eval countEvens [1, 3, 5, 7]",
+     "expected": "0\n"
+    },
+    {
+     "name": "countEvens all even = 4",
+     "code": "{{FUNC}}\n#eval countEvens [2, 4, 6, 8]",
+     "expected": "4\n"
+    }
+   ]
+  }
+ ]
+}

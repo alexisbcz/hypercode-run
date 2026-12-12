@@ -1,0 +1,390 @@
+{
+ "id": "sqlite",
+ "title": "SQLite",
+ "description": "SQLiteLearn SQLite from scratch. Master queries, schema design, CRUD operations, window functions, and JSON functions in the world's most deployed database.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><ellipse cx=\"13\" cy=\"7\" rx=\"9\" ry=\"3.5\" fill=\"#0F6197\"></ellipse><rect x=\"4\" y=\"7\" width=\"18\" height=\"16\" fill=\"#003B57\"></rect><ellipse cx=\"13\" cy=\"23\" rx=\"9\" ry=\"3.5\" fill=\"#0F6197\"></ellipse><ellipse cx=\"13\" cy=\"7\" rx=\"9\" ry=\"3.5\" fill=\"#1A8BBD\"></ellipse><path d=\"M22 12 Q28 12 28 7 Q28 2 22 2\" stroke=\"#4FC3F7\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"></path></svg>",
+ "language": "sqlite",
+ "runtimeLabel": "SQLite runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "getting-started",
+   "title": "Getting Started"
+  },
+  {
+   "id": "schema",
+   "title": "Schema"
+  },
+  {
+   "id": "crud",
+   "title": "CRUD Operations"
+  },
+  {
+   "id": "querying",
+   "title": "Querying"
+  },
+  {
+   "id": "sqlite-features",
+   "title": "SQLite Features"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why SQLite?\n\nSQLite is the most widely deployed database engine in the world. Unlike PostgreSQL or MySQL, SQLite is a library embedded directly in your application — no server, no configuration, no installation.\n\n- **Everywhere** -- iOS, Android, Firefox, Python stdlib, Bun, every major browser. An estimated one trillion SQLite databases are in active use.\n- **Zero setup** -- A single `.db` file. Open it, query it, done.\n- **Standard SQL** -- Most SQL you learn here — SELECT, JOIN, GROUP BY, window functions, CTEs — works identically in PostgreSQL and MySQL.\n- **Serverless** -- Perfect for local apps, mobile, embedded devices, testing, and prototyping.\n- **Fast** -- For read-heavy workloads on a single machine, SQLite often outperforms client-server databases.\n\n## The Story\n\nSQLite was created by D. Richard Hipp in 2000, originally for the US Navy to manage guided missile destroyer software. Hipp designed it to work without a server — the entire database is a single file that the application reads and writes directly.\n\nIn 2000, a database without a server was an unusual idea. Today it is a design pattern that powers billions of applications. SQLite is public domain — no license, no restrictions.\n\n## What You Will Learn\n\nThis course contains **15 lessons** organized into **5 chapters**:\n\n1. **Getting Started** -- SELECT, WHERE, ORDER BY, LIMIT, and SQLite's flexible type system.\n2. **Schema** -- CREATE TABLE, INTEGER PRIMARY KEY, constraints, and ALTER TABLE.\n3. **CRUD Operations** -- INSERT, UPDATE, DELETE, and conflict resolution.\n4. **Querying** -- JOINs, aggregations, GROUP BY, and Common Table Expressions.\n5. **SQLite Features** -- Window functions and JSON functions built into SQLite.\n\nEach lesson explains a concept with examples and gives you an exercise to practice against a live SQLite database in your browser.\n\nLet's get started.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## Congratulations\n\nYou have completed all 15 lessons. You now understand SQLite's fundamentals: querying, filtering, sorting, schema management, CRUD operations, joins, aggregations, CTEs, window functions, and JSON.\n\n## What to Explore Next\n\n- **Full-text search** -- SQLite's FTS5 extension for fast text search.\n- **Virtual tables** -- Custom table implementations (CSV files, R-tree spatial indexes).\n- **WAL mode** -- Write-Ahead Logging for better concurrent read performance.\n- **Transactions** -- BEGIN/COMMIT/ROLLBACK and SAVEPOINT for atomicity.\n- **Indexes** -- CREATE INDEX, covering indexes, and EXPLAIN QUERY PLAN.\n\n## Use SQLite in Your Projects\n\n- **Bun** -- `import { Database } from \"bun:sqlite\"` — the fastest SQLite API in any runtime.\n- **Python** -- `import sqlite3` — in the standard library, zero install.\n- **Node.js** -- `better-sqlite3` or `@libsql/client` for async remote SQLite (Turso).\n- **Go** -- `github.com/mattn/go-sqlite3` or the pure-Go `modernc.org/sqlite`.\n\n## References\n\n- [SQLite Official Documentation](https://www.sqlite.org/docs.html) — thorough and well-organized.\n- [SQLite Tutorial](https://www.sqlitetutorial.net/) — practical examples.\n- [Bun SQLite docs](https://bun.sh/docs/api/sqlite) — fastest SQLite API in JS/TS.\n"
+ },
+ "lessons": [
+  {
+   "id": "intro",
+   "title": "What is SQLite?",
+   "chapterId": "getting-started",
+   "content": "## What is SQLite?\n\nSQLite is the most widely deployed database engine in the world. Unlike client-server databases such as PostgreSQL or MySQL, SQLite is a **library** embedded directly into your application. There is no separate server process, no configuration, and no installation.\n\n### Where is SQLite Used?\n\nSQLite is literally everywhere:\n\n- **iOS and Android** — Every app that stores local data uses SQLite. Your contacts, messages, and photos are stored in SQLite databases.\n- **Firefox** — Bookmarks, history, cookies, and extensions are SQLite databases.\n- **Python** — The `sqlite3` module is part of the standard library. No installation needed.\n- **Bun** — Built-in `bun:sqlite` with a fast native API.\n- **Browsers** — Web SQL (deprecated but widely used), IndexedDB internals.\n- **Embedded systems** — Airplanes, cars, medical devices.\n\nAccording to its author D. Richard Hipp, there are likely more than **one trillion** SQLite databases currently in active use.\n\n### SQLite vs. Traditional Databases\n\n| Feature | SQLite | PostgreSQL/MySQL |\n|---------|--------|-----------------|\n| Server | None (embedded) | Separate process |\n| Setup | Zero | Installation + config |\n| File | Single `.db` file | Multiple data files |\n| Concurrency | Single writer | Multiple writers |\n| Scale | Millions of rows | Billions of rows |\n| Use case | Local/embedded | Server/multi-user |\n\nSQLite is not trying to compete with server databases. It excels at a different set of problems: local storage, embedded applications, testing, prototyping, and small-to-medium datasets.\n\n### SQL Compatibility\n\nSQLite supports most of standard SQL. The syntax you learn here — `SELECT`, `WHERE`, `JOIN`, `GROUP BY`, window functions, CTEs — works in PostgreSQL and MySQL too, with minor variations.\n\nThe key SQLite-specific things to know:\n- Type system is **flexible** (type affinity rather than strict types)\n- Uses `INTEGER PRIMARY KEY` instead of `SERIAL`\n- Has `json_extract()` for JSON, `pragma_table_info()` for schema inspection\n\n### The Exercise Database\n\nThroughout this course, you will work with a sample store database:\n\n| Table | Columns |\n|-------|---------|\n| `products` | id, name, price, category |\n| `users` | id, name, email |\n| `customers` | id, name, email |\n| `orders` | id, customer_id, product_id, quantity, total |\n\n### Your Task\n\nSelect all columns from the `products` table to see what data we are working with.",
+   "starterCode": "-- Select everything from products\nSELECT",
+   "solution": "SELECT * FROM products;",
+   "tests": [
+    {
+     "name": "returns all 8 products",
+     "expected": "{\"type\":\"rowCount\",\"value\":8}"
+    },
+    {
+     "name": "returns name and price columns",
+     "expected": "{\"type\":\"contains\",\"columns\":[\"name\",\"price\"]}"
+    }
+   ]
+  },
+  {
+   "id": "filtering",
+   "title": "Filtering with WHERE",
+   "chapterId": "getting-started",
+   "content": "## The WHERE Clause\n\nThe `WHERE` clause filters rows based on one or more conditions. Only rows where the condition evaluates to true are included in the result.\n\n```sql\nSELECT * FROM products WHERE category = 'Electronics';\n```\n\n### Comparison Operators\n\n| Operator | Meaning |\n|----------|---------|\n| `=` | Equal |\n| `<>` or `!=` | Not equal |\n| `<` | Less than |\n| `>` | Greater than |\n| `<=` | Less than or equal |\n| `>=` | Greater than or equal |\n\n```sql\nSELECT name, price FROM products WHERE price < 20;\nSELECT name, price FROM products WHERE price >= 50;\n```\n\n### AND, OR, NOT\n\nCombine conditions with logical operators:\n\n```sql\n-- Both conditions must be true\nSELECT * FROM products WHERE category = 'Office' AND price < 20;\n\n-- Either condition must be true\nSELECT * FROM products WHERE category = 'Kitchen' OR category = 'Accessories';\n\n-- Negates the condition\nSELECT * FROM products WHERE NOT category = 'Electronics';\n```\n\nUse parentheses to control precedence:\n\n```sql\nSELECT * FROM products\nWHERE (category = 'Office' OR category = 'Kitchen') AND price < 40;\n```\n\n### LIKE — Pattern Matching\n\n`LIKE` matches text patterns using wildcards:\n- `%` — matches any sequence of characters (including none)\n- `_` — matches exactly one character\n\n```sql\n-- Products whose name starts with 'C'\nSELECT * FROM products WHERE name LIKE 'C%';\n\n-- Products with 'Maker' anywhere in the name\nSELECT * FROM products WHERE name LIKE '%Maker%';\n```\n\nSQLite's `LIKE` is **case-insensitive** for ASCII characters by default.\n\n### IN — Match a List\n\n`IN` checks if a value matches any value in a list:\n\n```sql\nSELECT * FROM products WHERE category IN ('Electronics', 'Kitchen');\n```\n\nThis is equivalent to:\n```sql\nSELECT * FROM products WHERE category = 'Electronics' OR category = 'Kitchen';\n```\n\n### BETWEEN — Range Check\n\n`BETWEEN` checks if a value falls within an inclusive range:\n\n```sql\nSELECT * FROM products WHERE price BETWEEN 10 AND 60;\n```\n\n### IS NULL / IS NOT NULL\n\nCheck for missing values:\n\n```sql\nSELECT * FROM orders WHERE customer_id IS NULL;\nSELECT * FROM products WHERE category IS NOT NULL;\n```\n\nNever use `= NULL` — it always returns false. Always use `IS NULL`.\n\n### Your Task\n\nSelect the `name` and `price` of all products in the `'Office'` category with a price less than `20`.",
+   "starterCode": "-- Select name and price of Office products under $20\nSELECT name, price FROM products\nWHERE",
+   "solution": "SELECT name, price FROM products\nWHERE category = 'Office' AND price < 20;",
+   "tests": [
+    {
+     "name": "returns name and price columns",
+     "expected": "{\"type\":\"contains\",\"columns\":[\"name\",\"price\"]}"
+    },
+    {
+     "name": "returns 2 matching products",
+     "expected": "{\"type\":\"rowCount\",\"value\":2}"
+    }
+   ]
+  },
+  {
+   "id": "sorting-limiting",
+   "title": "Sorting and Limiting",
+   "chapterId": "getting-started",
+   "content": "## ORDER BY\n\nThe `ORDER BY` clause sorts query results. Without it, the order of rows is undefined — SQLite may return them in any order.\n\n```sql\nSELECT name, price FROM products ORDER BY price;\n```\n\nThis returns products sorted by price from lowest to highest (ascending order by default).\n\n### ASC and DESC\n\nUse `ASC` (ascending, default) or `DESC` (descending) to control sort direction:\n\n```sql\n-- Cheapest first (ascending, default)\nSELECT name, price FROM products ORDER BY price ASC;\n\n-- Most expensive first (descending)\nSELECT name, price FROM products ORDER BY price DESC;\n```\n\n### Sorting by Multiple Columns\n\nList multiple columns to sort by, separated by commas. The second column is used to break ties in the first:\n\n```sql\nSELECT name, category, price\nFROM products\nORDER BY category ASC, price DESC;\n```\n\nThis sorts by category alphabetically, and within each category, by price from highest to lowest.\n\n### LIMIT\n\n`LIMIT` restricts the number of rows returned:\n\n```sql\n-- Return only the first 3 rows\nSELECT name, price FROM products ORDER BY price DESC LIMIT 3;\n```\n\nAlways combine `LIMIT` with `ORDER BY` in practice — otherwise you get an arbitrary subset of rows, which is rarely useful.\n\n### OFFSET\n\n`OFFSET` skips a number of rows before returning results. Use it with `LIMIT` for pagination:\n\n```sql\n-- Page 1: rows 1-3\nSELECT name, price FROM products ORDER BY id LIMIT 3 OFFSET 0;\n\n-- Page 2: rows 4-6\nSELECT name, price FROM products ORDER BY id LIMIT 3 OFFSET 3;\n\n-- Page 3: rows 7-8\nSELECT name, price FROM products ORDER BY id LIMIT 3 OFFSET 6;\n```\n\nSQLite also supports a shorthand: `LIMIT offset, count`. For example, `LIMIT 3, 3` skips 3 rows and returns 3. This is non-standard — prefer the `LIMIT ... OFFSET ...` form for clarity.\n\n### NULL Ordering\n\nBy default, `NULL` values sort last in ascending order and first in descending order. SQLite follows standard behavior here.\n\n### Your Task\n\nSelect the `name` and `price` of the **3 most expensive** products, sorted by price descending.",
+   "starterCode": "-- Select the 3 most expensive products\nSELECT name, price FROM products",
+   "solution": "SELECT name, price FROM products ORDER BY price DESC LIMIT 3;",
+   "tests": [
+    {
+     "name": "returns name and price columns",
+     "expected": "{\"type\":\"contains\",\"columns\":[\"name\",\"price\"]}"
+    },
+    {
+     "name": "returns exactly 3 rows",
+     "expected": "{\"type\":\"rowCount\",\"value\":3}"
+    },
+    {
+     "name": "first row is Laptop (most expensive at 999.99)",
+     "expected": "{\"type\":\"exact\",\"value\":\"Laptop\"}"
+    },
+    {
+     "name": "includes Headphones (2nd most expensive)",
+     "expected": "{\"type\":\"contains\",\"value\":\"Headphones\"}"
+    }
+   ]
+  },
+  {
+   "id": "data-types",
+   "title": "Data Types and NULL",
+   "chapterId": "getting-started",
+   "content": "## SQLite's Type System\n\nSQLite has a unique approach to types called **type affinity**. Unlike most databases that enforce strict column types, SQLite is flexible: a column declared as `INTEGER` can store text, and a column declared as `TEXT` can store a number. The declared type is just a hint that influences how SQLite coerces values.\n\n### Storage Classes\n\nSQLite has five storage classes — the actual types values are stored as:\n\n| Storage Class | Description |\n|--------------|-------------|\n| `NULL` | A missing value |\n| `INTEGER` | Signed integer (1, 2, 3, 4, 6, or 8 bytes) |\n| `REAL` | 8-byte IEEE 754 floating-point number |\n| `TEXT` | UTF-8 or UTF-16 string |\n| `BLOB` | Binary data, stored exactly as input |\n\n### Type Affinity\n\nWhen you declare a column with a type name, SQLite maps it to one of five affinities: TEXT, NUMERIC, INTEGER, REAL, or BLOB. This determines how SQLite tries to coerce inserted values:\n\n```sql\n-- All of these declare INTEGER affinity\nCREATE TABLE t (a INT, b INTEGER, c TINYINT, d BIGINT);\n\n-- TEXT affinity\nCREATE TABLE t (a TEXT, b VARCHAR(100), c CHAR(10));\n\n-- REAL affinity\nCREATE TABLE t (a REAL, b FLOAT, c DOUBLE);\n\n-- NUMERIC affinity (can store either integer or real)\nCREATE TABLE t (a NUMERIC, b DECIMAL(10,2));\n```\n\n### TYPEOF()\n\nThe `TYPEOF()` function returns the storage class of any value:\n\n```sql\nSELECT\n  TYPEOF(1),          -- 'integer'\n  TYPEOF(1.5),        -- 'real'\n  TYPEOF('hello'),    -- 'text'\n  TYPEOF(NULL),       -- 'null'\n  TYPEOF(x'ff00');    -- 'blob'\n```\n\nYou can use `TYPEOF()` on column values to inspect what SQLite actually stored:\n\n```sql\nSELECT name, price, TYPEOF(price) FROM products;\n```\n\n### NULL in SQLite\n\n`NULL` represents a missing or unknown value. It propagates through expressions:\n\n```sql\nSELECT NULL + 1;     -- NULL\nSELECT NULL = NULL;  -- NULL (not TRUE!)\nSELECT NULL OR TRUE; -- TRUE\nSELECT NULL AND FALSE; -- FALSE\n```\n\nKey rules:\n- `NULL = NULL` is `NULL`, not `TRUE`. Use `IS NULL` to check for null.\n- Any arithmetic with `NULL` returns `NULL`.\n- Aggregate functions (`COUNT`, `SUM`, etc.) ignore `NULL` values, except `COUNT(*)`.\n\n### COALESCE and IFNULL\n\nReplace `NULL` with a default value:\n\n```sql\n-- COALESCE returns the first non-NULL argument\nSELECT COALESCE(NULL, NULL, 42); -- 42\n\n-- IFNULL is a SQLite shorthand for COALESCE with two arguments\nSELECT IFNULL(NULL, 'default'); -- 'default'\n\n-- Practical use: treat NULL prices as 0\nSELECT name, IFNULL(price, 0) AS price FROM products;\n```\n\n### Your Task\n\nUse `TYPEOF()` to select the `name`, `price`, and the type of the price column as `price_type` from all products.",
+   "starterCode": "-- Select name, price, and typeof(price) as price_type\nSELECT name, price,",
+   "solution": "SELECT name, price, TYPEOF(price) AS price_type FROM products;",
+   "tests": [
+    {
+     "name": "returns name, price, and price_type columns",
+     "expected": "{\"type\":\"contains\",\"columns\":[\"name\",\"price\",\"price_type\"]}"
+    },
+    {
+     "name": "returns all 8 products",
+     "expected": "{\"type\":\"rowCount\",\"value\":8}"
+    }
+   ]
+  },
+  {
+   "id": "creating-tables",
+   "title": "Creating Tables",
+   "chapterId": "schema",
+   "content": "## CREATE TABLE\n\nThe `CREATE TABLE` statement defines the structure of a new table. You specify the table name and a list of columns, each with a name and an optional type affinity:\n\n```sql\nCREATE TABLE employees (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  name TEXT NOT NULL,\n  email TEXT UNIQUE NOT NULL,\n  department TEXT,\n  salary REAL\n);\n```\n\n### INTEGER PRIMARY KEY\n\nIn SQLite, `INTEGER PRIMARY KEY` is special. A column declared as `INTEGER PRIMARY KEY` becomes an alias for the internal `rowid` — SQLite's built-in integer row identifier. This means:\n\n- The column auto-increments by default (without needing the `AUTOINCREMENT` keyword)\n- Inserting `NULL` into the column fills in the next available integer\n\n```sql\nCREATE TABLE items (\n  id INTEGER PRIMARY KEY,  -- automatically assigns 1, 2, 3, ...\n  name TEXT\n);\n```\n\n### AUTOINCREMENT\n\nAdding `AUTOINCREMENT` prevents SQLite from reusing IDs from deleted rows:\n\n```sql\nCREATE TABLE items (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  name TEXT\n);\n```\n\nWithout `AUTOINCREMENT`, if you delete the row with the highest ID and insert a new row, it could get that same ID again. With `AUTOINCREMENT`, IDs are strictly monotonically increasing — they never reuse old values.\n\nUse `AUTOINCREMENT` when row identity must be globally unique across the lifetime of the table.\n\n### CREATE TABLE IF NOT EXISTS\n\nPrevent an error when the table already exists:\n\n```sql\nCREATE TABLE IF NOT EXISTS logs (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  message TEXT NOT NULL,\n  created_at TEXT DEFAULT (datetime('now'))\n);\n```\n\n### DEFAULT Values\n\nColumns can have default values used when no value is provided at insert time:\n\n```sql\nCREATE TABLE tasks (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  title TEXT NOT NULL,\n  done INTEGER DEFAULT 0,\n  priority TEXT DEFAULT 'normal',\n  created_at TEXT DEFAULT (datetime('now'))\n);\n```\n\nNote: SQLite stores dates as TEXT (ISO 8601), REAL (Julian day), or INTEGER (Unix time). There is no dedicated `DATE` or `TIMESTAMP` type — these names just get TEXT affinity.\n\n### Your Task\n\nCreate a `books` table with the following columns:\n- `id` — integer primary key with autoincrement\n- `title` — required text\n- `author` — required text\n- `published_year` — integer\n- `price` — real number",
+   "starterCode": "-- Create the books table\nCREATE TABLE books (\n\n);",
+   "solution": "CREATE TABLE books (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  title TEXT NOT NULL,\n  author TEXT NOT NULL,\n  published_year INTEGER,\n  price REAL\n);",
+   "tests": [
+    {
+     "name": "creates books table with 5 columns",
+     "code": "{{USER_SQL}}\n---VALIDATE---\nSELECT name FROM pragma_table_info('books') ORDER BY cid;",
+     "expected": "{\"type\":\"rowCount\",\"value\":5}"
+    },
+    {
+     "name": "books table has title column",
+     "code": "{{USER_SQL}}\n---VALIDATE---\nSELECT name FROM pragma_table_info('books') WHERE name = 'title';",
+     "expected": "{\"type\":\"rowCount\",\"value\":1}"
+    }
+   ]
+  },
+  {
+   "id": "constraints",
+   "title": "Constraints",
+   "chapterId": "schema",
+   "content": "## Constraints\n\nConstraints enforce rules on column values. They are checked whenever a row is inserted or updated — if a constraint is violated, SQLite raises an error and rejects the change.\n\n### NOT NULL\n\nPrevents a column from storing `NULL`:\n\n```sql\nCREATE TABLE users (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  name TEXT NOT NULL,   -- required\n  bio TEXT              -- optional (can be NULL)\n);\n```\n\n### UNIQUE\n\nPrevents duplicate values in a column (or combination of columns):\n\n```sql\nCREATE TABLE users (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  email TEXT NOT NULL UNIQUE\n);\n\n-- Multi-column uniqueness\nCREATE TABLE enrollments (\n  student_id INTEGER,\n  course_id INTEGER,\n  UNIQUE(student_id, course_id)  -- a student can't enroll twice in the same course\n);\n```\n\n### CHECK\n\nValidates column values against a boolean expression:\n\n```sql\nCREATE TABLE products (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  name TEXT NOT NULL,\n  price REAL CHECK(price >= 0),\n  quantity INTEGER CHECK(quantity >= 0),\n  status TEXT CHECK(status IN ('active', 'inactive', 'discontinued'))\n);\n```\n\nIf the expression evaluates to false, the insert or update is rejected.\n\n### DEFAULT\n\nProvides a value when none is specified:\n\n```sql\nCREATE TABLE tasks (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  title TEXT NOT NULL,\n  priority INTEGER DEFAULT 3,\n  done INTEGER DEFAULT 0,\n  created_at TEXT DEFAULT (datetime('now'))\n);\n```\n\nDefaults can be literals (`0`, `'pending'`) or expressions in parentheses (`(datetime('now'))`).\n\n### FOREIGN KEY\n\nReferences a row in another table. SQLite supports foreign key syntax but **foreign key enforcement is off by default**. You must enable it per connection:\n\n```sql\nPRAGMA foreign_keys = ON;\n```\n\n```sql\nCREATE TABLE orders (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  customer_id INTEGER NOT NULL REFERENCES customers(id),\n  total REAL NOT NULL CHECK(total >= 0)\n);\n```\n\nWithout `PRAGMA foreign_keys = ON`, SQLite allows inserting an `order` with a `customer_id` that does not exist in `customers`.\n\n### Constraint Names\n\nYou can name constraints for better error messages:\n\n```sql\nCREATE TABLE products (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  price REAL,\n  CONSTRAINT price_non_negative CHECK(price >= 0)\n);\n```\n\n### Your Task\n\nCreate a `members` table with:\n- `id` — integer primary key autoincrement\n- `username` — required text, unique\n- `email` — required text, unique\n- `age` — integer with a CHECK that it must be at least 13\n- `score` — real, defaults to 0.0",
+   "starterCode": "-- Create the members table with constraints\nCREATE TABLE members (\n\n);",
+   "solution": "CREATE TABLE members (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  username TEXT NOT NULL UNIQUE,\n  email TEXT NOT NULL UNIQUE,\n  age INTEGER CHECK(age >= 13),\n  score REAL DEFAULT 0.0\n);",
+   "tests": [
+    {
+     "name": "creates members table",
+     "code": "{{USER_SQL}}\n---VALIDATE---\nSELECT name FROM pragma_table_info('members') ORDER BY cid;",
+     "expected": "{\"type\":\"rowCount\",\"value\":5}"
+    },
+    {
+     "name": "members table has username column",
+     "code": "{{USER_SQL}}\n---VALIDATE---\nSELECT name FROM pragma_table_info('members') WHERE name = 'username';",
+     "expected": "{\"type\":\"rowCount\",\"value\":1}"
+    }
+   ]
+  },
+  {
+   "id": "altering-schema",
+   "title": "Altering Schema",
+   "chapterId": "schema",
+   "content": "## ALTER TABLE\n\nOnce a table is created, you can modify its schema with `ALTER TABLE`. SQLite's `ALTER TABLE` is more limited than PostgreSQL's — it supports only a subset of modifications.\n\n### Adding a Column\n\n```sql\nALTER TABLE products ADD COLUMN description TEXT;\nALTER TABLE users ADD COLUMN created_at TEXT DEFAULT (datetime('now'));\n```\n\nNew columns are appended to the end of the table. The added column gets `NULL` for all existing rows unless you specify a default.\n\nRestrictions on adding columns in SQLite:\n- The column cannot have a `PRIMARY KEY` or `UNIQUE` constraint\n- The column cannot have a non-constant default (well, expressions in parens are OK since SQLite 3.37.0)\n- The column cannot be `NOT NULL` without a default value\n\n### Renaming a Column (SQLite 3.25.0+)\n\n```sql\nALTER TABLE products RENAME COLUMN price TO unit_price;\n```\n\n### Renaming a Table\n\n```sql\nALTER TABLE old_name RENAME TO new_name;\n```\n\n### DROP TABLE\n\nRemove a table entirely:\n\n```sql\nDROP TABLE employees;\nDROP TABLE IF EXISTS temp_data;  -- no error if it doesn't exist\n```\n\nThis permanently deletes the table and all its data.\n\n### CREATE TABLE IF NOT EXISTS\n\nA common pattern when setting up a schema that might already partially exist:\n\n```sql\nCREATE TABLE IF NOT EXISTS logs (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  message TEXT NOT NULL,\n  level TEXT DEFAULT 'info',\n  created_at TEXT DEFAULT (datetime('now'))\n);\n```\n\n### Limitations: No DROP COLUMN (before SQLite 3.35.0)\n\nOlder SQLite versions do not support `ALTER TABLE DROP COLUMN`. The workaround is:\n\n1. Create a new table with the desired structure\n2. Copy data from the old table\n3. Drop the old table\n4. Rename the new table\n\nSince SQLite 3.35.0 (2021), `DROP COLUMN` is supported:\n\n```sql\nALTER TABLE products DROP COLUMN description;\n```\n\n### Your Task\n\nFirst create a `notes` table with `id` (integer primary key autoincrement) and `content` (text not null). Then add a `created_at` column of type TEXT to it.",
+   "starterCode": "-- Create notes table then add a column\nCREATE TABLE notes (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  content TEXT NOT NULL\n);\n\n-- Now add the created_at column\nALTER TABLE notes",
+   "solution": "CREATE TABLE notes (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  content TEXT NOT NULL\n);\n\nALTER TABLE notes ADD COLUMN created_at TEXT;",
+   "tests": [
+    {
+     "name": "notes table has created_at column",
+     "code": "{{USER_SQL}}\n---VALIDATE---\nSELECT name FROM pragma_table_info('notes') WHERE name = 'created_at';",
+     "expected": "{\"type\":\"rowCount\",\"value\":1}"
+    },
+    {
+     "name": "notes table has 3 columns total",
+     "code": "{{USER_SQL}}\n---VALIDATE---\nSELECT name FROM pragma_table_info('notes') ORDER BY cid;",
+     "expected": "{\"type\":\"rowCount\",\"value\":3}"
+    }
+   ]
+  },
+  {
+   "id": "inserting-data",
+   "title": "Inserting Data",
+   "chapterId": "crud",
+   "content": "## INSERT INTO\n\nThe `INSERT INTO` statement adds new rows to a table:\n\n```sql\nINSERT INTO products (name, price, category)\nVALUES ('Mouse', 29.99, 'Electronics');\n```\n\nYou list the target columns in parentheses, then provide matching values. Columns you omit will use their default values (or `NULL` if no default is set).\n\n### Inserting Multiple Rows\n\nInsert multiple rows in a single statement — more efficient than one `INSERT` per row:\n\n```sql\nINSERT INTO products (name, price, category) VALUES\n  ('Monitor', 299.99, 'Electronics'),\n  ('Keyboard', 49.99, 'Electronics'),\n  ('Mouse Pad', 9.99, 'Accessories');\n```\n\n### INSERT OR REPLACE\n\nIf the new row would violate a `UNIQUE` or `PRIMARY KEY` constraint, `INSERT OR REPLACE` deletes the conflicting row and inserts the new one:\n\n```sql\n-- If a product with id=1 already exists, delete it and insert this row\nINSERT OR REPLACE INTO products (id, name, price, category)\nVALUES (1, 'Laptop Pro', 1299.99, 'Electronics');\n```\n\nThis is equivalent to the SQL standard `INSERT ... ON CONFLICT DO UPDATE` (which SQLite also supports as `UPSERT`).\n\n### INSERT OR IGNORE\n\nIf the new row would violate a constraint, silently skip the insert:\n\n```sql\n-- If a user with this email already exists, do nothing\nINSERT OR IGNORE INTO users (name, email)\nVALUES ('Alice', 'alice@example.com');\n```\n\nThis is useful for idempotent data loading — run it multiple times without errors.\n\n### LAST_INSERT_ROWID()\n\nAfter an insert, get the ID of the last inserted row:\n\n```sql\nINSERT INTO products (name, price, category) VALUES ('Stylus', 19.99, 'Accessories');\nSELECT LAST_INSERT_ROWID();\n```\n\nEach database connection has its own `last_insert_rowid` — concurrent connections do not interfere.\n\n### INSERT ... SELECT\n\nInsert rows from a query:\n\n```sql\n-- Copy all Electronics to an archive table\nINSERT INTO product_archive (name, price, category)\nSELECT name, price, category FROM products WHERE category = 'Electronics';\n```\n\n### Your Task\n\nInsert a new product into the `products` table:\n- name: `'Tablet'`\n- price: `349.99`\n- category: `'Electronics'`\n\nThen select all products to verify the insert.",
+   "starterCode": "-- Insert the new product\nINSERT INTO products (name, price, category)\nVALUES ();\n\n-- Verify by selecting all products\nSELECT * FROM products;",
+   "solution": "INSERT INTO products (name, price, category)\nVALUES ('Tablet', 349.99, 'Electronics');\n\nSELECT * FROM products;",
+   "tests": [
+    {
+     "name": "returns 9 products after insert",
+     "expected": "{\"type\":\"rowCount\",\"value\":9}"
+    },
+    {
+     "name": "Tablet is in the results",
+     "expected": "{\"type\":\"contains\",\"value\":\"Tablet\"}"
+    }
+   ]
+  },
+  {
+   "id": "updating-data",
+   "title": "Updating Data",
+   "chapterId": "crud",
+   "content": "## UPDATE\n\nThe `UPDATE` statement modifies existing rows in a table:\n\n```sql\nUPDATE products SET price = 89.99 WHERE name = 'Headphones';\n```\n\n**Always include a `WHERE` clause** unless you intentionally want to update every row. Without `WHERE`, `UPDATE` modifies all rows in the table.\n\n### Updating Multiple Columns\n\nSeparate multiple column assignments with commas:\n\n```sql\nUPDATE products\nSET price = 89.99, category = 'Audio'\nWHERE name = 'Headphones';\n```\n\n### Using Expressions\n\nYou can use expressions in `SET`:\n\n```sql\n-- Apply a 10% discount to all Electronics\nUPDATE products\nSET price = price * 0.9\nWHERE category = 'Electronics';\n\n-- Increase all Office product prices by $5\nUPDATE products\nSET price = price + 5\nWHERE category = 'Office';\n```\n\n### Updating by Primary Key\n\nThe most precise and safe way to update a single row:\n\n```sql\nUPDATE users SET email = 'newalice@example.com' WHERE id = 1;\n```\n\n### UPDATE with Subquery\n\nYou can use a subquery in the `WHERE` clause:\n\n```sql\n-- Update orders for a specific customer by name\nUPDATE orders\nSET quantity = 3\nWHERE customer_id = (SELECT id FROM customers WHERE name = 'Alice');\n```\n\n### Checking How Many Rows Were Updated\n\nSQLite does not return affected row counts directly in SQL. In most drivers, you can call `changes()`:\n\n```sql\nUPDATE products SET price = 99.99 WHERE category = 'Office';\nSELECT changes(); -- number of rows affected by the last statement\n```\n\n### Your Task\n\nUpdate the `price` of the `'Coffee Maker'` product to `54.99`. Then select all Kitchen products to verify.",
+   "starterCode": "-- Update the Coffee Maker price\nUPDATE products SET price =\nWHERE name = 'Coffee Maker';\n\n-- Verify\nSELECT * FROM products WHERE category = 'Kitchen';",
+   "solution": "UPDATE products SET price = 54.99\nWHERE name = 'Coffee Maker';\n\nSELECT * FROM products WHERE category = 'Kitchen';",
+   "tests": [
+    {
+     "name": "returns Kitchen products",
+     "expected": "{\"type\":\"rowCount\",\"value\":2}"
+    },
+    {
+     "name": "Coffee Maker price updated to 54.99",
+     "expected": "{\"type\":\"contains\",\"value\":\"54.99\"}"
+    }
+   ]
+  },
+  {
+   "id": "deleting-data",
+   "title": "Deleting Data",
+   "chapterId": "crud",
+   "content": "## DELETE FROM\n\nThe `DELETE FROM` statement removes rows from a table:\n\n```sql\nDELETE FROM products WHERE id = 4;\nDELETE FROM orders WHERE total < 10;\n```\n\n**Always include a `WHERE` clause** unless you want to delete every row. Without it, `DELETE FROM` empties the entire table.\n\n### Deleting All Rows\n\nTo clear a table while keeping its structure:\n\n```sql\nDELETE FROM logs;           -- removes all rows, slow on large tables\n-- vs --\nDELETE FROM logs WHERE 1=1; -- equivalent but explicit\n```\n\nFor large tables, `DELETE FROM` without `WHERE` is slow because SQLite still processes row by row to support rollbacks. Use `DROP TABLE` and recreate if you want speed.\n\n### DELETE with Subquery\n\nUse a subquery in `WHERE` to delete rows based on data from another table:\n\n```sql\n-- Delete all orders placed by 'Charlie'\nDELETE FROM orders\nWHERE customer_id = (SELECT id FROM customers WHERE name = 'Charlie');\n```\n\n### DELETE with IN\n\nDelete rows matching a set of values from a subquery:\n\n```sql\n-- Delete all orders for Electronics products\nDELETE FROM orders\nWHERE product_id IN (SELECT id FROM products WHERE category = 'Electronics');\n```\n\n### Cascade Behavior\n\nBy default (without `PRAGMA foreign_keys = ON`), SQLite does not enforce foreign keys. With foreign keys enabled, deleting a referenced row raises an error unless you:\n- Define `ON DELETE CASCADE` on the foreign key\n- Define `ON DELETE SET NULL`\n\n```sql\nCREATE TABLE orders (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  customer_id INTEGER REFERENCES customers(id) ON DELETE CASCADE\n);\n```\n\n### TRUNCATE vs DELETE\n\nSQLite does not have `TRUNCATE`. Use `DELETE FROM table_name` to clear all rows, or `DROP TABLE` + recreate to reset including auto-increment counters.\n\n### Your Task\n\nDelete all products in the `'Office'` category. Then select all remaining products to verify.",
+   "starterCode": "-- Delete all Office products\nDELETE FROM products WHERE category = '';\n\n-- Verify\nSELECT * FROM products;",
+   "solution": "DELETE FROM products WHERE category = 'Office';\n\nSELECT * FROM products;",
+   "tests": [
+    {
+     "name": "5 products remain after deleting Office category",
+     "expected": "{\"type\":\"rowCount\",\"value\":5}"
+    }
+   ]
+  },
+  {
+   "id": "joins",
+   "title": "Joins",
+   "chapterId": "querying",
+   "content": "## Combining Tables with Joins\n\nTables in a relational database are connected through foreign keys. A `JOIN` lets you combine rows from two or more tables based on a related column.\n\n### INNER JOIN\n\nAn `INNER JOIN` returns only rows that have matching values in both tables:\n\n```sql\nSELECT o.id, c.name, o.total\nFROM orders o\nINNER JOIN customers c ON o.customer_id = c.id;\n```\n\n- `orders o` gives the `orders` table an alias `o`\n- `customers c` gives the `customers` table an alias `c`\n- `ON o.customer_id = c.id` is the join condition\n\nRows from `orders` that have no matching `customers` row are excluded. Rows from `customers` with no orders are also excluded.\n\n### Joining Three Tables\n\n```sql\nSELECT\n  o.id AS order_id,\n  c.name AS customer_name,\n  p.name AS product_name,\n  o.quantity,\n  o.total\nFROM orders o\nINNER JOIN customers c ON o.customer_id = c.id\nINNER JOIN products p ON o.product_id = p.id;\n```\n\n### LEFT JOIN (LEFT OUTER JOIN)\n\nA `LEFT JOIN` returns all rows from the left table, and matching rows from the right table. When there is no match, the right-side columns are `NULL`:\n\n```sql\n-- All customers, even those with no orders\nSELECT c.name, o.total\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id;\n```\n\nCharlie has no orders, so `o.total` will be `NULL` for Charlie's row.\n\n### Filtering Unmatched Rows\n\nFind all customers who have never placed an order:\n\n```sql\nSELECT c.name\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nWHERE o.id IS NULL;\n```\n\nWhen `o.id IS NULL`, it means no matching order exists.\n\n### RIGHT JOIN and FULL JOIN\n\nSQLite does **not** support `RIGHT JOIN` or `FULL OUTER JOIN`. You can achieve the same results by swapping the table order (for `RIGHT JOIN`) or using `UNION` (for `FULL OUTER JOIN`).\n\n### Your Task\n\nJoin the `orders` table with the `customers` table and the `products` table. Return columns: `customer_name` (customer's name), `product_name` (product's name), and `total` (order total).",
+   "starterCode": "-- Join orders with customers and products\nSELECT\n  c.name AS customer_name,\n  p.name AS product_name,\n  o.total\nFROM orders o\nINNER JOIN customers c ON\nINNER JOIN products p ON",
+   "solution": "SELECT\n  c.name AS customer_name,\n  p.name AS product_name,\n  o.total\nFROM orders o\nINNER JOIN customers c ON o.customer_id = c.id\nINNER JOIN products p ON o.product_id = p.id;",
+   "tests": [
+    {
+     "name": "returns customer_name, product_name, and total columns",
+     "expected": "{\"type\":\"contains\",\"columns\":[\"customer_name\",\"product_name\",\"total\"]}"
+    },
+    {
+     "name": "returns 3 order rows",
+     "expected": "{\"type\":\"rowCount\",\"value\":3}"
+    },
+    {
+     "name": "includes Alice's Laptop order",
+     "expected": "{\"type\":\"contains\",\"value\":\"Laptop\"}"
+    },
+    {
+     "name": "includes Bob's Coffee Maker order (total 49.99)",
+     "expected": "{\"type\":\"contains\",\"value\":\"49.99\"}"
+    }
+   ]
+  },
+  {
+   "id": "aggregations",
+   "title": "Aggregations",
+   "chapterId": "querying",
+   "content": "## Aggregate Functions\n\nAggregate functions compute a single result from a set of rows. They are most useful with `GROUP BY`, but can also be used without it to aggregate the entire table.\n\n### COUNT\n\nCount rows:\n\n```sql\nSELECT COUNT(*) FROM products;        -- total rows\nSELECT COUNT(price) FROM products;    -- rows where price IS NOT NULL\nSELECT COUNT(DISTINCT category) FROM products; -- distinct categories\n```\n\n### SUM, AVG, MIN, MAX\n\n```sql\nSELECT SUM(price) FROM products;       -- total of all prices\nSELECT AVG(price) FROM products;       -- average price\nSELECT MIN(price) FROM products;       -- cheapest\nSELECT MAX(price) FROM products;       -- most expensive\n```\n\nAll aggregate functions ignore `NULL` values (except `COUNT(*)`).\n\n### GROUP BY\n\n`GROUP BY` divides rows into groups and applies the aggregate function to each group:\n\n```sql\nSELECT category, COUNT(*) AS product_count\nFROM products\nGROUP BY category;\n```\n\nThis returns one row per category, with the count of products in each.\n\n```sql\nSELECT category, AVG(price) AS avg_price, MAX(price) AS max_price\nFROM products\nGROUP BY category;\n```\n\n### HAVING\n\n`WHERE` filters rows before grouping. `HAVING` filters groups after aggregation:\n\n```sql\n-- Only categories with more than 2 products\nSELECT category, COUNT(*) AS count\nFROM products\nGROUP BY category\nHAVING COUNT(*) > 2;\n```\n\nYou cannot use aggregate functions in `WHERE` — use `HAVING` instead.\n\n### Combining with JOIN\n\n```sql\nSELECT c.name, COUNT(o.id) AS order_count, SUM(o.total) AS total_spent\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nGROUP BY c.id, c.name;\n```\n\n### Your Task\n\nCount the number of products in each category. Return `category` and `product_count` (the count), ordered by `product_count` descending.",
+   "starterCode": "-- Count products per category\nSELECT category, COUNT(*) AS product_count\nFROM products\nGROUP BY\nORDER BY product_count DESC;",
+   "solution": "SELECT category, COUNT(*) AS product_count\nFROM products\nGROUP BY category\nORDER BY product_count DESC;",
+   "tests": [
+    {
+     "name": "returns category and product_count columns",
+     "expected": "{\"type\":\"contains\",\"columns\":[\"category\",\"product_count\"]}"
+    },
+    {
+     "name": "returns 4 category groups",
+     "expected": "{\"type\":\"rowCount\",\"value\":4}"
+    },
+    {
+     "name": "Office category is first (3 products, highest count)",
+     "expected": "{\"type\":\"exact\",\"value\":\"Office\"}"
+    },
+    {
+     "name": "includes Electronics category",
+     "expected": "{\"type\":\"contains\",\"value\":\"Electronics\"}"
+    }
+   ]
+  },
+  {
+   "id": "ctes",
+   "title": "Common Table Expressions",
+   "chapterId": "querying",
+   "content": "## WITH Clause (CTEs)\n\nA **Common Table Expression** (CTE) is a named temporary result set defined within a query using the `WITH` clause. CTEs make complex queries more readable by breaking them into named, reusable parts.\n\n### Basic CTE\n\n```sql\nWITH expensive_products AS (\n  SELECT * FROM products WHERE price > 50\n)\nSELECT * FROM expensive_products;\n```\n\nThe CTE `expensive_products` acts like a temporary view that exists only for the duration of the query.\n\n### Why Use CTEs?\n\nWithout a CTE, complex queries become deeply nested and hard to read:\n\n```sql\n-- Without CTE (hard to read)\nSELECT name, price FROM (\n  SELECT * FROM products WHERE price > 50\n) WHERE category = 'Electronics';\n\n-- With CTE (clear and structured)\nWITH expensive AS (\n  SELECT * FROM products WHERE price > 50\n)\nSELECT name, price FROM expensive WHERE category = 'Electronics';\n```\n\n### Multiple CTEs\n\nDefine multiple CTEs by separating them with commas. Later CTEs can reference earlier ones:\n\n```sql\nWITH\n  electronics AS (\n    SELECT * FROM products WHERE category = 'Electronics'\n  ),\n  cheap_electronics AS (\n    SELECT * FROM electronics WHERE price < 100\n  )\nSELECT name, price FROM cheap_electronics;\n```\n\n### CTEs with Aggregations\n\n```sql\nWITH\n  category_stats AS (\n    SELECT\n      category,\n      COUNT(*) AS count,\n      AVG(price) AS avg_price\n    FROM products\n    GROUP BY category\n  )\nSELECT *\nFROM category_stats\nWHERE avg_price > 50\nORDER BY avg_price DESC;\n```\n\n### CTEs with Joins\n\n```sql\nWITH\n  order_totals AS (\n    SELECT customer_id, SUM(total) AS total_spent\n    FROM orders\n    GROUP BY customer_id\n  )\nSELECT c.name, ot.total_spent\nFROM customers c\nJOIN order_totals ot ON c.id = ot.customer_id\nORDER BY ot.total_spent DESC;\n```\n\n### Recursive CTEs\n\nSQLite supports recursive CTEs for hierarchical data:\n\n```sql\nWITH RECURSIVE counter(n) AS (\n  SELECT 1\n  UNION ALL\n  SELECT n + 1 FROM counter WHERE n < 5\n)\nSELECT n FROM counter;\n-- Returns: 1, 2, 3, 4, 5\n```\n\n### Your Task\n\nUse a CTE named `office_products` to select all products in the `'Office'` category. Then select `name` and `price` from the CTE, ordered by price ascending.",
+   "starterCode": "-- Define a CTE for Office products\nWITH office_products AS (\n  SELECT * FROM products WHERE\n)\nSELECT name, price FROM office_products ORDER BY price;",
+   "solution": "WITH office_products AS (\n  SELECT * FROM products WHERE category = 'Office'\n)\nSELECT name, price FROM office_products ORDER BY price;",
+   "tests": [
+    {
+     "name": "returns name and price columns",
+     "expected": "{\"type\":\"contains\",\"columns\":[\"name\",\"price\"]}"
+    },
+    {
+     "name": "returns 3 Office products",
+     "expected": "{\"type\":\"rowCount\",\"value\":3}"
+    }
+   ]
+  },
+  {
+   "id": "window-functions",
+   "title": "Window Functions",
+   "chapterId": "sqlite-features",
+   "content": "## Window Functions\n\nWindow functions compute values across a set of rows related to the current row — without collapsing them like `GROUP BY` does. Every row in the result is preserved; window functions just add computed columns alongside.\n\nSQLite has supported window functions since version 3.25.0 (2018).\n\n### Syntax\n\n```sql\nfunction_name(...) OVER (\n  [PARTITION BY column1, ...]\n  [ORDER BY column2, ...]\n)\n```\n\n### ROW_NUMBER\n\nAssigns a unique sequential integer to each row within the window:\n\n```sql\nSELECT\n  name,\n  category,\n  price,\n  ROW_NUMBER() OVER (ORDER BY price DESC) AS row_num\nFROM products;\n```\n\n### RANK and DENSE_RANK\n\nHandle ties differently:\n\n```sql\nSELECT\n  name,\n  price,\n  RANK() OVER (ORDER BY price DESC) AS price_rank,\n  DENSE_RANK() OVER (ORDER BY price DESC) AS dense_rank\nFROM products;\n```\n\n- `RANK()`: ties get the same rank; next rank is skipped (1, 2, 2, 4, ...)\n- `DENSE_RANK()`: ties get the same rank; no gaps (1, 2, 2, 3, ...)\n\n### PARTITION BY — Rank Within Groups\n\n`PARTITION BY` applies the window function independently within each group:\n\n```sql\nSELECT\n  name,\n  category,\n  price,\n  RANK() OVER (PARTITION BY category ORDER BY price DESC) AS rank_in_category\nFROM products;\n```\n\nEach category is ranked independently. The most expensive product in each category gets rank 1.\n\n### SUM OVER — Running Totals\n\n```sql\nSELECT\n  name,\n  price,\n  SUM(price) OVER (ORDER BY price) AS running_total\nFROM products;\n```\n\n`ORDER BY` inside `OVER` creates a cumulative sum as rows are processed in order.\n\n### LAG and LEAD\n\nAccess values from adjacent rows:\n\n```sql\nSELECT\n  name,\n  price,\n  LAG(price) OVER (ORDER BY price) AS prev_price,\n  LEAD(price) OVER (ORDER BY price) AS next_price\nFROM products;\n```\n\n- `LAG(col)`: value from the previous row (`NULL` for the first row)\n- `LEAD(col)`: value from the next row (`NULL` for the last row)\n\n### Your Task\n\nRank all products by price within their category (highest first) using `DENSE_RANK`. Return `name`, `category`, `price`, and `rank_in_category`.",
+   "starterCode": "-- Rank products by price within each category\nSELECT\n  name,\n  category,\n  price,\n  DENSE_RANK() OVER (\n    PARTITION BY\n    ORDER BY price DESC\n  ) AS rank_in_category\nFROM products;",
+   "solution": "SELECT\n  name,\n  category,\n  price,\n  DENSE_RANK() OVER (PARTITION BY category ORDER BY price DESC) AS rank_in_category\nFROM products;",
+   "tests": [
+    {
+     "name": "returns name, category, price, rank_in_category columns",
+     "expected": "{\"type\":\"contains\",\"columns\":[\"name\",\"category\",\"price\",\"rank_in_category\"]}"
+    },
+    {
+     "name": "returns all 8 products",
+     "expected": "{\"type\":\"rowCount\",\"value\":8}"
+    },
+    {
+     "name": "includes Laptop (most expensive in Electronics, rank 1)",
+     "expected": "{\"type\":\"contains\",\"value\":\"Laptop\"}"
+    },
+    {
+     "name": "rank values include 1 (top rank in each category)",
+     "expected": "{\"type\":\"contains\",\"value\":\"1\"}"
+    }
+   ]
+  },
+  {
+   "id": "json-functions",
+   "title": "JSON Functions",
+   "chapterId": "sqlite-features",
+   "content": "## JSON in SQLite\n\nSQLite has built-in JSON functions since version 3.38.0 (2022). JSON data is stored as text, and these functions let you extract and manipulate it within SQL queries.\n\n### json_extract()\n\nExtract a value from a JSON string using a path expression:\n\n```sql\nSELECT json_extract('{\"name\":\"Alice\",\"age\":30}', '$.name');\n-- Returns: Alice\n\nSELECT json_extract('{\"user\":{\"id\":1,\"role\":\"admin\"}}', '$.user.role');\n-- Returns: admin\n\nSELECT json_extract('[10,20,30]', '$[1]');\n-- Returns: 20 (zero-indexed)\n```\n\nThe `$` refers to the root of the document. Use `.key` for object keys and `[n]` for array indices.\n\n### json_object()\n\nBuild a JSON object from key-value pairs:\n\n```sql\nSELECT json_object('name', 'Alice', 'age', 30);\n-- Returns: {\"name\":\"Alice\",\"age\":30}\n\n-- Build JSON from table data\nSELECT json_object('id', id, 'name', name, 'price', price)\nFROM products\nLIMIT 3;\n```\n\n### json_array()\n\nBuild a JSON array from values:\n\n```sql\nSELECT json_array(1, 2, 3);\n-- Returns: [1,2,3]\n\nSELECT json_array('a', 'b', NULL, 42);\n-- Returns: [\"a\",\"b\",null,42]\n```\n\n### json_each()\n\nTreat a JSON array as a table of rows — a **table-valued function**:\n\n```sql\nSELECT value FROM json_each('[10, 20, 30, 40]');\n-- Returns 4 rows: 10, 20, 30, 40\n\nSELECT key, value FROM json_each('{\"x\":1,\"y\":2,\"z\":3}');\n-- Returns: x/1, y/2, z/3\n```\n\nThis is useful for unnesting JSON arrays stored in columns:\n\n```sql\n-- Suppose products had a JSON tags column:\n-- SELECT p.name, t.value AS tag\n-- FROM products p, json_each(p.tags) t;\n```\n\n### json_type()\n\nReturns the JSON type of a value or path:\n\n```sql\nSELECT json_type('{\"x\":1}', '$.x');   -- 'integer'\nSELECT json_type('[1,2,3]', '$[0]');   -- 'integer'\nSELECT json_type('{\"x\":null}', '$.x'); -- 'null'\nSELECT json_type('{\"x\":[]}', '$.x');   -- 'array'\n```\n\n### Practical Example\n\n```sql\n-- Build a JSON summary of each product category\nSELECT\n  category,\n  json_object(\n    'category', category,\n    'count', COUNT(*),\n    'avg_price', ROUND(AVG(price), 2)\n  ) AS summary\nFROM products\nGROUP BY category;\n```\n\n### Your Task\n\nUse `json_object()` to return each product as a JSON object with keys `name` and `price`. Name the result column `product_json`.",
+   "starterCode": "-- Return each product as a JSON object\nSELECT json_object(\n  'name', name,\n  'price',\n) AS product_json\nFROM products;",
+   "solution": "SELECT json_object(\n  'name', name,\n  'price', price\n) AS product_json\nFROM products;",
+   "tests": [
+    {
+     "name": "returns product_json column",
+     "expected": "{\"type\":\"contains\",\"columns\":[\"product_json\"]}"
+    },
+    {
+     "name": "returns all 8 products",
+     "expected": "{\"type\":\"rowCount\",\"value\":8}"
+    }
+   ]
+  },
+  {
+   "id": "transactions",
+   "title": "Transactions & Savepoints",
+   "chapterId": "sqlite-features",
+   "content": "## Transactions\n\nA **transaction** groups multiple SQL statements into a single atomic unit. Either all statements succeed, or none of them take effect.\n\n### BEGIN / COMMIT\n\nWrap statements in `BEGIN` and `COMMIT` to execute them as a transaction:\n\n```sql\nBEGIN;\nINSERT INTO products (name, price, category) VALUES ('Monitor', 299.99, 'Electronics');\nUPDATE products SET price = price * 1.1 WHERE category = 'Electronics';\nCOMMIT;\n```\n\nIf every statement succeeds, `COMMIT` makes all changes permanent.\n\n### ROLLBACK\n\nIf something goes wrong, `ROLLBACK` undoes all changes since the last `BEGIN`:\n\n```sql\nBEGIN;\nDELETE FROM products WHERE category = 'Office';\n-- Oops, that was a mistake!\nROLLBACK;\n-- The Office products are still there\n```\n\n### Savepoints\n\nA **savepoint** is a named marker within a transaction. You can roll back to a savepoint without aborting the entire transaction:\n\n```sql\nBEGIN;\nINSERT INTO products (name, price, category) VALUES ('Tablet', 399.99, 'Electronics');\n\nSAVEPOINT before_delete;\nDELETE FROM products WHERE name = 'Pen Set';\n\n-- Undo only the delete, keep the insert\nROLLBACK TO before_delete;\n\nCOMMIT;\n```\n\n`RELEASE` removes a savepoint (confirming changes up to that point within the transaction):\n\n```sql\nBEGIN;\nSAVEPOINT sp1;\nINSERT INTO products (name, price, category) VALUES ('Mouse', 29.99, 'Electronics');\nRELEASE sp1;  -- savepoint confirmed, changes kept\nCOMMIT;\n```\n\n### PRAGMA journal_mode\n\nSQLite uses a journal to implement transactions. You can check or change the journal mode with:\n\n```sql\nPRAGMA journal_mode;        -- returns current mode (default: 'delete')\nPRAGMA journal_mode = WAL;  -- switch to Write-Ahead Logging\n```\n\nWAL mode allows concurrent readers and a single writer, which often improves performance for multi-threaded applications.\n\n### Your Task\n\nWrite a transaction that:\n1. Inserts a new product `'Smartwatch'` with price `199.99` and category `'Electronics'`\n2. Creates a savepoint called `before_update`\n3. Updates **all** Electronics products to have their price increased by 10%\n4. Rolls back to `before_update` (undoing the price update)\n5. Commits the transaction\n\nThen select the `name` and `price` from products where the name is `'Smartwatch'`.",
+   "starterCode": "BEGIN;\nINSERT INTO products (name, price, category) VALUES ('Smartwatch', 199.99, 'Electronics');\n\nSAVEPOINT before_update;\nUPDATE products SET price = price * 1.1 WHERE category = 'Electronics';\n\n-- Undo the price update\n\n-- Finish the transaction\n\n-- Verify the Smartwatch was inserted with its original price\nSELECT name, price FROM products WHERE name = 'Smartwatch';",
+   "solution": "BEGIN;\nINSERT INTO products (name, price, category) VALUES ('Smartwatch', 199.99, 'Electronics');\n\nSAVEPOINT before_update;\nUPDATE products SET price = price * 1.1 WHERE category = 'Electronics';\n\nROLLBACK TO before_update;\n\nCOMMIT;\n\nSELECT name, price FROM products WHERE name = 'Smartwatch';",
+   "tests": [
+    {
+     "name": "Smartwatch exists with correct price",
+     "expected": "{\"type\":\"exact\",\"value\":\"199.99\"}",
+     "code": "{{USER_SQL}}\n---VALIDATE---\nSELECT price FROM products WHERE name = 'Smartwatch';"
+    },
+    {
+     "name": "returns name and price columns",
+     "expected": "{\"type\":\"contains\",\"columns\":[\"name\",\"price\"]}"
+    },
+    {
+     "name": "Smartwatch is the only new product (1 row returned)",
+     "expected": "{\"type\":\"rowCount\",\"value\":1}"
+    }
+   ]
+  },
+  {
+   "id": "pragma-and-ctes",
+   "title": "PRAGMA & Recursive CTEs",
+   "chapterId": "sqlite-features",
+   "content": "## PRAGMA Statements\n\nSQLite provides **PRAGMA** commands to query and configure database internals. They are unique to SQLite — you won't find them in PostgreSQL or MySQL.\n\n### PRAGMA table_info\n\nInspect the columns of a table:\n\n```sql\nPRAGMA table_info(products);\n```\n\nReturns one row per column with fields: `cid` (column index), `name`, `type`, `notnull`, `dflt_value`, and `pk` (1 if primary key).\n\n### PRAGMA foreign_keys\n\nSQLite does **not** enforce foreign keys by default. You must enable them per connection:\n\n```sql\nPRAGMA foreign_keys;       -- check current setting (0 = off)\nPRAGMA foreign_keys = ON;  -- enable enforcement\n```\n\n### PRAGMA journal_mode\n\nControls the transaction journaling strategy:\n\n```sql\nPRAGMA journal_mode;        -- check current mode\nPRAGMA journal_mode = WAL;  -- Write-Ahead Logging\n```\n\nWAL mode allows readers and a single writer to operate concurrently, which improves performance in multi-threaded applications.\n\n---\n\n## Recursive CTEs\n\nYou saw basic CTEs in an earlier lesson. **Recursive CTEs** use `WITH RECURSIVE` to generate sequences or traverse hierarchical data.\n\n### Generating a Sequence\n\n```sql\nWITH RECURSIVE seq(n) AS (\n  SELECT 1            -- anchor (base case)\n  UNION ALL\n  SELECT n + 1 FROM seq WHERE n < 5  -- recursive step\n)\nSELECT n FROM seq;\n-- Returns: 1, 2, 3, 4, 5\n```\n\nThe anchor member runs once to produce the initial row(s). The recursive member repeatedly references the CTE itself until the `WHERE` condition stops it.\n\n### Fibonacci Numbers\n\n```sql\nWITH RECURSIVE fib(a, b) AS (\n  SELECT 0, 1\n  UNION ALL\n  SELECT b, a + b FROM fib WHERE b < 100\n)\nSELECT a AS fibonacci FROM fib;\n```\n\n### Hierarchical Data (Tree Traversal)\n\nImagine an `employees` table with a `manager_id` column. A recursive CTE can walk the org chart:\n\n```sql\nWITH RECURSIVE chain(id, name, level) AS (\n  SELECT id, name, 0 FROM employees WHERE manager_id IS NULL\n  UNION ALL\n  SELECT e.id, e.name, c.level + 1\n  FROM employees e\n  JOIN chain c ON e.manager_id = c.id\n)\nSELECT * FROM chain;\n```\n\n### Your Task\n\nWrite a recursive CTE named `nums` that generates all integers from 1 to 10. Select the column `n` from the CTE. The result should have 10 rows containing the values 1 through 10.",
+   "starterCode": "-- Generate numbers 1 to 10 using WITH RECURSIVE\nWITH RECURSIVE nums(n) AS (\n  SELECT 1\n  UNION ALL\n  SELECT n + 1 FROM nums WHERE ___\n)\nSELECT n FROM nums;",
+   "solution": "WITH RECURSIVE nums(n) AS (\n  SELECT 1\n  UNION ALL\n  SELECT n + 1 FROM nums WHERE n < 10\n)\nSELECT n FROM nums;",
+   "tests": [
+    {
+     "name": "returns 10 rows",
+     "expected": "{\"type\":\"rowCount\",\"value\":10}"
+    },
+    {
+     "name": "contains column n",
+     "expected": "{\"type\":\"contains\",\"columns\":[\"n\"]}"
+    },
+    {
+     "name": "first value is 1",
+     "expected": "{\"type\":\"exact\",\"value\":\"1\"}"
+    }
+   ]
+  }
+ ]
+}

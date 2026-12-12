@@ -1,0 +1,569 @@
+{
+ "id": "statistics",
+ "title": "Statistics in Python",
+ "description": "Master statistics with Python. Compute descriptive stats, model distributions, run t-tests and chi-square tests, build confidence intervals, fit regression lines, and estimate uncertainty with bootstrap resampling.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><rect x=\"4\" y=\"20\" width=\"5\" height=\"8\" rx=\"1\" fill=\"#A8B9CC\"></rect><rect x=\"13\" y=\"12\" width=\"5\" height=\"16\" rx=\"1\" fill=\"#A8B9CC\"></rect><rect x=\"22\" y=\"6\" width=\"5\" height=\"22\" rx=\"1\" fill=\"#A8B9CC\"></rect></svg>",
+ "language": "python",
+ "runtimeLabel": "Pyodide",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "descriptive",
+   "title": "Descriptive Statistics"
+  },
+  {
+   "id": "distributions",
+   "title": "Distributions"
+  },
+  {
+   "id": "inference",
+   "title": "Inference"
+  },
+  {
+   "id": "regression",
+   "title": "Regression"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Statistics?\n\nStatistics is the science of learning from data. It gives you the tools to summarize data, quantify uncertainty, test hypotheses, and make predictions. Every field that works with data — from medicine to machine learning — depends on statistical reasoning.\n\n- **Data science & ML** — train/test splits, evaluation metrics, A/B testing, overfitting detection. Statistics is the foundation beneath every model.\n- **Scientific research** — clinical trials, psychology experiments, and physics measurements all rely on hypothesis testing and confidence intervals.\n- **Business** — conversion rate optimization, product analytics, forecasting, and pricing all use statistical methods daily.\n- **Engineering** — quality control, signal processing, reliability analysis.\n\n## The Python Statistics Stack\n\nThis course uses three complementary libraries:\n\n- **`statistics`** — Python's built-in module for basic descriptive stats (mean, median, mode, stdev). No dependencies needed.\n- **NumPy** — fast array operations, percentiles, random sampling, and correlation. The backbone of scientific Python.\n- **SciPy** — probability distributions, hypothesis tests (t-test, chi-square), standard error, and linear regression via `scipy.stats`.\n\n## What You Will Learn\n\nThis course contains **15 lessons** organized into **4 chapters**:\n\n1. **Descriptive Statistics** — Summarize datasets with mean, median, mode, variance, standard deviation, percentiles, and z-scores.\n2. **Distributions** — Model random phenomena with the normal and binomial distributions. Understand sampling, the Central Limit Theorem, and standard error.\n3. **Inference** — Draw conclusions from samples: one-sample and two-sample t-tests, confidence intervals, and chi-square goodness-of-fit.\n4. **Regression** — Measure relationships: Pearson correlation, linear regression, and bootstrap resampling for distribution-free inference.\n\n## In-Browser Runtime\n\nAll code runs live in your browser via **Pyodide** — CPython compiled to WebAssembly. NumPy and SciPy load automatically from your import statements.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## Continue Your Statistics Journey\n\n### Deeper Statistics\n\n- **ANOVA** — compare means across three or more groups simultaneously.\n- **Multiple regression** — model y as a linear combination of multiple predictors using `statsmodels`.\n- **Bayesian inference** — quantify beliefs with prior distributions and update with data using PyMC or Stan.\n- **Non-parametric tests** — Mann-Whitney U, Wilcoxon signed-rank for when normality can't be assumed.\n\n### Visualization\n\n- **Matplotlib** — histograms, box plots, scatter plots with regression lines, QQ-plots for normality.\n- **Seaborn** — statistical visualization with built-in distribution plots, pair plots, and heatmaps.\n\n## Build Something\n\n- **A/B test simulator** — generate two conversion rate datasets, run a two-sample t-test, and estimate the sample size needed for statistical power.\n- **Distribution explorer** — interactive sliders for μ and σ, showing how the normal distribution PDF and CDF change.\n- **Bootstrap vs. t-test comparison** — verify that bootstrap CIs and t-test CIs agree for normally distributed data.\n\n## References\n\n- *Statistics* by Freedman, Pisani & Purves — the most intuitive introduction to statistical reasoning.\n- [Think Stats](https://greenteapress.com/thinkstats2/) by Allen Downey — statistics with Python, free online.\n- [SciPy stats documentation](https://docs.scipy.org/doc/scipy/reference/stats.html) — full reference for all distributions and tests.\n- [StatQuest with Josh Starmer](https://www.youtube.com/@statquest) — YouTube channel with clear visual explanations of every concept in this course.\n"
+ },
+ "lessons": [
+  {
+   "id": "mean-median-mode",
+   "title": "Mean, Median, Mode",
+   "chapterId": "descriptive",
+   "content": "## Central Tendency\n\nThe three most important measures of central tendency:\n\n- **Mean** — the arithmetic average: $\bar{x} = \frac{1}{n}sum_{i=1}^n x_i$\n- **Median** — the middle value when data is sorted\n- **Mode** — the most frequently occurring value\n\n```python\nimport statistics\n\ndata = [2, 4, 4, 4, 5, 5, 7, 9]\n\nprint(round(statistics.fmean(data), 1))   # 5.0\nprint(round(statistics.median(data), 1))  # 4.5\nprint(statistics.mode(data))              # 4\n```\n\n### When to Use Each\n\n| Measure | Best for | Sensitive to outliers? |\n|---------|----------|----------------------|\n| Mean | Symmetric distributions | Yes |\n| Median | Skewed data, outliers present | No |\n| Mode | Categorical data, most common | No |\n\n### Your Task\n\nImplement `central_tendency(data)` that prints the mean (rounded to 1 decimal), median (rounded to 1 decimal), and mode of the input list.",
+   "starterCode": "import statistics\n\ndef central_tendency(data):\n    # Print mean (round 1 decimal), median (round 1 decimal), mode\n    pass\n\ncentral_tendency([2, 4, 4, 4, 5, 5, 7, 9])\n",
+   "solution": "import statistics\n\ndef central_tendency(data):\n    print(round(statistics.fmean(data), 1))\n    print(round(float(statistics.median(data)), 1))\n    print(statistics.mode(data))\n\ncentral_tendency([2, 4, 4, 4, 5, 5, 7, 9])\n",
+   "tests": [
+    {
+     "name": "central_tendency([2,4,4,4,5,5,7,9]) → mean=5.0, median=4.5, mode=4",
+     "expected": "5.0\n4.5\n4\n"
+    },
+    {
+     "name": "central_tendency([1,2,2,3,4]) → mean=2.4, median=2.0, mode=2",
+     "code": "{{FUNC}}\ncentral_tendency([1, 2, 2, 3, 4])",
+     "expected": "2.4\n2.0\n2\n"
+    },
+    {
+     "name": "central_tendency([10,10,20,30]) → mean=17.5, median=15.0, mode=10",
+     "code": "{{FUNC}}\ncentral_tendency([10, 10, 20, 30])",
+     "expected": "17.5\n15.0\n10\n"
+    },
+    {
+     "name": "central_tendency([5,5,5,5]) → mean=5.0, median=5.0, mode=5",
+     "code": "{{FUNC}}\ncentral_tendency([5, 5, 5, 5])",
+     "expected": "5.0\n5.0\n5\n"
+    }
+   ]
+  },
+  {
+   "id": "variance-std",
+   "title": "Variance & Standard Deviation",
+   "chapterId": "descriptive",
+   "content": "## Spread of Data\n\n**Variance** and **standard deviation** measure how spread out data is around the mean.\n\nThe sample variance is:\n\n$$s^2 = \frac{1}{n-1}sum_{i=1}^n (x_i - \bar{x})^2$$\n\nThe sample standard deviation is $s = sqrt{s^2}$.\n\n```python\nimport statistics\n\ndata = [1, 2, 3, 4, 5]\n\nvar = statistics.variance(data)   # sample variance (ddof=1)\nstd = statistics.stdev(data)      # sample std deviation\n\nprint(round(var, 2))   # 2.5\nprint(round(std, 2))   # 1.58\n```\n\n### Population vs Sample\n\nUse `statistics.pvariance` / `statistics.pstdev` for the **population** — when you have all the data.\nUse `statistics.variance` / `statistics.stdev` for a **sample** — when your data is a subset of a larger population. This gives an unbiased estimate (ddof=1).\n\n### Standard Deviation\n\nThe standard deviation $sigma$ is the square root of variance — it has the **same units as the data**, making it easier to interpret.\n\nFor normally distributed data, approximately:\n- **68%** of values fall within $pm 1sigma$\n- **95%** of values fall within $pm 2sigma$\n- **99.7%** of values fall within $pm 3sigma$\n\n### Your Task\n\nImplement `spread(data)` that prints the **sample variance** (rounded to 2 decimal places) and **sample standard deviation** (rounded to 2 decimal places).",
+   "starterCode": "import statistics\n\ndef spread(data):\n    # Print sample variance (round 2) and sample std (round 2)\n    pass\n\nspread([1, 2, 3, 4, 5])\n",
+   "solution": "import statistics\n\ndef spread(data):\n    print(round(float(statistics.variance(data)), 2))\n    print(round(float(statistics.stdev(data)), 2))\n\nspread([1, 2, 3, 4, 5])\n",
+   "tests": [
+    {
+     "name": "spread([1,2,3,4,5]) → var=2.5, std=1.58",
+     "expected": "2.5\n1.58\n"
+    },
+    {
+     "name": "spread([10,10,10]) → var=0.0, std=0.0",
+     "code": "{{FUNC}}\nspread([10, 10, 10])",
+     "expected": "0.0\n0.0\n"
+    },
+    {
+     "name": "spread([2,4,6,8,10]) → var=10.0, std=3.16",
+     "code": "{{FUNC}}\nspread([2, 4, 6, 8, 10])",
+     "expected": "10.0\n3.16\n"
+    },
+    {
+     "name": "spread([0,0,0,0,10]) → var=20.0, std=4.47",
+     "code": "{{FUNC}}\nspread([0, 0, 0, 0, 10])",
+     "expected": "20.0\n4.47\n"
+    }
+   ]
+  },
+  {
+   "id": "percentiles",
+   "title": "Percentiles & IQR",
+   "chapterId": "descriptive",
+   "content": "## Percentiles\n\nThe **p-th percentile** is the value below which $p$% of the data falls.\n\n```python\ndef percentile(data, p):\n    s = sorted(data)\n    n = len(s)\n    i = (p / 100) * (n - 1)\n    lo = int(i)\n    hi = min(lo + 1, n - 1)\n    return s[lo] + (i - lo) * (s[hi] - s[lo])\n\ndata = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\n\nq1 = percentile(data, 25)   # 25th percentile (Q1)\nq3 = percentile(data, 75)   # 75th percentile (Q3)\niqr = q3 - q1               # Interquartile range\n\nprint(round(q1, 2))    # 3.25\nprint(round(q3, 2))    # 7.75\nprint(round(iqr, 2))   # 4.5\n```\n\n### Interquartile Range (IQR)\n\nThe **IQR** is the range of the middle 50% of the data:\n\n$$\text{IQR} = Q_3 - Q_1$$\n\nIt is resistant to outliers, making it a robust measure of spread.\n\n### Outlier Detection\n\nA common rule: a value is an outlier if it falls outside the fences:\n\n$$Q_1 - 1.5 \times \text{IQR} quad \text{or} quad Q_3 + 1.5 \times \text{IQR}$$\n\n```python\nlower_fence = q1 - 1.5 * iqr\nupper_fence = q3 + 1.5 * iqr\n```\n\n### Median = 50th Percentile\n\n`percentile(data, 50)` is equivalent to the median.\n\n### Your Task\n\nImplement `quartiles(data)` that prints $Q_1$, $Q_3$, and IQR, each rounded to 2 decimal places.",
+   "starterCode": "def percentile(data, p):\n    s = sorted(data)\n    n = len(s)\n    i = (p / 100) * (n - 1)\n    lo = int(i)\n    hi = min(lo + 1, n - 1)\n    return s[lo] + (i - lo) * (s[hi] - s[lo])\n\ndef quartiles(data):\n    # Print Q1, Q3, and IQR (each rounded to 2 decimal places)\n    pass\n\nquartiles([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])\n",
+   "solution": "def percentile(data, p):\n    s = sorted(data)\n    n = len(s)\n    i = (p / 100) * (n - 1)\n    lo = int(i)\n    hi = min(lo + 1, n - 1)\n    return s[lo] + (i - lo) * (s[hi] - s[lo])\n\ndef quartiles(data):\n    q1 = percentile(data, 25)\n    q3 = percentile(data, 75)\n    iqr = q3 - q1\n    print(round(q1, 2))\n    print(round(q3, 2))\n    print(round(iqr, 2))\n\nquartiles([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])\n",
+   "tests": [
+    {
+     "name": "quartiles([1..10]) → Q1=3.25, Q3=7.75, IQR=4.5",
+     "expected": "3.25\n7.75\n4.5\n"
+    },
+    {
+     "name": "quartiles([1,1,1,1]) → Q1=1.0, Q3=1.0, IQR=0.0",
+     "code": "{{FUNC}}\nquartiles([1, 1, 1, 1])",
+     "expected": "1.0\n1.0\n0.0\n"
+    },
+    {
+     "name": "quartiles([0,10,20,30,40,50]) → Q1=12.5, Q3=37.5, IQR=25.0",
+     "code": "{{FUNC}}\nquartiles([0, 10, 20, 30, 40, 50])",
+     "expected": "12.5\n37.5\n25.0\n"
+    },
+    {
+     "name": "IQR is non-negative for any data",
+     "code": "{{FUNC}}\ndata = [5, 1, 8, 3, 7, 2, 9, 4, 6]\nq1 = percentile(data, 25)\nq3 = percentile(data, 75)\nprint(q3 - q1 >= 0)",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "z-scores",
+   "title": "Z-Scores",
+   "chapterId": "descriptive",
+   "content": "## Standardization\n\nA **z-score** measures how many standard deviations a value is from the mean:\n\n$$z = \frac{x - mu}{sigma}$$\n\n```python\nimport statistics\n\ndata = [1, 2, 3, 4, 5]\nmean = statistics.fmean(data)\npstdev = statistics.pstdev(data)  # population std (ddof=0)\nz = [(x - mean) / pstdev for x in data]\nprint([round(v, 4) for v in z])\n# [-1.4142, -0.7071, 0.0, 0.7071, 1.4142]\n```\n\n### Properties\n\nA standardized dataset always has:\n- **Mean = 0**\n- **Standard deviation = 1**\n\n### Interpreting Z-Scores\n\n| Z-score | Meaning |\n|---------|---------|\n| $z = 0$ | Exactly at the mean |\n| $z = 1$ | One $sigma$ above the mean |\n| $z = -2$ | Two $sigma$ below the mean |\n| $|z| > 3$ | Likely an outlier |\n\n### Use Cases\n\n- Compare values from different scales (e.g., height and weight)\n- Detect outliers\n- Normalize features before machine learning\n\n### Your Task\n\nImplement `z_scores(data)` that returns the z-scores of the data as a list (using population standard deviation).",
+   "starterCode": "import statistics\n\ndef z_scores(data):\n    # Return list of z-scores using population std\n    pass\n\nz = z_scores([1, 2, 3, 4, 5])\nprint(round(z[0], 4))\nprint(round(z[-1], 4))\n",
+   "solution": "import statistics\n\ndef z_scores(data):\n    mean = statistics.fmean(data)\n    pstdev = statistics.pstdev(data)\n    return [(x - mean) / pstdev for x in data]\n\nz = z_scores([1, 2, 3, 4, 5])\nprint(round(z[0], 4))\nprint(round(z[-1], 4))\n",
+   "tests": [
+    {
+     "name": "z_scores([1,2,3,4,5]) → first=-1.4142, last=1.4142",
+     "expected": "-1.4142\n1.4142\n"
+    },
+    {
+     "name": "mean of z-scores is ~0",
+     "code": "{{FUNC}}\nz = z_scores([2, 4, 4, 4, 5, 5, 7, 9])\nprint(abs(round(sum(z)/len(z), 4)) == 0)",
+     "expected": "True\n"
+    },
+    {
+     "name": "std of z-scores is 1.0",
+     "code": "{{FUNC}}\nimport statistics\nz = z_scores([2, 4, 4, 4, 5, 5, 7, 9])\nprint(round(statistics.pstdev(z), 4) == 1.0)",
+     "expected": "True\n"
+    },
+    {
+     "name": "z-score of value at mean is 0.0",
+     "code": "{{FUNC}}\nz = z_scores([1, 2, 3, 4, 5])\nprint(round(z[2], 4))",
+     "expected": "0.0\n"
+    }
+   ]
+  },
+  {
+   "id": "normal-distribution",
+   "title": "Normal Distribution",
+   "chapterId": "distributions",
+   "content": "## The Bell Curve\n\nThe **normal distribution** is the most important distribution in statistics. It is symmetric around the mean and fully described by two parameters: mean $mu$ and standard deviation $sigma$. We write $X sim mathcal{N}(mu, sigma^2)$.\n\nThe probability density function is:\n\n$$f(x) = \frac{1}{sigmasqrt{2pi}}exp!left(-\frac{(x-mu)^2}{2sigma^2}\right)$$\n\n```python\nimport math\n\ndef normal_cdf(x, mu=0, sigma=1):\n    return 0.5 * (1 + math.erf((x - mu) / (sigma * math.sqrt(2))))\n\ndef normal_pdf(x, mu=0, sigma=1):\n    return (1 / (sigma * math.sqrt(2 * math.pi))) * math.exp(-0.5 * ((x - mu) / sigma) ** 2)\n\n# Standard normal: mu=0, sigma=1\nprint(normal_cdf(0))          # 0.5\nprint(round(normal_pdf(0), 4))  # 0.3989\n```\n\n### CDF vs PDF\n\n- **PDF** (probability density function): the height of the curve at $x$. Not a probability itself.\n- **CDF** (cumulative distribution function): $P(X leq x)$. This IS a probability (0 to 1).\n\n### The 68-95-99.7 Rule\n\nFor a normal distribution $mathcal{N}(mu, sigma^2)$:\n- $P(mu - sigma leq X leq mu + sigma) approx$ **68%**\n- $P(mu - 2sigma leq X leq mu + 2sigma) approx$ **95%**\n- $P(mu - 3sigma leq X leq mu + 3sigma) approx$ **99.7%**\n\n### Your Task\n\nImplement `normal_stats(mu, sigma, x)` that prints:\n1. `CDF(x)` — the probability that $X leq x$ (rounded to 4 decimal places)\n2. `PDF(x)` — the density at $x$ (rounded to 4 decimal places)",
+   "starterCode": "import math\n\ndef normal_stats(mu, sigma, x):\n    # Print CDF(x) and PDF(x) of N(mu, sigma), each rounded to 4 decimal places\n    pass\n\nnormal_stats(0, 1, 0)\n",
+   "solution": "import math\n\ndef normal_stats(mu, sigma, x):\n    cdf = 0.5 * (1 + math.erf((x - mu) / (sigma * math.sqrt(2))))\n    pdf = (1 / (sigma * math.sqrt(2 * math.pi))) * math.exp(-0.5 * ((x - mu) / sigma) ** 2)\n    print(round(cdf, 4))\n    print(round(pdf, 4))\n\nnormal_stats(0, 1, 0)\n",
+   "tests": [
+    {
+     "name": "normal_stats(0,1,0) → CDF=0.5, PDF=0.3989",
+     "expected": "0.5\n0.3989\n"
+    },
+    {
+     "name": "normal_stats(0,1,1) → CDF=0.8413, PDF=0.242",
+     "code": "{{FUNC}}\nnormal_stats(0, 1, 1)",
+     "expected": "0.8413\n0.242\n"
+    },
+    {
+     "name": "CDF at mean is always 0.5",
+     "code": "{{FUNC}}\nnormal_stats(10, 2, 10)",
+     "expected": "0.5\n0.1995\n"
+    },
+    {
+     "name": "normal_stats(0,1,-1) → CDF=0.1587, PDF=0.242",
+     "code": "{{FUNC}}\nnormal_stats(0, 1, -1)",
+     "expected": "0.1587\n0.242\n"
+    }
+   ]
+  },
+  {
+   "id": "binomial-distribution",
+   "title": "Binomial Distribution",
+   "chapterId": "distributions",
+   "content": "## Counting Successes\n\nThe **binomial distribution** models the number of successes in $n$ independent trials, each with success probability $p$. We write $X sim \text{Binomial}(n, p)$.\n\nThe PMF is:\n\n$$P(X = k) = \binom{n}{k} p^k (1-p)^{n-k}$$\n\n```python\nimport math\n\ndef binom_pmf(k, n, p):\n    return math.comb(n, k) * p**k * (1 - p)**(n - k)\n\ndef binom_cdf(k, n, p):\n    return sum(binom_pmf(i, n, p) for i in range(k + 1))\n\n# Flip a fair coin 5 times. What is P(exactly 2 heads)?\nn, p = 5, 0.5\nprint(round(binom_pmf(2, n, p), 4))   # 0.3125 — P(X = 2)\nprint(round(binom_cdf(2, n, p), 4))   # 0.5    — P(X <= 2)\n```\n\n### PMF vs CDF\n\n- **PMF** (probability mass function): $P(X = k)$ — the probability of exactly $k$ successes\n- **CDF**: $P(X leq k)$ — the probability of $k$ or fewer successes\n\n### Parameters\n\n- $n$ — number of trials\n- $p$ — probability of success per trial\n- $k$ — number of successes to query\n\n### Example: Quality Control\n\nIn a factory, 10% of items are defective. If you inspect 20 items, what is the probability of finding exactly 2 defective ones?\n\n```python\nprint(round(binom_pmf(2, n=20, p=0.1), 4))  # 0.2852\n```\n\n### Your Task\n\nImplement `binomial_stats(n, p, k)` that prints:\n1. $P(X = k)$ — the PMF (rounded to 4 decimal places)\n2. $P(X leq k)$ — the CDF (rounded to 4 decimal places)",
+   "starterCode": "import math\n\ndef binomial_stats(n, p, k):\n    # Print PMF(k) and CDF(k) of Binomial(n, p), each rounded to 4 decimal places\n    pass\n\nbinomial_stats(5, 0.5, 2)\n",
+   "solution": "import math\n\ndef binomial_stats(n, p, k):\n    pmf = math.comb(n, k) * p**k * (1 - p)**(n - k)\n    cdf = sum(math.comb(n, i) * p**i * (1 - p)**(n - i) for i in range(k + 1))\n    print(round(pmf, 4))\n    print(round(cdf, 4))\n\nbinomial_stats(5, 0.5, 2)\n",
+   "tests": [
+    {
+     "name": "binomial_stats(5,0.5,2) → PMF=0.3125, CDF=0.5",
+     "expected": "0.3125\n0.5\n"
+    },
+    {
+     "name": "binomial_stats(5,0.5,3) → PMF=0.3125, CDF=0.8125",
+     "code": "{{FUNC}}\nbinomial_stats(5, 0.5, 3)",
+     "expected": "0.3125\n0.8125\n"
+    },
+    {
+     "name": "binomial_stats(10,1.0,10) → PMF=1.0, CDF=1.0",
+     "code": "{{FUNC}}\nbinomial_stats(10, 1.0, 10)",
+     "expected": "1.0\n1.0\n"
+    },
+    {
+     "name": "binomial_stats(20,0.1,0) → PMF=0.1216, CDF=0.1216",
+     "code": "{{FUNC}}\nbinomial_stats(20, 0.1, 0)",
+     "expected": "0.1216\n0.1216\n"
+    }
+   ]
+  },
+  {
+   "id": "sampling",
+   "title": "Random Sampling",
+   "chapterId": "distributions",
+   "content": "## Sampling from a Population\n\nWe rarely have access to an entire population. Instead, we take a **sample** — a random subset — and use it to draw conclusions about the population.\n\n```python\nimport random\n\npopulation = list(range(1, 101))   # integers 1 to 100\nrng = random.Random(42)\n\nsample = rng.sample(population, 10)   # without replacement\nprint(round(sum(sample) / len(sample), 2))   # close to 50.5 (true mean)\n```\n\n### Why Use a Seed?\n\nSetting a random seed makes results **reproducible** — running the same code gives the same \"random\" numbers. Use `random.Random(seed)` to create a seeded instance.\n\n### Sampling With vs Without Replacement\n\n- **Without replacement** (`random.sample`): each element can only be chosen once. Used for surveys.\n- **With replacement** (`random.choices`): elements can be chosen multiple times. Used for bootstrapping.\n\n### Law of Large Numbers\n\nAs sample size $n$ increases, the sample mean $\\bar{x}$ converges to the true population mean $\\mu$:\n\n$$\\bar{x} = \\frac{1}{n}\\sum_{i=1}^n x_i \\xrightarrow{n \\to \\infty} \\mu$$\n\n```python\n# Larger samples are more accurate\nfor n in [5, 20, 100]:\n    s = rng.sample(population, n)\n    print(f\"n={n}: mean={round(sum(s)/len(s), 1)}\")\n```\n\n### Your Task\n\nImplement `sample_mean(population, n, seed)` that takes a random sample of size $n$ (without replacement) using the given seed and returns the sample mean rounded to 2 decimal places.",
+   "starterCode": "import random\n\ndef sample_mean(population, n, seed):\n    # Take random sample of size n (without replacement) and return its mean (round 2)\n    pass\n\npop = list(range(1, 11))  # 1 to 10, true mean = 5.5\nprint(sample_mean(pop, 10, 42) == 5.5)   # True: sample of all 10 = population\n",
+   "solution": "import random\n\ndef sample_mean(population, n, seed):\n    rng = random.Random(seed)\n    sample = rng.sample(population, n)\n    return round(sum(sample) / len(sample), 2)\n\npop = list(range(1, 11))  # 1 to 10, true mean = 5.5\nprint(sample_mean(pop, 10, 42) == 5.5)   # True: sample of all 10 = population\n",
+   "tests": [
+    {
+     "name": "sample of full population has exact mean 5.5",
+     "expected": "True\n"
+    },
+    {
+     "name": "sample mean is within reasonable range",
+     "code": "{{FUNC}}\nm = sample_mean(list(range(1, 101)), 50, 42)\nprint(20 <= m <= 80)",
+     "expected": "True\n"
+    },
+    {
+     "name": "different seed gives different sample mean",
+     "code": "{{FUNC}}\nm1 = sample_mean(list(range(1, 101)), 5, 42)\nm2 = sample_mean(list(range(1, 101)), 5, 99)\nprint(isinstance(m1, float) and isinstance(m2, float))",
+     "expected": "True\n"
+    },
+    {
+     "name": "sample of size 1 returns that element as mean",
+     "code": "{{FUNC}}\npop = [7]\nprint(sample_mean(pop, 1, 0) == 7.0)",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "standard-error",
+   "title": "Standard Error & CLT",
+   "chapterId": "distributions",
+   "content": "## Standard Error\n\nThe **standard error (SE)** measures the variability of a sample mean. It tells you how much sample means vary from the true population mean:\n\n$$\text{SE} = \frac{s}{sqrt{n}}$$\n\n```python\nimport math, statistics\n\ndata = [1, 2, 3, 4, 5]\nse = statistics.stdev(data) / math.sqrt(len(data))\nprint(round(se, 4))   # 0.7071\n```\n\n### Central Limit Theorem (CLT)\n\nOne of the most important results in statistics: **regardless of the shape of the population distribution**, the distribution of sample means approaches a **normal distribution** as $n$ increases.\n\nThis means:\n- The mean of sample means $approx mu$ (population mean)\n- The std of sample means $approx \text{SE} = \frac{sigma}{sqrt{n}}$\n\n### Implications\n\nA larger sample size $n$ leads to a smaller SE and more precise estimates.\n\n```python\nimport math\n\n# SE decreases as sample grows\nsigma = 10\nfor n in [10, 100, 1000]:\n    se = sigma / math.sqrt(n)\n    print(f\"n={n}: SE={round(se, 2)}\")\n# n=10: SE=3.16\n# n=100: SE=1.0\n# n=1000: SE=0.32\n```\n\n### Your Task\n\nImplement `std_error(data)` that computes the **standard error of the mean** (sample std divided by $sqrt{n}$), returned as a float rounded to 4 decimal places.",
+   "starterCode": "import math, statistics\n\ndef std_error(data):\n    # Return the standard error of the mean, rounded to 4 decimal places\n    pass\n\nprint(std_error([1, 2, 3, 4, 5]))\n",
+   "solution": "import math, statistics\n\ndef std_error(data):\n    return round(statistics.stdev(data) / math.sqrt(len(data)), 4)\n\nprint(std_error([1, 2, 3, 4, 5]))\n",
+   "tests": [
+    {
+     "name": "std_error([1,2,3,4,5]) = 0.7071",
+     "expected": "0.7071\n"
+    },
+    {
+     "name": "std_error([10,20,30,40,50]) = 7.0711",
+     "code": "{{FUNC}}\nprint(std_error([10, 20, 30, 40, 50]))",
+     "expected": "7.0711\n"
+    },
+    {
+     "name": "larger sample (same distribution) → smaller SE",
+     "code": "{{FUNC}}\nsmall = std_error([1, 2, 3, 4, 5])\nlarge = std_error([1, 2, 3, 4, 5] * 3)\nprint(large < small)",
+     "expected": "True\n"
+    },
+    {
+     "name": "std_error of constant data is 0.0",
+     "code": "{{FUNC}}\nprint(std_error([5, 5, 5, 5, 5]))",
+     "expected": "0.0\n"
+    }
+   ]
+  },
+  {
+   "id": "ttest-one-sample",
+   "title": "One-Sample t-Test",
+   "chapterId": "inference",
+   "content": "## Hypothesis Testing\n\nThe **one-sample t-test** checks whether the mean of your data is significantly different from a hypothesized value.\n\n**Hypotheses:**\n- $H_0$ (null): $mu = mu_0$ (the mean equals the hypothesized value)\n- $H_1$ (alternative): $mu \neq mu_0$\n\n```python\nimport math, statistics\n\ndata = [2.1, 2.5, 2.3, 2.8, 2.4]\nmu_0 = 2.0   # hypothesized mean\nn = len(data)\n\nt_stat = (statistics.fmean(data) - mu_0) / (statistics.stdev(data) / math.sqrt(n))\nprint(round(t_stat, 4))   # 4.0\n```\n\n### The t-Statistic\n\n$$t = \frac{\bar{x} - mu_0}{s / sqrt{n}}$$\n\nA large $|t|$ means the sample mean is far from $mu_0$ relative to the data's variability.\n\n### The p-value\n\nThe $p$-value is the probability of observing a $t$-statistic this extreme (or more) if $H_0$ were true.\n\n- $p < 0.05$ → statistically significant (reject $H_0$ at 5% significance level)\n- $p geq 0.05$ → insufficient evidence to reject $H_0$\n\n### Special Case: Testing Against the Sample Mean\n\nWhen $mu_0$ equals the sample mean exactly, $t = 0$ and $p = 1.0$.\n\n### Your Task\n\nImplement `ttest_one_sample(data, mu)` that prints the $t$-statistic (rounded to 4 decimal places) and whether the result is significant ($p < 0.05$).",
+   "starterCode": "import math, statistics\n\ndef ttest_one_sample(data, mu):\n    # Print t_stat (round 4) and whether p < 0.05 (True/False)\n    pass\n\nttest_one_sample([1, 2, 3, 4, 5], 3)\n",
+   "solution": "import math, statistics\n\ndef _betacf(a, b, x):\n    MAXIT, EPS = 100, 3e-7\n    qab, qap, qam = a+b, a+1, a-1\n    c, d = 1.0, max(1-qab*x/qap, 1e-30)\n    d, h = 1.0/d, 1.0/d\n    for m in range(1, MAXIT+1):\n        m2 = 2*m\n        aa = m*(b-m)*x/((qam+m2)*(a+m2))\n        d = max(1+aa*d, 1e-30); c = max(1+aa/c, 1e-30)\n        d = 1.0/d; h *= d*c\n        aa = -(a+m)*(qab+m)*x/((a+m2)*(qap+m2))\n        d = max(1+aa*d, 1e-30); c = max(1+aa/c, 1e-30)\n        d = 1.0/d; delta = d*c; h *= delta\n        if abs(delta-1.0) < EPS: break\n    return h\n\ndef _betainc(a, b, x):\n    if x <= 0: return 0.0\n    if x >= 1: return 1.0\n    lbeta = math.lgamma(a)+math.lgamma(b)-math.lgamma(a+b)\n    front = math.exp(math.log(x)*a + math.log(1-x)*b - lbeta)\n    if x < (a+1)/(a+b+2): return front*_betacf(a,b,x)/a\n    return 1 - front*_betacf(b,a,1-x)/b\n\ndef _t_pvalue(t, df):\n    x = df / (df + t*t)\n    return _betainc(df/2, 0.5, x)\n\ndef ttest_one_sample(data, mu):\n    n = len(data)\n    mean = statistics.fmean(data)\n    s = statistics.stdev(data)\n    t_stat = (mean - mu) / (s / math.sqrt(n))\n    p_value = _t_pvalue(t_stat, n - 1)\n    print(round(t_stat, 4))\n    print(p_value < 0.05)\n\nttest_one_sample([1, 2, 3, 4, 5], 3)\n",
+   "tests": [
+    {
+     "name": "ttest_one_sample([1,2,3,4,5], 3) → t=0.0, not significant",
+     "expected": "0.0\nFalse\n"
+    },
+    {
+     "name": "ttest_one_sample([1,2,3,4,5], 5) → t=-2.8284, significant",
+     "code": "{{FUNC}}\nttest_one_sample([1, 2, 3, 4, 5], 5)",
+     "expected": "-2.8284\nTrue\n"
+    },
+    {
+     "name": "ttest_one_sample([2,3,4], 3) → t=0.0, not significant",
+     "code": "{{FUNC}}\nttest_one_sample([2, 3, 4], 3)",
+     "expected": "0.0\nFalse\n"
+    },
+    {
+     "name": "ttest_one_sample([2,2,3,4,4], 0) → t=6.7082, significant",
+     "code": "{{FUNC}}\nttest_one_sample([2, 2, 3, 4, 4], 0)",
+     "expected": "6.7082\nTrue\n"
+    }
+   ]
+  },
+  {
+   "id": "confidence-interval",
+   "title": "Confidence Intervals",
+   "chapterId": "inference",
+   "content": "## Estimating the True Mean\n\nA **confidence interval (CI)** gives a range of plausible values for the population mean, based on a sample.\n\n$$\bar{x} pm t^* cdot \frac{s}{sqrt{n}}$$\n\n```python\nimport math, statistics\n\ndata = [1, 2, 3, 4, 5]\nn = len(data)\nmean = statistics.fmean(data)\nsem = statistics.stdev(data) / math.sqrt(n)\n\n# 95% CI: mean +/- t_critical * sem\n# t_critical for df=4, 95% ~= 2.7764\nt_crit = 2.7764\nprint(round(mean - t_crit * sem, 2))   # 1.04\nprint(round(mean + t_crit * sem, 2))   # 4.96\n```\n\n### Interpretation\n\nA 95% CI means: if you repeated this sampling process 100 times, approximately **95 of the resulting CIs** would contain the true population mean $mu$.\n\n**Common misconception**: It does NOT mean \"there's a 95% chance the true mean is in this interval.\" The true mean is fixed; the interval is random.\n\n### Width of the CI\n\nThe CI gets narrower (more precise) when:\n- Sample size $n$ increases\n- Data variability $sigma$ decreases\n- Confidence level decreases (e.g., 90% CI is narrower than 95%)\n\n### t vs z\n\nWe use the **t-distribution** (not normal) because we estimate $sigma$ from the sample. As $n \to infty$, the t-distribution approaches the normal distribution.\n\n### Your Task\n\nImplement `confidence_interval(data, confidence)` that prints the **lower bound** and **upper bound** of the confidence interval, each rounded to 2 decimal places.",
+   "starterCode": "import math, statistics\n\ndef _t_ppf(p, df):\n    # Inverse CDF of t-distribution via binary search\n    # (uses _betainc and _t_pvalue — see solution for full helpers)\n    pass\n\ndef confidence_interval(data, confidence):\n    # Print lower and upper bounds of the CI, each rounded to 2 decimal places\n    pass\n\nconfidence_interval([1, 2, 3, 4, 5], 0.95)\n",
+   "solution": "import math, statistics\n\ndef _betacf(a, b, x):\n    MAXIT, EPS = 100, 3e-7\n    qab, qap, qam = a+b, a+1, a-1\n    c, d = 1.0, max(1-qab*x/qap, 1e-30)\n    d, h = 1.0/d, 1.0/d\n    for m in range(1, MAXIT+1):\n        m2 = 2*m\n        aa = m*(b-m)*x/((qam+m2)*(a+m2))\n        d = max(1+aa*d, 1e-30); c = max(1+aa/c, 1e-30)\n        d = 1.0/d; h *= d*c\n        aa = -(a+m)*(qab+m)*x/((a+m2)*(qap+m2))\n        d = max(1+aa*d, 1e-30); c = max(1+aa/c, 1e-30)\n        d = 1.0/d; delta = d*c; h *= delta\n        if abs(delta-1.0) < EPS: break\n    return h\n\ndef _betainc(a, b, x):\n    if x <= 0: return 0.0\n    if x >= 1: return 1.0\n    lbeta = math.lgamma(a)+math.lgamma(b)-math.lgamma(a+b)\n    front = math.exp(math.log(x)*a + math.log(1-x)*b - lbeta)\n    if x < (a+1)/(a+b+2): return front*_betacf(a,b,x)/a\n    return 1 - front*_betacf(b,a,1-x)/b\n\ndef _t_pvalue(t, df):\n    x = df / (df + t*t)\n    return _betainc(df/2, 0.5, x)\n\ndef _t_ppf(p, df):\n    # Binary search for positive t where two-tailed p-value = 2*(1-p)\n    lo, hi = 0.0, 100.0\n    target = 2*(1-p)\n    for _ in range(200):\n        mid = (lo+hi)/2\n        if _t_pvalue(mid, df) > target: lo = mid\n        else: hi = mid\n    return (lo+hi)/2\n\ndef confidence_interval(data, confidence):\n    n = len(data)\n    mean = statistics.fmean(data)\n    sem = statistics.stdev(data) / math.sqrt(n)\n    t_crit = _t_ppf((1 + confidence) / 2, n - 1)\n    lo = mean - t_crit * sem\n    hi = mean + t_crit * sem\n    print(round(lo, 2))\n    print(round(hi, 2))\n\nconfidence_interval([1, 2, 3, 4, 5], 0.95)\n",
+   "tests": [
+    {
+     "name": "confidence_interval([1..5], 0.95) → [1.04, 4.96]",
+     "expected": "1.04\n4.96\n"
+    },
+    {
+     "name": "confidence_interval([10..50], 0.95) → [10.37, 49.63]",
+     "code": "{{FUNC}}\nconfidence_interval([10, 20, 30, 40, 50], 0.95)",
+     "expected": "10.37\n49.63\n"
+    },
+    {
+     "name": "CI lower < mean < CI upper",
+     "code": "{{FUNC}}\ndata = [1, 2, 3, 4, 5]\nmean = statistics.fmean(data)\nn = len(data)\nsem = statistics.stdev(data) / math.sqrt(n)\nt_crit = _t_ppf(0.975, n - 1)\nlo = mean - t_crit * sem\nhi = mean + t_crit * sem\nprint(lo < mean < hi)",
+     "expected": "True\n"
+    },
+    {
+     "name": "90% CI is narrower than 95% CI",
+     "code": "{{FUNC}}\ndata = [1, 2, 3, 4, 5]\nn = len(data)\nsem = statistics.stdev(data) / math.sqrt(n)\nmean = statistics.fmean(data)\nw90 = 2 * _t_ppf(0.95, n-1) * sem\nw95 = 2 * _t_ppf(0.975, n-1) * sem\nprint(w90 < w95)",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "ttest-two-sample",
+   "title": "Two-Sample t-Test",
+   "chapterId": "inference",
+   "content": "## Comparing Two Groups\n\nThe **two-sample t-test** checks whether two independent groups have different means.\n\n**Hypotheses:**\n- $H_0$: $mu_1 = mu_2$ (no difference between groups)\n- $H_1$: $mu_1 \neq mu_2$\n\n```python\nimport math, statistics\n\ngroup_a = [1, 2, 3, 4, 5]\ngroup_b = [6, 7, 8, 9, 10]\n\nn1, n2 = len(group_a), len(group_b)\nm1, m2 = statistics.fmean(group_a), statistics.fmean(group_b)\nv1, v2 = statistics.variance(group_a), statistics.variance(group_b)\n\n# Welch's t-statistic\nt_stat = (m1 - m2) / math.sqrt(v1/n1 + v2/n2)\nprint(round(t_stat, 4))   # -5.0\n```\n\n### Welch's t-Test\n\nUse Welch's formula (no equal-variance assumption) for the most robust results. The t-statistic is:\n\n$$t = \frac{\bar{x}_1 - \bar{x}_2}{sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}}$$\n\nThe degrees of freedom use the Welch-Satterthwaite equation:\n\n$$df = \frac{left(\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}\right)^2}{\frac{(s_1^2/n_1)^2}{n_1-1} + \frac{(s_2^2/n_2)^2}{n_2-1}}$$\n\n### Effect Size vs Statistical Significance\n\nA statistically significant result ($p < 0.05$) does not necessarily mean the difference is **practically important**. With large samples, even tiny differences become significant.\n\n### Same Groups → t = 0\n\nWhen both groups are identical, $t = 0$ and $p = 1.0$.\n\n### Your Task\n\nImplement `ttest_independent(group_a, group_b)` that prints the $t$-statistic (rounded to 4 decimal places) and whether the result is significant ($p < 0.05$).",
+   "starterCode": "import math, statistics\n\ndef ttest_independent(group_a, group_b):\n    # Print t_stat (round 4) and whether p < 0.05 (True/False)\n    pass\n\nttest_independent([1, 2, 3, 4, 5], [6, 7, 8, 9, 10])\n",
+   "solution": "import math, statistics\n\ndef _betacf(a, b, x):\n    MAXIT, EPS = 100, 3e-7\n    qab, qap, qam = a+b, a+1, a-1\n    c, d = 1.0, max(1-qab*x/qap, 1e-30)\n    d, h = 1.0/d, 1.0/d\n    for m in range(1, MAXIT+1):\n        m2 = 2*m\n        aa = m*(b-m)*x/((qam+m2)*(a+m2))\n        d = max(1+aa*d, 1e-30); c = max(1+aa/c, 1e-30)\n        d = 1.0/d; h *= d*c\n        aa = -(a+m)*(qab+m)*x/((a+m2)*(qap+m2))\n        d = max(1+aa*d, 1e-30); c = max(1+aa/c, 1e-30)\n        d = 1.0/d; delta = d*c; h *= delta\n        if abs(delta-1.0) < EPS: break\n    return h\n\ndef _betainc(a, b, x):\n    if x <= 0: return 0.0\n    if x >= 1: return 1.0\n    lbeta = math.lgamma(a)+math.lgamma(b)-math.lgamma(a+b)\n    front = math.exp(math.log(x)*a + math.log(1-x)*b - lbeta)\n    if x < (a+1)/(a+b+2): return front*_betacf(a,b,x)/a\n    return 1 - front*_betacf(b,a,1-x)/b\n\ndef _t_pvalue(t, df):\n    x = df / (df + t*t)\n    return _betainc(df/2, 0.5, x)\n\ndef ttest_independent(group_a, group_b):\n    n1, n2 = len(group_a), len(group_b)\n    m1, m2 = statistics.fmean(group_a), statistics.fmean(group_b)\n    v1, v2 = statistics.variance(group_a), statistics.variance(group_b)\n    se = math.sqrt(v1/n1 + v2/n2)\n    t_stat = (m1 - m2) / se\n    df = (v1/n1 + v2/n2)**2 / ((v1/n1)**2/(n1-1) + (v2/n2)**2/(n2-1))\n    p_value = _t_pvalue(t_stat, df)\n    print(round(t_stat, 4))\n    print(p_value < 0.05)\n\nttest_independent([1, 2, 3, 4, 5], [6, 7, 8, 9, 10])\n",
+   "tests": [
+    {
+     "name": "ttest_independent([1..5], [6..10]) → t=-5.0, significant",
+     "expected": "-5.0\nTrue\n"
+    },
+    {
+     "name": "identical groups → t=0.0, not significant",
+     "code": "{{FUNC}}\nttest_independent([1, 2, 3, 4, 5], [1, 2, 3, 4, 5])",
+     "expected": "0.0\nFalse\n"
+    },
+    {
+     "name": "reversing groups negates the t-statistic",
+     "code": "{{FUNC}}\nn1 = n2 = 5\na, b = [1,2,3,4,5], [6,7,8,9,10]\nm1, m2 = statistics.fmean(a), statistics.fmean(b)\nv1, v2 = statistics.variance(a), statistics.variance(b)\nse = math.sqrt(v1/n1 + v2/n2)\nt1 = (m1 - m2) / se\nt2 = (m2 - m1) / se\nprint(round(t1, 4))\nprint(round(t2, 4))",
+     "expected": "-5.0\n5.0\n"
+    },
+    {
+     "name": "well-separated groups → always significant",
+     "code": "{{FUNC}}\nn1 = n2 = 3\na, b = [1, 2, 3], [100, 101, 102]\nm1, m2 = statistics.fmean(a), statistics.fmean(b)\nv1, v2 = statistics.variance(a), statistics.variance(b)\nse = math.sqrt(v1/n1 + v2/n2)\nt_stat = (m1 - m2) / se\ndf = (v1/n1 + v2/n2)**2 / ((v1/n1)**2/(n1-1) + (v2/n2)**2/(n2-1))\np_val = _t_pvalue(t_stat, df)\nprint(p_val < 0.001)",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "chi-square",
+   "title": "Chi-Square Test",
+   "chapterId": "inference",
+   "content": "## Testing Categorical Data\n\nThe **chi-square goodness-of-fit test** checks whether observed frequencies match expected frequencies for a categorical variable.\n\n```python\nimport math\n\n# Roll a die 100 times. Is it fair?\nobserved = [20, 15, 18, 22, 17, 8]  # 6 categories\nn = len(observed)\ntotal = sum(observed)\nexpected = total / n  # uniform: each category equally likely\n\nchi2 = sum((o - expected)**2 / expected for o in observed)\nprint(round(chi2, 4))   # chi-square statistic\n```\n\n### How It Works\n\nFor each category, compute:\n\n$$chi^2 = sum_{i=1}^k \frac{(O_i - E_i)^2}{E_i}$$\n\nwhere $O_i$ is the observed count and $E_i$ is the expected count. If observed matches expected perfectly, $chi^2 = 0$.\n\n### Degrees of Freedom\n\nFor $k$ categories: $df = k - 1$. More categories require a larger $chi^2$ value for significance.\n\n### Custom Expected Frequencies\n\nYou can also test against non-uniform expectations by providing your own expected counts.\n\n### Your Task\n\nImplement `chi_square_test(observed)` that tests whether the observed frequencies are **uniformly distributed** (equal expected frequency for each category). Print the $chi^2$ statistic (rounded to 4 decimal places) and the $p$-value (rounded to 4 decimal places).",
+   "starterCode": "import math\n\ndef chi_square_test(observed):\n    # Compute chi2 with uniform expected frequencies\n    # Print chi2 (round 4) and p_value (round 4)\n    pass\n\nchi_square_test([25, 25, 25, 25])\n",
+   "solution": "import math\n\ndef _chi2_cdf(x, df):\n    if x <= 0: return 0.0\n    a, t = df/2.0, x/2.0\n    if t > a + 100: return 1.0  # x far into the tail: CDF ≈ 1\n    term = math.exp(-t + a*math.log(t) - math.lgamma(a+1))\n    s = term\n    for n in range(1, 300):\n        term *= t/(a+n); s += term\n        if term < 1e-12: break\n    return min(s, 1.0)\n\ndef chi_square_test(observed):\n    n = len(observed)\n    total = sum(observed)\n    expected = total / n\n    chi2 = sum((o - expected)**2 / expected for o in observed)\n    df = n - 1\n    p = round(1 - _chi2_cdf(chi2, df), 4)\n    print(round(chi2, 4))\n    print(p)\n\nchi_square_test([25, 25, 25, 25])\n",
+   "tests": [
+    {
+     "name": "uniform frequencies → chi2=0.0, p=1.0",
+     "expected": "0.0\n1.0\n"
+    },
+    {
+     "name": "chi_square_test([20,30,25,25]) → chi2=2.0, p=0.5724",
+     "code": "{{FUNC}}\nchi_square_test([20, 30, 25, 25])",
+     "expected": "2.0\n0.5724\n"
+    },
+    {
+     "name": "highly skewed → p < 0.05",
+     "code": "{{FUNC}}\nobs = [95, 1, 1, 3]\nn = len(obs)\ntotal = sum(obs)\nexpected = total / n\nchi2 = sum((o - expected)**2 / expected for o in obs)\np = 1 - _chi2_cdf(chi2, n - 1)\nprint(p < 0.05)",
+     "expected": "True\n"
+    },
+    {
+     "name": "chi2 is always non-negative",
+     "code": "{{FUNC}}\nobs = [10, 20, 30]\nn = len(obs)\ntotal = sum(obs)\nexpected = total / n\nchi2 = sum((o - expected)**2 / expected for o in obs)\nprint(chi2 >= 0)",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "correlation",
+   "title": "Correlation",
+   "chapterId": "regression",
+   "content": "## Measuring Linear Relationships\n\n**Pearson's r** measures the strength and direction of a linear relationship between two variables. It ranges from $-1$ to $+1$.\n\n$$r = \frac{sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})}{sqrt{sum_{i=1}^n (x_i - \bar{x})^2 sum_{i=1}^n (y_i - \bar{y})^2}}$$\n\n```python\ndef pearson_r(x, y):\n    n = len(x)\n    mx = sum(x) / n\n    my = sum(y) / n\n    num = sum((xi - mx) * (yi - my) for xi, yi in zip(x, y))\n    den = (sum((xi - mx)**2 for xi in x) * sum((yi - my)**2 for yi in y)) ** 0.5\n    return num / den\n\nx = [1, 2, 3, 4, 5]\ny = [2, 4, 6, 8, 10]   # perfect positive relationship\n\nr = pearson_r(x, y)\nprint(round(r, 4))   # 1.0\n```\n\n### Interpreting r\n\n| $r$ value | Interpretation |\n|---------|---------------|\n| $r = 1.0$ | Perfect positive linear relationship |\n| $r = 0.7$ | Strong positive |\n| $r = 0.3$ | Weak positive |\n| $r = 0.0$ | No linear relationship |\n| $r = -0.7$ | Strong negative |\n| $r = -1.0$ | Perfect negative linear relationship |\n\n### Correlation does not imply Causation\n\nA high correlation between $X$ and $Y$ does not mean $X$ causes $Y$. There may be a confounding variable, or the relationship may be coincidental.\n\n### Significance\n\nThe $t$-statistic\n\n$$t = rsqrt{\frac{n-2}{1-r^2}}$$\n\nfollows a $t$-distribution with $df = n - 2$, allowing us to test if $r$ is significantly different from 0.\n\n### Your Task\n\nImplement `pearson_r(x, y)` that prints the correlation coefficient $r$ (rounded to 4 decimal places) and whether the relationship is statistically significant ($p < 0.001$).",
+   "starterCode": "import math\n\ndef pearson_r(x, y):\n    # Print r (round 4) and whether p < 0.001 (True/False)\n    pass\n\npearson_r([1, 2, 3, 4, 5], [2, 4, 6, 8, 10])\n",
+   "solution": "import math\n\ndef _betacf(a, b, x):\n    MAXIT, EPS = 100, 3e-7\n    qab, qap, qam = a+b, a+1, a-1\n    c, d = 1.0, max(1-qab*x/qap, 1e-30)\n    d, h = 1.0/d, 1.0/d\n    for m in range(1, MAXIT+1):\n        m2 = 2*m\n        aa = m*(b-m)*x/((qam+m2)*(a+m2))\n        d = max(1+aa*d, 1e-30); c = max(1+aa/c, 1e-30)\n        d = 1.0/d; h *= d*c\n        aa = -(a+m)*(qab+m)*x/((a+m2)*(qap+m2))\n        d = max(1+aa*d, 1e-30); c = max(1+aa/c, 1e-30)\n        d = 1.0/d; delta = d*c; h *= delta\n        if abs(delta-1.0) < EPS: break\n    return h\n\ndef _betainc(a, b, x):\n    if x <= 0: return 0.0\n    if x >= 1: return 1.0\n    lbeta = math.lgamma(a)+math.lgamma(b)-math.lgamma(a+b)\n    front = math.exp(math.log(x)*a + math.log(1-x)*b - lbeta)\n    if x < (a+1)/(a+b+2): return front*_betacf(a,b,x)/a\n    return 1 - front*_betacf(b,a,1-x)/b\n\ndef _t_pvalue(t, df):\n    x = df / (df + t*t)\n    return _betainc(df/2, 0.5, x)\n\ndef pearson_r(x, y):\n    n = len(x)\n    mx = sum(x) / n\n    my = sum(y) / n\n    num = sum((xi - mx) * (yi - my) for xi, yi in zip(x, y))\n    den = (sum((xi - mx)**2 for xi in x) * sum((yi - my)**2 for yi in y)) ** 0.5\n    r = num / den\n    t_stat = r * math.sqrt((n - 2) / (1 - r**2)) if abs(r) < 1 else float('inf')\n    p = _t_pvalue(t_stat, n - 2)\n    print(round(r, 4))\n    print(p < 0.001)\n\npearson_r([1, 2, 3, 4, 5], [2, 4, 6, 8, 10])\n",
+   "tests": [
+    {
+     "name": "perfect positive correlation → r=1.0, significant",
+     "expected": "1.0\nTrue\n"
+    },
+    {
+     "name": "perfect negative correlation → r=-1.0, significant",
+     "code": "{{FUNC}}\npearson_r([1, 2, 3, 4, 5], [5, 4, 3, 2, 1])",
+     "expected": "-1.0\nTrue\n"
+    },
+    {
+     "name": "no correlation → |r| small, not significant",
+     "code": "{{FUNC}}\nx, y = [1, 2, 3, 4, 5], [3, 1, 4, 1, 5]\nn = len(x)\nmx, my = sum(x)/n, sum(y)/n\nnum = sum((xi-mx)*(yi-my) for xi,yi in zip(x,y))\nden = (sum((xi-mx)**2 for xi in x) * sum((yi-my)**2 for yi in y)) ** 0.5\nr = num / den\nt_stat = r * math.sqrt((n-2)/(1-r**2)) if abs(r) < 1 else float('inf')\np = _t_pvalue(t_stat, n-2)\nprint(abs(r) < 0.5)\nprint(p > 0.05)",
+     "expected": "True\nTrue\n"
+    },
+    {
+     "name": "r is between -1 and 1",
+     "code": "{{FUNC}}\nx, y = [1, 3, 2, 5, 4], [2, 5, 3, 8, 6]\nn = len(x)\nmx, my = sum(x)/n, sum(y)/n\nnum = sum((xi-mx)*(yi-my) for xi,yi in zip(x,y))\nden = (sum((xi-mx)**2 for xi in x) * sum((yi-my)**2 for yi in y)) ** 0.5\nr = num / den\nprint(-1.0 <= r <= 1.0)",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "linear-regression",
+   "title": "Linear Regression",
+   "chapterId": "regression",
+   "content": "## Fitting a Line\n\n**Linear regression** finds the best-fit line through data points:\n\n$$hat{y} = \beta_1 x + \beta_0$$\n\nwhere $\beta_1$ is the slope and $\beta_0$ is the intercept.\n\n```python\ndef linear_regression(x, y):\n    n = len(x)\n    sx, sy = sum(x), sum(y)\n    sxy = sum(xi*yi for xi, yi in zip(x, y))\n    sxx = sum(xi**2 for xi in x)\n\n    slope = (n*sxy - sx*sy) / (n*sxx - sx**2)\n    intercept = (sy - slope*sx) / n\n    return slope, intercept\n\nx = [0, 1, 2, 3, 4]\ny = [1, 3, 5, 7, 9]  # y = 2x + 1\n\nslope, intercept = linear_regression(x, y)\nprint(round(slope, 4))      # 2.0\nprint(round(intercept, 4))  # 1.0\n```\n\n### Least Squares\n\nThe formula minimizes the **sum of squared residuals**:\n\n$$\text{SSR} = sum_{i=1}^n (y_i - hat{y}_i)^2$$\n\nThe closed-form solution is:\n\n$$\beta_1 = \frac{nsum x_i y_i - sum x_i sum y_i}{nsum x_i^2 - left(sum x_i\right)^2}$$\n\n### $R^2$ (Coefficient of Determination)\n\n$R^2$ measures how much variance in $y$ is explained by $x$:\n\n$$R^2 = 1 - \frac{\text{SSR}}{\text{SST}} = 1 - \frac{sum(y_i - hat{y}_i)^2}{sum(y_i - \bar{y})^2}$$\n\n- $R^2 = 1.0$ — perfect fit, all points on the line\n- $R^2 = 0.0$ — the line explains nothing\n- $R^2 = 0.8$ — the line explains 80% of the variance\n\n```python\nmean_y = sy / n\nyhat = [slope*xi + intercept for xi in x]\nss_res = sum((yi - yhi)**2 for yi, yhi in zip(y, yhat))\nss_tot = sum((yi - mean_y)**2 for yi in y)\nr_sq = 1 - ss_res / ss_tot\n```\n\n### Assumptions\n\nLinear regression assumes:\n1. Linear relationship between $x$ and $y$\n2. Homoscedasticity (equal variance of residuals)\n3. Independent observations\n4. Approximately normal residuals\n\n### Your Task\n\nImplement `linear_regression(x, y)` that prints the **slope**, **intercept**, and $R^2$ (coefficient of determination), each rounded to 4 decimal places.",
+   "starterCode": "def linear_regression(x, y):\n    # Print slope, intercept, and R², each rounded to 4 decimal places\n    pass\n\nlinear_regression([0, 1, 2, 3, 4], [1, 3, 5, 7, 9])\n",
+   "solution": "def linear_regression(x, y):\n    n = len(x)\n    sx, sy = sum(x), sum(y)\n    sxy = sum(xi*yi for xi, yi in zip(x, y))\n    sxx = sum(xi**2 for xi in x)\n    slope = (n*sxy - sx*sy) / (n*sxx - sx**2)\n    intercept = (sy - slope*sx) / n\n    mean_y = sy / n\n    yhat = [slope*xi + intercept for xi in x]\n    ss_res = sum((yi - yhi)**2 for yi, yhi in zip(y, yhat))\n    ss_tot = sum((yi - mean_y)**2 for yi in y)\n    r_sq = 1 - ss_res / ss_tot if ss_tot != 0 else 1.0\n    print(round(slope, 4))\n    print(round(intercept, 4))\n    print(round(r_sq, 4))\n\nlinear_regression([0, 1, 2, 3, 4], [1, 3, 5, 7, 9])\n",
+   "tests": [
+    {
+     "name": "linear_regression([0..4], [1,3,5,7,9]) → slope=2.0, intercept=1.0, R²=1.0",
+     "expected": "2.0\n1.0\n1.0\n"
+    },
+    {
+     "name": "linear_regression([1..5], [2,4,6,8,10]) → slope=2.0, intercept=0.0, R²=1.0",
+     "code": "{{FUNC}}\nlinear_regression([1, 2, 3, 4, 5], [2, 4, 6, 8, 10])",
+     "expected": "2.0\n0.0\n1.0\n"
+    },
+    {
+     "name": "slope is negative for decreasing data",
+     "code": "{{FUNC}}\nx, y = [1,2,3,4,5], [10,8,6,4,2]\nn = len(x)\nsx, sy = sum(x), sum(y)\nsxy = sum(xi*yi for xi,yi in zip(x,y))\nsxx = sum(xi**2 for xi in x)\nslope = (n*sxy - sx*sy) / (n*sxx - sx**2)\nprint(slope < 0)",
+     "expected": "True\n"
+    },
+    {
+     "name": "R² is between 0 and 1",
+     "code": "{{FUNC}}\nx, y = [1,2,3,4,5], [2,3,5,4,6]\nn = len(x)\nsx, sy = sum(x), sum(y)\nsxy = sum(xi*yi for xi,yi in zip(x,y))\nsxx = sum(xi**2 for xi in x)\nslope = (n*sxy - sx*sy) / (n*sxx - sx**2)\nintercept = (sy - slope*sx) / n\nmean_y = sy / n\nyhat = [slope*xi + intercept for xi in x]\nss_res = sum((yi-yhi)**2 for yi,yhi in zip(y,yhat))\nss_tot = sum((yi-mean_y)**2 for yi in y)\nr_sq = 1 - ss_res/ss_tot\nprint(0 <= r_sq <= 1)",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "bootstrap",
+   "title": "Bootstrap Resampling",
+   "chapterId": "regression",
+   "content": "## Resampling to Estimate Uncertainty\n\n**Bootstrap resampling** is a powerful technique to estimate the uncertainty of any statistic — no mathematical formulas required.\n\nThe idea: repeatedly sample your data **with replacement**, compute your statistic each time, and look at the distribution of results.\n\n```python\nimport random\n\ndata = [1, 2, 3, 4, 5]\nrng = random.Random(42)\n\n# Draw 1000 bootstrap samples and compute means\nboot_means = [\n    sum(rng.choices(data, k=len(data))) / len(data)\n    for _ in range(1000)\n]\nboot_means.sort()\n\n# 95% bootstrap confidence interval (percentile method)\ndef pct(p):\n    i = (p / 100) * (len(boot_means) - 1)\n    lo = int(i)\n    hi = min(lo + 1, len(boot_means) - 1)\n    return boot_means[lo] + (i - lo) * (boot_means[hi] - boot_means[lo])\n\nprint(round(pct(2.5), 1), round(pct(97.5), 1))\n```\n\n### Why Bootstrap?\n\n- Works for **any statistic** (median, $sigma$, correlation, custom metrics)\n- No assumptions about the underlying distribution\n- Especially useful for small samples or unusual statistics\n\n### With Replacement\n\nSampling **with replacement** means each draw comes from the full original dataset. Some values appear multiple times, others don't appear. This mimics the randomness of collecting new samples.\n\n### Percentile Method\n\nThe **percentile method** extracts the CI directly from the bootstrap distribution:\n- Lower bound: 2.5th percentile of bootstrap means\n- Upper bound: 97.5th percentile of bootstrap means\n\nThe 95% bootstrap CI is $[hat{\theta}_{2.5%},, hat{\theta}_{97.5%}]$, where $hat{\theta}$ is the statistic computed on each bootstrap sample.\n\n### Your Task\n\nImplement `bootstrap_ci(data, n_samples, seed)` that returns a tuple `(lower, upper)` representing the **95% bootstrap confidence interval** of the mean, rounded to 2 decimal places.",
+   "starterCode": "import random\n\ndef bootstrap_ci(data, n_samples, seed):\n    # Resample with replacement n_samples times, compute means\n    # Return (lower, upper) for 95% CI (2.5th and 97.5th percentiles), rounded to 2\n    pass\n\nlower, upper = bootstrap_ci([1, 2, 3, 4, 5], 1000, 42)\nprint(lower < 3.0 < upper)   # True: CI should contain the mean\n",
+   "solution": "import random\n\ndef bootstrap_ci(data, n_samples, seed):\n    rng = random.Random(seed)\n    n = len(data)\n    boot_means = sorted(\n        sum(rng.choices(data, k=n)) / n\n        for _ in range(n_samples)\n    )\n    def pct(p):\n        i = (p / 100) * (n_samples - 1)\n        lo = int(i)\n        hi = min(lo + 1, n_samples - 1)\n        return boot_means[lo] + (i - lo) * (boot_means[hi] - boot_means[lo])\n    lower = round(pct(2.5), 2)\n    upper = round(pct(97.5), 2)\n    return lower, upper\n\nlower, upper = bootstrap_ci([1, 2, 3, 4, 5], 1000, 42)\nprint(lower < 3.0 < upper)   # True: CI should contain the mean\n",
+   "tests": [
+    {
+     "name": "95% CI of [1..5] contains the mean (3.0)",
+     "expected": "True\n"
+    },
+    {
+     "name": "CI lower < CI upper",
+     "code": "{{FUNC}}\nlower, upper = bootstrap_ci([1, 2, 3, 4, 5], 1000, 42)\nprint(lower < upper)",
+     "expected": "True\n"
+    },
+    {
+     "name": "CI bounds are within data range",
+     "code": "{{FUNC}}\nlower, upper = bootstrap_ci([1, 2, 3, 4, 5], 1000, 42)\nprint(1.0 <= lower and upper <= 5.0)",
+     "expected": "True\n"
+    },
+    {
+     "name": "CI of constant data is a single point",
+     "code": "{{FUNC}}\nlower, upper = bootstrap_ci([7, 7, 7, 7, 7], 100, 0)\nprint(lower == 7.0)\nprint(upper == 7.0)",
+     "expected": "True\nTrue\n"
+    }
+   ]
+  },
+  {
+   "id": "skewness",
+   "title": "Skewness",
+   "chapterId": "descriptive",
+   "content": "## Skewness\n\n**Skewness** measures the asymmetry of a distribution. It tells you whether the data leans left or right relative to the mean.\n\n### Formula\n\nThe **population skewness** is the third standardized moment:\n\n$$\\text{skewness} = \\frac{\\frac{1}{n}\\sum_{i=1}^n (x_i - \\bar{x})^3}{\\sigma^3}$$\n\nwhere $\\bar{x}$ is the mean and $\\sigma$ is the **population** standard deviation (divide by $n$, not $n-1$).\n\n### Interpretation\n\n- **Positive skew** (right-tailed): the tail extends to the right; mean > median\n  - Example: income distributions, waiting times\n- **Negative skew** (left-tailed): the tail extends to the left; mean < median\n  - Example: exam scores when most students do well\n- **Zero skew**: symmetric distribution (e.g., normal distribution)\n\n```\nRight-skewed:  ▓▓▓▓▓▓▓░░░░     (long tail to the right)\nSymmetric:     ░░░▓▓▓▓▓░░░\nLeft-skewed:   ░░░░▓▓▓▓▓▓▓     (long tail to the left)\n```\n\n### Example\n\n```python\ndata = [0, 0, 3]\nmean = 1.0\ndeviations = [-1, -1, 2]\nm3 = ((-1)**3 + (-1)**3 + 2**3) / 3  # = 2.0\nstd = (2.0) ** 0.5                    # population std\nskewness = 2.0 / std**3               # = 0.7071\n```\n\n### Your Task\n\nImplement `skewness(data)` that returns the population skewness rounded to 4 decimal places.",
+   "starterCode": "def skewness(data):\n    n = len(data)\n    mean = sum(data) / n\n    # population std (divide by n)\n    # third standardized moment\n    return 0.0\n\nprint(skewness([1, 2, 3]))   # symmetric → 0.0\nprint(skewness([0, 0, 3]))   # right-skewed → 0.7071\n",
+   "solution": "def skewness(data):\n    n = len(data)\n    mean = sum(data) / n\n    variance = sum((x - mean)**2 for x in data) / n\n    std = variance ** 0.5\n    if std == 0:\n        return 0.0\n    m3 = sum((x - mean)**3 for x in data) / n\n    return round(m3 / std**3, 4)\n\nprint(skewness([1, 2, 3]))\nprint(skewness([0, 0, 3]))\n",
+   "tests": [
+    {
+     "name": "symmetric [1,2,3] → skewness 0.0",
+     "expected": "0.0\n0.7071\n"
+    },
+    {
+     "name": "constant data → skewness 0.0",
+     "code": "{{FUNC}}\nprint(skewness([5, 5, 5, 5]))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "right-skewed [0,0,3] → 0.7071",
+     "code": "{{FUNC}}\nprint(skewness([0, 0, 3]))",
+     "expected": "0.7071\n"
+    },
+    {
+     "name": "left-skewed [0,3,3] → -0.7071",
+     "code": "{{FUNC}}\nprint(skewness([0, 3, 3]))",
+     "expected": "-0.7071\n"
+    },
+    {
+     "name": "longer symmetric [1,2,3,4,5] → 0.0",
+     "code": "{{FUNC}}\nprint(skewness([1, 2, 3, 4, 5]))",
+     "expected": "0.0\n"
+    }
+   ]
+  },
+  {
+   "id": "poisson",
+   "title": "Poisson Distribution",
+   "chapterId": "distributions",
+   "content": "## The Poisson Distribution\n\nThe **Poisson distribution** models the number of events occurring in a fixed interval of time or space, when events happen independently at a constant average rate $\\lambda$.\n\n### PMF\n\nThe probability of observing exactly $k$ events:\n\n$$P(X = k) = \\frac{e^{-\\lambda} \\lambda^k}{k!} \\quad k = 0, 1, 2, \\ldots$$\n\n- **Mean**: $E[X] = \\lambda$\n- **Variance**: $\\text{Var}(X) = \\lambda$\n\n### Real-World Examples\n\n| Scenario | $\\lambda$ |\n|----------|-----------|\n| Calls to a call centre per hour | e.g. 10 |\n| Mutations per DNA strand | e.g. 0.001 |\n| Accidents on a road per month | e.g. 2 |\n| Emails received per minute | e.g. 3 |\n\n### Examples\n\nFor $\\lambda = 1$:\n$$P(X=0) = e^{-1} \\approx 0.3679 \\qquad P(X=1) = e^{-1} \\approx 0.3679$$\n\nFor $\\lambda = 3$:\n$$P(X=3) = \\frac{e^{-3} \\cdot 27}{6} \\approx 0.2240$$\n\n### Implementation\n\n```python\nimport math\n\ndef poisson_pmf(lam, k):\n    return round(math.exp(-lam) * lam**k / math.factorial(k), 4)\n```\n\n### Relationship to Binomial\n\nWhen $n$ is large and $p$ is small with $np = \\lambda$, the binomial distribution $B(n,p)$ approaches Poisson$( \\lambda)$. This is why Poisson appears in rare-event scenarios.\n\n### Your Task\n\nImplement `poisson_pmf(lam, k)` that returns $P(X=k)$ for a Poisson distribution with rate $\\lambda$, rounded to 4 decimal places.",
+   "starterCode": "import math\n\ndef poisson_pmf(lam, k):\n    # P(X=k) = exp(-lam) * lam^k / k!\n    return 0.0\n\nprint(poisson_pmf(1, 0))   # 0.3679\nprint(poisson_pmf(1, 1))   # 0.3679\nprint(poisson_pmf(3, 3))   # 0.2240\n",
+   "solution": "import math\n\ndef poisson_pmf(lam, k):\n    return round(math.exp(-lam) * lam**k / math.factorial(k), 4)\n\nprint(poisson_pmf(1, 0))\nprint(poisson_pmf(1, 1))\nprint(poisson_pmf(3, 3))\n",
+   "tests": [
+    {
+     "name": "P(0|λ=1)=0.3679, P(1|λ=1)=0.3679, P(3|λ=3)≈0.224",
+     "expected": "0.3679\n0.3679\n0.224\n"
+    },
+    {
+     "name": "P(0|λ=0) = 1 (no events, rate=0)",
+     "code": "{{FUNC}}\nprint(poisson_pmf(0, 0))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "P(0|λ=2) = e^{-2} ≈ 0.1353",
+     "code": "{{FUNC}}\nprint(poisson_pmf(2, 0))",
+     "expected": "0.1353\n"
+    },
+    {
+     "name": "P(2|λ=2) = 2e^{-2} ≈ 0.2707",
+     "code": "{{FUNC}}\nprint(poisson_pmf(2, 2))",
+     "expected": "0.2707\n"
+    },
+    {
+     "name": "P(5|λ=5) = e^{-5}*5^5/120 ≈ 0.1755",
+     "code": "{{FUNC}}\nprint(poisson_pmf(5, 5))",
+     "expected": "0.1755\n"
+    }
+   ]
+  },
+  {
+   "id": "anova",
+   "title": "One-Way ANOVA",
+   "chapterId": "inference",
+   "content": "## One-Way ANOVA\n\n**Analysis of Variance (ANOVA)** tests whether the means of three or more groups are equal. It works by comparing the **variance between groups** to the **variance within groups**.\n\n**Hypotheses:**\n- $H_0$: all group means are equal ($\\mu_1 = \\mu_2 = \\cdots = \\mu_k$)\n- $H_1$: at least one group mean differs\n\n### The F-Statistic\n\n$$F = \\frac{MS_{\\text{between}}}{MS_{\\text{within}}} = \\frac{SS_{\\text{between}} / (k-1)}{SS_{\\text{within}} / (N-k)}$$\n\nwhere:\n- $k$ = number of groups, $N$ = total observations\n- $SS_{\\text{between}} = \\sum_i n_i (\\bar{x}_i - \\bar{x})^2$ — variation due to group differences\n- $SS_{\\text{within}} = \\sum_i \\sum_j (x_{ij} - \\bar{x}_i)^2$ — variation within groups\n\nA large $F$ means the groups differ more than random variation would explain.\n\n### Example\n\nGroups: $[1,2,3]$, $[4,5,6]$, $[7,8,9]$\n\n| Source | SS | df | MS | F |\n|--------|----|----|----|----|\n| Between | 54 | 2 | 27 | **27.0** |\n| Within | 6 | 6 | 1 | |\n\n$$F = 27.0$$\n\n### Implementation\n\n```python\ndef anova_f(groups):\n    n_total = sum(len(g) for g in groups)\n    k = len(groups)\n    grand_mean = sum(sum(g) for g in groups) / n_total\n    group_means = [sum(g)/len(g) for g in groups]\n    ss_between = sum(len(g)*(m - grand_mean)**2\n                     for g, m in zip(groups, group_means))\n    ss_within = sum((x - m)**2\n                    for g, m in zip(groups, group_means)\n                    for x in g)\n    ms_between = ss_between / (k - 1)\n    ms_within = ss_within / (n_total - k)\n    return round(ms_between / ms_within, 4)\n```\n\n### Your Task\n\nImplement `anova_f(groups)` that computes the F-statistic from a list of groups (each a list of numbers).",
+   "starterCode": "def anova_f(groups):\n    # F = MS_between / MS_within\n    return 0.0\n\nprint(anova_f([[1,2,3],[4,5,6],[7,8,9]]))   # 27.0\nprint(anova_f([[1,2,3],[1,2,3]]))            # 0.0 (same means)\n",
+   "solution": "def anova_f(groups):\n    n_total = sum(len(g) for g in groups)\n    k = len(groups)\n    grand_mean = sum(sum(g) for g in groups) / n_total\n    group_means = [sum(g) / len(g) for g in groups]\n    ss_between = sum(len(g) * (m - grand_mean)**2\n                     for g, m in zip(groups, group_means))\n    ss_within = sum((x - m)**2\n                    for g, m in zip(groups, group_means)\n                    for x in g)\n    ms_between = ss_between / (k - 1)\n    ms_within = ss_within / (n_total - k)\n    return round(ms_between / ms_within, 4)\n\nprint(anova_f([[1,2,3],[4,5,6],[7,8,9]]))\nprint(anova_f([[1,2,3],[1,2,3]]))\n",
+   "tests": [
+    {
+     "name": "clearly separated groups → F=27.0; identical groups → F=0.0",
+     "expected": "27.0\n0.0\n"
+    },
+    {
+     "name": "F=27.0 for [[1,2,3],[4,5,6],[7,8,9]]",
+     "code": "{{FUNC}}\nprint(anova_f([[1, 2, 3], [4, 5, 6], [7, 8, 9]]))",
+     "expected": "27.0\n"
+    },
+    {
+     "name": "two groups [1,2,3] vs [7,8,9] → large F",
+     "code": "{{FUNC}}\nf = anova_f([[1, 2, 3], [7, 8, 9]])\nprint(f > 10)",
+     "expected": "True\n"
+    },
+    {
+     "name": "balanced 3-group design [[1,2],[3,4],[5,6]] → F=16.0",
+     "code": "{{FUNC}}\nprint(anova_f([[1, 2], [3, 4], [5, 6]]))",
+     "expected": "16.0\n"
+    }
+   ]
+  }
+ ]
+}

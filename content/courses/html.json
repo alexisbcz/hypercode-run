@@ -1,0 +1,487 @@
+{
+ "id": "html",
+ "title": "HTML",
+ "description": "Learn HTML from scratch. Master elements, attributes, forms, tables, and semantic markup — all rendered live in your browser.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\"><rect width=\"32\" height=\"32\" rx=\"3\" fill=\"#E44D26\"></rect><text x=\"4\" y=\"22\" font-size=\"11\" font-family=\"monospace\" fill=\"white\" font-weight=\"bold\">HTML</text></svg>",
+ "language": "html",
+ "runtimeLabel": "HTML preview",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "structure",
+   "title": "Structure"
+  },
+  {
+   "id": "content",
+   "title": "Content"
+  },
+  {
+   "id": "forms",
+   "title": "Forms"
+  },
+  {
+   "id": "semantic",
+   "title": "Semantic HTML"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why HTML?\n\nHTML (HyperText Markup Language) is the foundation of every web page. Every website you have ever visited — from Google to Wikipedia to your bank — is built on HTML. It is the language that structures content on the web.\n\nUnlike programming languages, HTML does not have logic or algorithms. It describes *what* things are: headings, paragraphs, links, images, forms, tables. Browsers read HTML and render it visually.\n\n## What You Will Learn\n\nThis course has **15 lessons** organized into **4 chapters**:\n\n1. **Structure** — HTML elements, headings, paragraphs, text formatting, and lists.\n2. **Content** — Links, images, tables, and containers.\n3. **Forms** — Input types, textarea, select, and form submission.\n4. **Semantic HTML** — Meaningful elements like header, nav, main, article, and footer that improve accessibility and SEO.\n\nEach lesson shows you the concept, gives examples, and asks you to write HTML that renders live in the preview pane.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## What's Next\n\nYou now know the structure of every web page. HTML gives you the vocabulary; the next step is style and interactivity.\n\n- **CSS** — add colors, fonts, spacing, layout, and animations to your HTML\n- **Tailwind CSS** — style HTML rapidly with utility classes\n- **JavaScript** — make pages interactive with events, DOM manipulation, and APIs\n\n## Resources\n\n- [MDN HTML Reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference) — comprehensive element reference\n- [HTML Living Standard](https://html.spec.whatwg.org/) — the official specification\n- [web.dev Learn HTML](https://web.dev/learn/html) — structured curriculum from Google\n"
+ },
+ "lessons": [
+  {
+   "id": "hello-world",
+   "title": "Hello, World!",
+   "chapterId": "structure",
+   "content": "## Your First HTML Element\n\nHTML (HyperText Markup Language) is the standard language for creating web pages. HTML uses **tags** to mark up content. Tags are written with angle brackets:\n\n```html\n<h1>Hello, World!</h1>\n```\n\n- `<h1>` is the **opening tag**\n- `</h1>` is the **closing tag** (note the `/`)\n- Everything between the tags is the **content**\n\n`h1` stands for \"heading level 1\" — the most important heading on the page.\n\n> **Note:** Every HTML page should start with `<!DOCTYPE html>` followed by an `<html>` element. This tells the browser to use HTML5 standards mode. A minimal boilerplate looks like:\n> ```html\n> <!DOCTYPE html>\n> <html lang=\"en\">\n>   <head><title>Page Title</title></head>\n>   <body><!-- content here --></body>\n> </html>\n> ```\n> We will skip the boilerplate in early lessons for simplicity, but you will use the full structure in later lessons.\n\n### Your Task\n\nWrite an `<h1>` element containing the text `Hello, World!`.",
+   "starterCode": "<!-- Write an h1 heading here -->\n",
+   "solution": "<h1>Hello, World!</h1>\n",
+   "tests": [
+    {
+     "name": "uses an h1 element",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<h1>/i.test(html));"
+    },
+    {
+     "name": "contains Hello, World!",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(html.includes(\"Hello, World!\"));"
+    },
+    {
+     "name": "has a closing h1 tag",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<\\/h1>/i.test(html));"
+    },
+    {
+     "name": "uses a heading element",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<h[1-6]/i.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "headings-paragraphs",
+   "title": "Headings & Paragraphs",
+   "chapterId": "structure",
+   "content": "## Headings and Paragraphs\n\nHTML has six heading levels, from `<h1>` (most important) to `<h6>` (least important):\n\n```html\n<h1>Page Title</h1>\n<h2>Section Title</h2>\n<h3>Subsection</h3>\n<h4>Minor heading</h4>\n<h5>Small heading</h5>\n<h6>Smallest heading</h6>\n```\n\nParagraphs use the `<p>` tag:\n\n```html\n<p>This is a paragraph. It can span multiple sentences.</p>\n```\n\nBrowsers automatically add space before and after headings and paragraphs.\n\n### Your Task\n\nCreate a page with:\n- An `<h1>` main title\n- An `<h2>` section title\n- An `<h3>` subsection title\n- A `<p>` paragraph with some text",
+   "starterCode": "<!-- Create headings and a paragraph -->\n",
+   "solution": "<h1>Main Title</h1>\n<h2>Section Title</h2>\n<h3>Subsection</h3>\n<p>This is a paragraph with some text about the section above.</p>\n",
+   "tests": [
+    {
+     "name": "has an h1 element",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<h1>/i.test(html));"
+    },
+    {
+     "name": "has an h2 element",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<h2>/i.test(html));"
+    },
+    {
+     "name": "has an h3 element",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<h3>/i.test(html));"
+    },
+    {
+     "name": "has a paragraph element",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<p>/i.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "text-formatting",
+   "title": "Text Formatting",
+   "chapterId": "structure",
+   "content": "## Text Formatting Tags\n\nHTML provides several inline tags for formatting text within paragraphs:\n\n| Tag | Purpose | Renders as |\n|-----|---------|-----------|\n| `<strong>` | Important text | **bold** |\n| `<em>` | Emphasized text | *italic* |\n| `<code>` | Inline code | `monospace` |\n| `<mark>` | Highlighted text | highlighted |\n| `<s>` | Strikethrough | ~~crossed out~~ |\n\nExample:\n\n```html\n<p><strong>Important:</strong> This is <em>really</em> critical.</p>\n<p>Run <code>npm install</code> to install dependencies.</p>\n<p><mark>Note this</mark> and <s>ignore that</s>.</p>\n```\n\n### Your Task\n\nCreate paragraphs that use `<strong>`, `<em>`, `<code>`, and `<mark>` tags.",
+   "starterCode": "<!-- Use text formatting tags -->\n",
+   "solution": "<p><strong>Bold text</strong> and <em>italic text</em></p>\n<p>Inline <code>code example</code> here</p>\n<p><mark>Highlighted</mark> and <s>strikethrough</s></p>\n",
+   "tests": [
+    {
+     "name": "uses the strong tag",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<strong>/i.test(html));"
+    },
+    {
+     "name": "uses the em tag",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<em>/i.test(html));"
+    },
+    {
+     "name": "uses the code tag",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<code>/i.test(html));"
+    },
+    {
+     "name": "uses the mark tag",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<mark>/i.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "lists",
+   "title": "Lists",
+   "chapterId": "structure",
+   "content": "## Unordered and Ordered Lists\n\nHTML has two main list types:\n\n**Unordered list** (`<ul>`) — bullets:\n```html\n<ul>\n  <li>Apples</li>\n  <li>Bananas</li>\n  <li>Oranges</li>\n</ul>\n```\n\n**Ordered list** (`<ol>`) — numbers:\n```html\n<ol>\n  <li>First step</li>\n  <li>Second step</li>\n  <li>Third step</li>\n</ol>\n```\n\nEach item uses the `<li>` (list item) tag. Lists can be nested by placing a `<ul>` or `<ol>` inside an `<li>`.\n\n### Your Task\n\nCreate:\n- An unordered list with at least 3 items\n- An ordered list with at least 2 items",
+   "starterCode": "<!-- Create an unordered list and an ordered list -->\n",
+   "solution": "<ul>\n  <li>Item one</li>\n  <li>Item two</li>\n  <li>Item three</li>\n</ul>\n<ol>\n  <li>First</li>\n  <li>Second</li>\n</ol>\n",
+   "tests": [
+    {
+     "name": "has an unordered list",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<ul>/i.test(html));"
+    },
+    {
+     "name": "has an ordered list",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<ol>/i.test(html));"
+    },
+    {
+     "name": "has at least 3 list items",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log((html.match(/<li>/gi)||[]).length >= 3);"
+    },
+    {
+     "name": "uses the li tag",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<li>/i.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "links",
+   "title": "Links",
+   "chapterId": "content",
+   "content": "## Anchor Tags\n\nLinks are created with the `<a>` (anchor) tag and a `href` attribute:\n\n```html\n<a href=\"https://example.com\">Visit Example</a>\n```\n\n**Open in a new tab** with `target=\"_blank\"`:\n```html\n<a href=\"https://example.com\" target=\"_blank\">Open in new tab</a>\n```\n\n**Email links** use `mailto:`:\n```html\n<a href=\"mailto:hello@example.com\">Send an email</a>\n```\n\n**Link to a page section** using an id:\n```html\n<a href=\"#section1\">Jump to section</a>\n<h2 id=\"section1\">Section 1</h2>\n```\n\n### Your Task\n\nCreate three links:\n1. A regular link to any URL\n2. A link that opens in a new tab (`target=\"_blank\"`)\n3. A `mailto:` email link",
+   "starterCode": "<!-- Create links: regular, new tab, and mailto -->\n",
+   "solution": "<a href=\"https://example.com\">Visit Example</a>\n<a href=\"https://openai.com\" target=\"_blank\">OpenAI (new tab)</a>\n<a href=\"mailto:hello@example.com\">Send Email</a>\n",
+   "tests": [
+    {
+     "name": "has an anchor tag",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<a\\s/i.test(html));"
+    },
+    {
+     "name": "has an href attribute",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/href=/i.test(html));"
+    },
+    {
+     "name": "has target blank",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/target=\"_blank\"/i.test(html));"
+    },
+    {
+     "name": "has a mailto link",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/mailto:/i.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "images",
+   "title": "Images",
+   "chapterId": "content",
+   "content": "## The img Element\n\nImages use the `<img>` tag — a self-closing tag (no closing `</img>`):\n\n```html\n<img src=\"photo.jpg\" alt=\"A beautiful photo\">\n```\n\nKey attributes:\n- `src` — the image URL or file path\n- `alt` — alternative text (shown if image fails to load, required for accessibility)\n- `width` and `height` — dimensions in pixels\n\n```html\n<img src=\"https://picsum.photos/300/200\" alt=\"Random photo\" width=\"300\" height=\"200\">\n```\n\n### Why alt text matters\n\nScreen readers read the `alt` text aloud for visually impaired users. Search engines use it to understand images. Always include a meaningful `alt` attribute.\n\n### Your Task\n\nAdd an image with:\n- A `src` pointing to any image URL\n- An `alt` description\n- A `width` attribute",
+   "starterCode": "<!-- Add an image with src, alt, and width attributes -->\n",
+   "solution": "<img src=\"https://picsum.photos/200/150\" alt=\"A sample image\" width=\"200\" height=\"150\">\n<p>Image caption below the photo</p>\n",
+   "tests": [
+    {
+     "name": "has an img tag",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<img/i.test(html));"
+    },
+    {
+     "name": "has a src attribute",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/src=/i.test(html));"
+    },
+    {
+     "name": "has an alt attribute",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/alt=/i.test(html));"
+    },
+    {
+     "name": "has a width attribute",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/width=/i.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "tables",
+   "title": "Tables",
+   "chapterId": "content",
+   "content": "## HTML Tables\n\nTables organize data in rows and columns. The structure:\n\n```html\n<table>\n  <thead>\n    <tr>\n      <th>Name</th>\n      <th>Score</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Alice</td>\n      <td>95</td>\n    </tr>\n    <tr>\n      <td>Bob</td>\n      <td>87</td>\n    </tr>\n  </tbody>\n</table>\n```\n\nTags used:\n- `<table>` — the container\n- `<thead>` — header section\n- `<tbody>` — body section\n- `<tr>` — table row\n- `<th>` — header cell (bold by default)\n- `<td>` — data cell\n\n### Your Task\n\nCreate a table with:\n- A `<thead>` with at least 3 column headers (`<th>`)\n- A `<tbody>` with at least 2 rows of data",
+   "starterCode": "<!-- Create a table with thead and tbody -->\n",
+   "solution": "<table>\n  <thead>\n    <tr>\n      <th>Name</th>\n      <th>Age</th>\n      <th>City</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Alice</td>\n      <td>30</td>\n      <td>New York</td>\n    </tr>\n    <tr>\n      <td>Bob</td>\n      <td>25</td>\n      <td>London</td>\n    </tr>\n  </tbody>\n</table>\n",
+   "tests": [
+    {
+     "name": "has a table element",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<table>/i.test(html));"
+    },
+    {
+     "name": "has a thead element",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<thead>/i.test(html));"
+    },
+    {
+     "name": "has a tbody element",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<tbody>/i.test(html));"
+    },
+    {
+     "name": "has th header cells",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<th>/i.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "divs-spans",
+   "title": "Divs & Spans",
+   "chapterId": "content",
+   "content": "## Divs and Spans\n\n`<div>` and `<span>` are generic container elements with no built-in meaning.\n\n**`<div>`** is a **block-level** element — it takes up the full width:\n```html\n<div class=\"card\">\n  <p>Content inside a div</p>\n</div>\n```\n\n**`<span>`** is an **inline** element — it sits within text:\n```html\n<p>The sky is <span style=\"color: blue;\">blue</span> today.</p>\n```\n\nUse `class` and `id` attributes to target them with CSS:\n\n```html\n<div id=\"header\" class=\"container nav-bar\">\n  <span class=\"logo\">MyBrand</span>\n</div>\n```\n\n### Your Task\n\nCreate a `<div>` with a `class` attribute containing another `<div>`, and use a `<span>` to style part of a paragraph.",
+   "starterCode": "<!-- Use div and span elements -->\n",
+   "solution": "<div class=\"container\">\n  <div class=\"card\">\n    <p>This is a <span style=\"color: blue;\">blue word</span> in a paragraph.</p>\n  </div>\n</div>\n",
+   "tests": [
+    {
+     "name": "has a div element",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<div/i.test(html));"
+    },
+    {
+     "name": "has a span element",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<span/i.test(html));"
+    },
+    {
+     "name": "has nested divs",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log((html.match(/<div/gi)||[]).length >= 2);"
+    },
+    {
+     "name": "has a class attribute",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/class=/i.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "forms",
+   "title": "Forms",
+   "chapterId": "forms",
+   "content": "## HTML Forms\n\nForms collect user input. The `<form>` tag wraps all form controls:\n\n```html\n<form action=\"/submit\" method=\"post\">\n  <label for=\"name\">Your Name:</label>\n  <input type=\"text\" id=\"name\" name=\"name\">\n  <button type=\"submit\">Submit</button>\n</form>\n```\n\nKey elements:\n- `<form>` — the container, with `action` (where to send data) and `method` (GET or POST)\n- `<input>` — a form field (self-closing)\n- `<label>` — a text label for an input; `for` links it to an `input`'s `id`\n- `<button type=\"submit\">` — submits the form\n\nThe `placeholder` attribute shows hint text inside an input:\n```html\n<input type=\"text\" placeholder=\"Enter your name\">\n```\n\n### Your Task\n\nCreate a form with:\n- A `<label>` and a `<input type=\"text\">`\n- A submit button",
+   "starterCode": "<!-- Create a form with a label, input, and submit button -->\n",
+   "solution": "<form action=\"#\" method=\"post\">\n  <label for=\"name\">Your Name:</label>\n  <input type=\"text\" id=\"name\" name=\"name\" placeholder=\"Enter your name\">\n  <button type=\"submit\">Submit</button>\n</form>\n",
+   "tests": [
+    {
+     "name": "has a form element",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<form/i.test(html));"
+    },
+    {
+     "name": "has an input element",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<input/i.test(html));"
+    },
+    {
+     "name": "has a label element",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<label/i.test(html));"
+    },
+    {
+     "name": "has a submit button",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/type=\"submit\"/i.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "input-types",
+   "title": "Input Types",
+   "chapterId": "forms",
+   "content": "## Input Types\n\nThe `<input>` tag supports many types via the `type` attribute:\n\n```html\n<input type=\"text\">       <!-- single-line text -->\n<input type=\"email\">      <!-- email address -->\n<input type=\"password\">   <!-- masked text -->\n<input type=\"number\" min=\"0\" max=\"100\">\n<input type=\"checkbox\">   <!-- tick box -->\n<input type=\"radio\" name=\"choice\" value=\"a\">\n<input type=\"date\">       <!-- date picker -->\n<input type=\"color\">      <!-- color picker -->\n<input type=\"range\" min=\"0\" max=\"100\">\n```\n\nRadio buttons with the same `name` form a group — only one can be selected:\n```html\n<input type=\"radio\" name=\"size\" value=\"s\"> Small\n<input type=\"radio\" name=\"size\" value=\"m\"> Medium\n<input type=\"radio\" name=\"size\" value=\"l\"> Large\n```\n\n### Your Task\n\nCreate a form with: email input, number input, checkbox, and radio button inputs.",
+   "starterCode": "<!-- Create inputs of different types -->\n<form>\n\n</form>\n",
+   "solution": "<form>\n  <input type=\"email\" placeholder=\"Email address\">\n  <input type=\"number\" min=\"0\" max=\"100\">\n  <input type=\"checkbox\" id=\"agree\">\n  <label for=\"agree\">I agree</label>\n  <input type=\"radio\" name=\"choice\" value=\"yes\"> Yes\n  <input type=\"date\">\n</form>\n",
+   "tests": [
+    {
+     "name": "has an email input",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/type=\"email\"/i.test(html));"
+    },
+    {
+     "name": "has a number input",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/type=\"number\"/i.test(html));"
+    },
+    {
+     "name": "has a checkbox",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/type=\"checkbox\"/i.test(html));"
+    },
+    {
+     "name": "has a radio button",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/type=\"radio\"/i.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "textarea-select",
+   "title": "Textarea & Select",
+   "chapterId": "forms",
+   "content": "## Textarea and Select\n\n**`<textarea>`** — multi-line text input:\n```html\n<textarea rows=\"4\" cols=\"50\" placeholder=\"Your message\"></textarea>\n```\n\nUnlike `<input>`, `<textarea>` has a closing tag and its default content goes between the tags.\n\n**`<select>`** — dropdown menu:\n```html\n<select name=\"country\">\n  <option value=\"us\">United States</option>\n  <option value=\"uk\">United Kingdom</option>\n  <option value=\"ca\" selected>Canada</option>\n</select>\n```\n\nThe `selected` attribute pre-selects an option. `<optgroup>` groups options:\n```html\n<select>\n  <optgroup label=\"Europe\">\n    <option>France</option>\n    <option>Germany</option>\n  </optgroup>\n</select>\n```\n\n### Your Task\n\nCreate a form with a `<textarea>` and a `<select>` dropdown with at least 2 options.",
+   "starterCode": "<!-- Create a form with textarea and select -->\n<form>\n\n</form>\n",
+   "solution": "<form>\n  <label for=\"message\">Message:</label>\n  <textarea id=\"message\" name=\"message\" rows=\"4\" placeholder=\"Your message\"></textarea>\n  <label for=\"country\">Country:</label>\n  <select id=\"country\" name=\"country\">\n    <option value=\"us\">United States</option>\n    <option value=\"uk\">United Kingdom</option>\n    <option value=\"ca\">Canada</option>\n  </select>\n</form>\n",
+   "tests": [
+    {
+     "name": "has a textarea element",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<textarea/i.test(html));"
+    },
+    {
+     "name": "has a select element",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<select/i.test(html));"
+    },
+    {
+     "name": "has at least 2 options",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log((html.match(/<option/gi)||[]).length >= 2);"
+    },
+    {
+     "name": "has a rows attribute on textarea",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/rows=/i.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "semantic-structure",
+   "title": "Semantic Structure",
+   "chapterId": "semantic",
+   "content": "## Semantic HTML\n\nSemantic HTML uses meaningful tags that describe their purpose — not just their appearance. This helps search engines, screen readers, and developers understand the page structure.\n\nYou can further improve accessibility with **ARIA attributes** (Accessible Rich Internet Applications). For example, `aria-label` provides a text label for screen readers, and `role` explicitly declares an element's purpose:\n\n```html\n<nav aria-label=\"Main navigation\">...</nav>\n<div role=\"alert\">Form submitted!</div>\n```\n\nUse ARIA only when native semantic elements are not sufficient — a `<button>` already has an implicit role, so adding `role=\"button\"` to it is redundant.\n\nKey semantic elements:\n\n```html\n<header>   <!-- Site header, logo, navigation -->\n<nav>      <!-- Navigation links -->\n<main>     <!-- Main page content (use once per page) -->\n<section>  <!-- Thematic group of content -->\n<article>  <!-- Self-contained content (blog post, news article) -->\n<aside>    <!-- Sidebar, related content -->\n<footer>   <!-- Site footer -->\n```\n\nA typical page structure:\n\n```html\n<header>\n  <h1>My Site</h1>\n</header>\n<main>\n  <section>\n    <h2>About</h2>\n    <p>Welcome!</p>\n  </section>\n</main>\n<footer>\n  <p>© 2024</p>\n</footer>\n```\n\n### Your Task\n\nCreate a page with `<header>`, `<main>`, `<section>`, and `<footer>` elements.",
+   "starterCode": "<!-- Create a semantic page structure -->\n",
+   "solution": "<header>\n  <h1>My Website</h1>\n</header>\n<main>\n  <section>\n    <h2>About</h2>\n    <p>Welcome to my site.</p>\n  </section>\n</main>\n<footer>\n  <p>© 2024 My Website</p>\n</footer>\n",
+   "tests": [
+    {
+     "name": "has a header element",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<header>/i.test(html));"
+    },
+    {
+     "name": "has a main element",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<main>/i.test(html));"
+    },
+    {
+     "name": "has a footer element",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<footer>/i.test(html));"
+    },
+    {
+     "name": "has a section element",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<section>/i.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "nav-header",
+   "title": "Nav & Header",
+   "chapterId": "semantic",
+   "content": "## Navigation and Header\n\nA navigation bar typically combines `<header>`, `<nav>`, and a list of links:\n\n```html\n<header>\n  <h1>Brand Name</h1>\n  <nav>\n    <ul>\n      <li><a href=\"/\">Home</a></li>\n      <li><a href=\"/about\">About</a></li>\n      <li><a href=\"/contact\">Contact</a></li>\n    </ul>\n  </nav>\n</header>\n```\n\nWhy use a list for navigation?\n- Semantically correct — nav items are a list\n- Screen readers announce \"navigation list with N items\"\n- Easy to style with CSS (remove bullets, display inline)\n\nThe `<nav>` element explicitly marks navigation landmarks, so users of assistive technology can jump directly to the nav.\n\n### Your Task\n\nCreate a `<header>` containing a brand name heading and a `<nav>` with at least 3 links in a list.",
+   "starterCode": "<!-- Create a header with navigation -->\n",
+   "solution": "<header>\n  <h1>My Site</h1>\n  <nav>\n    <ul>\n      <li><a href=\"#\">Home</a></li>\n      <li><a href=\"#\">About</a></li>\n      <li><a href=\"#\">Contact</a></li>\n    </ul>\n  </nav>\n</header>\n",
+   "tests": [
+    {
+     "name": "has a nav element",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<nav>/i.test(html));"
+    },
+    {
+     "name": "has anchor links",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<a\\s/i.test(html));"
+    },
+    {
+     "name": "has an unordered list",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<ul>/i.test(html));"
+    },
+    {
+     "name": "has a header element",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<header>/i.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "article-section",
+   "title": "Article & Section",
+   "chapterId": "semantic",
+   "content": "## Article and Section\n\n**`<article>`** — a self-contained piece of content that makes sense on its own:\n- Blog posts\n- News articles\n- Forum posts\n- Product cards\n\n**`<section>`** — a thematic grouping within a page or article:\n- Chapters of a document\n- Introduction, body, conclusion\n- Feature sections on a landing page\n\n```html\n<article>\n  <h2>My Blog Post</h2>\n  <section>\n    <h3>Introduction</h3>\n    <p>This post covers...</p>\n  </section>\n  <section>\n    <h3>Main Content</h3>\n    <p>The key ideas are...</p>\n  </section>\n</article>\n```\n\nThe difference: `<article>` is for content that could stand alone (be syndicated). `<section>` is for organizing content within a page.\n\n### Your Task\n\nCreate an `<article>` with a title and at least 2 `<section>` elements, each with a heading and paragraph.",
+   "starterCode": "<!-- Create an article with sections -->\n",
+   "solution": "<main>\n  <article>\n    <h2>My First Blog Post</h2>\n    <p>Published on January 1, 2024</p>\n    <section>\n      <h3>Introduction</h3>\n      <p>This is the introduction section.</p>\n    </section>\n    <section>\n      <h3>Conclusion</h3>\n      <p>Thanks for reading!</p>\n    </section>\n  </article>\n</main>\n",
+   "tests": [
+    {
+     "name": "has an article element",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<article>/i.test(html));"
+    },
+    {
+     "name": "has a section element",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<section>/i.test(html));"
+    },
+    {
+     "name": "has an h2 heading",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<h2>/i.test(html));"
+    },
+    {
+     "name": "has multiple sections",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log((html.match(/<section>/gi)||[]).length >= 2);"
+    }
+   ]
+  },
+  {
+   "id": "attributes-meta",
+   "title": "HTML Attributes & Meta",
+   "chapterId": "semantic",
+   "content": "## HTML Attributes and Meta Tags\n\n**Global attributes** work on any element:\n- `id` — unique identifier (only one per page)\n- `class` — CSS class names (space-separated)\n- `data-*` — custom data attributes\n- `style` — inline CSS\n\n```html\n<div id=\"main\" class=\"container dark\" data-theme=\"night\">\n  Content\n</div>\n```\n\n**Meta tags** go inside `<head>` and provide metadata about the page:\n\n```html\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Page description for search engines\">\n  <title>Page Title</title>\n</head>\n```\n\n- `charset=\"UTF-8\"` — character encoding (always include this)\n- `viewport` — makes the page responsive on mobile\n\n**Loading scripts:** When including JavaScript with `<script>`, use `defer` or `async` to avoid blocking page rendering:\n\n```html\n<script src=\"app.js\" defer></script>   <!-- runs after HTML is parsed -->\n<script src=\"analytics.js\" async></script> <!-- runs as soon as downloaded -->\n```\n\n`defer` preserves script order and waits for the DOM to be ready — use it for most scripts. `async` is best for independent scripts like analytics that don't depend on the DOM.\n\n### Your Task\n\nWrite a complete HTML document with `<meta charset>`, `<meta name=\"viewport\">`, and a `<div>` using `id`, `class`, and `data-*` attributes.",
+   "starterCode": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <!-- Add meta tags here -->\n  <title>My Page</title>\n</head>\n<body>\n  <!-- Add a div with id, class, and data attributes -->\n</body>\n</html>\n",
+   "solution": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>My Page</title>\n</head>\n<body>\n  <div id=\"main\" class=\"container\" data-theme=\"dark\">\n    <p>Content here</p>\n  </div>\n</body>\n</html>\n",
+   "tests": [
+    {
+     "name": "has meta charset",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/meta.*charset/i.test(html));"
+    },
+    {
+     "name": "has meta viewport",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/meta.*viewport/i.test(html));"
+    },
+    {
+     "name": "has an id attribute",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bid=/i.test(html));"
+    },
+    {
+     "name": "has a data attribute",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/data-/i.test(html));"
+    }
+   ]
+  }
+ ]
+}

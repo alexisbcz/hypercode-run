@@ -1,0 +1,453 @@
+{
+ "id": "kotlin",
+ "title": "Kotlin",
+ "description": "KotlinLearn Kotlin from scratch — variables, functions, data classes, collections, and higher-order programming. The modern language for Android, JVM, and multiplatform development.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\"><defs><linearGradient id=\"ktGrad\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#E44857\"></stop><stop offset=\"50%\" stop-color=\"#C711E1\"></stop><stop offset=\"100%\" stop-color=\"#7F52FF\"></stop></linearGradient></defs><rect width=\"32\" height=\"32\" rx=\"3\" fill=\"url(#ktGrad)\"></rect><polygon points=\"3,3 16,16 3,29\" fill=\"white\" opacity=\"0.9\"></polygon><polygon points=\"3,3 29,3 16,16\" fill=\"white\" opacity=\"0.7\"></polygon><polygon points=\"16,16 29,3 29,29\" fill=\"white\" opacity=\"0.85\"></polygon></svg>",
+ "language": "kotlin",
+ "runtimeLabel": "JS Transpiler",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "basics",
+   "title": "Basics"
+  },
+  {
+   "id": "control-flow",
+   "title": "Control Flow"
+  },
+  {
+   "id": "functions",
+   "title": "Functions"
+  },
+  {
+   "id": "collections",
+   "title": "Collections"
+  },
+  {
+   "id": "oop",
+   "title": "OOP & Data"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why Kotlin?\n\nKotlin is a modern, statically typed language that runs on the JVM, and is the preferred language for Android development. Created by JetBrains and adopted by Google, it combines the safety of static typing with the conciseness of functional programming.\n\n- **Concise syntax** — Kotlin eliminates boilerplate. Data classes, lambdas, and extension functions let you do in 5 lines what Java does in 50.\n- **Null safety** — the type system distinguishes nullable from non-nullable types, eliminating entire classes of NullPointerExceptions at compile time.\n- **Functional programming** — first-class functions, lambdas, and a rich collections API make it easy to write expressive, composable code.\n- **Interoperable** — Kotlin runs on the JVM and is 100% interoperable with Java. Use any Java library from Kotlin, and vice versa.\n- **Multiplatform** — Kotlin can target the JVM, JavaScript, and native platforms (iOS, macOS, Linux) from a single codebase.\n\n## The Story\n\nKotlin was created by JetBrains, the company behind IntelliJ IDEA and other developer tools. Version 1.0 was released in 2016. In 2017, Google announced first-class support for Kotlin on Android, and in 2019 declared it the preferred language for Android development.\n\nThe name comes from Kotlin Island, near Saint Petersburg, Russia — following the tradition of naming languages after islands (Java, Ceylon).\n\n## What You Will Learn\n\nThis course has **15 lessons** organized into **5 chapters**:\n\n1. **Basics** — Hello World, variables, strings, and numbers.\n2. **Control Flow** — Conditionals (`if/else`), `when` expressions, and loops.\n3. **Functions** — Function declarations, default parameters, and lambdas.\n4. **Collections** — Lists, list operations (`map`, `filter`, `fold`), and maps.\n5. **OOP & Data** — Data classes and higher-order functions.\n\nAll code runs entirely in your browser via a JavaScript transpiler — no installation required.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## What's Next\n\nYou now know the core of Kotlin. Here are the natural next steps:\n\n- **Android Development** — Kotlin is the language of modern Android. Explore Jetpack Compose for building declarative UIs.\n- **Coroutines** — Kotlin's approach to asynchronous programming. Learn `suspend` functions, `Flow`, and structured concurrency.\n- **Spring Boot with Kotlin** — build REST APIs and backend services using Spring Boot's Kotlin support.\n- **Arrow** — a functional programming library for Kotlin, bringing monads, lenses, and algebraic data types.\n- **Kotlin Multiplatform** — share business logic between Android, iOS, and web from a single Kotlin codebase.\n\n## Resources\n\n- [Kotlin Official Documentation](https://kotlinlang.org/docs/) — the official language reference and tutorials.\n- [Kotlin Koans](https://play.kotlinlang.org/koans) — interactive exercises directly in the browser, organized by topic.\n- [Kotlin by Example](https://play.kotlinlang.org/byExample) — short, annotated examples for each language feature.\n- [Android Developers Kotlin Guide](https://developer.android.com/kotlin) — Kotlin for Android, with Jetpack and Compose.\n- *Kotlin in Action* by Dmitry Jemerov & Svetlana Isakova — the definitive book on Kotlin, written by JetBrains engineers.\n"
+ },
+ "lessons": [
+  {
+   "id": "hello-world",
+   "title": "Hello, World!",
+   "chapterId": "basics",
+   "content": "## Your First Kotlin Program\n\nKotlin programs start with a `main` function — the entry point where execution begins.\n\n```kotlin\nfun main() {\n    println(\"Hello, World!\")\n}\n```\n\n- `fun` declares a function\n- `main` is the required entry point\n- `println` prints a line to standard output (with a newline at the end)\n- `print` prints without a trailing newline\n\n## Your Turn\n\nPrint the message `Hello, Kotlin!` to the output.\n",
+   "starterCode": "fun main() {\n    println(\"Hello, Kotlin!\")\n}\n",
+   "solution": "fun main() {\n    println(\"Hello, Kotlin!\")\n}\n",
+   "tests": [
+    {
+     "name": "prints \"Hello, Kotlin!\"",
+     "expected": "Hello, Kotlin!\n"
+    },
+    {
+     "name": "uses println for output",
+     "code": "fun main() {\n    println(\"Greetings from Kotlin!\")\n}",
+     "expected": "Greetings from Kotlin!\n"
+    },
+    {
+     "name": "print without newline then println",
+     "code": "fun main() {\n    print(\"Hello, \")\n    println(\"World!\")\n}",
+     "expected": "Hello, World!\n"
+    }
+   ]
+  },
+  {
+   "id": "variables",
+   "title": "Variables",
+   "chapterId": "basics",
+   "content": "## Variables in Kotlin\n\nKotlin has two kinds of variables:\n\n- `val` — immutable (read-only), like `const` in other languages\n- `var` — mutable, can be reassigned\n\n```kotlin\nval name = \"Alice\"   // cannot be changed\nvar score = 0        // can be changed\nscore = 100\n```\n\nKotlin infers types automatically, so you rarely need to write them explicitly:\n\n```kotlin\nval age: Int = 25    // explicit type\nval city = \"Berlin\"  // inferred as String\n```\n\n## Your Turn\n\nCreate a `val` named `language` with the value `\"Kotlin\"`, then create a `var` named `version` starting at `1`, reassign it to `2`, and print both.\n",
+   "starterCode": "fun main() {\n    val language = \"Kotlin\"\n    var version = 1\n    version = 2\n    println(language)\n    println(version)\n}\n",
+   "solution": "fun main() {\n    val language = \"Kotlin\"\n    var version = 1\n    version = 2\n    println(language)\n    println(version)\n}\n",
+   "tests": [
+    {
+     "name": "prints language and version",
+     "expected": "Kotlin\n2\n"
+    },
+    {
+     "name": "val holds an immutable value",
+     "code": "fun main() {\n    val greeting = \"Hello\"\n    println(greeting)\n}",
+     "expected": "Hello\n"
+    },
+    {
+     "name": "var can be reassigned multiple times",
+     "code": "fun main() {\n    var count = 10\n    count = 20\n    count = 30\n    println(count)\n}",
+     "expected": "30\n"
+    }
+   ]
+  },
+  {
+   "id": "strings",
+   "title": "Strings",
+   "chapterId": "basics",
+   "content": "## Strings in Kotlin\n\nKotlin strings support **string templates** — embed variables or expressions directly inside a string using `$`:\n\n```kotlin\nval name = \"World\"\nprintln(\"Hello, $name!\")           // Hello, World!\nprintln(\"Length: ${name.length}\") // Length: 5\n```\n\nUse `$identifier` for simple variables and `${expression}` for any expression.\n\nCommon string methods:\n\n| Method | Description |\n|--------|-------------|\n| `.length` | Number of characters |\n| `.uppercase()` | Convert to uppercase |\n| `.lowercase()` | Convert to lowercase |\n| `.contains(\"x\")` | Check if string contains substring |\n| `.trim()` | Remove leading/trailing whitespace |\n\n## Your Turn\n\nGiven `val city = \"Berlin\"`, print the city name, its length, and its uppercase version.\n",
+   "starterCode": "fun main() {\n    val city = \"Berlin\"\n    println(city)\n    println(\"Length: ${city.length}\")\n    println(city.uppercase())\n}\n",
+   "solution": "fun main() {\n    val city = \"Berlin\"\n    println(city)\n    println(\"Length: ${city.length}\")\n    println(city.uppercase())\n}\n",
+   "tests": [
+    {
+     "name": "prints city info",
+     "expected": "Berlin\nLength: 6\nBERLIN\n"
+    },
+    {
+     "name": "string template with expression",
+     "code": "fun main() {\n    val name = \"Kotlin\"\n    println(\"${name} has ${name.length} chars\")\n}",
+     "expected": "Kotlin has 6 chars\n"
+    },
+    {
+     "name": "lowercase conversion",
+     "code": "fun main() {\n    val word = \"HELLO\"\n    println(word.lowercase())\n}",
+     "expected": "hello\n"
+    }
+   ]
+  },
+  {
+   "id": "numbers",
+   "title": "Numbers",
+   "chapterId": "basics",
+   "content": "## Numbers in Kotlin\n\nKotlin's two main numeric types are `Int` (whole numbers) and `Double` (decimals).\n\n```kotlin\nval x = 10       // Int\nval pi = 3.14    // Double\n```\n\nArithmetic operators work as expected:\n\n```kotlin\nprintln(10 + 3)   // 13\nprintln(10 - 3)   // 7\nprintln(10 * 3)   // 30\nprintln(10 % 3)   // 1  (remainder)\n```\n\nUseful math functions:\n\n```kotlin\nkotlin.math.sqrt(16.0)  // 4.0\nkotlin.math.abs(-5)     // 5\nminOf(3, 7)             // 3\nmaxOf(3, 7)             // 7\n```\n\n## Your Turn\n\nCompute and print: the sum, difference, product, and remainder when dividing 15 by 4.\n",
+   "starterCode": "fun main() {\n    val a = 15\n    val b = 4\n    println(a + b)\n    println(a - b)\n    println(a * b)\n    println(a % b)\n}\n",
+   "solution": "fun main() {\n    val a = 15\n    val b = 4\n    println(a + b)\n    println(a - b)\n    println(a * b)\n    println(a % b)\n}\n",
+   "tests": [
+    {
+     "name": "arithmetic on 15 and 4",
+     "expected": "19\n11\n60\n3\n"
+    },
+    {
+     "name": "minOf and maxOf",
+     "code": "fun main() {\n    println(minOf(3, 7))\n    println(maxOf(3, 7))\n}",
+     "expected": "3\n7\n"
+    },
+    {
+     "name": "arithmetic with different operands",
+     "code": "fun main() {\n    val a = 10\n    val b = 3\n    println(a + b)\n    println(a * b)\n    println(a % b)\n}",
+     "expected": "13\n30\n1\n"
+    }
+   ]
+  },
+  {
+   "id": "conditionals",
+   "title": "Conditionals",
+   "chapterId": "control-flow",
+   "content": "## if / else in Kotlin\n\nKotlin uses `if`, `else if`, and `else` for branching:\n\n```kotlin\nif (score >= 90) {\n    println(\"A\")\n} else if (score >= 80) {\n    println(\"B\")\n} else {\n    println(\"F\")\n}\n```\n\nUnlike many languages, `if` in Kotlin is an **expression** — it returns a value:\n\n```kotlin\nval grade = if (score >= 90) \"A\" else \"B\"\n```\n\n## Your Turn\n\nWrite a function `sign(n: Int): String` that returns `\"positive\"` if `n > 0`, `\"negative\"` if `n < 0`, and `\"zero\"` otherwise.\n",
+   "starterCode": "fun sign(n: Int): String {\n    if (n > 0) {\n        return \"positive\"\n    } else if (n < 0) {\n        return \"negative\"\n    } else {\n        return \"zero\"\n    }\n}\n\nfun main() {\n    println(sign(5))\n    println(sign(-3))\n    println(sign(0))\n}\n",
+   "solution": "fun sign(n: Int): String {\n    if (n > 0) {\n        return \"positive\"\n    } else if (n < 0) {\n        return \"negative\"\n    } else {\n        return \"zero\"\n    }\n}\n\nfun main() {\n    println(sign(5))\n    println(sign(-3))\n    println(sign(0))\n}\n",
+   "tests": [
+    {
+     "name": "sign(5) = positive",
+     "code": "{{FUNC}}\nfun main() {\n    println(sign(5))\n}",
+     "expected": "positive\n"
+    },
+    {
+     "name": "sign(-3) = negative",
+     "code": "{{FUNC}}\nfun main() {\n    println(sign(-3))\n}",
+     "expected": "negative\n"
+    },
+    {
+     "name": "sign(0) = zero",
+     "code": "{{FUNC}}\nfun main() {\n    println(sign(0))\n}",
+     "expected": "zero\n"
+    }
+   ]
+  },
+  {
+   "id": "when",
+   "title": "When Expressions",
+   "chapterId": "control-flow",
+   "content": "## when in Kotlin\n\n`when` is Kotlin's pattern-matching construct — like a switch statement, but more powerful. It's also an expression that returns a value:\n\n```kotlin\nval day = when (n) {\n    1 -> \"Monday\"\n    2 -> \"Tuesday\"\n    3 -> \"Wednesday\"\n    else -> \"Other\"\n}\n```\n\nEach branch uses `->` to separate the pattern from the result. The `else` branch is required when `when` is used as an expression.\n\nYou can match multiple values in one branch:\n\n```kotlin\nval type = when (n) {\n    1, 2, 3 -> \"small\"\n    else -> \"large\"\n}\n```\n\n## Your Turn\n\nWrite a function `season(month: Int): String` that returns the season for a given month number (1–12). Use: Dec/Jan/Feb → `\"Winter\"`, Mar/Apr/May → `\"Spring\"`, Jun/Jul/Aug → `\"Summer\"`, Sep/Oct/Nov → `\"Autumn\"`.\n",
+   "starterCode": "fun season(month: Int): String {\n    val result = when (month) {\n        12 -> \"Winter\"\n        1 -> \"Winter\"\n        2 -> \"Winter\"\n        3 -> \"Spring\"\n        4 -> \"Spring\"\n        5 -> \"Spring\"\n        6 -> \"Summer\"\n        7 -> \"Summer\"\n        8 -> \"Summer\"\n        else -> \"Autumn\"\n    }\n    return result\n}\n\nfun main() {\n    println(season(1))\n    println(season(6))\n    println(season(10))\n}\n",
+   "solution": "fun season(month: Int): String {\n    val result = when (month) {\n        12 -> \"Winter\"\n        1 -> \"Winter\"\n        2 -> \"Winter\"\n        3 -> \"Spring\"\n        4 -> \"Spring\"\n        5 -> \"Spring\"\n        6 -> \"Summer\"\n        7 -> \"Summer\"\n        8 -> \"Summer\"\n        else -> \"Autumn\"\n    }\n    return result\n}\n\nfun main() {\n    println(season(1))\n    println(season(6))\n    println(season(10))\n}\n",
+   "tests": [
+    {
+     "name": "season(1) = Winter",
+     "code": "{{FUNC}}\nfun main() {\n    println(season(1))\n}",
+     "expected": "Winter\n"
+    },
+    {
+     "name": "season(6) = Summer",
+     "code": "{{FUNC}}\nfun main() {\n    println(season(6))\n}",
+     "expected": "Summer\n"
+    },
+    {
+     "name": "season(10) = Autumn",
+     "code": "{{FUNC}}\nfun main() {\n    println(season(10))\n}",
+     "expected": "Autumn\n"
+    }
+   ]
+  },
+  {
+   "id": "loops",
+   "title": "Loops",
+   "chapterId": "control-flow",
+   "content": "## Loops in Kotlin\n\n### for loops\n\nIterate over a range with `..`:\n\n```kotlin\nfor (i in 1..5) {\n    println(i)   // prints 1, 2, 3, 4, 5\n}\n```\n\nUse `until` to exclude the upper bound:\n\n```kotlin\nfor (i in 0 until 5) {\n    println(i)   // prints 0, 1, 2, 3, 4\n}\n```\n\nIterate over a collection:\n\n```kotlin\nval fruits = listOf(\"apple\", \"banana\", \"cherry\")\nfor (fruit in fruits) {\n    println(fruit)\n}\n```\n\n### while loops\n\n```kotlin\nvar n = 1\nwhile (n <= 3) {\n    println(n)\n    n += 1\n}\n```\n\n## Your Turn\n\nUse a `for` loop over the range `1..5` to compute and print the sum of squares (1 + 4 + 9 + 16 + 25 = 55).\n",
+   "starterCode": "fun main() {\n    var sum = 0\n    for (i in 1..5) {\n        sum += i * i\n    }\n    println(sum)\n}\n",
+   "solution": "fun main() {\n    var sum = 0\n    for (i in 1..5) {\n        sum += i * i\n    }\n    println(sum)\n}\n",
+   "tests": [
+    {
+     "name": "sum of squares 1..5 = 55",
+     "expected": "55\n"
+    },
+    {
+     "name": "for loop over range 1..3",
+     "code": "fun main() {\n    for (i in 1..3) {\n        println(i)\n    }\n}",
+     "expected": "1\n2\n3\n"
+    },
+    {
+     "name": "while loop countdown",
+     "code": "fun main() {\n    var n = 3\n    while (n > 0) {\n        println(n)\n        n -= 1\n    }\n}",
+     "expected": "3\n2\n1\n"
+    }
+   ]
+  },
+  {
+   "id": "functions",
+   "title": "Functions",
+   "chapterId": "functions",
+   "content": "## Functions in Kotlin\n\nFunctions are declared with `fun`:\n\n```kotlin\nfun add(x: Int, y: Int): Int {\n    return x + y\n}\n```\n\nFor single-expression functions, you can use the concise `=` syntax:\n\n```kotlin\nfun add(x: Int, y: Int): Int = x + y\nfun square(n: Int): Int = n * n\n```\n\nCall functions normally:\n\n```kotlin\nprintln(add(3, 4))    // 7\nprintln(square(5))    // 25\n```\n\n## Your Turn\n\nWrite a function `cube(n: Int): Int` that returns `n` cubed, and a function `sumOfCubes(a: Int, b: Int): Int` that returns the sum of the cubes of `a` and `b`.\n",
+   "starterCode": "fun cube(n: Int): Int = n * n * n\n\nfun sumOfCubes(a: Int, b: Int): Int = cube(a) + cube(b)\n\nfun main() {\n    println(cube(3))\n    println(cube(4))\n    println(sumOfCubes(2, 3))\n}\n",
+   "solution": "fun cube(n: Int): Int = n * n * n\n\nfun sumOfCubes(a: Int, b: Int): Int = cube(a) + cube(b)\n\nfun main() {\n    println(cube(3))\n    println(cube(4))\n    println(sumOfCubes(2, 3))\n}\n",
+   "tests": [
+    {
+     "name": "cube(3) = 27",
+     "code": "{{FUNC}}\nfun main() {\n    println(cube(3))\n}",
+     "expected": "27\n"
+    },
+    {
+     "name": "cube(4) = 64",
+     "code": "{{FUNC}}\nfun main() {\n    println(cube(4))\n}",
+     "expected": "64\n"
+    },
+    {
+     "name": "sumOfCubes(2, 3) = 35",
+     "code": "{{FUNC}}\nfun main() {\n    println(sumOfCubes(2, 3))\n}",
+     "expected": "35\n"
+    }
+   ]
+  },
+  {
+   "id": "default-params",
+   "title": "Default Parameters",
+   "chapterId": "functions",
+   "content": "## Default and Named Parameters\n\nKotlin functions can have **default parameter values**:\n\n```kotlin\nfun greet(name: String, greeting: String = \"Hello\"): String {\n    return \"$greeting, $name!\"\n}\n\nprintln(greet(\"Alice\"))          // Hello, Alice!\nprintln(greet(\"Bob\", \"Hi\"))      // Hi, Bob!\n```\n\nYou can also use **named arguments** to pass them in any order:\n\n```kotlin\nprintln(greet(greeting = \"Hey\", name = \"Carol\"))  // Hey, Carol!\n```\n\nDefault parameters eliminate the need for overloaded functions.\n\n## Your Turn\n\nWrite a function `describe(item: String, color: String = \"red\", count: Int = 1): String` that returns a string like `\"3 blue apples\"`.\n",
+   "starterCode": "fun describe(item: String, color: String = \"red\", count: Int = 1): String {\n    return \"$count $color ${item}s\"\n}\n\nfun main() {\n    println(describe(\"apple\"))\n    println(describe(\"car\", \"blue\"))\n    println(describe(\"book\", \"green\", 5))\n}\n",
+   "solution": "fun describe(item: String, color: String = \"red\", count: Int = 1): String {\n    return \"$count $color ${item}s\"\n}\n\nfun main() {\n    println(describe(\"apple\"))\n    println(describe(\"car\", \"blue\"))\n    println(describe(\"book\", \"green\", 5))\n}\n",
+   "tests": [
+    {
+     "name": "describe(\"apple\") with defaults",
+     "code": "{{FUNC}}\nfun main() {\n    println(describe(\"apple\"))\n}",
+     "expected": "1 red apples\n"
+    },
+    {
+     "name": "describe(\"car\", \"blue\")",
+     "code": "{{FUNC}}\nfun main() {\n    println(describe(\"car\", \"blue\"))\n}",
+     "expected": "1 blue cars\n"
+    },
+    {
+     "name": "describe(\"book\", \"green\", 5)",
+     "code": "{{FUNC}}\nfun main() {\n    println(describe(\"book\", \"green\", 5))\n}",
+     "expected": "5 green books\n"
+    }
+   ]
+  },
+  {
+   "id": "lambdas",
+   "title": "Lambdas",
+   "chapterId": "functions",
+   "content": "## Lambda Expressions\n\nLambdas are anonymous functions you can store in variables or pass to other functions:\n\n```kotlin\nval double = { x: Int -> x * 2 }\nprintln(double(5))   // 10\n```\n\nThe syntax is `{ parameters -> body }`. For multiple parameters:\n\n```kotlin\nval add = { x: Int, y: Int -> x + y }\nprintln(add(3, 4))   // 7\n```\n\nLambdas can be passed to functions that expect a function type:\n\n```kotlin\nval nums = listOf(1, 2, 3)\nval doubled = nums.map { it * 2 }  // [2, 4, 6]\n```\n\nWhen there's only one parameter, Kotlin provides the implicit name `it`.\n\n## Your Turn\n\nCreate a lambda `square` that squares a number, and a lambda `isEven` that returns `true` if a number is even. Apply them to a list.\n",
+   "starterCode": "fun main() {\n    val square = { x: Int -> x * x }\n    val isEven = { x: Int -> x % 2 == 0 }\n\n    println(square(4))\n    println(square(7))\n    println(isEven(6))\n    println(isEven(7))\n}\n",
+   "solution": "fun main() {\n    val square = { x: Int -> x * x }\n    val isEven = { x: Int -> x % 2 == 0 }\n\n    println(square(4))\n    println(square(7))\n    println(isEven(6))\n    println(isEven(7))\n}\n",
+   "tests": [
+    {
+     "name": "square and isEven",
+     "expected": "16\n49\ntrue\nfalse\n"
+    },
+    {
+     "name": "lambda with two parameters",
+     "code": "fun main() {\n    val add = { x: Int, y: Int -> x + y }\n    println(add(10, 20))\n}",
+     "expected": "30\n"
+    },
+    {
+     "name": "lambda used with map and implicit it",
+     "code": "fun main() {\n    val nums = listOf(1, 2, 3)\n    val doubled = nums.map { it * 2 }\n    println(doubled)\n}",
+     "expected": "[2, 4, 6]\n"
+    }
+   ]
+  },
+  {
+   "id": "lists",
+   "title": "Lists",
+   "chapterId": "collections",
+   "content": "## Lists in Kotlin\n\nCreate an immutable list with `listOf`:\n\n```kotlin\nval nums = listOf(1, 2, 3, 4, 5)\n```\n\nAccess elements by index (0-based), check size, and test membership:\n\n```kotlin\nprintln(nums[0])          // 1\nprintln(nums.size)        // 5\nprintln(nums.contains(3)) // true\n```\n\nFor a mutable list that you can add/remove elements from:\n\n```kotlin\nval items = mutableListOf(\"a\", \"b\")\nitems.add(\"c\")\nprintln(items.size)  // 3\n```\n\n## Your Turn\n\nCreate a list of the first 5 odd numbers `[1, 3, 5, 7, 9]`. Print the list's size, its first element, its last element, and whether it contains 7.\n",
+   "starterCode": "fun main() {\n    val odds = listOf(1, 3, 5, 7, 9)\n    println(odds.size)\n    println(odds[0])\n    println(odds[4])\n    println(odds.contains(7))\n}\n",
+   "solution": "fun main() {\n    val odds = listOf(1, 3, 5, 7, 9)\n    println(odds.size)\n    println(odds[0])\n    println(odds[4])\n    println(odds.contains(7))\n}\n",
+   "tests": [
+    {
+     "name": "size, indexing, and contains on a list",
+     "expected": "5\n1\n9\ntrue\n"
+    },
+    {
+     "name": "contains returns false for missing element",
+     "code": "fun main() {\n    val nums = listOf(1, 3, 5)\n    println(nums.contains(2))\n    println(nums.contains(3))\n}",
+     "expected": "false\ntrue\n"
+    },
+    {
+     "name": "empty list size is 0",
+     "code": "fun main() {\n    val empty = listOf()\n    println(empty.size)\n    val nums = listOf(10, 20, 30)\n    println(nums[1])\n}",
+     "expected": "0\n20\n"
+    }
+   ]
+  },
+  {
+   "id": "list-ops",
+   "title": "List Operations",
+   "chapterId": "collections",
+   "content": "## Transforming Lists\n\nKotlin lists have powerful higher-order methods:\n\n### map — transform each element\n```kotlin\nval nums = listOf(1, 2, 3, 4, 5)\nval doubled = nums.map { it * 2 }  // [2, 4, 6, 8, 10]\n```\n\n### filter — keep elements that match\n```kotlin\nval evens = nums.filter { it % 2 == 0 }  // [2, 4]\n```\n\n### fold — accumulate into a single value\n```kotlin\nval sum = nums.fold(0) { acc, x -> acc + x }  // 15\n```\n\n### any / all\n```kotlin\nnums.any { it > 4 }   // true\nnums.all { it > 0 }   // true\n```\n\n## Your Turn\n\nGiven the list `[1, 2, 3, 4, 5, 6]`, print the list of squares, then the list of odd numbers, then the sum of all elements.\n",
+   "starterCode": "fun main() {\n    val nums = listOf(1, 2, 3, 4, 5, 6)\n    val squares = nums.map { it * it }\n    println(squares)\n    val odds = nums.filter { it % 2 != 0 }\n    println(odds)\n    val total = nums.fold(0) { acc, x -> acc + x }\n    println(total)\n}\n",
+   "solution": "fun main() {\n    val nums = listOf(1, 2, 3, 4, 5, 6)\n    val squares = nums.map { it * it }\n    println(squares)\n    val odds = nums.filter { it % 2 != 0 }\n    println(odds)\n    val total = nums.fold(0) { acc, x -> acc + x }\n    println(total)\n}\n",
+   "tests": [
+    {
+     "name": "squares, odds, and sum",
+     "expected": "[1, 4, 9, 16, 25, 36]\n[1, 3, 5]\n21\n"
+    },
+    {
+     "name": "filter even numbers",
+     "code": "fun main() {\n    val nums = listOf(1, 2, 3, 4, 5, 6)\n    val evens = nums.filter { it % 2 == 0 }\n    println(evens)\n}",
+     "expected": "[2, 4, 6]\n"
+    },
+    {
+     "name": "any and all checks",
+     "code": "fun main() {\n    val nums = listOf(1, 2, 3, 4, 5)\n    println(nums.any { it > 4 })\n    println(nums.all { it > 0 })\n    println(nums.all { it > 3 })\n}",
+     "expected": "true\ntrue\nfalse\n"
+    }
+   ]
+  },
+  {
+   "id": "maps",
+   "title": "Maps",
+   "chapterId": "collections",
+   "content": "## Maps in Kotlin\n\nA `Map` stores key-value pairs. Create one with `mapOf`:\n\n```kotlin\nval scores = mapOf(\"Alice\" to 95, \"Bob\" to 87)\n```\n\nAccess values by key using square brackets:\n\n```kotlin\nprintln(scores[\"Alice\"])  // 95\nprintln(scores[\"Bob\"])    // 87\n```\n\nCheck the number of entries:\n\n```kotlin\nprintln(scores.size)  // 2\n```\n\nCheck for a key:\n\n```kotlin\nprintln(scores.contains(\"Alice\"))  // true\n```\n\n## Your Turn\n\nCreate a map of three capitals: `\"France\"` → `\"Paris\"`, `\"Japan\"` → `\"Tokyo\"`, `\"Brazil\"` → `\"Brasília\"`. Print the capital of France, the capital of Japan, and the map's size.\n",
+   "starterCode": "fun main() {\n    val capitals = mapOf(\"France\" to \"Paris\", \"Japan\" to \"Tokyo\", \"Brazil\" to \"Brasília\")\n    println(capitals[\"France\"])\n    println(capitals[\"Japan\"])\n    println(capitals.size)\n}\n",
+   "solution": "fun main() {\n    val capitals = mapOf(\"France\" to \"Paris\", \"Japan\" to \"Tokyo\", \"Brazil\" to \"Brasília\")\n    println(capitals[\"France\"])\n    println(capitals[\"Japan\"])\n    println(capitals.size)\n}\n",
+   "tests": [
+    {
+     "name": "capitals map",
+     "expected": "Paris\nTokyo\n3\n"
+    },
+    {
+     "name": "map key access and size",
+     "code": "fun main() {\n    val m = mapOf(\"x\" to 10, \"y\" to 20, \"z\" to 30)\n    println(m[\"x\"])\n    println(m[\"z\"])\n    println(m.size)\n}",
+     "expected": "10\n30\n3\n"
+    },
+    {
+     "name": "map size and value access",
+     "code": "fun main() {\n    val scores = mapOf(\"Alice\" to 95, \"Bob\" to 87)\n    println(scores.size)\n    println(scores[\"Alice\"])\n}",
+     "expected": "2\n95\n"
+    }
+   ]
+  },
+  {
+   "id": "data-classes",
+   "title": "Data Classes",
+   "chapterId": "oop",
+   "content": "## Data Classes\n\nA `data class` is a class whose primary purpose is to hold data. Kotlin automatically generates `toString`, `equals`, `copy`, and more:\n\n```kotlin\ndata class Point(val x: Int, val y: Int)\n\nval p = Point(3, 4)\nprintln(p)           // Point(x=3, y=4)\nprintln(p.x)         // 3\n```\n\nThe `copy` function creates a new instance with some values changed:\n\n```kotlin\nval q = p.copy(x = 10)\nprintln(q)           // Point(x=10, y=4)\n```\n\nData classes are perfect for representing immutable values like coordinates, records, or configuration.\n\n## Your Turn\n\nDefine a `data class Person(val name: String, val age: Int)`. Create a person named `\"Alice\"` aged `30`, print them, then create a copy with age `31` and print that.\n",
+   "starterCode": "data class Person(val name: String, val age: Int)\n\nfun main() {\n    val alice = Person(\"Alice\", 30)\n    println(alice)\n    println(alice.name)\n    val older = alice.copy(age = 31)\n    println(older)\n}\n",
+   "solution": "data class Person(val name: String, val age: Int)\n\nfun main() {\n    val alice = Person(\"Alice\", 30)\n    println(alice)\n    println(alice.name)\n    val older = alice.copy(age = 31)\n    println(older)\n}\n",
+   "tests": [
+    {
+     "name": "data class Person",
+     "expected": "Person(name=Alice, age=30)\nAlice\nPerson(name=Alice, age=31)\n"
+    }
+   ]
+  },
+  {
+   "id": "higher-order",
+   "title": "Higher-Order Functions",
+   "chapterId": "oop",
+   "content": "## Higher-Order Functions\n\nA **higher-order function** takes a function as a parameter or returns one. Function types look like `(Int) -> Int`:\n\n```kotlin\nfun applyTwice(f: (Int) -> Int, x: Int): Int = f(f(x))\n\nval double = { n: Int -> n * 2 }\nprintln(applyTwice(double, 3))  // 12\n```\n\nThis enables powerful abstractions. You can chain list operations:\n\n```kotlin\nval result = listOf(1, 2, 3, 4, 5)\n    .filter { it % 2 != 0 }\n    .map { it * it }\n// [1, 9, 25]\n```\n\nHigher-order functions are at the heart of functional programming.\n\n## Your Turn\n\nWrite a function `applyTwice(f: (Int) -> Int, x: Int): Int` that applies `f` to `x` twice. Then use it with a tripling function to compute `applyTwice(triple, 2)` and `applyTwice(triple, 4)`.\n",
+   "starterCode": "fun applyTwice(f: (Int) -> Int, x: Int): Int = f(f(x))\n\nfun main() {\n    val triple = { n: Int -> n * 3 }\n    println(applyTwice(triple, 2))\n    println(applyTwice(triple, 4))\n\n    val nums = listOf(1, 2, 3, 4, 5)\n    val result = nums.filter { it % 2 != 0 }.map { it * it }\n    println(result)\n}\n",
+   "solution": "fun applyTwice(f: (Int) -> Int, x: Int): Int = f(f(x))\n\nfun main() {\n    val triple = { n: Int -> n * 3 }\n    println(applyTwice(triple, 2))\n    println(applyTwice(triple, 4))\n\n    val nums = listOf(1, 2, 3, 4, 5)\n    val result = nums.filter { it % 2 != 0 }.map { it * it }\n    println(result)\n}\n",
+   "tests": [
+    {
+     "name": "applyTwice(triple, 2) = 18",
+     "code": "{{FUNC}}\nfun main() {\n    val triple = { n: Int -> n * 3 }\n    println(applyTwice(triple, 2))\n}",
+     "expected": "18\n"
+    },
+    {
+     "name": "applyTwice(triple, 4) = 36",
+     "code": "{{FUNC}}\nfun main() {\n    val triple = { n: Int -> n * 3 }\n    println(applyTwice(triple, 4))\n}",
+     "expected": "36\n"
+    },
+    {
+     "name": "filter odds and square",
+     "expected": "18\n36\n[1, 9, 25]\n"
+    }
+   ]
+  },
+  {
+   "id": "null-safety",
+   "title": "Null Safety",
+   "chapterId": "oop",
+   "content": "## Null Safety\n\nKotlin's type system distinguishes between **nullable** and **non-nullable** types. By default, variables cannot hold `null`:\n\n```kotlin\nvar name: String = \"Alice\"\nname = null  // Compile error!\n```\n\nTo allow null, add `?` to the type:\n\n```kotlin\nvar name: String? = \"Alice\"\nname = null  // OK\n```\n\n### Safe Calls (?.)\n\nThe safe call operator `?.` calls a method only if the value is not null. If it is null, the whole expression returns `null`:\n\n```kotlin\nval name: String? = \"HELLO\"\nprintln(name?.lowercase())  // hello\n\nval empty: String? = null\nprintln(empty?.lowercase()) // null\n```\n\n### Elvis Operator (?:)\n\nThe Elvis operator `?:` provides a default value when the left side is null:\n\n```kotlin\nval name: String? = null\nval result = name ?: \"stranger\"\nprintln(result) // stranger\n```\n\n### Non-Null Assertion (!!)\n\nThe `!!` operator asserts that a value is not null. If it is null at runtime, it throws an exception:\n\n```kotlin\nval name: String? = \"Hello\"\nprintln(name!!.length) // 5\n```\n\nUse `!!` sparingly — prefer safe calls or null checks instead.\n\n### Smart Casts\n\nWhen you check for null with `if`, Kotlin smart-casts the variable to non-nullable inside the block:\n\n```kotlin\nval name: String? = \"Alice\"\nif (name != null) {\n    println(name.length) // Smart cast: name is String here\n}\n```\n\n### The let Scope Function\n\nUse `?.let { }` to execute a block only when a value is non-null. Inside the block, the value is available as `it`:\n\n```kotlin\nval name: String? = \"Alice\"\nname?.let { println(\"Hello, $it\") } // Hello, Alice\n\nval empty: String? = null\nempty?.let { println(\"Hello, $it\") } // not executed\n```\n\n## Your Turn\n\nWrite a function `greet` that takes a nullable `String?` parameter. If the name is not null, print `\"Hello, <name>!\"` using the Elvis operator to provide `\"World\"` as a default. Then in `main`, call it with `\"Alice\"`, `null`, and `\"Bob\"`.\n",
+   "starterCode": "fun greet(name: String?) {\n    val displayName = name ?: \"World\"\n    println(\"Hello, $displayName!\")\n}\n\nfun main() {\n    greet(\"Alice\")\n    greet(null)\n    greet(\"Bob\")\n}\n",
+   "solution": "fun greet(name: String?) {\n    val displayName = name ?: \"World\"\n    println(\"Hello, $displayName!\")\n}\n\nfun main() {\n    greet(\"Alice\")\n    greet(null)\n    greet(\"Bob\")\n}\n",
+   "tests": [
+    {
+     "name": "greet with values and null",
+     "expected": "Hello, Alice!\nHello, World!\nHello, Bob!\n"
+    },
+    {
+     "name": "safe call on nullable",
+     "expected": "hello\nnull\n",
+     "code": "{{FUNC}}\nfun main() {\n    val s: String? = \"HELLO\"\n    println(s?.lowercase())\n    val n: String? = null\n    println(n?.lowercase())\n}\n"
+    },
+    {
+     "name": "non-null assertion",
+     "expected": "5\n",
+     "code": "{{FUNC}}\nfun main() {\n    val s: String? = \"Hello\"\n    println(s!!.length)\n}\n"
+    },
+    {
+     "name": "let scope function",
+     "expected": "Name is Alice\ndone\n",
+     "code": "{{FUNC}}\nfun main() {\n    val name: String? = \"Alice\"\n    name?.let { println(\"Name is $it\") }\n    val empty: String? = null\n    empty?.let { println(\"Name is $it\") }\n    println(\"done\")\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "scope-functions",
+   "title": "Scope Functions & Extensions",
+   "chapterId": "oop",
+   "content": "## Scope Functions & Extension Functions\n\nKotlin provides five **scope functions** that execute a block of code on an object: `let`, `also`, `apply`, `run`, and `with`. They differ in how they refer to the object and what they return.\n\n### let\n\n`let` passes the object as `it` and returns the **lambda result**. Often used with safe calls:\n\n```kotlin\nval name: String? = \"Alice\"\nval len = name?.let { it.length }\nprintln(len) // 5\n```\n\n### also\n\n`also` passes the object as `it` and returns the **object itself**. Great for side effects like logging:\n\n```kotlin\nval numbers = mutableListOf(1, 2, 3)\nnumbers.also { println(\"Before: $it\") }\n       .add(4)\nprintln(numbers) // [1, 2, 3, 4]\n```\n\n### apply\n\n`apply` gives access to the object as `it` and returns the **object itself**. Useful for configuring objects:\n\n```kotlin\nval result = mutableListOf(1, 2).apply { it.add(3) }\nprintln(result) // [1, 2, 3]\n```\n\n### run\n\n`run` gives access to the object as `it` and returns the **lambda result**:\n\n```kotlin\nval greeting = \"Hello\".run { \"$it, World!\" }\nprintln(greeting) // Hello, World!\n```\n\n### with\n\n`with` is not an extension — you pass the object as an argument. It returns the **lambda result**:\n\n```kotlin\nval numbers = listOf(1, 2, 3)\nval summary = with(numbers) { \"Count: ${it.size}\" }\nprintln(summary) // Count: 3\n```\n\n### Extension Functions\n\nExtension functions let you add new methods to existing types without modifying them:\n\n```kotlin\nfun String.exclaim(): String = this + \"!\"\nfun String.repeat3(): String = this + this + this\n\nprintln(\"Hello\".exclaim()) // Hello!\nprintln(\"ha\".repeat3())    // hahaha\n```\n\n## Your Turn\n\n1. Write an extension function `String.shout()` that returns the string uppercased with `\"!\"` appended.\n2. In `main`, use `let` to transform a string, `also` for a side effect, and `with` to build a summary.\n",
+   "starterCode": "fun String.shout(): String = this.uppercase() + \"!\"\n\nfun main() {\n    val name = \"hello\"\n\n    val shouted = name.shout()\n    println(shouted)\n\n    val result = name.let { it.uppercase() }\n    println(result)\n\n    name.also { println(\"Original: $it\") }\n\n    val summary = with(listOf(1, 2, 3)) { \"Size: ${it.size}\" }\n    println(summary)\n}\n",
+   "solution": "fun String.shout(): String = this.uppercase() + \"!\"\n\nfun main() {\n    val name = \"hello\"\n\n    val shouted = name.shout()\n    println(shouted)\n\n    val result = name.let { it.uppercase() }\n    println(result)\n\n    name.also { println(\"Original: $it\") }\n\n    val summary = with(listOf(1, 2, 3)) { \"Size: ${it.size}\" }\n    println(summary)\n}\n",
+   "tests": [
+    {
+     "name": "shout extension and let",
+     "expected": "HELLO!\nHELLO\nOriginal: hello\nSize: 3\n"
+    },
+    {
+     "name": "extension function on String",
+     "expected": "WOW!\nCOOL!\n",
+     "code": "fun String.shout(): String = this.uppercase() + \"!\"\n\nfun main() {\n    println(\"wow\".shout())\n    println(\"cool\".shout())\n}\n"
+    },
+    {
+     "name": "also returns the original object",
+     "expected": "side\n5\n",
+     "code": "fun main() {\n    val x = \"hello\".also { println(\"side\") }\n    println(x.length)\n}\n"
+    },
+    {
+     "name": "with scope function",
+     "expected": "Items: 3\n",
+     "code": "fun main() {\n    val nums = listOf(10, 20, 30)\n    val info = with(nums) { \"Items: ${it.size}\" }\n    println(info)\n}\n"
+    }
+   ]
+  }
+ ]
+}

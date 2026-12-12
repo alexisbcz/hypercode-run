@@ -1,0 +1,502 @@
+{
+ "id": "portfolio-theory",
+ "title": "portfolio-theory",
+ "description": "Learn why Portfolio Theory in Python is worth learning and what this interactive course covers.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><circle cx=\"16\" cy=\"16\" r=\"10\" stroke=\"#10b981\" stroke-width=\"1.5\"></circle><path d=\"M16 6 L22 22 L10 14 L22 14 L10 22 Z\" stroke=\"#10b981\" stroke-width=\"1.5\" stroke-linejoin=\"round\"></path></svg>",
+ "language": "python",
+ "runtimeLabel": "Python runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "return-risk",
+   "title": "Return & Risk"
+  },
+  {
+   "id": "optimization",
+   "title": "Optimization"
+  },
+  {
+   "id": "capital-market-theory",
+   "title": "Capital Market Theory"
+  },
+  {
+   "id": "factor-models",
+   "title": "Factor Models"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why Portfolio Theory?\n\nModern portfolio theory, developed by Harry Markowitz in 1952, revolutionized finance by showing that diversification reduces risk without sacrificing return. The key insight: what matters for a portfolio is not each asset's individual risk, but how assets move together. This course implements the complete framework from scratch in pure Python.\n\nYou will implement:\n\n- **Return & Risk** — Portfolio expected return, 2-asset variance, and N-asset covariance matrices\n- **Optimization** — Minimum variance portfolio, efficient frontier, and tangency portfolio\n- **Capital Market Theory** — Capital market line, CAPM beta, security market line, Jensen's alpha\n- **Factor Models** — Risk decomposition, single-factor models, Black-Litterman, and risk parity"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## What's Next\n\n- **Options Pricing** — Options change the return distribution of a portfolio; delta hedging is a portfolio problem\n- **Risk Management** — Portfolio VaR, component VaR, and stress testing build on the covariance framework\n- **Algorithmic Trading** — Systematic rebalancing and factor strategies apply portfolio theory to live markets\n"
+ },
+ "lessons": [
+  {
+   "id": "portfolio-expected-return",
+   "title": "Portfolio Expected Return",
+   "chapterId": "return-risk",
+   "content": "## Portfolio Expected Return\n\nThe **expected return of a portfolio** is the weighted average of the expected returns of its constituent assets.\n\nIf a portfolio holds assets with returns r₁, r₂, …, rₙ and corresponding weights w₁, w₂, …, wₙ (where the weights sum to 1), the portfolio return is:\n\n$$E[R_p] = \\sum_{i=1}^{n} w_i \\cdot r_i$$\n\nThis is simply the dot product of the weight vector and the return vector.\n\n### Example\n\nA portfolio holds two assets:\n- Asset A: weight 0.6, expected return 10%\n- Asset B: weight 0.4, expected return 15%\n\nPortfolio return = 0.6 × 0.10 + 0.4 × 0.15 = **0.12** (12%)\n\n### Your Task\n\nImplement `portfolio_return(weights, returns)` that computes the expected return of a portfolio given a list of weights and a list of expected returns.",
+   "starterCode": "def portfolio_return(weights, returns):\n    pass",
+   "solution": "def portfolio_return(weights, returns):\n    return sum(w * r for w, r in zip(weights, returns))",
+   "tests": [
+    {
+     "name": "equal weights, two assets",
+     "code": "{{FUNC}}\nprint(round(portfolio_return([0.5, 0.5], [0.1, 0.2]), 4))",
+     "expected": "0.15\n"
+    },
+    {
+     "name": "three assets",
+     "code": "{{FUNC}}\nprint(round(portfolio_return([0.4, 0.3, 0.3], [0.1, 0.08, 0.12]), 4))",
+     "expected": "0.1\n"
+    },
+    {
+     "name": "single asset",
+     "code": "{{FUNC}}\nprint(round(portfolio_return([1.0], [0.07]), 4))",
+     "expected": "0.07\n"
+    },
+    {
+     "name": "60/40 portfolio",
+     "code": "{{FUNC}}\nprint(round(portfolio_return([0.6, 0.4], [0.05, 0.15]), 4))",
+     "expected": "0.09\n"
+    }
+   ]
+  },
+  {
+   "id": "portfolio-variance-2asset",
+   "title": "Portfolio Variance (2-Asset)",
+   "chapterId": "return-risk",
+   "content": "## Portfolio Variance for Two Assets\n\nWhile the expected return of a portfolio is simply a weighted average, **portfolio variance** also depends on how the assets co-move — captured by their **correlation**.\n\nFor two assets with weights w₁, w₂ and standard deviations σ₁, σ₂ (in finance/statistics, σ denotes standard deviation or volatility — not the sigmoid activation function used in ML):\n\n$$\\sigma_p^2 = w_1^2 \\sigma_1^2 + w_2^2 \\sigma_2^2 + 2 w_1 w_2 \\rho_{12} \\sigma_1 \\sigma_2$$\n\nwhere ρ₁₂ is the correlation between the two assets.\n\n### Key Insight: Diversification\n\n- If ρ = 1 (perfect positive correlation): no diversification benefit\n- If ρ = 0 (uncorrelated): partial diversification\n- If ρ = −1 (perfect negative correlation): maximum diversification — portfolio variance can reach **zero**\n\n### Your Task\n\nImplement:\n- `portfolio_variance_2(w1, s1, w2, s2, corr)` — returns portfolio variance\n- `portfolio_std_2(w1, s1, w2, s2, corr)` — returns portfolio standard deviation (square root of variance)\n\nUse only the `math` module.",
+   "starterCode": "import math\n\ndef portfolio_variance_2(w1, s1, w2, s2, corr):\n    pass\n\ndef portfolio_std_2(w1, s1, w2, s2, corr):\n    pass",
+   "solution": "import math\n\ndef portfolio_variance_2(w1, s1, w2, s2, corr):\n    return w1**2 * s1**2 + w2**2 * s2**2 + 2 * w1 * w2 * corr * s1 * s2\n\ndef portfolio_std_2(w1, s1, w2, s2, corr):\n    return math.sqrt(portfolio_variance_2(w1, s1, w2, s2, corr))",
+   "tests": [
+    {
+     "name": "variance with positive correlation",
+     "code": "{{FUNC}}\nprint(round(portfolio_variance_2(0.5, 0.1, 0.5, 0.2, 0.3), 6))",
+     "expected": "0.0155\n"
+    },
+    {
+     "name": "std with positive correlation",
+     "code": "{{FUNC}}\nprint(round(portfolio_std_2(0.5, 0.1, 0.5, 0.2, 0.3), 6))",
+     "expected": "0.124499\n"
+    },
+    {
+     "name": "variance with zero correlation",
+     "code": "{{FUNC}}\nprint(round(portfolio_variance_2(0.5, 0.1, 0.5, 0.2, 0.0), 6))",
+     "expected": "0.0125\n"
+    },
+    {
+     "name": "std with perfect negative correlation",
+     "code": "{{FUNC}}\nprint(round(portfolio_std_2(0.5, 0.15, 0.5, 0.15, -1.0), 6))",
+     "expected": "0.0\n"
+    }
+   ]
+  },
+  {
+   "id": "covariance-matrix",
+   "title": "N-Asset Covariance Matrix",
+   "chapterId": "return-risk",
+   "content": "## N-Asset Covariance Matrix\n\nFor a portfolio of N assets, the full variance-covariance structure is captured in an **N×N covariance matrix** Σ.\n\nThe (i, j) entry of Σ is the sample covariance between asset i and asset j:\n\n$$\\Sigma_{ij} = \\frac{1}{T-1} \\sum_{t=1}^{T} (r_{i,t} - \\bar{r}_i)(r_{j,t} - \\bar{r}_j)$$\n\nNote: when i = j this reduces to the variance of asset i.\n\n### Portfolio Variance\n\nGiven weights vector **w** and covariance matrix Σ, portfolio variance is:\n\n$$\\sigma_p^2 = \\mathbf{w}^T \\Sigma \\mathbf{w} = \\sum_i \\sum_j w_i w_j \\Sigma_{ij}$$\n\n### Your Task\n\nImplement:\n- `cov_matrix(returns_list)` — takes a list of return series (each a list of T returns), returns an N×N covariance matrix as a list of lists (sample covariance, divide by T−1)\n- `portfolio_variance_n(weights, cov)` — computes **w**ᵀ Σ **w** given a weights list and a covariance matrix (list of lists)",
+   "starterCode": "def cov_matrix(returns_list):\n    pass\n\ndef portfolio_variance_n(weights, cov):\n    pass",
+   "solution": "def cov_matrix(returns_list):\n    n = len(returns_list)\n    m = len(returns_list[0])\n    means = [sum(returns_list[i]) / m for i in range(n)]\n    cov = [[0.0] * n for _ in range(n)]\n    for i in range(n):\n        for j in range(n):\n            s = sum(\n                (returns_list[i][k] - means[i]) * (returns_list[j][k] - means[j])\n                for k in range(m)\n            )\n            cov[i][j] = s / (m - 1)\n    return cov\n\ndef portfolio_variance_n(weights, cov):\n    n = len(weights)\n    var = 0.0\n    for i in range(n):\n        for j in range(n):\n            var += weights[i] * weights[j] * cov[i][j]\n    return var",
+   "tests": [
+    {
+     "name": "diagonal element (variance of asset 1)",
+     "code": "{{FUNC}}\nr1 = [0.1, 0.05, 0.08, 0.12, 0.03]\nr2 = [0.06, 0.09, 0.04, 0.07, 0.11]\ncov = cov_matrix([r1, r2])\nprint(round(cov[0][0], 6))",
+     "expected": "0.00133\n"
+    },
+    {
+     "name": "off-diagonal element (covariance)",
+     "code": "{{FUNC}}\nr1 = [0.1, 0.05, 0.08, 0.12, 0.03]\nr2 = [0.06, 0.09, 0.04, 0.07, 0.11]\ncov = cov_matrix([r1, r2])\nprint(round(cov[0][1], 6))",
+     "expected": "-0.00068\n"
+    },
+    {
+     "name": "2-asset portfolio variance",
+     "code": "{{FUNC}}\nr1 = [0.1, 0.05, 0.08, 0.12, 0.03]\nr2 = [0.06, 0.09, 0.04, 0.07, 0.11]\ncov = cov_matrix([r1, r2])\nprint(round(portfolio_variance_n([0.6, 0.4], cov), 6))",
+     "expected": "0.000269\n"
+    },
+    {
+     "name": "3-asset portfolio variance",
+     "code": "{{FUNC}}\nr1 = [0.1, 0.05, 0.08, 0.12, 0.03]\nr2 = [0.06, 0.09, 0.04, 0.07, 0.11]\nr3 = [0.02, 0.03, 0.01, 0.04, 0.02]\ncov = cov_matrix([r1, r2, r3])\nprint(round(portfolio_variance_n([0.4, 0.4, 0.2], cov), 6))",
+     "expected": "0.000157\n"
+    }
+   ]
+  },
+  {
+   "id": "minimum-variance",
+   "title": "Minimum Variance Portfolio",
+   "chapterId": "return-risk",
+   "content": "## Minimum Variance Portfolio\n\nThe **minimum variance portfolio** (MVP) is the portfolio that achieves the lowest possible variance for a given set of assets — regardless of expected return.\n\nFor two assets, the optimal weight in asset 1 that minimizes portfolio variance has a closed-form solution:\n\n$$w_1^* = \\frac{\\sigma_2^2 - \\sigma_1 \\sigma_2 \\rho_{12}}{\\sigma_1^2 + \\sigma_2^2 - 2 \\sigma_1 \\sigma_2 \\rho_{12}}$$\n\nAnd w₂ = 1 − w₁.\n\n### Intuition\n\n- The numerator captures how much of asset 2's risk can be offset by holding asset 1\n- When ρ = 0, the formula simplifies: w₁ = σ₂² / (σ₁² + σ₂²) — you hold more of the lower-volatility asset\n\n### N-Asset Generalization\n\nFor N assets, the minimum variance portfolio requires solving a constrained optimization. Given the covariance matrix Σ (an N×N matrix), the MVP weights are:\n\n$$\\mathbf{w}^* = \\frac{\\Sigma^{-1} \\mathbf{1}}{\\mathbf{1}^T \\Sigma^{-1} \\mathbf{1}}$$\n\nwhere **1** is a vector of ones. This can be implemented without matrix inversion using a system of linear equations.\n\nFor the simple case of **diagonal covariance** (uncorrelated assets), this simplifies to inverse-variance weighting:\n\n```\nw_i = (1 / sigma_i^2) / sum(1 / sigma_j^2 for all j)\n```\n\n### Your Task\n\nImplement:\n- `min_var_portfolio_2(s1, s2, corr)` — returns w₁ for the 2-asset minimum variance portfolio\n- `min_var_n_uncorrelated(sigmas)` — returns a list of minimum variance weights for N uncorrelated assets (inverse-variance weighting), each rounded to 4 decimal places",
+   "starterCode": "def min_var_portfolio_2(s1, s2, corr):\n    pass\n\ndef min_var_n_uncorrelated(sigmas):\n    pass",
+   "solution": "def min_var_portfolio_2(s1, s2, corr):\n    num = s2**2 - s1 * s2 * corr\n    den = s1**2 + s2**2 - 2 * s1 * s2 * corr\n    return num / den\n\ndef min_var_n_uncorrelated(sigmas):\n    inv_var = [1.0 / (s ** 2) for s in sigmas]\n    total = sum(inv_var)\n    return [round(v / total, 4) for v in inv_var]",
+   "tests": [
+    {
+     "name": "positive correlation",
+     "code": "{{FUNC}}\nprint(round(min_var_portfolio_2(0.1, 0.2, 0.3), 4))",
+     "expected": "0.8947\n"
+    },
+    {
+     "name": "high positive correlation",
+     "code": "{{FUNC}}\nprint(round(min_var_portfolio_2(0.15, 0.25, 0.5), 4))",
+     "expected": "0.9211\n"
+    },
+    {
+     "name": "zero correlation",
+     "code": "{{FUNC}}\nprint(round(min_var_portfolio_2(0.1, 0.2, 0.0), 4))",
+     "expected": "0.8\n"
+    },
+    {
+     "name": "negative correlation, equal sigmas",
+     "code": "{{FUNC}}\nprint(round(min_var_portfolio_2(0.1, 0.1, -0.5), 4))",
+     "expected": "0.5\n"
+    },
+    {
+     "name": "N-asset uncorrelated: 3 assets with different vols",
+     "code": "{{FUNC}}\nprint(min_var_n_uncorrelated([0.1, 0.2, 0.4]))",
+     "expected": "[0.7619, 0.1905, 0.0476]\n"
+    },
+    {
+     "name": "N-asset uncorrelated: equal vols => equal weights",
+     "code": "{{FUNC}}\nw = min_var_n_uncorrelated([0.15, 0.15, 0.15])\nprint([round(x, 4) for x in w])",
+     "expected": "[0.3333, 0.3333, 0.3333]\n"
+    }
+   ]
+  },
+  {
+   "id": "efficient-frontier",
+   "title": "Efficient Frontier",
+   "chapterId": "optimization",
+   "content": "## The Efficient Frontier\n\nThe **efficient frontier** is the set of portfolios that offer the highest expected return for a given level of risk (or equivalently, the lowest risk for a given return).\n\nFor two assets, we can trace out the entire frontier by sweeping the weight w₁ from 0 to 1 (with w₂ = 1 − w₁) and computing:\n- Portfolio standard deviation: σ_p(w₁)\n- Portfolio expected return: μ_p(w₁)\n\nThe resulting curve in (σ, μ) space is the **mean-variance frontier**.\n\n### Example\n\nWith σ₁ = 0.10, σ₂ = 0.20, ρ = 0.30, μ₁ = 0.08, μ₂ = 0.12:\n\n- At w₁ = 0 (all asset 2): (σ, μ) = (0.20, 0.12)\n- At w₁ = 1 (all asset 1): (σ, μ) = (0.10, 0.08)\n\n### Your Task\n\nImplement `efficient_frontier_2(s1, s2, corr, mu1, mu2, n=20)` that returns a list of `n+1` tuples `(std, ret)`, evenly spaced from w₁ = 0 to w₁ = 1. Round each value to 6 decimal places.",
+   "starterCode": "import math\n\ndef efficient_frontier_2(s1, s2, corr, mu1, mu2, n=20):\n    pass",
+   "solution": "import math\n\ndef efficient_frontier_2(s1, s2, corr, mu1, mu2, n=20):\n    result = []\n    for i in range(n + 1):\n        w1 = i / n\n        w2 = 1 - w1\n        var = w1**2 * s1**2 + w2**2 * s2**2 + 2 * w1 * w2 * corr * s1 * s2\n        std = math.sqrt(var)\n        ret = w1 * mu1 + w2 * mu2\n        result.append((round(std, 6), round(ret, 6)))\n    return result",
+   "tests": [
+    {
+     "name": "first point (w1=0, all asset 2)",
+     "code": "{{FUNC}}\npts = efficient_frontier_2(0.1, 0.2, 0.3, 0.08, 0.12, 20)\nprint(pts[0])",
+     "expected": "(0.2, 0.12)\n"
+    },
+    {
+     "name": "last point (w1=1, all asset 1)",
+     "code": "{{FUNC}}\npts = efficient_frontier_2(0.1, 0.2, 0.3, 0.08, 0.12, 20)\nprint(pts[-1])",
+     "expected": "(0.1, 0.08)\n"
+    },
+    {
+     "name": "midpoint (w1=0.5)",
+     "code": "{{FUNC}}\npts = efficient_frontier_2(0.1, 0.2, 0.3, 0.08, 0.12, 20)\nprint(pts[10])",
+     "expected": "(0.124499, 0.1)\n"
+    },
+    {
+     "name": "number of points returned",
+     "code": "{{FUNC}}\npts = efficient_frontier_2(0.1, 0.2, 0.3, 0.08, 0.12, 20)\nprint(len(pts))",
+     "expected": "21\n"
+    }
+   ]
+  },
+  {
+   "id": "tangency-portfolio",
+   "title": "Sharpe Ratio Maximization (Tangency Portfolio)",
+   "chapterId": "optimization",
+   "content": "## Tangency Portfolio\n\nThe **tangency portfolio** is the risky portfolio that maximizes the **Sharpe ratio**:\n\n$$SR = \\frac{\\mu_p - r_f}{\\sigma_p}$$\n\nIt is the point on the efficient frontier where a line from the risk-free rate is tangent to the frontier.\n\n### Analytical Solution for Two Assets\n\nTo find the tangency weights, we solve the system of equations z = Σ⁻¹(μ − r_f · 1) and normalize:\n\n$$z_i = (\\Sigma^{-1} \\boldsymbol{e})_i, \\quad w_i = \\frac{z_i}{\\sum_j z_j}$$\n\nFor two assets with covariance matrix Σ = [[σ₁², ρσ₁σ₂], [ρσ₁σ₂, σ₂²]]:\n\n$$z_1 = \\frac{\\sigma_2^2 e_1 - \\rho \\sigma_1 \\sigma_2 e_2}{\\det(\\Sigma)}, \\quad z_2 = \\frac{\\sigma_1^2 e_2 - \\rho \\sigma_1 \\sigma_2 e_1}{\\det(\\Sigma)}$$\n\nwhere eᵢ = μᵢ − r_f and det(Σ) = σ₁²σ₂² − (ρσ₁σ₂)².\n\n### Your Task\n\nImplement `tangency_weights_2(mu1, mu2, s1, s2, corr, rf)` that returns a tuple `(w1, w2)` of the tangency portfolio weights, each rounded to 4 decimal places.",
+   "starterCode": "def tangency_weights_2(mu1, mu2, s1, s2, corr, rf):\n    pass",
+   "solution": "def tangency_weights_2(mu1, mu2, s1, s2, corr, rf):\n    e1 = mu1 - rf\n    e2 = mu2 - rf\n    cov12 = corr * s1 * s2\n    det = s1**2 * s2**2 - cov12**2\n    z1 = (s2**2 * e1 - cov12 * e2) / det\n    z2 = (s1**2 * e2 - cov12 * e1) / det\n    total = z1 + z2\n    w1 = z1 / total\n    w2 = z2 / total\n    return round(w1, 4), round(w2, 4)",
+   "tests": [
+    {
+     "name": "tangency weights with positive correlation",
+     "code": "{{FUNC}}\nprint(tangency_weights_2(0.1, 0.15, 0.12, 0.18, 0.3, 0.03))",
+     "expected": "(0.5391, 0.4609)\n"
+    },
+    {
+     "name": "tangency weights with zero correlation",
+     "code": "{{FUNC}}\nprint(tangency_weights_2(0.08, 0.12, 0.10, 0.20, 0.0, 0.02))",
+     "expected": "(0.7059, 0.2941)\n"
+    },
+    {
+     "name": "weights sum to 1",
+     "code": "{{FUNC}}\nw1, w2 = tangency_weights_2(0.1, 0.15, 0.12, 0.18, 0.3, 0.03)\nprint(round(w1 + w2, 4))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "weights sum to 1 (zero correlation case)",
+     "code": "{{FUNC}}\nw1, w2 = tangency_weights_2(0.08, 0.12, 0.10, 0.20, 0.0, 0.02)\nprint(round(w1 + w2, 4))",
+     "expected": "1.0\n"
+    }
+   ]
+  },
+  {
+   "id": "capital-market-line",
+   "title": "Capital Market Line",
+   "chapterId": "optimization",
+   "content": "## Capital Market Line\n\nThe **Capital Market Line (CML)** describes the risk-return trade-off for efficient portfolios formed by combining the **tangency portfolio** T with the **risk-free asset**.\n\nAny point on the CML is a blend of the risk-free asset (σ = 0, return = r_f) and the tangency portfolio (σ = σ_T, return = μ_T).\n\nThe equation of the CML is:\n\n$$\\mu(\\sigma) = r_f + \\frac{\\mu_T - r_f}{\\sigma_T} \\cdot \\sigma$$\n\nThe slope (μ_T − r_f) / σ_T is the **Sharpe ratio of the tangency portfolio** — also called the **price of risk** or **market price of risk**.\n\n### Interpretation\n\n- At σ = 0: you hold only the risk-free asset, earning r_f\n- At σ = σ_T: you hold only the tangency portfolio, earning μ_T\n- At σ > σ_T: you borrow at r_f to leverage into the tangency portfolio\n\n### Your Task\n\nImplement `cml_return(mu_t, s_t, rf, sigma)` that returns the expected return on the CML at a given level of risk σ.",
+   "starterCode": "def cml_return(mu_t, s_t, rf, sigma):\n    pass",
+   "solution": "def cml_return(mu_t, s_t, rf, sigma):\n    return rf + (mu_t - rf) / s_t * sigma",
+   "tests": [
+    {
+     "name": "CML return at sigma=0.1",
+     "code": "{{FUNC}}\nprint(round(cml_return(0.12, 0.15, 0.03, 0.1), 4))",
+     "expected": "0.09\n"
+    },
+    {
+     "name": "CML return at sigma=0 (risk-free rate)",
+     "code": "{{FUNC}}\nprint(round(cml_return(0.12, 0.15, 0.03, 0.0), 4))",
+     "expected": "0.03\n"
+    },
+    {
+     "name": "CML return at sigma=sigma_T (tangency portfolio)",
+     "code": "{{FUNC}}\nprint(round(cml_return(0.12, 0.15, 0.03, 0.15), 4))",
+     "expected": "0.12\n"
+    },
+    {
+     "name": "CML return with different parameters",
+     "code": "{{FUNC}}\nprint(round(cml_return(0.10, 0.20, 0.02, 0.10), 4))",
+     "expected": "0.06\n"
+    }
+   ]
+  },
+  {
+   "id": "capm-expected-return",
+   "title": "CAPM Beta & Expected Return",
+   "chapterId": "optimization",
+   "content": "## CAPM: Capital Asset Pricing Model\n\nThe **Capital Asset Pricing Model (CAPM)** provides a framework for pricing individual assets based on their systematic risk.\n\n### Beta\n\n**Beta** (β) measures an asset's sensitivity to market movements:\n\n$$\\beta_i = \\frac{\\text{Cov}(R_i, R_m)}{\\text{Var}(R_m)}$$\n\n- β = 1: asset moves in lockstep with the market\n- β > 1: asset amplifies market movements (aggressive)\n- β < 1: asset dampens market movements (defensive)\n\n### CAPM Expected Return\n\nThe CAPM predicts an asset's expected return based on its beta:\n\n$$E[R_i] = r_f + \\beta_i (E[R_m] - r_f)$$\n\nwhere (E[R_m] − r_f) is the **market risk premium**.\n\n### Your Task\n\nImplement:\n- `capm_return(rf, beta, mu_m)` — returns the CAPM expected return for an asset\n- `capm_beta(cov_im, var_m)` — returns beta given the covariance of the asset with the market and the market variance",
+   "starterCode": "def capm_return(rf, beta, mu_m):\n    pass\n\ndef capm_beta(cov_im, var_m):\n    pass",
+   "solution": "def capm_return(rf, beta, mu_m):\n    return rf + beta * (mu_m - rf)\n\ndef capm_beta(cov_im, var_m):\n    return cov_im / var_m",
+   "tests": [
+    {
+     "name": "CAPM return for high-beta asset",
+     "code": "{{FUNC}}\nprint(round(capm_return(0.03, 1.2, 0.10), 4))",
+     "expected": "0.114\n"
+    },
+    {
+     "name": "CAPM return for low-beta asset",
+     "code": "{{FUNC}}\nprint(round(capm_return(0.03, 0.8, 0.10), 4))",
+     "expected": "0.086\n"
+    },
+    {
+     "name": "beta from covariance and variance",
+     "code": "{{FUNC}}\nprint(round(capm_beta(0.006, 0.04), 4))",
+     "expected": "0.15\n"
+    },
+    {
+     "name": "low beta from covariance and variance",
+     "code": "{{FUNC}}\nprint(round(capm_beta(0.002, 0.04), 4))",
+     "expected": "0.05\n"
+    }
+   ]
+  },
+  {
+   "id": "security-market-line",
+   "title": "Security Market Line",
+   "chapterId": "capital-market-theory",
+   "content": "## Security Market Line\n\nThe **Security Market Line (SML)** is the graphical representation of CAPM — it plots expected return against beta for all assets in equilibrium.\n\n$$E[R_i] = r_f + \\beta_i \\cdot (E[R_m] - r_f)$$\n\n### Interpreting the SML\n\nEvery fairly priced asset lies exactly on the SML:\n- Assets **above** the SML are underpriced (offer excess return — positive alpha)\n- Assets **below** the SML are overpriced (offer insufficient return — negative alpha)\n\n### Excess Return (Jensen's Alpha)\n\nThe deviation of an asset's actual return from what CAPM predicts is called its **excess return** or **Jensen's alpha** (α):\n\n$$\\alpha = R_i - E[R_i]^{\\text{CAPM}}$$\n\n### Your Task\n\nImplement:\n- `sml_return(rf, beta, market_premium)` — returns the CAPM expected return: r_f + β × market_premium\n- `excess_return(actual, expected_capm)` — returns the deviation from the SML: actual − expected",
+   "starterCode": "def sml_return(rf, beta, market_premium):\n    pass\n\ndef excess_return(actual, expected_capm):\n    pass",
+   "solution": "def sml_return(rf, beta, market_premium):\n    return rf + beta * market_premium\n\ndef excess_return(actual, expected_capm):\n    return actual - expected_capm",
+   "tests": [
+    {
+     "name": "SML return for beta=1.2",
+     "code": "{{FUNC}}\nprint(round(sml_return(0.03, 1.2, 0.08), 4))",
+     "expected": "0.126\n"
+    },
+    {
+     "name": "SML return for defensive beta",
+     "code": "{{FUNC}}\nprint(round(sml_return(0.03, 0.7, 0.08), 4))",
+     "expected": "0.086\n"
+    },
+    {
+     "name": "positive excess return (underpriced)",
+     "code": "{{FUNC}}\nprint(round(excess_return(0.14, 0.126), 4))",
+     "expected": "0.014\n"
+    },
+    {
+     "name": "negative excess return (overpriced)",
+     "code": "{{FUNC}}\nprint(round(excess_return(0.10, 0.126), 4))",
+     "expected": "-0.026\n"
+    }
+   ]
+  },
+  {
+   "id": "jensens-alpha",
+   "title": "Jensen's Alpha",
+   "chapterId": "capital-market-theory",
+   "content": "## Jensen's Alpha\n\n**Jensen's alpha** (α) measures a portfolio's (or asset's) risk-adjusted outperformance relative to what CAPM predicts. It was introduced by Michael Jensen in 1968 to evaluate mutual fund managers.\n\n$$\\alpha_i = R_i - [r_f + \\beta_i (R_m - r_f)]$$\n\nwhere:\n- R_i = actual return of the asset/portfolio\n- r_f = risk-free rate\n- β_i = asset's beta\n- R_m = actual market return\n\n### Interpretation\n\n- **α > 0**: the manager (or asset) generated returns above what CAPM predicts — positive skill or mispricing\n- **α = 0**: performance perfectly in line with systematic risk\n- **α < 0**: underperformance relative to CAPM prediction\n\n### Note\n\nJensen's alpha uses **realized** market and asset returns (not just expected), making it useful for performance attribution after the fact.\n\n### Your Task\n\nImplement `jensens_alpha(actual_return, rf, beta, market_return)` that computes Jensen's alpha.",
+   "starterCode": "def jensens_alpha(actual_return, rf, beta, market_return):\n    pass",
+   "solution": "def jensens_alpha(actual_return, rf, beta, market_return):\n    return actual_return - (rf + beta * (market_return - rf))",
+   "tests": [
+    {
+     "name": "positive alpha (outperformance)",
+     "code": "{{FUNC}}\nprint(round(jensens_alpha(0.14, 0.03, 1.2, 0.10), 4))",
+     "expected": "0.026\n"
+    },
+    {
+     "name": "negative alpha (underperformance)",
+     "code": "{{FUNC}}\nprint(round(jensens_alpha(0.08, 0.03, 0.8, 0.10), 4))",
+     "expected": "-0.006\n"
+    },
+    {
+     "name": "zero alpha (on SML)",
+     "code": "{{FUNC}}\nprint(round(jensens_alpha(0.10, 0.03, 1.0, 0.10), 4))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "small positive alpha",
+     "code": "{{FUNC}}\nprint(round(jensens_alpha(0.12, 0.03, 1.2, 0.10), 4))",
+     "expected": "0.006\n"
+    }
+   ]
+  },
+  {
+   "id": "risk-decomposition",
+   "title": "Risk Decomposition",
+   "chapterId": "capital-market-theory",
+   "content": "## Risk Decomposition: Systematic vs. Idiosyncratic\n\nCAPM decomposes total asset risk into two components:\n\n$$\\sigma_i^2 = \\underbrace{\\beta_i^2 \\sigma_m^2}_{\\text{systematic}} + \\underbrace{\\sigma_{\\varepsilon_i}^2}_{\\text{idiosyncratic}}$$\n\n### Systematic Risk (Market Risk)\n\n$$\\sigma_{\\text{sys}}^2 = \\beta_i^2 \\cdot \\sigma_m^2$$\n\nThis risk is driven by broad market movements and **cannot be diversified away**. It is the only risk that commands a return premium under CAPM.\n\n### Idiosyncratic Risk (Firm-Specific Risk)\n\n$$\\sigma_{\\varepsilon}^2 = \\sigma_i^2 - \\beta_i^2 \\cdot \\sigma_m^2$$\n\nThis risk is specific to the individual asset and **can be eliminated through diversification** across many assets.\n\n### R-Squared\n\nThe fraction of total variance explained by systematic risk is R²:\n\n$$R^2 = \\frac{\\beta_i^2 \\sigma_m^2}{\\sigma_i^2}$$\n\n### Your Task\n\nImplement:\n- `systematic_risk(beta, var_market)` — returns the systematic variance component: β² × σ_m²\n- `idiosyncratic_risk(total_var, beta, var_market)` — returns the idiosyncratic variance component",
+   "starterCode": "def systematic_risk(beta, var_market):\n    pass\n\ndef idiosyncratic_risk(total_var, beta, var_market):\n    pass",
+   "solution": "def systematic_risk(beta, var_market):\n    return beta**2 * var_market\n\ndef idiosyncratic_risk(total_var, beta, var_market):\n    return total_var - beta**2 * var_market",
+   "tests": [
+    {
+     "name": "systematic risk for beta=1.2",
+     "code": "{{FUNC}}\nprint(round(systematic_risk(1.2, 0.04), 4))",
+     "expected": "0.0576\n"
+    },
+    {
+     "name": "idiosyncratic risk for beta=1.2",
+     "code": "{{FUNC}}\nprint(round(idiosyncratic_risk(0.09, 1.2, 0.04), 4))",
+     "expected": "0.0324\n"
+    },
+    {
+     "name": "systematic risk for beta=0.8",
+     "code": "{{FUNC}}\nprint(round(systematic_risk(0.8, 0.04), 4))",
+     "expected": "0.0256\n"
+    },
+    {
+     "name": "idiosyncratic risk for beta=0.8",
+     "code": "{{FUNC}}\nprint(round(idiosyncratic_risk(0.06, 0.8, 0.04), 4))",
+     "expected": "0.0344\n"
+    }
+   ]
+  },
+  {
+   "id": "single-factor",
+   "title": "Single-Factor Model",
+   "chapterId": "capital-market-theory",
+   "content": "## Single-Factor Model (OLS Regression)\n\nThe single-factor model explains an asset's excess return as a linear function of a single factor's excess return:\n\n$$R_i - r_f = \\alpha + \\beta (R_f^{\\text{factor}} - r_f) + \\varepsilon$$\n\nThis is estimated via **Ordinary Least Squares (OLS)** regression.\n\n### OLS Formulas\n\nGiven two series of observations (x, y), the OLS estimates are:\n\n$$\\beta = \\frac{\\sum_t (x_t - \\bar{x})(y_t - \\bar{y})}{\\sum_t (x_t - \\bar{x})^2}$$\n\n$$\\alpha = \\bar{y} - \\beta \\bar{x}$$\n\nwhere we regress excess asset returns (y) on excess factor returns (x).\n\n### Application\n\nThe **factor exposure** (beta) tells us how much the asset co-moves with the factor per unit of factor return. The **alpha** is the return unexplained by the factor.\n\n### Your Task\n\nImplement:\n- `factor_exposure(asset_returns, factor_returns)` — OLS beta of asset returns on factor returns\n- `fama_french_alpha(asset_returns, factor_returns, rf)` — alpha from regression of excess asset returns on excess factor returns",
+   "starterCode": "def factor_exposure(asset_returns, factor_returns):\n    pass\n\ndef fama_french_alpha(asset_returns, factor_returns, rf):\n    pass",
+   "solution": "def factor_exposure(asset_returns, factor_returns):\n    n = len(asset_returns)\n    mean_a = sum(asset_returns) / n\n    mean_f = sum(factor_returns) / n\n    cov = sum(\n        (asset_returns[i] - mean_a) * (factor_returns[i] - mean_f)\n        for i in range(n)\n    )\n    var_f = sum((factor_returns[i] - mean_f)**2 for i in range(n))\n    return cov / var_f\n\ndef fama_french_alpha(asset_returns, factor_returns, rf):\n    excess_a = [r - rf for r in asset_returns]\n    excess_f = [r - rf for r in factor_returns]\n    beta = factor_exposure(excess_a, excess_f)\n    n = len(excess_a)\n    mean_ea = sum(excess_a) / n\n    mean_ef = sum(excess_f) / n\n    return mean_ea - beta * mean_ef",
+   "tests": [
+    {
+     "name": "factor exposure (beta)",
+     "code": "{{FUNC}}\nasset_r = [0.10, 0.05, 0.12, 0.08, 0.11]\nfactor_r = [0.08, 0.04, 0.10, 0.06, 0.09]\nprint(round(factor_exposure(asset_r, factor_r), 4))",
+     "expected": "1.1466\n"
+    },
+    {
+     "name": "Fama-French alpha",
+     "code": "{{FUNC}}\nasset_r = [0.10, 0.05, 0.12, 0.08, 0.11]\nfactor_r = [0.08, 0.04, 0.10, 0.06, 0.09]\nprint(round(fama_french_alpha(asset_r, factor_r, 0.02), 4))",
+     "expected": "0.0101\n"
+    },
+    {
+     "name": "unit factor exposure",
+     "code": "{{FUNC}}\nasset_r2 = [0.06, 0.08, 0.07, 0.09, 0.05]\nfactor_r2 = [0.04, 0.06, 0.05, 0.07, 0.03]\nprint(round(factor_exposure(asset_r2, factor_r2), 4))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "Fama-French alpha second case",
+     "code": "{{FUNC}}\nasset_r2 = [0.06, 0.08, 0.07, 0.09, 0.05]\nfactor_r2 = [0.04, 0.06, 0.05, 0.07, 0.03]\nprint(round(fama_french_alpha(asset_r2, factor_r2, 0.01), 4))",
+     "expected": "0.02\n"
+    }
+   ]
+  },
+  {
+   "id": "correlation-diversification",
+   "title": "Correlation & Diversification",
+   "chapterId": "factor-models",
+   "content": "## Correlation & Diversification\n\nDiversification reduces risk — but by how much depends on the **correlation structure** between assets.\n\n### Diversification Ratio\n\nThe **diversification ratio** compares the weighted average volatility of individual assets to the actual portfolio volatility:\n\n$$DR = \\frac{\\sum_i w_i \\sigma_i}{\\sigma_p}$$\n\n- DR = 1: no diversification benefit (all assets perfectly correlated)\n- DR > 1: diversification reduces risk below the weighted average\n\n### Effective Number of Assets\n\nThe **effective number of assets** (Herfindahl measure) captures portfolio concentration:\n\n$$N_{\\text{eff}} = \\frac{1}{\\sum_i w_i^2}$$\n\n- N_eff = N for equal weights (maximum diversification)\n- N_eff = 1 for a single concentrated position\n\n### Your Task\n\nImplement:\n- `diversification_ratio(weights, sigmas, cov)` — returns the diversification ratio; `cov` is a list-of-lists covariance matrix\n- `effective_n_assets(weights)` — returns the effective number of assets",
+   "starterCode": "import math\n\ndef diversification_ratio(weights, sigmas, cov):\n    pass\n\ndef effective_n_assets(weights):\n    pass",
+   "solution": "import math\n\ndef portfolio_variance_n(weights, cov):\n    n = len(weights)\n    var = 0.0\n    for i in range(n):\n        for j in range(n):\n            var += weights[i] * weights[j] * cov[i][j]\n    return var\n\ndef diversification_ratio(weights, sigmas, cov):\n    weighted_avg_vol = sum(w * s for w, s in zip(weights, sigmas))\n    port_vol = math.sqrt(portfolio_variance_n(weights, cov))\n    return weighted_avg_vol / port_vol\n\ndef effective_n_assets(weights):\n    return 1.0 / sum(w**2 for w in weights)",
+   "tests": [
+    {
+     "name": "diversification ratio with partial correlation",
+     "code": "{{FUNC}}\ns1, s2, corr = 0.1, 0.2, 0.3\ncov = [[s1**2, corr*s1*s2], [corr*s1*s2, s2**2]]\nprint(round(diversification_ratio([0.5, 0.5], [s1, s2], cov), 4))",
+     "expected": "1.2048\n"
+    },
+    {
+     "name": "effective number of assets (equal weights, 2 assets)",
+     "code": "{{FUNC}}\nprint(round(effective_n_assets([0.5, 0.5]), 4))",
+     "expected": "2.0\n"
+    },
+    {
+     "name": "effective number of assets (equal weights, 3 assets)",
+     "code": "{{FUNC}}\nprint(round(effective_n_assets([1/3, 1/3, 1/3]), 4))",
+     "expected": "3.0\n"
+    },
+    {
+     "name": "effective number of assets (concentrated portfolio)",
+     "code": "{{FUNC}}\nprint(round(effective_n_assets([0.9, 0.1]), 4))",
+     "expected": "1.2195\n"
+    }
+   ]
+  },
+  {
+   "id": "black-litterman",
+   "title": "Black-Litterman Views",
+   "chapterId": "factor-models",
+   "content": "## Black-Litterman Model\n\nThe **Black-Litterman model** (1990) combines a market equilibrium prior with investor views to produce a posterior estimate of expected returns.\n\n### The Framework\n\n- **Prior**: Market equilibrium returns π (implied by market cap weights and a risk model)\n- **Views**: An investor expresses a view that a linear combination of assets will return Q, with uncertainty Ω\n- **Posterior**: The BL formula blends the prior and views using Bayes' theorem\n\n### Simplified Formula\n\nFor a single view expressed as a vector P (portfolio weights for the view) and target return Q:\n\n$$\\mu_{BL} = \\pi + \\tau \\Sigma P^T \\left(P \\tau \\Sigma P^T + \\Omega\\right)^{-1} (Q - P \\pi)$$\n\nIn our simplified version, we use the identity matrix for Σ (unit covariance), so:\n\n$$\\mu_{BL,i} = \\pi_i + \\frac{\\tau P_i}{\\tau \\sum_j P_j^2 + \\Omega} (Q - P \\cdot \\pi)$$\n\nwhere τ (tau) is a scalar controlling prior uncertainty (default = 0.05).\n\n### Your Task\n\nImplement `bl_posterior_return(pi, omega, P, Q, tau=0.05)` where:\n- `pi` — list of prior expected returns\n- `omega` — scalar view uncertainty\n- `P` — list of view portfolio weights\n- `Q` — scalar view expected return\n\nReturn a list of posterior expected returns, each rounded to 4 decimal places.",
+   "starterCode": "def bl_posterior_return(pi, omega, P, Q, tau=0.05):\n    pass",
+   "solution": "def bl_posterior_return(pi, omega, P, Q, tau=0.05):\n    n = len(pi)\n    tSPt = tau * sum(p**2 for p in P)\n    scalar = 1.0 / (tSPt + omega)\n    view_diff = Q - sum(P[i] * pi[i] for i in range(n))\n    result = [pi[i] + tau * P[i] * scalar * view_diff for i in range(n)]\n    return [round(r, 4) for r in result]",
+   "tests": [
+    {
+     "name": "long-short view (asset 1 outperforms asset 2)",
+     "code": "{{FUNC}}\nresult = bl_posterior_return([0.08, 0.10], 0.001, [1.0, -1.0], 0.02)\nprint(result)",
+     "expected": "[0.0998, 0.0802]\n"
+    },
+    {
+     "name": "long-only view (blend expected to return 10%)",
+     "code": "{{FUNC}}\nresult = bl_posterior_return([0.06, 0.09], 0.002, [0.5, 0.5], 0.10)\nprint(result)",
+     "expected": "[0.0831, 0.1131]\n"
+    },
+    {
+     "name": "prior unchanged when view matches prior",
+     "code": "{{FUNC}}\nresult = bl_posterior_return([0.08, 0.08], 0.001, [1.0, 0.0], 0.08)\nprint(result)",
+     "expected": "[0.08, 0.08]\n"
+    },
+    {
+     "name": "posterior has same length as prior",
+     "code": "{{FUNC}}\nresult = bl_posterior_return([0.08, 0.10], 0.001, [1.0, -1.0], 0.02)\nprint(len(result))",
+     "expected": "2\n"
+    }
+   ]
+  },
+  {
+   "id": "risk-parity",
+   "title": "Risk Parity Weights",
+   "chapterId": "factor-models",
+   "content": "## Risk Parity\n\n**Risk parity** portfolios allocate capital so that each asset contributes **equally** to total portfolio risk.\n\nFor the simple case (ignoring correlations), each asset's risk contribution is proportional to w_i × σ_i. Setting these equal:\n\n$$w_i \\cdot \\sigma_i = w_j \\cdot \\sigma_j \\quad \\forall i, j$$\n\n### Two-Asset Risk Parity\n\nFor two assets with volatilities σ₁ and σ₂:\n\n$$w_1 = \\frac{\\sigma_2}{\\sigma_1 + \\sigma_2}, \\quad w_2 = \\frac{\\sigma_1}{\\sigma_1 + \\sigma_2}$$\n\nThis allocates **more** weight to the **less volatile** asset.\n\n### N-Asset Risk Parity (Inverse Volatility)\n\nFor N assets, the inverse volatility weights are:\n\n$$w_i = \\frac{1/\\sigma_i}{\\sum_j 1/\\sigma_j}$$\n\n### Risk Parity vs. Minimum Variance\n\nRisk parity and minimum variance are both portfolio construction approaches, but they differ fundamentally:\n\n- **Minimum variance** minimizes total portfolio variance, which can lead to highly concentrated portfolios (all weight in the lowest-vol asset)\n- **Risk parity** ensures each asset contributes equally to risk, leading to more diversified portfolios\n\nRisk parity ignores expected returns entirely and focuses on balanced risk contribution. Bridgewater's \"All Weather\" fund popularized this approach.\n\n### Verifying Equal Risk Contribution\n\nFor inverse-volatility weights, each asset's marginal risk contribution is w_i * σ_i. If risk parity is correct, all these products should be equal:\n\n```\nw_i * sigma_i == w_j * sigma_j  for all i, j\n```\n\n### Your Task\n\nImplement:\n- `risk_parity_2(s1, s2)` — returns a tuple `(w1, w2)` of risk parity weights for two assets, each rounded to 4 decimal places\n- `risk_parity_n(sigmas)` — returns a list of inverse volatility weights for N assets, each rounded to 4 decimal places",
+   "starterCode": "def risk_parity_2(s1, s2):\n    pass\n\ndef risk_parity_n(sigmas):\n    pass",
+   "solution": "def risk_parity_2(s1, s2):\n    w1 = s2 / (s1 + s2)\n    w2 = s1 / (s1 + s2)\n    return round(w1, 4), round(w2, 4)\n\ndef risk_parity_n(sigmas):\n    inv = [1.0 / s for s in sigmas]\n    total = sum(inv)\n    return [round(v / total, 4) for v in inv]",
+   "tests": [
+    {
+     "name": "2-asset risk parity (unequal vol)",
+     "code": "{{FUNC}}\nprint(risk_parity_2(0.1, 0.2))",
+     "expected": "(0.6667, 0.3333)\n"
+    },
+    {
+     "name": "2-asset risk parity (equal vol)",
+     "code": "{{FUNC}}\nprint(risk_parity_2(0.15, 0.15))",
+     "expected": "(0.5, 0.5)\n"
+    },
+    {
+     "name": "N-asset inverse volatility (3 assets)",
+     "code": "{{FUNC}}\nprint(risk_parity_n([0.1, 0.2, 0.4]))",
+     "expected": "[0.5714, 0.2857, 0.1429]\n"
+    },
+    {
+     "name": "N-asset inverse volatility (2 assets)",
+     "code": "{{FUNC}}\nprint(risk_parity_n([0.1, 0.2]))",
+     "expected": "[0.6667, 0.3333]\n"
+    },
+    {
+     "name": "Risk parity: equal risk contributions (w_i * sigma_i approx equal)",
+     "code": "{{FUNC}}\nsigmas = [0.1, 0.2, 0.4]\nweights = risk_parity_n(sigmas)\ncontribs = [w * s for w, s in zip(weights, sigmas)]\nprint(round(max(contribs) - min(contribs) < 0.001))",
+     "expected": "1\n"
+    }
+   ]
+  }
+ ]
+}

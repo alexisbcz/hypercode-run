@@ -1,0 +1,487 @@
+{
+ "id": "astrophysics",
+ "title": "Astrophysics in Python",
+ "description": "Learn astrophysics by implementing the equations that govern stars, compact objects, and galaxies in Python. Compute stellar luminosity, blackbody spectra, magnitudes, Eddington limits, nuclear timescales, Chandrasekhar mass, orbital mechanics, escape velocities, accretion luminosity, gravitational lensing, galactic rotation curves, and the virial theorem from scratch.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><circle cx=\"16\" cy=\"16\" r=\"5\" fill=\"currentColor\" fill-opacity=\"0.25\"></circle><line x1=\"16\" y1=\"3\" x2=\"16\" y2=\"8\"></line><line x1=\"16\" y1=\"24\" x2=\"16\" y2=\"29\"></line><line x1=\"3\" y1=\"16\" x2=\"8\" y2=\"16\"></line><line x1=\"24\" y1=\"16\" x2=\"29\" y2=\"16\"></line><line x1=\"7\" y1=\"7\" x2=\"10.5\" y2=\"10.5\"></line><line x1=\"25\" y1=\"7\" x2=\"21.5\" y2=\"10.5\"></line><line x1=\"7\" y1=\"25\" x2=\"10.5\" y2=\"21.5\"></line><line x1=\"25\" y1=\"25\" x2=\"21.5\" y2=\"21.5\"></line></svg>",
+ "language": "python",
+ "runtimeLabel": "Python runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "stellar-physics",
+   "title": "Stellar Physics"
+  },
+  {
+   "id": "stellar-evolution",
+   "title": "Stellar Evolution"
+  },
+  {
+   "id": "compact-objects",
+   "title": "Compact Objects"
+  },
+  {
+   "id": "galactic",
+   "title": "Galactic Astrophysics"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why Astrophysics?\n\nStars are the engines of the universe. They forge heavy elements in their cores, illuminate galaxies, and end their lives as white dwarfs, neutron stars, or black holes. Understanding stars means understanding physics at its most extreme — temperatures of millions of degrees, pressures beyond anything achievable in a laboratory, and gravity so strong it bends light.\n\nThis course implements the core equations of astrophysics in pure Python. No libraries — just the mathematics of stellar physics expressed as functions. Each lesson introduces one concept, explains the physics, and asks you to write the formula as code.\n\nYou will implement:\n\n- **Stellar luminosity** — Stefan-Boltzmann law relating luminosity to radius and temperature\n- **Wien's displacement law** — peak wavelength of stellar blackbody radiation\n- **Distance modulus** — how apparent magnitude depends on distance\n- **Eddington luminosity** — the maximum luminosity a star can sustain\n- **Nuclear timescale** — how long a star can shine on nuclear fuel\n- **Main sequence scaling** — mass-luminosity and mass-radius relations\n- **Hydrostatic equilibrium** — central pressure and freefall timescale\n- **Chandrasekhar mass** — the maximum mass of a white dwarf\n- **Orbital mechanics** — Kepler's third law applied to binary systems\n- **Escape velocity and Schwarzschild radius** — the edge of a black hole\n- **Accretion luminosity** — energy released by infalling matter\n- **Gravitational lensing** — the Einstein radius for a massive lens\n- **Galactic rotation curves** — dark matter inferred from rotation speeds\n- **Virial theorem** — mass estimation from velocity dispersions\n- **Stellar ages** — main sequence lifetime as a function of mass"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## What's Next\n\nYou have implemented the foundational equations of astrophysics. Here are natural next steps:\n\n- **Cosmology** — How stars and galaxies fit into the expanding universe. The Friedmann equation governs everything on the largest scales.\n- **General Relativity** — The geometric foundation for black holes, gravitational waves, and spacetime curvature.\n- **Nuclear Physics** — The reactions powering stellar cores: proton-proton chain, CNO cycle, and neutron capture.\n- **Fluid Mechanics** — Stars are self-gravitating fluids. The Navier-Stokes equations describe convection and stellar winds.\n\n## Resources\n\n- **An Introduction to Modern Astrophysics** by Carroll & Ostlie — The definitive undergraduate textbook.\n- **Stellar Structure and Evolution** by Kippenhahn & Weigert — The standard graduate reference for stellar physics.\n- **Galactic Dynamics** by Binney & Tremaine — Deep coverage of galactic rotation, dark matter, and stellar dynamics.\n- **Black Holes, White Dwarfs and Neutron Stars** by Shapiro & Teukolsky — Essential for compact object physics."
+ },
+ "lessons": [
+  {
+   "id": "stellar-luminosity",
+   "title": "Stellar Luminosity",
+   "chapterId": "stellar-physics",
+   "content": "## Stellar Luminosity\n\nA star radiates as a near-perfect blackbody. Its total luminosity is governed by the **Stefan-Boltzmann law**:\n\n$$L = 4\\pi R^2 \\sigma T_{\\text{eff}}^4$$\n\nwhere:\n- $R$ is the stellar radius in metres\n- $T_{\\text{eff}}$ is the effective surface temperature in Kelvin\n- $\\sigma = 5.6704 \\times 10^{-8}$ W m⁻² K⁻⁴ is the Stefan-Boltzmann constant\n\n### Solar Units\n\nAstronomers often express luminosity relative to the Sun:\n\n$$\\frac{L}{L_\\odot} = \\left(\\frac{R}{R_\\odot}\\right)^2 \\left(\\frac{T}{T_\\odot}\\right)^4$$\n\nThe Sun's parameters: $R_\\odot = 6.957 \\times 10^8$ m, $T_\\odot = 5778$ K, $L_\\odot = 3.828 \\times 10^{26}$ W.\n\nA star with twice the radius and the same temperature has **four times** the luminosity. A star twice as hot (same radius) has **sixteen times** the luminosity.\n\n### Inverse: Effective Temperature\n\nGiven the luminosity and radius, you can recover the effective temperature:\n\n$$T_{\\text{eff}} = \\left(\\frac{L}{4\\pi R^2 \\sigma}\\right)^{1/4}$$\n\nThis is used to determine stellar surface temperatures from measured luminosities and radii.\n\n| Star | $R/R_\\odot$ | $T$ (K) | $L/L_\\odot$ |\n|------|-------------|---------|--------------|\n| Sun  | 1.0         | 5778    | 1.0          |\n| Sirius A | 1.71   | 9940    | 25.4         |\n| Betelgeuse | 700  | 3500    | ~100,000     |\n\n### Your Task\n\nImplement three functions. All constants must be defined **inside** each function.\n\n- `stefan_boltzmann_luminosity(R_m, T_K)` — returns $L$ in watts\n- `luminosity_solar(R_m, T_K)` — returns $L / L_\\odot$ (dimensionless)\n- `effective_temperature(L_W, R_m)` — returns $T_{\\text{eff}}$ in Kelvin\n\nUse $\\sigma = 5.6704 \\times 10^{-8}$ W m⁻² K⁻⁴ and $L_\\odot = 3.828 \\times 10^{26}$ W.",
+   "starterCode": "import math\n\ndef stefan_boltzmann_luminosity(R_m, T_K):\n    sigma = 5.6704e-8  # W/m^2/K^4\n    # TODO: return 4 * pi * R_m^2 * sigma * T_K^4\n    pass\n\ndef luminosity_solar(R_m, T_K):\n    L_sun = 3.828e26  # W\n    # TODO: return L / L_sun using sigma = 5.6704e-8\n    pass\n\ndef effective_temperature(L_W, R_m):\n    sigma = 5.6704e-8  # W/m^2/K^4\n    # TODO: return (L / (4 * pi * R^2 * sigma))^0.25\n    pass\n\nprint(round(stefan_boltzmann_luminosity(6.957e8, 5778) / 1e26, 4))\nprint(round(luminosity_solar(6.957e8, 5778), 4))\nprint(round(luminosity_solar(6.957e8 * 10, 5778), 2))\nprint(round(effective_temperature(3.828e26, 6.957e8), 0))\n",
+   "solution": "import math\n\ndef stefan_boltzmann_luminosity(R_m, T_K):\n    sigma = 5.6704e-8  # W/m^2/K^4\n    return 4 * math.pi * R_m**2 * sigma * T_K**4\n\ndef luminosity_solar(R_m, T_K):\n    sigma = 5.6704e-8  # W/m^2/K^4\n    L_sun = 3.828e26   # W\n    return 4 * math.pi * R_m**2 * sigma * T_K**4 / L_sun\n\ndef effective_temperature(L_W, R_m):\n    sigma = 5.6704e-8  # W/m^2/K^4\n    return (L_W / (4 * math.pi * R_m**2 * sigma))**0.25\n\nprint(round(stefan_boltzmann_luminosity(6.957e8, 5778) / 1e26, 4))\nprint(round(luminosity_solar(6.957e8, 5778), 4))\nprint(round(luminosity_solar(6.957e8 * 10, 5778), 2))\nprint(round(effective_temperature(3.828e26, 6.957e8), 0))\n",
+   "tests": [
+    {
+     "name": "stefan_boltzmann_luminosity(R_sun, T_sun) ≈ 3.8439×10²⁶ W",
+     "code": "{{FUNC}}\nprint(round(stefan_boltzmann_luminosity(6.957e8, 5778) / 1e26, 4))",
+     "expected": "3.8439\n"
+    },
+    {
+     "name": "luminosity_solar(R_sun, T_sun) ≈ 1.0042 L_sun",
+     "code": "{{FUNC}}\nprint(round(luminosity_solar(6.957e8, 5778), 4))",
+     "expected": "1.0042\n"
+    },
+    {
+     "name": "luminosity_solar(10 R_sun, T_sun) ≈ 100.42 L_sun (area scales as R²)",
+     "code": "{{FUNC}}\nprint(round(luminosity_solar(6.957e8 * 10, 5778), 2))",
+     "expected": "100.42\n"
+    },
+    {
+     "name": "effective_temperature(L_sun, R_sun) ≈ 5772 K",
+     "code": "{{FUNC}}\nprint(round(effective_temperature(3.828e26, 6.957e8), 0))",
+     "expected": "5772.0\n"
+    }
+   ]
+  },
+  {
+   "id": "blackbody-peak",
+   "title": "Blackbody Peak & Wien's Law",
+   "chapterId": "stellar-physics",
+   "content": "## Blackbody Peak & Wien's Law\n\nStars emit radiation with a spectrum that closely follows a **blackbody**. The wavelength at which the spectrum peaks is inversely proportional to the surface temperature — this is **Wien's displacement law**:\n\n$$\\lambda_{\\max} = \\frac{b}{T}$$\n\nwhere $b = 2.898 \\times 10^{-3}$ m·K is Wien's displacement constant.\n\n### Stellar Colors\n\n| Star type | $T$ (K) | $\\lambda_{\\max}$ | Color |\n|-----------|---------|-----------------|-------|\n| O-type    | 30,000  | ~97 nm (UV)     | Blue  |\n| Sun (G2)  | 5,778   | ~502 nm         | Yellow-white |\n| Red dwarf | 3,000   | ~966 nm (near-IR) | Red |\n\nThe Sun peaks in green light — but it also emits strongly across the entire visible spectrum, which is why sunlight appears white.\n\n### Luminosity Ratio\n\nFor two stars of the same radius at temperatures $T_1$ and $T_2$, the Stefan-Boltzmann law gives:\n\n$$\\frac{L_1}{L_2} = \\left(\\frac{T_1}{T_2}\\right)^4$$\n\nA star at 30,000 K is over 700 times more luminous than a star of equal size at 5,778 K.\n\n### Inverse: Temperature from Peak\n\nGiven an observed peak wavelength, you can recover the temperature:\n\n$$T = \\frac{b}{\\lambda_{\\max}}$$\n\nThis technique — **spectrophotometry** — is used to determine stellar temperatures from observed spectra.\n\n### Your Task\n\nImplement three functions. All constants must be defined **inside** each function.\n\n- `peak_wavelength_nm(T_K)` — returns $\\lambda_{\\max}$ in nanometres\n- `stellar_color_ratio(T1_K, T2_K)` — returns $L_1/L_2 = (T_1/T_2)^4$ for equal-radius stars\n- `temperature_from_peak(lambda_nm)` — returns $T$ in Kelvin from peak wavelength in nm\n\nUse $b = 2.898 \\times 10^{-3}$ m·K.",
+   "starterCode": "import math\n\ndef peak_wavelength_nm(T_K):\n    b = 2.898e-3  # m·K\n    # TODO: return b / T_K in nanometres (multiply by 1e9)\n    pass\n\ndef stellar_color_ratio(T1_K, T2_K):\n    # TODO: return (T1_K / T2_K)^4\n    pass\n\ndef temperature_from_peak(lambda_nm):\n    b = 2.898e-3  # m·K\n    # TODO: convert lambda_nm to metres, then return b / lambda_m\n    pass\n\nprint(round(peak_wavelength_nm(5778), 1))\nprint(round(peak_wavelength_nm(3000), 1))\nprint(round(stellar_color_ratio(30000, 5778), 4))\nprint(round(temperature_from_peak(501.6), 0))\n",
+   "solution": "import math\n\ndef peak_wavelength_nm(T_K):\n    b = 2.898e-3  # m·K\n    return b / T_K * 1e9\n\ndef stellar_color_ratio(T1_K, T2_K):\n    return (T1_K / T2_K)**4\n\ndef temperature_from_peak(lambda_nm):\n    b = 2.898e-3  # m·K\n    return b / (lambda_nm * 1e-9)\n\nprint(round(peak_wavelength_nm(5778), 1))\nprint(round(peak_wavelength_nm(3000), 1))\nprint(round(stellar_color_ratio(30000, 5778), 4))\nprint(round(temperature_from_peak(501.6), 0))\n",
+   "tests": [
+    {
+     "name": "peak_wavelength_nm(5778) ≈ 501.6 nm (Sun peaks in green)",
+     "code": "{{FUNC}}\nprint(round(peak_wavelength_nm(5778), 1))",
+     "expected": "501.6\n"
+    },
+    {
+     "name": "peak_wavelength_nm(3000) ≈ 966.0 nm (cool red dwarf, near-IR)",
+     "code": "{{FUNC}}\nprint(round(peak_wavelength_nm(3000), 1))",
+     "expected": "966.0\n"
+    },
+    {
+     "name": "stellar_color_ratio(30000, 5778) ≈ 726.733 (O-star vs Sun, same radius)",
+     "code": "{{FUNC}}\nprint(round(stellar_color_ratio(30000, 5778), 4))",
+     "expected": "726.733\n"
+    },
+    {
+     "name": "temperature_from_peak(501.6) ≈ 5778 K (Wien roundtrip for the Sun)",
+     "code": "{{FUNC}}\nprint(round(temperature_from_peak(501.6), 0))",
+     "expected": "5778.0\n"
+    }
+   ]
+  },
+  {
+   "id": "stellar-magnitude",
+   "title": "Stellar Magnitude & Distance",
+   "chapterId": "stellar-physics",
+   "content": "## Stellar Magnitude & Distance\n\nAstronomers measure stellar brightness on a **logarithmic magnitude scale** dating back to ancient Greece. The key rule: a difference of **5 magnitudes = a factor of 100 in flux**.\n\n### Flux Ratio\n\nFor two stars with apparent magnitudes $m_1$ and $m_2$:\n\n$$\\frac{F_1}{F_2} = 10^{(m_2 - m_1)/2.5}$$\n\nNote: *smaller* magnitude = *brighter* star (Sirius: $m = -1.46$, faintest naked-eye stars: $m \\approx 6$).\n\n### Distance Modulus\n\nThe **absolute magnitude** $M$ is the apparent magnitude a star would have at exactly 10 parsecs. The **distance modulus** $\\mu$ connects apparent and absolute magnitude to distance $d$ in parsecs:\n\n$$\\mu = m - M = 5 \\log_{10}\\left(\\frac{d}{10\\text{ pc}}\\right)$$\n\nAt $d = 10$ pc: $\\mu = 0$. At $d = 100$ pc: $\\mu = 5$. At $d = 1000$ pc: $\\mu = 10$.\n\n### Parallax\n\nNearby stars show an annual **parallax** — a tiny apparent shift as Earth orbits the Sun. The distance in parsecs is simply:\n\n$$d_{\\text{pc}} = \\frac{1}{p_{\\text{arcsec}}}$$\n\nThe Hipparcos and Gaia missions measured parallaxes for over a billion stars.\n\n| Star | $m$ | $M$ | $d$ (pc) |\n|------|-----|-----|----------|\n| Sun  | −26.74 | +4.83 | 0.0000049 |\n| Sirius | −1.46 | +1.43 | 2.64 |\n| Polaris | +1.98 | −3.64 | 133 |\n\n### Your Task\n\nImplement three functions. All constants must be defined **inside** each function.\n\n- `flux_ratio(m1, m2)` — returns $F_1/F_2 = 10^{(m_2-m_1)/2.5}$\n- `distance_modulus(d_pc)` — returns $\\mu = 5 \\log_{10}(d/10)$\n- `distance_from_modulus(mu)` — returns $d = 10 \\times 10^{\\mu/5}$ in parsecs",
+   "starterCode": "import math\n\ndef flux_ratio(m1, m2):\n    # TODO: return 10^((m2 - m1) / 2.5)\n    pass\n\ndef distance_modulus(d_pc):\n    # TODO: return 5 * log10(d_pc / 10)\n    pass\n\ndef distance_from_modulus(mu):\n    # TODO: return 10 * 10^(mu / 5)\n    pass\n\nprint(round(flux_ratio(0, 5), 4))\nprint(round(distance_modulus(10), 4))\nprint(round(distance_modulus(100), 4))\nprint(round(distance_from_modulus(5.0), 4))\n",
+   "solution": "import math\n\ndef flux_ratio(m1, m2):\n    return 10**((m2 - m1) / 2.5)\n\ndef distance_modulus(d_pc):\n    return 5 * math.log10(d_pc / 10)\n\ndef distance_from_modulus(mu):\n    return 10 * 10**(mu / 5)\n\nprint(round(flux_ratio(0, 5), 4))\nprint(round(distance_modulus(10), 4))\nprint(round(distance_modulus(100), 4))\nprint(round(distance_from_modulus(5.0), 4))\n",
+   "tests": [
+    {
+     "name": "flux_ratio(0, 5) = 100.0 (5 mag difference = factor of 100 in flux)",
+     "code": "{{FUNC}}\nprint(round(flux_ratio(0, 5), 4))",
+     "expected": "100.0\n"
+    },
+    {
+     "name": "distance_modulus(10) = 0.0 (absolute magnitude defined at 10 pc)",
+     "code": "{{FUNC}}\nprint(round(distance_modulus(10), 4))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "distance_modulus(100) = 5.0 (100 pc is 5 mag distance modulus)",
+     "code": "{{FUNC}}\nprint(round(distance_modulus(100), 4))",
+     "expected": "5.0\n"
+    },
+    {
+     "name": "distance_from_modulus(5.0) = 100.0 pc (inverse of distance modulus)",
+     "code": "{{FUNC}}\nprint(round(distance_from_modulus(5.0), 4))",
+     "expected": "100.0\n"
+    }
+   ]
+  },
+  {
+   "id": "eddington-luminosity",
+   "title": "Eddington Luminosity",
+   "chapterId": "stellar-physics",
+   "content": "## Eddington Luminosity\n\nEvery luminous object powered by accretion has a natural upper limit — the **Eddington luminosity**. Above this limit, the outward radiation pressure on the surrounding ionised hydrogen plasma exceeds the inward pull of gravity, and the accreting material is blown away.\n\n### Derivation\n\nFor a fully ionised hydrogen plasma, radiation exerts pressure via **Thomson scattering** off free electrons. Balancing radiation pressure against gravity for a proton-electron pair at radius $r$:\n\n$$\\frac{L \\kappa_{\\text{es}}}{4\\pi r^2 c} = \\frac{G M}{r^2}$$\n\nSolving for $L$:\n\n$$L_{\\text{Edd}} = \\frac{4\\pi G M c}{\\kappa_{\\text{es}}}$$\n\nwhere:\n- $G = 6.674 \\times 10^{-11}$ m³ kg⁻¹ s⁻²\n- $c = 2.998 \\times 10^8$ m/s\n- $\\kappa_{\\text{es}} = 0.020$ m² kg⁻¹ (electron scattering opacity for solar composition)\n\n### Physical Significance\n\n| Object | Mass | $L_{\\text{Edd}}$ |\n|--------|------|-----------------|\n| Sun    | 1 $M_\\odot$ | ~65,000 $L_\\odot$ |\n| 10 $M_\\odot$ star | 10 $M_\\odot$ | ~650,000 $L_\\odot$ |\n| Supermassive BH | $10^8 M_\\odot$ | ~$6.5 \\times 10^{12}$ $L_\\odot$ |\n\nThe Eddington luminosity sets the maximum brightness of X-ray binaries, determines mass accretion rates onto black holes, and limits the growth of supermassive black holes in the early universe.\n\n### Your Task\n\nImplement three functions. All constants must be defined **inside** each function.\n\n- `eddington_luminosity_W(M_kg)` — returns $L_{\\text{Edd}}$ in watts\n- `eddington_luminosity_solar(M_solar)` — returns $L_{\\text{Edd}} / L_\\odot$\n- `mass_from_eddington(L_W)` — returns $M$ in kg given luminosity in watts\n\nUse $G = 6.674 \\times 10^{-11}$, $c = 2.998 \\times 10^8$ m/s, $\\kappa_{\\text{es}} = 0.020$ m² kg⁻¹, $L_\\odot = 3.828 \\times 10^{26}$ W, $M_\\odot = 1.989 \\times 10^{30}$ kg.",
+   "starterCode": "import math\n\ndef eddington_luminosity_W(M_kg):\n    G = 6.674e-11\n    c = 2.998e8\n    kappa = 0.020\n    # TODO: return 4 * pi * G * M_kg * c / kappa\n    pass\n\ndef eddington_luminosity_solar(M_solar):\n    G = 6.674e-11\n    c = 2.998e8\n    kappa = 0.020\n    L_sun = 3.828e26\n    M_sun = 1.989e30\n    # TODO: convert M_solar to kg, compute L_Edd in W, divide by L_sun\n    pass\n\ndef mass_from_eddington(L_W):\n    G = 6.674e-11\n    c = 2.998e8\n    kappa = 0.020\n    # TODO: return L_W * kappa / (4 * pi * G * c)\n    pass\n\nprint(round(eddington_luminosity_solar(1.0), 0))\nprint(round(eddington_luminosity_solar(10.0), 0))\nprint(round(mass_from_eddington(eddington_luminosity_W(1.989e30)) / 1.989e30, 2))\nprint(round(eddington_luminosity_solar(1e8) / 1e12, 4))\n",
+   "solution": "import math\n\ndef eddington_luminosity_W(M_kg):\n    G = 6.674e-11\n    c = 2.998e8\n    kappa = 0.020\n    return 4 * math.pi * G * M_kg * c / kappa\n\ndef eddington_luminosity_solar(M_solar):\n    G = 6.674e-11\n    c = 2.998e8\n    kappa = 0.020\n    L_sun = 3.828e26\n    M_sun = 1.989e30\n    M_kg = M_solar * M_sun\n    return 4 * math.pi * G * M_kg * c / kappa / L_sun\n\ndef mass_from_eddington(L_W):\n    G = 6.674e-11\n    c = 2.998e8\n    kappa = 0.020\n    return L_W * kappa / (4 * math.pi * G * c)\n\nprint(round(eddington_luminosity_solar(1.0), 0))\nprint(round(eddington_luminosity_solar(10.0), 0))\nprint(round(mass_from_eddington(eddington_luminosity_W(1.989e30)) / 1.989e30, 2))\nprint(round(eddington_luminosity_solar(1e8) / 1e12, 4))\n",
+   "tests": [
+    {
+     "name": "eddington_luminosity_solar(1.0) ≈ 65322 L_sun (one solar mass)",
+     "code": "{{FUNC}}\nprint(round(eddington_luminosity_solar(1.0), 0))",
+     "expected": "65322.0\n"
+    },
+    {
+     "name": "eddington_luminosity_solar(10.0) ≈ 653222 L_sun (ten solar masses)",
+     "code": "{{FUNC}}\nprint(round(eddington_luminosity_solar(10.0), 0))",
+     "expected": "653222.0\n"
+    },
+    {
+     "name": "mass_from_eddington roundtrip: recover 1 M_sun from its Eddington luminosity",
+     "code": "{{FUNC}}\nprint(round(mass_from_eddington(eddington_luminosity_W(1.989e30)) / 1.989e30, 2))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "eddington_luminosity_solar(1e8) ≈ 6.5322×10¹² L_sun (supermassive black hole)",
+     "code": "{{FUNC}}\nprint(round(eddington_luminosity_solar(1e8) / 1e12, 4))",
+     "expected": "6.5322\n"
+    }
+   ]
+  },
+  {
+   "id": "nuclear-timescale",
+   "title": "Nuclear Timescale & Stellar Lifetimes",
+   "chapterId": "stellar-evolution",
+   "content": "## Nuclear Timescale & Stellar Lifetimes\n\nStars shine by **nuclear fusion** — converting hydrogen to helium in their cores. The energy released per unit mass is determined by Einstein's $E = mc^2$: hydrogen fusion converts 0.7% of the rest-mass energy into radiation.\n\n### Nuclear Timescale\n\nThe total nuclear burning lifetime is:\n\n$$t_{\\text{nuc}} = \\frac{\\varepsilon M c^2}{L}$$\n\nwhere:\n- $\\varepsilon = 0.007$ is the hydrogen fusion efficiency (0.7% of rest mass)\n- $M$ is the stellar mass in kg\n- $c = 2.998 \\times 10^8$ m/s\n- $L$ is the luminosity in watts\n\nFor the Sun: $t_{\\text{nuc}} \\approx 104$ Gyr for complete H→He conversion, or ~10 Gyr for core hydrogen (roughly 10% of the total mass fuses before the star leaves the main sequence).\n\n### Mass-Luminosity Relation\n\nOn the main sequence, luminosity scales steeply with mass:\n\n$$L \\propto M^4$$\n\nCombining this with the nuclear timescale:\n\n$$t_{\\text{nuc}} \\propto \\frac{M}{L} \\propto \\frac{M}{M^4} = M^{-3}$$\n\n**Massive stars burn out dramatically faster.** A 10 $M_\\odot$ star lives about 1000 times shorter than the Sun. A 0.1 $M_\\odot$ red dwarf could shine for trillions of years.\n\n| Mass ($M_\\odot$) | Lifetime (Gyr) |\n|-----------------|----------------|\n| 10              | ~0.1           |\n| 1 (Sun)         | ~104           |\n| 0.1             | ~100,000       |\n\n### Your Task\n\nImplement three functions. All constants must be defined **inside** each function.\n\n- `nuclear_timescale_s(M_kg, L_W)` — returns $t_{\\text{nuc}}$ in seconds\n- `nuclear_timescale_Gyr(M_solar, L_solar)` — returns $t_{\\text{nuc}}$ in gigayears\n- `main_sequence_lifetime_Gyr(M_solar)` — uses $L \\propto M^4$ to return lifetime in Gyr\n\nUse $c = 2.998 \\times 10^8$ m/s, $M_\\odot = 1.989 \\times 10^{30}$ kg, $L_\\odot = 3.828 \\times 10^{26}$ W, 1 Gyr $= 3.1558 \\times 10^{16}$ s.",
+   "starterCode": "import math\n\ndef nuclear_timescale_s(M_kg, L_W):\n    c = 2.998e8  # m/s\n    # TODO: return 0.007 * M_kg * c^2 / L_W\n    pass\n\ndef nuclear_timescale_Gyr(M_solar, L_solar):\n    c = 2.998e8       # m/s\n    M_sun = 1.989e30  # kg\n    L_sun = 3.828e26  # W\n    Gyr = 3.1558e16   # s per Gyr\n    # TODO: convert to SI, compute timescale, convert to Gyr\n    pass\n\ndef main_sequence_lifetime_Gyr(M_solar):\n    c = 2.998e8       # m/s\n    M_sun = 1.989e30  # kg\n    L_sun = 3.828e26  # W\n    Gyr = 3.1558e16   # s per Gyr\n    # TODO: L_solar = M_solar^4, then compute nuclear_timescale_Gyr inline\n    pass\n\nprint(round(nuclear_timescale_Gyr(1.0, 1.0), 2))\nprint(round(main_sequence_lifetime_Gyr(1.0), 2))\nprint(round(main_sequence_lifetime_Gyr(10.0), 4))\nprint(round(main_sequence_lifetime_Gyr(0.1), 0))\n",
+   "solution": "import math\n\ndef nuclear_timescale_s(M_kg, L_W):\n    c = 2.998e8  # m/s\n    return 0.007 * M_kg * c**2 / L_W\n\ndef nuclear_timescale_Gyr(M_solar, L_solar):\n    c = 2.998e8       # m/s\n    M_sun = 1.989e30  # kg\n    L_sun = 3.828e26  # W\n    Gyr = 3.1558e16   # s per Gyr\n    return 0.007 * (M_solar * M_sun) * c**2 / (L_solar * L_sun) / Gyr\n\ndef main_sequence_lifetime_Gyr(M_solar):\n    c = 2.998e8       # m/s\n    M_sun = 1.989e30  # kg\n    L_sun = 3.828e26  # W\n    Gyr = 3.1558e16   # s per Gyr\n    L_solar = M_solar**4\n    return 0.007 * (M_solar * M_sun) * c**2 / (L_solar * L_sun) / Gyr\n\nprint(round(nuclear_timescale_Gyr(1.0, 1.0), 2))\nprint(round(main_sequence_lifetime_Gyr(1.0), 2))\nprint(round(main_sequence_lifetime_Gyr(10.0), 4))\nprint(round(main_sequence_lifetime_Gyr(0.1), 0))\n",
+   "tests": [
+    {
+     "name": "nuclear_timescale_Gyr(1.0, 1.0) ≈ 103.59 Gyr (Sun burning all H)",
+     "code": "{{FUNC}}\nprint(round(nuclear_timescale_Gyr(1.0, 1.0), 2))",
+     "expected": "103.59\n"
+    },
+    {
+     "name": "main_sequence_lifetime_Gyr(1.0) ≈ 103.59 Gyr (L = M^4 = 1 for 1 M_sun)",
+     "code": "{{FUNC}}\nprint(round(main_sequence_lifetime_Gyr(1.0), 2))",
+     "expected": "103.59\n"
+    },
+    {
+     "name": "main_sequence_lifetime_Gyr(10.0) ≈ 0.1036 Gyr (10 M_sun burns 1000x faster)",
+     "code": "{{FUNC}}\nprint(round(main_sequence_lifetime_Gyr(10.0), 4))",
+     "expected": "0.1036\n"
+    },
+    {
+     "name": "main_sequence_lifetime_Gyr(0.1) ≈ 103589 Gyr (red dwarf burns 1000x slower)",
+     "code": "{{FUNC}}\nprint(round(main_sequence_lifetime_Gyr(0.1), 0))",
+     "expected": "103589.0\n"
+    }
+   ]
+  },
+  {
+   "id": "main-sequence",
+   "title": "Main Sequence Scaling Laws",
+   "chapterId": "stellar-evolution",
+   "content": "## Main Sequence Scaling Laws\n\nOn the main sequence, stars fuse hydrogen in their cores. Their bulk properties — luminosity, radius, and temperature — scale predictably with mass via empirical power laws.\n\n### Luminosity\n\nFor solar-type main-sequence stars, luminosity scales steeply with mass:\n\n$$\\frac{L}{L_\\odot} = \\left(\\frac{M}{M_\\odot}\\right)^4$$\n\nThis strong dependence explains why massive stars are so short-lived: they burn fuel far faster.\n\n### Radius\n\nStellar radius scales more gently with mass:\n\n$$\\frac{R}{R_\\odot} = \\left(\\frac{M}{M_\\odot}\\right)^{0.8}$$\n\n### Effective Temperature\n\nThe effective temperature follows from the Stefan–Boltzmann law ($L = 4\\pi R^2 \\sigma T_{\\rm eff}^4$). Combining the luminosity and radius scaling laws:\n\n$$T_{\\rm eff} \\propto \\frac{L^{0.25}}{R^{0.5}} \\propto M^{4 \\times 0.25 - 0.8 \\times 0.5} = M^{0.6}$$\n\nIn absolute terms:\n\n$$T_{\\rm eff} = T_\\odot \\cdot \\left(\\frac{M}{M_\\odot}\\right)^{0.6}$$\n\nwhere $T_\\odot = 5778$ K is the solar effective temperature.\n\n| $M/M_\\odot$ | $L/L_\\odot$ | $R/R_\\odot$ | $T_{\\rm eff}$ (K) |\n|---|---|---|---|\n| 0.5 | 0.0625 | 0.574 | 4118 |\n| 1.0 | 1.0 | 1.0 | 5778 |\n| 2.0 | 16.0 | 1.741 | 8758 |\n| 10.0 | 10000 | 6.310 | 18263 |\n\nThese approximations are valid for main-sequence stars in the range $0.5$–$50\\ M_\\odot$.\n\n### Your Task\n\nImplement three functions. All constants must be defined **inside** each function.\n\n- `main_sequence_luminosity(M_solar)` — returns $L/L_\\odot = (M/M_\\odot)^4$\n- `main_sequence_radius(M_solar)` — returns $R/R_\\odot = (M/M_\\odot)^{0.8}$\n- `main_sequence_temperature(M_solar)` — returns $T_{\\rm eff}$ in K, using $T_\\odot = 5778$ K",
+   "starterCode": "import math\n\ndef main_sequence_luminosity(M_solar):\n    # TODO: return (M_solar)^4\n    pass\n\ndef main_sequence_radius(M_solar):\n    # TODO: return (M_solar)^0.8\n    pass\n\ndef main_sequence_temperature(M_solar):\n    T_sun = 5778  # K\n    # TODO: return T_sun * M_solar^0.6\n    pass\n\nprint(main_sequence_luminosity(1.0))\nprint(round(main_sequence_luminosity(10.0), 0))\nprint(round(main_sequence_radius(2.0), 4))\nprint(round(main_sequence_temperature(2.0), 2))\n",
+   "solution": "import math\n\ndef main_sequence_luminosity(M_solar):\n    return M_solar**4\n\ndef main_sequence_radius(M_solar):\n    return M_solar**0.8\n\ndef main_sequence_temperature(M_solar):\n    T_sun = 5778  # K\n    return T_sun * M_solar**0.6\n\nprint(main_sequence_luminosity(1.0))\nprint(round(main_sequence_luminosity(10.0), 0))\nprint(round(main_sequence_radius(2.0), 4))\nprint(round(main_sequence_temperature(2.0), 2))\n",
+   "tests": [
+    {
+     "name": "main_sequence_luminosity(1.0) = 1.0 (Sun on main sequence)",
+     "code": "{{FUNC}}\nprint(main_sequence_luminosity(1.0))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "main_sequence_luminosity(10.0) = 10000.0 (10 solar-mass star)",
+     "code": "{{FUNC}}\nprint(round(main_sequence_luminosity(10.0), 0))",
+     "expected": "10000.0\n"
+    },
+    {
+     "name": "main_sequence_radius(2.0) ≈ 1.7411 R_sun",
+     "code": "{{FUNC}}\nprint(round(main_sequence_radius(2.0), 4))",
+     "expected": "1.7411\n"
+    },
+    {
+     "name": "main_sequence_temperature(2.0) ≈ 8757.81 K",
+     "code": "{{FUNC}}\nprint(round(main_sequence_temperature(2.0), 2))",
+     "expected": "8757.81\n"
+    }
+   ]
+  },
+  {
+   "id": "hydrostatic-equilibrium",
+   "title": "Hydrostatic Equilibrium",
+   "chapterId": "stellar-evolution",
+   "content": "## Hydrostatic Equilibrium\n\nA star is not collapsing — it is in a delicate balance between gravity pulling inward and pressure pushing outward. This balance is called **hydrostatic equilibrium**.\n\n### The Equation\n\nAt every point inside a star, the pressure gradient must exactly counteract gravity:\n\n$$\\frac{dP}{dr} = -\\rho g = -\\frac{G M(r) \\rho}{r^2}$$\n\nwhere $M(r)$ is the mass enclosed within radius $r$.\n\n### Central Pressure Estimate\n\nUsing the virial theorem approximation, the central pressure of a star scales as:\n\n$$P_c \\approx \\frac{G M^2}{4\\pi R^4}$$\n\nFor the Sun, this gives $P_c \\approx 9 \\times 10^{13}$ Pa — about a billion atmospheres.\n\n### Free-Fall (Dynamical) Timescale\n\nIf pressure support were suddenly removed, a star would collapse under its own gravity on the **free-fall timescale**:\n\n$$t_{\\rm ff} = \\sqrt{\\frac{3\\pi}{32 G \\rho}}$$\n\nwhere $\\rho$ is the mean density. For the Sun, $t_{\\rm ff} \\approx 1769$ s — about 30 minutes.\n\n### Mean Density\n\n$$\\bar{\\rho} = \\frac{M}{\\frac{4}{3}\\pi R^3}$$\n\nThe Sun's mean density is about 1410 kg/m³ — slightly denser than water.\n\n### Your Task\n\nImplement three functions. Use $G = 6.674 \\times 10^{-11}$ m³ kg⁻¹ s⁻², defined **inside** each function.\n\n- `central_pressure_Pa(M_kg, R_m)` — virial estimate of central pressure in Pa\n- `freefall_timescale_s(rho_kg_m3)` — free-fall collapse timescale in seconds\n- `mean_density_kg_m3(M_kg, R_m)` — mean density of a spherical body in kg/m³",
+   "starterCode": "import math\n\ndef central_pressure_Pa(M_kg, R_m):\n    G = 6.674e-11\n    # TODO: return G * M_kg**2 / (4 * pi * R_m**4)\n    pass\n\ndef freefall_timescale_s(rho_kg_m3):\n    G = 6.674e-11\n    # TODO: return sqrt(3 * pi / (32 * G * rho))\n    pass\n\ndef mean_density_kg_m3(M_kg, R_m):\n    # TODO: return M_kg / ((4/3) * pi * R_m**3)\n    pass\n\nM_sun = 1.989e30  # kg\nR_sun = 6.957e8   # m\nrho_sun = mean_density_kg_m3(M_sun, R_sun)\nprint(round(central_pressure_Pa(M_sun, R_sun) / 1e13, 4))\nprint(round(rho_sun, 2))\nprint(round(freefall_timescale_s(rho_sun), 1))\n",
+   "solution": "import math\n\ndef central_pressure_Pa(M_kg, R_m):\n    G = 6.674e-11\n    return G * M_kg**2 / (4 * math.pi * R_m**4)\n\ndef freefall_timescale_s(rho_kg_m3):\n    G = 6.674e-11\n    return math.sqrt(3 * math.pi / (32 * G * rho_kg_m3))\n\ndef mean_density_kg_m3(M_kg, R_m):\n    return M_kg / (4/3 * math.pi * R_m**3)\n\nM_sun = 1.989e30  # kg\nR_sun = 6.957e8   # m\nrho_sun = mean_density_kg_m3(M_sun, R_sun)\nprint(round(central_pressure_Pa(M_sun, R_sun) / 1e13, 4))\nprint(round(rho_sun, 2))\nprint(round(freefall_timescale_s(rho_sun), 1))\n",
+   "tests": [
+    {
+     "name": "central_pressure_Pa for the Sun ≈ 8.9693 × 10¹³ Pa",
+     "code": "{{FUNC}}\nM_sun = 1.989e30\nR_sun = 6.957e8\nprint(round(central_pressure_Pa(M_sun, R_sun) / 1e13, 4))",
+     "expected": "8.9693\n"
+    },
+    {
+     "name": "mean_density_kg_m3 for the Sun ≈ 1410.2 kg/m³",
+     "code": "{{FUNC}}\nM_sun = 1.989e30\nR_sun = 6.957e8\nprint(round(mean_density_kg_m3(M_sun, R_sun), 2))",
+     "expected": "1410.2\n"
+    },
+    {
+     "name": "freefall_timescale_s for solar mean density ≈ 1769.0 s",
+     "code": "{{FUNC}}\nM_sun = 1.989e30\nR_sun = 6.957e8\nrho_sun = mean_density_kg_m3(M_sun, R_sun)\nprint(round(freefall_timescale_s(rho_sun), 1))",
+     "expected": "1769.0\n"
+    },
+    {
+     "name": "mean_density_kg_m3 for Earth ≈ 5513.26 kg/m³",
+     "code": "{{FUNC}}\nM_earth = 5.972e24\nR_earth = 6.371e6\nprint(round(mean_density_kg_m3(M_earth, R_earth), 2))",
+     "expected": "5513.26\n"
+    }
+   ]
+  },
+  {
+   "id": "chandrasekhar-mass",
+   "title": "The Chandrasekhar Mass",
+   "chapterId": "compact-objects",
+   "content": "## The Chandrasekhar Mass\n\nWhen a star exhausts its nuclear fuel, it may leave behind a **white dwarf** — a dense remnant supported not by fusion but by **electron degeneracy pressure** (a quantum mechanical effect from the Pauli exclusion principle).\n\n### Maximum Mass\n\nThere is a fundamental upper limit on white dwarf mass, the **Chandrasekhar mass**:\n\n$$M_{\\rm Ch} = \\frac{5.87}{\\mu_e^2}\\ M_\\odot$$\n\nwhere $\\mu_e$ is the mean molecular weight per electron:\n- $\\mu_e = 2$ for carbon/oxygen white dwarfs → $M_{\\rm Ch} \\approx 1.47\\ M_\\odot$\n- $\\mu_e = 1$ for hydrogen → $M_{\\rm Ch} = 5.87\\ M_\\odot$\n\nAbove this mass, degeneracy pressure cannot halt gravitational collapse and the star implodes — triggering a **Type Ia supernova**.\n\n### White Dwarf Mass–Radius Relation\n\nUnlike normal stars, white dwarfs shrink as mass increases (non-relativistic approximation):\n\n$$R_{\\rm WD} \\approx R_0 \\left(\\frac{M}{M_{\\rm Ch}}\\right)^{-1/3}$$\n\nwhere $R_0 \\approx 0.01\\ R_\\odot$ is a characteristic radius for typical white dwarfs.\n\n### Gravitational Binding Energy\n\nThe gravitational binding energy of a uniform sphere:\n\n$$E_{\\rm bind} = -\\frac{3GM^2}{5R}$$\n\nFor a 0.6 $M_\\odot$ white dwarf, this is a few $\\times 10^{42}$ J.\n\n### Your Task\n\nImplement three functions. Use $G = 6.674 \\times 10^{-11}$ m³ kg⁻¹ s⁻², defined **inside** each function.\n\n- `chandrasekhar_mass_solar(mu_e)` — returns $M_{\\rm Ch}$ in solar masses\n- `wd_radius_solar(M_solar, mu_e)` — returns white dwarf radius in solar radii\n- `gravitational_binding_energy_J(M_kg, R_m)` — returns $E_{\\rm bind}$ in joules (negative)",
+   "starterCode": "import math\n\ndef chandrasekhar_mass_solar(mu_e):\n    # TODO: return 5.87 / mu_e**2\n    pass\n\ndef wd_radius_solar(M_solar, mu_e):\n    # TODO: return 0.01 * (M_solar / M_Ch)**(-1/3)\n    pass\n\ndef gravitational_binding_energy_J(M_kg, R_m):\n    G = 6.674e-11\n    # TODO: return -3 * G * M_kg**2 / (5 * R_m)\n    pass\n\nprint(round(chandrasekhar_mass_solar(2), 4))\nprint(round(chandrasekhar_mass_solar(1), 4))\nprint(round(wd_radius_solar(0.6, 2), 6))\n",
+   "solution": "import math\n\ndef chandrasekhar_mass_solar(mu_e):\n    return 5.87 / mu_e**2\n\ndef wd_radius_solar(M_solar, mu_e):\n    M_ch = 5.87 / mu_e**2\n    return 0.01 * (M_solar / M_ch)**(-1/3)\n\ndef gravitational_binding_energy_J(M_kg, R_m):\n    G = 6.674e-11\n    return -3 * G * M_kg**2 / (5 * R_m)\n\nprint(round(chandrasekhar_mass_solar(2), 4))\nprint(round(chandrasekhar_mass_solar(1), 4))\nprint(round(wd_radius_solar(0.6, 2), 6))\n",
+   "tests": [
+    {
+     "name": "chandrasekhar_mass_solar(2) ≈ 1.4675 M_sun (C/O white dwarf)",
+     "code": "{{FUNC}}\nprint(round(chandrasekhar_mass_solar(2), 4))",
+     "expected": "1.4675\n"
+    },
+    {
+     "name": "chandrasekhar_mass_solar(1) = 5.87 M_sun (hydrogen)",
+     "code": "{{FUNC}}\nprint(round(chandrasekhar_mass_solar(1), 4))",
+     "expected": "5.87\n"
+    },
+    {
+     "name": "wd_radius_solar(0.6, 2) ≈ 0.013473 R_sun (typical 0.6 M_sun WD)",
+     "code": "{{FUNC}}\nprint(round(wd_radius_solar(0.6, 2), 6))",
+     "expected": "0.013473\n"
+    },
+    {
+     "name": "gravitational_binding_energy_J for 0.6 M_sun WD ≈ -6.08e+42 J",
+     "code": "{{FUNC}}\nM_wd = 1.989e30 * 0.6\nR_wd = 6.957e8 * wd_radius_solar(0.6, 2)\nprint(round(gravitational_binding_energy_J(M_wd, R_wd) / 1e44, 4))",
+     "expected": "-0.0608\n"
+    }
+   ]
+  },
+  {
+   "id": "orbital-mechanics",
+   "title": "Orbital Mechanics",
+   "chapterId": "compact-objects",
+   "content": "## Orbital Mechanics\n\nKepler and Newton gave us the laws that govern how objects orbit one another — from moons around planets to stars around black holes.\n\n### Kepler's Third Law\n\nThe orbital period $T$ of a body on a circular (or elliptical) orbit with semi-major axis $a$ around a central mass $M$ is:\n\n$$T^2 = \\frac{4\\pi^2 a^3}{GM}$$\n\nSolving for $T$:\n\n$$T = 2\\pi \\sqrt{\\frac{a^3}{GM}}$$\n\nFor Earth orbiting the Sun ($a = 1.496 \\times 10^{11}$ m), this gives $T \\approx 3.156 \\times 10^7$ s — one year.\n\n### Circular Orbital Velocity\n\nFor a circular orbit, gravity provides exactly the centripetal force needed:\n\n$$v_c = \\sqrt{\\frac{GM}{r}}$$\n\nEarth's orbital velocity is approximately 29.8 km/s.\n\n### Orbital Energy\n\nThe total mechanical energy of a bound orbit (kinetic + potential) is:\n\n$$E = -\\frac{GMm}{2a}$$\n\nNegative energy means the orbit is bound. The more negative (smaller $a$), the more tightly bound the orbit.\n\n### Your Task\n\nImplement three functions. Use $G = 6.674 \\times 10^{-11}$ m³ kg⁻¹ s⁻², defined **inside** each function.\n\n- `orbital_period_s(a_m, M_kg)` — orbital period in seconds (Kepler's third law)\n- `circular_velocity_m_s(M_kg, r_m)` — circular orbital speed in m/s\n- `orbital_energy_J(M_kg, m_kg, a_m)` — total orbital energy in joules",
+   "starterCode": "import math\n\ndef orbital_period_s(a_m, M_kg):\n    G = 6.674e-11\n    # TODO: return 2 * pi * sqrt(a^3 / (G * M))\n    pass\n\ndef circular_velocity_m_s(M_kg, r_m):\n    G = 6.674e-11\n    # TODO: return sqrt(G * M / r)\n    pass\n\ndef orbital_energy_J(M_kg, m_kg, a_m):\n    G = 6.674e-11\n    # TODO: return -G * M * m / (2 * a)\n    pass\n\nM_sun = 1.989e30\nM_earth = 5.972e24\na_earth = 1.496e11\nprint(round(orbital_period_s(a_earth, M_sun) / 1e7, 4))\nprint(round(circular_velocity_m_s(M_sun, a_earth) / 1e3, 2))\n",
+   "solution": "import math\n\ndef orbital_period_s(a_m, M_kg):\n    G = 6.674e-11\n    return 2 * math.pi * math.sqrt(a_m**3 / (G * M_kg))\n\ndef circular_velocity_m_s(M_kg, r_m):\n    G = 6.674e-11\n    return math.sqrt(G * M_kg / r_m)\n\ndef orbital_energy_J(M_kg, m_kg, a_m):\n    G = 6.674e-11\n    return -G * M_kg * m_kg / (2 * a_m)\n\nM_sun = 1.989e30\nM_earth = 5.972e24\na_earth = 1.496e11\nprint(round(orbital_period_s(a_earth, M_sun) / 1e7, 4))\nprint(round(circular_velocity_m_s(M_sun, a_earth) / 1e3, 2))\n",
+   "tests": [
+    {
+     "name": "Earth's orbital period ≈ 3.1555 × 10⁷ s (≈ 1 year)",
+     "code": "{{FUNC}}\nM_sun = 1.989e30\na_earth = 1.496e11\nprint(round(orbital_period_s(a_earth, M_sun) / 1e7, 4))",
+     "expected": "3.1555\n"
+    },
+    {
+     "name": "Earth's orbital velocity ≈ 29.79 km/s",
+     "code": "{{FUNC}}\nM_sun = 1.989e30\na_earth = 1.496e11\nprint(round(circular_velocity_m_s(M_sun, a_earth) / 1e3, 2))",
+     "expected": "29.79\n"
+    },
+    {
+     "name": "Moon's orbital period ≈ 27.45 days",
+     "code": "{{FUNC}}\nM_earth = 5.972e24\na_moon = 3.844e8\nprint(round(orbital_period_s(a_moon, M_earth) / (24 * 3600), 2))",
+     "expected": "27.45\n"
+    },
+    {
+     "name": "Earth's orbital energy ≈ -2.6496 × 10³³ J",
+     "code": "{{FUNC}}\nM_sun = 1.989e30\nM_earth = 5.972e24\na_earth = 1.496e11\nprint(round(orbital_energy_J(M_sun, M_earth, a_earth) / 1e33, 4))",
+     "expected": "-2.6496\n"
+    }
+   ]
+  },
+  {
+   "id": "escape-velocity",
+   "title": "Escape Velocity and Black Holes",
+   "chapterId": "compact-objects",
+   "content": "## Escape Velocity and Black Holes\n\nThe **escape velocity** is the minimum speed an object needs to escape a gravitational field entirely — travelling to infinity with zero remaining kinetic energy.\n\n### Escape Velocity Formula\n\nSetting kinetic energy equal to gravitational potential energy:\n\n$$v_{\\rm esc} = \\sqrt{\\frac{2GM}{R}}$$\n\n| Object | $v_{\\rm esc}$ |\n|--------|---------------|\n| Earth | 11.2 km/s (0.004% of $c$) |\n| Sun | 618 km/s (0.2% of $c$) |\n| Neutron star ($M = 1.4\\ M_\\odot$, $R = 10$ km) | ≈ 0.64$c$ |\n| Black hole at $r_s$ | exactly $c$ |\n\n### The Schwarzschild Radius\n\nA black hole forms when an object is compressed below its **Schwarzschild radius**, where even light cannot escape:\n\n$$r_s = \\frac{2GM}{c^2}$$\n\nFor the Sun, $r_s \\approx 2954$ m — about 3 km. For Earth, $r_s \\approx 9$ mm.\n\n### Surface Gravity\n\nThe gravitational acceleration at a body's surface:\n\n$$g = \\frac{GM}{R^2}$$\n\nEarth's surface gravity is $g \\approx 9.82$ m/s².\n\n### Your Task\n\nImplement three functions. Use $G = 6.674 \\times 10^{-11}$ m³ kg⁻¹ s⁻² and $c = 2.998 \\times 10^8$ m/s, defined **inside** each function.\n\n- `escape_velocity_m_s(M_kg, R_m)` — escape velocity in m/s\n- `schwarzschild_radius_m(M_kg)` — Schwarzschild radius in metres\n- `surface_gravity_m_s2(M_kg, R_m)` — surface gravitational acceleration in m/s²",
+   "starterCode": "import math\n\ndef escape_velocity_m_s(M_kg, R_m):\n    G = 6.674e-11\n    # TODO: return sqrt(2 * G * M / R)\n    pass\n\ndef schwarzschild_radius_m(M_kg):\n    G = 6.674e-11\n    c = 2.998e8  # m/s\n    # TODO: return 2 * G * M / c^2\n    pass\n\ndef surface_gravity_m_s2(M_kg, R_m):\n    G = 6.674e-11\n    # TODO: return G * M / R^2\n    pass\n\nM_earth = 5.972e24\nR_earth = 6.371e6\nM_sun = 1.989e30\nR_sun = 6.957e8\nprint(round(escape_velocity_m_s(M_earth, R_earth), 2))\nprint(round(schwarzschild_radius_m(M_sun), 1))\nprint(round(surface_gravity_m_s2(M_earth, R_earth), 2))\n",
+   "solution": "import math\n\ndef escape_velocity_m_s(M_kg, R_m):\n    G = 6.674e-11\n    return math.sqrt(2 * G * M_kg / R_m)\n\ndef schwarzschild_radius_m(M_kg):\n    G = 6.674e-11\n    c = 2.998e8  # m/s\n    return 2 * G * M_kg / c**2\n\ndef surface_gravity_m_s2(M_kg, R_m):\n    G = 6.674e-11\n    return G * M_kg / R_m**2\n\nM_earth = 5.972e24\nR_earth = 6.371e6\nM_sun = 1.989e30\nR_sun = 6.957e8\nprint(round(escape_velocity_m_s(M_earth, R_earth), 2))\nprint(round(schwarzschild_radius_m(M_sun), 1))\nprint(round(surface_gravity_m_s2(M_earth, R_earth), 2))\n",
+   "tests": [
+    {
+     "name": "escape_velocity_m_s(Earth) ≈ 11185.73 m/s",
+     "code": "{{FUNC}}\nM_earth = 5.972e24\nR_earth = 6.371e6\nprint(round(escape_velocity_m_s(M_earth, R_earth), 2))",
+     "expected": "11185.73\n"
+    },
+    {
+     "name": "escape_velocity_m_s(Sun) ≈ 617.75 km/s",
+     "code": "{{FUNC}}\nM_sun = 1.989e30\nR_sun = 6.957e8\nprint(round(escape_velocity_m_s(M_sun, R_sun) / 1e3, 2))",
+     "expected": "617.75\n"
+    },
+    {
+     "name": "schwarzschild_radius_m(Sun) ≈ 2953.8 m",
+     "code": "{{FUNC}}\nM_sun = 1.989e30\nprint(round(schwarzschild_radius_m(M_sun), 1))",
+     "expected": "2953.8\n"
+    },
+    {
+     "name": "surface_gravity_m_s2(Earth) ≈ 9.82 m/s²",
+     "code": "{{FUNC}}\nM_earth = 5.972e24\nR_earth = 6.371e6\nprint(round(surface_gravity_m_s2(M_earth, R_earth), 2))",
+     "expected": "9.82\n"
+    }
+   ]
+  },
+  {
+   "id": "accretion",
+   "title": "Accretion onto Compact Objects",
+   "chapterId": "compact-objects",
+   "content": "## Accretion onto Compact Objects\n\nWhen matter falls onto a compact object — a white dwarf, neutron star, or black hole — gravitational potential energy is released as radiation. Accretion is one of the most powerful energy sources in the universe.\n\n### Accretion Luminosity\n\nThe luminosity generated by mass falling from infinity onto a compact object of mass $M$ and radius $R$ at a mass accretion rate $\\dot{M}$ (kg/s) is:\n\n$$L_{\\text{acc}} = \\frac{G M \\dot{M}}{R}$$\n\n### Radiative Efficiency\n\nThe efficiency $\\eta$ compares the radiated energy to the rest-mass energy of the accreted material:\n\n$$\\eta = \\frac{G M}{R c^2}$$\n\nso that $L_{\\text{acc}} = \\eta \\dot{M} c^2$.\n\n| Object | $R$ | $\\eta$ |\n|--------|-----|---------|\n| White dwarf | $\\sim 10^7$ m | $\\sim 0.02\\%$ |\n| Neutron star | $\\sim 10$ km | $\\sim 20\\%$ |\n| Black hole (ISCO) | $6 G M / c^2$ | $\\sim 5.7\\%$ |\n\nFor a neutron star with $M = 1.4\\,M_\\odot$ and $R = 10$ km:\n\n$$\\eta_{\\text{NS}} = \\frac{G \\times 1.4 M_\\odot}{10^4 \\text{ m} \\times c^2} \\approx 0.207$$\n\nFor a Schwarzschild black hole, the innermost stable circular orbit (ISCO) is at $R_{\\text{ISCO}} = 6 G M / c^2 = 3 r_s$, giving $\\eta = 1/6 \\approx 16.7\\%$.\n\n### Your Task\n\nImplement three functions. All constants must be defined **inside** each function.\n\n- `accretion_luminosity_W(M_kg, Mdot_kg_s, R_m)` — returns $L_{\\text{acc}} = G M \\dot{M} / R$ in watts\n- `accretion_efficiency(M_kg, R_m)` — returns $\\eta = G M / (R c^2)$ (dimensionless)\n- `mdot_from_luminosity(L_W, M_kg, R_m)` — returns $\\dot{M} = L R / (G M)$ in kg/s\n\nUse $G = 6.674 \\times 10^{-11}$ N m² kg⁻² and $c = 2.998 \\times 10^8$ m/s.",
+   "starterCode": "import math\n\ndef accretion_luminosity_W(M_kg, Mdot_kg_s, R_m):\n    G = 6.674e-11\n    # TODO: return G * M_kg * Mdot_kg_s / R_m\n    pass\n\ndef accretion_efficiency(M_kg, R_m):\n    G = 6.674e-11\n    c = 2.998e8\n    # TODO: return G * M_kg / (R_m * c**2)\n    pass\n\ndef mdot_from_luminosity(L_W, M_kg, R_m):\n    G = 6.674e-11\n    # TODO: return L_W * R_m / (G * M_kg)\n    pass\n\nM_ns = 1.4 * 1.989e30\nR_ns = 1e4\nprint(round(accretion_efficiency(M_ns, R_ns), 4))\n",
+   "solution": "import math\n\ndef accretion_luminosity_W(M_kg, Mdot_kg_s, R_m):\n    G = 6.674e-11\n    return G * M_kg * Mdot_kg_s / R_m\n\ndef accretion_efficiency(M_kg, R_m):\n    G = 6.674e-11\n    c = 2.998e8\n    return G * M_kg / (R_m * c**2)\n\ndef mdot_from_luminosity(L_W, M_kg, R_m):\n    G = 6.674e-11\n    return L_W * R_m / (G * M_kg)\n\nM_ns = 1.4 * 1.989e30\nR_ns = 1e4\nprint(round(accretion_efficiency(M_ns, R_ns), 4))\n",
+   "tests": [
+    {
+     "name": "Neutron star efficiency ≈ 0.2068 (20.7%)",
+     "code": "{{FUNC}}\nprint(round(accretion_efficiency(1.4 * 1.989e30, 1e4), 4))",
+     "expected": "0.2068\n"
+    },
+    {
+     "name": "Neutron star accretion luminosity (mdot=1e10 kg/s) ≈ 1.8584e26 W",
+     "code": "{{FUNC}}\nL = accretion_luminosity_W(1.4 * 1.989e30, 1e10, 1e4)\nprint(round(L / 1e26, 4))",
+     "expected": "1.8584\n"
+    },
+    {
+     "name": "Black hole ISCO efficiency ≈ 1/6 ≈ 0.1667",
+     "code": "{{FUNC}}\nG = 6.674e-11\nc = 2.998e8\nM_bh = 10 * 1.989e30\nR_isco = 6 * G * M_bh / c**2\nprint(round(accretion_efficiency(M_bh, R_isco), 4))",
+     "expected": "0.1667\n"
+    },
+    {
+     "name": "mdot_from_luminosity inverts accretion_luminosity_W",
+     "code": "{{FUNC}}\nM_ns = 1.4 * 1.989e30\nR_ns = 1e4\nL = accretion_luminosity_W(M_ns, 1e9, R_ns)\nmdot = mdot_from_luminosity(L, M_ns, R_ns)\nprint(round(mdot / 1e9, 6))",
+     "expected": "1.0\n"
+    }
+   ]
+  },
+  {
+   "id": "gravitational-lensing",
+   "title": "Gravitational Lensing",
+   "chapterId": "galactic",
+   "content": "## Gravitational Lensing\n\nEinstein's general relativity predicts that mass bends the path of light. A massive object — a star, galaxy, or cluster — acts as a gravitational lens, distorting and magnifying the images of background sources.\n\n### The Einstein Radius\n\nWhen a source, lens, and observer are perfectly aligned, the source appears as a ring (an **Einstein ring**) with angular radius $\\theta_E$:\n\n$$\\theta_E = \\sqrt{\\frac{4GM}{c^2} \\cdot \\frac{D_{LS}}{D_L D_S}}$$\n\nwhere:\n- $D_L$ = angular diameter distance to the lens\n- $D_S$ = angular diameter distance to the source  \n- $D_{LS}$ = angular diameter distance from lens to source\n\n### Point-Source Magnification\n\nFor a point source at angular position $\\beta$ from the lens axis, the total magnification is:\n\n$$\\mu = \\frac{u^2 + 2}{u \\sqrt{u^2 + 4}}, \\quad u = \\frac{\\beta}{\\theta_E}$$\n\nAt perfect alignment ($\\beta = 0$, $u = 0$), $\\mu \\to \\infty$. At $u = 1$, $\\mu \\approx 1.34$.\n\n### Scales\n\n| System | $\\theta_E$ |\n|--------|------------|\n| Galaxy (1e11 $M_\\odot$, 500 Mpc) | $\\sim 1^{\\prime\\prime}$ |\n| Microlensing ($1\\,M_\\odot$, 1 kpc) | $\\sim 1$ mas |\n\n### Your Task\n\nImplement three functions. All constants must be defined **inside** each function.\n\n- `einstein_radius_rad(M_kg, D_L_m, D_S_m, D_LS_m)` — returns $\\theta_E$ in radians\n- `einstein_radius_arcsec(M_kg, D_L_m, D_S_m, D_LS_m)` — returns $\\theta_E$ in arcseconds\n- `lensing_magnification(beta_rad, theta_E_rad)` — returns $\\mu$\n\nUse $G = 6.674 \\times 10^{-11}$ N m² kg⁻², $c = 2.998 \\times 10^8$ m/s. For arcseconds: multiply radians by $180/\\pi \\times 3600$.",
+   "starterCode": "import math\n\ndef einstein_radius_rad(M_kg, D_L_m, D_S_m, D_LS_m):\n    G = 6.674e-11\n    c = 2.998e8\n    # TODO: return sqrt(4*G*M_kg/c^2 * D_LS_m/(D_L_m*D_S_m))\n    pass\n\ndef einstein_radius_arcsec(M_kg, D_L_m, D_S_m, D_LS_m):\n    G = 6.674e-11\n    c = 2.998e8\n    # TODO: convert einstein_radius_rad to arcseconds (* 180/pi * 3600)\n    pass\n\ndef lensing_magnification(beta_rad, theta_E_rad):\n    # TODO: u = beta_rad/theta_E_rad; return (u^2+2)/(u*sqrt(u^2+4))\n    pass\n\nMpc = 3.086e22\nM_gal = 1e11 * 1.989e30\nprint(round(einstein_radius_arcsec(M_gal, 500*Mpc, 1000*Mpc, 500*Mpc), 4))\n",
+   "solution": "import math\n\ndef einstein_radius_rad(M_kg, D_L_m, D_S_m, D_LS_m):\n    G = 6.674e-11\n    c = 2.998e8\n    return math.sqrt(4 * G * M_kg / c**2 * D_LS_m / (D_L_m * D_S_m))\n\ndef einstein_radius_arcsec(M_kg, D_L_m, D_S_m, D_LS_m):\n    G = 6.674e-11\n    c = 2.998e8\n    rad = math.sqrt(4 * G * M_kg / c**2 * D_LS_m / (D_L_m * D_S_m))\n    return rad * 180 / math.pi * 3600\n\ndef lensing_magnification(beta_rad, theta_E_rad):\n    u = beta_rad / theta_E_rad\n    return (u**2 + 2) / (u * math.sqrt(u**2 + 4))\n\nMpc = 3.086e22\nM_gal = 1e11 * 1.989e30\nprint(round(einstein_radius_arcsec(M_gal, 500*Mpc, 1000*Mpc, 500*Mpc), 4))\n",
+   "tests": [
+    {
+     "name": "Galaxy Einstein radius ≈ 0.9025 arcsec (1e11 Msun at 500 Mpc)",
+     "code": "{{FUNC}}\nMpc = 3.086e22\nM_gal = 1e11 * 1.989e30\nprint(round(einstein_radius_arcsec(M_gal, 500*Mpc, 1000*Mpc, 500*Mpc), 4))",
+     "expected": "0.9025\n"
+    },
+    {
+     "name": "Microlensing Einstein radius ≈ 0.002018 arcsec (1 Msun at 1 kpc)",
+     "code": "{{FUNC}}\nkpc = 3.086e19\nM_star = 1.989e30\nprint(round(einstein_radius_arcsec(M_star, 1*kpc, 2*kpc, 1*kpc), 6))",
+     "expected": "0.002018\n"
+    },
+    {
+     "name": "Magnification at u=1 ≈ 1.3416",
+     "code": "{{FUNC}}\nprint(round(lensing_magnification(1.0, 1.0), 4))",
+     "expected": "1.3416\n"
+    },
+    {
+     "name": "Magnification at u=0.5 ≈ 2.1828 (closer alignment = higher magnification)",
+     "code": "{{FUNC}}\nprint(round(lensing_magnification(0.5, 1.0), 4))",
+     "expected": "2.1828\n"
+    }
+   ]
+  },
+  {
+   "id": "galactic-rotation",
+   "title": "Galactic Rotation Curves",
+   "chapterId": "galactic",
+   "content": "## Galactic Rotation Curves\n\nStars and gas orbit the center of a galaxy under gravity. The circular velocity $v_c(r)$ at radius $r$ depends on the total mass $M(r)$ enclosed within that radius:\n\n$$v_c(r) = \\sqrt{\\frac{G\\,M(r)}{r}}$$\n\n### Three Regimes\n\n| Mass distribution | $M(r)$ | $v_c(r)$ |\n|-------------------|---------|----------|\n| Uniform sphere ($\\rho = $ const) | $\\propto r^3$ | $\\propto r$ (solid body) |\n| Point mass / Keplerian | const | $\\propto r^{-1/2}$ |\n| Flat rotation curve | $\\propto r$ | const |\n\n### The Dark Matter Problem\n\nObservations of spiral galaxies show that $v_c(r) \\approx $ const far beyond the visible disk — a **flat rotation curve**. This cannot be explained by visible matter alone. For a flat curve, the enclosed mass must grow as:\n\n$$M(r) = \\frac{v_c^2\\,r}{G}$$\n\nThis implies vast amounts of unseen **dark matter** in an extended halo.\n\n### The Milky Way\n\nOur Galaxy has a roughly flat rotation curve with $v_c \\approx 220$ km/s at the Sun's position $r \\approx 8.5$ kpc. Using $1\\text{ kpc} = 3.086 \\times 10^{19}$ m, the enclosed mass within 8.5 kpc is roughly $10^{11}\\,M_\\odot$.\n\n### Your Task\n\nImplement three functions. All constants must be defined **inside** each function.\n\n- `circular_velocity_m_s(M_enclosed_kg, r_m)` — returns $v_c = \\sqrt{G M / r}$ in m/s\n- `enclosed_mass_flat_rotation(v_c_m_s, r_m)` — returns $M = v_c^2 r / G$ in kg (mass implied by a flat rotation curve)\n- `kpc_to_m(kpc)` — returns distance in metres ($1\\text{ kpc} = 3.086 \\times 10^{19}$ m)\n\nUse $G = 6.674 \\times 10^{-11}$ N m² kg⁻².",
+   "starterCode": "import math\n\ndef circular_velocity_m_s(M_enclosed_kg, r_m):\n    G = 6.674e-11\n    # TODO: return sqrt(G * M_enclosed_kg / r_m)\n    pass\n\ndef enclosed_mass_flat_rotation(v_c_m_s, r_m):\n    G = 6.674e-11\n    # TODO: return v_c_m_s**2 * r_m / G\n    pass\n\ndef kpc_to_m(kpc):\n    # TODO: return kpc * 3.086e19\n    pass\n\nr_mw = kpc_to_m(8.5)\nM_enc = enclosed_mass_flat_rotation(220e3, r_mw)\nprint(round(M_enc / 1.989e30 / 1e11, 4))\n",
+   "solution": "import math\n\ndef circular_velocity_m_s(M_enclosed_kg, r_m):\n    G = 6.674e-11\n    return math.sqrt(G * M_enclosed_kg / r_m)\n\ndef enclosed_mass_flat_rotation(v_c_m_s, r_m):\n    G = 6.674e-11\n    return v_c_m_s**2 * r_m / G\n\ndef kpc_to_m(kpc):\n    return kpc * 3.086e19\n\nr_mw = kpc_to_m(8.5)\nM_enc = enclosed_mass_flat_rotation(220e3, r_mw)\nprint(round(M_enc / 1.989e30 / 1e11, 4))\n",
+   "tests": [
+    {
+     "name": "kpc_to_m(1) = 3.086e19 m",
+     "code": "{{FUNC}}\nprint(kpc_to_m(1) == 3.086e19)",
+     "expected": "True\n"
+    },
+    {
+     "name": "Milky Way enclosed mass ≈ 0.9564 × 10^11 Msun within 8.5 kpc",
+     "code": "{{FUNC}}\nM_enc = enclosed_mass_flat_rotation(220e3, kpc_to_m(8.5))\nprint(round(M_enc / 1.989e30 / 1e11, 4))",
+     "expected": "0.9564\n"
+    },
+    {
+     "name": "circular_velocity_m_s(1e11 Msun, 8.5 kpc) ≈ 224.96 km/s",
+     "code": "{{FUNC}}\nv = circular_velocity_m_s(1e11 * 1.989e30, kpc_to_m(8.5))\nprint(round(v / 1e3, 2))",
+     "expected": "224.96\n"
+    },
+    {
+     "name": "enclosed_mass_flat_rotation roundtrip with circular_velocity_m_s",
+     "code": "{{FUNC}}\nr = kpc_to_m(8.5)\nM = enclosed_mass_flat_rotation(220e3, r)\nv = circular_velocity_m_s(M, r)\nprint(round(v / 1e3, 4))",
+     "expected": "220.0\n"
+    }
+   ]
+  },
+  {
+   "id": "virial-theorem",
+   "title": "The Virial Theorem and Dark Matter",
+   "chapterId": "galactic",
+   "content": "## The Virial Theorem and Dark Matter\n\nFor a gravitationally bound system in dynamical equilibrium, the **virial theorem** states:\n\n$$2\\langle K \\rangle + \\langle U \\rangle = 0$$\n\nThe total energy is $E = K + U = -K = U/2$, meaning the system is bound with $E < 0$.\n\n### Measuring Cluster Masses\n\nFor a galaxy cluster of $N$ galaxies with line-of-sight velocity dispersion $\\sigma$ and characteristic radius $R$, the virial mass is:\n\n$$M_{\\text{virial}} = \\frac{5\\,\\sigma^2\\,R}{G}$$\n\nThis lets astronomers weigh galaxy clusters using only the velocities of member galaxies — no knowledge of the underlying mass distribution is required.\n\n### Zwicky and Dark Matter\n\nIn 1933, Fritz Zwicky applied the virial theorem to the **Coma Cluster** ($\\sigma \\approx 1000$ km/s, $R \\approx 2$ Mpc) and found a virial mass orders of magnitude larger than the luminous mass. He called this missing mass **dunkle Materie** — dark matter. For the Coma Cluster:\n\n$$M_{\\text{virial}} = \\frac{5 \\times (10^6\\text{ m/s})^2 \\times (2 \\times 3.086 \\times 10^{22}\\text{ m})}{6.674 \\times 10^{-11}} \\approx 2.3 \\times 10^{15}\\,M_\\odot$$\n\n### Your Task\n\nImplement three functions. All constants must be defined **inside** each function.\n\n- `virial_mass_kg(sigma_m_s, R_m)` — returns $M = 5\\sigma^2 R / G$ in kg\n- `virial_mass_solar(sigma_km_s, R_Mpc)` — returns virial mass in solar masses (convenience units: $\\sigma$ in km/s, $R$ in Mpc where $1\\text{ Mpc} = 3.086 \\times 10^{22}$ m)\n- `kinetic_energy_J(M_kg, sigma_m_s)` — returns $K = \\frac{1}{2} M \\sigma^2$ in joules\n\nUse $G = 6.674 \\times 10^{-11}$ N m² kg⁻², $M_\\odot = 1.989 \\times 10^{30}$ kg.",
+   "starterCode": "import math\n\ndef virial_mass_kg(sigma_m_s, R_m):\n    G = 6.674e-11\n    # TODO: return 5 * sigma_m_s**2 * R_m / G\n    pass\n\ndef virial_mass_solar(sigma_km_s, R_Mpc):\n    G = 6.674e-11\n    M_sun = 1.989e30\n    # TODO: convert units then return virial mass in solar masses\n    pass\n\ndef kinetic_energy_J(M_kg, sigma_m_s):\n    # TODO: return 0.5 * M_kg * sigma_m_s**2\n    pass\n\nprint(round(virial_mass_solar(1000, 2) / 1e15, 4))\n",
+   "solution": "import math\n\ndef virial_mass_kg(sigma_m_s, R_m):\n    G = 6.674e-11\n    return 5 * sigma_m_s**2 * R_m / G\n\ndef virial_mass_solar(sigma_km_s, R_Mpc):\n    G = 6.674e-11\n    M_sun = 1.989e30\n    sigma_m_s = sigma_km_s * 1000\n    R_m = R_Mpc * 3.086e22\n    return 5 * sigma_m_s**2 * R_m / G / M_sun\n\ndef kinetic_energy_J(M_kg, sigma_m_s):\n    return 0.5 * M_kg * sigma_m_s**2\n\nprint(round(virial_mass_solar(1000, 2) / 1e15, 4))\n",
+   "tests": [
+    {
+     "name": "Coma Cluster virial mass ≈ 2.3247e15 solar masses",
+     "code": "{{FUNC}}\nprint(round(virial_mass_solar(1000, 2) / 1e15, 4))",
+     "expected": "2.3247\n"
+    },
+    {
+     "name": "Smaller cluster virial mass (sigma=500 km/s, R=1 Mpc) ≈ 2.9059e14 solar masses",
+     "code": "{{FUNC}}\nprint(round(virial_mass_solar(500, 1) / 1e14, 4))",
+     "expected": "2.9059\n"
+    },
+    {
+     "name": "kinetic_energy_J for 1e14 Msun cluster at sigma=500 km/s",
+     "code": "{{FUNC}}\nM = 1e14 * 1.989e30\nKE = kinetic_energy_J(M, 500e3)\nprint(round(KE / 1e55, 4))",
+     "expected": "2.4863\n"
+    },
+    {
+     "name": "virial_mass_kg and virial_mass_solar agree",
+     "code": "{{FUNC}}\nM_kg = virial_mass_kg(500e3, 1 * 3.086e22)\nM_solar = virial_mass_solar(500, 1)\nratio = M_kg / (M_solar * 1.989e30)\nprint(round(ratio, 6))",
+     "expected": "1.0\n"
+    }
+   ]
+  },
+  {
+   "id": "stellar-ages",
+   "title": "Stellar Ages and Main-Sequence Lifetimes",
+   "chapterId": "galactic",
+   "content": "## Stellar Ages and Main-Sequence Lifetimes\n\nA star's lifetime on the main sequence is set by two competing factors: how much hydrogen fuel it has ($\\propto M$) and how fast it burns it ($L \\propto M^4$). The result is a steep mass dependence:\n\n$$t_{\\text{MS}} \\approx t_\\odot \\left(\\frac{M}{M_\\odot}\\right)^{-2.5}$$\n\nwhere $t_\\odot \\approx 10$ Gyr is the Sun's main-sequence lifetime.\n\n| Mass ($M_\\odot$) | Lifetime |\n|------------------|----------|\n| 10 | 32 Myr |\n| 2 | 1.77 Gyr |\n| 1 | 10 Gyr |\n| 0.5 | 56.6 Gyr |\n\n### Main-Sequence Turnoff\n\nThe **main-sequence turnoff** is the key to aging stellar clusters. Stars more massive than the turnoff mass have already evolved off the main sequence; the turnoff mass equals the mass whose lifetime equals the cluster age:\n\n$$M_{\\text{to}} = M_\\odot \\left(\\frac{t_{\\text{age}}}{t_\\odot}\\right)^{-0.4}$$\n\n### Turnoff Temperature\n\nUsing the mass-temperature scaling $T \\propto M^{0.6}$:\n\n$$T_{\\text{to}} = T_\\odot \\left(\\frac{t_{\\text{age}}}{10\\text{ Gyr}}\\right)^{-0.4 \\times 0.6}$$\n\nAt 1 Gyr, the turnoff temperature is about 10,000 K — an A-type star.\n\n### Your Task\n\nImplement three functions. All constants must be defined **inside** each function.\n\n- `main_sequence_lifetime_Gyr(M_solar)` — returns $t_{\\text{MS}} = 10 \\times M^{-2.5}$ in Gyr\n- `turnoff_mass_solar(age_Gyr)` — returns $M_{\\text{to}} = (t/10)^{-0.4}$ in $M_\\odot$\n- `turnoff_temperature_K(age_Gyr)` — returns $T_{\\text{to}} = 5778 \\times (t/10)^{-0.24}$ in K\n\nAll three functions take a single numeric argument.",
+   "starterCode": "import math\n\ndef main_sequence_lifetime_Gyr(M_solar):\n    # TODO: return 10.0 * M_solar**(-2.5)\n    pass\n\ndef turnoff_mass_solar(age_Gyr):\n    # TODO: return (age_Gyr / 10.0)**(-0.4)\n    pass\n\ndef turnoff_temperature_K(age_Gyr):\n    T_sun = 5778\n    # TODO: return T_sun * (age_Gyr / 10.0)**(-0.4 * 0.6)\n    pass\n\nprint(round(main_sequence_lifetime_Gyr(1.0), 2))\nprint(round(turnoff_mass_solar(1.0), 4))\nprint(round(turnoff_temperature_K(1.0), 2))\n",
+   "solution": "import math\n\ndef main_sequence_lifetime_Gyr(M_solar):\n    return 10.0 * M_solar**(-2.5)\n\ndef turnoff_mass_solar(age_Gyr):\n    return (age_Gyr / 10.0)**(-0.4)\n\ndef turnoff_temperature_K(age_Gyr):\n    T_sun = 5778\n    return T_sun * (age_Gyr / 10.0)**(-0.4 * 0.6)\n\nprint(round(main_sequence_lifetime_Gyr(1.0), 2))\nprint(round(turnoff_mass_solar(1.0), 4))\nprint(round(turnoff_temperature_K(1.0), 2))\n",
+   "tests": [
+    {
+     "name": "main_sequence_lifetime_Gyr(1.0) = 10.0 Gyr (the Sun)",
+     "code": "{{FUNC}}\nprint(round(main_sequence_lifetime_Gyr(1.0), 2))",
+     "expected": "10.0\n"
+    },
+    {
+     "name": "main_sequence_lifetime_Gyr(2.0) ≈ 1.7678 Gyr",
+     "code": "{{FUNC}}\nprint(round(main_sequence_lifetime_Gyr(2.0), 4))",
+     "expected": "1.7678\n"
+    },
+    {
+     "name": "turnoff_mass_solar(1.0) ≈ 2.5119 Msun (stars leaving MS at 1 Gyr)",
+     "code": "{{FUNC}}\nprint(round(turnoff_mass_solar(1.0), 4))",
+     "expected": "2.5119\n"
+    },
+    {
+     "name": "turnoff_temperature_K(1.0) ≈ 10041.01 K at 1 Gyr",
+     "code": "{{FUNC}}\nprint(round(turnoff_temperature_K(1.0), 2))",
+     "expected": "10041.01\n"
+    }
+   ]
+  }
+ ]
+}

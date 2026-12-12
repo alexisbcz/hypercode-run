@@ -1,0 +1,427 @@
+{
+ "id": "quant-stats",
+ "title": "quant-stats",
+ "description": "Learn why Quantitative Statistics in Python is worth learning and what this interactive course covers.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><path d=\"M4 28 Q8 10 12 18 Q16 26 20 12 Q24 2 28 8\" stroke=\"#10b981\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+ "language": "python",
+ "runtimeLabel": "Python runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "return-analysis",
+   "title": "Return Analysis"
+  },
+  {
+   "id": "risk-metrics",
+   "title": "Risk Metrics"
+  },
+  {
+   "id": "statistical-testing",
+   "title": "Statistical Testing"
+  },
+  {
+   "id": "regression",
+   "title": "Regression"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why Quantitative Statistics?\n\nEvery quantitative finance strategy rests on statistical foundations. Before you can backtest a trading strategy, optimize a portfolio, or price a derivative, you need tools to measure returns, quantify risk, and test hypotheses. This course builds those tools from scratch in pure Python.\n\nYou will implement:\n\n- **Return Analysis** — Log vs arithmetic returns, moments, rolling statistics, covariance and correlation\n- **Risk Metrics** — Normal distribution, historical volatility, drawdown, Sharpe and Sortino ratios\n- **Statistical Testing** — Beta and alpha, t-tests, OLS regression, R-squared, Jarque-Bera\n- **Simulation** — Monte Carlo sampling via Box-Muller, bootstrap confidence intervals"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## What's Next\n\n- **Time Series Analysis** — Apply autocorrelation, ARIMA, and GARCH models to financial data\n- **Portfolio Theory** — Use covariance matrices for mean-variance optimization\n- **Algorithmic Trading** — Turn statistical signals into executable trading strategies\n"
+ },
+ "lessons": [
+  {
+   "id": "log-arithmetic-returns",
+   "title": "Log vs Arithmetic Returns",
+   "chapterId": "return-analysis",
+   "content": "## Log vs Arithmetic Returns\n\nIn finance, there are two common ways to compute returns between two prices.\n\n**Arithmetic Return** (simple return) measures the percentage change:\n\n$$r = \\frac{P_1 - P_0}{P_0}$$\n\n**Log Return** (continuously compounded) uses the natural logarithm:\n\n$$r_{log} = \\ln\\left(\\frac{P_1}{P_0}\\right)$$\n\nLog returns are preferred in statistical analysis because they are additive over time: the log return over multiple periods equals the sum of individual log returns. Arithmetic returns are more intuitive for single-period reporting.\n\nFor small returns, the two are approximately equal. For larger moves, they diverge — log returns are always slightly smaller in magnitude.\n\n### Your Task\n\nImplement both return functions:\n- `arithmetic_return(p0, p1)` — returns `(p1 - p0) / p0`\n- `log_return(p0, p1)` — returns `math.log(p1 / p0)`",
+   "starterCode": "import math\n\ndef arithmetic_return(p0, p1):\n    # Compute (p1 - p0) / p0\n    pass\n\ndef log_return(p0, p1):\n    # Compute math.log(p1 / p0)\n    pass",
+   "solution": "import math\n\ndef arithmetic_return(p0, p1):\n    return (p1 - p0) / p0\n\ndef log_return(p0, p1):\n    return math.log(p1 / p0)",
+   "tests": [
+    {
+     "name": "arithmetic_return(100, 110) equals 0.1",
+     "code": "{{FUNC}}\nprint(round(arithmetic_return(100, 110), 4))",
+     "expected": "0.1\n"
+    },
+    {
+     "name": "log_return(100, 110) equals ~0.0953",
+     "code": "{{FUNC}}\nprint(round(log_return(100, 110), 4))",
+     "expected": "0.0953\n"
+    },
+    {
+     "name": "log_return(100, 90) equals ~-0.1054",
+     "code": "{{FUNC}}\nprint(round(log_return(100, 90), 4))",
+     "expected": "-0.1054\n"
+    }
+   ]
+  },
+  {
+   "id": "moments",
+   "title": "Mean, Variance, Skewness, Kurtosis",
+   "chapterId": "return-analysis",
+   "content": "## Statistical Moments\n\nThe **moments** of a distribution describe its shape. The first four moments are the foundation of quantitative analysis:\n\n**Mean** — the average (first moment):\n$$\\mu = \\frac{1}{n} \\sum_{i=1}^{n} x_i$$\n\n**Variance** — spread around the mean (second moment, sample):\n$$s^2 = \\frac{1}{n-1} \\sum_{i=1}^{n} (x_i - \\mu)^2$$\n\n**Skewness** — asymmetry (third standardized moment):\n$$\\text{skew} = \\frac{\\frac{1}{n} \\sum (x_i - \\mu)^3}{\\sigma^3}$$\n\nwhere $\\sigma$ is the **population** standard deviation.\n\n**Excess Kurtosis** — tail heaviness (fourth standardized moment minus 3):\n$$\\text{kurt} = \\frac{\\frac{1}{n} \\sum (x_i - \\mu)^4}{\\sigma^4} - 3$$\n\nA normal distribution has skewness = 0 and excess kurtosis = 0.\n\n### Your Task\n\nImplement all four moment functions. Use **sample variance** (divide by n-1) but **population std** (divide by n) for skewness and kurtosis normalization.",
+   "starterCode": "import math\n\ndef mean(xs):\n    # sum(xs) / len(xs)\n    pass\n\ndef variance(xs):\n    # Sample variance: sum((x - mean)^2) / (n - 1)\n    pass\n\ndef skewness(xs):\n    # (1/n) * sum((x - mean)^3) / population_std^3\n    pass\n\ndef kurtosis(xs):\n    # (1/n) * sum((x - mean)^4) / population_std^4 - 3\n    pass",
+   "solution": "import math\n\ndef mean(xs):\n    return sum(xs) / len(xs)\n\ndef variance(xs):\n    n = len(xs)\n    m = mean(xs)\n    return sum((x - m) ** 2 for x in xs) / (n - 1)\n\ndef skewness(xs):\n    n = len(xs)\n    m = mean(xs)\n    pop_std = math.sqrt(sum((x - m) ** 2 for x in xs) / n)\n    return (1 / n) * sum((x - m) ** 3 for x in xs) / pop_std ** 3\n\ndef kurtosis(xs):\n    n = len(xs)\n    m = mean(xs)\n    pop_std = math.sqrt(sum((x - m) ** 2 for x in xs) / n)\n    return (1 / n) * sum((x - m) ** 4 for x in xs) / pop_std ** 4 - 3",
+   "tests": [
+    {
+     "name": "mean([1..10]) equals 5.5",
+     "code": "{{FUNC}}\nprint(round(mean([1,2,3,4,5,6,7,8,9,10]), 4))",
+     "expected": "5.5\n"
+    },
+    {
+     "name": "variance([1..10]) equals 9.1667",
+     "code": "{{FUNC}}\nprint(round(variance([1,2,3,4,5,6,7,8,9,10]), 4))",
+     "expected": "9.1667\n"
+    },
+    {
+     "name": "skewness([1..10]) equals 0.0 (symmetric)",
+     "code": "{{FUNC}}\nprint(round(skewness([1,2,3,4,5,6,7,8,9,10]), 4))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "kurtosis([1..10]) equals -1.2242 (platykurtic)",
+     "code": "{{FUNC}}\nprint(round(kurtosis([1,2,3,4,5,6,7,8,9,10]), 4))",
+     "expected": "-1.2242\n"
+    }
+   ]
+  },
+  {
+   "id": "rolling-stats",
+   "title": "Rolling Statistics",
+   "chapterId": "return-analysis",
+   "content": "## Rolling Statistics\n\nA **rolling window** calculation computes a statistic over a sliding fixed-size window of data. This is essential for detecting trends, smoothing noise, and measuring recent volatility in time series.\n\nFor a window of size $w$ applied to a series $x_1, x_2, ..., x_n$:\n- Positions 0 through $w-2$ have fewer than $w$ values available → output `None`\n- Position $i \\geq w-1$ uses values $x_{i-w+1}$ through $x_i$\n\n**Rolling Mean** at position $i$:\n$$\\bar{x}_i = \\frac{1}{w} \\sum_{j=i-w+1}^{i} x_j$$\n\n**Rolling Std** at position $i$ (sample standard deviation):\n$$s_i = \\sqrt{\\frac{1}{w-1} \\sum_{j=i-w+1}^{i} (x_j - \\bar{x}_i)^2}$$\n\n### Your Task\n\nImplement:\n- `rolling_mean(xs, window)` — list of rolling means, `None` for first `window-1` positions\n- `rolling_std(xs, window)` — list of rolling sample stds, `None` for first `window-1` positions",
+   "starterCode": "import math\n\ndef rolling_mean(xs, window):\n    # Return list of rolling means, None for first window-1 positions\n    pass\n\ndef rolling_std(xs, window):\n    # Return list of rolling sample stds, None for first window-1 positions\n    pass",
+   "solution": "import math\n\ndef rolling_mean(xs, window):\n    result = []\n    for i in range(len(xs)):\n        if i < window - 1:\n            result.append(None)\n        else:\n            result.append(sum(xs[i - window + 1:i + 1]) / window)\n    return result\n\ndef rolling_std(xs, window):\n    result = []\n    for i in range(len(xs)):\n        if i < window - 1:\n            result.append(None)\n        else:\n            w = xs[i - window + 1:i + 1]\n            m = sum(w) / window\n            std = math.sqrt(sum((x - m) ** 2 for x in w) / (window - 1))\n            result.append(round(std, 4))\n    return result",
+   "tests": [
+    {
+     "name": "rolling_mean([1,2,3,4,5], 3) pads with None",
+     "code": "{{FUNC}}\nprint(rolling_mean([1,2,3,4,5], 3))",
+     "expected": "[None, None, 2.0, 3.0, 4.0]\n"
+    },
+    {
+     "name": "rolling_std([1,2,3,4,5], 3) equals 1.0 for each valid window",
+     "code": "{{FUNC}}\nprint(rolling_std([1,2,3,4,5], 3))",
+     "expected": "[None, None, 1.0, 1.0, 1.0]\n"
+    },
+    {
+     "name": "rolling_mean with window=2",
+     "code": "{{FUNC}}\nprint(rolling_mean([10,20,30,40], 2))",
+     "expected": "[None, 15.0, 25.0, 35.0]\n"
+    }
+   ]
+  },
+  {
+   "id": "covariance-correlation",
+   "title": "Covariance & Correlation",
+   "chapterId": "return-analysis",
+   "content": "## Covariance & Correlation\n\n**Covariance** measures how two variables move together. A positive covariance means they tend to move in the same direction; negative means opposite.\n\nSample covariance between $X$ and $Y$:\n$$\\text{Cov}(X, Y) = \\frac{1}{n-1} \\sum_{i=1}^{n} (x_i - \\bar{x})(y_i - \\bar{y})$$\n\n**Pearson Correlation** normalizes covariance to the range $[-1, 1]$:\n$$\\rho = \\frac{\\text{Cov}(X, Y)}{s_X \\cdot s_Y}$$\n\nwhere $s_X$ and $s_Y$ are the sample standard deviations.\n\nA correlation of 1 means perfect positive linear relationship, -1 means perfect inverse, and 0 means no linear relationship.\n\nIn portfolio construction, correlation determines diversification benefit: assets with low or negative correlation reduce portfolio volatility.\n\n### Your Task\n\nImplement:\n- `covariance(xs, ys)` — sample covariance\n- `correlation(xs, ys)` — Pearson correlation coefficient",
+   "starterCode": "import math\n\ndef covariance(xs, ys):\n    # Sample covariance: sum((x - mean_x)(y - mean_y)) / (n - 1)\n    pass\n\ndef correlation(xs, ys):\n    # Pearson correlation: covariance(xs, ys) / (std_x * std_y)\n    pass",
+   "solution": "import math\n\ndef covariance(xs, ys):\n    n = len(xs)\n    mx = sum(xs) / n\n    my = sum(ys) / n\n    return sum((xs[i] - mx) * (ys[i] - my) for i in range(n)) / (n - 1)\n\ndef correlation(xs, ys):\n    n = len(xs)\n    mx = sum(xs) / n\n    my = sum(ys) / n\n    std_x = math.sqrt(sum((x - mx) ** 2 for x in xs) / (n - 1))\n    std_y = math.sqrt(sum((y - my) ** 2 for y in ys) / (n - 1))\n    return covariance(xs, ys) / (std_x * std_y)",
+   "tests": [
+    {
+     "name": "covariance([1,2,3,4,5], [2,4,3,5,6]) equals 2.25",
+     "code": "{{FUNC}}\nprint(round(covariance([1,2,3,4,5], [2,4,3,5,6]), 4))",
+     "expected": "2.25\n"
+    },
+    {
+     "name": "correlation([1,2,3,4,5], [2,4,3,5,6]) equals 0.9",
+     "code": "{{FUNC}}\nprint(round(correlation([1,2,3,4,5], [2,4,3,5,6]), 4))",
+     "expected": "0.9\n"
+    },
+    {
+     "name": "correlation of perfectly correlated series equals 1.0",
+     "code": "{{FUNC}}\nprint(round(correlation([1,2,3,4,5], [2,4,6,8,10]), 4))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "covariance of identical lists equals variance",
+     "code": "{{FUNC}}\nxs = [1,2,3,4,5]\nprint(round(covariance(xs, xs), 4))",
+     "expected": "2.5\n"
+    }
+   ]
+  },
+  {
+   "id": "normal-distribution",
+   "title": "Normal Distribution & Z-scores",
+   "chapterId": "risk-metrics",
+   "content": "## Normal Distribution & Z-scores\n\nThe **normal distribution** (Gaussian) is the cornerstone of statistical finance. Many return distributions are approximately normal, and it underpins tools like Value-at-Risk and option pricing.\n\n**Z-score** standardizes a value relative to a distribution:\n$$z = \\frac{x - \\mu}{\\sigma}$$\n\nA z-score tells you how many standard deviations $x$ is from the mean. Z-scores above 2 or below -2 are considered unusual (occurring ~5% of the time under normality).\n\n**Probability Density Function (PDF)**:\n$$f(x) = \\frac{1}{\\sigma \\sqrt{2\\pi}} \\exp\\left(-\\frac{1}{2}\\left(\\frac{x-\\mu}{\\sigma}\\right)^2\\right)$$\n\nThe PDF gives the relative likelihood of observing a value $x$. It is not a probability itself (it can exceed 1 for narrow distributions), but its integral over an interval gives a probability.\n\n### Your Task\n\nImplement:\n- `z_score(x, mu, sigma)` — standardized score\n- `normal_pdf(x, mu, sigma)` — Gaussian probability density",
+   "starterCode": "import math\n\ndef z_score(x, mu, sigma):\n    # (x - mu) / sigma\n    pass\n\ndef normal_pdf(x, mu, sigma):\n    # (1 / (sigma * sqrt(2*pi))) * exp(-0.5 * ((x - mu) / sigma)^2)\n    pass",
+   "solution": "import math\n\ndef z_score(x, mu, sigma):\n    return (x - mu) / sigma\n\ndef normal_pdf(x, mu, sigma):\n    return (1 / (sigma * math.sqrt(2 * math.pi))) * math.exp(-0.5 * ((x - mu) / sigma) ** 2)",
+   "tests": [
+    {
+     "name": "z_score(75, 70, 10) equals 0.5",
+     "code": "{{FUNC}}\nprint(round(z_score(75, 70, 10), 4))",
+     "expected": "0.5\n"
+    },
+    {
+     "name": "z_score(50, 70, 10) equals -2.0",
+     "code": "{{FUNC}}\nprint(round(z_score(50, 70, 10), 4))",
+     "expected": "-2.0\n"
+    },
+    {
+     "name": "normal_pdf(0, 0, 1) equals ~0.3989",
+     "code": "{{FUNC}}\nprint(round(normal_pdf(0, 0, 1), 4))",
+     "expected": "0.3989\n"
+    },
+    {
+     "name": "normal_pdf(1, 0, 1) equals ~0.242",
+     "code": "{{FUNC}}\nprint(round(normal_pdf(1, 0, 1), 4))",
+     "expected": "0.242\n"
+    }
+   ]
+  },
+  {
+   "id": "historical-volatility",
+   "title": "Historical Volatility",
+   "chapterId": "risk-metrics",
+   "content": "## Historical Volatility\n\n**Volatility** is the standard deviation of returns. It is the most common measure of risk in finance.\n\n**Historical volatility** is estimated from past price data using log returns:\n\n1. Compute log returns: $r_i = \\ln(P_i / P_{i-1})$\n2. Compute the **sample standard deviation** of these returns\n3. **Annualize**: multiply by $\\sqrt{252}$ (trading days per year)\n\n$$\\sigma_{annual} = \\sigma_{daily} \\times \\sqrt{252}$$\n\nAnnualizing lets you compare volatility across assets regardless of how frequently the data is sampled.\n\n**Daily volatility** (without annualization) is useful for short-term risk assessment.\n\n### Your Task\n\nImplement:\n- `hist_volatility_daily(prices)` — sample std of log returns (daily)\n- `hist_volatility(prices)` — annualized volatility (daily std × √252)",
+   "starterCode": "import math\n\ndef hist_volatility_daily(prices):\n    # Compute log returns, then sample std\n    pass\n\ndef hist_volatility(prices):\n    # Annualize: hist_volatility_daily * sqrt(252)\n    pass",
+   "solution": "import math\n\ndef hist_volatility_daily(prices):\n    log_rets = [math.log(prices[i] / prices[i - 1]) for i in range(1, len(prices))]\n    n = len(log_rets)\n    m = sum(log_rets) / n\n    return math.sqrt(sum((r - m) ** 2 for r in log_rets) / (n - 1))\n\ndef hist_volatility(prices):\n    return hist_volatility_daily(prices) * math.sqrt(252)",
+   "tests": [
+    {
+     "name": "hist_volatility_daily for [100,102,101,103,105,104] equals ~0.016",
+     "code": "{{FUNC}}\nprint(round(hist_volatility_daily([100, 102, 101, 103, 105, 104]), 4))",
+     "expected": "0.016\n"
+    },
+    {
+     "name": "hist_volatility (annualized) equals ~0.2544",
+     "code": "{{FUNC}}\nprint(round(hist_volatility([100, 102, 101, 103, 105, 104]), 4))",
+     "expected": "0.2544\n"
+    },
+    {
+     "name": "constant prices have zero volatility",
+     "code": "{{FUNC}}\nprint(round(hist_volatility_daily([100, 100, 100, 100]), 4))",
+     "expected": "0.0\n"
+    }
+   ]
+  },
+  {
+   "id": "drawdown",
+   "title": "Drawdown & Maximum Drawdown",
+   "chapterId": "risk-metrics",
+   "content": "## Drawdown & Maximum Drawdown\n\nA **drawdown** measures the decline from a historical peak to a current value. It answers: \"how far have we fallen from the highest point seen so far?\"\n\nFor each price $P_i$, the drawdown is:\n$$DD_i = \\frac{P_i - \\text{Peak}_i}{\\text{Peak}_i}$$\n\nwhere $\\text{Peak}_i = \\max(P_0, P_1, ..., P_i)$ is the running maximum.\n\nDrawdowns are always $\\leq 0$: zero when at a new high, negative otherwise.\n\n**Maximum Drawdown (MDD)** is the worst (most negative) drawdown over the entire period:\n$$MDD = \\min_i DD_i$$\n\nMDD is a critical risk metric used to evaluate investment strategies. A strategy with a 50% MDD means an investor could have lost half their capital at the worst point.\n\n### Your Task\n\nImplement:\n- `drawdown(prices)` — list of drawdowns from running peak\n- `max_drawdown(prices)` — minimum drawdown value (most negative)",
+   "starterCode": "def drawdown(prices):\n    # For each price, compute (price - running_peak) / running_peak\n    pass\n\ndef max_drawdown(prices):\n    # Return the minimum value from drawdown(prices)\n    pass",
+   "solution": "def drawdown(prices):\n    result = []\n    peak = prices[0]\n    for p in prices:\n        if p > peak:\n            peak = p\n        result.append((p - peak) / peak)\n    return result\n\ndef max_drawdown(prices):\n    return min(drawdown(prices))",
+   "tests": [
+    {
+     "name": "drawdown([100,110,105,95,100,115,90]) correct values",
+     "code": "{{FUNC}}\nprint([round(x, 4) for x in drawdown([100, 110, 105, 95, 100, 115, 90])])",
+     "expected": "[0.0, 0.0, -0.0455, -0.1364, -0.0909, 0.0, -0.2174]\n"
+    },
+    {
+     "name": "max_drawdown([100,110,105,95,100,115,90]) equals -0.2174",
+     "code": "{{FUNC}}\nprint(round(max_drawdown([100, 110, 105, 95, 100, 115, 90]), 4))",
+     "expected": "-0.2174\n"
+    },
+    {
+     "name": "max_drawdown of monotonically increasing prices equals 0.0",
+     "code": "{{FUNC}}\nprint(round(max_drawdown([10, 20, 30, 40, 50]), 4))",
+     "expected": "0.0\n"
+    }
+   ]
+  },
+  {
+   "id": "sharpe-sortino",
+   "title": "Sharpe & Sortino Ratios",
+   "chapterId": "risk-metrics",
+   "content": "## Sharpe & Sortino Ratios\n\nRisk-adjusted return metrics let you compare strategies that have different risk profiles.\n\n**Sharpe Ratio** — excess return per unit of total risk (annualized):\n$$\\text{Sharpe} = \\frac{\\bar{r} - r_f}{\\sigma} \\times \\sqrt{252}$$\n\nwhere $\\bar{r}$ is the mean daily return, $r_f$ is the daily risk-free rate, and $\\sigma$ is the sample std of daily returns.\n\n**Sortino Ratio** — penalizes only downside volatility:\n$$\\text{Sortino} = \\frac{\\bar{r} - r_f}{\\sigma_{down}} \\times \\sqrt{252}$$\n\nwhere $\\sigma_{down}$ is the sample std computed only over returns below $r_f$ (the \"downside deviation\").\n\nThe Sortino ratio is preferred when return distributions are asymmetric, because upside volatility is not a risk — it's a reward.\n\n### Your Task\n\nImplement:\n- `sharpe_ratio(returns, rf=0.0)` — annualized Sharpe ratio\n- `sortino_ratio(returns, rf=0.0)` — annualized Sortino ratio using downside std",
+   "starterCode": "import math\n\ndef sharpe_ratio(returns, rf=0.0):\n    # (mean - rf) / std * sqrt(252), using sample std\n    pass\n\ndef sortino_ratio(returns, rf=0.0):\n    # (mean - rf) / downside_std * sqrt(252)\n    # downside_std = sample std of returns below rf\n    pass",
+   "solution": "import math\n\ndef sharpe_ratio(returns, rf=0.0):\n    n = len(returns)\n    m = sum(returns) / n\n    std = math.sqrt(sum((r - m) ** 2 for r in returns) / (n - 1))\n    return (m - rf) / std * math.sqrt(252)\n\ndef sortino_ratio(returns, rf=0.0):\n    n = len(returns)\n    m = sum(returns) / n\n    down_rets = [r for r in returns if r < rf]\n    nd = len(down_rets)\n    md = sum(down_rets) / nd\n    down_std = math.sqrt(sum((r - md) ** 2 for r in down_rets) / (nd - 1))\n    return (m - rf) / down_std * math.sqrt(252)",
+   "tests": [
+    {
+     "name": "sharpe_ratio of sample returns equals ~9.0171",
+     "code": "{{FUNC}}\nreturns = [0.01, -0.005, 0.008, 0.012, -0.003, 0.007, 0.002, -0.001, 0.015, -0.004]\nprint(round(sharpe_ratio(returns), 4))",
+     "expected": "9.0171\n"
+    },
+    {
+     "name": "sortino_ratio of sample returns equals ~38.1102",
+     "code": "{{FUNC}}\nreturns = [0.01, -0.005, 0.008, 0.012, -0.003, 0.007, 0.002, -0.001, 0.015, -0.004]\nprint(round(sortino_ratio(returns), 4))",
+     "expected": "38.1102\n"
+    },
+    {
+     "name": "sharpe_ratio with all positive returns is positive",
+     "code": "{{FUNC}}\nreturns = [0.01, 0.02, 0.015, 0.01, 0.012]\nresult = sharpe_ratio(returns)\nprint(result > 0)",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "beta-alpha",
+   "title": "Beta & Alpha",
+   "chapterId": "statistical-testing",
+   "content": "## Beta & Alpha (CAPM)\n\nThe Capital Asset Pricing Model (CAPM) decomposes an asset's return into market exposure and excess return:\n\n$$r_{asset} = \\alpha + \\beta \\cdot r_{market} + \\epsilon$$\n\n**Beta** measures systematic risk — how much the asset moves with the market:\n$$\\beta = \\frac{\\text{Cov}(r_{asset}, r_{market})}{\\text{Var}(r_{market})}$$\n\n- $\\beta > 1$: more volatile than market (amplifies moves)\n- $\\beta < 1$: less volatile than market (dampens moves)\n- $\\beta < 0$: moves opposite to market (hedge)\n\n**Alpha** is the excess return not explained by market exposure:\n$$\\alpha = \\bar{r}_{asset} - r_f - \\beta (\\bar{r}_{market} - r_f)$$\n\nA positive alpha means the asset outperformed the CAPM prediction — the manager \"added value.\"\n\n### Your Task\n\nImplement:\n- `beta(asset_returns, market_returns)` — CAPM beta\n- `alpha(asset_returns, market_returns, rf=0.0)` — CAPM alpha",
+   "starterCode": "def beta(asset_returns, market_returns):\n    # cov(asset, market) / var(market) — use sample versions\n    pass\n\ndef alpha(asset_returns, market_returns, rf=0.0):\n    # mean_asset - rf - beta * (mean_market - rf)\n    pass",
+   "solution": "def beta(asset_returns, market_returns):\n    n = len(asset_returns)\n    ma = sum(asset_returns) / n\n    mm = sum(market_returns) / n\n    cov = sum((asset_returns[i] - ma) * (market_returns[i] - mm) for i in range(n)) / (n - 1)\n    var_m = sum((r - mm) ** 2 for r in market_returns) / (n - 1)\n    return cov / var_m\n\ndef alpha(asset_returns, market_returns, rf=0.0):\n    n = len(asset_returns)\n    ma = sum(asset_returns) / n\n    mm = sum(market_returns) / n\n    b = beta(asset_returns, market_returns)\n    return ma - rf - b * (mm - rf)",
+   "tests": [
+    {
+     "name": "beta of correlated asset/market equals ~1.3168",
+     "code": "{{FUNC}}\nasset = [0.01, -0.005, 0.008, 0.012, -0.003]\nmarket = [0.008, -0.003, 0.006, 0.010, -0.002]\nprint(round(beta(asset, market), 4))",
+     "expected": "1.3168\n"
+    },
+    {
+     "name": "alpha of correlated asset/market equals ~-0.0006",
+     "code": "{{FUNC}}\nasset = [0.01, -0.005, 0.008, 0.012, -0.003]\nmarket = [0.008, -0.003, 0.006, 0.010, -0.002]\nprint(round(alpha(asset, market), 4))",
+     "expected": "-0.0006\n"
+    },
+    {
+     "name": "beta of asset identical to market equals 1.0",
+     "code": "{{FUNC}}\nrets = [0.01, -0.005, 0.008, 0.012, -0.003]\nprint(round(beta(rets, rets), 4))",
+     "expected": "1.0\n"
+    }
+   ]
+  },
+  {
+   "id": "t-test",
+   "title": "Hypothesis Testing (t-test)",
+   "chapterId": "statistical-testing",
+   "content": "## Hypothesis Testing: t-test\n\nA **t-test** tests whether an observed difference is statistically significant or could be due to random chance.\n\n**One-sample t-statistic** tests whether a sample mean differs from a hypothesized value $\\mu_0$:\n$$t = \\frac{\\bar{x} - \\mu_0}{s / \\sqrt{n}}$$\n\nwhere $s$ is the sample standard deviation and $n$ is the sample size. Large $|t|$ values indicate the sample mean is unlikely to come from a distribution with mean $\\mu_0$.\n\n**Two-sample t-statistic** (Welch's) tests whether two independent samples have different means:\n$$t = \\frac{\\bar{x}_1 - \\bar{x}_2}{\\sqrt{\\frac{s_1^2}{n_1} + \\frac{s_2^2}{n_2}}}$$\n\nWelch's version is preferred because it does not assume equal variances.\n\n### Your Task\n\nImplement:\n- `t_statistic(sample, mu0)` — one-sample t-statistic\n- `two_sample_t(xs, ys)` — Welch's two-sample t-statistic",
+   "starterCode": "import math\n\ndef t_statistic(sample, mu0):\n    # (mean - mu0) / (sample_std / sqrt(n))\n    pass\n\ndef two_sample_t(xs, ys):\n    # (mean_x - mean_y) / sqrt(var_x/n_x + var_y/n_y)\n    pass",
+   "solution": "import math\n\ndef t_statistic(sample, mu0):\n    n = len(sample)\n    m = sum(sample) / n\n    std = math.sqrt(sum((x - m) ** 2 for x in sample) / (n - 1))\n    return (m - mu0) / (std / math.sqrt(n))\n\ndef two_sample_t(xs, ys):\n    n1, n2 = len(xs), len(ys)\n    m1 = sum(xs) / n1\n    m2 = sum(ys) / n2\n    s1sq = sum((x - m1) ** 2 for x in xs) / (n1 - 1)\n    s2sq = sum((y - m2) ** 2 for y in ys) / (n2 - 1)\n    return (m1 - m2) / math.sqrt(s1sq / n1 + s2sq / n2)",
+   "tests": [
+    {
+     "name": "t_statistic for sample near mu0=2.0 equals ~2.6112",
+     "code": "{{FUNC}}\nsample = [2.1, 2.3, 2.0, 2.4, 2.2, 1.9, 2.5, 2.1]\nprint(round(t_statistic(sample, 2.0), 4))",
+     "expected": "2.6112\n"
+    },
+    {
+     "name": "two_sample_t([1,2,3,4,5], [2,3,2,4,3]) equals 0.25",
+     "code": "{{FUNC}}\nprint(round(two_sample_t([1,2,3,4,5], [2,3,2,4,3]), 4))",
+     "expected": "0.25\n"
+    },
+    {
+     "name": "t_statistic equals 0.0 when sample mean equals mu0",
+     "code": "{{FUNC}}\nprint(round(t_statistic([1.0, 2.0, 3.0], 2.0), 4))",
+     "expected": "0.0\n"
+    }
+   ]
+  },
+  {
+   "id": "ols",
+   "title": "Linear Regression (OLS)",
+   "chapterId": "regression",
+   "content": "## Ordinary Least Squares (OLS)\n\n**OLS regression** fits a line $\\hat{y} = \\beta x + \\alpha$ that minimizes the sum of squared residuals.\n\nThe closed-form solution for the **slope** is:\n$$\\beta = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})}{\\sum_{i=1}^{n}(x_i - \\bar{x})^2} = \\frac{SS_{xy}}{SS_{xx}}$$\n\nAnd the **intercept**:\n$$\\alpha = \\bar{y} - \\beta \\bar{x}$$\n\nwhere $SS_{xy} = \\sum x_i y_i - n \\bar{x} \\bar{y}$ and $SS_{xx} = \\sum x_i^2 - n \\bar{x}^2$.\n\nOLS is used everywhere in quantitative finance: factor models, risk attribution, and return prediction all rely on OLS regression.\n\n### Your Task\n\nImplement `ols(xs, ys)` which returns a tuple `(slope, intercept)`.",
+   "starterCode": "def ols(xs, ys):\n    # Returns (slope, intercept)\n    # slope = SS_xy / SS_xx\n    # intercept = mean_y - slope * mean_x\n    pass",
+   "solution": "def ols(xs, ys):\n    n = len(xs)\n    mx = sum(xs) / n\n    my = sum(ys) / n\n    ss_xy = sum(xs[i] * ys[i] for i in range(n)) - n * mx * my\n    ss_xx = sum(x ** 2 for x in xs) - n * mx ** 2\n    slope = ss_xy / ss_xx\n    intercept = my - slope * mx\n    return (slope, intercept)",
+   "tests": [
+    {
+     "name": "ols([1,2,3,4,5], [2,4,5,4,5]) slope equals 0.6",
+     "code": "{{FUNC}}\nslope, intercept = ols([1,2,3,4,5], [2,4,5,4,5])\nprint(round(slope, 4))",
+     "expected": "0.6\n"
+    },
+    {
+     "name": "ols([1,2,3,4,5], [2,4,5,4,5]) intercept equals 2.2",
+     "code": "{{FUNC}}\nslope, intercept = ols([1,2,3,4,5], [2,4,5,4,5])\nprint(round(intercept, 4))",
+     "expected": "2.2\n"
+    },
+    {
+     "name": "ols on perfectly linear data recovers exact slope",
+     "code": "{{FUNC}}\nslope, intercept = ols([1,2,3,4,5], [3,5,7,9,11])\nprint(round(slope, 4))\nprint(round(intercept, 4))",
+     "expected": "2.0\n1.0\n"
+    }
+   ]
+  },
+  {
+   "id": "r-squared",
+   "title": "R-squared & Residuals",
+   "chapterId": "regression",
+   "content": "## R-squared & Residuals\n\nAfter fitting an OLS line, we need to assess how well it fits the data.\n\n**Residuals** are the differences between actual and predicted values:\n$$e_i = y_i - \\hat{y}_i = y_i - (\\beta x_i + \\alpha)$$\n\n**R-squared** (coefficient of determination) measures the proportion of variance explained:\n$$R^2 = 1 - \\frac{SS_{res}}{SS_{tot}}$$\n\nwhere:\n- $SS_{res} = \\sum (y_i - \\hat{y}_i)^2$ — residual sum of squares\n- $SS_{tot} = \\sum (y_i - \\bar{y})^2$ — total sum of squares\n\n$R^2 = 1$ means perfect fit; $R^2 = 0$ means the regression explains nothing (as good as just predicting the mean). In factor models, $R^2$ represents how much of an asset's variance is explained by the factors.\n\n### Your Task\n\nImplement:\n- `r_squared(xs, ys)` — coefficient of determination using OLS fit\n- `residuals(xs, ys)` — list of OLS residuals",
+   "starterCode": "def ols(xs, ys):\n    n = len(xs)\n    mx = sum(xs) / n\n    my = sum(ys) / n\n    ss_xy = sum(xs[i] * ys[i] for i in range(n)) - n * mx * my\n    ss_xx = sum(x ** 2 for x in xs) - n * mx ** 2\n    slope = ss_xy / ss_xx\n    intercept = my - slope * mx\n    return (slope, intercept)\n\ndef r_squared(xs, ys):\n    # 1 - SS_res / SS_tot\n    pass\n\ndef residuals(xs, ys):\n    # y_i - (slope * x_i + intercept) for each i\n    pass",
+   "solution": "def ols(xs, ys):\n    n = len(xs)\n    mx = sum(xs) / n\n    my = sum(ys) / n\n    ss_xy = sum(xs[i] * ys[i] for i in range(n)) - n * mx * my\n    ss_xx = sum(x ** 2 for x in xs) - n * mx ** 2\n    slope = ss_xy / ss_xx\n    intercept = my - slope * mx\n    return (slope, intercept)\n\ndef r_squared(xs, ys):\n    n = len(xs)\n    my = sum(ys) / n\n    slope, intercept = ols(xs, ys)\n    y_pred = [slope * x + intercept for x in xs]\n    ss_res = sum((ys[i] - y_pred[i]) ** 2 for i in range(n))\n    ss_tot = sum((y - my) ** 2 for y in ys)\n    return 1 - ss_res / ss_tot\n\ndef residuals(xs, ys):\n    slope, intercept = ols(xs, ys)\n    return [ys[i] - (slope * xs[i] + intercept) for i in range(len(xs))]",
+   "tests": [
+    {
+     "name": "r_squared([1,2,3,4,5], [2,4,5,4,5]) equals 0.6",
+     "code": "{{FUNC}}\nprint(round(r_squared([1,2,3,4,5], [2,4,5,4,5]), 4))",
+     "expected": "0.6\n"
+    },
+    {
+     "name": "residuals([1,2,3,4,5], [2,4,5,4,5]) correct values",
+     "code": "{{FUNC}}\nprint([round(r, 4) for r in residuals([1,2,3,4,5], [2,4,5,4,5])])",
+     "expected": "[-0.8, 0.6, 1.0, -0.6, -0.2]\n"
+    },
+    {
+     "name": "r_squared of perfect linear fit equals 1.0",
+     "code": "{{FUNC}}\nprint(round(r_squared([1,2,3,4,5], [3,5,7,9,11]), 4))",
+     "expected": "1.0\n"
+    }
+   ]
+  },
+  {
+   "id": "jarque-bera",
+   "title": "Jarque-Bera Test",
+   "chapterId": "regression",
+   "content": "## Jarque-Bera Test\n\nThe **Jarque-Bera (JB) test** checks whether a sample comes from a normal distribution by examining skewness and excess kurtosis. A normal distribution has skewness = 0 and excess kurtosis = 0.\n\nThe JB statistic is:\n$$JB = \\frac{n}{6} \\left( S^2 + \\frac{K^2}{4} \\right)$$\n\nwhere:\n- $n$ is the sample size\n- $S$ is the sample skewness: $\\frac{\\frac{1}{n}\\sum(x_i - \\bar{x})^3}{\\hat{\\sigma}^3}$\n- $K$ is the excess kurtosis: $\\frac{\\frac{1}{n}\\sum(x_i - \\bar{x})^4}{\\hat{\\sigma}^4} - 3$\n- $\\hat{\\sigma}$ is the **population** standard deviation (divide by $n$)\n\nUnder the null hypothesis of normality, $JB$ follows a chi-squared distribution with 2 degrees of freedom. Large $JB$ values reject normality.\n\nSymmetric data ($S = 0$) and mesokurtic data ($K = 0$) yield small JB. Skewed or heavy-tailed data yield large JB.\n\n### Your Task\n\nImplement `jarque_bera(xs)` returning the JB statistic.",
+   "starterCode": "import math\n\ndef jarque_bera(xs):\n    # JB = n/6 * (skew^2 + kurtosis^2 / 4)\n    # Use population std for normalization\n    pass",
+   "solution": "import math\n\ndef jarque_bera(xs):\n    n = len(xs)\n    m = sum(xs) / n\n    pop_std = math.sqrt(sum((x - m) ** 2 for x in xs) / n)\n    skew = (1 / n) * sum((x - m) ** 3 for x in xs) / pop_std ** 3\n    kurt = (1 / n) * sum((x - m) ** 4 for x in xs) / pop_std ** 4 - 3\n    return n / 6 * (skew ** 2 + kurt ** 2 / 4)",
+   "tests": [
+    {
+     "name": "jarque_bera([1..10]) is small (near-symmetric, ~0.6245)",
+     "code": "{{FUNC}}\nprint(round(jarque_bera([1,2,3,4,5,6,7,8,9,10]), 4))",
+     "expected": "0.6245\n"
+    },
+    {
+     "name": "jarque_bera of skewed data is large (~18.7604)",
+     "code": "{{FUNC}}\nprint(round(jarque_bera([1,1,1,1,2,2,3,10,20,100]), 4))",
+     "expected": "18.7604\n"
+    },
+    {
+     "name": "jarque_bera is non-negative",
+     "code": "{{FUNC}}\nresult = jarque_bera([3, 3, 3, 3, 3, 3, 4, 4, 4, 5])\nprint(result >= 0)",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "monte-carlo",
+   "title": "Monte Carlo Sampling",
+   "chapterId": "regression",
+   "content": "## Monte Carlo Sampling\n\n**Monte Carlo simulation** uses random sampling to model uncertainty. In quantitative finance, it is used to price derivatives, estimate risk (VaR), and simulate portfolio paths.\n\nA key building block is generating samples from a **normal distribution** using the **Box-Muller transform**. Given two independent uniform samples $U_1, U_2 \\in (0, 1)$:\n\n$$Z_0 = \\sqrt{-2 \\ln U_1} \\cos(2\\pi U_2)$$\n$$Z_1 = \\sqrt{-2 \\ln U_1} \\sin(2\\pi U_2)$$\n\nBoth $Z_0$ and $Z_1$ are independent standard normal samples. Scale to mean $\\mu$ and std $\\sigma$: $X = \\mu + \\sigma Z$.\n\nThis transform is efficient because each pair $(U_1, U_2)$ yields two normal samples.\n\n### Your Task\n\nImplement:\n- `mc_normal_samples(n, mu, sigma, seed)` — generate `n` normal samples using Box-Muller and `random.seed(seed)`\n- `mc_mean(samples)` — mean of a list of samples",
+   "starterCode": "import math\nimport random\n\ndef mc_normal_samples(n, mu, sigma, seed):\n    # Use Box-Muller: generate pairs (Z0, Z1) from uniform samples\n    # random.seed(seed) before generating\n    pass\n\ndef mc_mean(samples):\n    # mean of samples\n    pass",
+   "solution": "import math\nimport random\n\ndef mc_normal_samples(n, mu, sigma, seed):\n    random.seed(seed)\n    samples = []\n    while len(samples) < n:\n        u1 = random.random()\n        u2 = random.random()\n        if u1 == 0:\n            continue\n        z0 = math.sqrt(-2 * math.log(u1)) * math.cos(2 * math.pi * u2)\n        z1 = math.sqrt(-2 * math.log(u1)) * math.sin(2 * math.pi * u2)\n        samples.append(mu + sigma * z0)\n        if len(samples) < n:\n            samples.append(mu + sigma * z1)\n    return samples[:n]\n\ndef mc_mean(samples):\n    return sum(samples) / len(samples)",
+   "tests": [
+    {
+     "name": "mc_mean of 1000 N(0,1) samples (seed=42) is near 0",
+     "code": "{{FUNC}}\nsamples = mc_normal_samples(1000, 0, 1, 42)\nprint(round(mc_mean(samples), 4))",
+     "expected": "-0.0074\n"
+    },
+    {
+     "name": "mc_mean of 500 N(5,2) samples (seed=7) is near 5",
+     "code": "{{FUNC}}\nsamples = mc_normal_samples(500, 5, 2, 7)\nprint(round(mc_mean(samples), 4))",
+     "expected": "5.0816\n"
+    },
+    {
+     "name": "mc_normal_samples returns exactly n samples",
+     "code": "{{FUNC}}\nsamples = mc_normal_samples(100, 0, 1, 1)\nprint(len(samples))",
+     "expected": "100\n"
+    }
+   ]
+  },
+  {
+   "id": "bootstrapping",
+   "title": "Bootstrapping Returns",
+   "chapterId": "regression",
+   "content": "## Bootstrapping Returns\n\n**Bootstrapping** is a resampling technique to estimate the sampling distribution of a statistic without making distributional assumptions. It is essential in finance for constructing confidence intervals on Sharpe ratios, means, and other metrics.\n\nThe procedure:\n1. From a sample of $n$ values, draw $n$ values **with replacement** → bootstrap sample\n2. Compute the statistic of interest on this bootstrap sample\n3. Repeat $B$ times to get a bootstrap distribution\n4. Use percentiles of this distribution for confidence intervals\n\n**Bootstrap confidence interval** at level $\\alpha$ (e.g., 0.05 for 95% CI):\n- Lower bound: $\\alpha/2$ percentile of bootstrap distribution\n- Upper bound: $(1 - \\alpha/2)$ percentile\n\nUse `random.choices(xs, k=len(xs))` for sampling with replacement.\n\n### Your Task\n\nImplement:\n- `bootstrap_mean(xs, n_boot, seed)` — list of bootstrap sample means\n- `bootstrap_ci(xs, n_boot, seed, alpha=0.05)` — `(lower, upper)` confidence interval",
+   "starterCode": "import random\n\ndef bootstrap_mean(xs, n_boot, seed):\n    # Return list of n_boot bootstrap sample means\n    # Use random.seed(seed), then random.choices for each replicate\n    pass\n\ndef bootstrap_ci(xs, n_boot, seed, alpha=0.05):\n    # Sort bootstrap means and return (lower, upper) percentile bounds\n    pass",
+   "solution": "import random\n\ndef bootstrap_mean(xs, n_boot, seed):\n    random.seed(seed)\n    means = []\n    for _ in range(n_boot):\n        sample = random.choices(xs, k=len(xs))\n        means.append(sum(sample) / len(sample))\n    return means\n\ndef bootstrap_ci(xs, n_boot, seed, alpha=0.05):\n    means = bootstrap_mean(xs, n_boot, seed)\n    means.sort()\n    lower_idx = int(alpha / 2 * n_boot)\n    upper_idx = int((1 - alpha / 2) * n_boot) - 1\n    return (means[lower_idx], means[upper_idx])",
+   "tests": [
+    {
+     "name": "bootstrap_mean returns 1000 values",
+     "code": "{{FUNC}}\nbm = bootstrap_mean([1,2,3,4,5,6,7,8,9,10], 1000, 42)\nprint(len(bm))",
+     "expected": "1000\n"
+    },
+    {
+     "name": "bootstrap_ci([1..10], 1000, 42) gives (3.8, 7.2)",
+     "code": "{{FUNC}}\nlower, upper = bootstrap_ci([1,2,3,4,5,6,7,8,9,10], 1000, 42)\nprint(round(lower, 4))\nprint(round(upper, 4))",
+     "expected": "3.8\n7.2\n"
+    },
+    {
+     "name": "bootstrap CI contains the true mean",
+     "code": "{{FUNC}}\nxs = [1,2,3,4,5,6,7,8,9,10]\ntrue_mean = sum(xs) / len(xs)\nlower, upper = bootstrap_ci(xs, 1000, 42)\nprint(lower <= true_mean <= upper)",
+     "expected": "True\n"
+    }
+   ]
+  }
+ ]
+}

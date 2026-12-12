@@ -1,0 +1,483 @@
+{
+ "id": "special-relativity",
+ "title": "Special Relativity in Python",
+ "description": "Learn special relativity by implementing Einstein's equations in Python. Compute Lorentz factors, time dilation, length contraction, relativistic velocity addition, spacetime intervals, relativistic energy, and mass-energy equivalence from scratch.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"30\"></line><line x1=\"2\" y1=\"16\" x2=\"30\" y2=\"16\"></line><line x1=\"16\" y1=\"16\" x2=\"4\" y2=\"4\" stroke-dasharray=\"3,2\"></line><line x1=\"16\" y1=\"16\" x2=\"28\" y2=\"4\" stroke-dasharray=\"3,2\"></line><line x1=\"16\" y1=\"16\" x2=\"4\" y2=\"28\" stroke-dasharray=\"3,2\" opacity=\"0.4\"></line><line x1=\"16\" y1=\"16\" x2=\"28\" y2=\"28\" stroke-dasharray=\"3,2\" opacity=\"0.4\"></line></svg>",
+ "language": "python",
+ "runtimeLabel": "Python runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "kinematics",
+   "title": "Relativistic Kinematics"
+  },
+  {
+   "id": "spacetime",
+   "title": "Spacetime Geometry"
+  },
+  {
+   "id": "dynamics",
+   "title": "Relativistic Dynamics"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Special Relativity?\n\nIn 1905, Einstein published a paper that demolished two centuries of intuition about space and time. His two postulates — that the laws of physics are the same in all inertial frames, and that the speed of light is constant for all observers — lead to consequences that feel impossible: moving clocks run slow, moving objects shrink, and mass and energy are the same thing.\n\nThese aren't approximations or illusions. They are experimentally confirmed at particle accelerators every day. GPS satellites would drift by kilometers per day without relativistic corrections.\n\n## How This Course Works\n\nYou will implement the equations of special relativity in pure Python. Each lesson introduces one concept, explains the math, and asks you to write the equation as a function. The speed of light $c = 299{,}792{,}458$ m/s is your fundamental constant.\n\n## What You Will Learn\n\nThis course contains **15 lessons** organized into **3 chapters**:\n\n1. **Relativistic Kinematics** — The Lorentz factor, time dilation, length contraction, relativistic velocity addition, and the relativistic Doppler effect.\n2. **Spacetime Geometry** — The Lorentz transformation, the spacetime interval, proper time, and rapidity.\n3. **Relativistic Dynamics** — Relativistic momentum, energy ($E = \\gamma mc^2$), the energy-momentum relation ($E^2 = (pc)^2 + (mc^2)^2$), 4-vectors, relativistic collisions, and mass-energy equivalence.\n\nLet's start with the Lorentz factor.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## What's Next\n\nYou have implemented the core equations of special relativity. Here are natural next steps:\n\n- **General Relativity** — Curved spacetime, the Einstein field equations, black holes, and gravitational waves.\n- **Quantum Field Theory** — Combining special relativity with quantum mechanics gives the Standard Model.\n- **Particle Physics** — Every calculation at the LHC uses relativistic kinematics and the energy-momentum relation you built.\n- **Electrodynamics** — Maxwell's equations are automatically Lorentz-covariant; special relativity is hidden in classical EM.\n\n## Further Reading\n\n- **Special Relativity** by A.P. French — Clear, concise, with good problems. The classic undergraduate text.\n- **Spacetime Physics** by Taylor & Wheeler — Geometrical approach, teaches you to think in 4D. Free online.\n- **Introduction to Classical Mechanics** by Morin — The chapter on relativity is excellent.\n- [MIT OpenCourseWare 8.033](https://ocw.mit.edu/courses/8-033-relativity-fall-2006/) — Full lecture notes and problem sets, free.\n"
+ },
+ "lessons": [
+  {
+   "id": "lorentz-factor",
+   "title": "The Lorentz Factor",
+   "chapterId": "kinematics",
+   "content": "## The Lorentz Factor\n\nSpecial relativity rests on two postulates: the laws of physics are the same in all inertial frames, and the speed of light $c = 299{,}792{,}458$ m/s is the same for all observers. These innocent-sounding rules force us to abandon absolute time and space.\n\nThe quantity that appears in every relativistic formula is the **Lorentz factor** $\\gamma$. It is built from the **beta parameter** $\\beta$, the fraction of the speed of light:\n\n$$\\beta = \\frac{v}{c}$$\n\n$$\\gamma = \\frac{1}{\\sqrt{1 - \\beta^2}}$$\n\n### Behaviour\n\n| $v/c$ | $\\beta$ | $\\gamma$ |\n|--------|---------|---------|\n| $0$ | $0$ | $1$ |\n| $0.6c$ | $0.6$ | $1.25$ |\n| $0.8c$ | $0.8$ | $\\approx 1.667$ |\n| $0.99c$ | $0.99$ | $\\approx 7.09$ |\n| $\\to c$ | $\\to 1$ | $\\to \\infty$ |\n\nAt everyday speeds $\\gamma \\approx 1$ and all relativistic effects are negligible. As $v \\to c$, $\\gamma$ diverges, meaning it takes infinite energy to reach light speed. The factor $\\gamma$ will reappear in time dilation, length contraction, and relativistic momentum and energy.\n\n### Your Task\n\nImplement `lorentz_factor(v)` that returns $\\gamma$ for a velocity $v$ in m/s, and `beta(v)` that returns $\\beta = v/c$. Use $c = 299792458.0$ m/s. Both constants must be defined **inside** each function.",
+   "starterCode": "import math\n\ndef lorentz_factor(v):\n    c = 299792458.0\n    # TODO: return 1 / sqrt(1 - (v/c)^2)\n    pass\n\ndef beta(v):\n    c = 299792458.0\n    # TODO: return v / c\n    pass\n\nprint(lorentz_factor(0))\nprint(round(lorentz_factor(0.6 * 299792458.0), 4))\nprint(round(lorentz_factor(0.8 * 299792458.0), 4))\nprint(round(beta(0.5 * 299792458.0), 4))\n",
+   "solution": "import math\n\ndef lorentz_factor(v):\n    c = 299792458.0\n    return 1.0 / math.sqrt(1 - (v / c) ** 2)\n\ndef beta(v):\n    c = 299792458.0\n    return v / c\n\nprint(lorentz_factor(0))\nprint(round(lorentz_factor(0.6 * 299792458.0), 4))\nprint(round(lorentz_factor(0.8 * 299792458.0), 4))\nprint(round(beta(0.5 * 299792458.0), 4))\n",
+   "tests": [
+    {
+     "name": "lorentz_factor(0) = 1.0 (no time dilation at rest)",
+     "code": "{{FUNC}}\nprint(lorentz_factor(0))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "lorentz_factor(0.6c) = 1.25",
+     "code": "{{FUNC}}\nprint(round(lorentz_factor(0.6 * 299792458.0), 4))",
+     "expected": "1.25\n"
+    },
+    {
+     "name": "lorentz_factor(0.8c) ≈ 1.6667",
+     "code": "{{FUNC}}\nprint(round(lorentz_factor(0.8 * 299792458.0), 4))",
+     "expected": "1.6667\n"
+    },
+    {
+     "name": "beta(0.5c) = 0.5",
+     "code": "{{FUNC}}\nprint(round(beta(0.5 * 299792458.0), 4))",
+     "expected": "0.5\n"
+    }
+   ]
+  },
+  {
+   "id": "time-dilation",
+   "title": "Time Dilation",
+   "chapterId": "kinematics",
+   "content": "## Time Dilation\n\nOne of the most astonishing predictions of special relativity is that **moving clocks run slow**. This is not a mechanical effect — it is a fundamental property of spacetime itself.\n\n### Proper Time and Coordinate Time\n\nThe **proper time** $\\Delta\\tau$ is the time measured by a clock that travels with the moving object (its own rest frame). The **coordinate time** $\\Delta t$ is the time measured by a stationary observer watching the clock move past.\n\nThe relationship is:\n\n$$\\Delta t = \\gamma\\,\\Delta\\tau$$\n\nBecause $\\gamma \\geq 1$, the coordinate time is always at least as large as the proper time. A moving clock ticks fewer times than a stationary clock between two events: it is running slow as seen from outside.\n\nInverting the relation gives the proper time from a measured coordinate time:\n\n$$\\Delta\\tau = \\frac{\\Delta t}{\\gamma}$$\n\n### The Muon Experiment\n\nCosmic rays create **muons** at 15 km altitude moving at $v \\approx 0.998c$ toward the ground. In their own rest frame, a muon lives only about $\\tau = 2.2\\,\\mu\\text{s}$ — classically it should decay after traveling just $2.2\\,\\mu\\text{s} \\times 0.998c \\approx 660\\text{ m}$. Yet muons reach sea level because, from our frame, their internal clock runs slow: $\\gamma \\approx 15$, so the coordinate lifetime is $\\approx 33\\,\\mu\\text{s}$ and they cover the full 15 km.\n\n### Your Task\n\nImplement:\n- `time_dilation(tau, v)` — returns coordinate time $\\Delta t = \\gamma\\,\\Delta\\tau$\n- `proper_time(t, v)` — returns proper time $\\Delta\\tau = \\Delta t / \\gamma$\n\nUse $c = 299792458.0$ m/s, defined inside each function.",
+   "starterCode": "import math\n\ndef time_dilation(tau, v):\n    c = 299792458.0\n    # TODO: compute gamma and return gamma * tau\n    pass\n\ndef proper_time(t, v):\n    c = 299792458.0\n    # TODO: compute gamma and return t / gamma\n    pass\n\nprint(round(time_dilation(1.0, 0.6 * 299792458.0), 4))\nprint(round(time_dilation(10.0, 0.8 * 299792458.0), 4))\nprint(round(proper_time(1.25, 0.6 * 299792458.0), 4))\nprint(time_dilation(0, 0.9 * 299792458.0))\n",
+   "solution": "import math\n\ndef time_dilation(tau, v):\n    c = 299792458.0\n    gamma = 1.0 / math.sqrt(1 - (v / c) ** 2)\n    return gamma * tau\n\ndef proper_time(t, v):\n    c = 299792458.0\n    gamma = 1.0 / math.sqrt(1 - (v / c) ** 2)\n    return t / gamma\n\nprint(round(time_dilation(1.0, 0.6 * 299792458.0), 4))\nprint(round(time_dilation(10.0, 0.8 * 299792458.0), 4))\nprint(round(proper_time(1.25, 0.6 * 299792458.0), 4))\nprint(time_dilation(0, 0.9 * 299792458.0))\n",
+   "tests": [
+    {
+     "name": "time_dilation(1.0, 0.6c) = 1.25 s (γ = 1.25)",
+     "code": "{{FUNC}}\nprint(round(time_dilation(1.0, 0.6 * 299792458.0), 4))",
+     "expected": "1.25\n"
+    },
+    {
+     "name": "time_dilation(10.0, 0.8c) ≈ 16.6667 s (γ = 5/3)",
+     "code": "{{FUNC}}\nprint(round(time_dilation(10.0, 0.8 * 299792458.0), 4))",
+     "expected": "16.6667\n"
+    },
+    {
+     "name": "proper_time(1.25, 0.6c) = 1.0 s (inverse of dilation)",
+     "code": "{{FUNC}}\nprint(round(proper_time(1.25, 0.6 * 299792458.0), 4))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "time_dilation(0, 0.9c) = 0.0 (zero proper time stays zero)",
+     "code": "{{FUNC}}\nprint(time_dilation(0, 0.9 * 299792458.0))",
+     "expected": "0.0\n"
+    }
+   ]
+  },
+  {
+   "id": "length-contraction",
+   "title": "Length Contraction",
+   "chapterId": "kinematics",
+   "content": "## Length Contraction\n\nSpecial relativity does not only affect time — it also affects space. A moving object is **shorter** along its direction of motion as measured by a stationary observer.\n\n### The Formula\n\nIf an object has **rest length** $L_0$ (measured in its own rest frame), then in a frame where the object moves at velocity $v$, its measured length is:\n\n$$L = \\frac{L_0}{\\gamma}$$\n\nBecause $\\gamma \\geq 1$, the observed length $L \\leq L_0$. At $v = 0$: $L = L_0$. As $v \\to c$: $L \\to 0$.\n\nOnly the dimension **along the direction of motion** contracts. Perpendicular dimensions are completely unchanged.\n\n### Recovering the Rest Length\n\nInverting the relation:\n\n$$L_0 = L\\,\\gamma$$\n\nIf you know the contracted length and the speed, you can recover the rest length.\n\n### Symmetry\n\nContraction is **reciprocal**: if frame $A$ sees frame $B$'s objects as shortened, then frame $B$ equally sees frame $A$'s objects as shortened by the same factor. Neither frame is privileged. The effect is real but not an optical illusion — it reflects the geometry of spacetime.\n\n### Example: A Spaceship\n\nA spaceship of rest length $L_0 = 100$ m traveling at $v = 0.8c$ (where $\\gamma = 5/3$) appears only $60$ m long to an observer at rest. To the astronauts on board, the ship is still $100$ m.\n\n### Your Task\n\nImplement:\n- `length_contraction(L0, v)` — returns contracted length $L = L_0 / \\gamma$\n- `rest_length(L, v)` — returns rest length $L_0 = L \\times \\gamma$\n\nUse $c = 299792458.0$ m/s, defined inside each function.",
+   "starterCode": "import math\n\ndef length_contraction(L0, v):\n    c = 299792458.0\n    # TODO: compute gamma and return L0 / gamma\n    pass\n\ndef rest_length(L, v):\n    c = 299792458.0\n    # TODO: compute gamma and return L * gamma\n    pass\n\nprint(round(length_contraction(100.0, 0.6 * 299792458.0), 4))\nprint(round(length_contraction(100.0, 0.8 * 299792458.0), 4))\nprint(round(rest_length(80.0, 0.6 * 299792458.0), 4))\nprint(length_contraction(500.0, 0))\n",
+   "solution": "import math\n\ndef length_contraction(L0, v):\n    c = 299792458.0\n    gamma = 1.0 / math.sqrt(1 - (v / c) ** 2)\n    return L0 / gamma\n\ndef rest_length(L, v):\n    c = 299792458.0\n    gamma = 1.0 / math.sqrt(1 - (v / c) ** 2)\n    return L * gamma\n\nprint(round(length_contraction(100.0, 0.6 * 299792458.0), 4))\nprint(round(length_contraction(100.0, 0.8 * 299792458.0), 4))\nprint(round(rest_length(80.0, 0.6 * 299792458.0), 4))\nprint(length_contraction(500.0, 0))\n",
+   "tests": [
+    {
+     "name": "100 m at 0.6c contracts to 80.0 m (γ = 1.25)",
+     "code": "{{FUNC}}\nprint(round(length_contraction(100.0, 0.6 * 299792458.0), 4))",
+     "expected": "80.0\n"
+    },
+    {
+     "name": "100 m at 0.8c contracts to 60.0 m (γ = 5/3)",
+     "code": "{{FUNC}}\nprint(round(length_contraction(100.0, 0.8 * 299792458.0), 4))",
+     "expected": "60.0\n"
+    },
+    {
+     "name": "rest_length(80.0, 0.6c) = 100.0 m (inverse of contraction)",
+     "code": "{{FUNC}}\nprint(round(rest_length(80.0, 0.6 * 299792458.0), 4))",
+     "expected": "100.0\n"
+    },
+    {
+     "name": "no contraction at v=0: length_contraction(500.0, 0) = 500.0",
+     "code": "{{FUNC}}\nprint(length_contraction(500.0, 0))",
+     "expected": "500.0\n"
+    }
+   ]
+  },
+  {
+   "id": "velocity-addition",
+   "title": "Relativistic Velocity Addition",
+   "chapterId": "kinematics",
+   "content": "## Relativistic Velocity Addition\n\nIn classical mechanics, velocities simply add: if a train moves at $v$ relative to the ground, and you throw a ball at $u'$ relative to the train, the ball moves at $u = u' + v$ relative to the ground. This breaks down at relativistic speeds.\n\n### The Relativistic Formula\n\nSuppose frame $S'$ moves at velocity $v$ relative to frame $S$ (along the same axis). An object moves at velocity $u'$ in $S'$. Its velocity in $S$ is:\n\n$$u = \\frac{u' + v}{1 + \\dfrac{u'v}{c^2}}$$\n\nThe denominator $1 + u'v/c^2$ is what prevents the result from exceeding $c$.\n\n### Key Properties\n\n**Low-speed limit**: When $u' \\ll c$ and $v \\ll c$, the denominator $\\approx 1$ and we recover Galilean addition $u \\approx u' + v$.\n\n**Light speed is invariant**: If $u' = c$:\n\n$$u = \\frac{c + v}{1 + v/c} = \\frac{c(1 + v/c)}{1 + v/c} = c$$\n\nNo matter how fast the source moves, light still travels at $c$.\n\n**No velocity exceeds $c$**: Combining any two sub-luminal velocities always gives a sub-luminal result.\n\n### Example: 0.5c + 0.5c\n\nClassically: $0.5c + 0.5c = c$. Relativistically:\n\n$$u = \\frac{0.5c + 0.5c}{1 + (0.5)(0.5)} = \\frac{c}{1.25} = 0.8c$$\n\n### Your Task\n\nImplement `velocity_addition(u_prime, v)` that returns the velocity $u$ in frame $S$ when an object moves at $u'$ in frame $S'$, and $S'$ moves at $v$ relative to $S$. All velocities in m/s. Use $c = 299792458.0$ m/s inside the function.",
+   "starterCode": "def velocity_addition(u_prime, v):\n    c = 299792458.0\n    # TODO: return (u_prime + v) / (1 + u_prime * v / c**2)\n    pass\n\nprint(round(velocity_addition(100.0, 200.0), 4))\nprint(round(velocity_addition(0.5 * 299792458.0, 0.5 * 299792458.0) / 299792458.0, 4))\nprint(round(velocity_addition(299792458.0, 0.9 * 299792458.0) / 299792458.0, 6))\nprint(round(velocity_addition(0.6 * 299792458.0, 0.6 * 299792458.0) / 299792458.0, 4))\n",
+   "solution": "def velocity_addition(u_prime, v):\n    c = 299792458.0\n    return (u_prime + v) / (1 + u_prime * v / c ** 2)\n\nprint(round(velocity_addition(100.0, 200.0), 4))\nprint(round(velocity_addition(0.5 * 299792458.0, 0.5 * 299792458.0) / 299792458.0, 4))\nprint(round(velocity_addition(299792458.0, 0.9 * 299792458.0) / 299792458.0, 6))\nprint(round(velocity_addition(0.6 * 299792458.0, 0.6 * 299792458.0) / 299792458.0, 4))\n",
+   "tests": [
+    {
+     "name": "100 m/s + 200 m/s ≈ 300.0 m/s (Galilean limit for v << c)",
+     "code": "{{FUNC}}\nprint(round(velocity_addition(100.0, 200.0), 4))",
+     "expected": "300.0\n"
+    },
+    {
+     "name": "0.5c + 0.5c = 0.8c (not c)",
+     "code": "{{FUNC}}\nprint(round(velocity_addition(0.5 * 299792458.0, 0.5 * 299792458.0) / 299792458.0, 4))",
+     "expected": "0.8\n"
+    },
+    {
+     "name": "c + 0.9c = c (light speed is invariant)",
+     "code": "{{FUNC}}\nprint(round(velocity_addition(299792458.0, 0.9 * 299792458.0) / 299792458.0, 6))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "0.6c + 0.6c ≈ 0.8824c",
+     "code": "{{FUNC}}\nprint(round(velocity_addition(0.6 * 299792458.0, 0.6 * 299792458.0) / 299792458.0, 4))",
+     "expected": "0.8824\n"
+    }
+   ]
+  },
+  {
+   "id": "relativistic-doppler",
+   "title": "Relativistic Doppler Effect",
+   "chapterId": "kinematics",
+   "content": "## The Relativistic Doppler Effect\n\nThe classical Doppler effect shifts sound frequencies when source and observer move relative to each other. Light has a similar effect, but with a crucial difference: because of time dilation, there is a frequency shift even for **transverse** (sideways) motion.\n\n### Longitudinal Doppler\n\nFor a source moving directly **away** from the observer at velocity $v$ (recession), the observed frequency is:\n\n$$f_{\\text{obs}} = f_0\\sqrt{\\frac{1 - \\beta}{1 + \\beta}}$$\n\nFor a source moving directly **toward** the observer (approach):\n\n$$f_{\\text{obs}} = f_0\\sqrt{\\frac{1 + \\beta}{1 - \\beta}}$$\n\nwhere $\\beta = v/c$ and $f_0$ is the emitted frequency.\n\n### Behaviour\n\n| $\\beta$ | Receding factor | Approaching factor |\n|---------|----------------|--------------------|\n| $0$ | $1$ (no shift) | $1$ (no shift) |\n| $0.6$ | $0.5$ (redshifted by half) | $2$ (blueshifted double) |\n| $0.8$ | $1/3$ | $3$ |\n\nNotice that at $\\beta = 0.6$: $\\sqrt{0.4/1.6} = \\sqrt{1/4} = 0.5$, so the observed frequency is halved.\n\n### Symmetry Property\n\nFor any speed $v$, the product of the receding and approaching factors equals $1$:\n\n$$f_{\\text{recede}} \\times f_{\\text{approach}} = f_0\\sqrt{\\frac{1-\\beta}{1+\\beta}} \\times f_0\\sqrt{\\frac{1+\\beta}{1-\\beta}} = f_0^2$$\n\nThis is a useful sanity check.\n\n### Cosmological Redshift\n\nGalaxies receding from us (due to cosmic expansion) have their light redshifted. The redshift parameter $z = (f_0 - f_{\\text{obs}})/f_{\\text{obs}}$ quantifies this. A galaxy at $z = 1$ has its light frequency halved.\n\n### Your Task\n\nImplement:\n- `doppler_receding(f0, v)` — observed frequency when source moves away\n- `doppler_approaching(f0, v)` — observed frequency when source moves toward observer\n\nUse $c = 299792458.0$ m/s, defined inside each function.",
+   "starterCode": "import math\n\ndef doppler_receding(f0, v):\n    c = 299792458.0\n    beta = v / c\n    # TODO: return f0 * sqrt((1 - beta) / (1 + beta))\n    pass\n\ndef doppler_approaching(f0, v):\n    c = 299792458.0\n    beta = v / c\n    # TODO: return f0 * sqrt((1 + beta) / (1 - beta))\n    pass\n\nprint(round(doppler_receding(1000.0, 0), 1))\nprint(round(doppler_receding(1000.0, 0.6 * 299792458.0), 1))\nprint(round(doppler_approaching(1000.0, 0.6 * 299792458.0), 1))\nprint(round(doppler_receding(1000.0, 0.8 * 299792458.0) * doppler_approaching(1000.0, 0.8 * 299792458.0), 1))\n",
+   "solution": "import math\n\ndef doppler_receding(f0, v):\n    c = 299792458.0\n    beta = v / c\n    return f0 * math.sqrt((1 - beta) / (1 + beta))\n\ndef doppler_approaching(f0, v):\n    c = 299792458.0\n    beta = v / c\n    return f0 * math.sqrt((1 + beta) / (1 - beta))\n\nprint(round(doppler_receding(1000.0, 0), 1))\nprint(round(doppler_receding(1000.0, 0.6 * 299792458.0), 1))\nprint(round(doppler_approaching(1000.0, 0.6 * 299792458.0), 1))\nprint(round(doppler_receding(1000.0, 0.8 * 299792458.0) * doppler_approaching(1000.0, 0.8 * 299792458.0), 1))\n",
+   "tests": [
+    {
+     "name": "no shift at v=0: doppler_receding(1000.0, 0) = 1000.0 Hz",
+     "code": "{{FUNC}}\nprint(round(doppler_receding(1000.0, 0), 1))",
+     "expected": "1000.0\n"
+    },
+    {
+     "name": "0.6c recession halves frequency: doppler_receding(1000.0, 0.6c) = 500.0 Hz",
+     "code": "{{FUNC}}\nprint(round(doppler_receding(1000.0, 0.6 * 299792458.0), 1))",
+     "expected": "500.0\n"
+    },
+    {
+     "name": "0.6c approach doubles frequency: doppler_approaching(1000.0, 0.6c) = 2000.0 Hz",
+     "code": "{{FUNC}}\nprint(round(doppler_approaching(1000.0, 0.6 * 299792458.0), 1))",
+     "expected": "2000.0\n"
+    },
+    {
+     "name": "symmetry: receding × approaching = f0² = 1000000.0 at 0.8c",
+     "code": "{{FUNC}}\nprint(round(doppler_receding(1000.0, 0.8 * 299792458.0) * doppler_approaching(1000.0, 0.8 * 299792458.0), 1))",
+     "expected": "1000000.0\n"
+    }
+   ]
+  },
+  {
+   "id": "lorentz-transform",
+   "title": "The Lorentz Transformation",
+   "chapterId": "spacetime",
+   "content": "## The Lorentz Transformation\n\nThe Lorentz transformation is the relativistic replacement for the Galilean transformation. It tells you how to convert spacetime coordinates $(x, t)$ measured in frame $S$ into coordinates $(x', t')$ measured in frame $S'$, where $S'$ moves at velocity $v$ along the $x$-axis relative to $S$:\n\n$$x' = \\gamma(x - vt), \\quad t' = \\gamma\\!\\left(t - \\frac{vx}{c^2}\\right)$$\n\nThe factor $\\gamma = 1/\\sqrt{1-v^2/c^2}$ appears in both equations — space and time are mixed together. This is the mathematical heart of special relativity: there is no absolute time, only spacetime.\n\n### The Inverse Transformation\n\nTo go back from $S'$ to $S$, replace $v$ with $-v$ (the primed frame moves at $+v$ relative to $S$, so $S$ moves at $-v$ relative to $S'$):\n\n$$x = \\gamma(x' + vt'), \\quad t = \\gamma\\!\\left(t' + \\frac{vx'}{c^2}\\right)$$\n\n### Key Example (v = 0.6c, γ = 1.25)\n\nConsider an event at $x = 3c$ m, $t = 5$ s. In the moving frame:\n\n$$x' = 1.25 \\times (3c - 0.6c \\times 5) = 1.25 \\times 0 = 0$$\n$$t' = 1.25 \\times \\left(5 - \\frac{0.6 \\times 3c}{c^2}\\right) = 1.25 \\times 3.2 = 4.0 \\text{ s}$$\n\nThe spatial separation vanishes in the moving frame — both events happen at the same location.\n\n### Your Task\n\nImplement `lorentz_x(x, t, v)` returning the transformed position $x'$, and `lorentz_t(x, t, v)` returning the transformed time $t'$. Use $c = 299792458.0$ m/s defined **inside** each function.",
+   "starterCode": "import math\n\ndef lorentz_x(x, t, v):\n    c = 299792458.0\n    # gamma = 1 / sqrt(1 - (v/c)^2)\n    # x' = gamma * (x - v*t)\n    pass\n\ndef lorentz_t(x, t, v):\n    c = 299792458.0\n    # gamma = 1 / sqrt(1 - (v/c)^2)\n    # t' = gamma * (t - v*x/c^2)\n    pass\n\nprint(round(lorentz_x(1e9, 5.0, 0), 1))\nprint(round(lorentz_x(3 * 299792458.0, 5.0, 0.6 * 299792458.0), 4))\nprint(round(lorentz_t(3 * 299792458.0, 5.0, 0.6 * 299792458.0), 4))\nprint(round(lorentz_x(0.0, 2.0, 0.6 * 299792458.0) / 299792458.0, 4))\n",
+   "solution": "import math\n\ndef lorentz_x(x, t, v):\n    c = 299792458.0\n    gamma = 1.0 / math.sqrt(1 - (v / c) ** 2)\n    return gamma * (x - v * t)\n\ndef lorentz_t(x, t, v):\n    c = 299792458.0\n    gamma = 1.0 / math.sqrt(1 - (v / c) ** 2)\n    return gamma * (t - v * x / c ** 2)\n\nprint(round(lorentz_x(1e9, 5.0, 0), 1))\nprint(round(lorentz_x(3 * 299792458.0, 5.0, 0.6 * 299792458.0), 4))\nprint(round(lorentz_t(3 * 299792458.0, 5.0, 0.6 * 299792458.0), 4))\nprint(round(lorentz_x(0.0, 2.0, 0.6 * 299792458.0) / 299792458.0, 4))\n",
+   "tests": [
+    {
+     "name": "Identity at v=0: lorentz_x(1e9, 5.0, 0) = 1000000000.0",
+     "code": "{{FUNC}}\nprint(round(lorentz_x(1e9, 5.0, 0), 1))",
+     "expected": "1000000000.0\n"
+    },
+    {
+     "name": "v=0.6c, x=3c m, t=5 s → x'=0.0 (same location in moving frame)",
+     "code": "{{FUNC}}\nprint(round(lorentz_x(3 * 299792458.0, 5.0, 0.6 * 299792458.0), 4))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "v=0.6c, x=3c m, t=5 s → t'=4.0 s",
+     "code": "{{FUNC}}\nprint(round(lorentz_t(3 * 299792458.0, 5.0, 0.6 * 299792458.0), 4))",
+     "expected": "4.0\n"
+    },
+    {
+     "name": "v=0.6c, x=0, t=2 s → x'/c = -1.5 (γ × 0.6c × 2 s / c)",
+     "code": "{{FUNC}}\nprint(round(lorentz_x(0.0, 2.0, 0.6 * 299792458.0) / 299792458.0, 4))",
+     "expected": "-1.5\n"
+    }
+   ]
+  },
+  {
+   "id": "spacetime-interval",
+   "title": "The Spacetime Interval",
+   "chapterId": "spacetime",
+   "content": "## The Spacetime Interval\n\nThe Lorentz transformation mixes space and time — different observers disagree on $\\Delta x$ and $\\Delta t$ separately. But there is a quantity they all agree on: the **spacetime interval**:\n\n$$s^2 = c^2 \\Delta t^2 - \\Delta x^2$$\n\n(Using the $+---$ metric signature.) No matter which inertial frame you compute this in, you get the same number. It is the relativistic generalisation of the distance formula.\n\n### Classification of Intervals\n\n| $s^2$ | Type | Meaning |\n|--------|------|---------|\n| $s^2 > 0$ | **Timelike** | A signal slower than $c$ can connect the events; they are causally related |\n| $s^2 = 0$ | **Lightlike** | Only a light ray connects them; they lie on the light cone |\n| $s^2 < 0$ | **Spacelike** | No causal connection is possible; observers disagree on the order |\n\n### Proper Time\n\nFor a timelike interval, the **proper time** $\\Delta\\tau$ is the time measured by a clock that travels directly between the two events:\n\n$$\\Delta\\tau = \\frac{\\sqrt{s^2}}{c}$$\n\n### Invariance Example\n\nEvent: $\\Delta t = 5$ s, $\\Delta x = 3c$ m. Then $s^2 = 25c^2 - 9c^2 = 16c^2$. After a Lorentz boost to $v = 0.6c$ ($\\gamma = 1.25$): $\\Delta t' = 4$ s, $\\Delta x' = 0$. So $s^2{}'= 16c^2 - 0 = 16c^2$. Invariant confirmed.\n\n### Your Task\n\nImplement `spacetime_interval_sq(delta_t, delta_x)` returning $s^2 = c^2 \\Delta t^2 - \\Delta x^2$, and `interval_type(s_sq)` returning `\"timelike\"`, `\"lightlike\"`, or `\"spacelike\"`. Use $c = 299792458.0$ m/s defined **inside** each function.",
+   "starterCode": "def spacetime_interval_sq(delta_t, delta_x):\n    c = 299792458.0\n    # s^2 = c^2 * delta_t^2 - delta_x^2\n    pass\n\ndef interval_type(s_sq):\n    # return \"timelike\", \"lightlike\", or \"spacelike\"\n    pass\n\nprint(spacetime_interval_sq(1.0, 299792458.0))\nprint(interval_type(spacetime_interval_sq(2.0, 299792458.0)))\nprint(interval_type(spacetime_interval_sq(1.0, 2 * 299792458.0)))\nprint(round(spacetime_interval_sq(5.0, 3 * 299792458.0) / 299792458.0 ** 2, 4))\n",
+   "solution": "def spacetime_interval_sq(delta_t, delta_x):\n    c = 299792458.0\n    return c ** 2 * delta_t ** 2 - delta_x ** 2\n\ndef interval_type(s_sq):\n    if s_sq > 0:\n        return \"timelike\"\n    elif s_sq == 0:\n        return \"lightlike\"\n    else:\n        return \"spacelike\"\n\nprint(spacetime_interval_sq(1.0, 299792458.0))\nprint(interval_type(spacetime_interval_sq(2.0, 299792458.0)))\nprint(interval_type(spacetime_interval_sq(1.0, 2 * 299792458.0)))\nprint(round(spacetime_interval_sq(5.0, 3 * 299792458.0) / 299792458.0 ** 2, 4))\n",
+   "tests": [
+    {
+     "name": "Light signal (delta_x = c * delta_t) → s² = 0.0 (lightlike)",
+     "code": "{{FUNC}}\nprint(spacetime_interval_sq(1.0, 299792458.0))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "delta_t=2 s, delta_x=c m → timelike (s² = 3c² > 0)",
+     "code": "{{FUNC}}\nprint(interval_type(spacetime_interval_sq(2.0, 299792458.0)))",
+     "expected": "timelike\n"
+    },
+    {
+     "name": "delta_t=1 s, delta_x=2c m → spacelike (s² = -3c² < 0)",
+     "code": "{{FUNC}}\nprint(interval_type(spacetime_interval_sq(1.0, 2 * 299792458.0)))",
+     "expected": "spacelike\n"
+    },
+    {
+     "name": "Invariance: delta_t=5 s, delta_x=3c m → s²/c² = 16.0",
+     "code": "{{FUNC}}\nprint(round(spacetime_interval_sq(5.0, 3 * 299792458.0) / 299792458.0 ** 2, 4))",
+     "expected": "16.0\n"
+    }
+   ]
+  },
+  {
+   "id": "proper-time",
+   "title": "Proper Time and the Twin Paradox",
+   "chapterId": "spacetime",
+   "content": "## Proper Time\n\nEvery clock measures its own **proper time** $\\tau$ — the time elapsed along its own worldline. For a clock moving at constant velocity $v$ for coordinate time $\\Delta t$:\n\n$$\\Delta\\tau = \\frac{\\Delta t}{\\gamma} = \\Delta t\\sqrt{1 - \\frac{v^2}{c^2}}$$\n\nBecause $\\gamma \\geq 1$, proper time is always less than or equal to coordinate time. Moving clocks run slow — **time dilation**.\n\n### The Twin Paradox\n\nAlice stays on Earth; Bob travels at $v = 0.8c$ for $T/2$ then returns. Earth's coordinate time for the round trip is $T$. Bob's proper time is:\n\n$$\\tau_\\text{Bob} = \\frac{T}{\\gamma}$$\n\nFor $v = 0.8c$, $\\gamma = 5/3 \\approx 1.667$, so Bob ages only $0.6 T$ — he returns younger than Alice.\n\nThere is no paradox: Bob's worldline is not straight (he decelerates and turns around), so the situation is not symmetric. Alice follows the straight worldline between the two events — which is the worldline of maximum proper time (the spacetime geodesic).\n\n| $v/c$ | $\\gamma$ | Bob ages (T=20 yr) |\n|--------|---------|-----------------|\n| 0.6 | 1.25 | 16 yr |\n| 0.8 | 1.667 | 12 yr |\n| 0.99 | ≈7.09 | ≈2.82 yr |\n\n### Your Task\n\nImplement `proper_time(t, v)` returning the proper time for coordinate time $t$ at constant speed $v$, and `twin_age_difference(T, v)` returning how much less the traveling twin ages compared to the stay-at-home twin. Use $c = 299792458.0$ m/s defined **inside** each function.",
+   "starterCode": "import math\n\ndef proper_time(t, v):\n    c = 299792458.0\n    # tau = t / gamma = t * sqrt(1 - (v/c)^2)\n    pass\n\ndef twin_age_difference(T, v):\n    \"\"\"T: coordinate time for the round trip.\n    Returns how much less the traveling twin ages.\"\"\"\n    c = 299792458.0\n    pass\n\nprint(round(proper_time(10.0, 0), 1))\nprint(round(proper_time(10.0, 0.6 * 299792458.0), 4))\nprint(round(proper_time(10.0, 0.8 * 299792458.0), 4))\nprint(round(twin_age_difference(20.0, 0.8 * 299792458.0), 4))\n",
+   "solution": "import math\n\ndef proper_time(t, v):\n    c = 299792458.0\n    gamma = 1.0 / math.sqrt(1 - (v / c) ** 2)\n    return t / gamma\n\ndef twin_age_difference(T, v):\n    \"\"\"T: coordinate time for the round trip.\n    Returns how much less the traveling twin ages.\"\"\"\n    c = 299792458.0\n    gamma = 1.0 / math.sqrt(1 - (v / c) ** 2)\n    stay_home_age = T\n    traveler_age = T / gamma\n    return stay_home_age - traveler_age\n\nprint(round(proper_time(10.0, 0), 1))\nprint(round(proper_time(10.0, 0.6 * 299792458.0), 4))\nprint(round(proper_time(10.0, 0.8 * 299792458.0), 4))\nprint(round(twin_age_difference(20.0, 0.8 * 299792458.0), 4))\n",
+   "tests": [
+    {
+     "name": "v=0: proper_time(10.0, 0) = 10.0 (no dilation at rest)",
+     "code": "{{FUNC}}\nprint(round(proper_time(10.0, 0), 1))",
+     "expected": "10.0\n"
+    },
+    {
+     "name": "v=0.6c: proper_time(10.0, 0.6c) = 8.0 s (γ=1.25)",
+     "code": "{{FUNC}}\nprint(round(proper_time(10.0, 0.6 * 299792458.0), 4))",
+     "expected": "8.0\n"
+    },
+    {
+     "name": "v=0.8c: proper_time(10.0, 0.8c) = 6.0 s (γ=5/3)",
+     "code": "{{FUNC}}\nprint(round(proper_time(10.0, 0.8 * 299792458.0), 4))",
+     "expected": "6.0\n"
+    },
+    {
+     "name": "Twin paradox: T=20 yr, v=0.8c → age difference = 8.0 yr",
+     "code": "{{FUNC}}\nprint(round(twin_age_difference(20.0, 0.8 * 299792458.0), 4))",
+     "expected": "8.0\n"
+    }
+   ]
+  },
+  {
+   "id": "rapidity",
+   "title": "Rapidity",
+   "chapterId": "spacetime",
+   "content": "## Rapidity\n\nVelocity is a poor coordinate for relativistic motion — it is bounded by $c$ and the relativistic addition formula is unwieldy. **Rapidity** $\\phi$ is the natural alternative:\n\n$$\\tanh\\phi = \\beta = \\frac{v}{c}, \\quad \\phi = \\text{arctanh}(\\beta)$$\n\nRapidity ranges from $-\\infty$ to $+\\infty$, has no upper bound, and makes velocity addition trivially additive:\n\n$$\\phi_\\text{total} = \\phi_1 + \\phi_2$$\n\nConverting back: $v = c\\tanh\\phi$.\n\n### Why It Works\n\nThe Lorentz transformation in rapidity form is a hyperbolic rotation — exactly like a Euclidean rotation but with $\\cosh$ and $\\sinh$ instead of $\\cos$ and $\\sin$:\n\n$$\\gamma = \\cosh\\phi, \\quad \\gamma\\beta = \\sinh\\phi$$\n\n### Velocity Addition Example\n\nTwo ships each travel at $0.5c$ in the same direction. Classical result: $v = c$. Relativistic result using rapidity:\n\n$$\\phi_\\text{total} = 2\\,\\text{arctanh}(0.5) \\approx 1.0986$$\n\n$$v = c\\tanh(1.0986) = 0.8c$$\n\nNo matter how many $0.5c$ boosts you stack, you never reach $c$.\n\n### Your Task\n\nImplement `rapidity(v)` returning $\\phi = \\text{arctanh}(v/c)$, `velocity_from_rapidity(phi)` returning $v = c\\tanh\\phi$, and `add_rapidities(phi1, phi2)` returning the resulting velocity $c\\tanh(\\phi_1 + \\phi_2)$. Use $c = 299792458.0$ m/s defined **inside** each function.",
+   "starterCode": "import math\n\ndef rapidity(v):\n    c = 299792458.0\n    # phi = atanh(v / c)\n    pass\n\ndef velocity_from_rapidity(phi):\n    c = 299792458.0\n    # v = c * tanh(phi)\n    pass\n\ndef add_rapidities(phi1, phi2):\n    c = 299792458.0\n    # total rapidity, then convert back to velocity\n    pass\n\nprint(round(rapidity(0), 4))\nprint(round(rapidity(0.6 * 299792458.0), 4))\nprint(round(velocity_from_rapidity(rapidity(0.8 * 299792458.0)) / 299792458.0, 4))\nprint(round(add_rapidities(rapidity(0.5 * 299792458.0), rapidity(0.5 * 299792458.0)) / 299792458.0, 4))\n",
+   "solution": "import math\n\ndef rapidity(v):\n    c = 299792458.0\n    beta = v / c\n    return math.atanh(beta)\n\ndef velocity_from_rapidity(phi):\n    c = 299792458.0\n    return c * math.tanh(phi)\n\ndef add_rapidities(phi1, phi2):\n    c = 299792458.0\n    total_phi = phi1 + phi2\n    return c * math.tanh(total_phi)\n\nprint(round(rapidity(0), 4))\nprint(round(rapidity(0.6 * 299792458.0), 4))\nprint(round(velocity_from_rapidity(rapidity(0.8 * 299792458.0)) / 299792458.0, 4))\nprint(round(add_rapidities(rapidity(0.5 * 299792458.0), rapidity(0.5 * 299792458.0)) / 299792458.0, 4))\n",
+   "tests": [
+    {
+     "name": "rapidity(0) = 0.0 (at rest)",
+     "code": "{{FUNC}}\nprint(round(rapidity(0), 4))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "rapidity(0.6c) = atanh(0.6) ≈ 0.6931",
+     "code": "{{FUNC}}\nprint(round(rapidity(0.6 * 299792458.0), 4))",
+     "expected": "0.6931\n"
+    },
+    {
+     "name": "Round-trip: velocity_from_rapidity(rapidity(0.8c)) / c = 0.8",
+     "code": "{{FUNC}}\nprint(round(velocity_from_rapidity(rapidity(0.8 * 299792458.0)) / 299792458.0, 4))",
+     "expected": "0.8\n"
+    },
+    {
+     "name": "0.5c + 0.5c via rapidity addition = 0.8c",
+     "code": "{{FUNC}}\nprint(round(add_rapidities(rapidity(0.5 * 299792458.0), rapidity(0.5 * 299792458.0)) / 299792458.0, 4))",
+     "expected": "0.8\n"
+    }
+   ]
+  },
+  {
+   "id": "relativistic-momentum",
+   "title": "Relativistic Momentum",
+   "chapterId": "dynamics",
+   "content": "## Relativistic Momentum\n\nClassical momentum $p = mv$ is not conserved in all inertial frames. The relativistic fix multiplies by $\\gamma$:\n\n$$p = \\gamma m v = \\frac{mv}{\\sqrt{1 - v^2/c^2}}$$\n\nwhere $m$ is the **rest mass** — an invariant property of the particle. At low speeds $\\gamma \\approx 1$ and we recover $p \\approx mv$. As $v \\to c$, $p \\to \\infty$: no finite force can push a massive object to light speed.\n\n### Force and Momentum\n\nNewton's second law keeps the same form in relativity: $F = dp/dt$. But since $p = \\gamma mv$ and $\\gamma$ itself depends on $v$, the force needed to maintain constant acceleration grows without bound as $v \\to c$.\n\n### Momentum Ratio\n\nThe ratio of relativistic to classical momentum is simply $\\gamma$:\n\n$$\\frac{p_\\text{rel}}{p_\\text{class}} = \\gamma$$\n\n| $v/c$ | $\\gamma$ | Ratio |\n|--------|---------|-------|\n| 0.1 | 1.005 | 0.5% correction |\n| 0.6 | 1.25 | 25% correction |\n| 0.8 | 1.667 | 67% correction |\n| 0.99 | ≈7.09 | 609% correction |\n\n### Your Task\n\nImplement `relativistic_momentum(m, v)` returning $p = \\gamma mv$, and `momentum_ratio(v)` returning $\\gamma$ — the factor by which relativistic momentum exceeds classical momentum. Use $c = 299792458.0$ m/s defined **inside** each function.",
+   "starterCode": "import math\n\ndef relativistic_momentum(m, v):\n    c = 299792458.0\n    # gamma = 1 / sqrt(1 - (v/c)^2)\n    # p = gamma * m * v\n    pass\n\ndef momentum_ratio(v):\n    c = 299792458.0\n    # return gamma = 1 / sqrt(1 - (v/c)^2)\n    pass\n\nprint(relativistic_momentum(1.0, 0))\nprint(round(relativistic_momentum(1.0, 0.6 * 299792458.0) / 299792458.0, 4))\nprint(round(momentum_ratio(0.8 * 299792458.0), 4))\nprint(round(relativistic_momentum(10.0, 100.0), 4))\n",
+   "solution": "import math\n\ndef relativistic_momentum(m, v):\n    c = 299792458.0\n    gamma = 1.0 / math.sqrt(1 - (v / c) ** 2)\n    return gamma * m * v\n\ndef momentum_ratio(v):\n    c = 299792458.0\n    return 1.0 / math.sqrt(1 - (v / c) ** 2)\n\nprint(relativistic_momentum(1.0, 0))\nprint(round(relativistic_momentum(1.0, 0.6 * 299792458.0) / 299792458.0, 4))\nprint(round(momentum_ratio(0.8 * 299792458.0), 4))\nprint(round(relativistic_momentum(10.0, 100.0), 4))\n",
+   "tests": [
+    {
+     "name": "v=0: relativistic_momentum(1.0, 0) = 0.0",
+     "code": "{{FUNC}}\nprint(relativistic_momentum(1.0, 0))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "v=0.6c, m=1 kg: p/c = 0.75 (γ=1.25, p=1.25×0.6c)",
+     "code": "{{FUNC}}\nprint(round(relativistic_momentum(1.0, 0.6 * 299792458.0) / 299792458.0, 4))",
+     "expected": "0.75\n"
+    },
+    {
+     "name": "momentum_ratio(0.8c) = 1.6667 (γ = 5/3)",
+     "code": "{{FUNC}}\nprint(round(momentum_ratio(0.8 * 299792458.0), 4))",
+     "expected": "1.6667\n"
+    },
+    {
+     "name": "Classical limit: m=10 kg, v=100 m/s → p ≈ 1000.0 kg·m/s",
+     "code": "{{FUNC}}\nprint(round(relativistic_momentum(10.0, 100.0), 4))",
+     "expected": "1000.0\n"
+    }
+   ]
+  },
+  {
+   "id": "relativistic-energy",
+   "title": "Relativistic Energy",
+   "chapterId": "dynamics",
+   "content": "## Relativistic Energy\n\nEinstein's most famous equation gives the **rest energy** of a particle:\n\n$$E_0 = mc^2$$\n\nThis is the energy locked in a particle's mass — even at complete rest. The **total relativistic energy** includes the kinetic contribution via the Lorentz factor $\\gamma$:\n\n$$E = \\gamma mc^2$$\n\nThe **kinetic energy** is the difference between total and rest energy:\n\n$$K = E - E_0 = (\\gamma - 1)mc^2$$\n\n### Classical Limit\n\nWhen $v \\ll c$, the Taylor expansion of $\\gamma$ gives:\n\n$$K \\approx \\frac{1}{2}mv^2$$\n\nThis recovers the Newtonian result, confirming relativity reduces to classical mechanics at low speeds.\n\n### Your Task\n\nImplement:\n- `rest_energy(m)` — returns $E_0 = mc^2$\n- `total_energy(m, v)` — returns $E = \\gamma mc^2$\n- `kinetic_energy(m, v)` — returns $K = (\\gamma - 1)mc^2$\n\nUse $c = 299792458.0$ m/s defined **inside** each function.",
+   "starterCode": "import math\n\ndef rest_energy(m):\n    c = 299792458.0\n    # E0 = m * c^2\n    pass\n\ndef total_energy(m, v):\n    c = 299792458.0\n    # gamma * m * c^2\n    pass\n\ndef kinetic_energy(m, v):\n    c = 299792458.0\n    # (gamma - 1) * m * c^2\n    pass\n\nprint(round(rest_energy(1.0) / 1e16, 4))\nprint(round(total_energy(1.0, 0.6 * 299792458.0) / rest_energy(1.0), 4))\nprint(round(kinetic_energy(1.0, 0.8 * 299792458.0) / rest_energy(1.0), 4))\nprint(round(kinetic_energy(1.0, 0.99 * 299792458.0) / rest_energy(1.0), 4))\n",
+   "solution": "import math\n\ndef rest_energy(m):\n    c = 299792458.0\n    return m * c ** 2\n\ndef total_energy(m, v):\n    c = 299792458.0\n    gamma = 1.0 / math.sqrt(1 - (v / c) ** 2)\n    return gamma * m * c ** 2\n\ndef kinetic_energy(m, v):\n    c = 299792458.0\n    gamma = 1.0 / math.sqrt(1 - (v / c) ** 2)\n    return (gamma - 1) * m * c ** 2\n\nprint(round(rest_energy(1.0) / 1e16, 4))\nprint(round(total_energy(1.0, 0.6 * 299792458.0) / rest_energy(1.0), 4))\nprint(round(kinetic_energy(1.0, 0.8 * 299792458.0) / rest_energy(1.0), 4))\nprint(round(kinetic_energy(1.0, 0.99 * 299792458.0) / rest_energy(1.0), 4))\n",
+   "tests": [
+    {
+     "name": "rest_energy(1 kg) / 1e16 = 8.9876 (≈ c² × 10⁻¹⁶)",
+     "code": "{{FUNC}}\nprint(round(rest_energy(1.0) / 1e16, 4))",
+     "expected": "8.9876\n"
+    },
+    {
+     "name": "total_energy at v=0.6c: ratio to rest energy = γ = 1.25",
+     "code": "{{FUNC}}\nprint(round(total_energy(1.0, 0.6 * 299792458.0) / rest_energy(1.0), 4))",
+     "expected": "1.25\n"
+    },
+    {
+     "name": "kinetic_energy at v=0.8c: ratio to rest energy = γ−1 = 2/3 ≈ 0.6667",
+     "code": "{{FUNC}}\nprint(round(kinetic_energy(1.0, 0.8 * 299792458.0) / rest_energy(1.0), 4))",
+     "expected": "0.6667\n"
+    },
+    {
+     "name": "kinetic_energy at v=0.99c: ratio to rest energy = γ−1 ≈ 6.0888",
+     "code": "{{FUNC}}\nprint(round(kinetic_energy(1.0, 0.99 * 299792458.0) / rest_energy(1.0), 4))",
+     "expected": "6.0888\n"
+    }
+   ]
+  },
+  {
+   "id": "energy-momentum",
+   "title": "Energy-Momentum Relation",
+   "chapterId": "dynamics",
+   "content": "## Energy-Momentum Relation\n\nEnergy and momentum unite into a 4-vector in special relativity. The **energy-momentum relation** is the relativistic counterpart of $E = p^2/2m$:\n\n$$E^2 = (pc)^2 + (mc^2)^2$$\n\nThis relation is **Lorentz-invariant** — every observer agrees on it, regardless of their relative motion. Unlike $E = \\gamma mc^2$ or $p = \\gamma mv$, it does not reference the particle's velocity at all.\n\n### Special Cases\n\n- **At rest** ($p = 0$): recovers $E = mc^2$\n- **Photon** ($m = 0$): gives $E = pc$, so light carries momentum proportional to its energy\n\n### Your Task\n\nImplement:\n- `energy_from_momentum(m, p)` — computes $E = \\sqrt{(pc)^2 + (mc^2)^2}$\n- `momentum_from_energy(m, E)` — inverts to get $p = \\sqrt{E^2 - (mc^2)^2} / c$\n\nUse $c = 299792458.0$ m/s defined **inside** each function.",
+   "starterCode": "import math\n\ndef energy_from_momentum(m, p):\n    c = 299792458.0\n    # sqrt((p*c)^2 + (m*c^2)^2)\n    pass\n\ndef momentum_from_energy(m, E):\n    c = 299792458.0\n    # sqrt(E^2 - (m*c^2)^2) / c\n    pass\n\nprint(round(energy_from_momentum(1.0, 0.0) / 1e16, 4))\nprint(round(energy_from_momentum(0.0, 1.0), 4))\nprint(round(momentum_from_energy(0.0, energy_from_momentum(0.0, 2.0)), 4))\nprint(round(energy_from_momentum(1.0, 0.75 * 299792458.0) / 299792458.0 ** 2, 4))\n",
+   "solution": "import math\n\ndef energy_from_momentum(m, p):\n    c = 299792458.0\n    return math.sqrt((p * c) ** 2 + (m * c ** 2) ** 2)\n\ndef momentum_from_energy(m, E):\n    c = 299792458.0\n    return math.sqrt(E ** 2 - (m * c ** 2) ** 2) / c\n\nprint(round(energy_from_momentum(1.0, 0.0) / 1e16, 4))\nprint(round(energy_from_momentum(0.0, 1.0), 4))\nprint(round(momentum_from_energy(0.0, energy_from_momentum(0.0, 2.0)), 4))\nprint(round(energy_from_momentum(1.0, 0.75 * 299792458.0) / 299792458.0 ** 2, 4))\n",
+   "tests": [
+    {
+     "name": "At rest (p=0): E = mc², ratio to 1e16 = 8.9876",
+     "code": "{{FUNC}}\nprint(round(energy_from_momentum(1.0, 0.0) / 1e16, 4))",
+     "expected": "8.9876\n"
+    },
+    {
+     "name": "Photon (m=0, p=1): E = pc = c = 299792458.0",
+     "code": "{{FUNC}}\nprint(round(energy_from_momentum(0.0, 1.0), 4))",
+     "expected": "299792458.0\n"
+    },
+    {
+     "name": "Round-trip photon: momentum_from_energy(energy_from_momentum(m=0, p=2)) = 2.0",
+     "code": "{{FUNC}}\nprint(round(momentum_from_energy(0.0, energy_from_momentum(0.0, 2.0)), 4))",
+     "expected": "2.0\n"
+    },
+    {
+     "name": "v=0.6c, m=1 kg, p=0.75c: E/c² = γm = 1.25",
+     "code": "{{FUNC}}\nprint(round(energy_from_momentum(1.0, 0.75 * 299792458.0) / 299792458.0 ** 2, 4))",
+     "expected": "1.25\n"
+    }
+   ]
+  },
+  {
+   "id": "four-vectors",
+   "title": "Four-Vectors",
+   "chapterId": "dynamics",
+   "content": "## Four-Vectors\n\nIn special relativity, space and time mix under Lorentz transformations. The natural language for this is **4-vectors** — objects with one time component and three space components that transform covariantly.\n\n### Common 4-Vectors\n\n| Name | Components |\n|------|-----------|\n| 4-position | $(ct,\\ x,\\ y,\\ z)$ |\n| 4-velocity | $\\gamma(c,\\ v_x,\\ v_y,\\ v_z)$ |\n| 4-momentum | $(E/c,\\ p_x,\\ p_y,\\ p_z)$ |\n\n### Minkowski Norm\n\nUsing the $+{-}{-}{-}$ signature, the **Minkowski norm squared** is:\n\n$$|A|^2 = A_t^2 - A_x^2 - A_y^2 - A_z^2$$\n\nThis quantity is **Lorentz-invariant** — all observers agree on it.\n\n### Invariant Mass\n\nFor the 4-momentum, the norm gives the invariant mass:\n\n$$|p|^2 = (E/c)^2 - |\\vec{p}|^2 = (mc)^2$$\n\nA **lightlike** vector (photon) has $|A|^2 = 0$. A **timelike** vector has $|A|^2 > 0$.\n\n### Your Task\n\nImplement:\n- `minkowski_norm_sq(at, ax, ay, az)` — computes $A_t^2 - A_x^2 - A_y^2 - A_z^2$\n- `invariant_mass(E, px, py, pz)` — returns mass in kg given $E$ in J and momentum in kg⋅m/s\n\nUse $c = 299792458.0$ m/s defined **inside** each function that needs it.",
+   "starterCode": "import math\n\ndef minkowski_norm_sq(at, ax, ay, az):\n    # at^2 - ax^2 - ay^2 - az^2\n    pass\n\ndef invariant_mass(E, px, py, pz):\n    c = 299792458.0\n    # sqrt(max(0, E^2 - |p|^2 * c^2)) / c^2\n    pass\n\nprint(minkowski_norm_sq(1.0, 1.0, 0.0, 0.0))\nprint(minkowski_norm_sq(2.0, 1.0, 0.0, 0.0))\nprint(round(invariant_mass(299792458.0 ** 2, 0.0, 0.0, 0.0), 4))\nprint(round(invariant_mass(1.25 * 299792458.0 ** 2, 0.75 * 299792458.0, 0.0, 0.0), 4))\n",
+   "solution": "import math\n\ndef minkowski_norm_sq(at, ax, ay, az):\n    return at ** 2 - ax ** 2 - ay ** 2 - az ** 2\n\ndef invariant_mass(E, px, py, pz):\n    c = 299792458.0\n    p_sq = px ** 2 + py ** 2 + pz ** 2\n    return math.sqrt(max(0, E ** 2 - p_sq * c ** 2)) / c ** 2\n\nprint(minkowski_norm_sq(1.0, 1.0, 0.0, 0.0))\nprint(minkowski_norm_sq(2.0, 1.0, 0.0, 0.0))\nprint(round(invariant_mass(299792458.0 ** 2, 0.0, 0.0, 0.0), 4))\nprint(round(invariant_mass(1.25 * 299792458.0 ** 2, 0.75 * 299792458.0, 0.0, 0.0), 4))\n",
+   "tests": [
+    {
+     "name": "Lightlike 4-vector (photon): norm² = 0.0",
+     "code": "{{FUNC}}\nprint(minkowski_norm_sq(1.0, 1.0, 0.0, 0.0))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "Timelike 4-vector: norm² = 4 − 1 = 3.0",
+     "code": "{{FUNC}}\nprint(minkowski_norm_sq(2.0, 1.0, 0.0, 0.0))",
+     "expected": "3.0\n"
+    },
+    {
+     "name": "Invariant mass at rest (E=mc², p=0): m = 1.0 kg",
+     "code": "{{FUNC}}\nprint(round(invariant_mass(299792458.0 ** 2, 0.0, 0.0, 0.0), 4))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "Invariant mass at v=0.6c (E=1.25c², px=0.75c): m = 1.0 kg",
+     "code": "{{FUNC}}\nprint(round(invariant_mass(1.25 * 299792458.0 ** 2, 0.75 * 299792458.0, 0.0, 0.0), 4))",
+     "expected": "1.0\n"
+    }
+   ]
+  },
+  {
+   "id": "relativistic-collisions",
+   "title": "Relativistic Collisions",
+   "chapterId": "dynamics",
+   "content": "## Relativistic Collisions\n\nIn relativistic collisions, **4-momentum is conserved**:\n\n$$p_1^\\mu + p_2^\\mu = p_3^\\mu + p_4^\\mu$$\n\n### Center-of-Mass Energy\n\nThe **Mandelstam variable $s$** gives the square of the center-of-mass energy:\n\n$$s = (E_1 + E_2)^2 - (\\vec{p}_1 + \\vec{p}_2)^2 c^2$$\n\nThis is Lorentz-invariant — it takes the same value in every reference frame.\n\n### Threshold Energy\n\nThe minimum beam energy needed to create a new particle of mass $M$ when hitting a stationary target of mass $m$ (both initial particles also have mass $m$) is:\n\n$$E_{\\text{threshold}} = \\frac{(4mM + M^2)\\,c^2}{2m}$$\n\nThis comes from requiring enough center-of-mass energy to produce all final-state particles at rest: $\\sqrt{s_{\\min}} = (2m + M)c^2$.\n\n### Your Task\n\nImplement:\n- `cm_energy_sq(E1, p1, E2, p2)` — computes $s = (E_1+E_2)^2 - (p_1+p_2)^2 c^2$ (1D momenta)\n- `threshold_energy(m, M)` — returns the threshold beam energy in J\n\nUse $c = 299792458.0$ m/s defined **inside** each function.",
+   "starterCode": "import math\n\ndef cm_energy_sq(E1, p1, E2, p2):\n    c = 299792458.0\n    # (E1+E2)^2 - (p1+p2)^2 * c^2\n    pass\n\ndef threshold_energy(m, M):\n    c = 299792458.0\n    # (4*m*M + M^2) * c^2 / (2*m)\n    pass\n\nprint(round(cm_energy_sq(1.0, 1.0 / 299792458.0, 1.0, -1.0 / 299792458.0), 4))\nprint(round(threshold_energy(1.0, 1.0) / 299792458.0 ** 2, 4))\nprint(round(threshold_energy(1.0, 0.0), 4))\nprint(round(cm_energy_sq(299792458.0 ** 2, 0.0, 299792458.0 ** 2, 0.0) / 299792458.0 ** 4, 4))\n",
+   "solution": "import math\n\ndef cm_energy_sq(E1, p1, E2, p2):\n    c = 299792458.0\n    return (E1 + E2) ** 2 - (p1 + p2) ** 2 * c ** 2\n\ndef threshold_energy(m, M):\n    c = 299792458.0\n    return (4 * m * M + M ** 2) * c ** 2 / (2 * m)\n\nprint(round(cm_energy_sq(1.0, 1.0 / 299792458.0, 1.0, -1.0 / 299792458.0), 4))\nprint(round(threshold_energy(1.0, 1.0) / 299792458.0 ** 2, 4))\nprint(round(threshold_energy(1.0, 0.0), 4))\nprint(round(cm_energy_sq(299792458.0 ** 2, 0.0, 299792458.0 ** 2, 0.0) / 299792458.0 ** 4, 4))\n",
+   "tests": [
+    {
+     "name": "Head-on photons (p=±1/c): s = (E1+E2)² = 4.0 J²",
+     "code": "{{FUNC}}\nprint(round(cm_energy_sq(1.0, 1.0 / 299792458.0, 1.0, -1.0 / 299792458.0), 4))",
+     "expected": "4.0\n"
+    },
+    {
+     "name": "Threshold energy (m=M=1 kg): E_threshold / c² = 2.5",
+     "code": "{{FUNC}}\nprint(round(threshold_energy(1.0, 1.0) / 299792458.0 ** 2, 4))",
+     "expected": "2.5\n"
+    },
+    {
+     "name": "Threshold energy to create nothing (M=0): E_threshold = 0.0",
+     "code": "{{FUNC}}\nprint(round(threshold_energy(1.0, 0.0), 4))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "Two particles at rest (E=mc², p=0): s / c⁴ = 4.0",
+     "code": "{{FUNC}}\nprint(round(cm_energy_sq(299792458.0 ** 2, 0.0, 299792458.0 ** 2, 0.0) / 299792458.0 ** 4, 4))",
+     "expected": "4.0\n"
+    }
+   ]
+  },
+  {
+   "id": "mass-energy",
+   "title": "Mass-Energy Equivalence",
+   "chapterId": "dynamics",
+   "content": "## Mass-Energy Equivalence\n\nMass and energy are two faces of the same quantity. The rest energy $E_0 = mc^2$ is staggeringly large:\n\n- **1 gram** of matter: $E_0 = 10^{-3} \\times (3 \\times 10^8)^2 \\approx 9 \\times 10^{13}$ J — roughly equivalent to 21 kilotons of TNT.\n\n### Nuclear Binding Energy\n\nThe mass of a nucleus is **less** than the sum of its constituent protons and neutrons. This **mass defect** $\\Delta m$ is released as energy:\n\n$$\\Delta E = \\Delta m \\cdot c^2$$\n\n### Fusion in the Sun\n\nFour protons (total mass $4 \\times 1.6726 \\times 10^{-27}$ kg) fuse to form a helium-4 nucleus (mass $6.6447 \\times 10^{-27}$ kg). The mass defect:\n\n$$\\Delta m = 4m_p - m_{\\text{He}} = 4.57 \\times 10^{-29}\\ \\text{kg}$$\n\nreleases $\\Delta E \\approx 4.1 \\times 10^{-12}$ J per fusion event — the energy that powers the Sun.\n\n### Your Task\n\nImplement:\n- `mass_to_energy(m)` — returns $E = mc^2$ in joules\n- `energy_to_mass(E)` — returns $m = E/c^2$ in kg\n- `binding_energy(mass_parts, mass_nucleus)` — returns $(\\Delta m) c^2$ in joules\n\nUse $c = 299792458.0$ m/s defined **inside** each function.",
+   "starterCode": "def mass_to_energy(m):\n    c = 299792458.0\n    # m * c^2\n    pass\n\ndef energy_to_mass(E):\n    c = 299792458.0\n    # E / c^2\n    pass\n\ndef binding_energy(mass_parts, mass_nucleus):\n    c = 299792458.0\n    # (mass_parts - mass_nucleus) * c^2\n    pass\n\nprint(round(mass_to_energy(1e-3) / 1e12, 4))\nprint(round(energy_to_mass(mass_to_energy(1.0)), 4))\nprint(round(binding_energy(4 * 1.6726e-27, 6.6447e-27) / 1e-12, 2))\nprint(round(energy_to_mass(1.602e-19) / 1e-36, 4))\n",
+   "solution": "def mass_to_energy(m):\n    c = 299792458.0\n    return m * c ** 2\n\ndef energy_to_mass(E):\n    c = 299792458.0\n    return E / c ** 2\n\ndef binding_energy(mass_parts, mass_nucleus):\n    c = 299792458.0\n    delta_m = mass_parts - mass_nucleus\n    return delta_m * c ** 2\n\nprint(round(mass_to_energy(1e-3) / 1e12, 4))\nprint(round(energy_to_mass(mass_to_energy(1.0)), 4))\nprint(round(binding_energy(4 * 1.6726e-27, 6.6447e-27) / 1e-12, 2))\nprint(round(energy_to_mass(1.602e-19) / 1e-36, 4))\n",
+   "tests": [
+    {
+     "name": "1 gram to energy / 1e12 TJ = 89.8755",
+     "code": "{{FUNC}}\nprint(round(mass_to_energy(1e-3) / 1e12, 4))",
+     "expected": "89.8755\n"
+    },
+    {
+     "name": "Round-trip: energy_to_mass(mass_to_energy(1.0)) = 1.0",
+     "code": "{{FUNC}}\nprint(round(energy_to_mass(mass_to_energy(1.0)), 4))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "Solar fusion binding energy (4p → He-4) / 1e-12 J ≈ 4.11",
+     "code": "{{FUNC}}\nprint(round(binding_energy(4 * 1.6726e-27, 6.6447e-27) / 1e-12, 2))",
+     "expected": "4.11\n"
+    },
+    {
+     "name": "Mass of 1 eV (1.602e-19 J) / 1e-36 kg ≈ 1.7825",
+     "code": "{{FUNC}}\nprint(round(energy_to_mass(1.602e-19) / 1e-36, 4))",
+     "expected": "1.7825\n"
+    }
+   ]
+  }
+ ]
+}

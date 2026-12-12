@@ -1,0 +1,425 @@
+{
+ "id": "typescript",
+ "title": "TypeScript",
+ "description": "TypeScriptLearn TypeScript from scratch. Master type annotations, interfaces, generics, and the type system that makes large-scale JavaScript development reliable.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\"><rect width=\"32\" height=\"32\" rx=\"3\" fill=\"#3178C6\"></rect><path d=\"M5 15h9v2.5H11V27H8.5V17.5H5zM18.5 14.8c-1.6 0-3.1.9-3.1 2.5 0 1.8 1.2 2.5 3.1 3.2.6.2 1.2.5 1.6.8.4.3.5.7.5 1 0 .9-.8 1.4-1.8 1.4-1.3 0-2.2-.7-2.8-1.7l-2.2 1.2c.9 1.8 2.6 2.8 5 2.8 2.8 0 4.8-1.5 4.8-4 0-1.9-1.1-3-3.1-3.8-.7-.3-1.3-.5-1.7-.8-.4-.2-.6-.5-.6-.9 0-.7.5-1 1.4-1s1.7.5 2.3 1.4l2.1-1.3c-.9-1.5-2.3-1.8-3.5-1.8z\" fill=\"white\"></path></svg>",
+ "language": "typescript",
+ "runtimeLabel": "TypeScript",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "basics",
+   "title": "Basics"
+  },
+  {
+   "id": "interfaces",
+   "title": "Interfaces"
+  },
+  {
+   "id": "type-system",
+   "title": "Type System"
+  },
+  {
+   "id": "generics",
+   "title": "Generics"
+  },
+  {
+   "id": "classes",
+   "title": "Classes"
+  },
+  {
+   "id": "advanced",
+   "title": "Advanced"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why TypeScript?\n\nTypeScript is JavaScript with static types. It is a superset of JavaScript — any valid JavaScript is valid TypeScript. The type system catches errors at compile time, before your code ever runs.\n\n- **Catch bugs early** -- Type errors are caught when you write code, not when users hit them. A mistyped property name, a wrong argument type, or a missing return value are all caught before deployment.\n- **Better tooling** -- TypeScript enables powerful autocomplete, inline documentation, and safe refactoring in any editor. The type system knows what properties an object has.\n- **Scales with your codebase** -- As projects grow, types make code easier to understand and modify safely. Large teams rely on TypeScript to work on shared codebases without stepping on each other.\n- **Gradual adoption** -- You can add TypeScript to an existing JavaScript project one file at a time. The `strict: false` option lets you start loose and tighten up incrementally.\n- **The industry standard** -- React, Angular, Vue, Node.js, and virtually every major JavaScript framework are written in or have first-class TypeScript support.\n\n## The Story\n\nTypeScript was created at Microsoft by Anders Hejlsberg — the original designer of C# and Delphi. It was announced in October 2012 after being developed internally for two years.\n\nMicrosoft's motivation was practical: they were building large applications in JavaScript and finding it increasingly hard to maintain at scale. TypeScript was their answer — a typed layer that compiles away entirely, leaving standard JavaScript.\n\nThe project went open source from day one on GitHub. It gained widespread adoption in the JavaScript ecosystem, especially after Angular 2 (2016) made TypeScript its primary language. Today, TypeScript is consistently one of the most loved and most used programming languages.\n\n## Who Uses TypeScript\n\nThe JavaScript ecosystem has largely adopted TypeScript:\n\n- **Microsoft** -- VS Code, Teams, and Office Online are built with TypeScript.\n- **Google** -- Angular is TypeScript-first.\n- **Airbnb** -- migrated their entire frontend to TypeScript.\n- **Slack, Asana, Figma, Stripe** -- all use TypeScript in production.\n\nThe DefinitelyTyped repository hosts type definitions for over 8,000 JavaScript libraries, making TypeScript work with the entire npm ecosystem.\n\n## What You Will Learn\n\nThis course contains **15 lessons** organized into **6 chapters**:\n\n1. **Basics** -- Type annotations for variables, arrays, and function parameters and return types.\n2. **Interfaces** -- Defining object shapes with interfaces, type aliases, and optional properties.\n3. **Type System** -- Union types, type narrowing with `typeof`, and literal types.\n4. **Generics** -- Generic functions and generic constraints with `extends` and `keyof`.\n5. **Classes** -- TypeScript classes with access modifiers, and enums.\n6. **Advanced** -- Readonly properties and type guard functions.\n\nEach lesson explains a concept, demonstrates it with code examples, and gives you an exercise to practice.\n\nLet's get started.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## Congratulations\n\nYou have completed all 15 lessons. You now have a solid foundation in TypeScript: type annotations, interfaces, union types, type narrowing, generics, classes, enums, readonly, and type guards.\n\nThat is a real accomplishment. You understand the core type system features that make TypeScript valuable at scale.\n\n## What to Explore Next\n\nHere are topics to dive deeper into:\n\n- **Utility Types** -- `Partial<T>`, `Required<T>`, `Pick<T, K>`, `Omit<T, K>`, `Record<K, V>`, `ReturnType<F>` — TypeScript's built-in type transformations.\n- **Mapped Types** -- Transform every property of a type: `{ [K in keyof T]: ... }`.\n- **Conditional Types** -- `T extends U ? X : Y` for type-level branching.\n- **Template Literal Types** -- String manipulation at the type level: `\\`get${Capitalize<string>}\\``.\n- **Declaration Files** -- Write `.d.ts` files to add types to JavaScript libraries.\n- **Strict Mode** -- Enable `strict: true` for stricter null checking and better safety.\n- **Decorators** -- Metadata annotations used heavily in Angular and NestJS.\n\n## Build Something\n\nThe best way to learn is to build. Some project ideas:\n\n- **A typed REST API client** -- define types for requests and responses, with generics for different endpoints\n- **A state machine** -- use discriminated unions to model application states safely\n- **A type-safe event emitter** -- generics and mapped types to enforce correct event handler signatures\n- **Migrate a JavaScript project** -- take an existing JS project and add TypeScript types incrementally\n\n## References\n\n- [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/intro.html) -- the official guide, comprehensive and well-written.\n- [TypeScript Playground](https://www.typescriptlang.org/play) -- write and run TypeScript in the browser, see the compiled JavaScript.\n- [Type Challenges](https://github.com/type-challenges/type-challenges) -- a collection of type system puzzles to sharpen your skills.\n- [Total TypeScript](https://www.totaltypescript.com/) by Matt Pocock -- advanced TypeScript patterns explained clearly.\n- [Effective TypeScript](https://effectivetypescript.com/) by Dan Vanderkam -- 62 specific ways to improve your TypeScript.\n- *Programming TypeScript* by Boris Cherny (O'Reilly, 2019) -- a comprehensive book on TypeScript for JavaScript developers.\n"
+ },
+ "lessons": [
+  {
+   "id": "type-annotations",
+   "title": "Type Annotations",
+   "chapterId": "basics",
+   "content": "## Type Annotations\n\nTypeScript adds **type annotations** to JavaScript. A type annotation is a `: type` after a variable name or parameter that tells TypeScript what kind of value is expected:\n\n```ts\nlet name: string = \"Alice\";\nlet age: number = 30;\nlet active: boolean = true;\n```\n\nTypeScript catches mistakes at compile time:\n\n```ts\nlet score: number = \"high\";  // Error: Type 'string' is not assignable to type 'number'\n```\n\n### Type Inference\n\nYou do not always need to write types. TypeScript **infers** types from values:\n\n```ts\nlet name = \"Alice\";   // inferred as string\nlet age = 30;         // inferred as number\n```\n\nOnly add annotations when inference is insufficient or unclear.\n\n### The Primitive Types\n\n- `string` — text values\n- `number` — integers and floats (no separate int/float)\n- `boolean` — `true` or `false`\n- `null` — intentional absence of value\n- `undefined` — uninitialized variable\n- `unknown` — value of unknown type (safe alternative to `any`)\n- `any` — disables type checking (avoid when possible)\n\n### Your Task\n\nDeclare three typed variables: `language` (string `\"TypeScript\"`), `version` (number `5`), and `typed` (boolean `true`). Print each one.",
+   "starterCode": "// Declare language (string), version (number), typed (boolean)\n",
+   "solution": "const language: string = \"TypeScript\";\nconst version: number = 5;\nconst typed: boolean = true;\n\nconsole.log(language);\nconsole.log(version);\nconsole.log(typed);\n",
+   "tests": [
+    {
+     "name": "prints TypeScript, 5, true",
+     "expected": "TypeScript\n5\ntrue\n"
+    }
+   ]
+  },
+  {
+   "id": "arrays",
+   "title": "Arrays & Tuples",
+   "chapterId": "basics",
+   "content": "## Arrays\n\nType a JavaScript array with `Type[]`:\n\n```ts\nconst scores: number[] = [95, 87, 92, 78];\nconst tags: string[] = [\"typescript\", \"javascript\"];\nconst flags: boolean[] = [true, false, true];\n```\n\nTypeScript ensures every element matches the declared type:\n\n```ts\nconst scores: number[] = [1, 2, \"three\"];  // Error: 'string' is not assignable to 'number'\n```\n\nAn alternative syntax uses `Array<Type>`:\n\n```ts\nconst scores: Array<number> = [1, 2, 3];\n```\n\n### Tuples\n\nA **tuple** is a fixed-length array where each position has a known type:\n\n```ts\nconst point: [number, number] = [3, 4];\nconst entry: [string, number] = [\"Alice\", 30];\n\nconsole.log(point[0]);   // 3\nconsole.log(entry[0]);   // Alice\nconsole.log(entry[1]);   // 30\n```\n\nTuples are useful when a function needs to return multiple values of different types.\n\n### Your Task\n\nCreate a `scores` array of type `number[]` containing `[95, 87, 92, 78, 100]`. Print the first score, the last score, and the length.",
+   "starterCode": "// Create scores: number[] and print first, last, length\n",
+   "solution": "const scores: number[] = [95, 87, 92, 78, 100];\nconsole.log(scores[0]);\nconsole.log(scores[scores.length - 1]);\nconsole.log(scores.length);\n",
+   "tests": [
+    {
+     "name": "prints 95, 100, 5",
+     "expected": "95\n100\n5\n"
+    }
+   ]
+  },
+  {
+   "id": "function-types",
+   "title": "Function Types",
+   "chapterId": "basics",
+   "content": "## Function Types\n\nTypeScript lets you annotate function parameters and return types:\n\n```ts\nfunction add(a: number, b: number): number {\n    return a + b;\n}\n```\n\n- `a: number` — parameter `a` must be a number\n- `b: number` — parameter `b` must be a number\n- `: number` after the parentheses — the function returns a number\n\nTypeScript verifies the return statement matches the declared return type:\n\n```ts\nfunction greet(name: string): string {\n    return 42;  // Error: 'number' is not assignable to type 'string'\n}\n```\n\n### void\n\nFunctions that do not return a value have return type `void`:\n\n```ts\nfunction log(message: string): void {\n    console.log(message);\n}\n```\n\n### Function Types as Values\n\nArrow functions can also be typed:\n\n```ts\nconst multiply = (a: number, b: number): number => a * b;\n```\n\n### Optional Parameters\n\nMark a parameter with `?` to make it optional. Optional parameters must come after required ones:\n\n```ts\nfunction greet(name: string, greeting?: string): string {\n    return (greeting || \"Hello\") + \", \" + name;\n}\ngreet(\"Alice\");            // \"Hello, Alice\"\ngreet(\"Alice\", \"Howdy\");   // \"Howdy, Alice\"\n```\n\nInside the function, an optional parameter has type `T | undefined`.\n\n### Rest Parameters\n\nUse `...args: T[]` to accept any number of arguments of the same type:\n\n```ts\nfunction sum(...nums: number[]): number {\n    return nums.reduce((a, b) => a + b, 0);\n}\nsum(1, 2, 3);    // 6\nsum(10, 20);     // 30\n```\n\nRest parameters must be the last parameter and collect all remaining arguments into an array.\n\n### Your Task\n\n1. Write `function clamp(n: number, min: number, max: number): number` that returns `n` if it is between `min` and `max`, `min` if it is below, and `max` if it is above.\n2. Write `function joinWords(separator: string, ...words: string[]): string` that joins all words using the separator.",
+   "starterCode": "function clamp(n: number, min: number, max: number): number {\n\t// Return n clamped to [min, max]\n}\n\nfunction joinWords(separator: string, ...words: string[]): string {\n\t// Join all words using the separator\n}\n\nconsole.log(clamp(5, 0, 10));\nconsole.log(clamp(-3, 0, 10));\nconsole.log(clamp(15, 0, 10));\nconsole.log(joinWords(\"-\", \"alpha\", \"beta\", \"gamma\"));\nconsole.log(joinWords(\", \", \"one\", \"two\"));\n",
+   "solution": "function clamp(n: number, min: number, max: number): number {\n\tif (n < min) return min;\n\tif (n > max) return max;\n\treturn n;\n}\n\nfunction joinWords(separator: string, ...words: string[]): string {\n\treturn words.join(separator);\n}\n\nconsole.log(clamp(5, 0, 10));\nconsole.log(clamp(-3, 0, 10));\nconsole.log(clamp(15, 0, 10));\nconsole.log(joinWords(\"-\", \"alpha\", \"beta\", \"gamma\"));\nconsole.log(joinWords(\", \", \"one\", \"two\"));\n",
+   "tests": [
+    {
+     "name": "clamp and joinWords default output",
+     "expected": "5\n0\n10\nalpha-beta-gamma\none, two\n"
+    },
+    {
+     "name": "clamp at exact boundaries",
+     "code": "{{FUNC}}\nconsole.log(clamp(0, 0, 10));\nconsole.log(clamp(10, 0, 10));",
+     "expected": "0\n10\n"
+    },
+    {
+     "name": "clamp with negative range",
+     "code": "{{FUNC}}\nconsole.log(clamp(-5, -10, -1));",
+     "expected": "-5\n"
+    },
+    {
+     "name": "clamp below range",
+     "code": "{{FUNC}}\nconsole.log(clamp(1, 5, 100));",
+     "expected": "5\n"
+    },
+    {
+     "name": "joinWords with single word (rest gets one element)",
+     "code": "{{FUNC}}\nconsole.log(joinWords(\":\", \"solo\"));",
+     "expected": "solo\n"
+    },
+    {
+     "name": "joinWords with no words (rest gets empty array)",
+     "code": "{{FUNC}}\nconsole.log(joinWords(\",\"));",
+     "expected": "\n"
+    }
+   ]
+  },
+  {
+   "id": "interfaces",
+   "title": "Interfaces",
+   "chapterId": "interfaces",
+   "content": "## Interfaces\n\nAn **interface** defines the shape of an object — what properties it must have and their types:\n\n```ts\ninterface Point {\n    x: number;\n    y: number;\n}\n\nconst origin: Point = { x: 0, y: 0 };\nconst p: Point = { x: 3, y: 4 };\n```\n\nTypeScript checks that the object has all required properties with the correct types:\n\n```ts\nconst bad: Point = { x: 1 };         // Error: missing 'y'\nconst bad2: Point = { x: \"1\", y: 2 }; // Error: 'string' not assignable to 'number'\n```\n\n### Using Interfaces as Parameters\n\nInterfaces shine as function parameter types:\n\n```ts\nfunction distance(p: Point): number {\n    return Math.sqrt(p.x * p.x + p.y * p.y);\n}\n\nconsole.log(distance({ x: 3, y: 4 }));  // 5\n```\n\n### Nested Interfaces\n\n```ts\ninterface Rectangle {\n    topLeft: Point;\n    bottomRight: Point;\n}\n```\n\n### Your Task\n\nDefine an `interface Person` with `name: string` and `age: number`. Write `function introduce(p: Person): string` that returns `\"Hi, I'm [name] and I'm [age] years old\"`.",
+   "starterCode": "interface Person {\n\t// name: string\n\t// age: number\n}\n\nfunction introduce(p: Person): string {\n\t// Return the introduction string\n}\n\nconsole.log(introduce({ name: \"Alice\", age: 30 }));\nconsole.log(introduce({ name: \"Bob\", age: 25 }));\n",
+   "solution": "interface Person {\n\tname: string;\n\tage: number;\n}\n\nfunction introduce(p: Person): string {\n\treturn \"Hi, I'm \" + p.name + \" and I'm \" + p.age + \" years old\";\n}\n\nconsole.log(introduce({ name: \"Alice\", age: 30 }));\nconsole.log(introduce({ name: \"Bob\", age: 25 }));\n",
+   "tests": [
+    {
+     "name": "introduces Alice and Bob",
+     "expected": "Hi, I'm Alice and I'm 30 years old\nHi, I'm Bob and I'm 25 years old\n"
+    },
+    {
+     "name": "introduces another person",
+     "code": "{{FUNC}}\nconsole.log(introduce({ name: \"Carol\", age: 20 }));",
+     "expected": "Hi, I'm Carol and I'm 20 years old\n"
+    },
+    {
+     "name": "introduces with different age",
+     "code": "{{FUNC}}\nconsole.log(introduce({ name: \"Dave\", age: 65 }));",
+     "expected": "Hi, I'm Dave and I'm 65 years old\n"
+    }
+   ]
+  },
+  {
+   "id": "type-aliases",
+   "title": "Type Aliases",
+   "chapterId": "interfaces",
+   "content": "## Type Aliases\n\nThe `type` keyword creates an alias for any type — primitives, unions, objects, functions:\n\n```ts\ntype Name = string;\ntype Age = number;\ntype ID = string | number;   // union type\n```\n\n### Object Type Aliases\n\n`type` can define object shapes just like `interface`:\n\n```ts\ntype Point = {\n    x: number;\n    y: number;\n};\n```\n\n### When to Use type vs interface\n\nBoth `type` and `interface` can define object shapes. The key difference:\n- `interface` can be extended with `extends` and merged via declaration merging\n- `type` can represent unions, intersections, and primitives that `interface` cannot\n\nIn practice: use `interface` for object shapes, `type` for everything else.\n\n### Union Types\n\nA union type accepts multiple possible types:\n\n```ts\ntype StringOrNumber = string | number;\n\nfunction format(val: StringOrNumber): string {\n    return \"Value: \" + val;\n}\n\nconsole.log(format(\"hello\"));  // Value: hello\nconsole.log(format(42));       // Value: 42\n```\n\n### Your Task\n\nDefine `type ID = string | number`. Write `function formatID(id: ID): string` that returns `\"ID:\" + id`.",
+   "starterCode": "type ID = string | number;\n\nfunction formatID(id: ID): string {\n\t// Return \"ID:\" + id\n}\n\nconsole.log(formatID(42));\nconsole.log(formatID(\"abc-123\"));\n",
+   "solution": "type ID = string | number;\n\nfunction formatID(id: ID): string {\n\treturn \"ID:\" + id;\n}\n\nconsole.log(formatID(42));\nconsole.log(formatID(\"abc-123\"));\n",
+   "tests": [
+    {
+     "name": "formats number and string IDs",
+     "expected": "ID:42\nID:abc-123\n"
+    },
+    {
+     "name": "numeric ID",
+     "code": "{{FUNC}}\nconsole.log(formatID(1));",
+     "expected": "ID:1\n"
+    },
+    {
+     "name": "string ID with dashes",
+     "code": "{{FUNC}}\nconsole.log(formatID(\"user-99\"));",
+     "expected": "ID:user-99\n"
+    }
+   ]
+  },
+  {
+   "id": "optional-properties",
+   "title": "Optional Properties",
+   "chapterId": "interfaces",
+   "content": "## Optional Properties\n\nMark a property optional with `?`. It can be omitted when creating the object:\n\n```ts\ninterface User {\n    name: string;\n    email: string;\n    age?: number;      // optional\n    admin?: boolean;   // optional\n}\n\nconst u1: User = { name: \"Alice\", email: \"alice@example.com\" };\nconst u2: User = { name: \"Bob\", email: \"bob@example.com\", age: 30 };\n```\n\nInside the function, optional properties have type `T | undefined`. You must check before using:\n\n```ts\nfunction greetUser(u: User): string {\n    const suffix = u.age !== undefined ? \" (age \" + u.age + \")\" : \"\";\n    return \"Hello, \" + u.name + suffix;\n}\n```\n\n### Optional Parameters\n\nFunction parameters can also be optional:\n\n```ts\nfunction repeat(s: string, times?: number): string {\n    const n = times !== undefined ? times : 1;\n    return s.repeat(n);\n}\n\nconsole.log(repeat(\"ha\"));      // ha\nconsole.log(repeat(\"ha\", 3));   // hahaha\n```\n\n### Your Task\n\nWrite `function formatName(first: string, last?: string): string` that returns:\n- `first + \" \" + last` if `last` is provided\n- Just `first` if `last` is omitted",
+   "starterCode": "function formatName(first: string, last?: string): string {\n\t// Return full name if last is provided, just first otherwise\n}\n\nconsole.log(formatName(\"Alice\", \"Smith\"));\nconsole.log(formatName(\"Bob\"));\n",
+   "solution": "function formatName(first: string, last?: string): string {\n\tif (last !== undefined) {\n\t\treturn first + \" \" + last;\n\t}\n\treturn first;\n}\n\nconsole.log(formatName(\"Alice\", \"Smith\"));\nconsole.log(formatName(\"Bob\"));\n",
+   "tests": [
+    {
+     "name": "with last name and without",
+     "expected": "Alice Smith\nBob\n"
+    },
+    {
+     "name": "first and last provided",
+     "code": "{{FUNC}}\nconsole.log(formatName(\"Grace\", \"Hopper\"));",
+     "expected": "Grace Hopper\n"
+    },
+    {
+     "name": "first name only",
+     "code": "{{FUNC}}\nconsole.log(formatName(\"Cher\"));",
+     "expected": "Cher\n"
+    },
+    {
+     "name": "another full name",
+     "code": "{{FUNC}}\nconsole.log(formatName(\"Alan\", \"Turing\"));",
+     "expected": "Alan Turing\n"
+    }
+   ]
+  },
+  {
+   "id": "union-types",
+   "title": "Union Types",
+   "chapterId": "type-system",
+   "content": "## Union Types\n\n> **Building on Optional Properties:** In the previous lesson, you saw that an optional property like `age?: number` actually has the type `number | undefined` — that `|` is a union! You have already been using union types without realizing it. Now let's explore them fully.\n\nA **union type** means a value can be one of several types, written with `|`:\n\n```ts\nlet input: string | number;\ninput = \"hello\";  // OK\ninput = 42;       // OK\ninput = true;     // Error: 'boolean' not in the union\n```\n\n### Unions in Functions\n\n```ts\nfunction stringify(val: string | number | boolean): string {\n    return String(val);\n}\n\nconsole.log(stringify(\"hello\"));  // hello\nconsole.log(stringify(42));       // 42\nconsole.log(stringify(true));     // true\n```\n\n### Unions with null and undefined\n\nA common union is `T | null` for values that might be absent:\n\n```ts\nfunction find(id: number): string | null {\n    if (id === 1) return \"Alice\";\n    return null;\n}\n\nconst name = find(1);   // string | null\nconst missing = find(2); // string | null\n```\n\n### Your Task\n\nWrite `function describe(val: string | number): string` that returns:\n- `\"string of length N\"` if `val` is a string (where N is the length)\n- `\"number: N\"` if `val` is a number",
+   "starterCode": "function describe(val: string | number): string {\n\t// Return description based on type\n}\n\nconsole.log(describe(\"hello\"));\nconsole.log(describe(42));\nconsole.log(describe(\"TypeScript\"));\n",
+   "solution": "function describe(val: string | number): string {\n\tif (typeof val === \"string\") {\n\t\treturn \"string of length \" + val.length;\n\t}\n\treturn \"number: \" + val;\n}\n\nconsole.log(describe(\"hello\"));\nconsole.log(describe(42));\nconsole.log(describe(\"TypeScript\"));\n",
+   "tests": [
+    {
+     "name": "describe hello, 42, TypeScript",
+     "expected": "string of length 5\nnumber: 42\nstring of length 10\n"
+    },
+    {
+     "name": "describe empty string",
+     "code": "{{FUNC}}\nconsole.log(describe(\"\"));",
+     "expected": "string of length 0\n"
+    },
+    {
+     "name": "describe zero",
+     "code": "{{FUNC}}\nconsole.log(describe(0));",
+     "expected": "number: 0\n"
+    },
+    {
+     "name": "describe negative number",
+     "code": "{{FUNC}}\nconsole.log(describe(-5));",
+     "expected": "number: -5\n"
+    }
+   ]
+  },
+  {
+   "id": "type-narrowing",
+   "title": "Type Narrowing",
+   "chapterId": "type-system",
+   "content": "## Type Narrowing\n\n> **Building on Union Types:** In the previous lesson you wrote `typeof` checks to distinguish `string | number` in `describe()`. That was already narrowing in action! Here we will name the concept and explore more narrowing techniques.\n\nWhen you have a union type, TypeScript does not know which specific type you have. **Narrowing** uses runtime checks to determine the actual type, letting TypeScript then give you the correct methods:\n\n```ts\nfunction process(val: string | number): string {\n    if (typeof val === \"string\") {\n        // TypeScript knows val is string here\n        return val.toUpperCase();\n    } else {\n        // TypeScript knows val is number here\n        return val.toFixed(2);\n    }\n}\n```\n\n### typeof Narrowing\n\n`typeof` narrows primitive types:\n\n```ts\ntypeof val === \"string\"   // narrows to string\ntypeof val === \"number\"   // narrows to number\ntypeof val === \"boolean\"  // narrows to boolean\n```\n\n### in Narrowing\n\nThe `in` operator checks if an object has a property:\n\n```ts\ninterface Cat { meow(): void; }\ninterface Dog { bark(): void; }\n\nfunction makeSound(animal: Cat | Dog): void {\n    if (\"meow\" in animal) {\n        animal.meow();  // TypeScript knows it's a Cat\n    } else {\n        animal.bark();  // TypeScript knows it's a Dog\n    }\n}\n```\n\n### Your Task\n\nWrite `function format(val: string | number): string` that:\n- If `val` is a string: returns it in uppercase\n- If `val` is a number: returns it with 2 decimal places (use `toFixed(2)`)",
+   "starterCode": "function format(val: string | number): string {\n\t// Uppercase strings, toFixed(2) for numbers\n}\n\nconsole.log(format(\"hello\"));\nconsole.log(format(3.14159));\nconsole.log(format(42));\n",
+   "solution": "function format(val: string | number): string {\n\tif (typeof val === \"string\") {\n\t\treturn val.toUpperCase();\n\t}\n\treturn val.toFixed(2);\n}\n\nconsole.log(format(\"hello\"));\nconsole.log(format(3.14159));\nconsole.log(format(42));\n",
+   "tests": [
+    {
+     "name": "uppercases string, fixes number decimals",
+     "expected": "HELLO\n3.14\n42.00\n"
+    },
+    {
+     "name": "format short string",
+     "code": "{{FUNC}}\nconsole.log(format(\"ts\"));",
+     "expected": "TS\n"
+    },
+    {
+     "name": "format integer",
+     "code": "{{FUNC}}\nconsole.log(format(100));",
+     "expected": "100.00\n"
+    },
+    {
+     "name": "format float",
+     "code": "{{FUNC}}\nconsole.log(format(1.5));",
+     "expected": "1.50\n"
+    }
+   ]
+  },
+  {
+   "id": "literal-types",
+   "title": "Literal Types",
+   "chapterId": "type-system",
+   "content": "## Literal Types\n\nA **literal type** pins a variable to a specific value, not just a general type:\n\n```ts\nlet direction: \"north\" | \"south\" | \"east\" | \"west\";\ndirection = \"north\";  // OK\ndirection = \"up\";     // Error: '\"up\"' is not assignable to type '\"north\" | \"south\" | \"east\" | \"west\"'\n```\n\nLiteral types are string, number, or boolean values used as types.\n\n### Why Literal Types?\n\nThey let you describe a limited set of valid values — like an enum, but lighter:\n\n```ts\ntype Status = \"pending\" | \"active\" | \"closed\";\ntype Coin = \"heads\" | \"tails\";\ntype HttpMethod = \"GET\" | \"POST\" | \"PUT\" | \"DELETE\";\n```\n\n### Using Literal Types in Functions\n\n```ts\ntype Direction = \"up\" | \"down\" | \"left\" | \"right\";\n\nfunction move(dir: Direction, steps: number): string {\n    return \"Move \" + steps + \" steps \" + dir;\n}\n\nconsole.log(move(\"up\", 3));    // Move 3 steps up\nconsole.log(move(\"left\", 1));  // Move 1 steps left\n```\n\n### `as const` for Literal Types\n\nWhen you declare a variable with `const`, TypeScript infers a literal type for primitives:\n\n```ts\nconst x = \"hello\";  // type is \"hello\", not string\n```\n\nBut objects and arrays are still mutable, so TypeScript widens their types:\n\n```ts\nconst config = { mode: \"dark\", level: 5 };\n// type is { mode: string; level: number } — not literal\n```\n\nUse `as const` to make the entire value deeply readonly with literal types:\n\n```ts\nconst config = { mode: \"dark\", level: 5 } as const;\n// type is { readonly mode: \"dark\"; readonly level: 5 }\n```\n\nThis is especially useful for arrays that should be treated as tuples:\n\n```ts\nconst pair = [1, 2] as const;       // readonly [1, 2]\nconst dirs = [\"up\", \"down\"] as const; // readonly [\"up\", \"down\"]\n```\n\n### Your Task\n\n1. Define `type Suit = \"clubs\" | \"diamonds\" | \"hearts\" | \"spades\"`. Write `function cardSuit(suit: Suit): string` that returns `\"The suit is: [suit]\"`.\n2. Create a `const COLORS = [\"red\", \"green\", \"blue\"] as const`. Write `function describeColors(): string` that returns the length and first element: `\"3 colors, first is red\"`.",
+   "starterCode": "type Suit = \"clubs\" | \"diamonds\" | \"hearts\" | \"spades\";\n\nfunction cardSuit(suit: Suit): string {\n\t// Return \"The suit is: \" + suit\n}\n\nfunction describeColors(): string {\n\tconst COLORS = [\"red\", \"green\", \"blue\"] as const;\n\t// Return COLORS.length + \" colors, first is \" + COLORS[0]\n}\n\nconsole.log(cardSuit(\"hearts\"));\nconsole.log(cardSuit(\"spades\"));\nconsole.log(describeColors());\n",
+   "solution": "type Suit = \"clubs\" | \"diamonds\" | \"hearts\" | \"spades\";\n\nfunction cardSuit(suit: Suit): string {\n\treturn \"The suit is: \" + suit;\n}\n\nfunction describeColors(): string {\n\tconst COLORS = [\"red\", \"green\", \"blue\"] as const;\n\treturn COLORS.length + \" colors, first is \" + COLORS[0];\n}\n\nconsole.log(cardSuit(\"hearts\"));\nconsole.log(cardSuit(\"spades\"));\nconsole.log(describeColors());\n",
+   "tests": [
+    {
+     "name": "hearts, spades, and describeColors",
+     "expected": "The suit is: hearts\nThe suit is: spades\n3 colors, first is red\n"
+    },
+    {
+     "name": "clubs",
+     "code": "{{FUNC}}\nconsole.log(cardSuit(\"clubs\"));",
+     "expected": "The suit is: clubs\n"
+    },
+    {
+     "name": "diamonds",
+     "code": "{{FUNC}}\nconsole.log(cardSuit(\"diamonds\"));",
+     "expected": "The suit is: diamonds\n"
+    },
+    {
+     "name": "describeColors returns correct format",
+     "code": "{{FUNC}}\nconsole.log(describeColors());",
+     "expected": "3 colors, first is red\n"
+    }
+   ]
+  },
+  {
+   "id": "generics",
+   "title": "Generics",
+   "chapterId": "generics",
+   "content": "## Generics\n\nA **generic** function works with any type, while still being type-safe. Use `<T>` to declare a **type parameter**:\n\n```ts\nfunction identity<T>(val: T): T {\n    return val;\n}\n\nconsole.log(identity(\"hello\"));  // string\nconsole.log(identity(42));       // number\nconsole.log(identity(true));     // boolean\n```\n\nTypeScript infers `T` from the argument — no need to specify it manually.\n\n### Generic Arrays\n\n```ts\nfunction first<T>(arr: T[]): T | undefined {\n    return arr[0];\n}\n\nconsole.log(first([1, 2, 3]));        // 1\nconsole.log(first([\"a\", \"b\", \"c\"]));  // a\nconsole.log(first([]));               // undefined\n```\n\n### Multiple Type Parameters\n\n```ts\nfunction pair<A, B>(a: A, b: B): [A, B] {\n    return [a, b];\n}\n\nconst p = pair(\"Alice\", 30);   // [string, number]\n```\n\n### Why Generics?\n\nWithout generics, you would use `any`, which loses all type information. Generics preserve the relationship between input and output types.\n\n### Your Task\n\nWrite `function last<T>(arr: T[]): T | undefined` that returns the last element of an array, or `undefined` if the array is empty.",
+   "starterCode": "function last<T>(arr: T[]): T | undefined {\n\t// Return the last element, or undefined if empty\n}\n\nconsole.log(last([1, 2, 3]));\nconsole.log(last([\"a\", \"b\", \"c\"]));\nconsole.log(last([]));\n",
+   "solution": "function last<T>(arr: T[]): T | undefined {\n\tif (arr.length === 0) return undefined;\n\treturn arr[arr.length - 1];\n}\n\nconsole.log(last([1, 2, 3]));\nconsole.log(last([\"a\", \"b\", \"c\"]));\nconsole.log(last([]));\n",
+   "tests": [
+    {
+     "name": "last of numbers, strings, empty",
+     "expected": "3\nc\nundefined\n"
+    },
+    {
+     "name": "last of single element",
+     "code": "{{FUNC}}\nconsole.log(last([42]));",
+     "expected": "42\n"
+    },
+    {
+     "name": "last of booleans",
+     "code": "{{FUNC}}\nconsole.log(last([true, false, true]));",
+     "expected": "true\n"
+    },
+    {
+     "name": "last of strings",
+     "code": "{{FUNC}}\nconsole.log(last([\"x\", \"y\", \"z\"]));",
+     "expected": "z\n"
+    }
+   ]
+  },
+  {
+   "id": "generic-constraints",
+   "title": "Generic Constraints",
+   "chapterId": "generics",
+   "content": "## Generic Constraints\n\nSometimes you need a generic that accepts any type — but only types with certain properties. Use `extends` to **constrain** the type parameter:\n\n```ts\ninterface HasLength {\n    length: number;\n}\n\nfunction longest<T extends HasLength>(a: T, b: T): T {\n    return a.length >= b.length ? a : b;\n}\n\nconsole.log(longest(\"hello\", \"hi\"));         // hello\nconsole.log(longest([1, 2, 3], [1, 2]));    // [1, 2, 3]\n```\n\n`T extends HasLength` means: `T` can be any type that has a `length: number` property. Both `string` and `Array` qualify.\n\n### keyof Constraint\n\n`keyof T` is the union of a type's property names. It lets you write functions that safely access an object's properties:\n\n```ts\nfunction getProperty<T, K extends keyof T>(obj: T, key: K): T[K] {\n    return obj[key];\n}\n\nconst user = { name: \"Alice\", age: 30 };\nconsole.log(getProperty(user, \"name\"));  // Alice\nconsole.log(getProperty(user, \"age\"));   // 30\n// getProperty(user, \"missing\");         // Error: not a key of user\n```\n\n### Your Task\n\nWrite `function getProperty<T, K extends keyof T>(obj: T, key: K): T[K]` and use it to access properties of an object.",
+   "starterCode": "function getProperty<T, K extends keyof T>(obj: T, key: K): T[K] {\n\t// Return obj[key]\n}\n\nconst car = { make: \"Toyota\", year: 2023, electric: false };\nconsole.log(getProperty(car, \"make\"));\nconsole.log(getProperty(car, \"year\"));\nconsole.log(getProperty(car, \"electric\"));\n",
+   "solution": "function getProperty<T, K extends keyof T>(obj: T, key: K): T[K] {\n\treturn obj[key];\n}\n\nconst car = { make: \"Toyota\", year: 2023, electric: false };\nconsole.log(getProperty(car, \"make\"));\nconsole.log(getProperty(car, \"year\"));\nconsole.log(getProperty(car, \"electric\"));\n",
+   "tests": [
+    {
+     "name": "gets make, year, electric from car",
+     "expected": "Toyota\n2023\nfalse\n"
+    },
+    {
+     "name": "gets string property",
+     "code": "{{FUNC}}\nconst p = { x: 10, y: 20, label: \"origin\" };\nconsole.log(getProperty(p, \"label\"));",
+     "expected": "origin\n"
+    },
+    {
+     "name": "gets numeric property",
+     "code": "{{FUNC}}\nconst p = { x: 10, y: 20, label: \"origin\" };\nconsole.log(getProperty(p, \"x\"));",
+     "expected": "10\n"
+    }
+   ]
+  },
+  {
+   "id": "classes",
+   "title": "Classes",
+   "chapterId": "classes",
+   "content": "## Classes\n\nTypeScript classes are JavaScript classes with type annotations. Declare property types in the class body:\n\n```ts\nclass Animal {\n    name: string;\n    sound: string;\n\n    constructor(name: string, sound: string) {\n        this.name = name;\n        this.sound = sound;\n    }\n\n    speak(): string {\n        return this.name + \" says \" + this.sound;\n    }\n}\n\nconst dog = new Animal(\"Dog\", \"woof\");\nconsole.log(dog.speak());  // Dog says woof\n```\n\n### Access Modifiers\n\nTypeScript adds access modifiers:\n\n- `public` — accessible anywhere (default)\n- `private` — accessible only within the class\n- `readonly` — can only be assigned once (in the constructor)\n\n```ts\nclass Counter {\n    private count: number = 0;\n\n    increment(): void {\n        this.count++;\n    }\n\n    value(): number {\n        return this.count;\n    }\n}\n```\n\n### Constructor Shorthand\n\nTypeScript lets you declare and assign in one step:\n\n```ts\nclass Point {\n    constructor(public x: number, public y: number) {}\n\n    toString(): string {\n        return \"(\" + this.x + \", \" + this.y + \")\";\n    }\n}\n```\n\n### Your Task\n\nWrite a `class Circle` with a `radius: number` property, a constructor, an `area()` method returning `Math.PI * r * r` rounded to 2 decimal places, and a `perimeter()` method returning `2 * Math.PI * r` rounded to 2 decimal places.",
+   "starterCode": "class Circle {\n\tradius: number;\n\n\tconstructor(radius: number) {\n\t\tthis.radius = radius;\n\t}\n\n\tarea(): number {\n\t\t// Return PI * r^2, rounded to 2 decimals\n\t}\n\n\tperimeter(): number {\n\t\t// Return 2 * PI * r, rounded to 2 decimals\n\t}\n}\n\nconst c = new Circle(5);\nconsole.log(c.area());\nconsole.log(c.perimeter());\n",
+   "solution": "class Circle {\n\tradius: number;\n\n\tconstructor(radius: number) {\n\t\tthis.radius = radius;\n\t}\n\n\tarea(): number {\n\t\treturn Math.round(Math.PI * this.radius * this.radius * 100) / 100;\n\t}\n\n\tperimeter(): number {\n\t\treturn Math.round(2 * Math.PI * this.radius * 100) / 100;\n\t}\n}\n\nconst c = new Circle(5);\nconsole.log(c.area());\nconsole.log(c.perimeter());\n",
+   "tests": [
+    {
+     "name": "Circle(5) area and perimeter",
+     "expected": "78.54\n31.42\n"
+    },
+    {
+     "name": "Circle(1)",
+     "code": "{{FUNC}}\nconst c = new Circle(1);\nconsole.log(c.area());\nconsole.log(c.perimeter());",
+     "expected": "3.14\n6.28\n"
+    },
+    {
+     "name": "Circle(10) area",
+     "code": "{{FUNC}}\nconst c = new Circle(10);\nconsole.log(c.area());",
+     "expected": "314.16\n"
+    }
+   ]
+  },
+  {
+   "id": "enums",
+   "title": "Enums",
+   "chapterId": "classes",
+   "content": "## Enums\n\nAn **enum** defines a set of named constants. Use it when a variable should only hold one of a fixed set of values:\n\n```ts\nenum Direction {\n    Up,\n    Down,\n    Left,\n    Right,\n}\n\nlet dir: Direction = Direction.Up;\nconsole.log(dir);          // 0 (numeric by default)\nconsole.log(Direction.Up); // 0\n```\n\nBy default, enum members are numbered starting from 0.\n\n### String Enums\n\nString enums are more readable and explicit:\n\n```ts\nenum Status {\n    Active = \"active\",\n    Inactive = \"inactive\",\n    Pending = \"pending\",\n}\n\nfunction getStatus(s: Status): string {\n    return \"Status: \" + s;\n}\n\nconsole.log(getStatus(Status.Active));   // Status: active\nconsole.log(getStatus(Status.Pending));  // Status: pending\n```\n\nString enums are safer than numeric enums because the values are explicit and readable.\n\n### Your Task\n\nDefine `enum Color` with values `Red = \"red\"`, `Green = \"green\"`, `Blue = \"blue\"`. Write `function paintColor(c: Color): string` that returns `\"Painting in \" + c`.",
+   "starterCode": "enum Color {\n\tRed = \"red\",\n\tGreen = \"green\",\n\tBlue = \"blue\",\n}\n\nfunction paintColor(c: Color): string {\n\t// Return \"Painting in \" + c\n}\n\nconsole.log(paintColor(Color.Red));\nconsole.log(paintColor(Color.Blue));\n",
+   "solution": "enum Color {\n\tRed = \"red\",\n\tGreen = \"green\",\n\tBlue = \"blue\",\n}\n\nfunction paintColor(c: Color): string {\n\treturn \"Painting in \" + c;\n}\n\nconsole.log(paintColor(Color.Red));\nconsole.log(paintColor(Color.Blue));\n",
+   "tests": [
+    {
+     "name": "paints red and blue",
+     "expected": "Painting in red\nPainting in blue\n"
+    },
+    {
+     "name": "paints green",
+     "code": "{{FUNC}}\nconsole.log(paintColor(Color.Green));",
+     "expected": "Painting in green\n"
+    },
+    {
+     "name": "paints all colors",
+     "code": "{{FUNC}}\nconsole.log(paintColor(Color.Red));\nconsole.log(paintColor(Color.Green));\nconsole.log(paintColor(Color.Blue));",
+     "expected": "Painting in red\nPainting in green\nPainting in blue\n"
+    }
+   ]
+  },
+  {
+   "id": "readonly",
+   "title": "Readonly",
+   "chapterId": "advanced",
+   "content": "## Readonly\n\nThe `readonly` modifier prevents a property from being reassigned after initialization:\n\n```ts\ninterface Point {\n    readonly x: number;\n    readonly y: number;\n}\n\nconst p: Point = { x: 3, y: 4 };\n// p.x = 10;  // Error: Cannot assign to 'x' because it is a read-only property\n```\n\n### Readonly Arrays\n\n`ReadonlyArray<T>` (or `readonly T[]`) prevents mutation:\n\n```ts\nconst nums: readonly number[] = [1, 2, 3];\n// nums.push(4);  // Error: Property 'push' does not exist on type 'readonly number[]'\nconsole.log(nums[0]);  // 1\n```\n\n### Readonly in Classes\n\n```ts\nclass Config {\n    readonly host: string;\n    readonly port: number;\n\n    constructor(host: string, port: number) {\n        this.host = host;\n        this.port = port;\n    }\n\n    toString(): string {\n        return this.host + \":\" + this.port;\n    }\n}\n\nconst cfg = new Config(\"localhost\", 8080);\nconsole.log(cfg.toString());  // localhost:8080\n// cfg.port = 9090;           // Error!\n```\n\n### Your Task\n\nDefine `interface Config` with `readonly host: string` and `readonly port: number`. Write `function configString(c: Config): string` that returns `c.host + \":\" + c.port`.",
+   "starterCode": "interface Config {\n\treadonly host: string;\n\treadonly port: number;\n}\n\nfunction configString(c: Config): string {\n\t// Return host + \":\" + port\n}\n\nconsole.log(configString({ host: \"localhost\", port: 8080 }));\nconsole.log(configString({ host: \"example.com\", port: 443 }));\n",
+   "solution": "interface Config {\n\treadonly host: string;\n\treadonly port: number;\n}\n\nfunction configString(c: Config): string {\n\treturn c.host + \":\" + c.port;\n}\n\nconsole.log(configString({ host: \"localhost\", port: 8080 }));\nconsole.log(configString({ host: \"example.com\", port: 443 }));\n",
+   "tests": [
+    {
+     "name": "localhost:8080 and example.com:443",
+     "expected": "localhost:8080\nexample.com:443\n"
+    },
+    {
+     "name": "custom host and port",
+     "code": "{{FUNC}}\nconsole.log(configString({ host: \"api.dev\", port: 3000 }));",
+     "expected": "api.dev:3000\n"
+    },
+    {
+     "name": "another config",
+     "code": "{{FUNC}}\nconsole.log(configString({ host: \"db.internal\", port: 5432 }));",
+     "expected": "db.internal:5432\n"
+    }
+   ]
+  },
+  {
+   "id": "type-guards",
+   "title": "Type Guards",
+   "chapterId": "advanced",
+   "content": "## Type Guards\n\nA **type guard** is a function that returns a boolean and narrows the type of a value inside conditional blocks. Use the `is` keyword in the return type:\n\n```ts\nfunction isString(val: unknown): val is string {\n    return typeof val === \"string\";\n}\n\nfunction print(val: unknown): void {\n    if (isString(val)) {\n        console.log(\"String: \" + val.toUpperCase());\n    } else {\n        console.log(\"Not a string\");\n    }\n}\n\nprint(\"hello\");  // String: HELLO\nprint(42);       // Not a string\n```\n\n### instanceof Guards\n\nUse `instanceof` to narrow class types:\n\n```ts\nclass Dog {\n    bark(): string { return \"woof\"; }\n}\n\nclass Cat {\n    meow(): string { return \"meow\"; }\n}\n\nfunction speak(animal: Dog | Cat): string {\n    if (animal instanceof Dog) {\n        return animal.bark();\n    }\n    return animal.meow();\n}\n```\n\n### Your Task\n\nWrite `function isNumber(val: unknown): val is number` that checks if a value is a number. Then write `function double(val: unknown): string` that returns `\"Double: \" + (val * 2)` if `val` is a number, or `\"Not a number\"` otherwise.",
+   "starterCode": "function isNumber(val: unknown): val is number {\n\t// Return true if val is a number\n}\n\nfunction double(val: unknown): string {\n\t// If val is a number, return \"Double: \" + (val * 2)\n\t// Otherwise return \"Not a number\"\n}\n\nconsole.log(double(5));\nconsole.log(double(\"hello\"));\nconsole.log(double(3.5));\n",
+   "solution": "function isNumber(val: unknown): val is number {\n\treturn typeof val === \"number\";\n}\n\nfunction double(val: unknown): string {\n\tif (isNumber(val)) {\n\t\treturn \"Double: \" + (val * 2);\n\t}\n\treturn \"Not a number\";\n}\n\nconsole.log(double(5));\nconsole.log(double(\"hello\"));\nconsole.log(double(3.5));\n",
+   "tests": [
+    {
+     "name": "double number, string, float",
+     "expected": "Double: 10\nNot a number\nDouble: 7\n"
+    },
+    {
+     "name": "double zero",
+     "code": "{{FUNC}}\nconsole.log(double(0));",
+     "expected": "Double: 0\n"
+    },
+    {
+     "name": "double boolean and number",
+     "code": "{{FUNC}}\nconsole.log(double(true));\nconsole.log(double(100));",
+     "expected": "Not a number\nDouble: 200\n"
+    }
+   ]
+  }
+ ]
+}

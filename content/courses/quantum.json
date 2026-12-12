@@ -1,0 +1,482 @@
+{
+ "id": "quantum",
+ "title": "Quantum Computing",
+ "description": "Learn quantum computing from first principles. Simulate qubits, apply quantum gates, create entangled Bell states, and implement Grover's search, the Deutsch algorithm, and the BB84 quantum key distribution protocol — all in Python.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><circle cx=\"16\" cy=\"16\" r=\"3\"></circle><ellipse cx=\"16\" cy=\"16\" rx=\"13\" ry=\"5\"></ellipse><ellipse cx=\"16\" cy=\"16\" rx=\"13\" ry=\"5\" transform=\"rotate(60 16 16)\"></ellipse><ellipse cx=\"16\" cy=\"16\" rx=\"13\" ry=\"5\" transform=\"rotate(-60 16 16)\"></ellipse><circle cx=\"16\" cy=\"16\" r=\"1.8\" fill=\"currentColor\" stroke=\"none\"></circle></svg>",
+ "language": "python",
+ "runtimeLabel": "Python runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "qubits",
+   "title": "Quantum Bits"
+  },
+  {
+   "id": "gates",
+   "title": "Single-Qubit Gates"
+  },
+  {
+   "id": "multi-qubit",
+   "title": "Multi-Qubit Systems"
+  },
+  {
+   "id": "algorithms",
+   "title": "Quantum Algorithms"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Quantum Computing?\n\nClassical computers represent information as bits — 0 or 1. Quantum computers use **qubits**, which can exist in superpositions of 0 and 1 simultaneously, and can become **entangled** in ways that have no classical analogue.\n\nThis gives quantum computers extraordinary power for specific problems:\n\n- **Grover's algorithm** searches an unsorted database of N items in O(√N) steps — a quadratic speedup over classical O(N) search.\n- **Shor's algorithm** factors large integers in polynomial time, breaking RSA encryption.\n- **Quantum simulation** models molecules and materials exponentially faster than classical methods.\n- **Quantum key distribution** enables provably secure communication, guaranteed by the laws of physics.\n\n## The Story\n\nThe idea that quantum mechanics could enable fundamentally new kinds of computation was first articulated by Richard Feynman in 1982. In 1985, David Deutsch formalized the quantum Turing machine and published the first quantum algorithm. Peter Shor's 1994 factoring algorithm and Lov Grover's 1996 search algorithm demonstrated concrete, dramatic speedups and sparked the modern era of quantum computing research.\n\nToday, IBM, Google, IonQ, and others operate real quantum hardware accessible over the cloud. Google claimed **quantum supremacy** in 2019 when their 53-qubit Sycamore processor completed a specific calculation in 200 seconds that would take a classical supercomputer approximately 10,000 years.\n\n## How This Course Works\n\nWe simulate quantum systems in Python using the mathematical formalism directly — no special libraries, just vectors and arithmetic. This lets you see exactly what quantum gates do to quantum states.\n\nA qubit is represented as a 2-element list `[alpha, beta]`. Gates are functions that transform these lists. Multi-qubit systems are 4-element (or larger) lists using the tensor product.\n\n## What You Will Learn\n\nThis course contains **15 lessons** organized into **4 chapters**:\n\n1. **Quantum Bits** -- Qubits, normalization, and measurement probability.\n2. **Single-Qubit Gates** -- The Hadamard, X, and Z gates.\n3. **Multi-Qubit Systems** -- Tensor products, CNOT, Bell states, and entanglement.\n4. **Quantum Algorithms** -- The Deutsch algorithm, Grover's search, quantum error correction, and BB84 key distribution.\n\nLet's get started.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## Congratulations\n\nYou have completed the Quantum Computing course. You can now simulate qubits, apply quantum gates, create entangled states, and implement foundational quantum algorithms from scratch.\n\n## What to Explore Next\n\n- **Shor's Algorithm** -- Factor integers using the quantum Fourier transform and period finding.\n- **Quantum Phase Estimation** -- A subroutine used in many advanced algorithms including HHL for linear systems.\n- **Variational Quantum Eigensolver (VQE)** -- A hybrid classical-quantum algorithm for chemistry simulation.\n- **Real Quantum Hardware** -- Run circuits on IBM Quantum (free tier) using the Qiskit SDK.\n\n## Frameworks and Libraries\n\n- [Qiskit](https://qiskit.org/) -- IBM's open-source quantum SDK for Python. The most widely used.\n- [Cirq](https://quantumai.google/cirq) -- Google's quantum computing framework.\n- [PennyLane](https://pennylane.ai/) -- Differentiable quantum programming for quantum machine learning.\n- [QuTiP](https://qutip.org/) -- Quantum Toolbox in Python for open quantum systems.\n\n## Further Reading\n\n- **Quantum Computation and Quantum Information** by Nielsen & Chuang -- the definitive textbook.\n- **Quantum Computing: An Applied Approach** by Jack Hidary -- more accessible, code-focused.\n- [IBM Quantum Learning](https://learning.quantum.ibm.com/) -- Free interactive courses with real hardware access.\n"
+ },
+ "lessons": [
+  {
+   "id": "qubits",
+   "title": "Qubits",
+   "chapterId": "qubits",
+   "content": "## The Quantum Bit\n\nA classical bit is either 0 or 1. A **qubit** (quantum bit) can be in a superposition of both states simultaneously — until it is measured.\n\nWe represent a qubit as a pair of amplitudes $[alpha, \beta]$ where:\n\n- $alpha$ is the amplitude for the $|0\rangle$ state\n- $\beta$ is the amplitude for the $|1\rangle$ state\n- $|alpha|^2 + |\beta|^2 = 1$ (the probabilities must sum to 1)\n\nThe two **basis states** are:\n\n| State | Notation | Vector |\n|-------|----------|--------|\n| Zero  | $|0\rangle$ | [1.0, 0.0] |\n| One   | $|1\rangle$ | [0.0, 1.0] |\n\n```python\ndef ket_zero():\n    return [1.0, 0.0]  # |0⟩\n\ndef ket_one():\n    return [0.0, 1.0]  # |1⟩\n\nzero = ket_zero()\none = ket_one()\nprint(zero)    # [1.0, 0.0]\nprint(one)     # [0.0, 1.0]\n```\n\nThe alpha ($alpha$) amplitude is at index 0 and beta ($\beta$) is at index 1.\n\n### Your Task\n\nImplement `ket_zero()` and `ket_one()` that return the two computational basis states as two-element lists of floats. Then implement `amplitude_zero(state)` and `amplitude_one(state)` that extract the respective amplitudes.",
+   "starterCode": "def ket_zero():\n    # Return the |0⟩ basis state as [alpha, beta]\n    pass\n\ndef ket_one():\n    # Return the |1⟩ basis state as [alpha, beta]\n    pass\n\ndef amplitude_zero(state):\n    # Return the alpha amplitude (index 0)\n    pass\n\ndef amplitude_one(state):\n    # Return the beta amplitude (index 1)\n    pass\n\nzero = ket_zero()\none = ket_one()\nprint(zero)\nprint(one)\nprint(amplitude_zero(zero))\nprint(amplitude_one(one))\n",
+   "solution": "def ket_zero():\n    return [1.0, 0.0]\n\ndef ket_one():\n    return [0.0, 1.0]\n\ndef amplitude_zero(state):\n    return state[0]\n\ndef amplitude_one(state):\n    return state[1]\n\nzero = ket_zero()\none = ket_one()\nprint(zero)\nprint(one)\nprint(amplitude_zero(zero))\nprint(amplitude_one(one))\n",
+   "tests": [
+    {
+     "name": "ket_zero returns [1.0, 0.0]",
+     "code": "{{FUNC}}\nprint(ket_zero())",
+     "expected": "[1.0, 0.0]\n"
+    },
+    {
+     "name": "ket_one returns [0.0, 1.0]",
+     "code": "{{FUNC}}\nprint(ket_one())",
+     "expected": "[0.0, 1.0]\n"
+    },
+    {
+     "name": "amplitude_zero extracts index 0",
+     "code": "{{FUNC}}\nprint(amplitude_zero([1.0, 0.0]))\nprint(amplitude_zero([0.0, 1.0]))",
+     "expected": "1.0\n0.0\n"
+    },
+    {
+     "name": "amplitude_one extracts index 1",
+     "code": "{{FUNC}}\nprint(amplitude_one([1.0, 0.0]))\nprint(amplitude_one([0.0, 1.0]))",
+     "expected": "0.0\n1.0\n"
+    }
+   ]
+  },
+  {
+   "id": "normalization",
+   "title": "Normalization",
+   "chapterId": "qubits",
+   "content": "## Valid Quantum States\n\nNot every pair of numbers is a valid qubit. The **normalization condition** requires:\n\n$$|alpha|^2 + |\beta|^2 = 1$$\n\nThis ensures the probabilities of all outcomes sum to 1. The quantity $sqrt{alpha^2 + \beta^2}$ is called the **norm** of the state.\n\n```python\nimport math\n\ndef norm(state):\n    return math.sqrt(state[0]**2 + state[1]**2)\n\ndef is_normalized(state):\n    return abs(norm(state) - 1.0) < 1e-9\n\nprint(is_normalized([1.0, 0.0]))   # True\nprint(is_normalized([0.6, 0.8]))   # True  (0.36 + 0.64 = 1)\nprint(is_normalized([3.0, 4.0]))   # False (9 + 16 = 25, norm = 5)\n```\n\nTo fix an unnormalized state, divide each amplitude by the norm:\n\n```python\ndef normalize(state):\n    n = norm(state)\n    return [state[0] / n, state[1] / n]\n\nprint(normalize([3.0, 4.0]))  # [0.6, 0.8]\n```\n\n### Your Task\n\nImplement `norm(state)`, `is_normalized(state)`, and `normalize(state)`.",
+   "starterCode": "import math\n\ndef norm(state):\n    # Return sqrt(alpha^2 + beta^2)\n    pass\n\ndef is_normalized(state):\n    # Return True if norm is within 1e-9 of 1.0\n    pass\n\ndef normalize(state):\n    # Divide each amplitude by the norm\n    pass\n\nprint(is_normalized([1.0, 0.0]))\nprint(is_normalized([0.6, 0.8]))\nprint(is_normalized([3.0, 4.0]))\nnormalized = normalize([3.0, 4.0])\nprint(round(normalized[0], 1))\nprint(round(normalized[1], 1))\n",
+   "solution": "import math\n\ndef norm(state):\n    return math.sqrt(state[0]**2 + state[1]**2)\n\ndef is_normalized(state):\n    return abs(norm(state) - 1.0) < 1e-9\n\ndef normalize(state):\n    n = norm(state)\n    return [state[0] / n, state[1] / n]\n\nprint(is_normalized([1.0, 0.0]))\nprint(is_normalized([0.6, 0.8]))\nprint(is_normalized([3.0, 4.0]))\nnormalized = normalize([3.0, 4.0])\nprint(round(normalized[0], 1))\nprint(round(normalized[1], 1))\n",
+   "tests": [
+    {
+     "name": "norm of [1.0, 0.0] is 1.0",
+     "code": "{{FUNC}}\nprint(round(norm([1.0, 0.0]), 4))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "norm of [3.0, 4.0] is 5.0",
+     "code": "{{FUNC}}\nprint(round(norm([3.0, 4.0]), 1))",
+     "expected": "5.0\n"
+    },
+    {
+     "name": "is_normalized correctly identifies valid states",
+     "code": "{{FUNC}}\nprint(is_normalized([1.0, 0.0]))\nprint(is_normalized([0.6, 0.8]))\nprint(is_normalized([3.0, 4.0]))",
+     "expected": "True\nTrue\nFalse\n"
+    },
+    {
+     "name": "normalize scales [3, 4] to [0.6, 0.8]",
+     "code": "{{FUNC}}\nn = normalize([3.0, 4.0])\nprint(round(n[0], 1))\nprint(round(n[1], 1))",
+     "expected": "0.6\n0.8\n"
+    }
+   ]
+  },
+  {
+   "id": "measurement",
+   "title": "Measurement",
+   "chapterId": "qubits",
+   "content": "## The Born Rule\n\nWhen we **measure** a qubit, the superposition collapses to either $|0\rangle$ or $|1\rangle$. The probabilities are given by the **Born rule**:\n\n- $P(|0\rangle) = |alpha|^2$\n- $P(|1\rangle) = |\beta|^2$\n\nFor the $|0\rangle$ state [1.0, 0.0]: $P(0) = 1$, $P(1) = 0$ — certain outcome.\n\nFor the equal superposition $left[\frac{1}{sqrt{2}}, \frac{1}{sqrt{2}}\right]$: $P(0) = 0.5$, $P(1) = 0.5$ — truly random.\n\n```python\nimport math\n\ndef prob_zero(state):\n    return state[0] ** 2\n\ndef prob_one(state):\n    return state[1] ** 2\n\ns = 1 / math.sqrt(2)\nsuperposition = [s, s]\n\nprint(round(prob_zero(superposition), 4))  # 0.5\nprint(round(prob_one(superposition), 4))   # 0.5\n```\n\nAfter measurement, the qubit is **irreversibly** in the measured state — the superposition is gone.\n\n### Your Task\n\nImplement `prob_zero(state)` and `prob_one(state)` using the Born rule.",
+   "starterCode": "import math\n\ndef prob_zero(state):\n    # Return the probability of measuring |0⟩\n    pass\n\ndef prob_one(state):\n    # Return the probability of measuring |1⟩\n    pass\n\ns = 1 / math.sqrt(2)\nsuperposition = [s, s]\n\nprint(prob_zero([1.0, 0.0]))\nprint(prob_one([1.0, 0.0]))\nprint(prob_zero([0.0, 1.0]))\nprint(prob_one([0.0, 1.0]))\nprint(round(prob_zero(superposition), 4))\nprint(round(prob_one(superposition), 4))\n",
+   "solution": "import math\n\ndef prob_zero(state):\n    return state[0] ** 2\n\ndef prob_one(state):\n    return state[1] ** 2\n\ns = 1 / math.sqrt(2)\nsuperposition = [s, s]\n\nprint(prob_zero([1.0, 0.0]))\nprint(prob_one([1.0, 0.0]))\nprint(prob_zero([0.0, 1.0]))\nprint(prob_one([0.0, 1.0]))\nprint(round(prob_zero(superposition), 4))\nprint(round(prob_one(superposition), 4))\n",
+   "tests": [
+    {
+     "name": "|0⟩ has probability 1 of measuring 0",
+     "code": "{{FUNC}}\nprint(prob_zero([1.0, 0.0]))\nprint(prob_one([1.0, 0.0]))",
+     "expected": "1.0\n0.0\n"
+    },
+    {
+     "name": "|1⟩ has probability 1 of measuring 1",
+     "code": "{{FUNC}}\nprint(prob_zero([0.0, 1.0]))\nprint(prob_one([0.0, 1.0]))",
+     "expected": "0.0\n1.0\n"
+    },
+    {
+     "name": "equal superposition gives 50/50 probability",
+     "code": "{{FUNC}}\nimport math\ns = 1 / math.sqrt(2)\nprint(round(prob_zero([s, s]), 4))\nprint(round(prob_one([s, s]), 4))",
+     "expected": "0.5\n0.5\n"
+    },
+    {
+     "name": "probabilities sum to 1",
+     "code": "{{FUNC}}\nimport math\ns = 1 / math.sqrt(2)\nstate = [s, s]\nprint(round(prob_zero(state) + prob_one(state), 10))",
+     "expected": "1.0\n"
+    }
+   ]
+  },
+  {
+   "id": "hadamard",
+   "title": "The Hadamard Gate",
+   "chapterId": "gates",
+   "content": "## Creating Superposition\n\nThe **Hadamard gate** (H) is the most fundamental quantum gate. It transforms basis states into equal superpositions:\n\n- $H|0\rangle = \frac{|0\rangle + |1\rangle}{sqrt{2}} = |+\rangle$\n- $H|1\rangle = \frac{|0\rangle - |1\rangle}{sqrt{2}} = |-\rangle$\n\nAs a matrix:\n\n$$H = \frac{1}{sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 end{pmatrix}$$\n\nApplied to $[alpha, \beta]$:\n\n$$H[alpha, \beta] = left[\frac{alpha + \beta}{sqrt{2}}, \frac{alpha - \beta}{sqrt{2}}\right]$$\n\n```python\nimport math\n\ndef hadamard(state):\n    s = 1 / math.sqrt(2)\n    a, b = state[0], state[1]\n    return [s * (a + b), s * (a - b)]\n\nzero = [1.0, 0.0]\nplus = hadamard(zero)          # |+⟩\nprint(round(plus[0], 4))       # 0.7071\nprint(round(plus[1], 4))       # 0.7071\n```\n\nA key property: **H applied twice is the identity** — H is its own inverse.\n\n```python\noriginal = hadamard(hadamard(zero))\nprint(round(original[0], 4))   # 1.0\nprint(round(original[1], 4))   # 0.0\n```\n\n### Your Task\n\nImplement the Hadamard gate.",
+   "starterCode": "import math\n\ndef hadamard(state):\n    # Apply the Hadamard gate: [(a+b)/sqrt(2), (a-b)/sqrt(2)]\n    pass\n\nzero = [1.0, 0.0]\none = [0.0, 1.0]\n\nplus = hadamard(zero)\nminus = hadamard(one)\n\nprint(round(plus[0], 4))\nprint(round(plus[1], 4))\nprint(round(minus[0], 4))\nprint(round(minus[1], 4))\n\noriginal = hadamard(hadamard(zero))\nprint(round(original[0], 4))\nprint(round(original[1], 4))\n",
+   "solution": "import math\n\ndef hadamard(state):\n    s = 1 / math.sqrt(2)\n    a, b = state[0], state[1]\n    return [s * (a + b), s * (a - b)]\n\nzero = [1.0, 0.0]\none = [0.0, 1.0]\n\nplus = hadamard(zero)\nminus = hadamard(one)\n\nprint(round(plus[0], 4))\nprint(round(plus[1], 4))\nprint(round(minus[0], 4))\nprint(round(minus[1], 4))\n\noriginal = hadamard(hadamard(zero))\nprint(round(original[0], 4))\nprint(round(original[1], 4))\n",
+   "tests": [
+    {
+     "name": "H|0⟩ = |+⟩ (equal superposition)",
+     "code": "{{FUNC}}\nplus = hadamard([1.0, 0.0])\nprint(round(plus[0], 4))\nprint(round(plus[1], 4))",
+     "expected": "0.7071\n0.7071\n"
+    },
+    {
+     "name": "H|1⟩ = |−⟩ (with minus sign)",
+     "code": "{{FUNC}}\nminus = hadamard([0.0, 1.0])\nprint(round(minus[0], 4))\nprint(round(minus[1], 4))",
+     "expected": "0.7071\n-0.7071\n"
+    },
+    {
+     "name": "H applied twice is identity",
+     "code": "{{FUNC}}\noriginal = hadamard(hadamard([1.0, 0.0]))\nprint(round(original[0], 4))\nprint(round(original[1], 4))",
+     "expected": "1.0\n0.0\n"
+    },
+    {
+     "name": "H preserves normalization",
+     "code": "{{FUNC}}\nimport math\nresult = hadamard([1.0, 0.0])\nn = math.sqrt(result[0]**2 + result[1]**2)\nprint(round(n, 4))",
+     "expected": "1.0\n"
+    }
+   ]
+  },
+  {
+   "id": "x-gate",
+   "title": "The X Gate",
+   "chapterId": "gates",
+   "content": "## The Quantum NOT Gate\n\nThe **Pauli-X gate** (X) is the quantum equivalent of the classical NOT gate. It flips the amplitudes:\n\n- $X|0\rangle = |1\rangle$\n- $X|1\rangle = |0\rangle$\n\nAs a matrix:\n\n$$X = \begin{pmatrix} 0 & 1 \\ 1 & 0 end{pmatrix}$$\n\nOn a general state $[alpha, \beta]$, it simply swaps the two amplitudes:\n\n$$X[alpha, \beta] = [\beta, alpha]$$\n\n```python\ndef x_gate(state):\n    return [state[1], state[0]]\n\nzero = [1.0, 0.0]\none = [0.0, 1.0]\n\nprint(x_gate(zero))  # [0.0, 1.0]  — flipped to |1⟩\nprint(x_gate(one))   # [1.0, 0.0]  — flipped to |0⟩\n```\n\nLike the Hadamard gate, **X applied twice is the identity** — applying NOT twice returns to the original state.\n\nOn a superposition state $left[\frac{1}{sqrt{2}}, \frac{1}{sqrt{2}}\right]$, X has no effect because both amplitudes are equal. On $left[\frac{1}{sqrt{2}}, -\frac{1}{sqrt{2}}\right]$, X flips the sign pattern.\n\n### Your Task\n\nImplement `x_gate(state)` that applies the Pauli-X gate.",
+   "starterCode": "def x_gate(state):\n    # Swap the two amplitudes\n    pass\n\nzero = [1.0, 0.0]\none = [0.0, 1.0]\n\nprint(x_gate(zero))\nprint(x_gate(one))\nprint(x_gate(x_gate(zero)) == zero)\nprint(x_gate(x_gate(one)) == one)\n",
+   "solution": "def x_gate(state):\n    return [state[1], state[0]]\n\nzero = [1.0, 0.0]\none = [0.0, 1.0]\n\nprint(x_gate(zero))\nprint(x_gate(one))\nprint(x_gate(x_gate(zero)) == zero)\nprint(x_gate(x_gate(one)) == one)\n",
+   "tests": [
+    {
+     "name": "X|0⟩ = |1⟩",
+     "code": "{{FUNC}}\nprint(x_gate([1.0, 0.0]))",
+     "expected": "[0.0, 1.0]\n"
+    },
+    {
+     "name": "X|1⟩ = |0⟩",
+     "code": "{{FUNC}}\nprint(x_gate([0.0, 1.0]))",
+     "expected": "[1.0, 0.0]\n"
+    },
+    {
+     "name": "X applied twice is identity",
+     "code": "{{FUNC}}\nprint(x_gate(x_gate([1.0, 0.0])) == [1.0, 0.0])\nprint(x_gate(x_gate([0.0, 1.0])) == [0.0, 1.0])",
+     "expected": "True\nTrue\n"
+    },
+    {
+     "name": "X swaps arbitrary amplitudes",
+     "code": "{{FUNC}}\nresult = x_gate([0.6, 0.8])\nprint(result[0])\nprint(result[1])",
+     "expected": "0.8\n0.6\n"
+    }
+   ]
+  },
+  {
+   "id": "z-gate",
+   "title": "The Z Gate",
+   "chapterId": "gates",
+   "content": "## The Phase Flip Gate\n\nThe **Pauli-Z gate** flips the *phase* (sign) of the $|1\rangle$ amplitude while leaving $|0\rangle$ unchanged:\n\n- $Z|0\rangle = |0\rangle$\n- $Z|1\rangle = -|1\rangle$\n\nAs a matrix:\n\n$$Z = \begin{pmatrix} 1 & 0 \\ 0 & -1 end{pmatrix}$$\n\nOn a general state $[alpha, \beta]$:\n\n$$Z[alpha, \beta] = [alpha, -\beta]$$\n\n```python\ndef z_gate(state):\n    return [state[0], -state[1]]\n```\n\nThe Z gate has no classical equivalent — it introduces a **phase** that is invisible when measuring in the computational basis, but becomes observable when combined with other gates.\n\nFor example, Z transforms $|+\rangle$ into $|-\rangle$:\n\n```python\nimport math\ns = 1 / math.sqrt(2)\nplus = [s, s]       # |+⟩\nminus = z_gate(plus) # |−⟩ = [s, -s]\nprint(round(minus[0], 4))   # 0.7071\nprint(round(minus[1], 4))   # -0.7071\n```\n\n### Your Task\n\nImplement `z_gate(state)` that applies the Pauli-Z phase flip.",
+   "starterCode": "import math\n\ndef z_gate(state):\n    # Keep alpha, negate beta\n    pass\n\ns = 1 / math.sqrt(2)\nplus = [s, s]\nminus = z_gate(plus)\n\nprint(round(minus[0], 4))\nprint(round(minus[1], 4))\n\nprint(z_gate([1.0, 0.0]))\nprint(z_gate(z_gate([0.0, 1.0])) == [0.0, 1.0])\n",
+   "solution": "import math\n\ndef z_gate(state):\n    return [state[0], -state[1]]\n\ns = 1 / math.sqrt(2)\nplus = [s, s]\nminus = z_gate(plus)\n\nprint(round(minus[0], 4))\nprint(round(minus[1], 4))\n\nprint(z_gate([1.0, 0.0]))\nprint(z_gate(z_gate([0.0, 1.0])) == [0.0, 1.0])\n",
+   "tests": [
+    {
+     "name": "Z|0⟩ = |0⟩ (unchanged)",
+     "code": "{{FUNC}}\nresult = z_gate([1.0, 0.0])\nprint(result[0])\nprint(abs(result[1]))",
+     "expected": "1.0\n0.0\n"
+    },
+    {
+     "name": "Z|1⟩ = -|1⟩ (phase flipped)",
+     "code": "{{FUNC}}\nresult = z_gate([0.0, 1.0])\nprint(result[0])\nprint(result[1])",
+     "expected": "0.0\n-1.0\n"
+    },
+    {
+     "name": "Z transforms |+⟩ to |−⟩",
+     "code": "{{FUNC}}\nimport math\ns = 1 / math.sqrt(2)\nminus = z_gate([s, s])\nprint(round(minus[0], 4))\nprint(round(minus[1], 4))",
+     "expected": "0.7071\n-0.7071\n"
+    },
+    {
+     "name": "Z applied twice is identity",
+     "code": "{{FUNC}}\nprint(z_gate(z_gate([0.0, 1.0])) == [0.0, 1.0])\nprint(z_gate(z_gate([0.6, 0.8])) == [0.6, 0.8])",
+     "expected": "True\nTrue\n"
+    }
+   ]
+  },
+  {
+   "id": "two-qubit-states",
+   "title": "Two-Qubit States",
+   "chapterId": "multi-qubit",
+   "content": "## Combining Qubits\n\nTo build quantum systems, we combine multiple qubits using the **tensor product** ($otimes$). Two qubits $[alpha, \beta]$ and $[gamma, delta]$ combine into a 4-element state:\n\n$$[alpha, \beta] otimes [gamma, delta] = [alphagamma, alphadelta, \betagamma, \betadelta]$$\n\nThe four elements represent amplitudes for the four basis states:\n- Index 0: $|00\rangle$ (first=0, second=0)\n- Index 1: $|01\rangle$ (first=0, second=1)\n- Index 2: $|10\rangle$ (first=1, second=0)\n- Index 3: $|11\rangle$ (first=1, second=1)\n\n```python\ndef tensor_product(q1, q2):\n    return [\n        q1[0] * q2[0],   # |00⟩\n        q1[0] * q2[1],   # |01⟩\n        q1[1] * q2[0],   # |10⟩\n        q1[1] * q2[1],   # |11⟩\n    ]\n\nzero = [1.0, 0.0]\none  = [0.0, 1.0]\n\nprint(tensor_product(zero, zero))  # [1.0, 0.0, 0.0, 0.0] — |00⟩\nprint(tensor_product(one,  one))   # [0.0, 0.0, 0.0, 1.0] — |11⟩\n```\n\n### Your Task\n\nImplement `tensor_product(q1, q2)` that combines two single-qubit states.",
+   "starterCode": "def tensor_product(q1, q2):\n    # Return [q1[0]*q2[0], q1[0]*q2[1], q1[1]*q2[0], q1[1]*q2[1]]\n    pass\n\nzero = [1.0, 0.0]\none  = [0.0, 1.0]\n\nprint(tensor_product(zero, zero))\nprint(tensor_product(zero, one))\nprint(tensor_product(one,  zero))\nprint(tensor_product(one,  one))\n",
+   "solution": "def tensor_product(q1, q2):\n    return [\n        q1[0] * q2[0],\n        q1[0] * q2[1],\n        q1[1] * q2[0],\n        q1[1] * q2[1],\n    ]\n\nzero = [1.0, 0.0]\none  = [0.0, 1.0]\n\nprint(tensor_product(zero, zero))\nprint(tensor_product(zero, one))\nprint(tensor_product(one,  zero))\nprint(tensor_product(one,  one))\n",
+   "tests": [
+    {
+     "name": "|0⟩⊗|0⟩ = |00⟩",
+     "code": "{{FUNC}}\nprint(tensor_product([1.0, 0.0], [1.0, 0.0]))",
+     "expected": "[1.0, 0.0, 0.0, 0.0]\n"
+    },
+    {
+     "name": "|0⟩⊗|1⟩ = |01⟩",
+     "code": "{{FUNC}}\nprint(tensor_product([1.0, 0.0], [0.0, 1.0]))",
+     "expected": "[0.0, 1.0, 0.0, 0.0]\n"
+    },
+    {
+     "name": "|1⟩⊗|0⟩ = |10⟩",
+     "code": "{{FUNC}}\nprint(tensor_product([0.0, 1.0], [1.0, 0.0]))",
+     "expected": "[0.0, 0.0, 1.0, 0.0]\n"
+    },
+    {
+     "name": "|1⟩⊗|1⟩ = |11⟩",
+     "code": "{{FUNC}}\nprint(tensor_product([0.0, 1.0], [0.0, 1.0]))",
+     "expected": "[0.0, 0.0, 0.0, 1.0]\n"
+    }
+   ]
+  },
+  {
+   "id": "cnot",
+   "title": "The CNOT Gate",
+   "chapterId": "multi-qubit",
+   "content": "## Controlled Operations\n\nThe **CNOT gate** (Controlled-NOT) is the most important two-qubit gate. It flips the second qubit (target) if and only if the first qubit (control) is $|1\rangle$:\n\n| Input | Output |\n|-------|--------|\n| $|00\rangle$ | $|00\rangle$ |\n| $|01\rangle$ | $|01\rangle$ |\n| $|10\rangle$ | $|11\rangle$ |\n| $|11\rangle$ | $|10\rangle$ |\n\nIn terms of the 4-element state vector $[alpha_{00}, alpha_{01}, alpha_{10}, alpha_{11}]$:\n\n$$\text{CNOT}[alpha_{00}, alpha_{01}, alpha_{10}, alpha_{11}] = [alpha_{00}, alpha_{01}, alpha_{11}, alpha_{10}]$$\n\nIndices 2 and 3 (the $|10\rangle$ and $|11\rangle$ amplitudes) are swapped.\n\n```python\ndef cnot(state):\n    return [state[0], state[1], state[3], state[2]]\n\nket_10 = [0.0, 0.0, 1.0, 0.0]  # |10⟩\nprint(cnot(ket_10))  # [0.0, 0.0, 0.0, 1.0] — becomes |11⟩\n```\n\n### Your Task\n\nImplement `cnot(state)` for a 4-element two-qubit state.",
+   "starterCode": "def cnot(state):\n    # Swap indices 2 and 3 (the |10⟩ and |11⟩ amplitudes)\n    pass\n\nket_00 = [1.0, 0.0, 0.0, 0.0]\nket_01 = [0.0, 1.0, 0.0, 0.0]\nket_10 = [0.0, 0.0, 1.0, 0.0]\nket_11 = [0.0, 0.0, 0.0, 1.0]\n\nprint(cnot(ket_00))\nprint(cnot(ket_01))\nprint(cnot(ket_10))\nprint(cnot(ket_11))\n",
+   "solution": "def cnot(state):\n    return [state[0], state[1], state[3], state[2]]\n\nket_00 = [1.0, 0.0, 0.0, 0.0]\nket_01 = [0.0, 1.0, 0.0, 0.0]\nket_10 = [0.0, 0.0, 1.0, 0.0]\nket_11 = [0.0, 0.0, 0.0, 1.0]\n\nprint(cnot(ket_00))\nprint(cnot(ket_01))\nprint(cnot(ket_10))\nprint(cnot(ket_11))\n",
+   "tests": [
+    {
+     "name": "CNOT|00⟩ = |00⟩ (control is 0, no flip)",
+     "code": "{{FUNC}}\nprint(cnot([1.0, 0.0, 0.0, 0.0]))",
+     "expected": "[1.0, 0.0, 0.0, 0.0]\n"
+    },
+    {
+     "name": "CNOT|01⟩ = |01⟩ (control is 0, no flip)",
+     "code": "{{FUNC}}\nprint(cnot([0.0, 1.0, 0.0, 0.0]))",
+     "expected": "[0.0, 1.0, 0.0, 0.0]\n"
+    },
+    {
+     "name": "CNOT|10⟩ = |11⟩ (control is 1, target flipped)",
+     "code": "{{FUNC}}\nprint(cnot([0.0, 0.0, 1.0, 0.0]))",
+     "expected": "[0.0, 0.0, 0.0, 1.0]\n"
+    },
+    {
+     "name": "CNOT|11⟩ = |10⟩ (control is 1, target flipped)",
+     "code": "{{FUNC}}\nprint(cnot([0.0, 0.0, 0.0, 1.0]))",
+     "expected": "[0.0, 0.0, 1.0, 0.0]\n"
+    }
+   ]
+  },
+  {
+   "id": "bell-states",
+   "title": "Bell States",
+   "chapterId": "multi-qubit",
+   "content": "## Quantum Entanglement\n\nThe **Bell states** are the simplest examples of quantum entanglement — two qubits whose fates are linked no matter how far apart they are.\n\nThe most famous Bell state is $|Phi^+\rangle$ (phi-plus):\n\n$$|Phi^+\rangle = \frac{|00\rangle + |11\rangle}{sqrt{2}}$$\n\nTo create it:\n1. Start with $|00\rangle$\n2. Apply H to the first qubit: $\frac{|0\rangle + |1\rangle}{sqrt{2}} otimes |0\rangle = \frac{|00\rangle + |10\rangle}{sqrt{2}}$\n3. Apply CNOT: $\frac{|00\rangle + |11\rangle}{sqrt{2}}$\n\nApplying H to the first qubit of a 4-element state $[a, b, c, d]$:\n\n$$(H otimes I)[a, b, c, d] = left[\frac{a+c}{sqrt{2}}, \frac{b+d}{sqrt{2}}, \frac{a-c}{sqrt{2}}, \frac{b-d}{sqrt{2}}\right]$$\n\n```python\nimport math\n\ndef h_on_first(state):\n    s = 1 / math.sqrt(2)\n    return [\n        s * (state[0] + state[2]),\n        s * (state[1] + state[3]),\n        s * (state[0] - state[2]),\n        s * (state[1] - state[3]),\n    ]\n\ndef cnot(state):\n    return [state[0], state[1], state[3], state[2]]\n\nket_00 = [1.0, 0.0, 0.0, 0.0]\nphi_plus = cnot(h_on_first(ket_00))\n# [1/√2, 0, 0, 1/√2] ≈ [0.7071, 0, 0, 0.7071]\n```\n\n### Your Task\n\nImplement `h_on_first(state)` that applies H to the first qubit of a 2-qubit state. Then create the Bell state $|Phi^+\rangle$.",
+   "starterCode": "import math\n\ndef h_on_first(state):\n    # Apply Hadamard to first qubit of 4-element state\n    # Result: [s*(a+c), s*(b+d), s*(a-c), s*(b-d)] where s=1/sqrt(2)\n    pass\n\ndef cnot(state):\n    return [state[0], state[1], state[3], state[2]]\n\nket_00 = [1.0, 0.0, 0.0, 0.0]\nphi_plus = cnot(h_on_first(ket_00))\n\nprint(round(phi_plus[0], 4))  # amplitude of |00⟩\nprint(round(phi_plus[1], 4))  # amplitude of |01⟩\nprint(round(phi_plus[2], 4))  # amplitude of |10⟩\nprint(round(phi_plus[3], 4))  # amplitude of |11⟩\n",
+   "solution": "import math\n\ndef h_on_first(state):\n    s = 1 / math.sqrt(2)\n    return [\n        s * (state[0] + state[2]),\n        s * (state[1] + state[3]),\n        s * (state[0] - state[2]),\n        s * (state[1] - state[3]),\n    ]\n\ndef cnot(state):\n    return [state[0], state[1], state[3], state[2]]\n\nket_00 = [1.0, 0.0, 0.0, 0.0]\nphi_plus = cnot(h_on_first(ket_00))\n\nprint(round(phi_plus[0], 4))\nprint(round(phi_plus[1], 4))\nprint(round(phi_plus[2], 4))\nprint(round(phi_plus[3], 4))\n",
+   "tests": [
+    {
+     "name": "h_on_first applied to |00⟩",
+     "code": "{{FUNC}}\nresult = h_on_first([1.0, 0.0, 0.0, 0.0])\nprint(round(result[0], 4))\nprint(round(result[1], 4))\nprint(round(result[2], 4))\nprint(round(result[3], 4))",
+     "expected": "0.7071\n0.0\n0.7071\n0.0\n"
+    },
+    {
+     "name": "Bell state Φ+ has amplitude 1/√2 on |00⟩ and |11⟩",
+     "code": "{{FUNC}}\nphi_plus = cnot(h_on_first([1.0, 0.0, 0.0, 0.0]))\nprint(round(phi_plus[0], 4))\nprint(round(phi_plus[1], 4))\nprint(round(phi_plus[2], 4))\nprint(round(phi_plus[3], 4))",
+     "expected": "0.7071\n0.0\n0.0\n0.7071\n"
+    },
+    {
+     "name": "Bell state is normalized",
+     "code": "{{FUNC}}\nimport math\nphi_plus = cnot(h_on_first([1.0, 0.0, 0.0, 0.0]))\nn = math.sqrt(sum(a**2 for a in phi_plus))\nprint(round(n, 4))",
+     "expected": "1.0\n"
+    }
+   ]
+  },
+  {
+   "id": "entanglement",
+   "title": "Detecting Entanglement",
+   "chapterId": "multi-qubit",
+   "content": "## Separable vs. Entangled States\n\nA 2-qubit state is **separable** if it can be written as a tensor product of two single-qubit states:\n\n$$[alpha_{00}, alpha_{01}, alpha_{10}, alpha_{11}] = [a, b] otimes [c, d]$$\n\nThis requires: $alpha_{00} cdot alpha_{11} = alpha_{01} cdot alpha_{10}$\n\nIf this equality does not hold, the state is **entangled** — it cannot be factored into independent parts.\n\n```python\ndef is_entangled(state):\n    return abs(state[0] * state[3] - state[1] * state[2]) > 1e-9\n\nimport math\ns = 1 / math.sqrt(2)\n\nket_00   = [1.0, 0.0, 0.0, 0.0]  # Separable: |0⟩⊗|0⟩\nphi_plus = [s,   0.0, 0.0, s  ]  # Entangled: Bell state\n\nprint(is_entangled(ket_00))    # False\nprint(is_entangled(phi_plus))  # True\n```\n\nEntangled states exhibit **quantum correlations**: measuring one qubit instantly determines the outcome of measuring the other, regardless of the distance between them. This is what Einstein called \"spooky action at a distance.\"\n\n### Your Task\n\nImplement `is_entangled(state)` that checks whether a 2-qubit state is entangled.",
+   "starterCode": "import math\n\ndef is_entangled(state):\n    # Entangled if |state[0]*state[3] - state[1]*state[2]| > 1e-9\n    pass\n\ns = 1 / math.sqrt(2)\n\nket_00    = [1.0, 0.0, 0.0, 0.0]  # |00⟩ — separable\nphi_plus  = [s,   0.0, 0.0, s  ]  # Bell Φ+ — entangled\nproduct   = [0.5, 0.5, 0.5, 0.5]  # |+⟩⊗|+⟩ — separable\n\nprint(is_entangled(ket_00))\nprint(is_entangled(phi_plus))\nprint(is_entangled(product))\n",
+   "solution": "import math\n\ndef is_entangled(state):\n    return abs(state[0] * state[3] - state[1] * state[2]) > 1e-9\n\ns = 1 / math.sqrt(2)\n\nket_00    = [1.0, 0.0, 0.0, 0.0]\nphi_plus  = [s,   0.0, 0.0, s  ]\nproduct   = [0.5, 0.5, 0.5, 0.5]\n\nprint(is_entangled(ket_00))\nprint(is_entangled(phi_plus))\nprint(is_entangled(product))\n",
+   "tests": [
+    {
+     "name": "|00⟩ is not entangled",
+     "code": "{{FUNC}}\nprint(is_entangled([1.0, 0.0, 0.0, 0.0]))",
+     "expected": "False\n"
+    },
+    {
+     "name": "Bell state Φ+ is entangled",
+     "code": "{{FUNC}}\nimport math\ns = 1 / math.sqrt(2)\nprint(is_entangled([s, 0.0, 0.0, s]))",
+     "expected": "True\n"
+    },
+    {
+     "name": "product state |+⟩⊗|+⟩ is not entangled",
+     "code": "{{FUNC}}\nprint(is_entangled([0.5, 0.5, 0.5, 0.5]))",
+     "expected": "False\n"
+    },
+    {
+     "name": "Bell state Ψ+ is entangled",
+     "code": "{{FUNC}}\nimport math\ns = 1 / math.sqrt(2)\npsi_plus = [0.0, s, s, 0.0]\nprint(is_entangled(psi_plus))",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "quantum-circuits",
+   "title": "Quantum Circuits",
+   "chapterId": "multi-qubit",
+   "content": "## Composing Gates\n\nA **quantum circuit** is a sequence of gates applied to qubits. Gates are applied left to right (first gate first).\n\nWe can represent a circuit as a list of gate functions and apply them in order:\n\n```python\ndef apply_gates(state, gates):\n    for gate in gates:\n        state = gate(state)\n    return state\n```\n\n**Example: $H \to X \to H = Z$**\n\nApplying these three gates in sequence to $|0\rangle$ is equivalent to applying the Z gate:\n\n```python\nimport math\n\ndef hadamard(state):\n    s = 1 / math.sqrt(2)\n    a, b = state[0], state[1]\n    return [s * (a + b), s * (a - b)]\n\ndef x_gate(state):\n    return [state[1], state[0]]\n\nzero = [1.0, 0.0]\nresult = apply_gates(zero, [hadamard, x_gate, hadamard])\nprint(round(result[0], 4))  # 1.0 — same as Z|0⟩ = |0⟩\nprint(round(result[1], 4))  # 0.0\n```\n\nThis is called a **circuit identity**: $H cdot X cdot H = Z$.\n\n### Your Task\n\nImplement `apply_gates(state, gates)` and verify three circuit identities.",
+   "starterCode": "import math\n\ndef apply_gates(state, gates):\n    # Apply each gate in sequence, passing output as input to the next\n    pass\n\ndef hadamard(state):\n    s = 1 / math.sqrt(2)\n    a, b = state[0], state[1]\n    return [s * (a + b), s * (a - b)]\n\ndef x_gate(state):\n    return [state[1], state[0]]\n\ndef z_gate(state):\n    return [state[0], -state[1]]\n\nzero = [1.0, 0.0]\none  = [0.0, 1.0]\n\n# H then X then H should equal Z applied to |0⟩\nhxh = apply_gates(zero, [hadamard, x_gate, hadamard])\nz   = z_gate(zero)\nprint(round(hxh[0], 4) == round(z[0], 4))\nprint(round(hxh[1], 4) == round(z[1], 4))\n\n# X applied twice = identity\nxx = apply_gates(one, [x_gate, x_gate])\nprint(xx == one)\n\n# H applied twice = identity\nhh = apply_gates(zero, [hadamard, hadamard])\nprint(round(hh[0], 4))\nprint(round(hh[1], 4))\n",
+   "solution": "import math\n\ndef apply_gates(state, gates):\n    for gate in gates:\n        state = gate(state)\n    return state\n\ndef hadamard(state):\n    s = 1 / math.sqrt(2)\n    a, b = state[0], state[1]\n    return [s * (a + b), s * (a - b)]\n\ndef x_gate(state):\n    return [state[1], state[0]]\n\ndef z_gate(state):\n    return [state[0], -state[1]]\n\nzero = [1.0, 0.0]\none  = [0.0, 1.0]\n\nhxh = apply_gates(zero, [hadamard, x_gate, hadamard])\nz   = z_gate(zero)\nprint(round(hxh[0], 4) == round(z[0], 4))\nprint(round(hxh[1], 4) == round(z[1], 4))\n\nxx = apply_gates(one, [x_gate, x_gate])\nprint(xx == one)\n\nhh = apply_gates(zero, [hadamard, hadamard])\nprint(round(hh[0], 4))\nprint(round(hh[1], 4))\n",
+   "tests": [
+    {
+     "name": "apply_gates applies a single gate correctly",
+     "code": "{{FUNC}}\ndef x_gate(state):\n    return [state[1], state[0]]\nresult = apply_gates([1.0, 0.0], [x_gate])\nprint(result)",
+     "expected": "[0.0, 1.0]\n"
+    },
+    {
+     "name": "apply_gates with two gates",
+     "code": "{{FUNC}}\ndef x_gate(state):\n    return [state[1], state[0]]\nresult = apply_gates([1.0, 0.0], [x_gate, x_gate])\nprint(result)",
+     "expected": "[1.0, 0.0]\n"
+    },
+    {
+     "name": "H·X·H = Z identity on |0⟩",
+     "code": "{{FUNC}}\nimport math\ndef hadamard(state):\n    s = 1 / math.sqrt(2)\n    a, b = state[0], state[1]\n    return [s * (a + b), s * (a - b)]\ndef x_gate(state):\n    return [state[1], state[0]]\nresult = apply_gates([1.0, 0.0], [hadamard, x_gate, hadamard])\nprint(round(result[0], 4))\nprint(round(result[1], 4))",
+     "expected": "1.0\n0.0\n"
+    },
+    {
+     "name": "H·X·H = Z identity on |1⟩",
+     "code": "{{FUNC}}\nimport math\ndef hadamard(state):\n    s = 1 / math.sqrt(2)\n    a, b = state[0], state[1]\n    return [s * (a + b), s * (a - b)]\ndef x_gate(state):\n    return [state[1], state[0]]\nresult = apply_gates([0.0, 1.0], [hadamard, x_gate, hadamard])\nprint(round(result[0], 4))\nprint(round(result[1], 4))",
+     "expected": "0.0\n-1.0\n"
+    }
+   ]
+  },
+  {
+   "id": "deutsch",
+   "title": "The Deutsch Algorithm",
+   "chapterId": "algorithms",
+   "content": "## Quantum Speedup\n\nThe **Deutsch algorithm** was the first quantum algorithm to demonstrate a speedup over classical computation. It solves a specific problem in 1 query that classically requires 2.\n\n**The problem:** Given a function $f: {0, 1} \to {0, 1}$, determine if $f$ is:\n- **Constant**: $f(0) = f(1)$ (always outputs 0, or always outputs 1)\n- **Balanced**: $f(0) \neq f(1)$ (outputs 0 for one input and 1 for the other)\n\nClassically, you must evaluate $f(0)$ and $f(1)$ separately — 2 queries.\n\nThe Deutsch algorithm evaluates $f$ in **quantum superposition**, getting the answer in 1 query.\n\nThe algorithm's outcome is determined by $f(0) oplus f(1)$:\n- 0 → constant\n- 1 → balanced\n\n```python\ndef deutsch(f):\n    if f(0) == f(1):\n        return \"constant\"\n    else:\n        return \"balanced\"\n```\n\nThere are exactly 4 possible functions:\n\n| Function | $f(0)$ | $f(1)$ | Type |\n|----------|------|------|------|\n| always 0 | 0    | 0    | constant |\n| always 1 | 1    | 1    | constant |\n| identity | 0    | 1    | balanced |\n| NOT      | 1    | 0    | balanced |\n\n### Your Task\n\nImplement `deutsch(f)` that classifies the function. Then define the four possible functions and test each one.",
+   "starterCode": "def deutsch(f):\n    # If f(0) == f(1), return \"constant\", otherwise \"balanced\"\n    pass\n\ndef f_zero(x):    return 0          # always 0\ndef f_one(x):     return 1          # always 1\ndef f_id(x):      return x          # identity\ndef f_not(x):     return 1 - x      # NOT\n\nprint(deutsch(f_zero))\nprint(deutsch(f_one))\nprint(deutsch(f_id))\nprint(deutsch(f_not))\n",
+   "solution": "def deutsch(f):\n    if f(0) == f(1):\n        return \"constant\"\n    else:\n        return \"balanced\"\n\ndef f_zero(x):    return 0\ndef f_one(x):     return 1\ndef f_id(x):      return x\ndef f_not(x):     return 1 - x\n\nprint(deutsch(f_zero))\nprint(deutsch(f_one))\nprint(deutsch(f_id))\nprint(deutsch(f_not))\n",
+   "tests": [
+    {
+     "name": "constant-zero function is classified as constant",
+     "code": "{{FUNC}}\nprint(deutsch(lambda x: 0))",
+     "expected": "constant\n"
+    },
+    {
+     "name": "constant-one function is classified as constant",
+     "code": "{{FUNC}}\nprint(deutsch(lambda x: 1))",
+     "expected": "constant\n"
+    },
+    {
+     "name": "identity function is classified as balanced",
+     "code": "{{FUNC}}\nprint(deutsch(lambda x: x))",
+     "expected": "balanced\n"
+    },
+    {
+     "name": "NOT function is classified as balanced",
+     "code": "{{FUNC}}\nprint(deutsch(lambda x: 1 - x))",
+     "expected": "balanced\n"
+    }
+   ]
+  },
+  {
+   "id": "grover",
+   "title": "Grover's Search",
+   "chapterId": "algorithms",
+   "content": "## Quantum Search\n\n**Grover's algorithm** searches an unsorted database of $N$ items in $O(sqrt{N})$ steps — a quadratic speedup over classical $O(N)$ linear search.\n\nThe algorithm works on a uniform superposition of all $N$ states and amplifies the amplitude of the target state through two operations:\n\n**1. Oracle** — Flips the phase of the target state (marks it):\n```python\ndef oracle(state, target):\n    result = state[:]\n    result[target] = -result[target]\n    return result\n```\n\n**2. Diffusion** — \"Inversion about the mean\" — amplifies the marked state:\n```python\ndef diffusion(state):\n    n = len(state)\n    avg = sum(state) / n\n    return [2 * avg - a for a in state]\n```\n\nFor $N = 4$ states, one iteration is enough to find the target with certainty:\n\n```python\nimport math\n\nstate = [0.5, 0.5, 0.5, 0.5]  # Uniform superposition\nstate = oracle(state, 2)        # Mark target = 2\nstate = diffusion(state)        # Amplify\n# → [0.0, 0.0, 1.0, 0.0] — target found!\n```\n\n### Your Task\n\nImplement `oracle(state, target)` and `diffusion(state)`. Then run Grover's search and print the amplitudes.",
+   "starterCode": "import math\n\ndef oracle(state, target):\n    # Flip the sign of state[target], leave others unchanged\n    pass\n\ndef diffusion(state):\n    # Compute average, return [2*avg - a for each amplitude a]\n    pass\n\ndef grover_search(n_states, target):\n    s = 1 / math.sqrt(n_states)\n    state = [s] * n_states\n    state = oracle(state, target)\n    state = diffusion(state)\n    return state\n\nresult = grover_search(4, 2)\nfor amp in result:\n    print(round(amp, 4))\n",
+   "solution": "import math\n\ndef oracle(state, target):\n    result = state[:]\n    result[target] = -result[target]\n    return result\n\ndef diffusion(state):\n    n = len(state)\n    avg = sum(state) / n\n    return [2 * avg - a for a in state]\n\ndef grover_search(n_states, target):\n    s = 1 / math.sqrt(n_states)\n    state = [s] * n_states\n    state = oracle(state, target)\n    state = diffusion(state)\n    return state\n\nresult = grover_search(4, 2)\nfor amp in result:\n    print(round(amp, 4))\n",
+   "tests": [
+    {
+     "name": "oracle flips sign of target",
+     "code": "{{FUNC}}\nstate = [0.5, 0.5, 0.5, 0.5]\nresult = oracle(state, 1)\nprint(result[0])\nprint(result[1])\nprint(result[2])",
+     "expected": "0.5\n-0.5\n0.5\n"
+    },
+    {
+     "name": "diffusion amplifies marked state",
+     "code": "{{FUNC}}\nstate = [0.5, -0.5, 0.5, 0.5]\nresult = diffusion(state)\nprint(round(result[0], 4))\nprint(round(result[1], 4))",
+     "expected": "0.0\n1.0\n"
+    },
+    {
+     "name": "Grover's finds target=2 in 4 states",
+     "code": "{{FUNC}}\nimport math\nresult = grover_search(4, 2)\nfor amp in result:\n    print(round(amp, 4))",
+     "expected": "0.0\n0.0\n1.0\n0.0\n"
+    },
+    {
+     "name": "Grover's finds target=0 in 4 states",
+     "code": "{{FUNC}}\nimport math\nresult = grover_search(4, 0)\nfor amp in result:\n    print(round(amp, 4))",
+     "expected": "1.0\n0.0\n0.0\n0.0\n"
+    }
+   ]
+  },
+  {
+   "id": "error-correction",
+   "title": "Quantum Error Correction",
+   "chapterId": "algorithms",
+   "content": "## Protecting Quantum Information\n\nQuantum computers are fragile — qubits interact with their environment, causing **decoherence** and bit-flip errors. Quantum error correction protects information by encoding a single logical qubit into multiple physical qubits.\n\nThe simplest scheme is the **3-qubit bit-flip code**:\n- Logical $|0\rangle$ is encoded as physical $|000\rangle$\n- Logical $|1\rangle$ is encoded as physical $|111\rangle$\n\nIf one of the three physical qubits flips, we can detect and correct the error by **majority vote** — two qubits always agree on the original value.\n\n```python\ndef encode(bit):\n    return [bit, bit, bit]\n\ndef introduce_error(state, position):\n    result = state[:]\n    result[position] = 1 - result[position]\n    return result\n\ndef decode_and_correct(state):\n    return 1 if sum(state) >= 2 else 0\n\nencoded = encode(0)             # [0, 0, 0]\nwith_error = introduce_error(encoded, 1)  # [0, 1, 0]\ncorrected = decode_and_correct(with_error)  # 0 — correct!\n```\n\nThe code can correct any **single-bit error** but fails if two or more qubits flip.\n\n### Your Task\n\nImplement `encode(bit)`, `introduce_error(state, position)`, and `decode_and_correct(state)`.",
+   "starterCode": "def encode(bit):\n    # Return [bit, bit, bit]\n    pass\n\ndef introduce_error(state, position):\n    # Flip the bit at the given position\n    pass\n\ndef decode_and_correct(state):\n    # Return 1 if majority is 1, else 0\n    pass\n\nencoded_0 = encode(0)\nencoded_1 = encode(1)\nprint(encoded_0)\nprint(encoded_1)\nprint(decode_and_correct(encoded_0))\nprint(decode_and_correct(encoded_1))\n\nwith_error = introduce_error(encode(0), 0)\nprint(with_error)\nprint(decode_and_correct(with_error))\n",
+   "solution": "def encode(bit):\n    return [bit, bit, bit]\n\ndef introduce_error(state, position):\n    result = state[:]\n    result[position] = 1 - result[position]\n    return result\n\ndef decode_and_correct(state):\n    return 1 if sum(state) >= 2 else 0\n\nencoded_0 = encode(0)\nencoded_1 = encode(1)\nprint(encoded_0)\nprint(encoded_1)\nprint(decode_and_correct(encoded_0))\nprint(decode_and_correct(encoded_1))\n\nwith_error = introduce_error(encode(0), 0)\nprint(with_error)\nprint(decode_and_correct(with_error))\n",
+   "tests": [
+    {
+     "name": "encode(0) returns [0, 0, 0]",
+     "code": "{{FUNC}}\nprint(encode(0))",
+     "expected": "[0, 0, 0]\n"
+    },
+    {
+     "name": "encode(1) returns [1, 1, 1]",
+     "code": "{{FUNC}}\nprint(encode(1))",
+     "expected": "[1, 1, 1]\n"
+    },
+    {
+     "name": "single error on bit 0 is corrected",
+     "code": "{{FUNC}}\ncorrupted = introduce_error(encode(0), 0)\nprint(corrupted)\nprint(decode_and_correct(corrupted))",
+     "expected": "[1, 0, 0]\n0\n"
+    },
+    {
+     "name": "single error on bit 2 is corrected",
+     "code": "{{FUNC}}\ncorrupted = introduce_error(encode(1), 2)\nprint(corrupted)\nprint(decode_and_correct(corrupted))",
+     "expected": "[1, 1, 0]\n1\n"
+    }
+   ]
+  },
+  {
+   "id": "qkd",
+   "title": "Quantum Key Distribution",
+   "chapterId": "algorithms",
+   "content": "## Unbreakable Encryption\n\n**Quantum Key Distribution (QKD)** uses quantum mechanics to share a secret key between two parties — with the guarantee that any eavesdropping is physically detectable.\n\nThe **BB84 protocol** (Bennett & Brassard, 1984) works as follows:\n\n1. **Alice** prepares qubits in one of two bases:\n   - **Z basis** (computational): $0 \to |0\rangle$, $1 \to |1\rangle$\n   - **X basis** (diagonal): $0 \to |+\rangle$, $1 \to |-\rangle$\n\n2. **Bob** measures each qubit in a randomly chosen basis.\n\n3. **Sifting**: Alice and Bob publicly announce which bases they used. They keep only the results where their bases matched — these form the secret key.\n\nWhen bases match, measurement is **deterministic**: Bob gets exactly what Alice sent. When they don't match, the result is random and discarded.\n\n```python\ndef sift_keys(alice_bits, alice_bases, bob_bases):\n    alice_key, bob_key = [], []\n    for a_bit, a_base, b_base in zip(alice_bits, alice_bases, bob_bases):\n        if a_base == b_base:  # Bases matched!\n            alice_key.append(a_bit)\n            bob_key.append(a_bit)  # Deterministic when bases agree\n    return alice_key, bob_key\n```\n\n### Your Task\n\nImplement `sift_keys(alice_bits, alice_bases, bob_bases)` that returns the matching key bits for Alice and Bob.",
+   "starterCode": "def sift_keys(alice_bits, alice_bases, bob_bases):\n    # For each position where a_base == b_base, add a_bit to both keys\n    alice_key = []\n    bob_key = []\n    for a_bit, a_base, b_base in zip(alice_bits, alice_bases, bob_bases):\n        pass  # your code here\n    return alice_key, bob_key\n\nalice_bits  = [0, 1, 0, 0, 1, 1, 0, 1]\nalice_bases = [0, 0, 1, 0, 1, 0, 1, 1]\nbob_bases   = [0, 1, 1, 0, 0, 0, 1, 1]\n\nalice_key, bob_key = sift_keys(alice_bits, alice_bases, bob_bases)\nprint(len(alice_key))\nprint(alice_key)\nprint(bob_key)\nprint(alice_key == bob_key)\n",
+   "solution": "def sift_keys(alice_bits, alice_bases, bob_bases):\n    alice_key = []\n    bob_key = []\n    for a_bit, a_base, b_base in zip(alice_bits, alice_bases, bob_bases):\n        if a_base == b_base:\n            alice_key.append(a_bit)\n            bob_key.append(a_bit)\n    return alice_key, bob_key\n\nalice_bits  = [0, 1, 0, 0, 1, 1, 0, 1]\nalice_bases = [0, 0, 1, 0, 1, 0, 1, 1]\nbob_bases   = [0, 1, 1, 0, 0, 0, 1, 1]\n\nalice_key, bob_key = sift_keys(alice_bits, alice_bases, bob_bases)\nprint(len(alice_key))\nprint(alice_key)\nprint(bob_key)\nprint(alice_key == bob_key)\n",
+   "tests": [
+    {
+     "name": "sift_keys returns only matching-basis bits",
+     "code": "{{FUNC}}\nalice_bits  = [0, 1, 0, 0, 1, 1, 0, 1]\nalice_bases = [0, 0, 1, 0, 1, 0, 1, 1]\nbob_bases   = [0, 1, 1, 0, 0, 0, 1, 1]\nalice_key, _ = sift_keys(alice_bits, alice_bases, bob_bases)\nprint(len(alice_key))",
+     "expected": "6\n"
+    },
+    {
+     "name": "sifted key contains correct bits",
+     "code": "{{FUNC}}\nalice_bits  = [0, 1, 0, 0, 1, 1, 0, 1]\nalice_bases = [0, 0, 1, 0, 1, 0, 1, 1]\nbob_bases   = [0, 1, 1, 0, 0, 0, 1, 1]\nalice_key, bob_key = sift_keys(alice_bits, alice_bases, bob_bases)\nprint(alice_key)",
+     "expected": "[0, 0, 0, 1, 0, 1]\n"
+    },
+    {
+     "name": "Alice and Bob keys agree when no eavesdropping",
+     "code": "{{FUNC}}\nalice_bits  = [0, 1, 0, 0, 1, 1, 0, 1]\nalice_bases = [0, 0, 1, 0, 1, 0, 1, 1]\nbob_bases   = [0, 1, 1, 0, 0, 0, 1, 1]\nalice_key, bob_key = sift_keys(alice_bits, alice_bases, bob_bases)\nprint(alice_key == bob_key)",
+     "expected": "True\n"
+    },
+    {
+     "name": "all bases matching returns all bits",
+     "code": "{{FUNC}}\nalice_bits  = [1, 0, 1, 0]\nalice_bases = [0, 0, 1, 1]\nbob_bases   = [0, 0, 1, 1]\nalice_key, bob_key = sift_keys(alice_bits, alice_bases, bob_bases)\nprint(alice_key)\nprint(alice_key == bob_key)",
+     "expected": "[1, 0, 1, 0]\nTrue\n"
+    }
+   ]
+  }
+ ]
+}

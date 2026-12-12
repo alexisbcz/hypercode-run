@@ -1,0 +1,370 @@
+{
+ "id": "scala",
+ "title": "Scala",
+ "description": "Learn Scala from scratch — values, pattern matching, functions, recursion, collections, and OOP. Runs in your browser via a JS transpiler.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><defs><linearGradient id=\"scalaGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#DC322F\"></stop><stop offset=\"100%\" stop-color=\"#7B1616\"></stop></linearGradient></defs><rect x=\"6\" y=\"6\" width=\"20\" height=\"6\" rx=\"1\" fill=\"url(#scalaGrad)\"></rect><rect x=\"6\" y=\"13\" width=\"20\" height=\"6\" rx=\"1\" fill=\"url(#scalaGrad)\" opacity=\"0.75\"></rect><rect x=\"6\" y=\"20\" width=\"20\" height=\"6\" rx=\"1\" fill=\"url(#scalaGrad)\" opacity=\"0.5\"></rect></svg>",
+ "language": "scala",
+ "runtimeLabel": "JS Transpiler",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "basics",
+   "title": "Basics"
+  },
+  {
+   "id": "functions",
+   "title": "Functions"
+  },
+  {
+   "id": "collections",
+   "title": "Collections"
+  },
+  {
+   "id": "oop",
+   "title": "OOP"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why Scala?\n\nScala is a powerful language that blends object-oriented and functional programming on the JVM. It is statically typed, expressive, and designed to scale from small scripts to large distributed systems.\n\nScala was created by Martin Odersky at EPFL and has become the language of choice for data engineering (Apache Spark), streaming (Akka), and type-safe web backends.\n\n## What you will learn\n\n- **Values and variables** — immutable `val` vs mutable `var`\n- **String interpolation** — embed expressions in strings with `s\"...\"`\n- **If expressions** — `if/else` as expressions that return values\n- **Pattern matching** — Scala's powerful `match` expression\n- **Functions** — defining and calling `def` functions\n- **Recursion** — writing recursive functions\n- **Collections** — `List`, `filter`, `map`, `foldLeft`\n- **For loops** — iterating over ranges and collections\n- **Case classes** — immutable data types with methods\n- **Options** — safe handling of nullable values\n- **Traits** — interfaces with optional default implementations\n- **Objects** — singletons for utility methods and constants\n\n## Go Deeper\n\n- **Scala 3** — the latest major version brings cleaner syntax, improved type inference, and better ergonomics.\n- **Apache Spark** — the most popular big-data processing engine, written in Scala.\n- **Akka / Pekko** — actor-based concurrency and distributed systems.\n- **Cats / ZIO** — functional programming libraries for type-safe, composable effects.\n\n## Resources\n\n- [Scala Official Documentation](https://docs.scala-lang.org/) — the official language guide and API reference.\n- [Scala Exercises](https://www.scala-exercises.org/) — interactive exercises covering the standard library and key libraries.\n- [Programming in Scala](https://www.artima.com/shop/programming_in_scala) by Martin Odersky — the definitive book on Scala.\n- [Functional Programming in Scala](https://www.manning.com/books/functional-programming-in-scala) — advanced functional programming with Scala.\n- [Exercism Scala Track](https://exercism.org/tracks/scala) — practice problems with mentoring.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## What's Next\n\nYou now know the core of Scala. Here are natural next steps:\n\n- **Scala 3** — explore the new `given`/`using` syntax, union types, and improved pattern matching.\n- **Apache Spark** — the most popular big-data processing engine is written in Scala. Learn DataFrames, RDDs, and Spark SQL.\n- **Akka / Pekko** — actor-based concurrency for building distributed, fault-tolerant systems.\n- **Cats / ZIO** — functional programming libraries for type-safe, composable effects.\n- **Scala.js** — compile Scala to JavaScript for frontend development.\n\n## Resources\n\n- [Scala Official Documentation](https://docs.scala-lang.org/) — the official language guide and API reference.\n- [Scala Exercises](https://www.scala-exercises.org/) — interactive exercises covering the standard library and key libraries.\n- [Programming in Scala](https://www.artima.com/shop/programming_in_scala) by Martin Odersky — the definitive book on Scala.\n- [Functional Programming in Scala](https://www.manning.com/books/functional-programming-in-scala) — advanced functional programming with Scala.\n"
+ },
+ "lessons": [
+  {
+   "id": "hello-world",
+   "title": "Hello, World!",
+   "chapterId": "basics",
+   "content": "## Your First Scala Program\n\nIn Scala, `println` prints a value followed by a newline:\n\n```scala\nprintln(\"Hello, World!\")\n```\n\nYou can print multiple things by calling `println` multiple times, or concatenate with `+`:\n\n```scala\nprintln(\"Hello, \" + \"Scala!\")\nprintln(42)\nprintln(true)\n```\n\n### Comments\n\n```scala\n// Single-line comment\n/* Multi-line\n   comment */\n```\n\n### Your Task\n\nPrint exactly `Hello, World!`.",
+   "starterCode": "println(\"Hello, World!\")\n",
+   "solution": "println(\"Hello, World!\")\n",
+   "tests": [
+    {
+     "name": "prints Hello, World!",
+     "expected": "Hello, World!\n"
+    }
+   ]
+  },
+  {
+   "id": "variables",
+   "title": "Values & Variables",
+   "chapterId": "basics",
+   "content": "## Values and Variables\n\nScala distinguishes between immutable values (`val`) and mutable variables (`var`):\n\n```scala\nval pi = 3.14159    // immutable — cannot be reassigned\nvar count = 0       // mutable — can be reassigned\ncount = 10\n```\n\nScala infers types automatically. You can also annotate them explicitly:\n\n```scala\nval name: String = \"Alice\"\nvar age: Int = 30\n```\n\n### Basic Types\n\n| Type | Example |\n|------|---------|\n| `Int` | `42` |\n| `Double` | `3.14` |\n| `String` | `\"hello\"` |\n| `Boolean` | `true`, `false` |\n\n### Your Task\n\nCreate a `val x = 10`, a `var y = 5`, then reassign `y` to `y + x`, and print `y`.",
+   "starterCode": "val x = 10\nvar y = 5\ny = y + x\nprintln(y)\n",
+   "solution": "val x = 10\nvar y = 5\ny = y + x\nprintln(y)\n",
+   "tests": [
+    {
+     "name": "prints 15",
+     "expected": "15\n"
+    }
+   ]
+  },
+  {
+   "id": "string-interpolation",
+   "title": "String Interpolation",
+   "chapterId": "basics",
+   "content": "## String Interpolation\n\nScala's `s\"...\"` strings let you embed values with `$name` or `${expr}`:\n\n```scala\nval name = \"Alice\"\nval age = 30\nprintln(s\"Hello, $name! You are $age years old.\")\n// Hello, Alice! You are 30 years old.\n```\n\nFor arbitrary expressions, use curly braces:\n\n```scala\nval a = 3\nval b = 4\nprintln(s\"$a + $b = ${a + b}\")\n// 3 + 4 = 7\n```\n\n### Your Task\n\nWrite a function `greet` that takes a name (String) and an age (Int) and returns a greeting string using string interpolation: `\"Hello, <name>! You are <age> years old.\"`",
+   "starterCode": "def greet(name: String, age: Int): String = s\"Hello, $name! You are $age years old.\"\n\nprintln(greet(\"Alice\", 30))\n",
+   "solution": "def greet(name: String, age: Int): String = s\"Hello, $name! You are $age years old.\"\n\nprintln(greet(\"Alice\", 30))\n",
+   "tests": [
+    {
+     "name": "greet Alice 30",
+     "expected": "Hello, Alice! You are 30 years old.\n",
+     "code": "{{FUNC}}\nprintln(greet(\"Alice\", 30))\n"
+    },
+    {
+     "name": "greet Bob 25",
+     "expected": "Hello, Bob! You are 25 years old.\n",
+     "code": "{{FUNC}}\nprintln(greet(\"Bob\", 25))\n"
+    }
+   ]
+  },
+  {
+   "id": "conditionals",
+   "title": "If Expressions",
+   "chapterId": "basics",
+   "content": "## If Expressions\n\nIn Scala, `if/else` is an expression — it returns a value:\n\n```scala\nval score = 85\nval grade = if (score >= 90) \"A\" else if (score >= 80) \"B\" else \"C\"\nprintln(grade)  // B\n```\n\nThis means you can use `if/else` directly as a function body:\n\n```scala\ndef max(a: Int, b: Int): Int = if (a > b) a else b\n```\n\n### Comparison Operators\n\n`==`, `!=`, `<`, `>`, `<=`, `>=`\n\n### Logical Operators\n\n`&&` (and), `||` (or), `!` (not)\n\n### Your Task\n\nWrite a function `sign` that takes an `Int` and returns:\n- `\"positive\"` if greater than 0\n- `\"negative\"` if less than 0\n- `\"zero\"` if equal to 0",
+   "starterCode": "def sign(n: Int): String = if (n > 0) \"positive\" else if (n < 0) \"negative\" else \"zero\"\n\nprintln(sign(5))\nprintln(sign(-3))\nprintln(sign(0))\n",
+   "solution": "def sign(n: Int): String = if (n > 0) \"positive\" else if (n < 0) \"negative\" else \"zero\"\n\nprintln(sign(5))\nprintln(sign(-3))\nprintln(sign(0))\n",
+   "tests": [
+    {
+     "name": "positive number",
+     "expected": "positive\n",
+     "code": "{{FUNC}}\nprintln(sign(5))\n"
+    },
+    {
+     "name": "negative number",
+     "expected": "negative\n",
+     "code": "{{FUNC}}\nprintln(sign(-3))\n"
+    },
+    {
+     "name": "zero",
+     "expected": "zero\n",
+     "code": "{{FUNC}}\nprintln(sign(0))\n"
+    }
+   ]
+  },
+  {
+   "id": "pattern-matching",
+   "title": "Pattern Matching",
+   "chapterId": "basics",
+   "content": "## Pattern Matching\n\nScala's `match` expression is like a super-powered switch. It returns a value and handles multiple patterns cleanly:\n\n```scala\nval n = 3\nval name = n match {\n  case 1 => \"one\"\n  case 2 => \"two\"\n  case 3 => \"three\"\n  case _ => \"other\"   // wildcard: matches anything\n}\nprintln(name)  // three\n```\n\n### OR Patterns\n\nUse `|` to match multiple values in one case:\n\n```scala\ndef isWeekend(day: Int): Boolean = day match {\n  case 6 | 7 => true\n  case _     => false\n}\n```\n\n### Guards\n\nAdd a condition with `if`:\n\n```scala\ndef classify(n: Int): String = n match {\n  case 0         => \"zero\"\n  case n if n > 0 => \"positive\"\n  case _         => \"negative\"\n}\n```\n\n### Your Task\n\nWrite a function `season` that maps a month number (1–12) to its season using pattern matching:\n- `\"winter\"` for months 12, 1, 2\n- `\"spring\"` for months 3, 4, 5\n- `\"summer\"` for months 6, 7, 8\n- `\"autumn\"` for months 9, 10, 11",
+   "starterCode": "def season(month: Int): String = month match {\n  case 12 | 1 | 2 => \"winter\"\n  case 3 | 4 | 5  => \"spring\"\n  case 6 | 7 | 8  => \"summer\"\n  case _           => \"autumn\"\n}\n\nprintln(season(1))\nprintln(season(4))\nprintln(season(7))\nprintln(season(10))\n",
+   "solution": "def season(month: Int): String = month match {\n  case 12 | 1 | 2 => \"winter\"\n  case 3 | 4 | 5  => \"spring\"\n  case 6 | 7 | 8  => \"summer\"\n  case _           => \"autumn\"\n}\n\nprintln(season(1))\nprintln(season(4))\nprintln(season(7))\nprintln(season(10))\n",
+   "tests": [
+    {
+     "name": "January is winter",
+     "expected": "winter\n",
+     "code": "{{FUNC}}\nprintln(season(1))\n"
+    },
+    {
+     "name": "April is spring",
+     "expected": "spring\n",
+     "code": "{{FUNC}}\nprintln(season(4))\n"
+    },
+    {
+     "name": "July is summer",
+     "expected": "summer\n",
+     "code": "{{FUNC}}\nprintln(season(7))\n"
+    },
+    {
+     "name": "October is autumn",
+     "expected": "autumn\n",
+     "code": "{{FUNC}}\nprintln(season(10))\n"
+    }
+   ]
+  },
+  {
+   "id": "functions",
+   "title": "Functions",
+   "chapterId": "functions",
+   "content": "## Functions\n\nFunctions in Scala are defined with `def`. The return type comes after `:` and the body after `=`:\n\n```scala\ndef add(a: Int, b: Int): Int = a + b\nprintln(add(3, 4))  // 7\n```\n\nFor multi-statement bodies, use curly braces:\n\n```scala\ndef greet(name: String): String = {\n  val message = \"Hello, \" + name\n  message + \"!\"\n}\n```\n\n### Default Parameters\n\nFunctions can have default values:\n\n```scala\ndef power(base: Int, exp: Int = 2): Int = {\n  var result = 1\n  for (i <- 1 to exp) result *= base\n  return result\n}\npower(3)     // 9  (uses default exp=2)\npower(2, 10) // 1024\n```\n\n### Your Task\n\nWrite a function `area` that takes `width` and `height` (both `Int`) and returns their product.",
+   "starterCode": "def area(width: Int, height: Int): Int = width * height\n\nprintln(area(5, 4))\nprintln(area(3, 7))\n",
+   "solution": "def area(width: Int, height: Int): Int = width * height\n\nprintln(area(5, 4))\nprintln(area(3, 7))\n",
+   "tests": [
+    {
+     "name": "area 5x4",
+     "expected": "20\n",
+     "code": "{{FUNC}}\nprintln(area(5, 4))\n"
+    },
+    {
+     "name": "area 3x7",
+     "expected": "21\n",
+     "code": "{{FUNC}}\nprintln(area(3, 7))\n"
+    }
+   ]
+  },
+  {
+   "id": "recursion",
+   "title": "Recursion",
+   "chapterId": "functions",
+   "content": "## Recursion\n\nA function can call itself. The key is a **base case** that stops the recursion:\n\n```scala\ndef factorial(n: Int): Int =\n  if (n <= 1) 1 else n * factorial(n - 1)\n\nprintln(factorial(5))  // 120\n```\n\n### Fibonacci\n\n```scala\ndef fib(n: Int): Int =\n  if (n <= 1) n else fib(n - 1) + fib(n - 2)\n\nprintln(fib(7))  // 13\n```\n\n### Your Task\n\nWrite a recursive function `power(base: Int, exp: Int): Int` that returns `base` raised to `exp`. Assume `exp >= 0`. Base case: `power(x, 0) = 1`.",
+   "starterCode": "def power(base: Int, exp: Int): Int =\n  if (exp == 0) 1 else base * power(base, exp - 1)\n\nprintln(power(2, 10))\nprintln(power(3, 4))\n",
+   "solution": "def power(base: Int, exp: Int): Int =\n  if (exp == 0) 1 else base * power(base, exp - 1)\n\nprintln(power(2, 10))\nprintln(power(3, 4))\n",
+   "tests": [
+    {
+     "name": "2^10 = 1024",
+     "expected": "1024\n",
+     "code": "{{FUNC}}\nprintln(power(2, 10))\n"
+    },
+    {
+     "name": "3^4 = 81",
+     "expected": "81\n",
+     "code": "{{FUNC}}\nprintln(power(3, 4))\n"
+    },
+    {
+     "name": "5^0 = 1",
+     "expected": "1\n",
+     "code": "{{FUNC}}\nprintln(power(5, 0))\n"
+    }
+   ]
+  },
+  {
+   "id": "lists",
+   "title": "Lists",
+   "chapterId": "collections",
+   "content": "## Lists\n\nScala lists are immutable sequences. Create them with `List(...)`:\n\n```scala\nval nums = List(1, 2, 3, 4, 5)\nprintln(nums.length)  // 5\nprintln(nums.head)    // 1\nprintln(nums.tail)    // List(2, 3, 4, 5)\n```\n\n### Prepend with `::`\n\n```scala\nval more = 0 :: nums\nprintln(more)  // List(0, 1, 2, 3, 4, 5)\n```\n\n### foldLeft\n\n`foldLeft` accumulates a result over the list:\n\n```scala\nval sum = List(1, 2, 3, 4, 5).foldLeft(0)((acc, x) => acc + x)\nprintln(sum)  // 15\n```\n\n### Your Task\n\nWrite a function `sumList` that takes a `List[Int]` and returns the sum of all elements using `foldLeft`.",
+   "starterCode": "def sumList(nums: List[Int]): Int = nums.foldLeft(0)((acc, x) => acc + x)\n\nprintln(sumList(List(1, 2, 3, 4, 5)))\nprintln(sumList(List(10, 20, 30)))\n",
+   "solution": "def sumList(nums: List[Int]): Int = nums.foldLeft(0)((acc, x) => acc + x)\n\nprintln(sumList(List(1, 2, 3, 4, 5)))\nprintln(sumList(List(10, 20, 30)))\n",
+   "tests": [
+    {
+     "name": "sum 1..5 = 15",
+     "expected": "15\n",
+     "code": "{{FUNC}}\nprintln(sumList(List(1, 2, 3, 4, 5)))\n"
+    },
+    {
+     "name": "sum 10+20+30 = 60",
+     "expected": "60\n",
+     "code": "{{FUNC}}\nprintln(sumList(List(10, 20, 30)))\n"
+    },
+    {
+     "name": "empty list = 0",
+     "expected": "0\n",
+     "code": "{{FUNC}}\nprintln(sumList(List()))\n"
+    }
+   ]
+  },
+  {
+   "id": "map-filter",
+   "title": "Map & Filter",
+   "chapterId": "collections",
+   "content": "## Map & Filter\n\n`map` transforms each element; `filter` keeps only matching elements:\n\n```scala\nval nums = List(1, 2, 3, 4, 5, 6)\nval evens = nums.filter(x => x % 2 == 0)\nprintln(evens)  // List(2, 4, 6)\n\nval doubled = nums.map(x => x * 2)\nprintln(doubled)  // List(2, 4, 6, 8, 10, 12)\n```\n\n### Chaining\n\n```scala\nval result = nums.filter(x => x % 2 == 0).map(x => x * x)\nprintln(result)  // List(4, 16, 36)\n```\n\n### Your Task\n\nWrite a function `doubleEvens` that takes a `List[Int]` and returns a new list containing only the even numbers, each doubled.",
+   "starterCode": "def doubleEvens(nums: List[Int]): List[Int] =\n  nums.filter(x => x % 2 == 0).map(x => x * 2)\n\nprintln(doubleEvens(List(1, 2, 3, 4, 5, 6)))\nprintln(doubleEvens(List(7, 8, 9, 10)))\n",
+   "solution": "def doubleEvens(nums: List[Int]): List[Int] =\n  nums.filter(x => x % 2 == 0).map(x => x * 2)\n\nprintln(doubleEvens(List(1, 2, 3, 4, 5, 6)))\nprintln(doubleEvens(List(7, 8, 9, 10)))\n",
+   "tests": [
+    {
+     "name": "1..6 → evens doubled",
+     "expected": "List(4, 8, 12)\n",
+     "code": "{{FUNC}}\nprintln(doubleEvens(List(1, 2, 3, 4, 5, 6)))\n"
+    },
+    {
+     "name": "7..10 → evens doubled",
+     "expected": "List(16, 20)\n",
+     "code": "{{FUNC}}\nprintln(doubleEvens(List(7, 8, 9, 10)))\n"
+    }
+   ]
+  },
+  {
+   "id": "for-loops",
+   "title": "For Loops",
+   "chapterId": "collections",
+   "content": "## For Loops\n\nScala's `for` loop iterates over ranges or collections:\n\n```scala\nfor (i <- 1 to 5) {\n  println(i)\n}\n// 1 2 3 4 5\n```\n\nUse `until` for exclusive end:\n\n```scala\nfor (i <- 0 until 3) {\n  println(i)\n}\n// 0 1 2\n```\n\n### Iterate over a List\n\n```scala\nval fruits = List(\"apple\", \"banana\", \"cherry\")\nfor (fruit <- fruits) {\n  println(fruit)\n}\n```\n\n### Your Task\n\nWrite a function `sumTo(n: Int): Int` that uses a `for` loop and a mutable variable to sum all integers from 1 to `n` (inclusive).",
+   "starterCode": "def sumTo(n: Int): Int = {\n  var total = 0\n  for (i <- 1 to n) {\n    total = total + i\n  }\n  total\n}\n\nprintln(sumTo(10))\nprintln(sumTo(5))\n",
+   "solution": "def sumTo(n: Int): Int = {\n  var total = 0\n  for (i <- 1 to n) {\n    total = total + i\n  }\n  total\n}\n\nprintln(sumTo(10))\nprintln(sumTo(5))\n",
+   "tests": [
+    {
+     "name": "sumTo(10) = 55",
+     "expected": "55\n",
+     "code": "{{FUNC}}\nprintln(sumTo(10))\n"
+    },
+    {
+     "name": "sumTo(5) = 15",
+     "expected": "15\n",
+     "code": "{{FUNC}}\nprintln(sumTo(5))\n"
+    },
+    {
+     "name": "sumTo(1) = 1",
+     "expected": "1\n",
+     "code": "{{FUNC}}\nprintln(sumTo(1))\n"
+    }
+   ]
+  },
+  {
+   "id": "higher-order",
+   "title": "Higher-Order Functions",
+   "chapterId": "collections",
+   "content": "## Higher-Order Functions\n\nFunctions can take other functions as parameters:\n\n```scala\ndef applyTwice(f: Int => Int, x: Int): Int = f(f(x))\n\nprintln(applyTwice(x => x * 2, 3))  // 12\n```\n\n### Returning Functions\n\n```scala\ndef multiplier(factor: Int): Int => Int = x => x * factor\n\nval triple = multiplier(3)\nprintln(triple(5))  // 15\n```\n\n### reduce\n\n`reduce` is like `foldLeft` but uses the first element as the starting value:\n\n```scala\nval product = List(1, 2, 3, 4).foldLeft(1)((acc, x) => acc * x)\nprintln(product)  // 24\n```\n\n### Your Task\n\nWrite a function `product` that takes a `List[Int]` and returns the product of all elements using `foldLeft`. An empty list should return `1`.",
+   "starterCode": "def product(nums: List[Int]): Int = nums.foldLeft(1)((acc, x) => acc * x)\n\nprintln(product(List(1, 2, 3, 4)))\nprintln(product(List(2, 5, 10)))\n",
+   "solution": "def product(nums: List[Int]): Int = nums.foldLeft(1)((acc, x) => acc * x)\n\nprintln(product(List(1, 2, 3, 4)))\nprintln(product(List(2, 5, 10)))\n",
+   "tests": [
+    {
+     "name": "product(1,2,3,4) = 24",
+     "expected": "24\n",
+     "code": "{{FUNC}}\nprintln(product(List(1, 2, 3, 4)))\n"
+    },
+    {
+     "name": "product(2,5,10) = 100",
+     "expected": "100\n",
+     "code": "{{FUNC}}\nprintln(product(List(2, 5, 10)))\n"
+    },
+    {
+     "name": "product(empty) = 1",
+     "expected": "1\n",
+     "code": "{{FUNC}}\nprintln(product(List()))\n"
+    }
+   ]
+  },
+  {
+   "id": "case-classes",
+   "title": "Case Classes",
+   "chapterId": "oop",
+   "content": "## Case Classes\n\nCase classes are immutable data containers with built-in `equals`, `hashCode`, and `toString`:\n\n```scala\ncase class Point(x: Int, y: Int)\n\nval p = Point(3, 4)\nprintln(p.x)  // 3\nprintln(p.y)  // 4\n```\n\n### Methods on Case Classes\n\n```scala\ncase class Circle(radius: Double) {\n  def area: Double = 3.14159 * radius * radius\n  def circumference: Double = 2 * 3.14159 * radius\n}\n\nval c = Circle(5.0)\nprintln(c.area)\n```\n\n### Your Task\n\nDefine a case class `Rectangle(width: Int, height: Int)` with two methods:\n- `area: Int` — returns `width * height`\n- `perimeter: Int` — returns `2 * (width + height)`",
+   "starterCode": "case class Rectangle(width: Int, height: Int) {\n  def area: Int = width * height\n  def perimeter: Int = 2 * (width + height)\n}\n\nval r = Rectangle(5, 4)\nprintln(r.area)\nprintln(r.perimeter)\n",
+   "solution": "case class Rectangle(width: Int, height: Int) {\n  def area: Int = width * height\n  def perimeter: Int = 2 * (width + height)\n}\n\nval r = Rectangle(5, 4)\nprintln(r.area)\nprintln(r.perimeter)\n",
+   "tests": [
+    {
+     "name": "Rectangle(5,4) area = 20",
+     "expected": "20\n",
+     "code": "{{FUNC}}\nval r = Rectangle(5, 4)\nprintln(r.area)\n"
+    },
+    {
+     "name": "Rectangle(5,4) perimeter = 18",
+     "expected": "18\n",
+     "code": "{{FUNC}}\nval r = Rectangle(5, 4)\nprintln(r.perimeter)\n"
+    },
+    {
+     "name": "Rectangle(3,7) area = 21",
+     "expected": "21\n",
+     "code": "{{FUNC}}\nval r = Rectangle(3, 7)\nprintln(r.area)\n"
+    }
+   ]
+  },
+  {
+   "id": "options",
+   "title": "Options",
+   "chapterId": "oop",
+   "content": "## Options\n\nScala's `Option[T]` represents a value that may or may not exist — it's either `Some(value)` or `None`:\n\n```scala\ndef safeDivide(a: Int, b: Int): Option[Int] =\n  if (b == 0) None else Some(a / b)\n\nprintln(safeDivide(10, 2))   // Some(5)\nprintln(safeDivide(10, 0))   // None\n```\n\n### getOrElse\n\nProvide a default value with `getOrElse`:\n\n```scala\nval result = safeDivide(10, 0).getOrElse(-1)\nprintln(result)  // -1\n```\n\n### Your Task\n\nWrite a function `safeHead` that takes a `List[Int]` and returns `Some(first)` if the list is non-empty, or `None` if it's empty.",
+   "starterCode": "def safeHead(nums: List[Int]): Option[Int] =\n  if (nums.isEmpty) None else Some(nums.head)\n\nprintln(safeHead(List(10, 20, 30)).getOrElse(-1))\nprintln(safeHead(List()).getOrElse(-1))\n",
+   "solution": "def safeHead(nums: List[Int]): Option[Int] =\n  if (nums.isEmpty) None else Some(nums.head)\n\nprintln(safeHead(List(10, 20, 30)).getOrElse(-1))\nprintln(safeHead(List()).getOrElse(-1))\n",
+   "tests": [
+    {
+     "name": "non-empty list returns first",
+     "expected": "10\n",
+     "code": "{{FUNC}}\nprintln(safeHead(List(10, 20, 30)).getOrElse(-1))\n"
+    },
+    {
+     "name": "empty list returns default",
+     "expected": "-1\n",
+     "code": "{{FUNC}}\nprintln(safeHead(List()).getOrElse(-1))\n"
+    }
+   ]
+  },
+  {
+   "id": "traits",
+   "title": "Traits",
+   "chapterId": "oop",
+   "content": "## Traits\n\nTraits define interfaces (and can include default implementations). Classes `extend` them:\n\n```scala\ntrait Greetable {\n  def greet: String\n}\n\nclass Person(name: String) extends Greetable {\n  def greet: String = s\"Hello, I'm $name\"\n}\n\nval p = new Person(\"Alice\")\nprintln(p.greet)  // Hello, I'm Alice\n```\n\n### Default Implementations\n\n```scala\ntrait Named {\n  def name: String\n  def shout: String = name.toUpperCase\n}\n```\n\n### Your Task\n\nDefine a trait `Shape` with an abstract method `area: Double`. Then define a `class Circle(radius: Double) extends Shape` that implements `area` as `3.14159 * radius * radius`.",
+   "starterCode": "trait Shape {\n  def area: Double\n}\n\nclass Circle(radius: Double) extends Shape {\n  def area: Double = 3.14159 * radius * radius\n}\n\nval c = new Circle(5.0)\nprintln(c.area)\n",
+   "solution": "trait Shape {\n  def area: Double\n}\n\nclass Circle(radius: Double) extends Shape {\n  def area: Double = 3.14159 * radius * radius\n}\n\nval c = new Circle(5.0)\nprintln(c.area)\n",
+   "tests": [
+    {
+     "name": "Circle(5.0).area ≈ 78.53975",
+     "expected": "78.53975\n",
+     "code": "{{FUNC}}\nval c = new Circle(5.0)\nprintln(c.area)\n"
+    },
+    {
+     "name": "Circle(1.0).area ≈ 3.14159",
+     "expected": "3.14159\n",
+     "code": "{{FUNC}}\nval c = new Circle(1.0)\nprintln(c.area)\n"
+    }
+   ]
+  },
+  {
+   "id": "objects",
+   "title": "Objects",
+   "chapterId": "oop",
+   "content": "## Objects (Singletons)\n\nA Scala `object` is a singleton — a class with exactly one instance, created automatically:\n\n```scala\nobject MathUtils {\n  def square(x: Int): Int = x * x\n  def cube(x: Int): Int = x * x * x\n}\n\nprintln(MathUtils.square(4))  // 16\nprintln(MathUtils.cube(3))    // 27\n```\n\nObjects are useful for utility methods and constants:\n\n```scala\nobject Constants {\n  val Pi = 3.14159\n  val E  = 2.71828\n}\n\nprintln(Constants.Pi)\n```\n\n### Your Task\n\nDefine an `object StringUtils` with a method `isPalindrome(s: String): Boolean` that returns `true` if the string equals its reverse.",
+   "starterCode": "object StringUtils {\n  def isPalindrome(s: String): Boolean = s == s.reverse\n}\n\nprintln(StringUtils.isPalindrome(\"racecar\"))\nprintln(StringUtils.isPalindrome(\"hello\"))\n",
+   "solution": "object StringUtils {\n  def isPalindrome(s: String): Boolean = s == s.reverse\n}\n\nprintln(StringUtils.isPalindrome(\"racecar\"))\nprintln(StringUtils.isPalindrome(\"hello\"))\n",
+   "tests": [
+    {
+     "name": "racecar is palindrome",
+     "expected": "true\n",
+     "code": "{{FUNC}}\nprintln(StringUtils.isPalindrome(\"racecar\"))\n"
+    },
+    {
+     "name": "hello is not palindrome",
+     "expected": "false\n",
+     "code": "{{FUNC}}\nprintln(StringUtils.isPalindrome(\"hello\"))\n"
+    },
+    {
+     "name": "madam is palindrome",
+     "expected": "true\n",
+     "code": "{{FUNC}}\nprintln(StringUtils.isPalindrome(\"madam\"))\n"
+    }
+   ]
+  }
+ ]
+}

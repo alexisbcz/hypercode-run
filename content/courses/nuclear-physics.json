@@ -1,0 +1,487 @@
+{
+ "id": "nuclear-physics",
+ "title": "Nuclear Physics in Python",
+ "description": "Learn nuclear physics by implementing the equations in Python. Compute nuclear radii, binding energies, decay constants, half-lives, radioactive decay, Q-values, Coulomb barriers, cross sections, and fission/fusion energy release from scratch.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><circle cx=\"16\" cy=\"16\" r=\"5\" fill=\"currentColor\" fill-opacity=\"0.25\"></circle><circle cx=\"14\" cy=\"14\" r=\"2\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.9\"></circle><circle cx=\"18\" cy=\"14\" r=\"2\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.7\"></circle><circle cx=\"16\" cy=\"18\" r=\"2\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.8\"></circle><ellipse cx=\"16\" cy=\"16\" rx=\"13\" ry=\"5\" opacity=\"0.4\"></ellipse><ellipse cx=\"16\" cy=\"16\" rx=\"13\" ry=\"5\" transform=\"rotate(65 16 16)\" opacity=\"0.3\"></ellipse></svg>",
+ "language": "python",
+ "runtimeLabel": "Python runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "nuclear-structure",
+   "title": "Nuclear Structure"
+  },
+  {
+   "id": "radioactive-decay",
+   "title": "Radioactive Decay"
+  },
+  {
+   "id": "nuclear-reactions",
+   "title": "Nuclear Reactions"
+  },
+  {
+   "id": "nuclear-energy",
+   "title": "Nuclear Energy"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Nuclear Physics?\n\nNuclear physics governs the energy source of every star, the origin of every element heavier than hydrogen, and the technology behind both nuclear power and nuclear weapons. It is a domain where quantum mechanics, special relativity, and thermodynamics all converge.\n\nThe atomic nucleus — a sphere of protons and neutrons a hundred thousand times smaller than the atom itself — stores enormous energy in the strong nuclear force. Releasing even a small fraction of that energy, via fission or fusion, dwarfs any chemical reaction by a factor of millions.\n\n## How This Course Works\n\nYou will implement the equations of nuclear physics in pure Python. Each lesson introduces one concept — a formula from nuclear science — explains the physics, and asks you to write it as a function. Key constants (speed of light $c$, atomic mass unit $u$, Boltzmann constant $k_B$) are defined inside each function.\n\n## What You Will Learn\n\nThis course contains **15 lessons** organized into **4 chapters**:\n\n1. **Nuclear Structure** — Nuclear radius, mass defect, binding energy, and the semi-empirical Bethe-Weizsäcker mass formula.\n2. **Radioactive Decay** — Decay constant, half-life, the decay law, radiometric dating, and radioactive activity.\n3. **Nuclear Reactions** — Q-values, Coulomb barriers, and neutron cross sections.\n4. **Nuclear Energy** — Fission energy release, D-T fusion energy, radioactive decay chains, radiation dose, and neutron moderation.\n\nLet's start with the nuclear radius.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## What's Next\n\nYou have implemented the foundational equations of nuclear physics. Here are natural next steps:\n\n- **Reactor Physics** — Neutron transport, criticality calculations, and thermal reactor design use the cross-section and moderation concepts from this course.\n- **Astrophysical Nucleosynthesis** — The CNO cycle and pp chain power stars using the same Q-value and cross-section formulas you built.\n- **Particle Physics** — Quarks, gluons, and the Standard Model underlie the nuclear force itself. The strong interaction that binds nucleons is a residual effect of QCD.\n- **Medical Physics** — PET scans use positron annihilation (Q-value), radiation therapy uses dose calculations, and nuclear medicine uses radioactive tracers with the decay law.\n\n## Further Reading\n\n- **Nuclear Physics** by Krane — The standard undergraduate text, comprehensive and accessible.\n- **Introductory Nuclear Physics** by Wong — Strong on the shell model, decay modes, and reactions.\n- **Nuclear and Particle Physics** by Williams — Covers both nuclear and particle physics in one volume.\n- [MIT OpenCourseWare 22.101](https://ocw.mit.edu/courses/22-101-applied-nuclear-physics-fall-2006/) — Applied nuclear physics, full lecture notes and problem sets.\n"
+ },
+ "lessons": [
+  {
+   "id": "nuclear-radius",
+   "title": "Nuclear Radius",
+   "chapterId": "nuclear-structure",
+   "content": "## Nuclear Radius\n\nNuclei are extraordinarily small — on the order of femtometres (1 fm = 10⁻¹⁵ m). Despite this, a remarkably simple empirical formula describes their size.\n\n### The Nuclear Radius Formula\n\nThe nuclear radius scales with the cube root of the mass number $A$ (the total number of protons and neutrons):\n\n$$R = R_0 \\cdot A^{1/3}$$\n\nwhere $R_0 \\approx 1.2 \\text{ fm} = 1.2 \\times 10^{-15}$ m is the nuclear radius constant.\n\n### Nuclear Volume\n\nSince $R \\propto A^{1/3}$, the nuclear volume $V = \\frac{4}{3}\\pi R^3$ scales **linearly** with $A$:\n\n$$V = \\frac{4}{3}\\pi R_0^3 \\cdot A$$\n\n### Nuclear Density\n\nThe nuclear density is strikingly **constant** for all nuclei:\n\n$$\\rho = \\frac{A \\cdot m_u}{V} = \\frac{m_u}{\\frac{4}{3}\\pi R_0^3} \\approx 2.3 \\times 10^{17} \\text{ kg/m}^3$$\n\nwhere $m_u = 1.66054 \\times 10^{-27}$ kg is the atomic mass unit. This density is roughly $10^{14}$ times denser than water — a teaspoon of nuclear matter would weigh about 500 million tonnes.\n\n| Nucleus | $A$ | $R$ (fm) |\n|---------|-----|----------|\n| Proton  | 1   | 1.20     |\n| He-4    | 4   | 1.90     |\n| C-12    | 12  | 2.75     |\n| U-238   | 238 | 7.44     |\n\n### Your Task\n\nImplement three functions. All constants must be defined **inside** each function.\n\n- `nuclear_radius(A)` — returns $R = R_0 \\cdot A^{1/3}$ in metres\n- `nuclear_volume(A)` — returns $V = \\frac{4}{3}\\pi R^3$ in m³\n- `nuclear_density(A)` — returns $\\rho = A \\cdot m_u / V$ in kg/m³\n\nUse $R_0 = 1.2 \\times 10^{-15}$ m and $m_u = 1.66054 \\times 10^{-27}$ kg.",
+   "starterCode": "import math\n\ndef nuclear_radius(A):\n    R0 = 1.2e-15  # m\n    # TODO: return R0 * A^(1/3)\n    pass\n\ndef nuclear_volume(A):\n    R0 = 1.2e-15  # m\n    # TODO: return (4/3) * pi * R^3\n    pass\n\ndef nuclear_density(A):\n    u = 1.66054e-27  # kg\n    R0 = 1.2e-15    # m\n    # TODO: return A * u / V\n    pass\n\nprint(round(nuclear_radius(1) * 1e15, 4))\nprint(round(nuclear_radius(12) * 1e15, 4))\nprint(round(nuclear_density(12) / 1e17, 4))\nprint(round(nuclear_radius(238) * 1e15, 4))\n",
+   "solution": "import math\n\ndef nuclear_radius(A):\n    R0 = 1.2e-15  # m\n    return R0 * A ** (1/3)\n\ndef nuclear_volume(A):\n    R0 = 1.2e-15  # m\n    R = R0 * A ** (1/3)\n    return (4/3) * math.pi * R ** 3\n\ndef nuclear_density(A):\n    u = 1.66054e-27  # kg\n    R0 = 1.2e-15    # m\n    R = R0 * A ** (1/3)\n    V = (4/3) * math.pi * R ** 3\n    return A * u / V\n\nprint(round(nuclear_radius(1) * 1e15, 4))\nprint(round(nuclear_radius(12) * 1e15, 4))\nprint(round(nuclear_density(12) / 1e17, 4))\nprint(round(nuclear_radius(238) * 1e15, 4))\n",
+   "tests": [
+    {
+     "name": "nuclear_radius(1) = 1.2 fm (proton)",
+     "code": "{{FUNC}}\nprint(round(nuclear_radius(1) * 1e15, 4))",
+     "expected": "1.2\n"
+    },
+    {
+     "name": "nuclear_radius(12) ≈ 2.7473 fm (C-12)",
+     "code": "{{FUNC}}\nprint(round(nuclear_radius(12) * 1e15, 4))",
+     "expected": "2.7473\n"
+    },
+    {
+     "name": "nuclear_density(12) ≈ 2.2941e17 kg/m³ (constant for all nuclei)",
+     "code": "{{FUNC}}\nprint(round(nuclear_density(12) / 1e17, 4))",
+     "expected": "2.2941\n"
+    },
+    {
+     "name": "nuclear_radius(238) ≈ 7.4366 fm (U-238)",
+     "code": "{{FUNC}}\nprint(round(nuclear_radius(238) * 1e15, 4))",
+     "expected": "7.4366\n"
+    }
+   ]
+  },
+  {
+   "id": "mass-defect",
+   "title": "Mass Defect and Binding Energy",
+   "chapterId": "nuclear-structure",
+   "content": "## Mass Defect and Binding Energy\n\nOne of the most profound results of nuclear physics is that a nucleus weighs **less** than the sum of its parts. This missing mass is converted into the energy that holds the nucleus together.\n\n### Mass Defect\n\nFor a nucleus with $Z$ protons and $N$ neutrons, the **mass defect** is:\n\n$$\\Delta m = Z \\cdot m_p + N \\cdot m_n - M_{\\text{nucleus}}$$\n\nwhere all masses are in atomic mass units (u):\n- $m_p = 1.007276$ u (proton mass)\n- $m_n = 1.008665$ u (neutron mass)\n- $M_{\\text{nucleus}}$ is the measured nuclear mass\n\n### Binding Energy\n\nBy Einstein's $E = mc^2$, the mass defect corresponds to an energy:\n\n$$BE = \\Delta m \\cdot 931.494 \\text{ MeV/u}$$\n\nThe conversion factor $931.494$ MeV/u comes from $1 \\text{ u} \\cdot c^2$.\n\n### Binding Energy Per Nucleon\n\nThe **binding energy per nucleon** $BE/A$ is a measure of nuclear stability:\n\n$$\\frac{BE}{A} = \\frac{\\Delta m \\cdot 931.494}{Z + N}$$\n\n| Nucleus | $BE$ (MeV) | $BE/A$ (MeV/nucleon) |\n|---------|-----------|----------------------|\n| He-4    | 27.27     | 6.82                 |\n| C-12    | 89.09     | 7.42                 |\n| Fe-56   | 478.96    | 8.55  ← most stable  |\n| U-238   | 1754.65   | 7.37                 |\n\nIron-56 sits at the peak of the binding energy curve — lighter nuclei release energy by **fusion**, heavier nuclei by **fission**.\n\n### Your Task\n\nImplement three functions. All constants must be defined **inside** each function.\n\n- `mass_defect(Z, N, M_nucleus_u)` — returns $\\Delta m$ in u\n- `binding_energy_MeV(Z, N, M_nucleus_u)` — returns $BE$ in MeV\n- `binding_energy_per_nucleon(Z, N, M_nucleus_u)` — returns $BE/A$ in MeV/nucleon\n\nUse $m_p = 1.007276$ u, $m_n = 1.008665$ u, and $1 \\text{ u} = 931.494$ MeV/$c^2$.",
+   "starterCode": "import math\n\ndef mass_defect(Z, N, M_nucleus_u):\n    mp_u = 1.007276  # u\n    mn_u = 1.008665  # u\n    # TODO: return Z*mp_u + N*mn_u - M_nucleus_u\n    pass\n\ndef binding_energy_MeV(Z, N, M_nucleus_u):\n    MeV_per_u = 931.494\n    mp_u = 1.007276\n    mn_u = 1.008665\n    # TODO: return mass_defect * MeV_per_u\n    pass\n\ndef binding_energy_per_nucleon(Z, N, M_nucleus_u):\n    MeV_per_u = 931.494\n    mp_u = 1.007276\n    mn_u = 1.008665\n    # TODO: return binding_energy / (Z + N)\n    pass\n\nprint(round(binding_energy_MeV(2, 2, 4.002602), 4))\nprint(round(binding_energy_per_nucleon(26, 30, 55.934939), 4))\nprint(round(mass_defect(6, 6, 12.000000), 6))\nprint(round(binding_energy_per_nucleon(92, 146, 238.050788), 4))\n",
+   "solution": "import math\n\ndef mass_defect(Z, N, M_nucleus_u):\n    mp_u = 1.007276  # u\n    mn_u = 1.008665  # u\n    return Z * mp_u + N * mn_u - M_nucleus_u\n\ndef binding_energy_MeV(Z, N, M_nucleus_u):\n    MeV_per_u = 931.494\n    mp_u = 1.007276\n    mn_u = 1.008665\n    dm = Z * mp_u + N * mn_u - M_nucleus_u\n    return dm * MeV_per_u\n\ndef binding_energy_per_nucleon(Z, N, M_nucleus_u):\n    MeV_per_u = 931.494\n    mp_u = 1.007276\n    mn_u = 1.008665\n    dm = Z * mp_u + N * mn_u - M_nucleus_u\n    BE = dm * MeV_per_u\n    return BE / (Z + N)\n\nprint(round(binding_energy_MeV(2, 2, 4.002602), 4))\nprint(round(binding_energy_per_nucleon(26, 30, 55.934939), 4))\nprint(round(mass_defect(6, 6, 12.000000), 6))\nprint(round(binding_energy_per_nucleon(92, 146, 238.050788), 4))\n",
+   "tests": [
+    {
+     "name": "binding_energy_MeV for He-4 ≈ 27.2741 MeV",
+     "code": "{{FUNC}}\nprint(round(binding_energy_MeV(2, 2, 4.002602), 4))",
+     "expected": "27.2741\n"
+    },
+    {
+     "name": "binding_energy_per_nucleon for Fe-56 ≈ 8.5529 MeV/nucleon (most stable)",
+     "code": "{{FUNC}}\nprint(round(binding_energy_per_nucleon(26, 30, 55.934939), 4))",
+     "expected": "8.5529\n"
+    },
+    {
+     "name": "mass_defect for C-12 ≈ 0.095646 u",
+     "code": "{{FUNC}}\nprint(round(mass_defect(6, 6, 12.000000), 6))",
+     "expected": "0.095646\n"
+    },
+    {
+     "name": "binding_energy_per_nucleon for U-238 ≈ 7.3725 MeV/nucleon",
+     "code": "{{FUNC}}\nprint(round(binding_energy_per_nucleon(92, 146, 238.050788), 4))",
+     "expected": "7.3725\n"
+    }
+   ]
+  },
+  {
+   "id": "semi-empirical-mass",
+   "title": "Semi-Empirical Mass Formula",
+   "chapterId": "nuclear-structure",
+   "content": "## Semi-Empirical Mass Formula\n\nThe **Bethe-Weizsäcker formula** (1935) models nuclear binding energy as a sum of five physical terms, treating the nucleus as a liquid drop.\n\n### The Formula\n\n$$B(Z, A) = a_V A - a_S A^{2/3} - a_C \\frac{Z(Z-1)}{A^{1/3}} - a_A \\frac{(A-2Z)^2}{A} + \\delta$$\n\n**Volume term** $a_V A$: Each nucleon binds to its neighbours. Energy grows with volume ($\\propto A$).\n\n**Surface term** $-a_S A^{2/3}$: Nucleons on the surface have fewer neighbours — a correction proportional to surface area ($\\propto A^{2/3}$).\n\n**Coulomb term** $-a_C Z(Z-1)/A^{1/3}$: Electrostatic repulsion between protons reduces binding.\n\n**Asymmetry term** $-a_A (A-2Z)^2/A$: The Pauli exclusion principle favours equal numbers of protons and neutrons.\n\n**Pairing term** $\\delta$: Nucleon pairs (spin-up/down) have extra stability.\n\n$$\\delta = \\begin{cases} +11.2/\\sqrt{A} & \\text{if } Z \\text{ and } N \\text{ both even} \\\\ -11.2/\\sqrt{A} & \\text{if } Z \\text{ and } N \\text{ both odd} \\\\ 0 & \\text{if } A \\text{ odd} \\end{cases}$$\n\n### Empirical Coefficients\n\n| Coefficient | Value (MeV) | Term |\n|-------------|-------------|------|\n| $a_V$ | 15.85 | Volume |\n| $a_S$ | 18.34 | Surface |\n| $a_C$ | 0.711 | Coulomb |\n| $a_A$ | 23.23 | Asymmetry |\n\n### Your Task\n\nImplement three functions. All constants must be defined **inside** each function.\n\n- `pairing_term(Z, A)` — returns $\\delta$ in MeV (+11.2/√A, −11.2/√A, or 0)\n- `semf_binding_energy(Z, A)` — returns total binding energy $B(Z,A)$ in MeV\n- `semf_binding_per_nucleon(Z, A)` — returns $B(Z,A)/A$ in MeV/nucleon",
+   "starterCode": "import math\n\ndef pairing_term(Z, A):\n    N = A - Z\n    # +11.2/sqrt(A) if Z and N both even\n    # -11.2/sqrt(A) if Z and N both odd\n    # 0 otherwise\n    pass\n\ndef semf_binding_energy(Z, A):\n    aV = 15.85\n    aS = 18.34\n    aC = 0.711\n    aA = 23.23\n    # TODO: implement all five terms\n    pass\n\ndef semf_binding_per_nucleon(Z, A):\n    # TODO: return semf_binding_energy / A\n    pass\n\nprint(round(semf_binding_energy(26, 56), 2))\nprint(round(pairing_term(6, 12), 4))\nprint(round(semf_binding_per_nucleon(26, 56), 4))\nprint(round(semf_binding_per_nucleon(92, 238), 4))\n",
+   "solution": "import math\n\ndef pairing_term(Z, A):\n    N = A - Z\n    if Z % 2 == 0 and N % 2 == 0:\n        return 11.2 / math.sqrt(A)\n    elif Z % 2 == 1 and N % 2 == 1:\n        return -11.2 / math.sqrt(A)\n    else:\n        return 0.0\n\ndef semf_binding_energy(Z, A):\n    aV = 15.85\n    aS = 18.34\n    aC = 0.711\n    aA = 23.23\n    volume = aV * A\n    surface = aS * A ** (2/3)\n    coulomb = aC * Z * (Z - 1) / A ** (1/3)\n    asymmetry = aA * (A - 2 * Z) ** 2 / A\n    delta = pairing_term(Z, A)\n    return volume - surface - coulomb - asymmetry + delta\n\ndef semf_binding_per_nucleon(Z, A):\n    return semf_binding_energy(Z, A) / A\n\nprint(round(semf_binding_energy(26, 56), 2))\nprint(round(pairing_term(6, 12), 4))\nprint(round(semf_binding_per_nucleon(26, 56), 4))\nprint(round(semf_binding_per_nucleon(92, 238), 4))\n",
+   "tests": [
+    {
+     "name": "semf_binding_energy(26, 56) ≈ 493.22 MeV for Fe-56",
+     "code": "{{FUNC}}\nprint(round(semf_binding_energy(26, 56), 2))",
+     "expected": "493.22\n"
+    },
+    {
+     "name": "pairing_term(6, 12) ≈ 3.2332 MeV (even-even C-12)",
+     "code": "{{FUNC}}\nprint(round(pairing_term(6, 12), 4))",
+     "expected": "3.2332\n"
+    },
+    {
+     "name": "semf_binding_per_nucleon(26, 56) ≈ 8.8074 MeV/nucleon (Fe-56 near peak)",
+     "code": "{{FUNC}}\nprint(round(semf_binding_per_nucleon(26, 56), 4))",
+     "expected": "8.8074\n"
+    },
+    {
+     "name": "semf_binding_per_nucleon(92, 238) ≈ 7.662 MeV/nucleon (U-238)",
+     "code": "{{FUNC}}\nprint(round(semf_binding_per_nucleon(92, 238), 4))",
+     "expected": "7.662\n"
+    }
+   ]
+  },
+  {
+   "id": "decay-constant",
+   "title": "Decay Constant and Half-Life",
+   "chapterId": "radioactive-decay",
+   "content": "## Decay Constant and Half-Life\n\nRadioactive decay is a **stochastic** process — any individual nucleus may decay at any moment, but large ensembles follow a precise statistical law.\n\n### The Decay Law\n\nThe rate of decay is proportional to the number of nuclei present:\n\n$$\\frac{dN}{dt} = -\\lambda N$$\n\nwhere $\\lambda$ is the **decay constant** (units: s⁻¹). This gives the exponential solution:\n\n$$N(t) = N_0 \\, e^{-\\lambda t}$$\n\n### Half-Life\n\nThe **half-life** $t_{1/2}$ is the time for half the nuclei to decay:\n\n$$t_{1/2} = \\frac{\\ln 2}{\\lambda}$$\n\nConversely, given the half-life:\n\n$$\\lambda = \\frac{\\ln 2}{t_{1/2}}$$\n\n### Mean Lifetime\n\nThe **mean lifetime** $\\tau$ is the average time a nucleus survives before decaying:\n\n$$\\tau = \\frac{1}{\\lambda} = \\frac{t_{1/2}}{\\ln 2} \\approx 1.4427 \\cdot t_{1/2}$$\n\n### Activity\n\nThe **activity** $A$ is the number of decays per second (unit: Becquerel, Bq):\n\n$$A = \\lambda N$$\n\n| Isotope | Half-Life | $\\lambda$ (s⁻¹) |\n|---------|-----------|----------------|\n| C-14   | 5730 yr   | 3.83 × 10⁻¹²   |\n| Ra-226 | 1600 yr   | 1.37 × 10⁻¹¹   |\n| Po-210 | 138.4 d   | 5.80 × 10⁻⁸    |\n| Bi-212 | 60.55 min | 1.91 × 10⁻⁴    |\n\n### Your Task\n\nImplement three functions using `math.log(2)` for $\\ln 2$. All constants must be defined **inside** each function.\n\n- `decay_constant(half_life_s)` — returns $\\lambda = \\ln 2 / t_{1/2}$ in s⁻¹\n- `half_life(lambda_s)` — returns $t_{1/2} = \\ln 2 / \\lambda$ in s\n- `mean_lifetime(half_life_s)` — returns $\\tau = t_{1/2} / \\ln 2$ in s",
+   "starterCode": "import math\n\ndef decay_constant(half_life_s):\n    # TODO: return ln(2) / half_life_s\n    pass\n\ndef half_life(lambda_s):\n    # TODO: return ln(2) / lambda_s\n    pass\n\ndef mean_lifetime(half_life_s):\n    # TODO: return half_life_s / ln(2)\n    pass\n\n# C-14: t_half = 5730 * 365.25 * 24 * 3600 seconds\nt_c14 = 5730 * 365.25 * 24 * 3600\nprint(round(decay_constant(t_c14) * 1e12, 4))\n\n# Ra-226: t_half = 1600 * 365.25 * 24 * 3600 seconds\nt_ra226 = 1600 * 365.25 * 24 * 3600\nprint(round(decay_constant(t_ra226) * 1e11, 4))\n\n# Po-210: t_half = 138.4 * 24 * 3600 seconds\nt_po210 = 138.4 * 24 * 3600\nprint(round(decay_constant(t_po210) * 1e8, 4))\n\n# Bi-212: t_half = 60.55 * 60 seconds\nt_bi212 = 60.55 * 60\nprint(round(decay_constant(t_bi212) * 1e4, 4))\n",
+   "solution": "import math\n\ndef decay_constant(half_life_s):\n    return math.log(2) / half_life_s\n\ndef half_life(lambda_s):\n    return math.log(2) / lambda_s\n\ndef mean_lifetime(half_life_s):\n    return half_life_s / math.log(2)\n\n# C-14: t_half = 5730 * 365.25 * 24 * 3600 seconds\nt_c14 = 5730 * 365.25 * 24 * 3600\nprint(round(decay_constant(t_c14) * 1e12, 4))\n\n# Ra-226: t_half = 1600 * 365.25 * 24 * 3600 seconds\nt_ra226 = 1600 * 365.25 * 24 * 3600\nprint(round(decay_constant(t_ra226) * 1e11, 4))\n\n# Po-210: t_half = 138.4 * 24 * 3600 seconds\nt_po210 = 138.4 * 24 * 3600\nprint(round(decay_constant(t_po210) * 1e8, 4))\n\n# Bi-212: t_half = 60.55 * 60 seconds\nt_bi212 = 60.55 * 60\nprint(round(decay_constant(t_bi212) * 1e4, 4))\n",
+   "tests": [
+    {
+     "name": "decay_constant for C-14 (t½ = 5730 yr) ≈ 3.8332 × 10⁻¹² s⁻¹",
+     "code": "{{FUNC}}\nt_c14 = 5730 * 365.25 * 24 * 3600\nprint(round(decay_constant(t_c14) * 1e12, 4))",
+     "expected": "3.8332\n"
+    },
+    {
+     "name": "decay_constant for Ra-226 (t½ = 1600 yr) ≈ 1.3728 × 10⁻¹¹ s⁻¹",
+     "code": "{{FUNC}}\nt_ra226 = 1600 * 365.25 * 24 * 3600\nprint(round(decay_constant(t_ra226) * 1e11, 4))",
+     "expected": "1.3728\n"
+    },
+    {
+     "name": "decay_constant for Po-210 (t½ = 138.4 days) ≈ 5.7966 × 10⁻⁸ s⁻¹",
+     "code": "{{FUNC}}\nt_po210 = 138.4 * 24 * 3600\nprint(round(decay_constant(t_po210) * 1e8, 4))",
+     "expected": "5.7966\n"
+    },
+    {
+     "name": "decay_constant for Bi-212 (t½ = 60.55 min) ≈ 1.9079 × 10⁻⁴ s⁻¹",
+     "code": "{{FUNC}}\nt_bi212 = 60.55 * 60\nprint(round(decay_constant(t_bi212) * 1e4, 4))",
+     "expected": "1.9079\n"
+    }
+   ]
+  },
+  {
+   "id": "radioactive-decay",
+   "title": "Radioactive Decay Law",
+   "chapterId": "radioactive-decay",
+   "content": "## Radioactive Decay Law\n\nIn the previous lesson we derived the decay constant $\\lambda$. Now we use it to track how a population of nuclei evolves over time.\n\n### Number of Nuclei Over Time\n\nSolving $dN/dt = -\\lambda N$ gives:\n\n$$N(t) = N_0 \\, e^{-\\lambda t}$$\n\nwhere $N_0$ is the initial number of nuclei. Equivalently, using the half-life $t_{1/2}$:\n\n$$N(t) = N_0 \\left(\\frac{1}{2}\\right)^{t/t_{1/2}}$$\n\n### Fraction Remaining\n\nThe fraction of original nuclei still present:\n\n$$\\frac{N(t)}{N_0} = e^{-\\lambda t}$$\n\nAfter exactly one half-life: $e^{-\\lambda \\cdot t_{1/2}} = e^{-\\ln 2} = 0.5$\n\nAfter $n$ half-lives: $\\left(\\frac{1}{2}\\right)^n$\n\n### Activity Over Time\n\nThe **activity** (decay rate) also follows exponential decay:\n\n$$A(t) = \\lambda N(t) = \\lambda N_0 \\, e^{-\\lambda t} = A_0 \\, e^{-\\lambda t}$$\n\nwhere $A_0 = \\lambda N_0$ is the initial activity in Becquerel (Bq).\n\n### Example: Carbon-14 Dating\n\nC-14 has a half-life of 5730 years. A living organism maintains a constant C-14/C-12 ratio. After death, C-14 decays with no replenishment. Measuring the fraction remaining tells us the age:\n\n$$t = -\\frac{1}{\\lambda} \\ln\\left(\\frac{N}{N_0}\\right)$$\n\nAfter one half-life (5730 yr), exactly half the C-14 remains. After two half-lives (11460 yr), one quarter remains.\n\n### Your Task\n\nImplement three functions. All constants must be defined **inside** each function.\n\n- `nuclei_remaining(N0, lambda_s, t)` — returns $N_0 \\, e^{-\\lambda t}$\n- `fraction_remaining(lambda_s, t)` — returns $e^{-\\lambda t}$\n- `activity(N0, lambda_s, t)` — returns $\\lambda N_0 \\, e^{-\\lambda t}$ in Bq",
+   "starterCode": "import math\n\ndef nuclei_remaining(N0, lambda_s, t):\n    # TODO: return N0 * exp(-lambda_s * t)\n    pass\n\ndef fraction_remaining(lambda_s, t):\n    # TODO: return exp(-lambda_s * t)\n    pass\n\ndef activity(N0, lambda_s, t):\n    # TODO: return lambda_s * N0 * exp(-lambda_s * t)\n    pass\n\n# After 1 half-life (lambda = ln(2)/100, t = 100)\nprint(fraction_remaining(math.log(2) / 100, 100))\n\n# After 2 half-lives\nprint(fraction_remaining(math.log(2) / 100, 200))\n\n# C-14 nuclei remaining after 5730 years from N0=1e24\nt_c14_s = 5730 * 365.25 * 24 * 3600\nlam_c14 = math.log(2) / t_c14_s\nprint(round(nuclei_remaining(1e24, lam_c14, t_c14_s) / 1e23, 4))\n\n# Activity at t=0 with N0=1,000,000 atoms and half-life=100s\nprint(round(activity(1000000, math.log(2) / 100, 0), 4))\n",
+   "solution": "import math\n\ndef nuclei_remaining(N0, lambda_s, t):\n    return N0 * math.exp(-lambda_s * t)\n\ndef fraction_remaining(lambda_s, t):\n    return math.exp(-lambda_s * t)\n\ndef activity(N0, lambda_s, t):\n    return lambda_s * N0 * math.exp(-lambda_s * t)\n\n# After 1 half-life (lambda = ln(2)/100, t = 100)\nprint(fraction_remaining(math.log(2) / 100, 100))\n\n# After 2 half-lives\nprint(fraction_remaining(math.log(2) / 100, 200))\n\n# C-14 nuclei remaining after 5730 years from N0=1e24\nt_c14_s = 5730 * 365.25 * 24 * 3600\nlam_c14 = math.log(2) / t_c14_s\nprint(round(nuclei_remaining(1e24, lam_c14, t_c14_s) / 1e23, 4))\n\n# Activity at t=0 with N0=1,000,000 atoms and half-life=100s\nprint(round(activity(1000000, math.log(2) / 100, 0), 4))\n",
+   "tests": [
+    {
+     "name": "fraction_remaining after exactly 1 half-life = 0.5",
+     "code": "{{FUNC}}\nprint(fraction_remaining(math.log(2) / 100, 100))",
+     "expected": "0.5\n"
+    },
+    {
+     "name": "fraction_remaining after 2 half-lives = 0.25",
+     "code": "{{FUNC}}\nprint(fraction_remaining(math.log(2) / 100, 200))",
+     "expected": "0.25\n"
+    },
+    {
+     "name": "nuclei_remaining: C-14 after 5730 yr from 1e24 atoms → 5.0 × 10²³",
+     "code": "{{FUNC}}\nt_c14_s = 5730 * 365.25 * 24 * 3600\nlam_c14 = math.log(2) / t_c14_s\nprint(round(nuclei_remaining(1e24, lam_c14, t_c14_s) / 1e23, 4))",
+     "expected": "5.0\n"
+    },
+    {
+     "name": "activity at t=0 with N0=1e6 atoms and t½=100s ≈ 6931.4718 Bq",
+     "code": "{{FUNC}}\nprint(round(activity(1000000, math.log(2) / 100, 0), 4))",
+     "expected": "6931.4718\n"
+    }
+   ]
+  },
+  {
+   "id": "radiometric-dating",
+   "title": "Radiometric Dating",
+   "chapterId": "radioactive-decay",
+   "content": "## Radiometric Dating\n\nRadioactive decay provides a natural clock. If we know the initial amount $N_0$ of a radioactive isotope and measure the fraction $N/N_0$ remaining today, we can calculate the age of the sample.\n\nStarting from $N(t) = N_0 e^{-\\lambda t}$, solving for $t$:\n\n$$t = -\\frac{\\ln(N/N_0)}{\\lambda} = \\frac{t_{1/2} \\cdot \\ln(N_0/N)}{\\ln 2}$$\n\n### Common Radiometric Clocks\n\n| Isotope | Half-life | Application |\n|---------|-----------|-------------|\n| Carbon-14 | 5,730 years | Organic material up to ~50,000 years |\n| Uranium-238 | 4.468 × 10⁹ years | Rocks and minerals (billions of years) |\n| Potassium-40 | 1.25 × 10⁹ years | Volcanic rocks |\n\n### Carbon-14 Dating\n\nCarbon-14 is produced continuously in the upper atmosphere by cosmic rays. Living organisms exchange carbon with the environment, maintaining a constant $^{14}$C/$^{12}$C ratio. When an organism dies, the exchange stops and $^{14}$C decays with $t_{1/2} = 5730$ years.\n\n### Uranium-238 Dating\n\nWith $t_{1/2} = 4.468 \\times 10^9$ years, U-238 is used to date the oldest rocks and meteorites. The decay chain ends at stable Pb-206.\n\n### Your Task\n\nImplement three functions. All constants (half-lives) must be defined **inside** each function body.\n\n- `age_from_fraction(fraction_remaining, half_life_years)` — general formula\n- `carbon14_age(fraction_remaining)` — uses $t_{1/2} = 5730$ years internally\n- `uranium238_age(fraction_remaining)` — uses $t_{1/2} = 4.468 \\times 10^9$ years internally",
+   "starterCode": "import math\n\ndef age_from_fraction(fraction_remaining, half_life_years):\n    # t = half_life * log(1/fraction) / log(2)\n    pass\n\ndef carbon14_age(fraction_remaining):\n    half_life_years = 5730\n    # TODO: apply formula with C-14 half-life\n    pass\n\ndef uranium238_age(fraction_remaining):\n    half_life_years = 4.468e9\n    # TODO: apply formula with U-238 half-life\n    pass\n",
+   "solution": "import math\n\ndef age_from_fraction(fraction_remaining, half_life_years):\n    return half_life_years * math.log(1 / fraction_remaining) / math.log(2)\n\ndef carbon14_age(fraction_remaining):\n    half_life_years = 5730\n    return half_life_years * math.log(1 / fraction_remaining) / math.log(2)\n\ndef uranium238_age(fraction_remaining):\n    half_life_years = 4.468e9\n    return half_life_years * math.log(1 / fraction_remaining) / math.log(2)\n",
+   "tests": [
+    {
+     "name": "age_from_fraction(0.5, 5730) = 5730.0 (one half-life)",
+     "code": "{{FUNC}}\nprint(age_from_fraction(0.5, 5730))",
+     "expected": "5730.0\n"
+    },
+    {
+     "name": "age_from_fraction(0.25, 5730) = 11460.0 (two half-lives)",
+     "code": "{{FUNC}}\nprint(age_from_fraction(0.25, 5730))",
+     "expected": "11460.0\n"
+    },
+    {
+     "name": "carbon14_age(0.1) ≈ 19034.65 years",
+     "code": "{{FUNC}}\nprint(round(carbon14_age(0.1), 2))",
+     "expected": "19034.65\n"
+    },
+    {
+     "name": "uranium238_age(0.5) = 4.468e9 years",
+     "code": "{{FUNC}}\nprint(round(uranium238_age(0.5), 0))",
+     "expected": "4468000000.0\n"
+    }
+   ]
+  },
+  {
+   "id": "activity",
+   "title": "Radioactive Activity",
+   "chapterId": "radioactive-decay",
+   "content": "## Radioactive Activity\n\n**Activity** $A$ is the number of decays per second. It is directly proportional to the number of radioactive nuclei $N$ present:\n\n$$A = \\lambda N \\quad [\\text{Becquerel, Bq}]$$\n\nOne Becquerel equals one decay per second. The older unit, the **Curie (Ci)**, was defined as the activity of 1 gram of radium-226:\n\n$$1 \\text{ Ci} = 3.7 \\times 10^{10} \\text{ Bq}$$\n\n### Specific Activity\n\nThe **specific activity** is the activity per unit mass. For a pure isotope:\n\n$$A_{\\text{spec}} = \\frac{\\lambda N_A}{M} = \\frac{\\ln 2}{t_{1/2}} \\cdot \\frac{N_A}{M} \\quad [\\text{Bq/kg}]$$\n\nwhere $N_A = 6.022 \\times 10^{23}$ mol⁻¹ is Avogadro's number and $M$ is the molar mass in kg/mol.\n\n### Examples\n\n- **C-14** ($t_{1/2} = 5730$ yr, $M = 14 \\times 10^{-3}$ kg/mol): high specific activity due to short half-life\n- **Ra-226** ($t_{1/2} = 1600$ yr, $M = 226 \\times 10^{-3}$ kg/mol): ~1 Ci/g by definition\n- **U-238** ($t_{1/2} = 4.468 \\times 10^9$ yr): very low specific activity\n\n### Your Task\n\nImplement:\n- `activity_bq(N, lambda_s)` — activity in Bq given number of nuclei and decay constant in s⁻¹\n- `bq_to_curie(activity_bq)` — convert Bq to Curie\n- `specific_activity(half_life_s, molar_mass_kg_per_mol)` — specific activity in Bq/kg\n\nAll constants ($N_A$, Ci definition) must be inside each function.",
+   "starterCode": "import math\n\ndef activity_bq(N, lambda_s):\n    # A = lambda * N\n    pass\n\ndef bq_to_curie(activity_bq):\n    # 1 Ci = 3.7e10 Bq\n    pass\n\ndef specific_activity(half_life_s, molar_mass_kg_per_mol):\n    NA = 6.022e23\n    # A_spec = ln(2) / t_half * NA / M\n    pass\n",
+   "solution": "import math\n\ndef activity_bq(N, lambda_s):\n    return lambda_s * N\n\ndef bq_to_curie(activity_bq):\n    return activity_bq / 3.7e10\n\ndef specific_activity(half_life_s, molar_mass_kg_per_mol):\n    NA = 6.022e23\n    return math.log(2) / half_life_s * NA / molar_mass_kg_per_mol\n",
+   "tests": [
+    {
+     "name": "specific_activity of C-14 ≈ 1.6488e+14 Bq/kg",
+     "code": "{{FUNC}}\nimport math\nc14_hl_s = 5730 * 365.25 * 24 * 3600\nprint(f\"{specific_activity(c14_hl_s, 14e-3):.4e}\")",
+     "expected": "1.6488e+14\n"
+    },
+    {
+     "name": "specific_activity of Ra-226 ≈ 3.6579e+13 Bq/kg",
+     "code": "{{FUNC}}\nimport math\nra226_hl_s = 1600 * 365.25 * 24 * 3600\nprint(f\"{specific_activity(ra226_hl_s, 226e-3):.4e}\")",
+     "expected": "3.6579e+13\n"
+    },
+    {
+     "name": "bq_to_curie(3.7e10) = 1.0",
+     "code": "{{FUNC}}\nprint(bq_to_curie(3.7e10))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "activity_bq(1e20, 1e-8) = 1e12",
+     "code": "{{FUNC}}\nprint(activity_bq(1e20, 1e-8))",
+     "expected": "1000000000000.0\n"
+    }
+   ]
+  },
+  {
+   "id": "q-value",
+   "title": "Q-Value of Nuclear Reactions",
+   "chapterId": "nuclear-reactions",
+   "content": "## Q-Value of Nuclear Reactions\n\nThe **Q-value** of a nuclear reaction is the energy released (or absorbed). It comes from Einstein's $E = mc^2$: the difference in total rest mass between reactants and products converts to kinetic energy.\n\n$$Q = (\\sum m_{\\text{reactants}} - \\sum m_{\\text{products}}) \\times 931.494 \\text{ MeV/u}$$\n\nwhere atomic mass unit $1\\text{ u} = 931.494$ MeV/$c^2$.\n\n- **$Q > 0$**: exothermic — energy is released (fission, fusion)\n- **$Q < 0$**: endothermic — energy must be supplied\n\n### Famous Example: D + T Fusion\n\n$$^2\\text{H} + ^3\\text{H} \\rightarrow ^4\\text{He} + n$$\n\n| Particle | Mass (u) |\n|----------|----------|\n| Deuteron D | 2.014102 |\n| Triton T | 3.016049 |\n| Helium-4 | 4.002602 |\n| Neutron | 1.008665 |\n\n$$Q = (2.014102 + 3.016049 - 4.002602 - 1.008665) \\times 931.494 = 17.59 \\text{ MeV}$$\n\n### Threshold Energy\n\nFor endothermic reactions ($Q < 0$), the beam projectile must carry a minimum **threshold energy**:\n\n$$E_{\\text{th}} = |Q| \\left(1 + \\frac{m_{\\text{beam}}}{m_{\\text{target}}}\\right)$$\n\n### Your Task\n\nImplement:\n- `q_value_MeV(m_reactants_total_u, m_products_total_u)` — Q in MeV\n- `is_exothermic(m_reactants_total_u, m_products_total_u)` — True if Q > 0\n- `threshold_energy_MeV(Q_MeV, m_beam_u, m_target_u)` — threshold energy, or 0.0 if exothermic",
+   "starterCode": "def q_value_MeV(m_reactants_total_u, m_products_total_u):\n    # Q = (m_reactants - m_products) * 931.494\n    pass\n\ndef is_exothermic(m_reactants_total_u, m_products_total_u):\n    # return True if Q > 0\n    pass\n\ndef threshold_energy_MeV(Q_MeV, m_beam_u, m_target_u):\n    # If Q < 0: E_th = |Q| * (1 + m_beam/m_target)\n    # Otherwise: 0.0\n    pass\n",
+   "solution": "def q_value_MeV(m_reactants_total_u, m_products_total_u):\n    return (m_reactants_total_u - m_products_total_u) * 931.494\n\ndef is_exothermic(m_reactants_total_u, m_products_total_u):\n    return q_value_MeV(m_reactants_total_u, m_products_total_u) > 0\n\ndef threshold_energy_MeV(Q_MeV, m_beam_u, m_target_u):\n    if Q_MeV < 0:\n        return abs(Q_MeV) * (1 + m_beam_u / m_target_u)\n    return 0.0\n",
+   "tests": [
+    {
+     "name": "D+T fusion Q-value ≈ 17.5903 MeV",
+     "code": "{{FUNC}}\nprint(round(q_value_MeV(2.014102 + 3.016049, 4.002602 + 1.008665), 4))",
+     "expected": "17.5903\n"
+    },
+    {
+     "name": "U-238 alpha decay Q-value ≈ 4.2709 MeV",
+     "code": "{{FUNC}}\nprint(round(q_value_MeV(238.050788, 234.043601 + 4.002602), 4))",
+     "expected": "4.2709\n"
+    },
+    {
+     "name": "D+T fusion is exothermic",
+     "code": "{{FUNC}}\nprint(is_exothermic(2.014102 + 3.016049, 4.002602 + 1.008665))",
+     "expected": "True\n"
+    },
+    {
+     "name": "threshold energy for p + Li-7 → Be-7 + n ≈ 1.8813 MeV",
+     "code": "{{FUNC}}\nQ = q_value_MeV(1.007825 + 7.016003, 7.016929 + 1.008665)\nprint(round(threshold_energy_MeV(Q, 1.007825, 7.016003), 4))",
+     "expected": "1.8813\n"
+    }
+   ]
+  },
+  {
+   "id": "coulomb-barrier",
+   "title": "Coulomb Barrier",
+   "chapterId": "nuclear-reactions",
+   "content": "## Coulomb Barrier\n\nTwo nuclei approaching each other experience a strong electrostatic repulsion. The **Coulomb barrier** is the potential energy at the point of nuclear contact — the height that must be overcome (or tunneled through) for a nuclear reaction to occur.\n\n$$V_C = \\frac{k_e Z_1 Z_2 e^2}{R_1 + R_2}$$\n\nwhere:\n- $k_e = 8.988 \\times 10^9$ N·m²/C² (Coulomb constant)\n- $e = 1.602 \\times 10^{-19}$ C (elementary charge)\n- $R_i = 1.2 \\times 10^{-15} \\cdot A_i^{1/3}$ m (nuclear radius)\n\n### Converting to MeV\n\n$$V_C [\\text{MeV}] = \\frac{V_C [\\text{J}]}{1.602 \\times 10^{-13} \\text{ J/MeV}}$$\n\n### Contact Distance\n\nThe sum of the two nuclear radii gives the **contact distance** in femtometers (fm, $10^{-15}$ m):\n\n$$d = R_1 + R_2 = 1.2 \\left(A_1^{1/3} + A_2^{1/3}\\right) \\text{ fm}$$\n\n### Why It Matters\n\nThe D+T fusion reaction has a Coulomb barrier of only ~0.44 MeV (both particles have $Z=1$), making it the easiest fusion reaction. Heavy-ion fusion (e.g., Pb+Pb) requires barriers of hundreds of MeV.\n\n### Your Task\n\nImplement:\n- `coulomb_barrier_J(Z1, A1, Z2, A2)` — barrier in Joules\n- `coulomb_barrier_MeV(Z1, A1, Z2, A2)` — barrier in MeV\n- `contact_distance_fm(A1, A2)` — contact distance in femtometers\n\nAll physical constants must be defined **inside** each function.",
+   "starterCode": "def coulomb_barrier_J(Z1, A1, Z2, A2):\n    ke = 8.988e9\n    e = 1.602e-19\n    # R = 1.2e-15 * (A1^(1/3) + A2^(1/3))\n    # V = ke * Z1 * Z2 * e^2 / R\n    pass\n\ndef coulomb_barrier_MeV(Z1, A1, Z2, A2):\n    ke = 8.988e9\n    e = 1.602e-19\n    # Compute in Joules, then divide by 1.602e-13\n    pass\n\ndef contact_distance_fm(A1, A2):\n    # R = 1.2 * (A1^(1/3) + A2^(1/3)) in fm\n    pass\n",
+   "solution": "def coulomb_barrier_J(Z1, A1, Z2, A2):\n    ke = 8.988e9\n    e = 1.602e-19\n    R = 1.2e-15 * (A1 ** (1/3) + A2 ** (1/3))\n    return ke * Z1 * Z2 * e**2 / R\n\ndef coulomb_barrier_MeV(Z1, A1, Z2, A2):\n    ke = 8.988e9\n    e = 1.602e-19\n    R = 1.2e-15 * (A1 ** (1/3) + A2 ** (1/3))\n    J = ke * Z1 * Z2 * e**2 / R\n    return J / (1.602e-13)\n\ndef contact_distance_fm(A1, A2):\n    return 1.2 * (A1 ** (1/3) + A2 ** (1/3))\n",
+   "tests": [
+    {
+     "name": "Coulomb barrier p+p ≈ 0.5999 MeV",
+     "code": "{{FUNC}}\nprint(round(coulomb_barrier_MeV(1, 1, 1, 1), 4))",
+     "expected": "0.5999\n"
+    },
+    {
+     "name": "Coulomb barrier D+T ≈ 0.444 MeV",
+     "code": "{{FUNC}}\nprint(round(coulomb_barrier_MeV(1, 2, 1, 3), 4))",
+     "expected": "0.444\n"
+    },
+    {
+     "name": "Coulomb barrier alpha + U-238 ≈ 28.3614 MeV",
+     "code": "{{FUNC}}\nprint(round(coulomb_barrier_MeV(2, 4, 92, 238), 4))",
+     "expected": "28.3614\n"
+    },
+    {
+     "name": "Contact distance Pb-208 + Pb-208 ≈ 14.22 fm",
+     "code": "{{FUNC}}\nprint(round(contact_distance_fm(208, 208), 4))",
+     "expected": "14.22\n"
+    }
+   ]
+  },
+  {
+   "id": "cross-section",
+   "title": "Nuclear Cross Section",
+   "chapterId": "nuclear-reactions",
+   "content": "## Nuclear Cross Section\n\nThe **cross section** $\\sigma$ quantifies how likely a nuclear reaction is. Imagine the target nucleus presenting an effective area to an incoming particle — the larger the cross section, the more probable the reaction.\n\n$$\\sigma \\quad [\\text{barn}], \\quad 1 \\text{ barn} = 10^{-28} \\text{ m}^2$$\n\nThe barn is a surprisingly large unit: it was named during the Manhattan Project because uranium nuclei seemed \"as big as a barn.\"\n\n### Key Quantities\n\n**Reaction rate** per target nucleus:\n$$R = \\Phi \\cdot \\sigma \\quad [\\text{reactions/s}]$$\nwhere $\\Phi$ is the particle flux (particles/m²/s).\n\n**Mean free path** — average distance a projectile travels before reacting:\n$$\\lambda_{\\text{mfp}} = \\frac{1}{N \\sigma}$$\nwhere $N$ is the number density of target nuclei [m⁻³].\n\n**Attenuation** of a beam passing through material of thickness $x$:\n$$I(x) = I_0 \\, e^{-N \\sigma x}$$\n\n### Example: Thermal Neutrons in Water\n\nWater has $N \\approx 3.34 \\times 10^{28}$ molecules/m³. The total neutron cross section for water near $\\sigma \\approx 49$ barn gives a mean free path of about 6 mm — thermal neutrons are moderated very efficiently.\n\n### Your Task\n\nImplement:\n- `mean_free_path(N_density, sigma_m2)` — mean free path in meters\n- `attenuation(I0, N_density, sigma_m2, x)` — transmitted intensity\n- `reaction_rate(flux, sigma_m2)` — reaction rate per target nucleus",
+   "starterCode": "import math\n\ndef mean_free_path(N_density, sigma_m2):\n    # lambda = 1 / (N * sigma)\n    pass\n\ndef attenuation(I0, N_density, sigma_m2, x):\n    # I(x) = I0 * exp(-N * sigma * x)\n    pass\n\ndef reaction_rate(flux, sigma_m2):\n    # R = flux * sigma\n    pass\n",
+   "solution": "import math\n\ndef mean_free_path(N_density, sigma_m2):\n    return 1 / (N_density * sigma_m2)\n\ndef attenuation(I0, N_density, sigma_m2, x):\n    return I0 * math.exp(-N_density * sigma_m2 * x)\n\ndef reaction_rate(flux, sigma_m2):\n    return flux * sigma_m2\n",
+   "tests": [
+    {
+     "name": "mean_free_path thermal neutrons in water ≈ 0.0061 m",
+     "code": "{{FUNC}}\nprint(round(mean_free_path(3.34e28, 49e-28), 4))",
+     "expected": "0.0061\n"
+    },
+    {
+     "name": "attenuation through 1 cm of water ≈ 0.1946",
+     "code": "{{FUNC}}\nprint(round(attenuation(1.0, 3.34e28, 49e-28, 0.01), 4))",
+     "expected": "0.1946\n"
+    },
+    {
+     "name": "reaction_rate with 1e18 n/m²/s flux and 100 barn cross section",
+     "code": "{{FUNC}}\nprint(reaction_rate(1e18, 100e-28))",
+     "expected": "1e-08\n"
+    },
+    {
+     "name": "mean_free_path with small cross section = 100.0 m",
+     "code": "{{FUNC}}\nprint(round(mean_free_path(1e28, 1e-30), 4))",
+     "expected": "100.0\n"
+    }
+   ]
+  },
+  {
+   "id": "fission-energy",
+   "title": "Nuclear Fission Energy",
+   "chapterId": "nuclear-energy",
+   "content": "## Nuclear Fission Energy\n\nWhen a heavy nucleus like uranium-235 absorbs a slow neutron, it splits into two smaller fragments and releases an enormous amount of energy. This is **nuclear fission**.\n\n### The Q-value\n\nThe energy released per reaction is given by the **Q-value**, computed from the mass difference between reactants and products:\n\n$$Q = (\\sum m_{\\text{reactants}} - \\sum m_{\\text{products}}) \\times 931.494 \\text{ MeV/u}$$\n\nThe conversion factor $931.494$ MeV/u comes from Einstein's $E = mc^2$ applied to atomic mass units.\n\n### U-235 Fission Example\n\nA typical reaction:\n\n$$^{235}\\text{U} + n \\rightarrow ^{92}\\text{Kr} + ^{141}\\text{Ba} + 3n$$\n\n| Particle | Mass (u) |\n|----------|----------|\n| $^{235}$U | 235.043930 |\n| $n$ | 1.008665 |\n| $^{92}$Kr | 91.926156 |\n| $^{141}$Ba | 140.914411 |\n\nMass of reactants: $235.043930 + 1.008665 = 236.052595$ u  \nMass of products: $91.926156 + 140.914411 + 3 \\times 1.008665 = 235.857897$ u  \n$Q \\approx 173.3$ MeV per fission event.\n\n### Energy Density\n\nOne kilogram of U-235 contains $N = N_A / M$ atoms (where $M = 235 \\times 10^{-3}$ kg/mol). Multiplying by $Q$ (converted to joules via $1 \\text{ MeV} = 1.602 \\times 10^{-13}$ J) gives the total energy per kilogram — roughly $10^{13}$ J/kg, millions of times more than chemical explosives (~$4.6 \\times 10^{6}$ J/kg for TNT).\n\n### Your Task\n\nImplement the three functions below. All constants must be defined **inside** each function.\n\n- `fission_q_value(m_fuel_u, m_products_total_u)` — Q-value in MeV\n- `fission_energy_per_kg(Q_MeV, molar_mass_kg_per_mol)` — energy released per kg of fuel in J/kg ($N_A = 6.022 \\times 10^{23}$, $1$ MeV $= 1.602 \\times 10^{-13}$ J)\n- `fission_vs_chemical(Q_MeV, molar_mass_kg_per_mol)` — ratio of fission energy to TNT ($4.6 \\times 10^6$ J/kg)",
+   "starterCode": "import math\n\ndef fission_q_value(m_fuel_u, m_products_total_u):\n    # Q = mass_defect * 931.494 MeV\n    pass\n\ndef fission_energy_per_kg(Q_MeV, molar_mass_kg_per_mol):\n    # NA = 6.022e23, 1 MeV = 1.602e-13 J\n    pass\n\ndef fission_vs_chemical(Q_MeV, molar_mass_kg_per_mol):\n    # TNT energy density = 4.6e6 J/kg\n    pass\n",
+   "solution": "import math\n\ndef fission_q_value(m_fuel_u, m_products_total_u):\n    return (m_fuel_u - m_products_total_u) * 931.494\n\ndef fission_energy_per_kg(Q_MeV, molar_mass_kg_per_mol):\n    NA = 6.022e23\n    MeV_to_J = 1.602e-13\n    return Q_MeV * MeV_to_J * NA / molar_mass_kg_per_mol\n\ndef fission_vs_chemical(Q_MeV, molar_mass_kg_per_mol):\n    NA = 6.022e23\n    MeV_to_J = 1.602e-13\n    TNT_J_per_kg = 4.6e6\n    energy = Q_MeV * MeV_to_J * NA / molar_mass_kg_per_mol\n    return energy / TNT_J_per_kg\n",
+   "tests": [
+    {
+     "name": "U-235 fission Q-value ≈ 173.2886 MeV",
+     "code": "{{FUNC}}\nm_fuel = 235.043930 + 1.008665\nm_products = 91.926156 + 140.914411 + 3 * 1.008665\nprint(round(fission_q_value(m_fuel, m_products), 4))",
+     "expected": "173.2886\n"
+    },
+    {
+     "name": "U-235 fission energy per kg ≈ 7.1139e+13 J/kg",
+     "code": "{{FUNC}}\nm_fuel = 235.043930 + 1.008665\nm_products = 91.926156 + 140.914411 + 3 * 1.008665\nQ = fission_q_value(m_fuel, m_products)\nprint('%.4e' % fission_energy_per_kg(Q, 235e-3))",
+     "expected": "7.1139e+13\n"
+    },
+    {
+     "name": "U-235 fission is ~15 million times more energetic than TNT",
+     "code": "{{FUNC}}\nm_fuel = 235.043930 + 1.008665\nm_products = 91.926156 + 140.914411 + 3 * 1.008665\nQ = fission_q_value(m_fuel, m_products)\nprint(round(fission_vs_chemical(Q, 235e-3), 0))",
+     "expected": "15464918.0\n"
+    },
+    {
+     "name": "Pu-239 approximate fission Q-value ≈ 186.2988 MeV",
+     "code": "{{FUNC}}\nprint(round(fission_q_value(240.054, 239.854), 4))",
+     "expected": "186.2988\n"
+    }
+   ]
+  },
+  {
+   "id": "fusion-energy",
+   "title": "Nuclear Fusion Energy",
+   "chapterId": "nuclear-energy",
+   "content": "## Nuclear Fusion Energy\n\n**Fusion** combines light nuclei to form a heavier nucleus, releasing far more energy per unit mass than fission. It powers the Sun and is the goal of tokamak research reactors.\n\n### Deuterium–Tritium (D-T) Fusion\n\nThe most promising reaction for terrestrial reactors:\n\n$$^2\\text{H} + ^3\\text{H} \\rightarrow ^4\\text{He} + n$$\n\n| Particle | Mass (u) |\n|----------|----------|\n| $^2$H (deuterium) | 2.014102 |\n| $^3$H (tritium) | 3.016049 |\n| $^4$He (alpha) | 4.002602 |\n| $n$ (neutron) | 1.008665 |\n\n$$Q = (2.014102 + 3.016049 - 4.002602 - 1.008665) \\times 931.494 \\approx 17.59 \\text{ MeV}$$\n\n### Energy per Kilogram\n\nThe energy per kg of D-T reactant mixture is:\n\n$$E/\\text{kg} = \\frac{Q_{\\text{J}}}{m_{\\text{pair}}} = \\frac{Q \\times 1.602 \\times 10^{-13}}{(m_D + m_T) \\times 1.66054 \\times 10^{-27}}$$\n\nThis gives roughly $3.4 \\times 10^{14}$ J/kg — about 7 million times more than gasoline ($4.6 \\times 10^7$ J/kg).\n\n### Lawson Criterion\n\nFor a D-T plasma to sustain fusion, the product of ion density $n$ and energy confinement time $\\tau_E$ must exceed:\n\n$$n \\tau_E > \\frac{10^{20}}{T_{\\text{keV}}} \\quad [\\text{m}^{-3}\\text{s}]$$\n\nAt $T = 10$ keV, the threshold is $n\\tau_E > 10^{19}$ m$^{-3}$s.\n\n### Your Task\n\nAll constants must be defined **inside** each function.\n\n- `dt_fusion_q()` — D-T Q-value in MeV (no parameters)\n- `fusion_energy_per_kg(Q_MeV, m_reactants_u_per_reaction)` — energy in J/kg ($1$ u $= 1.66054 \\times 10^{-27}$ kg)\n- `lawson_criterion_DT(T_keV)` — minimum $n\\tau_E$ threshold in m$^{-3}$s",
+   "starterCode": "import math\n\ndef dt_fusion_q():\n    # mD=2.014102, mT=3.016049, mHe4=4.002602, mn=1.008665\n    # Q = mass_defect * 931.494\n    pass\n\ndef fusion_energy_per_kg(Q_MeV, m_reactants_u_per_reaction):\n    # 1 MeV = 1.602e-13 J, 1 u = 1.66054e-27 kg\n    pass\n\ndef lawson_criterion_DT(T_keV):\n    # threshold: 1e20 / T_keV\n    pass\n",
+   "solution": "import math\n\ndef dt_fusion_q():\n    mD = 2.014102\n    mT = 3.016049\n    mHe4 = 4.002602\n    mn = 1.008665\n    return (mD + mT - mHe4 - mn) * 931.494\n\ndef fusion_energy_per_kg(Q_MeV, m_reactants_u_per_reaction):\n    MeV_to_J = 1.602e-13\n    u_to_kg = 1.66054e-27\n    return Q_MeV * MeV_to_J / (m_reactants_u_per_reaction * u_to_kg)\n\ndef lawson_criterion_DT(T_keV):\n    return 1e20 / T_keV\n",
+   "tests": [
+    {
+     "name": "D-T fusion Q-value ≈ 17.5903 MeV",
+     "code": "{{FUNC}}\nprint(round(dt_fusion_q(), 4))",
+     "expected": "17.5903\n"
+    },
+    {
+     "name": "D-T fusion energy per kg ≈ 3.3737e+14 J/kg",
+     "code": "{{FUNC}}\nQ = dt_fusion_q()\nprint('%.4e' % fusion_energy_per_kg(Q, 2.014102 + 3.016049))",
+     "expected": "3.3737e+14\n"
+    },
+    {
+     "name": "Lawson criterion at 10 keV = 1e19, at 100 keV = 1e18",
+     "code": "{{FUNC}}\nprint('%.2e' % lawson_criterion_DT(10))\nprint('%.2e' % lawson_criterion_DT(100))",
+     "expected": "1.00e+19\n1.00e+18\n"
+    },
+    {
+     "name": "D-T fusion is ~7 million times more energetic than gasoline",
+     "code": "{{FUNC}}\nQ = dt_fusion_q()\ne_dt = fusion_energy_per_kg(Q, 2.014102 + 3.016049)\nprint(round(e_dt / 4.6e7, 0))",
+     "expected": "7334126.0\n"
+    }
+   ]
+  },
+  {
+   "id": "radioactive-chains",
+   "title": "Radioactive Decay Chains",
+   "chapterId": "nuclear-energy",
+   "content": "## Radioactive Decay Chains\n\nMany radioactive nuclei do not decay directly to a stable state — they form a **decay chain** where each daughter nucleus is itself radioactive. Understanding the time evolution of each species requires the **Bateman equations**.\n\n### Two-Member Chain\n\nLet $N_P$ be the number of parent nuclei and $N_D$ the number of daughter nuclei:\n\n$$\\frac{dN_P}{dt} = -\\lambda_P N_P$$\n\n$$\\frac{dN_D}{dt} = \\lambda_P N_P - \\lambda_D N_D$$\n\nThe parent decays exponentially:\n\n$$N_P(t) = N_{P,0}\\, e^{-\\lambda_P t}$$\n\nThe daughter population (Bateman solution, for $\\lambda_D \\neq \\lambda_P$):\n\n$$N_D(t) = N_{P,0}\\, \\frac{\\lambda_P}{\\lambda_D - \\lambda_P} \\left(e^{-\\lambda_P t} - e^{-\\lambda_D t}\\right)$$\n\n### Secular Equilibrium\n\nWhen the parent half-life is much longer than the daughter half-life ($t_{1/2,P} \\gg t_{1/2,D}$), after sufficient time the activities become equal — **secular equilibrium**:\n\n$$\\frac{N_D}{N_P} = \\frac{\\lambda_P}{\\lambda_D} = \\frac{t_{1/2,D}}{t_{1/2,P}}$$\n\nThis ratio is always less than 1 (daughters are far less abundant than parents in secular equilibrium).\n\n### Your Task\n\nAll constants must be defined **inside** each function. Use `import math` for `math.exp`.\n\n- `parent_nuclei(N_P0, lambda_P, t)` — parent population at time $t$\n- `daughter_nuclei(N_P0, lambda_P, lambda_D, t)` — daughter population via Bateman solution\n- `secular_equilibrium_ratio(lambda_P, lambda_D)` — equilibrium ratio $\\lambda_P / \\lambda_D$",
+   "starterCode": "import math\n\ndef parent_nuclei(N_P0, lambda_P, t):\n    # N_P0 * exp(-lambda_P * t)\n    pass\n\ndef daughter_nuclei(N_P0, lambda_P, lambda_D, t):\n    # Bateman equation solution\n    pass\n\ndef secular_equilibrium_ratio(lambda_P, lambda_D):\n    # ratio lambda_P / lambda_D\n    pass\n",
+   "solution": "import math\n\ndef parent_nuclei(N_P0, lambda_P, t):\n    return N_P0 * math.exp(-lambda_P * t)\n\ndef daughter_nuclei(N_P0, lambda_P, lambda_D, t):\n    return N_P0 * lambda_P / (lambda_D - lambda_P) * (math.exp(-lambda_P * t) - math.exp(-lambda_D * t))\n\ndef secular_equilibrium_ratio(lambda_P, lambda_D):\n    return lambda_P / lambda_D\n",
+   "tests": [
+    {
+     "name": "daughter_nuclei(1000, 0.1, 1.0, 5.0) ≈ 66.643635",
+     "code": "{{FUNC}}\nprint(round(daughter_nuclei(1000, 0.1, 1.0, 5.0), 6))",
+     "expected": "66.643635\n"
+    },
+    {
+     "name": "parent_nuclei(1000, 0.1, 5.0) ≈ 606.53066",
+     "code": "{{FUNC}}\nprint(round(parent_nuclei(1000, 0.1, 5.0), 6))",
+     "expected": "606.53066\n"
+    },
+    {
+     "name": "secular_equilibrium_ratio(0.001, 1.0) = 0.001",
+     "code": "{{FUNC}}\nprint(secular_equilibrium_ratio(0.001, 1.0))",
+     "expected": "0.001\n"
+    },
+    {
+     "name": "daughter_nuclei at t=0 is always 0",
+     "code": "{{FUNC}}\nprint(daughter_nuclei(1000, 0.1, 1.0, 0))",
+     "expected": "0.0\n"
+    }
+   ]
+  },
+  {
+   "id": "radiation-dose",
+   "title": "Radiation Dose",
+   "chapterId": "nuclear-energy",
+   "content": "## Radiation Dose\n\nWhen radiation passes through tissue, it deposits energy. Quantifying this energy deposition is essential for radiation protection, medical imaging, and reactor safety.\n\n### Absorbed Dose\n\nThe **absorbed dose** $D$ is the energy deposited per unit mass:\n\n$$D = \\frac{E}{m} \\quad [\\text{Gray, Gy} = \\text{J/kg}]$$\n\n### Equivalent Dose\n\nNot all radiation types cause equal biological damage for the same absorbed dose. The **equivalent dose** $H$ accounts for this via the **radiation weighting factor** $w_R$:\n\n$$H = D \\times w_R \\quad [\\text{Sievert, Sv}]$$\n\n| Radiation type | $w_R$ |\n|----------------|-------|\n| Photons / electrons | 1 |\n| Protons | 2 |\n| Neutrons | ~10 |\n| Alpha particles | 20 |\n\n### Annual Dose Rate\n\nFor a radioactive source with activity $A$ (Bq = decays per second), depositing energy $E_d$ per decay into a mass $m$:\n\n$$\\dot{H} = \\frac{A \\cdot E_d}{m} \\times 3.156 \\times 10^7 \\text{ s/year} \\times 10^3 \\text{ mSv/Sv}$$\n\n### Exposure Limits\n\n- General public: **1 mSv/year**\n- Radiation workers: **20 mSv/year**\n- Single diagnostic CT scan: ~2–10 mSv\n\n### Your Task\n\nAll constants must be defined **inside** each function.\n\n- `absorbed_dose_Gy(energy_J, mass_kg)` — absorbed dose in Gray\n- `equivalent_dose_Sv(absorbed_Gy, weighting_factor)` — equivalent dose in Sievert\n- `annual_dose_rate_mSv(activity_Bq, dose_per_decay_J, mass_kg)` — annual dose rate in mSv/year ($3.156 \\times 10^7$ s/year)",
+   "starterCode": "import math\n\ndef absorbed_dose_Gy(energy_J, mass_kg):\n    # D = energy / mass [Gy = J/kg]\n    pass\n\ndef equivalent_dose_Sv(absorbed_Gy, weighting_factor):\n    # H = D * w_R [Sv]\n    pass\n\ndef annual_dose_rate_mSv(activity_Bq, dose_per_decay_J, mass_kg):\n    # seconds_per_year = 3.156e7\n    # result in mSv/year\n    pass\n",
+   "solution": "import math\n\ndef absorbed_dose_Gy(energy_J, mass_kg):\n    return energy_J / mass_kg\n\ndef equivalent_dose_Sv(absorbed_Gy, weighting_factor):\n    return absorbed_Gy * weighting_factor\n\ndef annual_dose_rate_mSv(activity_Bq, dose_per_decay_J, mass_kg):\n    seconds_per_year = 3.156e7\n    mSv_per_Sv = 1e3\n    return activity_Bq * dose_per_decay_J / mass_kg * seconds_per_year * mSv_per_Sv\n",
+   "tests": [
+    {
+     "name": "absorbed_dose_Gy(1e-3, 1.0) = 0.001 Gy",
+     "code": "{{FUNC}}\nprint(absorbed_dose_Gy(1e-3, 1.0))",
+     "expected": "0.001\n"
+    },
+    {
+     "name": "equivalent_dose_Sv(0.001, 20) = 0.02 Sv (alpha particle)",
+     "code": "{{FUNC}}\nprint(equivalent_dose_Sv(0.001, 20))",
+     "expected": "0.02\n"
+    },
+    {
+     "name": "equivalent_dose_Sv(0.05, 1) = 0.05 Sv (photon)",
+     "code": "{{FUNC}}\nprint(equivalent_dose_Sv(0.05, 1))",
+     "expected": "0.05\n"
+    },
+    {
+     "name": "annual_dose_rate_mSv(1000, 1e-13, 70) ≈ 0.045086 mSv/year",
+     "code": "{{FUNC}}\nprint(round(annual_dose_rate_mSv(1000, 1e-13, 70), 6))",
+     "expected": "0.045086\n"
+    }
+   ]
+  },
+  {
+   "id": "neutron-moderation",
+   "title": "Neutron Moderation",
+   "chapterId": "nuclear-energy",
+   "content": "## Neutron Moderation\n\nFission of U-235 releases **fast neutrons** with energies around 2 MeV. However, U-235 fissions most efficiently with **thermal neutrons** at around 0.025 eV (room temperature). A **moderator** slows neutrons down through elastic collisions.\n\n### Average Logarithmic Energy Decrement\n\nEach collision reduces a neutron's energy. The average logarithmic energy loss per collision is:\n\n$$\\xi = 1 + \\frac{(A-1)^2}{2A} \\ln\\!\\left(\\frac{A-1}{A+1}\\right)$$\n\nFor hydrogen ($A = 1$): $\\xi = 1$ (special case, largest possible energy loss per collision).\n\n| Moderator | $A$ | $\\xi$ |\n|-----------|-----|-------|\n| Hydrogen ($^1$H) | 1 | 1.000 |\n| Deuterium ($^2$H) | 2 | 0.725 |\n| Carbon (graphite) | 12 | 0.158 |\n\n### Number of Collisions to Thermalise\n\nStarting from $E_0 = 2 \\times 10^6$ eV (fast neutron), reaching $E_f = 0.025$ eV (thermal):\n\n$$n = \\frac{\\ln(E_0/E_f)}{\\xi}$$\n\nHydrogen requires only ~18 collisions; graphite requires ~115.\n\n### Average Energy After One Collision\n\nFor a neutron of energy $E$ colliding with a nucleus of mass $A$ (in neutron mass units):\n\n$$E_{\\text{avg}} = E \\cdot \\frac{A^2 + 1}{(A + 1)^2}$$\n\n### Your Task\n\nAll constants must be defined **inside** each function. Use `import math` for `math.log`.\n\n- `log_energy_decrement(A)` — returns $\\xi$ for mass number $A$ (return `1.0` for $A = 1$)\n- `collisions_to_thermalize(A, E0_eV=2e6, Ef_eV=0.025)` — number of collisions needed\n- `energy_after_collision(E, A)` — average energy after one elastic collision",
+   "starterCode": "import math\n\ndef log_energy_decrement(A):\n    # Special case A=1: xi = 1.0\n    # General: 1 + (A-1)^2 / (2*A) * ln((A-1)/(A+1))\n    pass\n\ndef collisions_to_thermalize(A, E0_eV=2e6, Ef_eV=0.025):\n    # n = ln(E0/Ef) / xi\n    pass\n\ndef energy_after_collision(E, A):\n    # E_avg = E * (A^2 + 1) / (A + 1)^2\n    pass\n",
+   "solution": "import math\n\ndef log_energy_decrement(A):\n    if A == 1:\n        return 1.0\n    return 1 + (A - 1)**2 / (2 * A) * math.log((A - 1) / (A + 1))\n\ndef collisions_to_thermalize(A, E0_eV=2e6, Ef_eV=0.025):\n    if A == 1:\n        xi = 1.0\n    else:\n        xi = 1 + (A - 1)**2 / (2 * A) * math.log((A - 1) / (A + 1))\n    return math.log(E0_eV / Ef_eV) / xi\n\ndef energy_after_collision(E, A):\n    return E * (A**2 + 1) / (A + 1)**2\n",
+   "tests": [
+    {
+     "name": "log_energy_decrement(1) = 1.0 (hydrogen is the ideal moderator)",
+     "code": "{{FUNC}}\nprint(log_energy_decrement(1))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "log_energy_decrement(2) ≈ 0.725347 (deuterium)",
+     "code": "{{FUNC}}\nprint(round(log_energy_decrement(2), 6))",
+     "expected": "0.725347\n"
+    },
+    {
+     "name": "collisions_to_thermalize(1) ≈ 18 (hydrogen)",
+     "code": "{{FUNC}}\nprint(round(collisions_to_thermalize(1)))",
+     "expected": "18\n"
+    },
+    {
+     "name": "collisions_to_thermalize(12) ≈ 115 (carbon/graphite)",
+     "code": "{{FUNC}}\nprint(round(collisions_to_thermalize(12)))",
+     "expected": "115\n"
+    }
+   ]
+  }
+ ]
+}

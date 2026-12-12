@@ -1,0 +1,491 @@
+{
+ "id": "complex-systems",
+ "title": "Complex Systems in Python",
+ "description": "Learn complex systems science by implementing the core models of chaos, networks, statistical physics, and emergence in Python. Simulate logistic maps, Lorenz attractors, small-world networks, Ising models, cellular automata, random walks, fractals, percolation, self-organized criticality, bifurcations, and agent-based models from scratch.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-linecap=\"round\"><circle cx=\"16\" cy=\"16\" r=\"2\" fill=\"currentColor\" stroke=\"none\"></circle><circle cx=\"6\" cy=\"10\" r=\"2\" fill=\"currentColor\" stroke=\"none\"></circle><circle cx=\"26\" cy=\"8\" r=\"2\" fill=\"currentColor\" stroke=\"none\"></circle><circle cx=\"10\" cy=\"26\" r=\"2\" fill=\"currentColor\" stroke=\"none\"></circle><circle cx=\"26\" cy=\"24\" r=\"2\" fill=\"currentColor\" stroke=\"none\"></circle><circle cx=\"4\" cy=\"22\" r=\"2\" fill=\"currentColor\" stroke=\"none\"></circle><circle cx=\"22\" cy=\"4\" r=\"2\" fill=\"currentColor\" stroke=\"none\"></circle><line x1=\"16\" y1=\"16\" x2=\"6\" y2=\"10\"></line><line x1=\"16\" y1=\"16\" x2=\"26\" y2=\"8\"></line><line x1=\"16\" y1=\"16\" x2=\"10\" y2=\"26\"></line><line x1=\"16\" y1=\"16\" x2=\"26\" y2=\"24\"></line><line x1=\"16\" y1=\"16\" x2=\"4\" y2=\"22\"></line><line x1=\"16\" y1=\"16\" x2=\"22\" y2=\"4\"></line><line x1=\"6\" y1=\"10\" x2=\"22\" y2=\"4\"></line><line x1=\"4\" y1=\"22\" x2=\"10\" y2=\"26\"></line><line x1=\"26\" y1=\"24\" x2=\"10\" y2=\"26\"></line></svg>",
+ "language": "python",
+ "runtimeLabel": "Python runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "dynamical-systems",
+   "title": "Dynamical Systems"
+  },
+  {
+   "id": "networks",
+   "title": "Network Science"
+  },
+  {
+   "id": "statistical-physics",
+   "title": "Statistical Physics"
+  },
+  {
+   "id": "emergence",
+   "title": "Emergence & Self-Organization"
+  },
+  {
+   "id": "information",
+   "title": "Information Theory"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why Complex Systems?\n\nComplex systems science studies how simple rules give rise to rich, emergent behavior — how a handful of interacting agents produce patterns that no single agent intended. It is the science of chaos, networks, self-organization, and emergence.\n\nThis course implements the canonical models of complex systems in pure Python. No scipy, no numpy, no networkx — just the mathematics expressed as functions. Each lesson introduces one model, explains the underlying science, and asks you to write the simulation as code.\n\nYou will implement:\n\n- **Logistic map** — The canonical chaotic system; period-doubling and the Lyapunov exponent\n- **Lorenz attractor** — The butterfly effect; RK4 integration of a three-dimensional chaotic flow\n- **Fixed points** — Stability analysis via the Jacobian; stable, unstable, and saddle points\n- **Network degree** — Degree distributions, clustering coefficients, and average path length\n- **Small-world networks** — Watts-Strogatz ring lattice rewiring and BFS path length\n- **Scale-free networks** — Power-law degree distributions and MLE exponent fitting\n- **Ising model** — 1D Metropolis Monte Carlo; spontaneous magnetization and phase transitions\n- **Cellular automata** — Wolfram elementary rules; Rule 110 and computational universality\n- **Random walk** — Mean displacement, variance, and the diffusion limit\n- **Shannon entropy** — Information content, KL divergence, and mutual information\n- **Fractals** — Hausdorff dimension via box-counting; Cantor, Koch, and Sierpinski constructions\n- **Percolation** — 1D site percolation; cluster statistics and the critical threshold\n- **Self-organized criticality** — 1D BTW sandpile; avalanche size distributions and power laws\n- **Bifurcation theory** — Saddle-node, pitchfork, and transcritical bifurcations\n- **Agent-based models** — Schelling segregation; local rules and global segregation patterns"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## What's Next\n\nYou have implemented the foundational models of complex systems science. Here are natural next steps:\n\n- **Nonlinear Dynamics** — The logistic map and Lorenz attractor are entry points to a vast field. Explore the full bifurcation diagram, the Mandelbrot set, and strange attractors in higher dimensions.\n- **Network Science** — The degree and small-world lessons are the foundation. Extend to directed networks, weighted edges, community detection, and epidemic spreading on networks.\n- **Statistical Physics** — The Ising model generalizes to 2D (where it has an exact analytic solution), to the Potts model, and to spin glasses. Finite-size scaling reveals universal critical exponents.\n- **Information Theory** — Shannon entropy is the foundation of data compression, channel coding, and machine learning. Study the channel capacity theorem and its applications.\n\n## Resources\n\n- **Nonlinear Dynamics and Chaos** by Strogatz — The best introduction to dynamical systems and chaos. Clear, physical, and beautifully written.\n- **Sync** by Strogatz — A popular account of synchronization and emergence in complex systems.\n- **Networks: An Introduction** by Newman — The comprehensive reference for network science.\n- **Introduction to the Theory of Complex Systems** by Thurner, Hanel & Klimek — A rigorous modern treatment.\n- **The Santa Fe Institute** (santafe.edu) — The leading research center for complex systems; lectures and courses freely available online."
+ },
+ "lessons": [
+  {
+   "id": "logistic-map",
+   "title": "Logistic Map",
+   "chapterId": "dynamical-systems",
+   "content": "# Logistic Map\n\nThe **logistic map** is one of the simplest yet most fascinating examples of how complex, chaotic behaviour can emerge from a simple nonlinear equation:\n\n$$x_{n+1} = r \\cdot x_n \\cdot (1 - x_n)$$\n\nHere $x_n \\in [0,1]$ represents a normalised population at generation $n$, and $r$ is the growth rate parameter.\n\n## Behaviour by Region\n\n| Range of $r$ | Behaviour |\n|---|---|\n| $r < 1$ | Population dies out → $x^* = 0$ |\n| $1 < r < 3$ | Converges to stable fixed point $x^* = 1 - 1/r$ |\n| $3 < r < 3.57$ | Period-doubling bifurcations (2, 4, 8, …) |\n| $r > 3.57$ | Chaos (mostly) |\n\n## Fixed Point\n\nFor $r > 1$, the non-trivial fixed point satisfies $x^* = r x^* (1 - x^*)$, giving:\n\n$$x^* = 1 - \\frac{1}{r}$$\n\n## Lyapunov Exponent\n\nThe **Lyapunov exponent** $\\lambda$ measures the average rate of divergence of nearby trajectories:\n\n$$\\lambda = \\frac{1}{N} \\sum_{n=0}^{N-1} \\ln \\left| r(1 - 2x_n) \\right|$$\n\n- $\\lambda < 0$: stable (convergent) dynamics\n- $\\lambda > 0$: chaos (exponential divergence)\n\nFor the fully chaotic case $r = 4$, the Lyapunov exponent equals $\\ln 2 \\approx 0.693$.\n\n## Your Task\n\nImplement three functions:\n- `logistic_iterate(r, x0, n)` — iterate the map $n$ times from $x_0$, returning a list of $n$ values\n- `logistic_fixed_point(r)` — return $x^* = 1 - 1/r$ for $r > 1$, else $0$\n- `lyapunov_exponent(r, x0=0.5, n=1000)` — compute $\\lambda$, skipping the first 100 transient steps\n",
+   "starterCode": "import math\n\ndef logistic_iterate(r, x0, n):\n    pass\n\ndef logistic_fixed_point(r):\n    pass\n\ndef lyapunov_exponent(r, x0=0.5, n=1000):\n    pass\n",
+   "solution": "import math\n\ndef logistic_iterate(r, x0, n):\n    vals = []\n    x = x0\n    for _ in range(n):\n        x = r * x * (1 - x)\n        vals.append(x)\n    return vals\n\ndef logistic_fixed_point(r):\n    if r <= 1:\n        return 0.0\n    return 1.0 - 1.0 / r\n\ndef lyapunov_exponent(r, x0=0.5, n=1000):\n    x = x0\n    for _ in range(100):\n        x = r * x * (1 - x)\n    total = 0.0\n    for _ in range(n - 100):\n        total += math.log(abs(r * (1 - 2 * x)))\n        x = r * x * (1 - x)\n    return total / (n - 100)\n",
+   "tests": [
+    {
+     "name": "logistic_fixed_point(2.5) returns 0.6",
+     "expected": "0.6000\n",
+     "code": "{{FUNC}}\nprint(f\"{logistic_fixed_point(2.5):.4f}\")"
+    },
+    {
+     "name": "logistic_iterate(2.5, 0.5, 1000) converges to fixed point",
+     "expected": "0.6000\n",
+     "code": "{{FUNC}}\nprint(f\"{logistic_iterate(2.5, 0.5, 1000)[-1]:.4f}\")"
+    },
+    {
+     "name": "lyapunov_exponent(2.5) is negative (stable)",
+     "expected": "-0.6931\n",
+     "code": "{{FUNC}}\nprint(f\"{lyapunov_exponent(2.5):.4f}\")"
+    },
+    {
+     "name": "lyapunov_exponent(4.0) is positive (chaotic)",
+     "expected": "1.3863\n",
+     "code": "{{FUNC}}\nprint(f\"{lyapunov_exponent(4.0):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "lorenz-attractor",
+   "title": "Lorenz Attractor",
+   "chapterId": "dynamical-systems",
+   "content": "# Lorenz Attractor\n\nIn 1963, Edward Lorenz discovered that a simplified model of atmospheric convection produces strikingly complex, non-repeating trajectories — the first famous example of a **strange attractor**.\n\n## The Lorenz System\n\n$$\\frac{dx}{dt} = \\sigma(y - x)$$\n$$\\frac{dy}{dt} = x(\\rho - z) - y$$\n$$\\frac{dz}{dt} = xy - \\beta z$$\n\n**Classic parameters:** $\\sigma = 10$, $\\rho = 28$, $\\beta = 8/3$\n\nThe state vector $(x, y, z)$ evolves continuously. With these parameters the system is chaotic, with a Lyapunov exponent of approximately $0.9$.\n\n## Numerical Integration: RK4\n\nWe integrate using the **fourth-order Runge-Kutta** (RK4) method with time step $dt = 0.01$:\n\n$$k_1 = f(s) \\quad k_2 = f\\!\\left(s + \\tfrac{dt}{2}k_1\\right) \\quad k_3 = f\\!\\left(s + \\tfrac{dt}{2}k_2\\right) \\quad k_4 = f(s + dt\\,k_3)$$\n\n$$s_{n+1} = s_n + \\frac{dt}{6}(k_1 + 2k_2 + 2k_3 + k_4)$$\n\n## Key Properties\n\n- **Sensitivity to initial conditions:** two trajectories starting $10^{-10}$ apart diverge exponentially.\n- **Strange attractor:** trajectories are bounded but never repeat — they lie on a fractal set with dimension $\\approx 2.06$.\n- **Butterfly shape:** the attractor has two lobes around the two unstable fixed points at $(\\pm\\sqrt{\\beta(\\rho-1)}, \\pm\\sqrt{\\beta(\\rho-1)}, \\rho-1)$.\n\n## Your Task\n\nImplement:\n- `lorenz_deriv(state, sigma=10, rho=28, beta=8/3)` — returns $(dx, dy, dz)$ as a tuple\n- `lorenz_rk4_step(state, sigma=10, rho=28, beta=8/3, dt=0.01)` — one RK4 step, returns new $(x, y, z)$\n- `lorenz_trajectory(x0, y0, z0, n_steps=1000, dt=0.01)` — returns list of $(x,y,z)$ tuples (including initial state)\n",
+   "starterCode": "def lorenz_deriv(state, sigma=10, rho=28, beta=None):\n    if beta is None:\n        beta = 8.0 / 3.0\n    pass\n\ndef lorenz_rk4_step(state, sigma=10, rho=28, beta=None, dt=0.01):\n    if beta is None:\n        beta = 8.0 / 3.0\n    pass\n\ndef lorenz_trajectory(x0, y0, z0, n_steps=1000, dt=0.01):\n    pass\n",
+   "solution": "def lorenz_deriv(state, sigma=10, rho=28, beta=None):\n    if beta is None:\n        beta = 8.0 / 3.0\n    x, y, z = state\n    dx = sigma * (y - x)\n    dy = x * (rho - z) - y\n    dz = x * y - beta * z\n    return (dx, dy, dz)\n\ndef lorenz_rk4_step(state, sigma=10, rho=28, beta=None, dt=0.01):\n    if beta is None:\n        beta = 8.0 / 3.0\n    x, y, z = state\n    k1 = lorenz_deriv(state, sigma, rho, beta)\n    k2 = lorenz_deriv((x + 0.5*dt*k1[0], y + 0.5*dt*k1[1], z + 0.5*dt*k1[2]), sigma, rho, beta)\n    k3 = lorenz_deriv((x + 0.5*dt*k2[0], y + 0.5*dt*k2[1], z + 0.5*dt*k2[2]), sigma, rho, beta)\n    k4 = lorenz_deriv((x + dt*k3[0], y + dt*k3[1], z + dt*k3[2]), sigma, rho, beta)\n    nx = x + dt / 6 * (k1[0] + 2*k2[0] + 2*k3[0] + k4[0])\n    ny = y + dt / 6 * (k1[1] + 2*k2[1] + 2*k3[1] + k4[1])\n    nz = z + dt / 6 * (k1[2] + 2*k2[2] + 2*k3[2] + k4[2])\n    return (nx, ny, nz)\n\ndef lorenz_trajectory(x0, y0, z0, n_steps=1000, dt=0.01):\n    state = (x0, y0, z0)\n    traj = [state]\n    for _ in range(n_steps):\n        state = lorenz_rk4_step(state, dt=dt)\n        traj.append(state)\n    return traj\n",
+   "tests": [
+    {
+     "name": "lorenz_deriv((1,1,1))[0] == 0 (no x-drive when x==y)",
+     "expected": "0.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{lorenz_deriv((1,1,1))[0]:.4f}\")"
+    },
+    {
+     "name": "lorenz_deriv((0,1,0))[0] == 10 (full sigma drive)",
+     "expected": "10.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{lorenz_deriv((0,1,0))[0]:.4f}\")"
+    },
+    {
+     "name": "lorenz_rk4_step((1,1,1))[0] after one step",
+     "expected": "1.0126\n",
+     "code": "{{FUNC}}\nprint(f\"{lorenz_rk4_step((1,1,1))[0]:.4f}\")"
+    },
+    {
+     "name": "lorenz_trajectory(0,1,0,100)[-1][2] z-component after 100 steps",
+     "expected": "28.3378\n",
+     "code": "{{FUNC}}\nprint(f\"{lorenz_trajectory(0,1,0,100)[-1][2]:.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "fixed-points",
+   "title": "Fixed Points and Stability",
+   "chapterId": "dynamical-systems",
+   "content": "# Fixed Points and Stability\n\nA **fixed point** (or equilibrium) of a dynamical system is a state that does not change over time. Understanding their stability tells us whether the system returns to equilibrium after a small perturbation.\n\n## 1D Systems\n\nFor $\\dot{x} = f(x)$, a fixed point $x^*$ satisfies $f(x^*) = 0$.\n\n**Stability criterion:**\n- $f'(x^*) < 0$ → **stable** (perturbations decay)\n- $f'(x^*) > 0$ → **unstable** (perturbations grow)\n\nWe estimate the derivative numerically using the central difference:\n\n$$f'(x) \\approx \\frac{f(x+h) - f(x-h)}{2h}$$\n\n## 2D Systems\n\nFor $\\dot{x} = f(x, y)$ and $\\dot{y} = g(x, y)$, stability is determined by the **Jacobian matrix** at the fixed point:\n\n$$J = \\begin{pmatrix} \\partial f/\\partial x & \\partial f/\\partial y \\\\ \\partial g/\\partial x & \\partial g/\\partial y \\end{pmatrix}$$\n\nThe eigenvalues of $J$ determine the behaviour. From the **characteristic polynomial** $\\lambda^2 - \\tau\\lambda + \\Delta = 0$ (where $\\tau = J_{11}+J_{22}$ is the trace and $\\Delta = J_{11}J_{22} - J_{12}J_{21}$ is the determinant):\n\n$$\\lambda_{1,2} = \\frac{\\tau \\pm \\sqrt{\\tau^2 - 4\\Delta}}{2}$$\n\n| Condition | Classification |\n|---|---|\n| $\\Delta < 0$ | **Saddle point** (always unstable) |\n| $\\tau < 0,\\ \\Delta > 0,\\ \\tau^2 > 4\\Delta$ | **Stable node** |\n| $\\tau < 0,\\ \\Delta > 0,\\ \\tau^2 < 4\\Delta$ | **Stable spiral** |\n| $\\tau > 0$ | **Unstable** |\n| $\\tau = 0,\\ \\Delta > 0$ | **Centre** (neutrally stable) |\n\n## Your Task\n\nImplement:\n- `numerical_derivative(f_func, x, h=1e-6)` — central difference approximation of $f'(x)$\n- `is_stable_1d(f_func, x_star)` — returns `True` if the fixed point is stable\n- `jacobian_eigenvalues(J11, J12, J21, J22)` — returns `(lambda1, lambda2)` as real floats (the real parts, sorted descending); for complex eigenvalues return the real part $\\tau/2$\n",
+   "starterCode": "import math\n\ndef numerical_derivative(f_func, x, h=1e-6):\n    pass\n\ndef is_stable_1d(f_func, x_star):\n    pass\n\ndef jacobian_eigenvalues(J11, J12, J21, J22):\n    pass\n",
+   "solution": "import math\n\ndef numerical_derivative(f_func, x, h=1e-6):\n    return (f_func(x + h) - f_func(x - h)) / (2 * h)\n\ndef is_stable_1d(f_func, x_star):\n    return numerical_derivative(f_func, x_star) < 0\n\ndef jacobian_eigenvalues(J11, J12, J21, J22):\n    tau = J11 + J22\n    delta = J11 * J22 - J12 * J21\n    discriminant = tau**2 - 4 * delta\n    if discriminant >= 0:\n        l1 = (tau + math.sqrt(discriminant)) / 2\n        l2 = (tau - math.sqrt(discriminant)) / 2\n    else:\n        l1 = tau / 2\n        l2 = tau / 2\n    if l1 >= l2:\n        return (l1, l2)\n    else:\n        return (l2, l1)\n",
+   "tests": [
+    {
+     "name": "numerical_derivative of x^2-1 at x=1 is 2",
+     "expected": "2.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{numerical_derivative(lambda x: x**2 - 1, 1.0):.4f}\")"
+    },
+    {
+     "name": "is_stable_1d of x*(1-x) at x=1 is True",
+     "expected": "True\n",
+     "code": "{{FUNC}}\nprint(is_stable_1d(lambda x: x*(1-x), 1.0))"
+    },
+    {
+     "name": "jacobian_eigenvalues(-1,0,0,-2)[0] is -1 (diagonal, larger eigenvalue)",
+     "expected": "-1.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{jacobian_eigenvalues(-1, 0, 0, -2)[0]:.4f}\")"
+    },
+    {
+     "name": "jacobian_eigenvalues(0,-1,1,0)[0] real part is 0 (centre)",
+     "expected": "0.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{jacobian_eigenvalues(0, -1, 1, 0)[0]:.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "network-degree",
+   "title": "Network Degree Distribution",
+   "chapterId": "networks",
+   "content": "# Network Degree Distribution\n\nA **network** (or graph) consists of **nodes** (vertices) connected by **edges**. Networks appear everywhere in complex systems: social connections, neural circuits, power grids, the internet.\n\n## Representation\n\nWe represent networks as **adjacency lists** — a Python dict mapping each node to a set of its neighbours:\n\n```python\nadj = {\n    0: {1, 2, 3},\n    1: {0, 2},\n    2: {0, 1},\n    3: {0},\n}\n```\n\n## Degree\n\nThe **degree** $k_i$ of node $i$ is the number of its neighbours:\n\n$$k_i = |\\text{neighbours}(i)|$$\n\nThe **mean degree** of a network with $N$ nodes and $E$ edges is:\n\n$$\\langle k \\rangle = \\frac{2E}{N}$$\n\n(each edge contributes 2 to the total degree sum).\n\n## Degree Distribution\n\nThe **degree distribution** $P(k)$ gives the fraction of nodes with exactly $k$ neighbours. For:\n- **Random (Erdős–Rényi) graphs:** $P(k)$ is Poisson-distributed\n- **Scale-free (Barabási–Albert) graphs:** $P(k) \\propto k^{-\\gamma}$ (power law)\n\n## Clustering Coefficient\n\nThe **local clustering coefficient** $C_i$ measures how tightly connected node $i$'s neighbours are:\n\n$$C_i = \\frac{\\text{edges among neighbours of } i}{\\binom{k_i}{2}} = \\frac{\\text{edges among neighbours}}{k_i(k_i-1)/2}$$\n\n$C_i = 1$ means all neighbours are connected to each other; $C_i = 0$ means none are.\n\n## Your Task\n\nImplement:\n- `node_degree(adj, node)` — degree of a single node\n- `mean_degree(adj)` — average degree over all nodes\n- `degree_distribution(adj)` — dict `{k: fraction}` of nodes with that degree\n- `clustering_coefficient(adj, node)` — local clustering coefficient (return 0 if degree < 2)\n",
+   "starterCode": "def node_degree(adj, node):\n    pass\n\ndef mean_degree(adj):\n    pass\n\ndef degree_distribution(adj):\n    pass\n\ndef clustering_coefficient(adj, node):\n    pass\n",
+   "solution": "def node_degree(adj, node):\n    return len(adj[node])\n\ndef mean_degree(adj):\n    total = sum(len(neighbors) for neighbors in adj.values())\n    return total / len(adj)\n\ndef degree_distribution(adj):\n    degrees = [len(adj[n]) for n in adj]\n    counts = {}\n    for d in degrees:\n        counts[d] = counts.get(d, 0) + 1\n    n = len(adj)\n    return {k: v / n for k, v in counts.items()}\n\ndef clustering_coefficient(adj, node):\n    neighbors = adj[node]\n    k = len(neighbors)\n    if k < 2:\n        return 0.0\n    edges_among = 0\n    neighbor_list = list(neighbors)\n    for i in range(len(neighbor_list)):\n        for j in range(i + 1, len(neighbor_list)):\n            if neighbor_list[j] in adj[neighbor_list[i]]:\n                edges_among += 1\n    return edges_among / (k * (k - 1) / 2)\n",
+   "tests": [
+    {
+     "name": "node_degree of hub node is 3",
+     "expected": "3\n",
+     "code": "{{FUNC}}\nadj = {0:{1,2,3}, 1:{0,2}, 2:{0,1}, 3:{0}}\nprint(node_degree(adj, 0))"
+    },
+    {
+     "name": "mean_degree of the graph is 2.0",
+     "expected": "2.0000\n",
+     "code": "{{FUNC}}\nadj = {0:{1,2,3}, 1:{0,2}, 2:{0,1}, 3:{0}}\nprint(f\"{mean_degree(adj):.4f}\")"
+    },
+    {
+     "name": "degree_distribution: fraction of degree-1 nodes is 0.25",
+     "expected": "0.2500\n",
+     "code": "{{FUNC}}\nadj = {0:{1,2,3}, 1:{0,2}, 2:{0,1}, 3:{0}}\nprint(f\"{degree_distribution(adj)[1]:.4f}\")"
+    },
+    {
+     "name": "clustering_coefficient of hub node is 1/3",
+     "expected": "0.3333\n",
+     "code": "{{FUNC}}\nadj = {0:{1,2,3}, 1:{0,2}, 2:{0,1}, 3:{0}}\nprint(f\"{clustering_coefficient(adj, 0):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "small-world",
+   "title": "Small-World Networks",
+   "chapterId": "networks",
+   "content": "# Small-World Networks\n\nIn 1998, Watts and Strogatz proposed a network model that captures a striking property observed in real-world networks: **high clustering** combined with **short average path lengths** — the \"small-world\" phenomenon.\n\n## The Ring Lattice\n\nStart with a **ring lattice**: $N$ nodes arranged in a circle, each connected to its $K$ nearest neighbours on each side (total degree $2K$).\n\n```\nN=6, K=2: node 0 connects to {1, 2, 4, 5}\n```\n\nProperties of the regular ring lattice:\n- **High clustering:** nearby nodes share many common neighbours\n- **Long path lengths:** to get across the ring takes $O(N/K)$ steps\n\n## Average Path Length\n\nThe **average path length** $L$ is the mean shortest-path distance over all pairs of nodes:\n\n$$L = \\frac{1}{N(N-1)} \\sum_{i \\neq j} d(i, j)$$\n\nShortest paths are computed using **breadth-first search (BFS)**.\n\n## Global Clustering Coefficient\n\nThe **global clustering coefficient** $C$ is the mean local clustering coefficient across all nodes:\n\n$$C = \\frac{1}{N} \\sum_i C_i$$\n\n## Small-World Signature\n\nA network is \"small-world\" when, compared to a random graph with the same $N$ and $\\langle k \\rangle$:\n- $C \\gg C_{\\text{random}}$ (much higher clustering)\n- $L \\approx L_{\\text{random}}$ (similar short paths)\n\nReal examples: social networks (six degrees of separation), the brain's connectome, the power grid.\n\n## Your Task\n\nImplement:\n- `ring_lattice_adj(N, K)` — build the ring lattice adjacency dict; node $i$ connects to $(i \\pm 1) \\% N, (i \\pm 2) \\% N, \\ldots, (i \\pm K) \\% N$\n- `bfs_distances(adj, source)` — BFS from `source`, returns `{node: distance}` dict\n- `average_path_length(adj)` — mean shortest path over all ordered pairs\n- `global_clustering(adj)` — mean local clustering coefficient\n\nUse `from collections import deque` for BFS.\n",
+   "starterCode": "from collections import deque\n\ndef ring_lattice_adj(N, K):\n    pass\n\ndef bfs_distances(adj, source):\n    pass\n\ndef average_path_length(adj):\n    pass\n\ndef global_clustering(adj):\n    pass\n",
+   "solution": "from collections import deque\n\ndef ring_lattice_adj(N, K):\n    adj = {}\n    for i in range(N):\n        neighbors = set()\n        for k in range(1, K + 1):\n            neighbors.add((i + k) % N)\n            neighbors.add((i - k) % N)\n        adj[i] = neighbors\n    return adj\n\ndef bfs_distances(adj, source):\n    dist = {source: 0}\n    queue = deque([source])\n    while queue:\n        node = queue.popleft()\n        for neighbor in adj[node]:\n            if neighbor not in dist:\n                dist[neighbor] = dist[node] + 1\n                queue.append(neighbor)\n    return dist\n\ndef average_path_length(adj):\n    N = len(adj)\n    total = 0\n    for node in adj:\n        dists = bfs_distances(adj, node)\n        total += sum(dists.values())\n    return total / (N * (N - 1))\n\ndef global_clustering(adj):\n    coeffs = []\n    for node in adj:\n        neighbors = adj[node]\n        k = len(neighbors)\n        if k < 2:\n            coeffs.append(0.0)\n            continue\n        edges_among = 0\n        neighbor_list = list(neighbors)\n        for i in range(len(neighbor_list)):\n            for j in range(i + 1, len(neighbor_list)):\n                if neighbor_list[j] in adj[neighbor_list[i]]:\n                    edges_among += 1\n        coeffs.append(edges_among / (k * (k - 1) / 2))\n    return sum(coeffs) / len(coeffs)\n",
+   "tests": [
+    {
+     "name": "ring_lattice_adj(6,2): each node has degree 4",
+     "expected": "4\n",
+     "code": "{{FUNC}}\nprint(len(ring_lattice_adj(6, 2)[0]))"
+    },
+    {
+     "name": "average_path_length of ring lattice N=6 K=2",
+     "expected": "1.2000\n",
+     "code": "{{FUNC}}\nprint(f\"{average_path_length(ring_lattice_adj(6, 2)):.4f}\")"
+    },
+    {
+     "name": "global_clustering of ring lattice N=6 K=2",
+     "expected": "0.6667\n",
+     "code": "{{FUNC}}\nprint(f\"{global_clustering(ring_lattice_adj(6, 2)):.4f}\")"
+    },
+    {
+     "name": "bfs_distances from node 0 to node 3 in ring N=6 K=2",
+     "expected": "2\n",
+     "code": "{{FUNC}}\nprint(bfs_distances(ring_lattice_adj(6, 2), 0)[3])"
+    }
+   ]
+  },
+  {
+   "id": "scale-free",
+   "title": "Scale-Free Networks",
+   "chapterId": "networks",
+   "content": "# Scale-Free Networks\n\nMany real-world networks — the internet, social networks, citation graphs — share a striking property: a few nodes have enormous numbers of connections while most nodes have very few. This is the hallmark of a **scale-free network**.\n\n## Power Law Distributions\n\nIn a scale-free network, the probability that a node has degree $k$ follows a **power law**:\n\n$$P(k) \\sim k^{-\\gamma}$$\n\nwhere $\\gamma$ is the degree exponent (typically $2 < \\gamma < 3$). Unlike a Poisson distribution, a power law has no characteristic scale — hence \"scale-free.\"\n\n### PDF and CDF\n\nThe normalised power law PDF for $k \\geq k_{\\min}$ is:\n\n$$P(k) = \\frac{\\gamma - 1}{k_{\\min}} \\left(\\frac{k}{k_{\\min}}\\right)^{-\\gamma}$$\n\nThe complementary CDF (probability that degree exceeds $k$) is:\n\n$$P(K > k) = \\left(\\frac{k}{k_{\\min}}\\right)^{-(\\gamma-1)}$$\n\nSo the CDF is:\n\n$$P(K \\leq k) = 1 - \\left(\\frac{k}{k_{\\min}}\\right)^{-(\\gamma-1)}$$\n\n### Mean Degree\n\nFor $\\gamma > 2$, the mean degree is finite:\n\n$$\\langle k \\rangle = k_{\\min} \\cdot \\frac{\\gamma - 1}{\\gamma - 2}$$\n\nFor $\\gamma \\leq 2$, the mean diverges — an important result for network robustness.\n\n## The Barabási-Albert Model\n\nThe most famous mechanism generating scale-free networks is **preferential attachment**: when a new node joins, it connects to existing nodes with probability proportional to their current degree. Rich nodes get richer, producing a power law with $\\gamma = 3$.\n\n## Fitting the Exponent\n\nGiven a set of observed degrees $\\{k_i\\}$, the maximum likelihood estimate of $\\gamma$ is:\n\n$$\\hat{\\gamma} = 1 + N \\left[ \\sum_{i=1}^{N} \\ln\\frac{k_i}{k_{\\min}} \\right]^{-1}$$\n\nwhere $k_{\\min} = \\min(k_i)$ and $N$ is the number of observations.\n\n## Your Task\n\nImplement four functions:\n- `power_law_pdf(k, gamma, k_min=1)` — evaluate the power law PDF at degree $k$\n- `power_law_cdf(k, gamma, k_min=1)` — evaluate the CDF at degree $k$\n- `mean_degree_power_law(gamma, k_min=1)` — return the mean degree (for $\\gamma > 2$)\n- `fit_power_law_exponent(degrees)` — fit $\\gamma$ by maximum likelihood given a list of degrees\n",
+   "starterCode": "import math\n\ndef power_law_pdf(k, gamma, k_min=1):\n    pass\n\ndef power_law_cdf(k, gamma, k_min=1):\n    pass\n\ndef mean_degree_power_law(gamma, k_min=1):\n    pass\n\ndef fit_power_law_exponent(degrees):\n    pass\n",
+   "solution": "import math\n\ndef power_law_pdf(k, gamma, k_min=1):\n    return (gamma - 1) / k_min * (k / k_min) ** (-gamma)\n\ndef power_law_cdf(k, gamma, k_min=1):\n    return 1 - (k / k_min) ** (-(gamma - 1))\n\ndef mean_degree_power_law(gamma, k_min=1):\n    return k_min * (gamma - 1) / (gamma - 2)\n\ndef fit_power_law_exponent(degrees):\n    k_min = min(degrees)\n    N = len(degrees)\n    log_sum = sum(math.log(k / k_min) for k in degrees)\n    return 1 + N / log_sum\n",
+   "tests": [
+    {
+     "name": "power_law_pdf(1, 3.0, 1) equals 2.0",
+     "expected": "2.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{power_law_pdf(1, 3.0, 1):.4f}\")"
+    },
+    {
+     "name": "power_law_cdf(2, 3.0, 1) equals 0.75",
+     "expected": "0.7500\n",
+     "code": "{{FUNC}}\nprint(f\"{power_law_cdf(2, 3.0, 1):.4f}\")"
+    },
+    {
+     "name": "mean_degree_power_law(3.0, 1) equals 2.0",
+     "expected": "2.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{mean_degree_power_law(3.0, 1):.4f}\")"
+    },
+    {
+     "name": "fit_power_law_exponent fits gamma from sample degrees",
+     "expected": "2.2772\n",
+     "code": "{{FUNC}}\nprint(f\"{fit_power_law_exponent([1, 1, 2, 2, 3, 4, 5]):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "ising-model",
+   "title": "Ising Model",
+   "chapterId": "statistical-physics",
+   "content": "# Ising Model\n\nThe **Ising model** is the workhorse of statistical mechanics — a minimal model of ferromagnetism that reveals deep truths about phase transitions and collective behaviour.\n\n## Setup\n\nConsider a 1D chain of $N$ spins, each taking the value $s_i \\in \\{+1, -1\\}$ (spin-up or spin-down). Spins interact with their nearest neighbours, and the system uses **periodic boundary conditions** ($s_{N} \\equiv s_0$).\n\n## Energy\n\nThe Hamiltonian (total energy) is:\n\n$$E = -J \\sum_{i=0}^{N-1} s_i \\, s_{i+1}$$\n\n- $J > 0$: ferromagnetic (aligned spins are favoured, lowering energy)\n- $J < 0$: antiferromagnetic (anti-aligned spins are favoured)\n\n## Magnetisation\n\nThe **magnetisation per spin** measures the average alignment:\n\n$$M = \\frac{1}{N} \\sum_{i=0}^{N-1} s_i$$\n\n$M = +1$ is fully aligned up, $M = -1$ is fully aligned down, $M = 0$ is disordered.\n\n## Analytical Results (1D)\n\nIn one dimension, there is no phase transition at finite temperature. The analytical energy per spin is:\n\n$$\\langle e \\rangle = -J \\tanh\\!\\left(\\frac{J}{k_B T}\\right)$$\n\n(setting $k_B = 1$ for simplicity).\n\n## Metropolis Algorithm\n\nThe Metropolis Monte Carlo algorithm samples spin configurations at temperature $T$:\n\n1. Pick a random spin $s_i$\n2. Compute the energy change $\\Delta E$ if $s_i$ is flipped\n3. Accept the flip with probability $\\min(1,\\, e^{-\\Delta E / T})$\n\nThe **acceptance probability** as a standalone function is:\n\n$$A(\\Delta E, T) = \\begin{cases} 1 & \\text{if } \\Delta E \\leq 0 \\\\ e^{-\\Delta E / T} & \\text{if } \\Delta E > 0 \\end{cases}$$\n\n## Your Task\n\nImplement four functions:\n- `ising_energy(spins, J=1.0)` — compute total energy with periodic boundary conditions\n- `ising_magnetization(spins)` — compute magnetisation per spin\n- `ising_energy_analytical(T_K, J=1.0)` — return analytical energy per spin ($k_B = 1$)\n- `metropolis_acceptance(delta_E, T_K)` — return the Metropolis acceptance probability\n",
+   "starterCode": "import math\n\ndef ising_energy(spins, J=1.0):\n    pass\n\ndef ising_magnetization(spins):\n    pass\n\ndef ising_energy_analytical(T_K, J=1.0):\n    pass\n\ndef metropolis_acceptance(delta_E, T_K):\n    pass\n",
+   "solution": "import math\n\ndef ising_energy(spins, J=1.0):\n    N = len(spins)\n    E = 0.0\n    for i in range(N):\n        E += spins[i] * spins[(i + 1) % N]\n    return -J * E\n\ndef ising_magnetization(spins):\n    return sum(spins) / len(spins)\n\ndef ising_energy_analytical(T_K, J=1.0):\n    return -J * math.tanh(J / T_K)\n\ndef metropolis_acceptance(delta_E, T_K):\n    if delta_E <= 0:\n        return 1.0\n    return math.exp(-delta_E / T_K)\n",
+   "tests": [
+    {
+     "name": "ising_energy([1,1,-1,1,-1]) equals 3.0",
+     "expected": "3.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{ising_energy([1, 1, -1, 1, -1], 1.0):.4f}\")"
+    },
+    {
+     "name": "ising_magnetization([1,1,-1,1,-1]) equals 0.2",
+     "expected": "0.2000\n",
+     "code": "{{FUNC}}\nprint(f\"{ising_magnetization([1, 1, -1, 1, -1]):.4f}\")"
+    },
+    {
+     "name": "ising_energy_analytical(1.0, 1.0) equals -tanh(1)",
+     "expected": "-0.7616\n",
+     "code": "{{FUNC}}\nprint(f\"{ising_energy_analytical(1.0, 1.0):.4f}\")"
+    },
+    {
+     "name": "metropolis_acceptance with delta_E < 0 returns 1.0",
+     "expected": "1.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{metropolis_acceptance(-1.0, 1.0):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "cellular-automata",
+   "title": "Cellular Automata",
+   "chapterId": "emergence",
+   "content": "# Cellular Automata\n\n**Elementary cellular automata** (ECAs) are the simplest class of systems that exhibit emergence: local, deterministic rules give rise to globally complex patterns.\n\n## Setup\n\nA 1D ECA consists of a row of cells, each either `0` or `1`. At each time step, every cell's new state is determined by looking at a **neighbourhood** of three cells: the cell itself and its two immediate neighbours.\n\nWith three binary cells, there are $2^3 = 8$ possible neighbourhood patterns. Mapping each pattern to a 0 or 1 output requires $2^8 = 256$ bits — so there are exactly **256 distinct rules**, numbered 0–255 (Wolfram's numbering scheme).\n\n## Rule Encoding\n\nFor a neighbourhood $(l, c, r)$ — left, centre, right — the index into the rule is:\n\n$$\\text{index} = 4l + 2c + r$$\n\nand the output bit is:\n\n$$\\text{output} = \\left(\\text{rule\\_number} \\gg \\text{index}\\right) \\mathbin{\\&} 1$$\n\nFor example, Rule 110 in binary is `01101110`:\n\n| Pattern | 111 | 110 | 101 | 100 | 011 | 010 | 001 | 000 |\n|---------|-----|-----|-----|-----|-----|-----|-----|-----|\n| Output  |  0  |  1  |  1  |  0  |  1  |  1  |  1  |  0  |\n\n## Notable Rules\n\n- **Rule 110**: Turing complete — capable of universal computation.\n- **Rule 30**: Chaotic — used by Mathematica's `Random[]` function for years.\n- **Rule 90**: Produces the Sierpiński triangle fractal.\n\n## Boundary Conditions\n\nWe use **periodic boundary conditions**: the leftmost and rightmost cells are treated as neighbours of each other. This avoids edge effects.\n\n## Your Task\n\nImplement three functions:\n- `rule_lookup(rule_number)` — return a dict mapping each `(l, c, r)` tuple to its output bit\n- `apply_rule(state, rule_number)` — apply one step of the CA, returning the new state list (same length, periodic BC)\n- `run_ca(initial_state, rule_number, n_steps)` — return a list of `n_steps + 1` states (including the initial state)\n",
+   "starterCode": "def rule_lookup(rule_number):\n    pass\n\ndef apply_rule(state, rule_number):\n    pass\n\ndef run_ca(initial_state, rule_number, n_steps):\n    pass\n",
+   "solution": "def rule_lookup(rule_number):\n    lookup = {}\n    for i in range(8):\n        l = (i >> 2) & 1\n        c = (i >> 1) & 1\n        r = i & 1\n        lookup[(l, c, r)] = (rule_number >> i) & 1\n    return lookup\n\ndef apply_rule(state, rule_number):\n    lookup = rule_lookup(rule_number)\n    N = len(state)\n    new_state = []\n    for i in range(N):\n        l = state[(i - 1) % N]\n        c = state[i]\n        r = state[(i + 1) % N]\n        new_state.append(lookup[(l, c, r)])\n    return new_state\n\ndef run_ca(initial_state, rule_number, n_steps):\n    states = [initial_state[:]]\n    current = initial_state[:]\n    for _ in range(n_steps):\n        current = apply_rule(current, rule_number)\n        states.append(current[:])\n    return states\n",
+   "tests": [
+    {
+     "name": "apply_rule([0,0,0,1,0,0,0], 110)[3] equals 1",
+     "expected": "1\n",
+     "code": "{{FUNC}}\nprint(apply_rule([0, 0, 0, 1, 0, 0, 0], 110)[3])"
+    },
+    {
+     "name": "apply_rule([0,0,0,1,0,0,0], 110)[2] equals 1",
+     "expected": "1\n",
+     "code": "{{FUNC}}\nprint(apply_rule([0, 0, 0, 1, 0, 0, 0], 110)[2])"
+    },
+    {
+     "name": "run_ca([0,0,0,1,0,0,0], 30, 3)[2][3] equals 0",
+     "expected": "0\n",
+     "code": "{{FUNC}}\nprint(run_ca([0, 0, 0, 1, 0, 0, 0], 30, 3)[2][3])"
+    },
+    {
+     "name": "sum of apply_rule([1,0,1,0,1,0,1], 110) equals 7",
+     "expected": "7\n",
+     "code": "{{FUNC}}\nprint(sum(apply_rule([1, 0, 1, 0, 1, 0, 1], 110)))"
+    }
+   ]
+  },
+  {
+   "id": "random-walk",
+   "title": "Random Walks",
+   "chapterId": "statistical-physics",
+   "content": "# Random Walks\n\nA **random walk** is one of the most fundamental stochastic processes in science, underpinning Brownian motion, diffusion, polymer conformations, financial models, and search algorithms.\n\n## 1D Random Walk\n\nIn the simplest version, a walker on the integer number line takes steps of $+1$ or $-1$ with equal probability. After $N$ steps the walker is at position $x_N = \\sum_{i=1}^N \\xi_i$ where each $\\xi_i \\in \\{+1, -1\\}$.\n\nKey results:\n- **Mean displacement**: $\\langle x_N \\rangle = 0$ (symmetric walk)\n- **Mean squared displacement (MSD)**: $\\langle x_N^2 \\rangle = N$\n- **Root-mean-square displacement**: $\\sqrt{\\langle x_N^2 \\rangle} = \\sqrt{N}$\n\nThe MSD grows linearly with time — this is the signature of **diffusion**. In general, for diffusion coefficient $D$:\n\n$$\\langle x^2(t) \\rangle = 2 D t$$\n\n(in 1D, where $t$ counts discrete steps and $D = 1/2$ for unit steps of size 1).\n\n## Reproducibility: Linear Congruential Generator\n\nFor deterministic, reproducible walks we use a **Linear Congruential Generator (LCG)**:\n\n$$s_{n+1} = (a \\cdot s_n + c) \\bmod m$$\n\nwith parameters $a = 1{,}664{,}525$, $c = 1{,}013{,}904{,}223$, $m = 2^{32}$.\n\nA uniform value in $[0,1)$ is obtained as $u = s_{n+1} / m$. If $u < 0.5$ the walker steps $+1$, otherwise $-1$.\n\n## Mean First Passage Time\n\nFor a 1D symmetric random walk starting at the origin, the expected number of steps to first reach position $\\pm L$ (the **mean first passage time**) is:\n\n$$\\langle T \\rangle = L^2$$\n\nThis quadratic scaling has practical consequences: diffusion is a slow search strategy for large distances.\n\n## Your Task\n\nImplement four functions:\n- `lcg_step(state)` — one LCG step, returning `(value, new_state)` where `value` is in $[0,1)$\n- `random_walk_1d(N, seed=42)` — simulate a 1D random walk of $N$ steps using the LCG, return final position\n- `random_walk_variance(N)` — return the theoretical variance $\\langle x_N^2 \\rangle = N$\n- `msd_theoretical(N, D=1)` — return the theoretical MSD $= 2 D N$ for 1D diffusion\n",
+   "starterCode": "def lcg_step(state):\n    pass\n\ndef random_walk_1d(N, seed=42):\n    pass\n\ndef random_walk_variance(N):\n    pass\n\ndef msd_theoretical(N, D=1):\n    pass\n",
+   "solution": "def lcg_step(state):\n    a = 1664525\n    c = 1013904223\n    m = 2 ** 32\n    new_state = (a * state + c) % m\n    value = new_state / m\n    return (value, new_state)\n\ndef random_walk_1d(N, seed=42):\n    state = seed\n    pos = 0\n    for _ in range(N):\n        value, state = lcg_step(state)\n        if value < 0.5:\n            pos += 1\n        else:\n            pos -= 1\n    return pos\n\ndef random_walk_variance(N):\n    return N\n\ndef msd_theoretical(N, D=1):\n    return 2 * D * N\n",
+   "tests": [
+    {
+     "name": "random_walk_variance(100) equals 100",
+     "expected": "100\n",
+     "code": "{{FUNC}}\nprint(random_walk_variance(100))"
+    },
+    {
+     "name": "msd_theoretical(100) equals 200",
+     "expected": "200\n",
+     "code": "{{FUNC}}\nprint(msd_theoretical(100))"
+    },
+    {
+     "name": "random_walk_1d(1000, seed=42) is deterministic",
+     "expected": "-26\n",
+     "code": "{{FUNC}}\nprint(random_walk_1d(1000, seed=42))"
+    },
+    {
+     "name": "random_walk_1d(1000, seed=123) gives different result",
+     "expected": "-16\n",
+     "code": "{{FUNC}}\nprint(random_walk_1d(1000, seed=123))"
+    }
+   ]
+  },
+  {
+   "id": "shannon-entropy",
+   "title": "Shannon Entropy",
+   "chapterId": "information",
+   "content": "# Shannon Entropy\n\n**Information theory**, founded by Claude Shannon in 1948, gives us a rigorous mathematical framework for quantifying uncertainty, randomness, and the capacity to communicate.\n\n## Shannon Entropy\n\nGiven a discrete probability distribution $\\{p_i\\}$, the **Shannon entropy** is:\n\n$$H(X) = -\\sum_i p_i \\log_2 p_i \\quad \\text{(bits)}$$\n\n- A fair coin ($p = 0.5, 0.5$) has $H = 1$ bit\n- A fair die ($p_i = 1/6$ for $i = 1..6$) has $H = \\log_2 6 \\approx 2.585$ bits\n- A certain outcome ($p = 1$) has $H = 0$ bits\n- The maximum entropy for $N$ outcomes is $\\log_2 N$ (achieved by the uniform distribution)\n\nBy convention, $0 \\log_2 0 = 0$ (zero-probability outcomes are skipped).\n\n## Joint Entropy and Mutual Information\n\nFor a joint distribution $p(x, y)$, the **joint entropy** is:\n\n$$H(X, Y) = -\\sum_{i,j} p(x_i, y_j) \\log_2 p(x_i, y_j)$$\n\nThe **marginal** distributions are obtained by summing over the other variable:\n\n$$p(x_i) = \\sum_j p(x_i, y_j), \\qquad p(y_j) = \\sum_i p(x_i, y_j)$$\n\n**Mutual information** measures how much knowing $X$ reduces uncertainty about $Y$:\n\n$$I(X; Y) = H(X) + H(Y) - H(X, Y)$$\n\nIf $X$ and $Y$ are independent, $H(X, Y) = H(X) + H(Y)$ and therefore $I(X; Y) = 0$.\n\n## KL Divergence\n\nThe **Kullback-Leibler divergence** (relative entropy) measures how different distribution $Q$ is from a reference $P$:\n\n$$D_{\\mathrm{KL}}(P \\| Q) = \\sum_i p_i \\log_2 \\frac{p_i}{q_i}$$\n\nProperties:\n- $D_{\\mathrm{KL}}(P \\| Q) \\geq 0$ always (equality iff $P = Q$)\n- Not symmetric: $D_{\\mathrm{KL}}(P \\| Q) \\neq D_{\\mathrm{KL}}(Q \\| P)$ in general\n\n## Your Task\n\nImplement four functions:\n- `shannon_entropy(probs)` — compute $H$ in bits; skip zero entries\n- `joint_entropy(joint_probs)` — compute $H(X,Y)$ from a 2D list of joint probabilities\n- `mutual_information(joint_probs)` — compute $I(X;Y)$ from a 2D list of joint probabilities\n- `kl_divergence(p, q)` — compute $D_{\\mathrm{KL}}(P \\| Q)$ in bits\n",
+   "starterCode": "import math\n\ndef shannon_entropy(probs):\n    pass\n\ndef joint_entropy(joint_probs):\n    pass\n\ndef mutual_information(joint_probs):\n    pass\n\ndef kl_divergence(p, q):\n    pass\n",
+   "solution": "import math\n\ndef shannon_entropy(probs):\n    h = 0.0\n    for p in probs:\n        if p > 0:\n            h -= p * math.log2(p)\n    return h\n\ndef joint_entropy(joint_probs):\n    h = 0.0\n    for row in joint_probs:\n        for p in row:\n            if p > 0:\n                h -= p * math.log2(p)\n    return h\n\ndef mutual_information(joint_probs):\n    rows = len(joint_probs)\n    cols = len(joint_probs[0])\n    p_x = [sum(joint_probs[i][j] for j in range(cols)) for i in range(rows)]\n    p_y = [sum(joint_probs[i][j] for i in range(rows)) for j in range(cols)]\n    h_x = shannon_entropy(p_x)\n    h_y = shannon_entropy(p_y)\n    h_xy = joint_entropy(joint_probs)\n    return h_x + h_y - h_xy\n\ndef kl_divergence(p, q):\n    result = 0.0\n    for pi, qi in zip(p, q):\n        if pi > 0:\n            result += pi * math.log2(pi / qi)\n    return result\n",
+   "tests": [
+    {
+     "name": "shannon_entropy([0.5, 0.5]) equals 1.0 bit",
+     "expected": "1.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{shannon_entropy([0.5, 0.5]):.4f}\")"
+    },
+    {
+     "name": "shannon_entropy([0.25, 0.25, 0.25, 0.25]) equals 2.0 bits",
+     "expected": "2.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{shannon_entropy([0.25, 0.25, 0.25, 0.25]):.4f}\")"
+    },
+    {
+     "name": "kl_divergence([0.5, 0.5], [0.25, 0.75])",
+     "expected": "0.2075\n",
+     "code": "{{FUNC}}\nprint(f\"{kl_divergence([0.5, 0.5], [0.25, 0.75]):.4f}\")"
+    },
+    {
+     "name": "mutual_information([[0.25,0.25],[0.25,0.25]]) equals 0 (independent)",
+     "expected": "0.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{mutual_information([[0.25, 0.25], [0.25, 0.25]]):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "fractals",
+   "title": "Fractals and Hausdorff Dimension",
+   "chapterId": "emergence",
+   "content": "# Fractals and Hausdorff Dimension\n\nFractals are geometric objects that exhibit self-similarity at every scale. Unlike smooth curves (dimension 1) or filled surfaces (dimension 2), fractals can have non-integer dimensions — the **Hausdorff dimension**.\n\n## Box-Counting Dimension\n\nThe box-counting (Hausdorff) dimension is defined as:\n\n$$D = -\\lim_{\\varepsilon \\to 0} \\frac{\\log N(\\varepsilon)}{\\log \\varepsilon}$$\n\nwhere $N(\\varepsilon)$ is the number of boxes of side length $\\varepsilon$ needed to cover the fractal.\n\n## Classic Fractal Dimensions\n\n| Fractal | Dimension | Formula |\n|---------|-----------|---------|\n| Cantor Set | ≈ 0.6309 | $\\log(2) / \\log(3)$ |\n| Koch Curve | ≈ 1.2619 | $\\log(4) / \\log(3)$ |\n| Sierpiński Triangle | ≈ 1.5850 | $\\log(3) / \\log(2)$ |\n\n### Cantor Set\nStart with [0,1]. At each iteration, remove the middle third from every interval. After $n$ iterations: $2^n$ intervals of length $(1/3)^n$ remain. Self-similarity ratio $r = 1/3$, copies $N = 2$, so $D = \\log(2)/\\log(3)$.\n\n### Koch Curve\nStart with a line segment. Replace each segment with four segments of length $1/3$. Self-similarity: $N=4$ copies at ratio $r=1/3$, so $D = \\log(4)/\\log(3)$.\n\n### Sierpiński Triangle\nStart with a filled triangle. Remove the central triangle at each step, leaving 3 copies at half the scale. $D = \\log(3)/\\log(2)$.\n\n## Box-Counting in Practice\n\nGiven a set of points, estimate $D$ by counting how many grid boxes of size $\\varepsilon$ contain at least one point. Plot $\\log N$ vs $\\log(1/\\varepsilon)$; the slope is $D$.\n\n## Implementation\n\nImplement the following functions:\n\n```python\nimport math\n\ndef hausdorff_dim_cantor():\n    # Return log(2)/log(3)\n    ...\n\ndef hausdorff_dim_koch():\n    # Return log(4)/log(3)\n    ...\n\ndef hausdorff_dim_sierpinski():\n    # Return log(3)/log(2)\n    ...\n\ndef cantor_set_count(n_iterations):\n    # Return number of intervals after n iterations = 2^n\n    ...\n\ndef box_count_estimate(points_x, epsilon):\n    # Count distinct grid boxes of size epsilon containing points\n    ...\n```\n",
+   "starterCode": "import math\n\ndef hausdorff_dim_cantor():\n    pass\n\ndef hausdorff_dim_koch():\n    pass\n\ndef hausdorff_dim_sierpinski():\n    pass\n\ndef cantor_set_count(n_iterations):\n    pass\n\ndef box_count_estimate(points_x, epsilon):\n    pass\n",
+   "solution": "import math\n\ndef hausdorff_dim_cantor():\n    return math.log(2) / math.log(3)\n\ndef hausdorff_dim_koch():\n    return math.log(4) / math.log(3)\n\ndef hausdorff_dim_sierpinski():\n    return math.log(3) / math.log(2)\n\ndef cantor_set_count(n_iterations):\n    return 2 ** n_iterations\n\ndef box_count_estimate(points_x, epsilon):\n    boxes = set()\n    for x in points_x:\n        box = int(x / epsilon)\n        boxes.add(box)\n    return len(boxes)\n",
+   "tests": [
+    {
+     "name": "Hausdorff dimension of Cantor set",
+     "expected": "0.6309\n",
+     "code": "{{FUNC}}\nprint(f\"{hausdorff_dim_cantor():.4f}\")"
+    },
+    {
+     "name": "Hausdorff dimension of Koch curve",
+     "expected": "1.2619\n",
+     "code": "{{FUNC}}\nprint(f\"{hausdorff_dim_koch():.4f}\")"
+    },
+    {
+     "name": "Hausdorff dimension of Sierpinski triangle",
+     "expected": "1.5850\n",
+     "code": "{{FUNC}}\nprint(f\"{hausdorff_dim_sierpinski():.4f}\")"
+    },
+    {
+     "name": "Cantor set interval count at 5 iterations",
+     "expected": "32\n",
+     "code": "{{FUNC}}\nprint(cantor_set_count(5))"
+    }
+   ]
+  },
+  {
+   "id": "percolation",
+   "title": "Percolation Theory",
+   "chapterId": "statistical-physics",
+   "content": "# Percolation Theory\n\n**Percolation theory** studies how connectivity emerges in random systems. It has applications in epidemic spreading, oil recovery, and network resilience.\n\n## Site Percolation on a 1D Chain\n\nIn **site percolation**, each site on a lattice is independently occupied with probability $p$. A **cluster** is a maximal connected group of occupied sites.\n\nIn 1D, sites are connected only to their immediate left and right neighbors.\n\n## Percolation Threshold\n\nThe **percolation threshold** $p_c$ is the minimum $p$ at which an infinite cluster exists:\n\n- **1D chain**: $p_c = 1$ — you must occupy *all* sites for the cluster to span the system\n- **2D square lattice**: $p_c \\approx 0.5927$\n- **3D cubic lattice**: $p_c \\approx 0.3116$\n\n## Key Quantities\n\n**Mean cluster size** (average over all clusters):\n$$\\langle s \\rangle = \\frac{\\sum_i s_i}{\\text{number of clusters}}$$\n\n**Percolation probability** (fraction of sites in the largest cluster):\n$$P_{\\infty} = \\frac{s_{\\max}}{N}$$\n\nNear the threshold: $P_{\\infty} \\sim (p - p_c)^\\beta$ with $\\beta = 1$ in 1D.\n\n## Random Number Generator\n\nWe use a **Linear Congruential Generator (LCG)**:\n$$x_{n+1} = (a \\cdot x_n + c) \\mod m$$\nwith $a = 1664525$, $c = 1013904223$, $m = 2^{32}$. A site is occupied if $x_{n+1}/m < p$.\n\n## Implementation\n\n```python\ndef generate_1d_lattice(N, p, seed=42):\n    # LCG: a=1664525, c=1013904223, m=2**32\n    # Each step: state=(a*state+c)%m; occupied if state/m < p\n    ...\n\ndef find_clusters_1d(lattice):\n    # Scan left to right, track contiguous runs of 1s\n    # Return list of cluster sizes\n    ...\n\ndef mean_cluster_size(cluster_sizes):\n    # Return average cluster size\n    ...\n\ndef percolation_probability(cluster_sizes, N):\n    # Return max(cluster_sizes) / N\n    ...\n```\n",
+   "starterCode": "def generate_1d_lattice(N, p, seed=42):\n    pass\n\ndef find_clusters_1d(lattice):\n    pass\n\ndef mean_cluster_size(cluster_sizes):\n    pass\n\ndef percolation_probability(cluster_sizes, N):\n    pass\n",
+   "solution": "def generate_1d_lattice(N, p, seed=42):\n    a = 1664525\n    c = 1013904223\n    m = 2 ** 32\n    state = seed\n    result = []\n    for _ in range(N):\n        state = (a * state + c) % m\n        result.append(1 if state / m < p else 0)\n    return result\n\ndef find_clusters_1d(lattice):\n    clusters = []\n    current = 0\n    for site in lattice:\n        if site == 1:\n            current += 1\n        else:\n            if current > 0:\n                clusters.append(current)\n            current = 0\n    if current > 0:\n        clusters.append(current)\n    return clusters\n\ndef mean_cluster_size(cluster_sizes):\n    if not cluster_sizes:\n        return 0.0\n    return sum(cluster_sizes) / len(cluster_sizes)\n\ndef percolation_probability(cluster_sizes, N):\n    if not cluster_sizes:\n        return 0.0\n    return max(cluster_sizes) / N\n",
+   "tests": [
+    {
+     "name": "Find clusters in 1D lattice",
+     "expected": "[2, 1, 3]\n",
+     "code": "{{FUNC}}\nprint(find_clusters_1d([1,1,0,1,0,1,1,1]))"
+    },
+    {
+     "name": "Mean cluster size",
+     "expected": "2.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{mean_cluster_size([2,1,3]):.4f}\")"
+    },
+    {
+     "name": "Percolation probability",
+     "expected": "0.3750\n",
+     "code": "{{FUNC}}\nprint(f\"{percolation_probability([2,1,3], 8):.4f}\")"
+    },
+    {
+     "name": "Generate 1D lattice length",
+     "expected": "10\n",
+     "code": "{{FUNC}}\nprint(len(generate_1d_lattice(10, 1.0, seed=42)))"
+    }
+   ]
+  },
+  {
+   "id": "soc",
+   "title": "Self-Organized Criticality",
+   "chapterId": "emergence",
+   "content": "# Self-Organized Criticality\n\n**Self-organized criticality (SOC)** describes systems that naturally evolve toward a critical state without external tuning. The hallmark is **power-law distributions** of event sizes (avalanches).\n\n## The 1D Bak-Tang-Wiesenfeld Sandpile\n\nProposed by Bak, Tang, and Wiesenfeld (1987), the sandpile model is the canonical SOC system:\n\n1. Each site $i$ has a height $h_i$ (number of sand grains)\n2. A site is **unstable** if $h_i \\geq \\text{threshold}$ (we use threshold $= 2$)\n3. **Toppling rule** in 1D: an unstable site loses 2 grains, and each neighbor gains 1:\n   $$h_i \\to h_i - 2, \\quad h_{i-1} \\to h_{i-1} + 1, \\quad h_{i+1} \\to h_{i+1} + 1$$\n4. Sand falls off the boundaries (open boundary conditions)\n5. Add one grain to a random site, then topple until stable\n6. **Avalanche size** = total number of topplings\n\n## Why Criticality Emerges\n\nThe system self-organizes to a state where:\n- Adding one grain triggers avalanches of all sizes\n- Avalanche sizes follow a power law: $P(s) \\sim s^{-\\tau}$\n\nThis criticality is achieved **without** tuning any external parameter.\n\n## Mean Field Approximation\n\nThe mean avalanche size grows as the system approaches its capacity. For a system of size $N$, the mean height at the critical state is approximately $\\text{threshold} - 1$.\n\n## Implementation\n\n```python\ndef sandpile_topple(heights, threshold=2):\n    # Repeatedly topple all unstable sites until stable\n    # Returns (final_heights, total_topplings)\n    # Open boundaries: grains fall off edges\n    ...\n\ndef sandpile_add_grain(heights, site):\n    # Return new heights list with one grain added at site\n    ...\n\ndef mean_avalanche_size(avalanche_sizes):\n    # Return mean of all values (including zeros)\n    ...\n\ndef power_law_check(avalanche_sizes):\n    # MLE exponent estimate for power law on sizes > 0\n    # tau = 1 + n / sum(log(s/s_min))\n    ...\n```\n",
+   "starterCode": "def sandpile_topple(heights, threshold=2):\n    pass\n\ndef sandpile_add_grain(heights, site):\n    pass\n\ndef mean_avalanche_size(avalanche_sizes):\n    pass\n\ndef power_law_check(avalanche_sizes):\n    pass\n",
+   "solution": "import math\n\ndef sandpile_topple(heights, threshold=2):\n    h = list(heights)\n    total_topplings = 0\n    while True:\n        unstable = [i for i in range(len(h)) if h[i] >= threshold]\n        if not unstable:\n            break\n        for i in unstable:\n            h[i] -= 2\n            total_topplings += 1\n            if i > 0:\n                h[i - 1] += 1\n            if i < len(h) - 1:\n                h[i + 1] += 1\n    return (h, total_topplings)\n\ndef sandpile_add_grain(heights, site):\n    h = list(heights)\n    h[site] += 1\n    return h\n\ndef mean_avalanche_size(avalanche_sizes):\n    if not avalanche_sizes:\n        return 0.0\n    return sum(avalanche_sizes) / len(avalanche_sizes)\n\ndef power_law_check(avalanche_sizes):\n    positive = [s for s in avalanche_sizes if s > 0]\n    if not positive:\n        return 0.0\n    s_min = min(positive)\n    n = len(positive)\n    log_sum = sum(math.log(s / s_min) for s in positive)\n    if log_sum == 0:\n        return 0.0\n    return 1.0 + n / log_sum\n",
+   "tests": [
+    {
+     "name": "Single topple from height 3",
+     "expected": "1\n",
+     "code": "{{FUNC}}\nprint(sandpile_topple([0,3,0])[1])"
+    },
+    {
+     "name": "Cascade topplings from [3,3,3]",
+     "expected": "10\n",
+     "code": "{{FUNC}}\nprint(sandpile_topple([3,3,3])[1])"
+    },
+    {
+     "name": "Add grain to site",
+     "expected": "[0, 2, 0]\n",
+     "code": "{{FUNC}}\nprint(sandpile_add_grain([0,1,0],1))"
+    },
+    {
+     "name": "Mean avalanche size",
+     "expected": "1.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{mean_avalanche_size([0,1,0,2,1,3,0,1]):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "bifurcation",
+   "title": "Bifurcation Theory",
+   "chapterId": "dynamical-systems",
+   "content": "# Bifurcation Theory\n\nA **bifurcation** occurs when a small change in a parameter causes a qualitative change in a dynamical system's behavior — new fixed points appear, disappear, or change stability.\n\n## Saddle-Node Bifurcation\n\nThe normal form is:\n$$\\frac{dx}{dt} = \\mu + x^2$$\n\nFixed points satisfy $\\mu + x^{*2} = 0 \\Rightarrow x^* = \\pm\\sqrt{-\\mu}$:\n- $\\mu < 0$: two fixed points (one stable, one unstable)\n- $\\mu = 0$: one fixed point (bifurcation point)\n- $\\mu > 0$: no real fixed points — they annihilate\n\n## Transcritical Bifurcation\n\n$$\\frac{dx}{dt} = \\mu x - x^2$$\n\nFixed points: $x^* = 0$ and $x^* = \\mu$ (always two). They **exchange stability** at $\\mu = 0$.\n\n## Pitchfork Bifurcation (Supercritical)\n\n$$\\frac{dx}{dt} = \\mu x - x^3$$\n\nFixed points:\n- $\\mu \\leq 0$: only $x^* = 0$ (stable)\n- $\\mu > 0$: $x^* = 0$ (unstable) and $x^* = \\pm\\sqrt{\\mu}$ (stable)\n\nThe stable state splits into two — like a pitchfork — as $\\mu$ crosses zero.\n\n## Period-Doubling in the Logistic Map\n\n$$x_{n+1} = r x_n (1 - x_n)$$\n\nAs $r$ increases, the fixed point loses stability and period-2 cycles appear at $r = 3$ (first period-doubling bifurcation). This cascade continues to chaos at $r \\approx 3.569$.\n\n## Implementation\n\n```python\nimport math\n\ndef saddle_node_fps(mu):\n    # Return list of real fixed points: [sqrt(-mu), -sqrt(-mu)] if mu < 0\n    # Return [0.0] if mu == 0, [] if mu > 0\n    ...\n\ndef transcritical_fps(mu):\n    # Always return [0.0, float(mu)]\n    ...\n\ndef pitchfork_fps(mu):\n    # Return [0.0] if mu <= 0\n    # Return [0.0, sqrt(mu), -sqrt(mu)] if mu > 0\n    ...\n\ndef logistic_bifurcation_r():\n    # Return the first period-doubling bifurcation value\n    ...\n```\n",
+   "starterCode": "import math\n\ndef saddle_node_fps(mu):\n    pass\n\ndef transcritical_fps(mu):\n    pass\n\ndef pitchfork_fps(mu):\n    pass\n\ndef logistic_bifurcation_r():\n    pass\n",
+   "solution": "import math\n\ndef saddle_node_fps(mu):\n    if mu < 0:\n        val = math.sqrt(-mu)\n        return [val, -val]\n    elif mu == 0:\n        return [0.0]\n    else:\n        return []\n\ndef transcritical_fps(mu):\n    return [0.0, float(mu)]\n\ndef pitchfork_fps(mu):\n    if mu <= 0:\n        return [0.0]\n    else:\n        val = math.sqrt(mu)\n        return [0.0, val, -val]\n\ndef logistic_bifurcation_r():\n    return 3.0\n",
+   "tests": [
+    {
+     "name": "Saddle-node fixed points (mu=-4)",
+     "expected": "[2.0, -2.0]\n",
+     "code": "{{FUNC}}\nprint(sorted(saddle_node_fps(-4), reverse=True))"
+    },
+    {
+     "name": "Saddle-node fixed points (mu=1, no real FPs)",
+     "expected": "[]\n",
+     "code": "{{FUNC}}\nprint(saddle_node_fps(1))"
+    },
+    {
+     "name": "Pitchfork fixed points (mu=4)",
+     "expected": "[2.0, 0.0, -2.0]\n",
+     "code": "{{FUNC}}\nprint(sorted(pitchfork_fps(4), reverse=True))"
+    },
+    {
+     "name": "Logistic map first bifurcation",
+     "expected": "3.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{logistic_bifurcation_r():.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "agent-based",
+   "title": "Agent-Based Modeling",
+   "chapterId": "emergence",
+   "content": "# Agent-Based Modeling\n\n**Agent-based models (ABMs)** simulate collections of autonomous agents following simple local rules. Global patterns — segregation, flocking, traffic jams — emerge without central control.\n\n## Schelling's Segregation Model\n\nThomas Schelling (1971) showed that mild individual preferences for same-type neighbors produce **strong global segregation**. Even agents who are happy with 50% same-type neighbors will end up in nearly homogeneous clusters.\n\n### 1D Model\n\nWe use a 1D ring (periodic boundary conditions):\n- Grid values: `0` = empty, `1` = type A, `2` = type B\n- An agent at position $i$ looks at neighbors within distance `neighborhood`\n- The agent is **happy** if at least fraction $f$ of its non-empty neighbors are the same type\n- **Satisfaction**: fraction of agents who are happy\n\n### Segregation Index\n\nThe segregation index measures how same-type pairs dominate adjacent slots:\n\n$$\\text{SI} = \\frac{\\text{same-type adjacent pairs}}{\\text{total adjacent non-empty pairs}}$$\n\nFor a periodic ring of $N$ sites, there are $N$ adjacent pairs $(i, (i+1) \\% N)$. Only non-empty pairs count.\n\n- Perfectly alternating `[1,2,1,2,...]`: $\\text{SI} = 0$\n- Perfectly segregated `[1,1,...,2,2,...]`: $\\text{SI} \\to 1$ (minus boundary pairs)\n\n## Implementation\n\n```python\ndef segregation_index(grid):\n    # Count adjacent same-type pairs / total adjacent non-empty pairs\n    # Periodic boundary conditions\n    ...\n\ndef count_happy(grid, f=0.5, neighborhood=1):\n    # Count agents where same-type fraction of neighbors >= f\n    # Skip empty sites (value 0)\n    # Periodic boundary conditions\n    ...\n\ndef schelling_satisfaction(grid, f=0.5, neighborhood=1):\n    # Return fraction of non-empty agents that are happy\n    ...\n\ndef interface_density(grid):\n    # Fraction of adjacent non-empty pairs that are DIFFERENT type\n    # = 1 - segregation_index(grid)\n    ...\n```\n",
+   "starterCode": "def segregation_index(grid):\n    pass\n\ndef count_happy(grid, f=0.5, neighborhood=1):\n    pass\n\ndef schelling_satisfaction(grid, f=0.5, neighborhood=1):\n    pass\n\ndef interface_density(grid):\n    pass\n",
+   "solution": "def segregation_index(grid):\n    n = len(grid)\n    same = 0\n    total = 0\n    for i in range(n):\n        j = (i + 1) % n\n        a = grid[i]\n        b = grid[j]\n        if a != 0 and b != 0:\n            total += 1\n            if a == b:\n                same += 1\n    if total == 0:\n        return 0.0\n    return same / total\n\ndef count_happy(grid, f=0.5, neighborhood=1):\n    n = len(grid)\n    happy = 0\n    for i in range(n):\n        if grid[i] == 0:\n            continue\n        same = 0\n        total_neighbors = 0\n        for d in range(1, neighborhood + 1):\n            for nb in [grid[(i - d) % n], grid[(i + d) % n]]:\n                if nb != 0:\n                    total_neighbors += 1\n                    if nb == grid[i]:\n                        same += 1\n        if total_neighbors == 0:\n            happy += 1\n        elif same / total_neighbors >= f:\n            happy += 1\n    return happy\n\ndef schelling_satisfaction(grid, f=0.5, neighborhood=1):\n    n_agents = sum(1 for x in grid if x != 0)\n    if n_agents == 0:\n        return 0.0\n    return count_happy(grid, f, neighborhood) / n_agents\n\ndef interface_density(grid):\n    return 1.0 - segregation_index(grid)\n",
+   "tests": [
+    {
+     "name": "Segregation index of alternating pairs",
+     "expected": "0.5000\n",
+     "code": "{{FUNC}}\nprint(f\"{segregation_index([1,1,2,2,1,1,2,2]):.4f}\")"
+    },
+    {
+     "name": "Segregation index of fully segregated grid",
+     "expected": "0.7500\n",
+     "code": "{{FUNC}}\nprint(f\"{segregation_index([1,1,1,1,2,2,2,2]):.4f}\")"
+    },
+    {
+     "name": "Count happy agents (alternating pairs, f=0.5)",
+     "expected": "8\n",
+     "code": "{{FUNC}}\nprint(count_happy([1,1,2,2,1,1,2,2], f=0.5, neighborhood=1))"
+    },
+    {
+     "name": "Schelling satisfaction of fully segregated grid",
+     "expected": "1.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{schelling_satisfaction([1,1,1,1,2,2,2,2]):.4f}\")"
+    }
+   ]
+  }
+ ]
+}

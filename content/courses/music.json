@@ -1,0 +1,487 @@
+{
+ "id": "music",
+ "title": "Music Programming",
+ "description": "Learn music programming with the Web Audio API. Generate tones, build chords and scales, schedule melodies with precise timing, apply LFOs and gain, and build a drum machine — all in JavaScript.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"currentColor\"><ellipse cx=\"11\" cy=\"24\" rx=\"4.5\" ry=\"3\" transform=\"rotate(-10 11 24)\"></ellipse><ellipse cx=\"24\" cy=\"21\" rx=\"4.5\" ry=\"3\" transform=\"rotate(-10 24 21)\"></ellipse><rect x=\"14.5\" y=\"7\" width=\"2\" height=\"17.5\" rx=\"1\"></rect><rect x=\"27.5\" y=\"4\" width=\"2\" height=\"17.5\" rx=\"1\"></rect><rect x=\"14.5\" y=\"7\" width=\"15\" height=\"2\" rx=\"1\"></rect><rect x=\"14.5\" y=\"11\" width=\"15\" height=\"2\" rx=\"1\"></rect></svg>",
+ "language": "javascript",
+ "runtimeLabel": "Web Audio API",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "notes-and-frequencies",
+   "title": "Notes & Frequencies"
+  },
+  {
+   "id": "chords-and-harmony",
+   "title": "Chords & Harmony"
+  },
+  {
+   "id": "synthesis-and-rhythm",
+   "title": "Synthesis & Rhythm"
+  },
+  {
+   "id": "effects-and-timbre",
+   "title": "Effects & Timbre"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Music Programming?\n\nSound is mathematics made audible. Every note is a frequency, every rhythm is a time interval, every chord is a set of ratios. This course teaches you to generate, manipulate, and schedule sound directly in your browser using the **Web Audio API** — no plugins, no libraries, just JavaScript and math.\n\n- **Notes & Frequencies** — MIDI numbers, the equal-temperament formula, frequency conversion, note names, and scale construction\n- **Chords & Harmony** — Interval ratios, chord voicings (major, minor, dom7, maj7), and transposition\n- **Synthesis & Rhythm** — BPM and note durations, arpeggiation, and precise note scheduling with onset times\n- **Effects & Timbre** — Decibels, gain conversion, LFOs for tremolo and vibrato, and 16-step drum patterns\n\n## The Web Audio API\n\nThe browser's built-in audio engine lets you create oscillators, connect them through gain and filter nodes, and schedule events with sample-accurate timing. Every lesson's code runs live in an iframe — you'll hear what you write.\n\n```js\nconst ac = new AudioContext();\nconst osc = ac.createOscillator();\nconst gain = ac.createGain();\nosc.frequency.value = 440; // A4\nosc.connect(gain);\ngain.connect(ac.destination);\nosc.start();\nosc.stop(ac.currentTime + 1);\n```\n\n## Prerequisites\n\nBasic JavaScript (functions, arrays, Math object). No music theory background required — every concept is introduced from first principles.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## Congratulations\n\nYou have completed all 15 lessons of Music Programming. You can now convert between MIDI and frequencies, name notes, build scales and chords, transpose progressions, schedule melodies with precise timing, apply gain in decibels, modulate parameters with an LFO, and build a 16-step drum machine — all with the Web Audio API.\n\n## What to Explore Next\n\n- **Tone.js** — A higher-level audio framework built on the Web Audio API. Provides Transport, Sequencer, and a large library of synthesis and effects nodes\n- **Web MIDI API** — Connect a real MIDI keyboard and route its input to your Web Audio synthesis code\n- **AudioWorklet** — Run custom DSP code on the audio thread for custom oscillators, convolution reverb, and spectral processing\n- **SuperCollider** — The server-client audio synthesis language used by electronic musicians worldwide\n\n## Key Formulas\n\n| Concept | Formula |\n|---------|---------|\n| MIDI to frequency | `440 × 2^((n − 69) / 12)` |\n| Frequency to MIDI | `round(69 + 12 × log₂(f / 440))` |\n| Interval ratio | `2^(semitones / 12)` |\n| Beat duration | `60 / bpm` |\n| Note duration | `60 / bpm × (4 / noteType)` |\n| dB to gain | `10^(dB / 20)` |\n| Gain to dB | `20 × log₁₀(gain)` |\n| LFO | `depth × sin(2π × rate × t)` |\n\n## References\n\n- [MDN Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) — The canonical reference\n- [The Audio Programming Book](https://mitpress.mit.edu/9780262014465/) — Comprehensive DSP and synthesis theory\n- [Music Theory for Computer Musicians](https://www.mikejohnsonmusic.net/) by Michael Johnson\n"
+ },
+ "lessons": [
+  {
+   "id": "note-to-freq",
+   "title": "Note to Frequency",
+   "chapterId": "notes-and-frequencies",
+   "content": "## Equal Temperament\n\nModern Western music divides the octave into **12 equal semitones**. Each semitone is a frequency ratio of ²¹²√2 ≈ 1.0595.\n\nThis system is called **twelve-tone equal temperament** (12-TET). It lets instruments in different keys play together in tune.\n\n### MIDI Note Numbers\n\nEvery note has a **MIDI number** — an integer from 0 to 127:\n\n| Note | MIDI | Freq |\n|------|------|------|\n| A4 (concert A) | 69 | 440 Hz |\n| Middle C (C4) | 60 | 261.63 Hz |\n| C5 | 72 | 523.25 Hz |\n| A5 | 81 | 880 Hz |\n\n### The Formula\n\n```\nf(n) = 440 × 2^((n − 69) / 12)\n```\n\nThe anchor is A4 = 440 Hz (MIDI 69). Every 12 semitones is one octave (frequency doubles). Every semitone multiplies by 2^(1/12).\n\n### Your Task\n\nImplement `noteToFreq(n)` that converts a MIDI note number to its frequency in Hz.\n\nRun your code to **hear A4 (440 Hz)** through your speakers.",
+   "starterCode": "function noteToFreq(n) {\n  // f = 440 * 2^((n - 69) / 12)\n  return 0;\n}\n\nconsole.log(noteToFreq(69).toFixed(4)); // 440.0000\nconsole.log(noteToFreq(60).toFixed(2)); // 261.63\n\n// Hear it — play A4 for 1 second\nconst ac = new AudioContext();\nconst osc = ac.createOscillator();\nconst gain = ac.createGain();\nosc.frequency.value = noteToFreq(69);\ngain.gain.value = 0.3;\nosc.connect(gain);\ngain.connect(ac.destination);\nosc.start();\nosc.stop(ac.currentTime + 1);\n",
+   "solution": "function noteToFreq(n) {\n  return 440 * Math.pow(2, (n - 69) / 12);\n}\n\nconsole.log(noteToFreq(69).toFixed(4)); // 440.0000\nconsole.log(noteToFreq(60).toFixed(2)); // 261.63\n\nconst ac = new AudioContext();\nconst osc = ac.createOscillator();\nconst gain = ac.createGain();\nosc.frequency.value = noteToFreq(69);\ngain.gain.value = 0.3;\nosc.connect(gain);\ngain.connect(ac.destination);\nosc.start();\nosc.stop(ac.currentTime + 1);\n",
+   "tests": [
+    {
+     "name": "A4 (MIDI 69) = 440.0000 Hz",
+     "code": "{{FUNC}}\nconsole.log(noteToFreq(69).toFixed(4));",
+     "expected": "440.0000\n"
+    },
+    {
+     "name": "Middle C (MIDI 60) ≈ 261.63 Hz",
+     "code": "{{FUNC}}\nconsole.log(noteToFreq(60).toFixed(2));",
+     "expected": "261.63\n"
+    },
+    {
+     "name": "One octave up (MIDI 81) = 880.0000 Hz",
+     "code": "{{FUNC}}\nconsole.log(noteToFreq(81).toFixed(4));",
+     "expected": "880.0000\n"
+    },
+    {
+     "name": "One octave down (MIDI 57) = 220.0000 Hz",
+     "code": "{{FUNC}}\nconsole.log(noteToFreq(57).toFixed(4));",
+     "expected": "220.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "freq-to-note",
+   "title": "Frequency to Note",
+   "chapterId": "notes-and-frequencies",
+   "content": "## The Inverse Formula\n\nGiven a frequency f, which MIDI note is it closest to?\n\nInverting the formula f = 440 × 2^((n−69)/12):\n\n```\nn = 69 + 12 × log₂(f / 440)\n```\n\nRound to the nearest integer to get the closest MIDI note.\n\n### Logarithm Review\n\nlog₂(x) = Math.log2(x) in JavaScript.\n\n### Cents\n\nThe fractional part tells you **how far off** the frequency is from the nearest note, measured in **cents** (1/100th of a semitone):\n\n```\ncents = (exact_n − nearest_n) × 100\n```\n\n- ±50 cents = halfway between notes (maximally out of tune)\n- 0 cents = perfectly in tune\n\n### Examples\n\n| Frequency | Exact n | Nearest MIDI | Note |\n|-----------|---------|--------------|------|\n| 440 Hz | 69.0 | **69** | A4 |\n| 432 Hz | 68.68 | **69** | A4 (−32 cents flat) |\n| 450 Hz | 69.39 | **69** | A4 (+39 cents sharp) |\n| 261.63 Hz | 60.0 | **60** | C4 |\n\n### Your Task\n\nImplement `freqToNote(f)` that returns the nearest MIDI note number for frequency `f`.\n\nRun your code to hear the note detected from 440 Hz.",
+   "starterCode": "function freqToNote(f) {\n  // n = 69 + 12 * log2(f / 440), then round\n  return 0;\n}\n\nconsole.log(freqToNote(440));  // 69\nconsole.log(freqToNote(880));  // 81\nconsole.log(freqToNote(261.63)); // 60\n\n// Hear the detected note\nfunction noteToFreq(n) { return 440 * Math.pow(2, (n - 69) / 12); }\nconst detected = freqToNote(440);\nconst ac = new AudioContext();\nconst osc = ac.createOscillator();\nconst gain = ac.createGain();\nosc.frequency.value = noteToFreq(detected);\ngain.gain.value = 0.3;\nosc.connect(gain);\ngain.connect(ac.destination);\nosc.start();\nosc.stop(ac.currentTime + 1);\n",
+   "solution": "function freqToNote(f) {\n  return Math.round(69 + 12 * Math.log2(f / 440));\n}\n\nconsole.log(freqToNote(440));  // 69\nconsole.log(freqToNote(880));  // 81\nconsole.log(freqToNote(261.63)); // 60\n\nfunction noteToFreq(n) { return 440 * Math.pow(2, (n - 69) / 12); }\nconst detected = freqToNote(440);\nconst ac = new AudioContext();\nconst osc = ac.createOscillator();\nconst gain = ac.createGain();\nosc.frequency.value = noteToFreq(detected);\ngain.gain.value = 0.3;\nosc.connect(gain);\ngain.connect(ac.destination);\nosc.start();\nosc.stop(ac.currentTime + 1);\n",
+   "tests": [
+    {
+     "name": "440 Hz → MIDI 69 (A4)",
+     "code": "{{FUNC}}\nconsole.log(freqToNote(440));",
+     "expected": "69\n"
+    },
+    {
+     "name": "880 Hz → MIDI 81 (A5)",
+     "code": "{{FUNC}}\nconsole.log(freqToNote(880));",
+     "expected": "81\n"
+    },
+    {
+     "name": "261.63 Hz → MIDI 60 (C4)",
+     "code": "{{FUNC}}\nconsole.log(freqToNote(261.63));",
+     "expected": "60\n"
+    },
+    {
+     "name": "220 Hz → MIDI 57 (A3)",
+     "code": "{{FUNC}}\nconsole.log(freqToNote(220));",
+     "expected": "57\n"
+    }
+   ]
+  },
+  {
+   "id": "note-name",
+   "title": "Note Names",
+   "chapterId": "notes-and-frequencies",
+   "content": "## MIDI to Note Name\n\nMIDI note 60 is \"C4\". But how do we compute that from the number?\n\n### The 12 Pitch Classes\n\nWithin every octave, there are 12 pitch classes:\n\n```\nIndex: 0  1   2  3   4  5  6   7  8   9  10  11\nNote:  C  C#  D  D#  E  F  F#  G  G#  A  A#  B\n```\n\n### Computing Name and Octave\n\n```\npitchClass = n % 12         → index into the names array\noctave     = Math.floor(n / 12) − 1   → C4 is MIDI 60\n```\n\nWait — why subtract 1? Because MIDI octave numbering starts at C−1 (MIDI 0), so C4 is in the 5th octave from zero (index 4+1 = 5, then 60/12 = 5 − 1 = 4).\n\n### Examples\n\n| MIDI | Pitch class | Octave | Name |\n|------|-------------|--------|------|\n| 60 | 0 (C) | 4 | **C4** |\n| 69 | 9 (A) | 4 | **A4** |\n| 72 | 0 (C) | 5 | **C5** |\n| 71 | 11 (B) | 4 | **B4** |\n\n### Your Task\n\nImplement `noteName(n)` that returns the note name as a string like `\"C4\"`, `\"A#3\"`, etc.\n\nRun your code to see note names printed as the scale plays.",
+   "starterCode": "function noteName(n) {\n  const NOTE_NAMES = [\"C\",\"C#\",\"D\",\"D#\",\"E\",\"F\",\"F#\",\"G\",\"G#\",\"A\",\"A#\",\"B\"];\n  const pitch = n % 12;\n  const octave = Math.floor(n / 12) - 1;\n  return NOTE_NAMES[pitch] + octave;\n}\n\nconsole.log(noteName(60)); // C4\nconsole.log(noteName(69)); // A4\nconsole.log(noteName(72)); // C5\n\n// Play C major scale with note names\nfunction noteToFreq(n) { return 440 * Math.pow(2, (n - 69) / 12); }\nconst scale = [60, 62, 64, 65, 67, 69, 71, 72];\nconst ac = new AudioContext();\nscale.forEach((note, i) => {\n  const osc = ac.createOscillator();\n  const gain = ac.createGain();\n  osc.frequency.value = noteToFreq(note);\n  gain.gain.setValueAtTime(0.3, ac.currentTime + i * 0.25);\n  gain.gain.setValueAtTime(0, ac.currentTime + i * 0.25 + 0.2);\n  osc.connect(gain);\n  gain.connect(ac.destination);\n  osc.start(ac.currentTime + i * 0.25);\n  osc.stop(ac.currentTime + i * 0.25 + 0.25);\n  console.log(noteName(note));\n});\n",
+   "solution": "function noteName(n) {\n  const NOTE_NAMES = [\"C\",\"C#\",\"D\",\"D#\",\"E\",\"F\",\"F#\",\"G\",\"G#\",\"A\",\"A#\",\"B\"];\n  const pitch = n % 12;\n  const octave = Math.floor(n / 12) - 1;\n  return NOTE_NAMES[pitch] + octave;\n}\n\nconsole.log(noteName(60)); // C4\nconsole.log(noteName(69)); // A4\nconsole.log(noteName(72)); // C5\n\nfunction noteToFreq(n) { return 440 * Math.pow(2, (n - 69) / 12); }\nconst scale = [60, 62, 64, 65, 67, 69, 71, 72];\nconst ac = new AudioContext();\nscale.forEach((note, i) => {\n  const osc = ac.createOscillator();\n  const gain = ac.createGain();\n  osc.frequency.value = noteToFreq(note);\n  gain.gain.setValueAtTime(0.3, ac.currentTime + i * 0.25);\n  gain.gain.setValueAtTime(0, ac.currentTime + i * 0.25 + 0.2);\n  osc.connect(gain);\n  gain.connect(ac.destination);\n  osc.start(ac.currentTime + i * 0.25);\n  osc.stop(ac.currentTime + i * 0.25 + 0.25);\n  console.log(noteName(note));\n});\n",
+   "tests": [
+    {
+     "name": "MIDI 60 → C4",
+     "code": "{{FUNC}}\nconsole.log(noteName(60));",
+     "expected": "C4\n"
+    },
+    {
+     "name": "MIDI 69 → A4",
+     "code": "{{FUNC}}\nconsole.log(noteName(69));",
+     "expected": "A4\n"
+    },
+    {
+     "name": "MIDI 72 → C5",
+     "code": "{{FUNC}}\nconsole.log(noteName(72));",
+     "expected": "C5\n"
+    },
+    {
+     "name": "MIDI 70 → A#4",
+     "code": "{{FUNC}}\nconsole.log(noteName(70));",
+     "expected": "A#4\n"
+    }
+   ]
+  },
+  {
+   "id": "scale",
+   "title": "Major & Minor Scales",
+   "chapterId": "notes-and-frequencies",
+   "content": "## Scales\n\nA **scale** is an ordered set of notes within an octave, defined by intervals between consecutive notes.\n\n### Major Scale (Ionian Mode)\n\nThe major scale has a bright, happy character. Intervals in semitones:\n\n```\nW W H W W W H\n2 2 1 2 2 2 1\n```\n\n(W = whole step = 2 semitones, H = half step = 1 semitone)\n\nStarting from MIDI root: add **[0, 2, 4, 5, 7, 9, 11, 12]** semitones.\n\n### Natural Minor Scale (Aeolian Mode)\n\nThe natural minor scale sounds darker and more melancholic:\n\n```\nW H W W H W W\n2 1 2 2 1 2 2\n```\n\nIntervals from root: **[0, 2, 3, 5, 7, 8, 10, 12]**\n\n### Example: C Major\n\n```\nMIDI: 60, 62, 64, 65, 67, 69, 71, 72\nNote:  C4  D4  E4  F4  G4  A4  B4  C5\n```\n\n### Example: A Minor\n\n```\nMIDI: 69, 71, 72, 74, 76, 77, 79, 81\nNote:  A4  B4  C5  D5  E5  F5  G5  A5\n```\n\n### Your Task\n\nImplement `scaleNotes(root, isMinor)` that returns an array of 8 MIDI note numbers.\n\nRun your code to **hear a major scale** ascend.",
+   "starterCode": "function scaleNotes(root, isMinor) {\n  const MAJOR = [0, 2, 4, 5, 7, 9, 11, 12];\n  const MINOR = [0, 2, 3, 5, 7, 8, 10, 12];\n  const intervals = isMinor ? MINOR : MAJOR;\n  return intervals.map(i => root + i);\n}\n\n// C major scale starting from C4 (MIDI 60)\nconst notes = scaleNotes(60, false);\nconsole.log(notes.join(\" \")); // 60 62 64 65 67 69 71 72\n\n// Play it\nfunction noteToFreq(n) { return 440 * Math.pow(2, (n - 69) / 12); }\nconst ac = new AudioContext();\nnotes.forEach((note, i) => {\n  const osc = ac.createOscillator();\n  const gain = ac.createGain();\n  osc.frequency.value = noteToFreq(note);\n  gain.gain.setValueAtTime(0.3, ac.currentTime + i * 0.25);\n  gain.gain.linearRampToValueAtTime(0, ac.currentTime + i * 0.25 + 0.22);\n  osc.connect(gain);\n  gain.connect(ac.destination);\n  osc.start(ac.currentTime + i * 0.25);\n  osc.stop(ac.currentTime + i * 0.25 + 0.25);\n});\n",
+   "solution": "function scaleNotes(root, isMinor) {\n  const MAJOR = [0, 2, 4, 5, 7, 9, 11, 12];\n  const MINOR = [0, 2, 3, 5, 7, 8, 10, 12];\n  const intervals = isMinor ? MINOR : MAJOR;\n  return intervals.map(i => root + i);\n}\n\nconst notes = scaleNotes(60, false);\nconsole.log(notes.join(\" \"));\n\nfunction noteToFreq(n) { return 440 * Math.pow(2, (n - 69) / 12); }\nconst ac = new AudioContext();\nnotes.forEach((note, i) => {\n  const osc = ac.createOscillator();\n  const gain = ac.createGain();\n  osc.frequency.value = noteToFreq(note);\n  gain.gain.setValueAtTime(0.3, ac.currentTime + i * 0.25);\n  gain.gain.linearRampToValueAtTime(0, ac.currentTime + i * 0.25 + 0.22);\n  osc.connect(gain);\n  gain.connect(ac.destination);\n  osc.start(ac.currentTime + i * 0.25);\n  osc.stop(ac.currentTime + i * 0.25 + 0.25);\n});\n",
+   "tests": [
+    {
+     "name": "C major scale: 60 62 64 65 67 69 71 72",
+     "code": "{{FUNC}}\nconsole.log(scaleNotes(60, false).join(\" \"));",
+     "expected": "60 62 64 65 67 69 71 72\n"
+    },
+    {
+     "name": "A minor scale: 69 71 72 74 76 77 79 81",
+     "code": "{{FUNC}}\nconsole.log(scaleNotes(69, true).join(\" \"));",
+     "expected": "69 71 72 74 76 77 79 81\n"
+    },
+    {
+     "name": "G major scale: 67 69 71 72 74 76 78 79",
+     "code": "{{FUNC}}\nconsole.log(scaleNotes(67, false).join(\" \"));",
+     "expected": "67 69 71 72 74 76 78 79\n"
+    },
+    {
+     "name": "D minor scale: 62 64 65 67 69 70 72 74",
+     "code": "{{FUNC}}\nconsole.log(scaleNotes(62, true).join(\" \"));",
+     "expected": "62 64 65 67 69 70 72 74\n"
+    }
+   ]
+  },
+  {
+   "id": "interval-ratio",
+   "title": "Interval Ratios",
+   "chapterId": "chords-and-harmony",
+   "content": "## Intervals and Frequency Ratios\n\nAn **interval** is the distance between two notes measured in semitones.\n\nIn 12-TET, every interval has a precise frequency ratio:\n\n```\nratio = 2^(semitones / 12)\n```\n\n### Common Intervals\n\n| Semitones | Name | Ratio |\n|-----------|------|-------|\n| 0 | Unison | 1.0000 |\n| 3 | Minor 3rd | 1.1892 |\n| 4 | Major 3rd | 1.2599 |\n| 7 | Perfect 5th | 1.4983 |\n| 12 | Octave | 2.0000 |\n\nThe **perfect fifth** (7 semitones) has ratio ≈ 3/2, making it one of the most consonant intervals. Two notes a perfect fifth apart sound naturally \"in tune\" together.\n\n### From Ratio to Frequency\n\nIf the root is at frequency `f`, the note `n` semitones above is at:\n\n```\nf × intervalRatio(n)\n```\n\n### Your Task\n\nImplement `intervalRatio(semitones)` that returns the frequency ratio.\n\nRun your code to hear A4 and its perfect fifth (E5) played together.",
+   "starterCode": "function intervalRatio(semitones) {\n  // ratio = 2^(semitones / 12)\n  return 0;\n}\n\nconsole.log(intervalRatio(12).toFixed(4)); // 2.0000 (octave)\nconsole.log(intervalRatio(7).toFixed(4));  // 1.4983 (perfect 5th)\nconsole.log(intervalRatio(4).toFixed(4));  // 1.2599 (major 3rd)\nconsole.log(intervalRatio(0).toFixed(4));  // 1.0000 (unison)\n\n// Hear A4 + E5 (perfect fifth above A4)\nconst baseFreq = 440;\nconst ratio = intervalRatio(7);\nconst ac = new AudioContext();\n[baseFreq, baseFreq * ratio].forEach((freq, i) => {\n  const osc = ac.createOscillator();\n  const gain = ac.createGain();\n  osc.frequency.value = freq;\n  gain.gain.setValueAtTime(0.25, ac.currentTime);\n  gain.gain.linearRampToValueAtTime(0, ac.currentTime + 1.5);\n  osc.connect(gain);\n  gain.connect(ac.destination);\n  osc.start(ac.currentTime + i * 0.05);\n  osc.stop(ac.currentTime + 1.5);\n});\n",
+   "solution": "function intervalRatio(semitones) {\n  return Math.pow(2, semitones / 12);\n}\n\nconsole.log(intervalRatio(12).toFixed(4)); // 2.0000\nconsole.log(intervalRatio(7).toFixed(4));  // 1.4983\nconsole.log(intervalRatio(4).toFixed(4));  // 1.2599\nconsole.log(intervalRatio(0).toFixed(4));  // 1.0000\n\nconst baseFreq = 440;\nconst ratio = intervalRatio(7);\nconst ac = new AudioContext();\n[baseFreq, baseFreq * ratio].forEach((freq, i) => {\n  const osc = ac.createOscillator();\n  const gain = ac.createGain();\n  osc.frequency.value = freq;\n  gain.gain.setValueAtTime(0.25, ac.currentTime);\n  gain.gain.linearRampToValueAtTime(0, ac.currentTime + 1.5);\n  osc.connect(gain);\n  gain.connect(ac.destination);\n  osc.start(ac.currentTime + i * 0.05);\n  osc.stop(ac.currentTime + 1.5);\n});\n",
+   "tests": [
+    {
+     "name": "Octave (12 semitones) = 2.0000",
+     "code": "{{FUNC}}\nconsole.log(intervalRatio(12).toFixed(4));",
+     "expected": "2.0000\n"
+    },
+    {
+     "name": "Perfect 5th (7 semitones) = 1.4983",
+     "code": "{{FUNC}}\nconsole.log(intervalRatio(7).toFixed(4));",
+     "expected": "1.4983\n"
+    },
+    {
+     "name": "Unison (0 semitones) = 1.0000",
+     "code": "{{FUNC}}\nconsole.log(intervalRatio(0).toFixed(4));",
+     "expected": "1.0000\n"
+    },
+    {
+     "name": "Major 3rd (4 semitones) = 1.2599",
+     "code": "{{FUNC}}\nconsole.log(intervalRatio(4).toFixed(4));",
+     "expected": "1.2599\n"
+    }
+   ]
+  },
+  {
+   "id": "chord-notes",
+   "title": "Chord Notes",
+   "chapterId": "chords-and-harmony",
+   "content": "## Chords\n\nA **chord** is multiple notes played simultaneously. Chords are defined by semitone intervals from a root note.\n\n### Common Triads\n\n| Type | Intervals | Character |\n|------|-----------|-----------|\n| Major | [0, 4, 7] | bright, happy |\n| Minor | [0, 3, 7] | dark, melancholic |\n\n### Seventh Chords\n\n| Type | Intervals | Character |\n|------|-----------|-----------|\n| Dominant 7th | [0, 4, 7, 10] | tense, jazzy |\n| Major 7th | [0, 4, 7, 11] | smooth, dreamy |\n\n### Example: C Major (root = MIDI 60)\n\n```\nroot + 0 = 60 → C4\nroot + 4 = 64 → E4\nroot + 7 = 67 → G4\n```\n\n### Your Task\n\nImplement `chordNotes(root, type)` that returns an array of MIDI notes.\n\nRun your code to hear a C major chord ring out.",
+   "starterCode": "function chordNotes(root, type) {\n  const INTERVALS = {\n    major: [0, 4, 7],\n    minor: [0, 3, 7],\n    dom7:  [0, 4, 7, 10],\n    maj7:  [0, 4, 7, 11],\n  };\n  // Return the intervals shifted by root\n  return [];\n}\n\nconsole.log(chordNotes(60, \"major\").join(\" \")); // 60 64 67\nconsole.log(chordNotes(60, \"minor\").join(\" \")); // 60 63 67\n\n// Play C major chord\nfunction noteToFreq(n) { return 440 * Math.pow(2, (n - 69) / 12); }\nconst ac = new AudioContext();\nchordNotes(60, \"major\").forEach(note => {\n  const osc = ac.createOscillator();\n  const gain = ac.createGain();\n  osc.frequency.value = noteToFreq(note);\n  gain.gain.setValueAtTime(0.2, ac.currentTime);\n  gain.gain.linearRampToValueAtTime(0, ac.currentTime + 1.5);\n  osc.connect(gain);\n  gain.connect(ac.destination);\n  osc.start();\n  osc.stop(ac.currentTime + 1.5);\n});\n",
+   "solution": "function chordNotes(root, type) {\n  const INTERVALS = {\n    major: [0, 4, 7],\n    minor: [0, 3, 7],\n    dom7:  [0, 4, 7, 10],\n    maj7:  [0, 4, 7, 11],\n  };\n  return INTERVALS[type].map(i => root + i);\n}\n\nconsole.log(chordNotes(60, \"major\").join(\" \")); // 60 64 67\nconsole.log(chordNotes(60, \"minor\").join(\" \")); // 60 63 67\n\nfunction noteToFreq(n) { return 440 * Math.pow(2, (n - 69) / 12); }\nconst ac = new AudioContext();\nchordNotes(60, \"major\").forEach(note => {\n  const osc = ac.createOscillator();\n  const gain = ac.createGain();\n  osc.frequency.value = noteToFreq(note);\n  gain.gain.setValueAtTime(0.2, ac.currentTime);\n  gain.gain.linearRampToValueAtTime(0, ac.currentTime + 1.5);\n  osc.connect(gain);\n  gain.connect(ac.destination);\n  osc.start();\n  osc.stop(ac.currentTime + 1.5);\n});\n",
+   "tests": [
+    {
+     "name": "C major: 60 64 67",
+     "code": "{{FUNC}}\nconsole.log(chordNotes(60, \"major\").join(\" \"));",
+     "expected": "60 64 67\n"
+    },
+    {
+     "name": "C minor: 60 63 67",
+     "code": "{{FUNC}}\nconsole.log(chordNotes(60, \"minor\").join(\" \"));",
+     "expected": "60 63 67\n"
+    },
+    {
+     "name": "G dominant 7th: 67 71 74 77",
+     "code": "{{FUNC}}\nconsole.log(chordNotes(67, \"dom7\").join(\" \"));",
+     "expected": "67 71 74 77\n"
+    },
+    {
+     "name": "C major 7th: 60 64 67 71",
+     "code": "{{FUNC}}\nconsole.log(chordNotes(60, \"maj7\").join(\" \"));",
+     "expected": "60 64 67 71\n"
+    }
+   ]
+  },
+  {
+   "id": "transpose",
+   "title": "Transposition",
+   "chapterId": "chords-and-harmony",
+   "content": "## Transposition\n\n**Transposing** means shifting all notes up or down by the same number of semitones, preserving the shape of a melody or chord.\n\n### Why Transpose?\n\n- Change the **key** of a song to suit a singer's range\n- Move a chord up or down the neck of a guitar\n- Shift a melody to fit a different instrument\n\n### The Formula\n\nFor each note in an array:\n\n```\ntransposed[i] = notes[i] + steps\n```\n\n### Example: C Major → D Major (+2 semitones)\n\n```\nC major:  [60, 62, 64, 65, 67, 69, 71, 72]\nD major:  [62, 64, 66, 67, 69, 71, 73, 74]\n```\n\nNegative steps transpose **down**.\n\n### Your Task\n\nImplement `transpose(notes, steps)` that shifts all notes by `steps` semitones.\n\nRun your code to hear C major and F major (transposed up 5) back to back.",
+   "starterCode": "function transpose(notes, steps) {\n  // Add steps to every note\n  return [];\n}\n\nconst cMajor = [60, 64, 67];\nconsole.log(transpose(cMajor, 2).join(\" \"));  // 62 66 69 (D major)\nconsole.log(transpose(cMajor, -12).join(\" \")); // 48 52 55 (C major, octave down)\n\n// Play C major then F major (5 semitones up)\nfunction noteToFreq(n) { return 440 * Math.pow(2, (n - 69) / 12); }\nconst ac = new AudioContext();\nfunction playChord(notes, startTime) {\n  notes.forEach(note => {\n    const osc = ac.createOscillator();\n    const gain = ac.createGain();\n    osc.frequency.value = noteToFreq(note);\n    gain.gain.setValueAtTime(0.2, startTime);\n    gain.gain.linearRampToValueAtTime(0, startTime + 1.2);\n    osc.connect(gain);\n    gain.connect(ac.destination);\n    osc.start(startTime);\n    osc.stop(startTime + 1.2);\n  });\n}\nplayChord(cMajor, ac.currentTime);\nplayChord(transpose(cMajor, 5), ac.currentTime + 1.4);\n",
+   "solution": "function transpose(notes, steps) {\n  return notes.map(n => n + steps);\n}\n\nconst cMajor = [60, 64, 67];\nconsole.log(transpose(cMajor, 2).join(\" \"));  // 62 66 69\nconsole.log(transpose(cMajor, -12).join(\" \")); // 48 52 55\n\nfunction noteToFreq(n) { return 440 * Math.pow(2, (n - 69) / 12); }\nconst ac = new AudioContext();\nfunction playChord(notes, startTime) {\n  notes.forEach(note => {\n    const osc = ac.createOscillator();\n    const gain = ac.createGain();\n    osc.frequency.value = noteToFreq(note);\n    gain.gain.setValueAtTime(0.2, startTime);\n    gain.gain.linearRampToValueAtTime(0, startTime + 1.2);\n    osc.connect(gain);\n    gain.connect(ac.destination);\n    osc.start(startTime);\n    osc.stop(startTime + 1.2);\n  });\n}\nplayChord(cMajor, ac.currentTime);\nplayChord(transpose(cMajor, 5), ac.currentTime + 1.4);\n",
+   "tests": [
+    {
+     "name": "C major up 2 semitones: 62 66 69",
+     "code": "{{FUNC}}\nconsole.log(transpose([60, 64, 67], 2).join(\" \"));",
+     "expected": "62 66 69\n"
+    },
+    {
+     "name": "C major down one octave: 48 52 55",
+     "code": "{{FUNC}}\nconsole.log(transpose([60, 64, 67], -12).join(\" \"));",
+     "expected": "48 52 55\n"
+    },
+    {
+     "name": "Single note up octave: 81",
+     "code": "{{FUNC}}\nconsole.log(transpose([69], 12).join(\" \"));",
+     "expected": "81\n"
+    },
+    {
+     "name": "C D E up 5 semitones: 65 67 69",
+     "code": "{{FUNC}}\nconsole.log(transpose([60, 62, 64], 5).join(\" \"));",
+     "expected": "65 67 69\n"
+    }
+   ]
+  },
+  {
+   "id": "beat-duration",
+   "title": "BPM and Beat Duration",
+   "chapterId": "synthesis-and-rhythm",
+   "content": "## Tempo and Timing\n\n**BPM** (Beats Per Minute) describes the tempo of music. The beat is the rhythmic pulse you tap your foot to.\n\n### Beat Duration\n\nThe duration of one beat in seconds:\n\n```\nbeatDuration(bpm) = 60 / bpm\n```\n\n### Common Tempos\n\n| BPM | Genre | Beat (seconds) |\n|-----|-------|----------------|\n| 60 | Slow ballad | 1.0000 |\n| 90 | Moderate | 0.6667 |\n| 120 | Dance / Pop | 0.5000 |\n| 140 | Fast dance | 0.4286 |\n| 180 | Very fast | 0.3333 |\n\n### Why This Matters\n\nIn the Web Audio API, you schedule sounds with `AudioContext.currentTime` (in seconds). Knowing beat duration lets you place notes on the beat grid:\n\n```js\n// Note at beat 3 (0-indexed):\nconst onset = ac.currentTime + 3 * beatDuration(120);\n```\n\n### Your Task\n\nImplement `beatDuration(bpm)` returning seconds per beat.\n\nRun your code to hear four quarter notes at 120 BPM.",
+   "starterCode": "function beatDuration(bpm) {\n  // seconds per beat = 60 / bpm\n  return 0;\n}\n\nconsole.log(beatDuration(120).toFixed(4)); // 0.5000\nconsole.log(beatDuration(60).toFixed(4));  // 1.0000\nconsole.log(beatDuration(90).toFixed(4));  // 0.6667\n\n// Play 4 quarter notes at 120 BPM\nfunction noteToFreq(n) { return 440 * Math.pow(2, (n - 69) / 12); }\nconst ac = new AudioContext();\nconst bpm = 120;\nconst bd = beatDuration(bpm);\n[60, 64, 67, 72].forEach((note, i) => {\n  const osc = ac.createOscillator();\n  const gain = ac.createGain();\n  osc.frequency.value = noteToFreq(note);\n  gain.gain.setValueAtTime(0.3, ac.currentTime + i * bd);\n  gain.gain.linearRampToValueAtTime(0, ac.currentTime + i * bd + bd * 0.8);\n  osc.connect(gain);\n  gain.connect(ac.destination);\n  osc.start(ac.currentTime + i * bd);\n  osc.stop(ac.currentTime + i * bd + bd);\n});\n",
+   "solution": "function beatDuration(bpm) {\n  return 60 / bpm;\n}\n\nconsole.log(beatDuration(120).toFixed(4)); // 0.5000\nconsole.log(beatDuration(60).toFixed(4));  // 1.0000\nconsole.log(beatDuration(90).toFixed(4));  // 0.6667\n\nfunction noteToFreq(n) { return 440 * Math.pow(2, (n - 69) / 12); }\nconst ac = new AudioContext();\nconst bpm = 120;\nconst bd = beatDuration(bpm);\n[60, 64, 67, 72].forEach((note, i) => {\n  const osc = ac.createOscillator();\n  const gain = ac.createGain();\n  osc.frequency.value = noteToFreq(note);\n  gain.gain.setValueAtTime(0.3, ac.currentTime + i * bd);\n  gain.gain.linearRampToValueAtTime(0, ac.currentTime + i * bd + bd * 0.8);\n  osc.connect(gain);\n  gain.connect(ac.destination);\n  osc.start(ac.currentTime + i * bd);\n  osc.stop(ac.currentTime + i * bd + bd);\n});\n",
+   "tests": [
+    {
+     "name": "120 BPM = 0.5000 s/beat",
+     "code": "{{FUNC}}\nconsole.log(beatDuration(120).toFixed(4));",
+     "expected": "0.5000\n"
+    },
+    {
+     "name": "60 BPM = 1.0000 s/beat",
+     "code": "{{FUNC}}\nconsole.log(beatDuration(60).toFixed(4));",
+     "expected": "1.0000\n"
+    },
+    {
+     "name": "90 BPM = 0.6667 s/beat",
+     "code": "{{FUNC}}\nconsole.log(beatDuration(90).toFixed(4));",
+     "expected": "0.6667\n"
+    },
+    {
+     "name": "180 BPM = 0.3333 s/beat",
+     "code": "{{FUNC}}\nconsole.log(beatDuration(180).toFixed(4));",
+     "expected": "0.3333\n"
+    }
+   ]
+  },
+  {
+   "id": "note-duration",
+   "title": "Note Durations",
+   "chapterId": "synthesis-and-rhythm",
+   "content": "## Note Values\n\nWestern music notation divides beats into standard note values. At a given BPM, each note value has a precise duration in seconds.\n\n### Note Values\n\n| Note | Type | Beats | Formula |\n|------|------|-------|---------|\n| 𝅝 | Whole | 4 | 4 × beat |\n| 𝅗𝅥 | Half | 2 | 2 × beat |\n| ♩ | Quarter | 1 | 1 × beat |\n| ♪ | Eighth | ½ | ½ × beat |\n| ♬ | Sixteenth | ¼ | ¼ × beat |\n\n### Formula\n\n```\nnoteDuration(bpm, noteType) = 60 / bpm × (4 / noteType)\n```\n\nWhere `noteType` is 1 (whole), 2 (half), 4 (quarter), 8 (eighth), or 16 (sixteenth).\n\n### Example at 120 BPM\n\n```\nQuarter (4):   60/120 × (4/4)  = 0.5000 s\nEighth  (8):   60/120 × (4/8)  = 0.2500 s\nSixteenth (16): 60/120 × (4/16) = 0.1250 s\n```\n\n### Your Task\n\nImplement `noteDuration(bpm, noteType)` returning the duration in seconds.\n\nRun your code to hear quarter notes followed by eighth notes.",
+   "starterCode": "function noteDuration(bpm, noteType) {\n  // duration = 60 / bpm × (4 / noteType)\n  return 0;\n}\n\nconsole.log(noteDuration(120, 4).toFixed(4));  // 0.5000 (quarter)\nconsole.log(noteDuration(120, 8).toFixed(4));  // 0.2500 (eighth)\nconsole.log(noteDuration(60, 1).toFixed(4));   // 4.0000 (whole)\nconsole.log(noteDuration(120, 16).toFixed(4)); // 0.1250 (sixteenth)\n\n// Play: 4 quarter notes then 8 eighth notes\nfunction noteToFreq(n) { return 440 * Math.pow(2, (n - 69) / 12); }\nconst ac = new AudioContext();\nconst bpm = 120;\nconst q = noteDuration(bpm, 4);\nconst e = noteDuration(bpm, 8);\nconst melody = [60, 62, 64, 65];\nlet t = ac.currentTime;\n// Quarter notes\nmelody.forEach(note => {\n  const osc = ac.createOscillator();\n  const gain = ac.createGain();\n  osc.frequency.value = noteToFreq(note);\n  gain.gain.setValueAtTime(0.3, t);\n  gain.gain.linearRampToValueAtTime(0, t + q * 0.9);\n  osc.connect(gain); gain.connect(ac.destination);\n  osc.start(t); osc.stop(t + q);\n  t += q;\n});\n// Eighth notes (same melody, twice as fast)\nmelody.concat(melody).forEach(note => {\n  const osc = ac.createOscillator();\n  const gain = ac.createGain();\n  osc.frequency.value = noteToFreq(note);\n  gain.gain.setValueAtTime(0.3, t);\n  gain.gain.linearRampToValueAtTime(0, t + e * 0.9);\n  osc.connect(gain); gain.connect(ac.destination);\n  osc.start(t); osc.stop(t + e);\n  t += e;\n});\n",
+   "solution": "function noteDuration(bpm, noteType) {\n  return 60 / bpm * (4 / noteType);\n}\n\nconsole.log(noteDuration(120, 4).toFixed(4));  // 0.5000\nconsole.log(noteDuration(120, 8).toFixed(4));  // 0.2500\nconsole.log(noteDuration(60, 1).toFixed(4));   // 4.0000\nconsole.log(noteDuration(120, 16).toFixed(4)); // 0.1250\n\nfunction noteToFreq(n) { return 440 * Math.pow(2, (n - 69) / 12); }\nconst ac = new AudioContext();\nconst bpm = 120;\nconst q = noteDuration(bpm, 4);\nconst e = noteDuration(bpm, 8);\nconst melody = [60, 62, 64, 65];\nlet t = ac.currentTime;\nmelody.forEach(note => {\n  const osc = ac.createOscillator();\n  const gain = ac.createGain();\n  osc.frequency.value = noteToFreq(note);\n  gain.gain.setValueAtTime(0.3, t);\n  gain.gain.linearRampToValueAtTime(0, t + q * 0.9);\n  osc.connect(gain); gain.connect(ac.destination);\n  osc.start(t); osc.stop(t + q);\n  t += q;\n});\nmelody.concat(melody).forEach(note => {\n  const osc = ac.createOscillator();\n  const gain = ac.createGain();\n  osc.frequency.value = noteToFreq(note);\n  gain.gain.setValueAtTime(0.3, t);\n  gain.gain.linearRampToValueAtTime(0, t + e * 0.9);\n  osc.connect(gain); gain.connect(ac.destination);\n  osc.start(t); osc.stop(t + e);\n  t += e;\n});\n",
+   "tests": [
+    {
+     "name": "Quarter note at 120 BPM = 0.5000 s",
+     "code": "{{FUNC}}\nconsole.log(noteDuration(120, 4).toFixed(4));",
+     "expected": "0.5000\n"
+    },
+    {
+     "name": "Eighth note at 120 BPM = 0.2500 s",
+     "code": "{{FUNC}}\nconsole.log(noteDuration(120, 8).toFixed(4));",
+     "expected": "0.2500\n"
+    },
+    {
+     "name": "Whole note at 60 BPM = 4.0000 s",
+     "code": "{{FUNC}}\nconsole.log(noteDuration(60, 1).toFixed(4));",
+     "expected": "4.0000\n"
+    },
+    {
+     "name": "Sixteenth note at 120 BPM = 0.1250 s",
+     "code": "{{FUNC}}\nconsole.log(noteDuration(120, 16).toFixed(4));",
+     "expected": "0.1250\n"
+    }
+   ]
+  },
+  {
+   "id": "arp-note",
+   "title": "Arpeggiation",
+   "chapterId": "synthesis-and-rhythm",
+   "content": "## Arpeggios\n\nAn **arpeggio** plays the notes of a chord one at a time rather than all together. This creates a flowing, harp-like texture.\n\n### Cycling Through Chord Notes\n\nGiven a chord as a MIDI array, an arpeggiator cycles through the notes:\n\n```\narpNote(chord, step) = chord[step % chord.length]\n```\n\nThe **modulo** operator (`%`) wraps the step index back to the start when it reaches the end of the chord.\n\n### Example: C Major Arpeggio\n\n```\nchord = [60, 64, 67]   // C4, E4, G4\n\nstep 0 → chord[0 % 3] = chord[0] = 60  (C4)\nstep 1 → chord[1 % 3] = chord[1] = 64  (E4)\nstep 2 → chord[2 % 3] = chord[2] = 67  (G4)\nstep 3 → chord[3 % 3] = chord[0] = 60  (C4, wraps!)\nstep 4 → chord[4 % 3] = chord[1] = 64  (E4)\n```\n\n### Your Task\n\nImplement `arpNote(chord, step)` returning the MIDI note at the given step.\n\nRun your code to hear a C major arpeggio ascend and descend.",
+   "starterCode": "function arpNote(chord, step) {\n  // Return chord[step % chord.length]\n  return 0;\n}\n\nconst cMajor = [60, 64, 67];\nconsole.log(arpNote(cMajor, 0)); // 60\nconsole.log(arpNote(cMajor, 1)); // 64\nconsole.log(arpNote(cMajor, 3)); // 60 (wraps)\n\n// Play an arpeggio: up and down C major\nfunction noteToFreq(n) { return 440 * Math.pow(2, (n - 69) / 12); }\nconst ac = new AudioContext();\nconst chord = [60, 64, 67, 72]; // C4 E4 G4 C5\nconst pattern = [0,1,2,3, 3,2,1,0, 0,1,2,3]; // up-down-up\npattern.forEach((step, i) => {\n  const note = arpNote(chord, step);\n  const osc = ac.createOscillator();\n  const gain = ac.createGain();\n  osc.frequency.value = noteToFreq(note);\n  gain.gain.setValueAtTime(0.3, ac.currentTime + i * 0.15);\n  gain.gain.linearRampToValueAtTime(0, ac.currentTime + i * 0.15 + 0.13);\n  osc.connect(gain);\n  gain.connect(ac.destination);\n  osc.start(ac.currentTime + i * 0.15);\n  osc.stop(ac.currentTime + i * 0.15 + 0.15);\n});\n",
+   "solution": "function arpNote(chord, step) {\n  return chord[step % chord.length];\n}\n\nconst cMajor = [60, 64, 67];\nconsole.log(arpNote(cMajor, 0)); // 60\nconsole.log(arpNote(cMajor, 1)); // 64\nconsole.log(arpNote(cMajor, 3)); // 60\n\nfunction noteToFreq(n) { return 440 * Math.pow(2, (n - 69) / 12); }\nconst ac = new AudioContext();\nconst chord = [60, 64, 67, 72];\nconst pattern = [0,1,2,3, 3,2,1,0, 0,1,2,3];\npattern.forEach((step, i) => {\n  const note = arpNote(chord, step);\n  const osc = ac.createOscillator();\n  const gain = ac.createGain();\n  osc.frequency.value = noteToFreq(note);\n  gain.gain.setValueAtTime(0.3, ac.currentTime + i * 0.15);\n  gain.gain.linearRampToValueAtTime(0, ac.currentTime + i * 0.15 + 0.13);\n  osc.connect(gain);\n  gain.connect(ac.destination);\n  osc.start(ac.currentTime + i * 0.15);\n  osc.stop(ac.currentTime + i * 0.15 + 0.15);\n});\n",
+   "tests": [
+    {
+     "name": "Step 0 of [60,64,67] = 60",
+     "code": "{{FUNC}}\nconsole.log(arpNote([60, 64, 67], 0));",
+     "expected": "60\n"
+    },
+    {
+     "name": "Step 1 of [60,64,67] = 64",
+     "code": "{{FUNC}}\nconsole.log(arpNote([60, 64, 67], 1));",
+     "expected": "64\n"
+    },
+    {
+     "name": "Step 3 wraps to index 0: 60",
+     "code": "{{FUNC}}\nconsole.log(arpNote([60, 64, 67], 3));",
+     "expected": "60\n"
+    },
+    {
+     "name": "Step 5 of [60,64,67,72]: index 5%4=1 → 64",
+     "code": "{{FUNC}}\nconsole.log(arpNote([60, 64, 67, 72], 5));",
+     "expected": "64\n"
+    }
+   ]
+  },
+  {
+   "id": "onset-time",
+   "title": "Scheduling Notes",
+   "chapterId": "synthesis-and-rhythm",
+   "content": "## Note Onset Times\n\nA **sequencer** schedules notes at precise times. Each note's start time (onset) is calculated from its position in the sequence.\n\n### The Formula\n\n```\nonsetTime(step, bpm, subdivision) = step × (60 / bpm / subdivision)\n```\n\n- `step` — position in the sequence (0-indexed)\n- `bpm` — tempo\n- `subdivision` — how many notes per beat (1=quarter, 2=eighth, 4=sixteenth)\n\n### Example at 120 BPM, Eighth Notes (subdivision=2)\n\n```\nstep 0 → 0 × 0.25 = 0.000 s\nstep 1 → 1 × 0.25 = 0.250 s\nstep 2 → 2 × 0.25 = 0.500 s\nstep 4 → 4 × 0.25 = 1.000 s\n```\n\n### Using Onset Times\n\n```js\nconst melody = [60, 62, 64, 65, 67];\nmelody.forEach((note, step) => {\n  const t = ac.currentTime + onsetTime(step, 120, 2);\n  scheduleNote(note, t);\n});\n```\n\n### Your Task\n\nImplement `onsetTime(step, bpm, subdivision)` returning seconds.\n\nRun your code to hear a melody with precisely timed notes.",
+   "starterCode": "function onsetTime(step, bpm, subdivision) {\n  // onset = step × (60 / bpm / subdivision)\n  return 0;\n}\n\nconsole.log(onsetTime(0, 120, 2).toFixed(3)); // 0.000\nconsole.log(onsetTime(1, 120, 2).toFixed(3)); // 0.250\nconsole.log(onsetTime(4, 120, 2).toFixed(3)); // 1.000\nconsole.log(onsetTime(1, 60, 1).toFixed(3));  // 1.000\n\n// Play a melody using onsetTime\nfunction noteToFreq(n) { return 440 * Math.pow(2, (n - 69) / 12); }\nconst ac = new AudioContext();\nconst melody = [60, 62, 64, 65, 67, 69, 71, 72];\nmelody.forEach((note, step) => {\n  const t = ac.currentTime + onsetTime(step, 120, 2);\n  const osc = ac.createOscillator();\n  const gain = ac.createGain();\n  osc.frequency.value = noteToFreq(note);\n  gain.gain.setValueAtTime(0.3, t);\n  gain.gain.linearRampToValueAtTime(0, t + 0.22);\n  osc.connect(gain);\n  gain.connect(ac.destination);\n  osc.start(t);\n  osc.stop(t + 0.25);\n});\n",
+   "solution": "function onsetTime(step, bpm, subdivision) {\n  return step * (60 / bpm / subdivision);\n}\n\nconsole.log(onsetTime(0, 120, 2).toFixed(3)); // 0.000\nconsole.log(onsetTime(1, 120, 2).toFixed(3)); // 0.250\nconsole.log(onsetTime(4, 120, 2).toFixed(3)); // 1.000\nconsole.log(onsetTime(1, 60, 1).toFixed(3));  // 1.000\n\nfunction noteToFreq(n) { return 440 * Math.pow(2, (n - 69) / 12); }\nconst ac = new AudioContext();\nconst melody = [60, 62, 64, 65, 67, 69, 71, 72];\nmelody.forEach((note, step) => {\n  const t = ac.currentTime + onsetTime(step, 120, 2);\n  const osc = ac.createOscillator();\n  const gain = ac.createGain();\n  osc.frequency.value = noteToFreq(note);\n  gain.gain.setValueAtTime(0.3, t);\n  gain.gain.linearRampToValueAtTime(0, t + 0.22);\n  osc.connect(gain);\n  gain.connect(ac.destination);\n  osc.start(t);\n  osc.stop(t + 0.25);\n});\n",
+   "tests": [
+    {
+     "name": "Step 0 onset = 0.000",
+     "code": "{{FUNC}}\nconsole.log(onsetTime(0, 120, 2).toFixed(3));",
+     "expected": "0.000\n"
+    },
+    {
+     "name": "Step 1, 120BPM, eighth = 0.250",
+     "code": "{{FUNC}}\nconsole.log(onsetTime(1, 120, 2).toFixed(3));",
+     "expected": "0.250\n"
+    },
+    {
+     "name": "Step 4, 120BPM, eighth = 1.000",
+     "code": "{{FUNC}}\nconsole.log(onsetTime(4, 120, 2).toFixed(3));",
+     "expected": "1.000\n"
+    },
+    {
+     "name": "Step 1, 60BPM, quarter = 1.000",
+     "code": "{{FUNC}}\nconsole.log(onsetTime(1, 60, 1).toFixed(3));",
+     "expected": "1.000\n"
+    }
+   ]
+  },
+  {
+   "id": "db-to-gain",
+   "title": "Decibels to Gain",
+   "chapterId": "effects-and-timbre",
+   "content": "## Decibels\n\n**Decibels (dB)** measure sound level on a logarithmic scale, matching how human hearing perceives loudness.\n\n### dB to Linear Gain\n\nThe Web Audio API's `GainNode` expects a linear gain value (0 to 1+). Convert from dB:\n\n```\ngain = 10^(dB / 20)\n```\n\n### Key Reference Points\n\n| dB | Gain | Meaning |\n|----|------|---------|\n| 0 | 1.0000 | Unity — no change |\n| −6 | 0.5012 | Approximately half loudness |\n| −20 | 0.1000 | One-tenth amplitude |\n| +6 | 1.9953 | Approximately double loudness |\n| −∞ | 0 | Silence |\n\n### Why Logarithmic?\n\nA 6 dB increase always doubles the amplitude, regardless of the starting level. This matches how we perceive sound — each doubling of loudness feels like a similar step up.\n\n### Your Task\n\nImplement `dBToGain(db)` that converts decibels to linear gain.\n\nRun your code to hear the same note played at 0 dB and −12 dB.",
+   "starterCode": "function dBToGain(db) {\n  // gain = 10^(db / 20)\n  return 0;\n}\n\nconsole.log(dBToGain(0).toFixed(4));   // 1.0000\nconsole.log(dBToGain(-6).toFixed(4));  // 0.5012\nconsole.log(dBToGain(-20).toFixed(4)); // 0.1000\nconsole.log(dBToGain(6).toFixed(4));   // 1.9953\n\n// Hear 0 dB then -12 dB\nconst ac = new AudioContext();\nfunction playNote(freq, gainDb, startTime) {\n  const osc = ac.createOscillator();\n  const gain = ac.createGain();\n  osc.frequency.value = freq;\n  gain.gain.value = dBToGain(gainDb);\n  osc.connect(gain);\n  gain.connect(ac.destination);\n  osc.start(startTime);\n  osc.stop(startTime + 0.8);\n}\nplayNote(440, 0, ac.currentTime);        // full volume\nplayNote(440, -12, ac.currentTime + 1);  // quieter\n",
+   "solution": "function dBToGain(db) {\n  return Math.pow(10, db / 20);\n}\n\nconsole.log(dBToGain(0).toFixed(4));   // 1.0000\nconsole.log(dBToGain(-6).toFixed(4));  // 0.5012\nconsole.log(dBToGain(-20).toFixed(4)); // 0.1000\nconsole.log(dBToGain(6).toFixed(4));   // 1.9953\n\nconst ac = new AudioContext();\nfunction playNote(freq, gainDb, startTime) {\n  const osc = ac.createOscillator();\n  const gain = ac.createGain();\n  osc.frequency.value = freq;\n  gain.gain.value = dBToGain(gainDb);\n  osc.connect(gain);\n  gain.connect(ac.destination);\n  osc.start(startTime);\n  osc.stop(startTime + 0.8);\n}\nplayNote(440, 0, ac.currentTime);\nplayNote(440, -12, ac.currentTime + 1);\n",
+   "tests": [
+    {
+     "name": "0 dB = 1.0000 gain",
+     "code": "{{FUNC}}\nconsole.log(dBToGain(0).toFixed(4));",
+     "expected": "1.0000\n"
+    },
+    {
+     "name": "-6 dB ≈ 0.5012 gain",
+     "code": "{{FUNC}}\nconsole.log(dBToGain(-6).toFixed(4));",
+     "expected": "0.5012\n"
+    },
+    {
+     "name": "-20 dB = 0.1000 gain",
+     "code": "{{FUNC}}\nconsole.log(dBToGain(-20).toFixed(4));",
+     "expected": "0.1000\n"
+    },
+    {
+     "name": "+6 dB ≈ 1.9953 gain",
+     "code": "{{FUNC}}\nconsole.log(dBToGain(6).toFixed(4));",
+     "expected": "1.9953\n"
+    }
+   ]
+  },
+  {
+   "id": "gain-to-db",
+   "title": "Gain to Decibels",
+   "chapterId": "effects-and-timbre",
+   "content": "## The Inverse: Gain → dB\n\nIn the previous lesson we converted dB → gain. The inverse converts a linear gain value back to decibels:\n\n```\ndB = 20 × log₁₀(gain)\n```\n\n### When Is This Useful?\n\n- **VU meters**: show the current signal level in dB\n- **Metering plugins**: display loudness in LUFS/dBFS\n- **Normalisation**: \"how many dB do I need to boost this to reach 0 dBFS?\"\n\n### Key Values\n\n| Gain | dB |\n|------|----|\n| 1.0 | 0.00 |\n| 0.5 | −6.02 |\n| 0.1 | −20.00 |\n| 2.0 | +6.02 |\n\nNote: doubling the amplitude adds exactly 6.02 dB (20 × log₁₀(2)).\n\n### Your Task\n\nImplement `gainToDb(gain)` that converts a linear gain to decibels.\n\nRun your code to see a rising volume displayed in dB.",
+   "starterCode": "function gainToDb(gain) {\n  // dB = 20 × log10(gain)\n  return 0;\n}\n\nconsole.log(gainToDb(1).toFixed(2));   // 0.00\nconsole.log(gainToDb(0.5).toFixed(2)); // -6.02\nconsole.log(gainToDb(0.1).toFixed(2)); // -20.00\nconsole.log(gainToDb(2).toFixed(2));   // 6.02\n\n// Show gain ramping up, display in dB\nconst ac = new AudioContext();\nconst osc = ac.createOscillator();\nconst gainNode = ac.createGain();\nosc.frequency.value = 440;\ngainNode.gain.value = 0;\nosc.connect(gainNode);\ngainNode.connect(ac.destination);\nosc.start();\nosc.stop(ac.currentTime + 2);\n\n// Simulate reading gain at intervals and logging in dB\n[0.1, 0.2, 0.4, 0.7, 1.0].forEach((g, i) => {\n  setTimeout(() => {\n    gainNode.gain.value = g;\n    console.log(gainToDb(g).toFixed(1) + \" dB\");\n  }, i * 300);\n});\n",
+   "solution": "function gainToDb(gain) {\n  return 20 * Math.log10(gain);\n}\n\nconsole.log(gainToDb(1).toFixed(2));   // 0.00\nconsole.log(gainToDb(0.5).toFixed(2)); // -6.02\nconsole.log(gainToDb(0.1).toFixed(2)); // -20.00\nconsole.log(gainToDb(2).toFixed(2));   // 6.02\n\nconst ac = new AudioContext();\nconst osc = ac.createOscillator();\nconst gainNode = ac.createGain();\nosc.frequency.value = 440;\ngainNode.gain.value = 0;\nosc.connect(gainNode);\ngainNode.connect(ac.destination);\nosc.start();\nosc.stop(ac.currentTime + 2);\n\n[0.1, 0.2, 0.4, 0.7, 1.0].forEach((g, i) => {\n  setTimeout(() => {\n    gainNode.gain.value = g;\n    console.log(gainToDb(g).toFixed(1) + \" dB\");\n  }, i * 300);\n});\n",
+   "tests": [
+    {
+     "name": "Gain 1.0 = 0.00 dB",
+     "code": "{{FUNC}}\nconsole.log(gainToDb(1).toFixed(2));",
+     "expected": "0.00\n"
+    },
+    {
+     "name": "Gain 0.5 = -6.02 dB",
+     "code": "{{FUNC}}\nconsole.log(gainToDb(0.5).toFixed(2));",
+     "expected": "-6.02\n"
+    },
+    {
+     "name": "Gain 0.1 = -20.00 dB",
+     "code": "{{FUNC}}\nconsole.log(gainToDb(0.1).toFixed(2));",
+     "expected": "-20.00\n"
+    },
+    {
+     "name": "Gain 2.0 = 6.02 dB",
+     "code": "{{FUNC}}\nconsole.log(gainToDb(2).toFixed(2));",
+     "expected": "6.02\n"
+    }
+   ]
+  },
+  {
+   "id": "lfo",
+   "title": "Low-Frequency Oscillator",
+   "chapterId": "effects-and-timbre",
+   "content": "## LFO — Low-Frequency Oscillator\n\nA **Low-Frequency Oscillator (LFO)** is a sine wave oscillating too slowly to hear as pitch (typically 0.1–20 Hz). Instead, it **modulates** other parameters over time to create effects.\n\n### LFO Formula\n\n```\nlfoValue(t, rate, depth) = depth × sin(2π × rate × t)\n```\n\n- `t` — time in seconds\n- `rate` — oscillation frequency in Hz\n- `depth` — amplitude (range: −depth to +depth)\n\n### Common LFO Uses\n\n| Modulation target | Effect |\n|-------------------|--------|\n| Gain | Tremolo (volume wobble) |\n| Pitch | Vibrato (pitch wobble) |\n| Filter cutoff | Wah / auto-wah |\n| Pan | Auto-pan |\n\n### Example: Tremolo at 4 Hz, depth 0.4\n\nThe gain oscillates between 0.1 and 0.9 four times per second.\n\n### Your Task\n\nImplement `lfoValue(t, rate, depth)` returning the oscillator value.\n\nRun your code to hear tremolo (LFO applied to gain).",
+   "starterCode": "function lfoValue(t, rate, depth) {\n  // depth × sin(2π × rate × t)\n  return 0;\n}\n\nconsole.log(lfoValue(0, 4, 1).toFixed(4));       // 0.0000\nconsole.log(lfoValue(0.25, 1, 1).toFixed(4));    // 1.0000 (quarter period of 1Hz)\nconsole.log(lfoValue(0.0625, 4, 0.5).toFixed(4)); // 0.5000 (quarter period of 4Hz)\n\n// Tremolo: LFO at 4 Hz modulating gain\nconst ac = new AudioContext();\nconst osc = ac.createOscillator();\nconst gainNode = ac.createGain();\nosc.frequency.value = 440;\nosc.connect(gainNode);\ngainNode.connect(ac.destination);\nosc.start();\nosc.stop(ac.currentTime + 3);\n\n// Manually schedule gain automation using lfoValue\nconst steps = 300;\nconst dur = 3;\nfor (let i = 0; i <= steps; i++) {\n  const t = (i / steps) * dur;\n  const g = 0.5 + lfoValue(t, 4, 0.4); // center 0.5, wobble ±0.4\n  gainNode.gain.setValueAtTime(Math.max(0, Math.min(1, g)), ac.currentTime + t);\n}\n",
+   "solution": "function lfoValue(t, rate, depth) {\n  return depth * Math.sin(2 * Math.PI * rate * t);\n}\n\nconsole.log(lfoValue(0, 4, 1).toFixed(4));        // 0.0000\nconsole.log(lfoValue(0.25, 1, 1).toFixed(4));     // 1.0000\nconsole.log(lfoValue(0.0625, 4, 0.5).toFixed(4)); // 0.5000\n",
+   "tests": [
+    {
+     "name": "lfoValue at t=0 = 0.0000",
+     "code": "{{FUNC}}\nconsole.log(lfoValue(0, 4, 1).toFixed(4));",
+     "expected": "0.0000\n"
+    },
+    {
+     "name": "Quarter period of 1Hz LFO = 1.0000",
+     "code": "{{FUNC}}\nconsole.log(lfoValue(0.25, 1, 1).toFixed(4));",
+     "expected": "1.0000\n"
+    },
+    {
+     "name": "Quarter period of 4Hz LFO, depth 0.5 = 0.5000",
+     "code": "{{FUNC}}\nconsole.log(lfoValue(0.0625, 4, 0.5).toFixed(4));",
+     "expected": "0.5000\n"
+    },
+    {
+     "name": "Half period of 1Hz LFO ≈ 0.0000",
+     "code": "{{FUNC}}\nconsole.log(lfoValue(0.5, 1, 1).toFixed(4));",
+     "expected": "0.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "pattern-onsets",
+   "title": "Drum Patterns",
+   "chapterId": "effects-and-timbre",
+   "content": "## Step Sequencer\n\nA **step sequencer** triggers sounds on a rhythmic grid. Each step is either ON (1) or OFF (0). At a given BPM, you convert the step grid into onset times.\n\n### Formula\n\nEach step is a sixteenth note (1/4 of a beat):\n\n```\nstepDuration = 60 / (bpm × 4)\nonsets = steps where pattern[i] === 1, at time i × stepDuration\n```\n\n### Classic Drum Patterns\n\n```\n// 4-on-the-floor kick (16 steps):\nkick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0]\n\n// Snare on beats 2 and 4:\nsnare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0]\n\n// Closed hi-hat every eighth note:\nhihat: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0]\n```\n\n### Your Task\n\nImplement `patternOnsets(pattern, bpm)` that returns an array of onset times (in seconds) for each active step.\n\nRun your code to hear a basic beat: kick on 1 and 3, hi-hat on every eighth.",
+   "starterCode": "function patternOnsets(pattern, bpm) {\n  const stepDur = 60 / (bpm * 4);\n  // Return an array of times where pattern[i] === 1\n  return [];\n}\n\nconst kick  = [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0];\nconst hihat = [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0];\nconst bpm = 120;\n\nconsole.log(patternOnsets(kick, bpm).map(t => t.toFixed(2)).join(\" \"));\n// 0.00 0.50 1.00 1.50\n\n// Play the beat using sine waves (kick=low, hihat=high)\nconst ac = new AudioContext();\nfunction playHit(freq, onset, dur) {\n  const osc = ac.createOscillator();\n  const gain = ac.createGain();\n  osc.frequency.value = freq;\n  gain.gain.setValueAtTime(0.4, ac.currentTime + onset);\n  gain.gain.linearRampToValueAtTime(0, ac.currentTime + onset + dur);\n  osc.connect(gain);\n  gain.connect(ac.destination);\n  osc.start(ac.currentTime + onset);\n  osc.stop(ac.currentTime + onset + dur + 0.01);\n}\npatternOnsets(kick, bpm).forEach(t => playHit(80, t, 0.12));\npatternOnsets(hihat, bpm).forEach(t => playHit(1200, t, 0.05));\n",
+   "solution": "function patternOnsets(pattern, bpm) {\n  const stepDur = 60 / (bpm * 4);\n  return pattern\n    .map((hit, i) => ({ hit, time: i * stepDur }))\n    .filter(({ hit }) => hit)\n    .map(({ time }) => time);\n}\n\nconst kick  = [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0];\nconst hihat = [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0];\nconst bpm = 120;\n\nconsole.log(patternOnsets(kick, bpm).map(t => t.toFixed(2)).join(\" \"));\n\nconst ac = new AudioContext();\nfunction playHit(freq, onset, dur) {\n  const osc = ac.createOscillator();\n  const gain = ac.createGain();\n  osc.frequency.value = freq;\n  gain.gain.setValueAtTime(0.4, ac.currentTime + onset);\n  gain.gain.linearRampToValueAtTime(0, ac.currentTime + onset + dur);\n  osc.connect(gain);\n  gain.connect(ac.destination);\n  osc.start(ac.currentTime + onset);\n  osc.stop(ac.currentTime + onset + dur + 0.01);\n}\npatternOnsets(kick, bpm).forEach(t => playHit(80, t, 0.12));\npatternOnsets(hihat, bpm).forEach(t => playHit(1200, t, 0.05));\n",
+   "tests": [
+    {
+     "name": "4-on-floor kick at 120 BPM: 0.00 0.50 1.00 1.50",
+     "code": "{{FUNC}}\nconsole.log(patternOnsets([1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0], 120).map(t => t.toFixed(2)).join(\" \"));",
+     "expected": "0.00 0.50 1.00 1.50\n"
+    },
+    {
+     "name": "Two hits at 60 BPM: 0.00 0.50",
+     "code": "{{FUNC}}\nconsole.log(patternOnsets([1,0,1,0], 60).map(t => t.toFixed(2)).join(\" \"));",
+     "expected": "0.00 0.50\n"
+    },
+    {
+     "name": "Off-beats at 60 BPM: 0.25 0.75",
+     "code": "{{FUNC}}\nconsole.log(patternOnsets([0,1,0,1], 60).map(t => t.toFixed(2)).join(\" \"));",
+     "expected": "0.25 0.75\n"
+    },
+    {
+     "name": "Last step only at 120 BPM: 0.38",
+     "code": "{{FUNC}}\nconsole.log(patternOnsets([0,0,0,1], 120).map(t => t.toFixed(2)).join(\" \"));",
+     "expected": "0.38\n"
+    }
+   ]
+  }
+ ]
+}

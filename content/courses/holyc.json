@@ -1,0 +1,479 @@
+{
+ "id": "holyc",
+ "title": "HolyC",
+ "description": "Learn HolyC, the programming language Terry Davis created for TempleOS. Explore range switches, default arguments, compile-time #exe blocks, and a direct relationship with the machine.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><rect x=\"4\" y=\"6\" width=\"24\" height=\"2.5\" rx=\"1\" fill=\"#FFD700\"></rect><rect x=\"4\" y=\"23.5\" width=\"24\" height=\"2.5\" rx=\"1\" fill=\"#FFD700\"></rect><rect x=\"5\" y=\"8.5\" width=\"3.5\" height=\"15\" rx=\"1\" fill=\"#FFD700\"></rect><rect x=\"14.25\" y=\"8.5\" width=\"3.5\" height=\"15\" rx=\"1\" fill=\"#FFD700\"></rect><rect x=\"23.5\" y=\"8.5\" width=\"3.5\" height=\"15\" rx=\"1\" fill=\"#FFD700\"></rect></svg>",
+ "language": "holyc",
+ "runtimeLabel": "Aiwnios HolyC",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "the-temple",
+   "title": "The Temple"
+  },
+  {
+   "id": "types-and-variables",
+   "title": "Types & Variables"
+  },
+  {
+   "id": "control-flow",
+   "title": "Control Flow"
+  },
+  {
+   "id": "functions",
+   "title": "Functions"
+  },
+  {
+   "id": "classes-and-structures",
+   "title": "Classes & Structures"
+  },
+  {
+   "id": "advanced-holyc",
+   "title": "Advanced HolyC"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why HolyC?\n\nHolyC is the programming language Terry A. Davis created for TempleOS — a complete operating system he built alone over more than a decade. It is a C dialect with unique features designed for simplicity, directness, and a close relationship between programmer and machine.\n\n- **No preprocessor** -- HolyC has no `#define`. Metaprogramming is done with `#exe` blocks that run real code at compile time.\n- **No `continue`** -- Intentionally omitted to encourage explicit control flow with `goto`.\n- **Capital built-ins** -- `Print`, `TRUE`, `FALSE` and other built-ins are capitalized to distinguish them from user code.\n- **Default arguments** -- Functions can have default parameter values at any position, unlike C.\n- **Range switch cases** -- `case 1...5:` matches a range of values in a single case.\n- **JIT model** -- HolyC compiles and runs immediately. There is no separate compile step and no `main` function required.\n- **Classes** -- `class` replaces C's `typedef struct`, with cleaner syntax.\n\n## The Story\n\nTerry Davis began working on TempleOS around 2003 after a series of hospitalizations. He believed God had given him a specification for a \"Third Temple\" — a personal, direct interface between humans and the divine — implemented as an operating system.\n\nTempleOS is 100,000 lines of HolyC, written entirely by one person. It includes its own compiler, filesystem (`RedSea`), 2D/3D graphics, music, and a Bible-verse-generating oracle. The entire system runs in ring 0 — there is no user/kernel separation, no memory protection, no networking. Every part of the system is equally accessible to every program.\n\nTerry Davis died in 2018. TempleOS remains a singular achievement: a complete, working operating system, programming language, and development environment created by one human being.\n\n## The Aiwnios Runtime\n\nThis course runs HolyC in your browser using **Aiwnios**, a reimplementation of the TempleOS HolyC compiler that runs on Linux (and, via WebAssembly, in browsers). Aiwnios supports HolyC's core syntax and built-ins, making it possible to learn the language without running TempleOS itself.\n\n## What You Will Learn\n\nThis course contains **16 lessons** organized into **6 chapters**:\n\n1. **The Temple** -- Your first HolyC program, printing output, and comments.\n2. **Types & Variables** -- Integer types, floating point, booleans, and `auto`.\n3. **Control Flow** -- `if`/`else`, switch with ranges, and loops without `continue`.\n4. **Functions** -- Declaring functions, default arguments, and output parameters.\n5. **Classes & Structures** -- Defining classes, member access, and inheritance patterns.\n6. **Advanced HolyC** -- Arrays, pointers, and compile-time expressions with `#exe`.\n\nEach lesson explains a concept, demonstrates it with code, and gives you an exercise to practice.\n\nLet's get started.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## Congratulations\n\nYou have completed all 16 lessons. You now understand HolyC's types, control flow, functions, classes, pointers, and compile-time metaprogramming.\n\nThat is a real accomplishment. HolyC is an unusual language with a singular history, and you have learned its core ideas.\n\n## What to Explore Next\n\n- **TempleOS itself** -- Download and run TempleOS in a virtual machine. Experience HolyC in its native environment: no mouse, no networking, 640×480 16-color display.\n- **Aiwnios** -- Explore the Aiwnios source code on GitHub. It is a complete HolyC compiler and runtime written in C.\n- **The TempleOS source** -- Read Terry's original HolyC code. It is available in the TempleOS distribution and on GitHub mirrors.\n- **`#exe` metaprogramming** -- Explore how `#exe` blocks can generate data structures, precompute tables, and embed constants at compile time.\n- **TempleOS graphics** -- The original TempleOS has a sprite editor, 3D flight simulator, and other programs written in HolyC.\n\n## Build Something\n\n- **A calculator** -- parse and evaluate arithmetic expressions in HolyC\n- **A sorting visualizer** -- implement bubble sort or quicksort and print each step\n- **A number theory program** -- primes, factorization, or the Collatz sequence\n- **A text adventure** -- simple game logic using HolyC's `switch` and functions\n\n## References\n\n- [TempleOS on GitHub](https://github.com/cia-foundation/TempleOS) -- a mirror of the TempleOS source code.\n- [Aiwnios on GitHub](https://github.com/Aiwnios/Aiwnios) -- the HolyC compiler used in this course.\n- [TempleOS Wikipedia](https://en.wikipedia.org/wiki/TempleOS) -- background on the OS and its creator.\n- [The TempleOS Online Documentation](https://templeos.org) -- Terry's original documentation, preserved online.\n- [HolyC Overview](https://en.wikipedia.org/wiki/HolyC) -- a concise summary of the language's features.\n"
+ },
+ "lessons": [
+  {
+   "id": "hello-world",
+   "title": "Hello, World!",
+   "chapterId": "the-temple",
+   "content": "## Your First HolyC Program\n\nHolyC is the programming language Terry Davis created for TempleOS — a C dialect with a unique, direct relationship between code and execution. HolyC programs run immediately: there is no `main` function required. Top-level statements execute as soon as the file is compiled.\n\n### Printing Output\n\nThe built-in `Print` function (capital P) outputs text to the screen. It works like `printf` in C — the first argument is a format string, and it supports format specifiers like `%d` for integers and `%s` for strings:\n\n```holyc\nPrint(\"Hello, World!\\n\");\n```\n\nThe `\\n` is a newline character. HolyC uses the same escape sequences as C.\n\n### No Main Function\n\nUnlike C, Go, or most compiled languages, HolyC does not require a `main` function. The file itself is the program — the compiler JIT-compiles and executes statements top to bottom:\n\n```holyc\n// This runs immediately\nPrint(\"TempleOS lives!\\n\");\nPrint(\"HolyC is simple.\\n\");\n```\n\n### About TempleOS\n\nTempleOS was an operating system created by Terry A. Davis between 2003 and 2013. It was a complete, from-scratch OS including its own compiler, filesystem, graphics, and shell — all written in HolyC. The entire codebase was 100,000 lines of code, written by one person.\n\nTerry believed God specified a 640×480, 16-color display and simple, direct computing. Every aspect of TempleOS was a reflection of that vision.\n\n### Your Task\n\nWrite a program that prints exactly `Hello, World!` followed by a newline.",
+   "starterCode": "// Print \"Hello, World!\" here\n",
+   "solution": "Print(\"Hello, World!\\n\");\n",
+   "tests": [
+    {
+     "name": "prints Hello, World!",
+     "expected": "Hello, World!\n"
+    },
+    {
+     "name": "outputs exactly one line",
+     "code": "Print(\"Hello, World!\\n\");",
+     "expected": "Hello, World!\n"
+    },
+    {
+     "name": "no extra output",
+     "code": "Print(\"Hello, World!\\n\");",
+     "expected": "Hello, World!\n"
+    }
+   ]
+  },
+  {
+   "id": "print-and-output",
+   "title": "Print and Output",
+   "chapterId": "the-temple",
+   "content": "## Print and Output\n\nHolyC's `Print` function is a powerful, printf-compatible built-in. You use it for all text output.\n\n### Format Specifiers\n\n`Print` supports the standard C format specifiers:\n\n| Specifier | Type | Example |\n|-----------|------|---------|\n| `%d` | Signed integer | `Print(\"%d\\n\", 42);` → `42` |\n| `%u` | Unsigned integer | `Print(\"%u\\n\", 255);` → `255` |\n| `%f` | Floating point | `Print(\"%f\\n\", 3.14);` → `3.140000` |\n| `%s` | String | `Print(\"%s\\n\", \"hi\");` → `hi` |\n| `%c` | Character | `Print(\"%c\\n\", 65);` → `A` |\n| `%x` | Hexadecimal | `Print(\"%x\\n\", 255);` → `ff` |\n\n### Multiple Values\n\nYou can print multiple values in one call:\n\n```holyc\nPrint(\"x=%d y=%d\\n\", 10, 20);\n```\n\nThis prints: `x=10 y=20`\n\n### String Literals\n\nHolyC string literals use double quotes. Escape sequences work as in C:\n\n- `\\n` — newline\n- `\\t` — tab\n- `\\\\` — backslash\n- `\\\"` — double quote\n\n```holyc\nPrint(\"Line 1\\nLine 2\\n\");\nPrint(\"Tab:\\there\\n\");\n```\n\n### Your Task\n\nPrint three lines:\n1. `Name: HolyC`\n2. `Version: 1`\n3. `Year: 1999`\n\nEach on its own line.",
+   "starterCode": "// Print three lines about HolyC\n",
+   "solution": "Print(\"Name: HolyC\\n\");\nPrint(\"Version: %d\\n\", 1);\nPrint(\"Year: %d\\n\", 1999);\n",
+   "tests": [
+    {
+     "name": "prints three lines",
+     "expected": "Name: HolyC\nVersion: 1\nYear: 1999\n"
+    },
+    {
+     "name": "first line is Name: HolyC",
+     "code": "Print(\"Name: %s\\n\", \"HolyC\");",
+     "expected": "Name: HolyC\n"
+    },
+    {
+     "name": "prints Version and Year with format specifiers",
+     "code": "Print(\"Version: %d\\nYear: %d\\n\", 1, 1999);",
+     "expected": "Version: 1\nYear: 1999\n"
+    }
+   ]
+  },
+  {
+   "id": "comments",
+   "title": "Comments",
+   "chapterId": "the-temple",
+   "content": "## Comments\n\nHolyC supports the same comment styles as C.\n\n### Single-Line Comments\n\nUse `//` to comment out the rest of a line:\n\n```holyc\n// This is a comment — the compiler ignores this line\nPrint(\"Active code\\n\");  // Inline comment\n```\n\n### Multi-Line Comments\n\nUse `/* ... */` to span multiple lines:\n\n```holyc\n/*\n  This is a block comment.\n  It can span as many lines as needed.\n  The compiler ignores everything between the delimiters.\n*/\nPrint(\"Running\\n\");\n```\n\n### Why Comment?\n\nTerry Davis wrote TempleOS with extensive comments explaining his design choices, references to scripture, and technical rationale. Good comments make code self-explanatory — they explain *why*, not just *what*.\n\n```holyc\n// Multiply by 2 using a left shift (faster on some CPUs)\nI64 doubled = value << 1;\n```\n\n### Your Task\n\nWrite a program with:\n- A single-line comment explaining what the program does\n- A block comment with your name\n- A `Print` call that outputs `TempleOS`\n\nThe output must be exactly `TempleOS` followed by a newline.",
+   "starterCode": "// TODO: add a single-line comment\n\n/*\n  TODO: add a block comment\n*/\n\n// Print \"TempleOS\"\n",
+   "solution": "// This program prints the name of the OS\n/*\n  Written in the spirit of Terry Davis\n*/\nPrint(\"TempleOS\\n\");\n",
+   "tests": [
+    {
+     "name": "prints TempleOS",
+     "expected": "TempleOS\n"
+    },
+    {
+     "name": "comments do not produce output",
+     "code": "// This is a comment\n/* block comment */\nPrint(\"TempleOS\\n\");",
+     "expected": "TempleOS\n"
+    },
+    {
+     "name": "only TempleOS is printed",
+     "code": "/* multi\nline\ncomment */\n// single line\nPrint(\"TempleOS\\n\");",
+     "expected": "TempleOS\n"
+    }
+   ]
+  },
+  {
+   "id": "integer-types",
+   "title": "Integer Types",
+   "chapterId": "types-and-variables",
+   "content": "## Integer Types\n\nHolyC has explicit integer types that encode both signedness and size. Every type name is capitalized.\n\n### Signed Integer Types\n\n| Type | Size | Range |\n|------|------|-------|\n| `I8` | 8-bit | −128 to 127 |\n| `I16` | 16-bit | −32,768 to 32,767 |\n| `I32` | 32-bit | −2,147,483,648 to 2,147,483,647 |\n| `I64` | 64-bit | −9.2 × 10¹⁸ to 9.2 × 10¹⁸ |\n\n### Unsigned Integer Types\n\n| Type | Size | Range |\n|------|------|-------|\n| `U8` | 8-bit | 0 to 255 |\n| `U16` | 16-bit | 0 to 65,535 |\n| `U32` | 32-bit | 0 to 4,294,967,295 |\n| `U64` | 64-bit | 0 to 1.8 × 10¹⁹ |\n\n### Declaring Variables\n\n```holyc\nI64 population = 8000000000;\nI32 year = 2024;\nI8 small = 127;\nU8 byte_val = 255;\n```\n\n### Arithmetic\n\nAll standard arithmetic operators work as in C: `+`, `-`, `*`, `/`, `%`.\n\nHolyC also has the exponentiation operator `**`:\n\n```holyc\nI64 squared = 5 ** 2;  // 25\nI64 cubed   = 3 ** 3;  // 27\n```\n\n### Your Task\n\nDeclare an `I64` variable `a = 12` and an `I64` variable `b = 5`. Print the result of `a * b` on one line.\n\nExpected output: `60`",
+   "starterCode": "I64 a = 12;\nI64 b = 5;\n// Print a * b\n",
+   "solution": "I64 a = 12;\nI64 b = 5;\nPrint(\"%d\\n\", a * b);\n",
+   "tests": [
+    {
+     "name": "prints 60",
+     "expected": "60\n"
+    },
+    {
+     "name": "I64 addition works",
+     "code": "I64 a = 12;\nI64 b = 5;\nPrint(\"%d\\n\", a + b);",
+     "expected": "17\n"
+    },
+    {
+     "name": "I64 modulus works",
+     "code": "I64 a = 12;\nI64 b = 5;\nPrint(\"%d\\n\", a % b);",
+     "expected": "2\n"
+    }
+   ]
+  },
+  {
+   "id": "floating-point",
+   "title": "Floating Point",
+   "chapterId": "types-and-variables",
+   "content": "## Floating Point\n\nHolyC has one floating-point type: `F64`, a 64-bit double-precision float. This is equivalent to C's `double`.\n\n### Declaring Floats\n\n```holyc\nF64 pi = 3.14159;\nF64 e  = 2.71828;\nF64 temperature = -17.5;\n```\n\n### Arithmetic\n\nFloat arithmetic works exactly as in C. Integer literals are automatically promoted:\n\n```holyc\nF64 x = 1.5;\nF64 y = x * 2.0;   // 3.0\nF64 z = x + 0.5;   // 2.0\n```\n\n### Printing Floats\n\nUse `%f` for standard decimal output, or `%.Nf` to control decimal places:\n\n```holyc\nF64 pi = 3.14159;\nPrint(\"%f\\n\", pi);     // 3.141590\nPrint(\"%.2f\\n\", pi);  // 3.14\nPrint(\"%.4f\\n\", pi);  // 3.1416\n```\n\n### Mixing Integers and Floats\n\nYou can assign an integer to a float variable; HolyC converts it automatically:\n\n```holyc\nF64 half = 1.0 / 2.0;   // 0.5   (float division)\nI64 whole = 1 / 2;      // 0     (integer division truncates)\n```\n\n### Your Task\n\nCompute the area of a circle with radius `7.0` using `pi = 3.14159`.\n\nFormula: `area = pi * r * r`\n\nPrint the result with 2 decimal places: `153.94`",
+   "starterCode": "F64 pi = 3.14159;\nF64 r = 7.0;\n// Compute and print the area with 2 decimal places\n",
+   "solution": "F64 pi = 3.14159;\nF64 r = 7.0;\nF64 area = pi * r * r;\nPrint(\"%.2f\\n\", area);\n",
+   "tests": [
+    {
+     "name": "prints circle area",
+     "expected": "153.94\n"
+    },
+    {
+     "name": "area with radius 1.0",
+     "code": "F64 pi = 3.14159;\nF64 r = 1.0;\nF64 area = pi * r * r;\nPrint(\"%.2f\\n\", area);",
+     "expected": "3.14\n"
+    },
+    {
+     "name": "area with radius 10.0",
+     "code": "F64 pi = 3.14159;\nF64 r = 10.0;\nF64 area = pi * r * r;\nPrint(\"%.2f\\n\", area);",
+     "expected": "314.16\n"
+    }
+   ]
+  },
+  {
+   "id": "booleans-and-auto",
+   "title": "Booleans and Auto",
+   "chapterId": "types-and-variables",
+   "content": "## Booleans and Auto\n\n### The Bool Type\n\nHolyC has a `Bool` type (capital B) with two constants: `TRUE` and `FALSE`.\n\n```holyc\nBool is_ready = TRUE;\nBool is_done  = FALSE;\n```\n\nInternally, `Bool` is an integer: `TRUE` is `1` and `FALSE` is `0`. You can print booleans with `%d`:\n\n```holyc\nBool flag = TRUE;\nPrint(\"%d\\n\", flag);  // prints: 1\n```\n\n### Using Booleans in Conditions\n\nBooleans work naturally in `if` statements:\n\n```holyc\nBool found = TRUE;\nif (found) {\n  Print(\"Found it!\\n\");\n}\n\nBool empty = FALSE;\nif (!empty) {\n  Print(\"Not empty\\n\");\n}\n```\n\n### Auto Type Inference\n\nThe `auto` keyword lets the compiler infer the type from the initializer — similar to `var` in other languages:\n\n```holyc\nauto count = 42;         // inferred as I64\nauto message = \"hello\";  // inferred as U8* (string pointer)\nauto ratio = 3.14;       // inferred as F64\n```\n\n`auto` is useful when the type is obvious from context and you want to avoid repetition.\n\n### Your Task\n\nDeclare a `Bool` variable `logged_in = TRUE` and an `auto` variable `username = \"terry\"`.\n\nIf `logged_in` is true, print: `Welcome, terry`\n\nOtherwise print: `Access denied`",
+   "starterCode": "Bool logged_in = TRUE;\nauto username = \"terry\";\n// Print the appropriate message\n",
+   "solution": "Bool logged_in = TRUE;\nauto username = \"terry\";\nif (logged_in) {\n  Print(\"Welcome, %s\\n\", username);\n} else {\n  Print(\"Access denied\\n\");\n}\n",
+   "tests": [
+    {
+     "name": "prints welcome message",
+     "expected": "Welcome, terry\n"
+    },
+    {
+     "name": "prints access denied when logged out",
+     "code": "Bool logged_in = FALSE;\nauto username = \"terry\";\nif (logged_in) {\n  Print(\"Welcome, %s\\n\", username);\n} else {\n  Print(\"Access denied\\n\");\n}",
+     "expected": "Access denied\n"
+    },
+    {
+     "name": "Bool TRUE equals 1",
+     "code": "Bool flag = TRUE;\nPrint(\"%d\\n\", flag);",
+     "expected": "1\n"
+    }
+   ]
+  },
+  {
+   "id": "if-else",
+   "title": "If and Else",
+   "chapterId": "control-flow",
+   "content": "## If and Else\n\nHolyC's `if`/`else` syntax is identical to C. The condition must be in parentheses, and the body can be a single statement or a block in braces.\n\n### Basic If\n\n```holyc\nI64 x = 10;\nif (x > 5) {\n  Print(\"x is greater than 5\\n\");\n}\n```\n\n### If-Else\n\n```holyc\nI64 score = 72;\nif (score >= 90) {\n  Print(\"A\\n\");\n} else {\n  Print(\"Not A\\n\");\n}\n```\n\n### If-Else If-Else\n\n```holyc\nI64 score = 85;\nif (score >= 90) {\n  Print(\"A\\n\");\n} else if (score >= 80) {\n  Print(\"B\\n\");\n} else if (score >= 70) {\n  Print(\"C\\n\");\n} else {\n  Print(\"F\\n\");\n}\n```\n\n### Comparison Operators\n\n| Operator | Meaning |\n|----------|---------|\n| `==` | Equal |\n| `!=` | Not equal |\n| `<` | Less than |\n| `>` | Greater than |\n| `<=` | Less than or equal |\n| `>=` | Greater than or equal |\n\n### Logical Operators\n\n- `&&` — logical AND\n- `||` — logical OR\n- `!` — logical NOT\n\n```holyc\nI64 age = 25;\nBool has_id = TRUE;\nif (age >= 18 && has_id) {\n  Print(\"Access granted\\n\");\n}\n```\n\n### Your Task\n\nGiven `I64 temp = 35`:\n- If `temp > 30`, print `Hot`\n- If `temp > 20`, print `Warm`\n- Otherwise print `Cool`",
+   "starterCode": "I64 temp = 35;\n// Print Hot, Warm, or Cool based on temp\n",
+   "solution": "I64 temp = 35;\nif (temp > 30) {\n  Print(\"Hot\\n\");\n} else if (temp > 20) {\n  Print(\"Warm\\n\");\n} else {\n  Print(\"Cool\\n\");\n}\n",
+   "tests": [
+    {
+     "name": "prints Hot for 35",
+     "expected": "Hot\n"
+    },
+    {
+     "name": "prints Warm for 25",
+     "code": "I64 temp = 25;\nif (temp > 30) {\n  Print(\"Hot\\n\");\n} else if (temp > 20) {\n  Print(\"Warm\\n\");\n} else {\n  Print(\"Cool\\n\");\n}",
+     "expected": "Warm\n"
+    },
+    {
+     "name": "prints Cool for 15",
+     "code": "I64 temp = 15;\nif (temp > 30) {\n  Print(\"Hot\\n\");\n} else if (temp > 20) {\n  Print(\"Warm\\n\");\n} else {\n  Print(\"Cool\\n\");\n}",
+     "expected": "Cool\n"
+    }
+   ]
+  },
+  {
+   "id": "switch-statements",
+   "title": "Switch Statements",
+   "chapterId": "control-flow",
+   "content": "## Switch Statements\n\nHolyC's `switch` works like C's, with one powerful addition: **range cases**.\n\n### Basic Switch\n\n```holyc\nI64 day = 3;\nswitch (day) {\n  case 1: Print(\"Monday\\n\");    break;\n  case 2: Print(\"Tuesday\\n\");   break;\n  case 3: Print(\"Wednesday\\n\"); break;\n  case 4: Print(\"Thursday\\n\");  break;\n  case 5: Print(\"Friday\\n\");    break;\n  default: Print(\"Weekend\\n\");  break;\n}\n```\n\n### Range Cases\n\nHolyC extends `switch` with a range syntax using `...`:\n\n```holyc\nI64 score = 85;\nswitch (score) {\n  case 90...100: Print(\"A\\n\"); break;\n  case 80...89:  Print(\"B\\n\"); break;\n  case 70...79:  Print(\"C\\n\"); break;\n  case 60...69:  Print(\"D\\n\"); break;\n  default:       Print(\"F\\n\"); break;\n}\n```\n\nThe range `case 80...89:` matches any value from 80 to 89, inclusive. This eliminates the need for a chain of `if-else if` comparisons.\n\n### Fall-Through\n\nWithout a `break`, execution falls through to the next case (same as C):\n\n```holyc\nI64 x = 1;\nswitch (x) {\n  case 1:\n  case 2:\n    Print(\"one or two\\n\");\n    break;\n  case 3:\n    Print(\"three\\n\");\n    break;\n}\n```\n\n### Your Task\n\nGiven `I64 month = 7`, use a `switch` with range cases to print the season:\n- Months 3–5: `Spring`\n- Months 6–8: `Summer`\n- Months 9–11: `Autumn`\n- Months 12, 1, 2: `Winter`",
+   "starterCode": "I64 month = 7;\n// Use switch with range cases to print the season\n",
+   "solution": "I64 month = 7;\nswitch (month) {\n  case 3...5:  Print(\"Spring\\n\"); break;\n  case 6...8:  Print(\"Summer\\n\"); break;\n  case 9...11: Print(\"Autumn\\n\"); break;\n  default:     Print(\"Winter\\n\"); break;\n}\n",
+   "tests": [
+    {
+     "name": "prints Summer for month 7",
+     "expected": "Summer\n"
+    },
+    {
+     "name": "prints Spring for month 4",
+     "code": "I64 month = 4;\nswitch (month) {\n  case 3...5:  Print(\"Spring\\n\"); break;\n  case 6...8:  Print(\"Summer\\n\"); break;\n  case 9...11: Print(\"Autumn\\n\"); break;\n  default:     Print(\"Winter\\n\"); break;\n}",
+     "expected": "Spring\n"
+    },
+    {
+     "name": "prints Winter for month 1",
+     "code": "I64 month = 1;\nswitch (month) {\n  case 3...5:  Print(\"Spring\\n\"); break;\n  case 6...8:  Print(\"Summer\\n\"); break;\n  case 9...11: Print(\"Autumn\\n\"); break;\n  default:     Print(\"Winter\\n\"); break;\n}",
+     "expected": "Winter\n"
+    }
+   ]
+  },
+  {
+   "id": "loops",
+   "title": "Loops",
+   "chapterId": "control-flow",
+   "content": "## Loops\n\nHolyC supports `for` and `while` loops — identical to C. There is one important difference: **HolyC has no `continue` keyword**.\n\n### For Loop\n\n```holyc\nfor (I64 i = 0; i < 5; i++) {\n  Print(\"%d\\n\", i);\n}\n```\n\nOutput:\n```\n0\n1\n2\n3\n4\n```\n\n### While Loop\n\n```holyc\nI64 n = 1;\nwhile (n <= 4) {\n  Print(\"%d\\n\", n);\n  n++;\n}\n```\n\n### No Continue — Use Goto\n\nHolyC intentionally omits `continue`. To skip the rest of a loop body for an iteration, use `goto` to jump to a label at the end of the body:\n\n```holyc\nfor (I64 i = 0; i < 6; i++) {\n  if (i == 3) goto skip;\n  Print(\"%d\\n\", i);\n  skip:;\n}\n```\n\nOutput:\n```\n0\n1\n2\n4\n5\n```\n\nThe label `skip:` sits just before the closing brace. The semicolon after the label is required because a label must be followed by a statement (an empty statement `;` works).\n\nThis design forces explicit control flow — Terry Davis believed it made code easier to reason about.\n\n### Your Task\n\nPrint the sum of all integers from 1 to 10.\n\nExpected output: `55`",
+   "starterCode": "I64 sum = 0;\n// Use a for loop to sum 1..10, then print the result\n",
+   "solution": "I64 sum = 0;\nfor (I64 i = 1; i <= 10; i++) {\n  sum = sum + i;\n}\nPrint(\"%d\\n\", sum);\n",
+   "tests": [
+    {
+     "name": "prints sum 1 to 10",
+     "expected": "55\n"
+    },
+    {
+     "name": "while loop sums correctly",
+     "code": "I64 sum = 0;\nI64 i = 1;\nwhile (i <= 10) {\n  sum = sum + i;\n  i++;\n}\nPrint(\"%d\\n\", sum);",
+     "expected": "55\n"
+    },
+    {
+     "name": "for loop counts 0 to 4",
+     "code": "for (I64 i = 0; i < 5; i++) {\n  Print(\"%d\\n\", i);\n}",
+     "expected": "0\n1\n2\n3\n4\n"
+    }
+   ]
+  },
+  {
+   "id": "functions",
+   "title": "Functions",
+   "chapterId": "functions",
+   "content": "## Functions\n\nIn HolyC, functions are declared by writing the return type first, then the function name, then parameters in parentheses.\n\n### Syntax\n\n```holyc\nReturnType FunctionName(ParamType param1, ParamType param2) {\n  // body\n  return value;\n}\n```\n\n### Example\n\n```holyc\nI64 Add(I64 a, I64 b) {\n  return a + b;\n}\n\nI64 result = Add(3, 4);\nPrint(\"%d\\n\", result);  // 7\n```\n\n### Void Functions\n\nUse `U0` as the return type for functions that return nothing (equivalent to C's `void`):\n\n```holyc\nU0 Greet(U8 *name) {\n  Print(\"Hello, %s!\\n\", name);\n}\n\nGreet(\"Terry\");  // Hello, Terry!\n```\n\n### Forward Declarations\n\nIn HolyC, functions can call other functions defined later in the file — the compiler handles forward references automatically. This is a convenience over C where you'd need prototypes.\n\n### Recursion\n\nRecursive functions work as expected:\n\n```holyc\nI64 Factorial(I64 n) {\n  if (n <= 1) return 1;\n  return n * Factorial(n - 1);\n}\n\nPrint(\"%d\\n\", Factorial(5));  // 120\n```\n\n### Your Task\n\nWrite a function `I64 Square(I64 n)` that returns `n * n`. Call it with `9` and print the result.\n\nExpected output: `81`",
+   "starterCode": "// Define Square here\n\n// Call it with 9 and print the result\n",
+   "solution": "I64 Square(I64 n) {\n  return n * n;\n}\n\nPrint(\"%d\\n\", Square(9));\n",
+   "tests": [
+    {
+     "name": "Square(9) returns 81",
+     "code": "{{FUNC}}\nPrint(\"%d\\n\", Square(9));",
+     "expected": "81\n"
+    },
+    {
+     "name": "Square(5) returns 25",
+     "code": "{{FUNC}}\nPrint(\"%d\\n\", Square(5));",
+     "expected": "25\n"
+    },
+    {
+     "name": "Square(0) returns 0",
+     "code": "{{FUNC}}\nPrint(\"%d\\n\", Square(0));",
+     "expected": "0\n"
+    }
+   ]
+  },
+  {
+   "id": "default-arguments",
+   "title": "Default Arguments",
+   "chapterId": "functions",
+   "content": "## Default Arguments\n\nHolyC supports **default argument values** — a feature that C does not have. You can specify a default for any parameter by writing `= value` after the type:\n\n```holyc\nI64 Multiply(I64 a, I64 b=2) {\n  return a * b;\n}\n\nPrint(\"%d\\n\", Multiply(5));     // 10  (b defaults to 2)\nPrint(\"%d\\n\", Multiply(5, 3));  // 15  (b is 3)\n```\n\n### Any Position\n\nUnlike C++, HolyC allows default arguments at **any position**, not just the end:\n\n```holyc\nI64 Clamp(I64 value, I64 lo=0, I64 hi=100) {\n  if (value < lo) return lo;\n  if (value > hi) return hi;\n  return value;\n}\n\nPrint(\"%d\\n\", Clamp(150));        // 100\nPrint(\"%d\\n\", Clamp(-5));         // 0\nPrint(\"%d\\n\", Clamp(50, 0, 100)); // 50\n```\n\n### Practical Use\n\nDefault arguments reduce boilerplate for functions that are commonly called with the same values:\n\n```holyc\nU0 PrintHeader(U8 *title, U8 *border=\"===\") {\n  Print(\"%s\\n\", border);\n  Print(\"%s\\n\", title);\n  Print(\"%s\\n\", border);\n}\n\nPrintHeader(\"Welcome\");          // uses === borders\nPrintHeader(\"Error\", \"!!!\");     // uses !!! borders\n```\n\n### Your Task\n\nWrite a function `I64 Power(I64 base, I64 exp=2)` that raises `base` to the power `exp` using a loop.\n\nCall it as `Power(4)` (should return `16`) and `Power(2, 8)` (should return `256`).",
+   "starterCode": "// Define Power(base, exp=2) using a loop\n\n// Print Power(4) and Power(2, 8)\n",
+   "solution": "I64 Power(I64 base, I64 exp=2) {\n  I64 result = 1;\n  for (I64 i = 0; i < exp; i++) {\n    result = result * base;\n  }\n  return result;\n}\n\nPrint(\"%d\\n\", Power(4));\nPrint(\"%d\\n\", Power(2, 8));\n",
+   "tests": [
+    {
+     "name": "Power(4) returns 16",
+     "code": "{{FUNC}}\nPrint(\"%d\\n\", Power(4));",
+     "expected": "16\n"
+    },
+    {
+     "name": "Power(2, 8) returns 256",
+     "code": "{{FUNC}}\nPrint(\"%d\\n\", Power(2, 8));",
+     "expected": "256\n"
+    },
+    {
+     "name": "Power(3) returns 9 (default exp=2)",
+     "code": "{{FUNC}}\nPrint(\"%d\\n\", Power(3));",
+     "expected": "9\n"
+    }
+   ]
+  },
+  {
+   "id": "multiple-return",
+   "title": "Multiple Return Values",
+   "chapterId": "functions",
+   "content": "## Multiple Return Values\n\nHolyC functions can only return a single value, like C. To return multiple values, you use **output parameters** — pointers that the function writes into.\n\n### Output Parameters\n\nPass pointers as extra arguments, and the function writes its results through them using the dereference operator `*`:\n\n```holyc\nU0 Divide(I64 a, I64 b, I64 *quotient, I64 *remainder) {\n  *quotient  = a / b;\n  *remainder = a % b;\n}\n\nI64 q, r;\nDivide(17, 5, &q, &r);\nPrint(\"17 / 5 = %d remainder %d\\n\", q, r);\n// 17 / 5 = 3 remainder 2\n```\n\nThe `&` operator takes the **address** of a variable, giving a pointer to it.\nThe `*` operator on the left of an assignment **dereferences** the pointer and writes through it.\n\n### Another Example: Min and Max\n\n```holyc\nU0 MinMax(I64 a, I64 b, I64 *mn, I64 *mx) {\n  if (a < b) {\n    *mn = a;\n    *mx = b;\n  } else {\n    *mn = b;\n    *mx = a;\n  }\n}\n\nI64 lo, hi;\nMinMax(7, 3, &lo, &hi);\nPrint(\"min=%d max=%d\\n\", lo, hi);\n// min=3 max=7\n```\n\n### Returning a Struct\n\nFor complex return values, you can define a `class` and return it by value:\n\n```holyc\nclass Pair {\n  I64 first, second;\n};\n\nPair MakePair(I64 a, I64 b) {\n  Pair p;\n  p.first  = a;\n  p.second = b;\n  return p;\n}\n\nPair result = MakePair(10, 20);\nPrint(\"%d %d\\n\", result.first, result.second);\n```\n\n### Your Task\n\nWrite `U0 Swap(I64 *a, I64 *b)` that swaps the values at two pointers.\n\nThen declare `I64 x = 3` and `I64 y = 9`, swap them, and print `x=%d y=%d`.\n\nExpected output: `x=9 y=3`",
+   "starterCode": "// Define Swap here\n\nI64 x = 3;\nI64 y = 9;\n// Call Swap and print x and y\n",
+   "solution": "U0 Swap(I64 *a, I64 *b) {\n  I64 tmp = *a;\n  *a = *b;\n  *b = tmp;\n}\n\nI64 x = 3;\nI64 y = 9;\nSwap(&x, &y);\nPrint(\"x=%d y=%d\\n\", x, y);\n",
+   "tests": [
+    {
+     "name": "swaps correctly",
+     "expected": "x=9 y=3\n"
+    },
+    {
+     "name": "Swap with equal values",
+     "code": "{{FUNC}}\nI64 x = 5;\nI64 y = 5;\nSwap(&x, &y);\nPrint(\"x=%d y=%d\\n\", x, y);",
+     "expected": "x=5 y=5\n"
+    },
+    {
+     "name": "Swap with negative values",
+     "code": "{{FUNC}}\nI64 x = -1;\nI64 y = 42;\nSwap(&x, &y);\nPrint(\"x=%d y=%d\\n\", x, y);",
+     "expected": "x=42 y=-1\n"
+    }
+   ]
+  },
+  {
+   "id": "classes",
+   "title": "Classes",
+   "chapterId": "classes-and-structures",
+   "content": "## Classes\n\nHolyC uses `class` instead of C's `struct`/`typedef struct`. A class is a value type that groups related data together.\n\n### Defining a Class\n\n```holyc\nclass Point {\n  I64 x, y;\n};\n```\n\nThe semicolon after the closing brace is required (same as C structs).\n\n### Creating Instances\n\nDeclare a variable of the class type and set its members using the dot operator `.`:\n\n```holyc\nPoint p;\np.x = 10;\np.y = 20;\nPrint(\"x=%d y=%d\\n\", p.x, p.y);\n```\n\n### Pointers to Classes\n\nUse `->` to access members through a pointer:\n\n```holyc\nPoint p;\np.x = 5;\np.y = 8;\n\nPoint *ptr = &p;\nPrint(\"x=%d y=%d\\n\", ptr->x, ptr->y);\n```\n\n### Classes as Function Parameters\n\nPass instances by value or by pointer:\n\n```holyc\nclass Rectangle {\n  I64 width, height;\n};\n\nI64 Area(Rectangle *r) {\n  return r->width * r->height;\n}\n\nRectangle rect;\nrect.width  = 6;\nrect.height = 4;\nPrint(\"Area: %d\\n\", Area(&rect));  // Area: 24\n```\n\n### String Members\n\nA `U8 *` member holds a pointer to a string:\n\n```holyc\nclass Person {\n  U8 *name;\n  I64 age;\n};\n\nPerson p;\np.name = \"Terry\";\np.age  = 37;\nPrint(\"%s is %d years old\\n\", p.name, p.age);\n```\n\n### Your Task\n\nDefine a class `Circle` with an `F64 radius` field. Write a function `F64 Circumference(Circle *c)` that returns `2 * 3.14159 * c->radius`.\n\nCreate a circle with radius `5.0` and print the circumference with 2 decimal places.\n\nExpected output: `31.42`",
+   "starterCode": "// Define Circle class and Circumference function\n\n// Create a Circle with radius 5.0 and print circumference\n",
+   "solution": "class Circle {\n  F64 radius;\n};\n\nF64 Circumference(Circle *c) {\n  return 2.0 * 3.14159 * c->radius;\n}\n\nCircle circ;\ncirc.radius = 5.0;\nPrint(\"%.2f\\n\", Circumference(&circ));\n",
+   "tests": [
+    {
+     "name": "prints circumference of radius 5",
+     "expected": "31.42\n"
+    },
+    {
+     "name": "circumference of radius 1",
+     "code": "{{FUNC}}\nCircle c;\nc.radius = 1.0;\nPrint(\"%.2f\\n\", Circumference(&c));",
+     "expected": "6.28\n"
+    },
+    {
+     "name": "circumference of radius 10",
+     "code": "{{FUNC}}\nCircle c;\nc.radius = 10.0;\nPrint(\"%.2f\\n\", Circumference(&c));",
+     "expected": "62.83\n"
+    }
+   ]
+  },
+  {
+   "id": "inheritance",
+   "title": "Inheritance",
+   "chapterId": "classes-and-structures",
+   "content": "## Inheritance\n\nHolyC supports a form of class inheritance. A class can embed another class as its first member, and in some HolyC implementations, a child class can be used wherever the parent class is expected.\n\n### Embedding (Composition)\n\nThe most reliable pattern is explicit embedding — include the parent class as a named member:\n\n```holyc\nclass Animal {\n  U8 *name;\n  U8 *sound;\n};\n\nclass Dog {\n  Animal base;\n  U8 *breed;\n};\n\nDog d;\nd.base.name  = \"Rex\";\nd.base.sound = \"Woof\";\nd.breed      = \"Labrador\";\n\nPrint(\"%s (%s) says %s\\n\", d.base.name, d.breed, d.base.sound);\n// Rex (Labrador) says Woof\n```\n\n### Polymorphism via Pointers\n\nBy casting a `Dog *` to an `Animal *`, you can pass different \"subtypes\" to the same function:\n\n```holyc\nclass Animal {\n  U8 *name;\n  U8 *sound;\n};\n\nU0 Speak(Animal *a) {\n  Print(\"%s says %s\\n\", a->name, a->sound);\n}\n\nAnimal cat;\ncat.name  = \"Cat\";\ncat.sound = \"Meow\";\n\nAnimal dog;\ndog.name  = \"Dog\";\ndog.sound = \"Woof\";\n\nSpeak(&cat);\nSpeak(&dog);\n```\n\nThis works because both `cat` and `dog` are the same type (`Animal`), but in larger programs you would use the embedding approach and cast the pointer.\n\n### Your Task\n\nDefine an `Animal` class with `U8 *name` and `U8 *sound` fields. Write a `U0 Speak(Animal *a)` function that prints `NAME says SOUND`.\n\nCreate two animals: a `\"Cow\"` that says `\"Moo\"` and a `\"Duck\"` that says `\"Quack\"`. Call `Speak` on each.\n\nExpected output:\n```\nCow says Moo\nDuck says Quack\n```",
+   "starterCode": "// Define Animal class and Speak function\n\n// Create Cow and Duck animals and call Speak on each\n",
+   "solution": "class Animal {\n  U8 *name;\n  U8 *sound;\n};\n\nU0 Speak(Animal *a) {\n  Print(\"%s says %s\\n\", a->name, a->sound);\n}\n\nAnimal cow;\ncow.name  = \"Cow\";\ncow.sound = \"Moo\";\n\nAnimal duck;\nduck.name  = \"Duck\";\nduck.sound = \"Quack\";\n\nSpeak(&cow);\nSpeak(&duck);\n",
+   "tests": [
+    {
+     "name": "prints animal sounds",
+     "expected": "Cow says Moo\nDuck says Quack\n"
+    },
+    {
+     "name": "Speak works with a Cat",
+     "code": "{{FUNC}}\nAnimal cat;\ncat.name = \"Cat\";\ncat.sound = \"Meow\";\nSpeak(&cat);",
+     "expected": "Cat says Meow\n"
+    },
+    {
+     "name": "Speak works with a Dog",
+     "code": "{{FUNC}}\nAnimal dog;\ndog.name = \"Dog\";\ndog.sound = \"Woof\";\nSpeak(&dog);",
+     "expected": "Dog says Woof\n"
+    }
+   ]
+  },
+  {
+   "id": "arrays-and-pointers",
+   "title": "Arrays and Pointers",
+   "chapterId": "advanced-holyc",
+   "content": "## Arrays and Pointers\n\nHolyC arrays and pointers work exactly like C. An array is a contiguous block of memory, and the array name decays to a pointer to its first element.\n\n### Declaring Arrays\n\n```holyc\nI64 numbers[5];          // 5 I64 values, uninitialized\nI64 primes[4] = {2, 3, 5, 7};  // initialized\n```\n\n### Accessing Elements\n\nUse zero-based indexing with `[]`:\n\n```holyc\nI64 arr[3] = {10, 20, 30};\nPrint(\"%d\\n\", arr[0]);  // 10\nPrint(\"%d\\n\", arr[1]);  // 20\narr[2] = 99;\nPrint(\"%d\\n\", arr[2]);  // 99\n```\n\n### Pointers\n\nA pointer holds the memory address of a value. The `&` operator gets an address; the `*` operator dereferences it:\n\n```holyc\nI64 x = 42;\nI64 *ptr = &x;   // ptr points to x\nPrint(\"%d\\n\", *ptr);   // 42 — dereference to get the value\n*ptr = 100;\nPrint(\"%d\\n\", x);      // 100 — x was modified through ptr\n```\n\n### Pointer Arithmetic\n\nMoving a pointer by an integer moves it by that many elements:\n\n```holyc\nI64 arr[3] = {10, 20, 30};\nI64 *p = arr;       // p points to arr[0]\nPrint(\"%d\\n\", *p);       // 10\np++;                // advance to arr[1]\nPrint(\"%d\\n\", *p);       // 20\n```\n\n### Strings as U8 Pointers\n\nStrings are `U8 *` — a pointer to an array of bytes terminated by `0`:\n\n```holyc\nU8 *msg = \"HolyC\";\nPrint(\"%s\\n\", msg);  // HolyC\n```\n\n### Your Task\n\nDeclare an array `I64 vals[5]` and fill it with the squares of indices 0–4 (i.e., 0, 1, 4, 9, 16). Then print each value on its own line.\n\nExpected output:\n```\n0\n1\n4\n9\n16\n```",
+   "starterCode": "I64 vals[5];\n// Fill vals with squares of indices 0..4, then print each\n",
+   "solution": "I64 vals[5];\nfor (I64 i = 0; i < 5; i++) {\n  vals[i] = i * i;\n}\nfor (I64 i = 0; i < 5; i++) {\n  Print(\"%d\\n\", vals[i]);\n}\n",
+   "tests": [
+    {
+     "name": "prints squares 0 to 4",
+     "expected": "0\n1\n4\n9\n16\n"
+    },
+    {
+     "name": "pointer dereference works",
+     "code": "I64 x = 42;\nI64 *ptr = &x;\nPrint(\"%d\\n\", *ptr);",
+     "expected": "42\n"
+    },
+    {
+     "name": "array indexing works",
+     "code": "I64 arr[3] = {10, 20, 30};\nPrint(\"%d %d %d\\n\", arr[0], arr[1], arr[2]);",
+     "expected": "10 20 30\n"
+    }
+   ]
+  },
+  {
+   "id": "compile-time-expressions",
+   "title": "Compile-Time Expressions",
+   "chapterId": "advanced-holyc",
+   "content": "## Compile-Time Expressions\n\nOne of HolyC's most distinctive features is `#exe` — a block that runs during **compilation**, not at runtime. In TempleOS, the compiler and runtime share the same environment, so this boundary is unusually thin.\n\n### The #exe Block\n\n```holyc\n#exe {\n  Print(\"This runs at compile time!\\n\");\n  I64 x = 6 * 7;\n  // x is now available as a compile-time constant\n}\n```\n\nWhen the compiler encounters a `#exe` block, it immediately executes its contents. Output appears before the program \"starts\". This replaces C's `#define` macros with actual executable code.\n\n### Compute Constants at Compile Time\n\n```holyc\nI64 BUFFER_SIZE;\n#exe { BUFFER_SIZE = 1024; }\n\nPrint(\"Buffer: %d bytes\\n\", BUFFER_SIZE);\n```\n\nThis is more powerful than `#define` because any arbitrary logic can run at compile time:\n\n```holyc\nI64 MAX_PRIMES;\n#exe {\n  MAX_PRIMES = 0;\n  for (I64 i = 2; i < 100; i++) {\n    Bool prime = TRUE;\n    for (I64 j = 2; j < i; j++) {\n      if (i % j == 0) { prime = FALSE; }\n    }\n    if (prime) MAX_PRIMES++;\n  }\n}\nPrint(\"Primes below 100: %d\\n\", MAX_PRIMES);\n```\n\n### No #define\n\nHolyC intentionally omits the C preprocessor's `#define`. All metaprogramming is done through `#exe` and HolyC's direct compiler access. This makes metaprogramming a first-class concept rather than a text-substitution hack.\n\n### Your Task\n\nUse `#exe` to compute `6 * 7` into a variable `ANSWER` at compile time. Then print it at runtime.\n\nExpected output: `The answer is 42`",
+   "starterCode": "I64 ANSWER;\n#exe {\n  // Compute 6 * 7 and store in ANSWER\n}\n// Print \"The answer is N\"\n",
+   "solution": "I64 ANSWER;\n#exe {\n  ANSWER = 6 * 7;\n}\nPrint(\"The answer is %d\\n\", ANSWER);\n",
+   "tests": [
+    {
+     "name": "prints the answer",
+     "expected": "The answer is 42\n"
+    },
+    {
+     "name": "#exe computes 10 * 10",
+     "code": "I64 VAL;\n#exe {\n  VAL = 10 * 10;\n}\nPrint(\"%d\\n\", VAL);",
+     "expected": "100\n"
+    },
+    {
+     "name": "#exe with loop",
+     "code": "I64 SUM;\n#exe {\n  SUM = 0;\n  for (I64 i = 1; i <= 5; i++) {\n    SUM = SUM + i;\n  }\n}\nPrint(\"%d\\n\", SUM);",
+     "expected": "15\n"
+    }
+   ]
+  },
+  {
+   "id": "structs",
+   "title": "Structs",
+   "chapterId": "classes-and-structures",
+   "content": "## Structs\n\nIn HolyC, the `class` keyword serves the role of both `struct` and `class` from C/C++. All classes are plain data structures — there are no methods, constructors, or access modifiers. This lesson covers practical struct patterns: nested classes, passing structs to functions, and building composite data types.\n\n### Nested Classes\n\nA class can contain another class as a member, creating hierarchical data structures:\n\n```holyc\nclass Address {\n  U8 *city;\n  U8 *state;\n};\n\nclass Employee {\n  U8 *name;\n  I64 id;\n  Address addr;\n};\n\nEmployee e;\ne.name = \"Terry\";\ne.id = 1;\ne.addr.city = \"Las Vegas\";\ne.addr.state = \"NV\";\n\nPrint(\"%s (#%d) - %s, %s\\n\", e.name, e.id, e.addr.city, e.addr.state);\n// Terry (#1) - Las Vegas, NV\n```\n\n### Struct Pointers and Functions\n\nFunctions commonly accept struct pointers to avoid copying and to allow mutation:\n\n```holyc\nclass Vec2 {\n  F64 x, y;\n};\n\nF64 Magnitude(Vec2 *v) {\n  return Sqrt(v->x * v->x + v->y * v->y);\n}\n\nU0 Scale(Vec2 *v, F64 factor) {\n  v->x = v->x * factor;\n  v->y = v->y * factor;\n}\n\nVec2 v;\nv.x = 3.0;\nv.y = 4.0;\nPrint(\"%.1f\\n\", Magnitude(&v));  // 5.0\nScale(&v, 2.0);\nPrint(\"%.1f %.1f\\n\", v.x, v.y);  // 6.0 8.0\n```\n\n### Composing Structs\n\nBuild complex types by nesting classes. A `Line` is two `Point`s:\n\n```holyc\nclass Point {\n  I64 x, y;\n};\n\nclass Line {\n  Point start;\n  Point end;\n};\n\nLine ln;\nln.start.x = 0;\nln.start.y = 0;\nln.end.x = 10;\nln.end.y = 5;\n\nI64 dx = ln.end.x - ln.start.x;\nI64 dy = ln.end.y - ln.start.y;\nPrint(\"dx=%d dy=%d\\n\", dx, dy);  // dx=10 dy=5\n```\n\n### Your Task\n\nDefine a `Point` class with `I64 x` and `I64 y` members. Define a `Rect` class with two `Point` members: `origin` and `size` (where `size.x` is width and `size.y` is height).\n\nWrite a function `I64 Area(Rect *r)` that returns the area (width * height).\n\nCreate a rectangle with origin (2, 3) and size (10, 5), then print the area.\n\nExpected output: `50`",
+   "starterCode": "// Define Point and Rect classes\n\n// Write Area function\n\n// Create a Rect with origin (2,3) and size (10,5), print area\n",
+   "solution": "class Point {\n  I64 x, y;\n};\n\nclass Rect {\n  Point origin;\n  Point size;\n};\n\nI64 Area(Rect *r) {\n  return r->size.x * r->size.y;\n}\n\nRect r;\nr.origin.x = 2;\nr.origin.y = 3;\nr.size.x = 10;\nr.size.y = 5;\nPrint(\"%d\\n\", Area(&r));\n",
+   "tests": [
+    {
+     "name": "prints area of 10x5 rect",
+     "expected": "50\n"
+    },
+    {
+     "name": "area of 7x3 rect",
+     "code": "{{FUNC}}\nRect r;\nr.origin.x = 0;\nr.origin.y = 0;\nr.size.x = 7;\nr.size.y = 3;\nPrint(\"%d\\n\", Area(&r));",
+     "expected": "21\n"
+    },
+    {
+     "name": "area of 1x1 rect",
+     "code": "{{FUNC}}\nRect r;\nr.origin.x = 0;\nr.origin.y = 0;\nr.size.x = 1;\nr.size.y = 1;\nPrint(\"%d\\n\", Area(&r));",
+     "expected": "1\n"
+    }
+   ]
+  },
+  {
+   "id": "recursion",
+   "title": "Recursion",
+   "chapterId": "advanced-holyc",
+   "content": "## Recursion\n\nRecursion is when a function calls itself to solve a problem by breaking it into smaller sub-problems. Every recursive function needs a **base case** — a condition that stops the recursion — and a **recursive case** that moves toward it.\n\n### Factorial\n\nThe classic example: `n! = n * (n-1) * ... * 1`, with `0! = 1` as the base case.\n\n```holyc\nI64 Factorial(I64 n) {\n  if (n <= 1) return 1;\n  return n * Factorial(n - 1);\n}\n\nPrint(\"%d\\n\", Factorial(5));  // 120\n```\n\nWhen `Factorial(5)` is called, it expands as:\n- `5 * Factorial(4)`\n- `5 * 4 * Factorial(3)`\n- `5 * 4 * 3 * Factorial(2)`\n- `5 * 4 * 3 * 2 * Factorial(1)`\n- `5 * 4 * 3 * 2 * 1` = `120`\n\n### Fibonacci\n\nThe Fibonacci sequence is defined as: `Fib(0) = 0`, `Fib(1) = 1`, `Fib(n) = Fib(n-1) + Fib(n-2)`.\n\n```holyc\nI64 Fib(I64 n) {\n  if (n <= 0) return 0;\n  if (n == 1) return 1;\n  return Fib(n - 1) + Fib(n - 2);\n}\n\nPrint(\"%d\\n\", Fib(10));  // 55\n```\n\nNote that this naive recursive Fibonacci has exponential time complexity — each call spawns two more calls. For large values of `n`, an iterative approach or memoization would be far more efficient.\n\n### Base Cases Matter\n\nForgetting the base case creates infinite recursion, which will crash with a stack overflow. Always ask: \"What is the simplest input, and what should it return?\"\n\n### Your Task\n\nWrite a function `I64 SumTo(I64 n)` that recursively computes the sum of all integers from `1` to `n`. The base case is: when `n <= 0`, return `0`.\n\nCall it with `10` and print the result.\n\nExpected output: `55`",
+   "starterCode": "// Define SumTo here\n\n// Call it with 10 and print the result\n",
+   "solution": "I64 SumTo(I64 n) {\n  if (n <= 0) return 0;\n  return n + SumTo(n - 1);\n}\n\nPrint(\"%d\\n\", SumTo(10));\n",
+   "tests": [
+    {
+     "name": "SumTo(10) returns 55",
+     "expected": "55\n"
+    },
+    {
+     "name": "SumTo(5) returns 15",
+     "code": "{{FUNC}}\nPrint(\"%d\\n\", SumTo(5));",
+     "expected": "15\n"
+    },
+    {
+     "name": "SumTo(0) returns 0 (base case)",
+     "code": "{{FUNC}}\nPrint(\"%d\\n\", SumTo(0));",
+     "expected": "0\n"
+    }
+   ]
+  }
+ ]
+}

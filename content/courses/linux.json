@@ -1,0 +1,445 @@
+{
+ "id": "linux",
+ "title": "linux",
+ "description": "Learn why Linux is worth learning and what this interactive course covers.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"26\" height=\"20\" rx=\"3\"></rect><line x1=\"3\" y1=\"25\" x2=\"29\" y2=\"25\"></line><path d=\"M8 14 L12 17 L8 20\"></path><line x1=\"13\" y1=\"20\" x2=\"20\" y2=\"20\"></line></svg>",
+ "language": "bash",
+ "runtimeLabel": "Linux shell",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "the-shell",
+   "title": "The Shell"
+  },
+  {
+   "id": "working-with-files",
+   "title": "Working with Files"
+  },
+  {
+   "id": "text-processing",
+   "title": "Text Processing"
+  },
+  {
+   "id": "shell-scripting",
+   "title": "Shell Scripting"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Linux?\n\nLinux is the operating system that runs the world. It powers web servers, cloud infrastructure, Android phones, supercomputers, and embedded systems. If you write software professionally, you will work with Linux every day.\n\n- **Free and open source** -- The kernel source code is public, auditable, and modifiable. You own your system.\n- **Dominant in servers** -- Over 96% of the world's web servers run Linux. AWS, Google Cloud, and Azure are built on Linux.\n- **The developer's OS** -- Package managers, shell scripting, SSH, containers, and deployment pipelines all assume Linux fluency.\n- **Stable and secure** -- Linux powers critical infrastructure because it is reliable, configurable, and has a strong security model.\n\n## The Story\n\nLinus Torvalds was a 21-year-old Finnish student in 1991 when he announced on a Usenet newsgroup: \"I'm doing a (free) operating system (just a hobby, won't be big and professional like GNU).\" That project became the Linux kernel — today one of the largest collaborative software projects in history, with contributions from thousands of developers and companies including Google, Intel, Red Hat, and Microsoft.\n\nThe GNU Project, started by Richard Stallman in 1983, had already created most of the user-space tools (shell, compiler, coreutils). Combined with Torvalds' kernel, the result was a complete free operating system: GNU/Linux.\n\n## The Shell\n\nAt the heart of Linux is the **shell** — a text interface where you type commands. The default shell on most systems is **Bash** (Bourne Again SHell). The shell is not just a way to run programs; it is a full scripting language for automating tasks.\n\nThis course runs your shell commands in an in-browser Linux simulator. You get a real shell experience — a virtual filesystem, common commands, pipes, variables, and scripting — without needing to install anything.\n\n## What You Will Learn\n\nThis course contains **17 lessons** organized into **4 chapters**:\n\n1. **The Shell** -- `echo`, `pwd`, `ls`, `cd`, and `cat`. The fundamental commands for navigating and reading files.\n2. **Working with Files** -- `mkdir`, `touch`, `cp`, `mv`, and `rm`. Creating, copying, moving, and deleting files and directories.\n3. **Text Processing** -- `head`, `grep`, pipes, and `wc`. Reading parts of files, searching, and combining commands with the pipe operator.\n4. **Shell Scripting** -- Variables, `for` loops, and `if`/`else` conditionals. Writing scripts that automate work.\n\nEach lesson explains a concept, demonstrates it with examples, and gives you an exercise to practice in the browser.\n\nLet's get started.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## Congratulations\n\nYou have completed all 17 lessons. You now know how to navigate the filesystem, manage files, process text, and write shell scripts with variables, loops, and conditionals.\n\nThat is a real foundation. Linux fluency opens up a world of capabilities: automating repetitive tasks, managing servers, building deployment pipelines, and understanding how software systems work.\n\n## What to Explore Next\n\nHere are topics to dive deeper into:\n\n- **Redirections** -- `>` and `>>` write stdout to files; `<` reads stdin from files; `2>` redirects stderr.\n- **File permissions** -- `chmod`, `chown`, and understanding `rwxr-xr-x` in detail.\n- **Processes** -- `ps`, `top`, `kill`, background jobs with `&`, and `fg`/`bg`.\n- **Regular expressions** -- `grep -E`, `sed`, and `awk` for powerful text transformation.\n- **SSH** -- Connecting to remote machines securely.\n- **cron** -- Scheduling scripts to run at specific times.\n- **Package management** -- `apt`, `yum`, or `pacman` depending on your distribution.\n- **Environment variables** -- `export`, `.bashrc`, and `.profile`.\n\n## Build Something\n\nThe best way to solidify Linux skills is to use them:\n\n- **A backup script** -- automatically copy important files to a backup directory with timestamps\n- **A log analyzer** -- parse a log file with `grep`, `awk`, and `sort` to find the most common errors\n- **A project scaffolder** -- a script that creates a standard directory structure for new projects\n- **A system monitor** -- display disk usage, memory, and CPU load in a readable format\n\n## References\n\n- [The Linux Command Line](https://linuxcommand.org/tlcl.php) by William Shotts -- free online book, comprehensive and well-written.\n- [Bash Reference Manual](https://www.gnu.org/software/bash/manual/bash.html) -- the official Bash documentation.\n- [TLDR Pages](https://tldr.sh/) -- community-maintained simplified man pages with practical examples.\n- [Explain Shell](https://explainshell.com/) -- paste any shell command and get a visual breakdown of what each part does.\n- [The Art of Command Line](https://github.com/jlevy/the-art-of-command-line) -- a curated guide of command-line tips and tricks.\n- [Linux Journey](https://linuxjourney.com/) -- interactive Linux learning with exercises.\n"
+ },
+ "lessons": [
+  {
+   "id": "echo",
+   "title": "Hello, Shell!",
+   "chapterId": "the-shell",
+   "content": "## Your First Shell Command\n\nThe shell is a text interface to your operating system. You type commands, press Enter, and the shell executes them. It is the most direct way to interact with a Linux system.\n\n### The `echo` Command\n\n`echo` prints text to the screen. It is the simplest way to produce output:\n\n```bash\necho \"Hello, Linux!\"\n```\n\nOutput:\n```\nHello, Linux!\n```\n\nQuotes group words together. Without quotes, the shell might interpret special characters in unexpected ways. Always use quotes around text that contains spaces or special characters.\n\n### Running Multiple Commands\n\nYou can run multiple commands by putting each on its own line:\n\n```bash\necho \"First line\"\necho \"Second line\"\n```\n\nOutput:\n```\nFirst line\nSecond line\n```\n\n### Your Task\n\nPrint `Hello, Linux!` using the `echo` command.",
+   "starterCode": "# Print \"Hello, Linux!\" using echo\n",
+   "solution": "echo \"Hello, Linux!\"\n",
+   "tests": [
+    {
+     "name": "prints Hello, Linux!",
+     "expected": "Hello, Linux!\n"
+    },
+    {
+     "name": "uses echo command",
+     "code": "echo \"Hello, Linux!\"",
+     "expected": "Hello, Linux!\n"
+    },
+    {
+     "name": "echo with different text",
+     "code": "echo \"Goodbye, Linux!\"",
+     "expected": "Goodbye, Linux!\n"
+    }
+   ]
+  },
+  {
+   "id": "pwd",
+   "title": "Where Am I?",
+   "chapterId": "the-shell",
+   "content": "## The Working Directory\n\nWhen you open a shell, you are always in a particular directory. This is called the **working directory** or **current directory**. Every command you run is relative to this location.\n\n### The `pwd` Command\n\n`pwd` stands for **print working directory**. It shows you the full path of where you currently are:\n\n```bash\npwd\n```\n\nOutput:\n```\n/home/user\n```\n\n### Understanding Paths\n\nLinux uses a single root directory `/`. Everything hangs off this root:\n\n```\n/                   ← root\n├── home/           ← user home directories\n│   └── user/       ← your home directory\n├── etc/            ← configuration files\n├── tmp/            ← temporary files\n└── var/            ← variable data (logs, etc.)\n```\n\nThe path `/home/user` means: start at root (`/`), go into `home`, go into `user`. The `/` at the beginning makes it an **absolute path** — it starts from the root, not from your current location.\n\nWhen you first open a shell, you start in your **home directory**: `/home/user`.\n\n### Your Task\n\nRun `pwd` to print the current working directory.",
+   "starterCode": "# Print the current directory\n",
+   "solution": "pwd\n",
+   "tests": [
+    {
+     "name": "prints current directory",
+     "expected": "/home/user\n"
+    },
+    {
+     "name": "pwd after cd docs",
+     "code": "cd docs\npwd",
+     "expected": "/home/user/docs\n"
+    },
+    {
+     "name": "pwd shows absolute path",
+     "code": "cd /tmp\npwd",
+     "expected": "/tmp\n"
+    }
+   ]
+  },
+  {
+   "id": "ls",
+   "title": "Listing Files",
+   "chapterId": "the-shell",
+   "content": "## Seeing What's There\n\nBefore you can work with files, you need to know what exists. The `ls` command lists the contents of a directory.\n\n### Basic Usage\n\n```bash\nls\n```\n\nThis lists the files and directories in your current working directory, one per line (when output is not a terminal).\n\n### Common Flags\n\nFlags (also called options) modify a command's behavior. They start with a dash:\n\n| Flag | Meaning |\n|------|---------|\n| `-l` | Long format — shows permissions, owner, size, and date |\n| `-a` | Show all files, including hidden ones (names starting with `.`) |\n| `-la` | Combine both flags |\n\nExample with `-l`:\n```bash\nls -l\n```\n\nOutput:\n```\ndrwxr-xr-x 1 user user      0 Jan  1 00:00 docs\n-rw-r--r-- 1 user user     14 Jan  1 00:00 hello.txt\n-rw-r--r-- 1 user user     34 Jan  1 00:00 notes.txt\n```\n\nThe first character shows the type: `d` for directory, `-` for file. The next nine characters are permissions.\n\n### Listing a Specific Path\n\nYou can give `ls` a path to list:\n\n```bash\nls /etc\n```\n\n### Your Task\n\nRun `ls` to list the contents of the current directory.",
+   "starterCode": "# List the contents of the current directory\n",
+   "solution": "ls\n",
+   "tests": [
+    {
+     "name": "lists directory contents",
+     "expected": "docs\nhello.txt\nnotes.txt\n"
+    },
+    {
+     "name": "ls shows docs subdirectory",
+     "code": "ls docs",
+     "expected": "readme.txt\n"
+    },
+    {
+     "name": "ls with path argument",
+     "code": "ls /etc",
+     "expected": "hosts\n"
+    }
+   ]
+  },
+  {
+   "id": "cd",
+   "title": "Changing Directories",
+   "chapterId": "the-shell",
+   "content": "## Moving Around the Filesystem\n\n`cd` stands for **change directory**. It moves your working directory to a new location.\n\n### Basic Usage\n\n```bash\ncd docs\n```\n\nThis moves into the `docs` subdirectory of the current directory. After this, `pwd` would show `/home/user/docs`.\n\n### Relative vs Absolute Paths\n\nA **relative path** is interpreted from your current location:\n```bash\ncd docs          # go into docs/ from wherever you are\ncd ../..         # go up two levels\n```\n\nAn **absolute path** starts from root:\n```bash\ncd /home/user    # always goes to /home/user, regardless of where you are\ncd /etc          # always goes to /etc\n```\n\n### Special Shortcuts\n\n| Shortcut | Meaning |\n|----------|---------|\n| `cd` | Go to your home directory |\n| `cd ~` | Go to your home directory |\n| `cd ..` | Go up one level (to the parent directory) |\n| `cd -` | Go to the previous directory |\n\n### Your Task\n\nChange into the `docs` directory and then print the working directory with `pwd`.",
+   "starterCode": "# Change into the docs directory, then print the working directory\n",
+   "solution": "cd docs\npwd\n",
+   "tests": [
+    {
+     "name": "navigates to docs directory",
+     "expected": "/home/user/docs\n"
+    },
+    {
+     "name": "cd with absolute path",
+     "code": "cd /tmp\npwd",
+     "expected": "/tmp\n"
+    },
+    {
+     "name": "cd .. goes up one level",
+     "code": "cd docs\ncd ..\npwd",
+     "expected": "/home/user\n"
+    }
+   ]
+  },
+  {
+   "id": "cat",
+   "title": "Reading Files",
+   "chapterId": "the-shell",
+   "content": "## Displaying File Contents\n\n`cat` (short for **concatenate**) reads one or more files and prints their contents to the screen.\n\n### Basic Usage\n\n```bash\ncat hello.txt\n```\n\nIf `hello.txt` contains `Hello, Linux!`, the output is:\n```\nHello, Linux!\n```\n\n### Reading Multiple Files\n\n`cat` can read multiple files at once, printing them one after another (hence \"concatenate\"):\n\n```bash\ncat hello.txt notes.txt\n```\n\n### Absolute Paths\n\nYou can always give an absolute path:\n```bash\ncat /etc/hosts\n```\n\nOutput:\n```\n127.0.0.1 localhost\n::1 localhost\n```\n\nThe `/etc/hosts` file maps hostnames to IP addresses. It is one of the most commonly viewed system files.\n\n### Other File Viewing Commands\n\nFor large files, `cat` dumps everything at once. Alternatives:\n- `head file` — print just the first 10 lines\n- `tail file` — print just the last 10 lines\n- `less file` — interactive pager (scroll up and down)\n\n### Your Task\n\nRead the contents of `hello.txt` using `cat`.",
+   "starterCode": "# Display the contents of hello.txt\n",
+   "solution": "cat hello.txt\n",
+   "tests": [
+    {
+     "name": "reads hello.txt",
+     "expected": "Hello, Linux!\n"
+    },
+    {
+     "name": "cat reads notes.txt",
+     "code": "cat notes.txt",
+     "expected": "Learn Linux\nPractice daily\nHave fun\n"
+    },
+    {
+     "name": "cat reads multiple files",
+     "code": "cat hello.txt notes.txt",
+     "expected": "Hello, Linux!\nLearn Linux\nPractice daily\nHave fun\n"
+    }
+   ]
+  },
+  {
+   "id": "mkdir",
+   "title": "Creating Directories",
+   "chapterId": "working-with-files",
+   "content": "## Making New Directories\n\n`mkdir` (**make directory**) creates one or more new directories.\n\n### Basic Usage\n\n```bash\nmkdir projects\n```\n\nThis creates a new directory called `projects` inside the current directory.\n\n### Creating Multiple Directories\n\n```bash\nmkdir src tests docs\n```\n\n### Creating Nested Directories\n\nBy default, `mkdir` fails if a parent directory doesn't exist:\n```bash\nmkdir a/b/c   # fails if a/ doesn't exist\n```\n\nUse `-p` to create all parents as needed:\n```bash\nmkdir -p a/b/c   # creates a/, a/b/, and a/b/c/ as needed\n```\n\nThe `-p` flag also suppresses errors if the directory already exists — useful in scripts.\n\n### Verifying Creation\n\nAfter creating a directory, use `ls` to confirm it appeared:\n```bash\nmkdir projects\nls\n```\n\nOutput:\n```\ndocs\nhello.txt\nnotes.txt\nprojects\n```\n\n### Your Task\n\nCreate a directory called `projects`, then list the current directory to confirm it was created.",
+   "starterCode": "# Create a directory called \"projects\" then list the directory\n",
+   "solution": "mkdir projects\nls\n",
+   "tests": [
+    {
+     "name": "creates projects directory",
+     "expected": "docs\nhello.txt\nnotes.txt\nprojects\n"
+    },
+    {
+     "name": "mkdir -p creates nested directories",
+     "code": "mkdir -p a/b/c\nls a",
+     "expected": "b\n"
+    },
+    {
+     "name": "new directory appears in listing",
+     "code": "mkdir projects\nls projects",
+     "expected": ""
+    }
+   ]
+  },
+  {
+   "id": "touch",
+   "title": "Creating Files",
+   "chapterId": "working-with-files",
+   "content": "## Creating Empty Files\n\n`touch` creates a new empty file if it doesn't exist. If the file already exists, it updates its last-modified timestamp without changing the content.\n\n### Basic Usage\n\n```bash\ntouch newfile.txt\n```\n\nThis creates an empty file called `newfile.txt` in the current directory.\n\n### Creating Multiple Files\n\n```bash\ntouch file1.txt file2.txt file3.txt\n```\n\n### Why Use touch?\n\n`touch` is useful for:\n- **Quickly creating placeholder files** — you can create the file structure of a project before writing any content\n- **Updating timestamps** — some tools check modification times to decide whether to rerun a build step\n- **Testing** — quickly create files to test scripts that process them\n\n### Verifying Creation\n\n```bash\ntouch newfile.txt\nls\n```\n\nOutput:\n```\ndocs\nhello.txt\nnewfile.txt\nnotes.txt\n```\n\nTo actually put content in a file, you use `echo` with output redirection (covered later), or a text editor like `nano` or `vim`.\n\n### Your Task\n\nCreate a new empty file called `newfile.txt`, then list the directory to confirm it was created.",
+   "starterCode": "# Create a file called \"newfile.txt\" then list the directory\n",
+   "solution": "touch newfile.txt\nls\n",
+   "tests": [
+    {
+     "name": "creates newfile.txt",
+     "expected": "docs\nhello.txt\nnewfile.txt\nnotes.txt\n"
+    },
+    {
+     "name": "touch creates empty file",
+     "code": "touch test.txt\ncat test.txt",
+     "expected": ""
+    },
+    {
+     "name": "touch multiple files",
+     "code": "touch a.txt b.txt\nls",
+     "expected": "a.txt\nb.txt\ndocs\nhello.txt\nnotes.txt\n"
+    }
+   ]
+  },
+  {
+   "id": "cp",
+   "title": "Copying Files",
+   "chapterId": "working-with-files",
+   "content": "## Duplicating Files\n\n`cp` (**copy**) copies files from one location to another. The original file is unchanged.\n\n### Basic Syntax\n\n```bash\ncp source destination\n```\n\n### Copying a File to a New Name\n\n```bash\ncp hello.txt hello-copy.txt\n```\n\nThis creates `hello-copy.txt` with the same content as `hello.txt`.\n\n### Copying into a Directory\n\nIf the destination is an existing directory, the file is copied into it:\n```bash\ncp hello.txt docs/\n```\n\nThis creates `docs/hello.txt`.\n\n### Copying Directories\n\nBy default, `cp` refuses to copy directories. Use `-r` (recursive) to copy a directory and all its contents:\n\n```bash\ncp -r docs/ docs-backup/\n```\n\n### Useful Flags\n\n| Flag | Meaning |\n|------|---------|\n| `-r` | Recursive — copy directories |\n| `-v` | Verbose — show what's being copied |\n| `-i` | Interactive — ask before overwriting |\n\n### Your Task\n\nCopy `hello.txt` to a new file called `hello-copy.txt`, then list the directory to confirm both files exist.",
+   "starterCode": "# Copy hello.txt to hello-copy.txt, then list the directory\n",
+   "solution": "cp hello.txt hello-copy.txt\nls\n",
+   "tests": [
+    {
+     "name": "copies hello.txt",
+     "expected": "docs\nhello-copy.txt\nhello.txt\nnotes.txt\n"
+    },
+    {
+     "name": "copied file has same content",
+     "code": "cp hello.txt hello-copy.txt\ncat hello-copy.txt",
+     "expected": "Hello, Linux!\n"
+    },
+    {
+     "name": "original file still exists",
+     "code": "cp hello.txt hello-copy.txt\ncat hello.txt",
+     "expected": "Hello, Linux!\n"
+    }
+   ]
+  },
+  {
+   "id": "mv",
+   "title": "Moving and Renaming",
+   "chapterId": "working-with-files",
+   "content": "## Moving and Renaming Files\n\n`mv` (**move**) moves a file to a new location. If the destination is in the same directory, it renames the file.\n\n### Renaming a File\n\n```bash\nmv hello.txt greet.txt\n```\n\nThis renames `hello.txt` to `greet.txt`. The original `hello.txt` no longer exists.\n\n### Moving to a Different Directory\n\n```bash\nmv notes.txt docs/\n```\n\nThis moves `notes.txt` into the `docs` directory.\n\n### Moving and Renaming Simultaneously\n\n```bash\nmv hello.txt docs/greeting.txt\n```\n\nThis moves `hello.txt` into `docs/` and renames it to `greeting.txt` at the same time.\n\n### Moving Multiple Files\n\n```bash\nmv file1.txt file2.txt target-dir/\n```\n\nWhen the last argument is a directory, all preceding arguments are moved into it.\n\n### Key Difference from cp\n\n`mv` does not make a copy — the original is gone. This is especially relevant when moving across filesystems (then `mv` copies and deletes).\n\n### Your Task\n\nRename `hello.txt` to `greet.txt`, then list the directory to confirm the rename.",
+   "starterCode": "# Rename hello.txt to greet.txt, then list the directory\n",
+   "solution": "mv hello.txt greet.txt\nls\n",
+   "tests": [
+    {
+     "name": "renames hello.txt to greet.txt",
+     "expected": "docs\ngreet.txt\nnotes.txt\n"
+    },
+    {
+     "name": "renamed file has same content",
+     "code": "mv hello.txt greet.txt\ncat greet.txt",
+     "expected": "Hello, Linux!\n"
+    },
+    {
+     "name": "mv into directory",
+     "code": "mv hello.txt docs/\nls docs",
+     "expected": "hello.txt\nreadme.txt\n"
+    }
+   ]
+  },
+  {
+   "id": "rm",
+   "title": "Removing Files",
+   "chapterId": "working-with-files",
+   "content": "## Deleting Files\n\n`rm` (**remove**) permanently deletes files. Unlike a desktop recycle bin, there is no undo.\n\n### Basic Usage\n\n```bash\nrm notes.txt\n```\n\n### Removing Multiple Files\n\n```bash\nrm file1.txt file2.txt file3.txt\n```\n\n### Removing Directories\n\n`rm` refuses to remove directories by default:\n```bash\nrm docs/     # error: cannot remove 'docs/': Is a directory\n```\n\nUse `-r` (recursive) to remove a directory and everything inside it:\n```bash\nrm -r docs/\n```\n\n### The `-f` Flag\n\n`-f` (**force**) suppresses error messages about non-existent files and never prompts for confirmation:\n```bash\nrm -f nonexistent.txt    # no error even if the file doesn't exist\nrm -rf old-directory/    # force-remove a directory, no prompts\n```\n\n> **Warning:** `rm -rf` is one of the most dangerous commands in Linux. It will delete everything in the specified path with no confirmation. Always double-check the path before running it.\n\n### Safer Alternative\n\nUse `-i` to ask for confirmation before each deletion:\n```bash\nrm -i *.txt    # asks \"remove file?\" for each .txt file\n```\n\n### Your Task\n\nRemove `notes.txt`, then list the directory to confirm it was deleted.",
+   "starterCode": "# Remove notes.txt, then list the directory\n",
+   "solution": "rm notes.txt\nls\n",
+   "tests": [
+    {
+     "name": "removes notes.txt",
+     "expected": "docs\nhello.txt\n"
+    },
+    {
+     "name": "rm -r removes directory",
+     "code": "rm -r docs\nls",
+     "expected": "hello.txt\nnotes.txt\n"
+    },
+    {
+     "name": "rm -f ignores missing files",
+     "code": "rm -f nonexistent.txt\necho \"ok\"",
+     "expected": "ok\n"
+    }
+   ]
+  },
+  {
+   "id": "head",
+   "title": "First Lines",
+   "chapterId": "text-processing",
+   "content": "## Viewing the Start of a File\n\nWhen a file is large, you often want to see just the beginning or end — not the whole thing. `head` and `tail` are built for this.\n\n### The `head` Command\n\n`head` prints the first lines of a file. By default it shows 10 lines:\n\n```bash\nhead notes.txt\n```\n\n### Specifying the Number of Lines\n\nUse `-n` to control how many lines are shown:\n\n```bash\nhead -n 2 notes.txt\n```\n\nIf `notes.txt` contains:\n```\nLearn Linux\nPractice daily\nHave fun\n```\n\nThen `head -n 2 notes.txt` outputs:\n```\nLearn Linux\nPractice daily\n```\n\n### The `tail` Command\n\n`tail` is the mirror image: it shows the last N lines:\n\n```bash\ntail -n 1 notes.txt\n```\n\nOutput:\n```\nHave fun\n```\n\n### Following a File in Real Time\n\nOne powerful use of `tail` is watching log files as they grow:\n```bash\ntail -f /var/log/app.log\n```\n\nThe `-f` flag (follow) keeps the command running and prints new lines as they are appended.\n\n### Your Task\n\nPrint the first 2 lines of `notes.txt` using `head -n 2`.",
+   "starterCode": "# Print the first 2 lines of notes.txt\n",
+   "solution": "head -n 2 notes.txt\n",
+   "tests": [
+    {
+     "name": "prints first 2 lines",
+     "expected": "Learn Linux\nPractice daily\n"
+    },
+    {
+     "name": "head -n 1 prints first line only",
+     "code": "head -n 1 notes.txt",
+     "expected": "Learn Linux\n"
+    },
+    {
+     "name": "tail -n 1 prints last line",
+     "code": "tail -n 1 notes.txt",
+     "expected": "Have fun\n"
+    }
+   ]
+  },
+  {
+   "id": "grep",
+   "title": "Searching Text",
+   "chapterId": "text-processing",
+   "content": "## Finding Patterns in Files\n\n`grep` (**global regular expression print**) searches for lines that match a pattern and prints them.\n\n### Basic Usage\n\n```bash\ngrep \"pattern\" filename\n```\n\nExample:\n```bash\ngrep \"Linux\" notes.txt\n```\n\nIf `notes.txt` contains:\n```\nLearn Linux\nPractice daily\nHave fun\n```\n\nOutput:\n```\nLearn Linux\n```\n\nOnly lines containing \"Linux\" are printed.\n\n### Common Flags\n\n| Flag | Meaning |\n|------|---------|\n| `-i` | Case-insensitive search |\n| `-v` | Invert match — print lines that do NOT match |\n| `-n` | Show line numbers |\n| `-r` | Recursive — search all files in a directory |\n| `-l` | Show only filenames that contain matches |\n\n### Examples\n\nSearch case-insensitively:\n```bash\ngrep -i \"linux\" notes.txt\n```\n\nPrint lines that do NOT contain \"Linux\":\n```bash\ngrep -v \"Linux\" notes.txt\n```\n\nOutput:\n```\nPractice daily\nHave fun\n```\n\n### Regular Expressions\n\nThe \"pattern\" can be a regular expression:\n```bash\ngrep \"^P\" notes.txt    # lines starting with P\ngrep \"y$\" notes.txt    # lines ending with y\n```\n\n### Your Task\n\nSearch `notes.txt` for lines containing `Linux`.",
+   "starterCode": "# Search notes.txt for lines containing \"Linux\"\n",
+   "solution": "grep \"Linux\" notes.txt\n",
+   "tests": [
+    {
+     "name": "finds lines with Linux",
+     "expected": "Learn Linux\n"
+    },
+    {
+     "name": "grep -v inverts match",
+     "code": "grep -v \"Linux\" notes.txt",
+     "expected": "Practice daily\nHave fun\n"
+    },
+    {
+     "name": "grep -i case insensitive",
+     "code": "grep -i \"linux\" notes.txt",
+     "expected": "Learn Linux\n"
+    }
+   ]
+  },
+  {
+   "id": "pipes",
+   "title": "Pipes",
+   "chapterId": "text-processing",
+   "content": "## Connecting Commands Together\n\nThe **pipe** operator `|` takes the output of one command and feeds it as input to the next. This is one of the most powerful ideas in Linux: small tools that do one thing well, combined into powerful pipelines.\n\n### Basic Syntax\n\n```bash\ncommand1 | command2\n```\n\nThe standard output (stdout) of `command1` becomes the standard input (stdin) of `command2`.\n\n### Example\n\n```bash\ncat notes.txt | grep \"daily\"\n```\n\nThis does two things:\n1. `cat notes.txt` reads the file and prints it\n2. `grep \"daily\"` reads that output and filters for lines containing \"daily\"\n\nIf `notes.txt` contains:\n```\nLearn Linux\nPractice daily\nHave fun\n```\n\nOutput:\n```\nPractice daily\n```\n\n### Longer Pipelines\n\nPipes can be chained indefinitely:\n```bash\ncat notes.txt | grep \"L\" | head -n 1\n```\n\n1. `cat` reads the file\n2. `grep \"L\"` keeps lines with \"L\"\n3. `head -n 1` keeps only the first\n\nOutput:\n```\nLearn Linux\n```\n\n### The Philosophy\n\nThe Unix philosophy: \"Write programs that do one thing and do it well. Write programs to work together.\" Pipes are the glue.\n\nInstead of one giant program that filters, counts, and sorts, you have `grep`, `wc`, and `sort` — each tiny, each composable.\n\n### Your Task\n\nUse a pipe to pass the contents of `notes.txt` through `grep` to find lines containing `daily`.",
+   "starterCode": "# Pipe the contents of notes.txt through grep to find \"daily\"\n",
+   "solution": "cat notes.txt | grep \"daily\"\n",
+   "tests": [
+    {
+     "name": "finds lines with daily",
+     "expected": "Practice daily\n"
+    },
+    {
+     "name": "pipe grep to head",
+     "code": "cat notes.txt | grep \"L\" | head -n 1",
+     "expected": "Learn Linux\n"
+    },
+    {
+     "name": "pipe to wc -l counts matches",
+     "code": "cat notes.txt | grep \"a\" | wc -l",
+     "expected": "3\n"
+    }
+   ]
+  },
+  {
+   "id": "wc",
+   "title": "Counting Lines",
+   "chapterId": "text-processing",
+   "content": "## Word Count\n\n`wc` (**word count**) counts lines, words, and characters in a file or stdin.\n\n### Basic Usage\n\n```bash\nwc notes.txt\n```\n\nOutput:\n```\n3 6 34 notes.txt\n```\n\nThe three numbers are: **lines**, **words**, **characters** (bytes).\n\n### Counting Only Lines\n\nThe `-l` flag counts only lines:\n\n```bash\nwc -l notes.txt\n```\n\nOutput:\n```\n3 notes.txt\n```\n\nThe number is the count of newline characters. A standard text file with 3 lines has 3 newlines.\n\n### Other Flags\n\n| Flag | Meaning |\n|------|---------|\n| `-l` | Count lines |\n| `-w` | Count words |\n| `-c` | Count characters (bytes) |\n\n### With Pipes\n\n`wc` is very useful at the end of a pipeline:\n\n```bash\ngrep \"Linux\" notes.txt | wc -l\n```\n\nOutput:\n```\n1\n```\n\nThis counts how many lines matched the pattern.\n\n```bash\nls | wc -l\n```\n\nCounts the number of items in the current directory.\n\n### Your Task\n\nCount the number of lines in `notes.txt` using `wc -l`.",
+   "starterCode": "# Count the lines in notes.txt\n",
+   "solution": "wc -l notes.txt\n",
+   "tests": [
+    {
+     "name": "counts lines in notes.txt",
+     "expected": "3 notes.txt\n"
+    },
+    {
+     "name": "wc -w counts words",
+     "code": "wc -w notes.txt",
+     "expected": "6 notes.txt\n"
+    },
+    {
+     "name": "wc -l with pipe",
+     "code": "cat notes.txt | wc -l",
+     "expected": "3\n"
+    }
+   ]
+  },
+  {
+   "id": "variables",
+   "title": "Variables",
+   "chapterId": "shell-scripting",
+   "content": "## Shell Variables\n\nThe shell lets you store values in variables. You can then use those values in commands.\n\n### Assigning a Variable\n\n```bash\nNAME=\"Linux\"\n```\n\n- No spaces around `=`. Spaces would break the assignment.\n- No `$` when assigning — only when reading.\n\n### Reading a Variable\n\nPrefix the variable name with `$` to expand it:\n\n```bash\nNAME=\"Linux\"\necho \"Hello, $NAME!\"\n```\n\nOutput:\n```\nHello, Linux!\n```\n\n### Quoting Rules\n\n| Quotes | Variable expansion |\n|--------|-------------------|\n| Double quotes `\"...\"` | `$VAR` is expanded inside |\n| Single quotes `'...'` | No expansion — everything is literal |\n\n```bash\nNAME=\"World\"\necho \"Hello, $NAME\"    # Hello, World\necho 'Hello, $NAME'    # Hello, $NAME\n```\n\n### Braces for Disambiguation\n\nWhen the variable name could be confused with surrounding text, use `${VAR}`:\n\n```bash\nVERSION=\"2\"\necho \"v${VERSION}.0\"    # v2.0\n```\n\nWithout braces, the shell would try to expand `$VERSION` followed by the literal `.0` — which happens to work here, but `${VERSION}` makes it explicit.\n\n### Environment Variables\n\nSome variables are set by the shell and available to all programs:\n- `$HOME` — your home directory (`/home/user`)\n- `$USER` — your username (`user`)\n- `$PATH` — directories searched for executable commands\n\n### Your Task\n\nAssign the value `Linux` to a variable called `NAME`, then use `echo` to print `Hello, Linux!`.",
+   "starterCode": "# Assign \"Linux\" to NAME and echo \"Hello, $NAME!\"\n",
+   "solution": "NAME=\"Linux\"\necho \"Hello, $NAME!\"\n",
+   "tests": [
+    {
+     "name": "uses variable in echo",
+     "expected": "Hello, Linux!\n"
+    },
+    {
+     "name": "variable assignment and expansion",
+     "code": "LANG=\"Shell\"\necho \"Learning $LANG\"",
+     "expected": "Learning Shell\n"
+    },
+    {
+     "name": "braces for variable expansion",
+     "code": "VER=\"2\"\necho \"v${VER}.0\"",
+     "expected": "v2.0\n"
+    }
+   ]
+  },
+  {
+   "id": "loops",
+   "title": "Loops",
+   "chapterId": "shell-scripting",
+   "content": "## Repeating Commands\n\nShell loops let you run commands multiple times — over a list of values, over files, or until a condition changes.\n\n### The `for` Loop\n\nThe most common loop iterates over a list:\n\n```bash\nfor i in 1 2 3; do\n  echo \"Number $i\"\ndone\n```\n\nOutput:\n```\nNumber 1\nNumber 2\nNumber 3\n```\n\nStructure:\n- `for VARIABLE in LIST; do` — starts the loop\n- `COMMANDS` — body (can be multiple lines)\n- `done` — ends the loop\n\nThe variable (`i`) takes each value from the list in turn.\n\n### Iterating Over Files\n\n```bash\nfor file in *.txt; do\n  echo \"Found: $file\"\ndone\n```\n\nThe `*.txt` glob expands to all `.txt` files in the current directory.\n\n### Iterating Over a Range\n\n```bash\nfor i in $(seq 1 5); do\n  echo \"$i\"\ndone\n```\n\nOr with brace expansion (bash):\n```bash\nfor i in {1..5}; do\n  echo \"$i\"\ndone\n```\n\n### The `while` Loop\n\n`while` runs as long as a condition is true:\n\n```bash\nCOUNT=1\nwhile [ $COUNT -le 3 ]; do\n  echo \"Count: $COUNT\"\n  COUNT=$((COUNT + 1))\ndone\n```\n\n### Your Task\n\nWrite a `for` loop that prints `Number 1`, `Number 2`, and `Number 3` on separate lines.",
+   "starterCode": "# Loop over 1 2 3 and print \"Number N\" for each\n",
+   "solution": "for i in 1 2 3; do\n  echo \"Number $i\"\ndone\n",
+   "tests": [
+    {
+     "name": "prints Number 1, 2, 3",
+     "expected": "Number 1\nNumber 2\nNumber 3\n"
+    },
+    {
+     "name": "for loop over words",
+     "code": "for x in a b c; do\n  echo \"$x\"\ndone",
+     "expected": "a\nb\nc\n"
+    },
+    {
+     "name": "for loop with five items",
+     "code": "for n in 1 2 3 4 5; do\n  echo \"$n\"\ndone",
+     "expected": "1\n2\n3\n4\n5\n"
+    }
+   ]
+  },
+  {
+   "id": "conditionals",
+   "title": "Conditionals",
+   "chapterId": "shell-scripting",
+   "content": "## Making Decisions\n\nShell scripts can take different actions based on conditions. The `if` statement is the primary tool for this.\n\n### Basic `if` / `else`\n\n```bash\nif [ condition ]; then\n  echo \"condition is true\"\nelse\n  echo \"condition is false\"\nfi\n```\n\nThe `[` command evaluates the condition and returns true or false. `fi` ends the block (it is `if` spelled backward).\n\n### File Tests\n\nThe most common conditions check whether files exist:\n\n| Test | True when |\n|------|-----------|\n| `-f FILE` | FILE exists and is a regular file |\n| `-d FILE` | FILE exists and is a directory |\n| `-e FILE` | FILE exists (file or directory) |\n\nExample:\n```bash\nif [ -f hello.txt ]; then\n  echo \"File exists\"\nelse\n  echo \"Not found\"\nfi\n```\n\nSince `hello.txt` exists, the output is:\n```\nFile exists\n```\n\n### String Tests\n\n| Test | True when |\n|------|-----------|\n| `\"$A\" = \"$B\"` | strings are equal |\n| `\"$A\" != \"$B\"` | strings differ |\n| `-z \"$A\"` | string is empty |\n| `-n \"$A\"` | string is non-empty |\n\n### Number Tests\n\n| Test | True when |\n|------|-----------|\n| `$A -eq $B` | equal |\n| `$A -ne $B` | not equal |\n| `$A -lt $B` | less than |\n| `$A -gt $B` | greater than |\n\n### Your Task\n\nWrite an `if` statement that checks whether `hello.txt` exists. If it does, print `File exists`. Otherwise, print `Not found`.",
+   "starterCode": "# Check if hello.txt exists and print the appropriate message\n",
+   "solution": "if [ -f hello.txt ]; then\n  echo \"File exists\"\nelse\n  echo \"Not found\"\nfi\n",
+   "tests": [
+    {
+     "name": "detects file existence",
+     "expected": "File exists\n"
+    },
+    {
+     "name": "detects missing file",
+     "code": "if [ -f missing.txt ]; then\n  echo \"File exists\"\nelse\n  echo \"Not found\"\nfi",
+     "expected": "Not found\n"
+    },
+    {
+     "name": "detects directory with -d",
+     "code": "if [ -d docs ]; then\n  echo \"Is a directory\"\nelse\n  echo \"Not a directory\"\nfi",
+     "expected": "Is a directory\n"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,487 @@
+{
+ "id": "css",
+ "title": "CSS",
+ "description": "Learn CSS from scratch. Master selectors, the box model, flexbox, grid, animations, and responsive design — rendered live in your browser.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\"><rect width=\"32\" height=\"32\" rx=\"3\" fill=\"#1572B6\"></rect><text x=\"5\" y=\"22\" font-size=\"11\" font-family=\"monospace\" fill=\"white\" font-weight=\"bold\">CSS</text></svg>",
+ "language": "css",
+ "runtimeLabel": "CSS preview",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "selectors",
+   "title": "Selectors"
+  },
+  {
+   "id": "box-model",
+   "title": "Box Model"
+  },
+  {
+   "id": "layout",
+   "title": "Layout"
+  },
+  {
+   "id": "styling",
+   "title": "Styling"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why CSS?\n\nCSS (Cascading Style Sheets) transforms plain HTML into beautiful, professional web pages. HTML provides structure; CSS provides presentation — colors, typography, spacing, layout, and animation.\n\nEvery visual aspect of every website is controlled by CSS: the font on this page, the color of a button, the grid of product cards in a store, the animation on a loading spinner.\n\n## What You Will Learn\n\nThis course has **15 lessons** organized into **4 chapters**:\n\n1. **Selectors** — How to target elements with element, class, ID, descendant, and pseudo-class selectors. Colors and typography.\n2. **Box Model** — Width, height, padding, margin, borders, display types.\n3. **Layout** — Positioning, flexbox, and CSS grid.\n4. **Styling** — Backgrounds, gradients, transitions, animations, and responsive media queries.\n\nEach lesson gives you live HTML+CSS in the preview pane so you can see your styles applied instantly.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## What's Next\n\nYou now know how to style web pages from scratch. The next step is to apply these skills with modern tooling.\n\n- **Tailwind CSS** — apply CSS concepts instantly with utility classes, no custom CSS needed\n- **HTML** — if you haven't taken it yet, it covers the elements you've been styling\n- **JavaScript** — make styled elements interactive\n\n## Resources\n\n- [MDN CSS Reference](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference) — every CSS property explained\n- [CSS Tricks](https://css-tricks.com/) — guides on flexbox, grid, and modern CSS\n- [web.dev Learn CSS](https://web.dev/learn/css) — structured curriculum from Google\n- [Flexbox Froggy](https://flexboxfroggy.com/) — interactive flexbox game\n- [Grid Garden](https://cssgridgarden.com/) — interactive CSS grid game\n"
+ },
+ "lessons": [
+  {
+   "id": "first-styles",
+   "title": "Your First Styles",
+   "chapterId": "selectors",
+   "content": "## Applying CSS to HTML\n\nCSS (Cascading Style Sheets) adds visual styles to HTML. You can embed CSS directly in HTML using a `<style>` tag in the `<head>`:\n\n```html\n<style>\n  h1 {\n    color: blue;\n    font-size: 2em;\n  }\n  p {\n    color: gray;\n  }\n</style>\n<h1>Hello</h1>\n<p>World</p>\n```\n\nA CSS rule has:\n- **Selector** — what to style (`h1`, `p`, `.class`, `#id`)\n- **Declaration block** — `{ property: value; }`\n\n**Inheritance:** Some CSS properties (like `color`, `font-family`, `line-height`) are **inherited** by child elements automatically. Others (like `border`, `padding`, `margin`) are not. This means if you set `color: navy` on `body`, all text inside inherits that color unless overridden.\n\n**CSS Variables (Custom Properties):** You can define reusable values with `--` prefix:\n```css\n:root { --primary: #2563eb; --gap: 1rem; }\nh1   { color: var(--primary); margin-bottom: var(--gap); }\n```\n\nCommon properties:\n- `color` — text color\n- `font-size` — text size\n- `background-color` — background fill\n- `margin` — outer spacing\n- `padding` — inner spacing\n\n### Your Task\n\nStyle an `<h1>` with a color and font-size, and a `<p>` with a different color.",
+   "starterCode": "<style>\n/* Style h1 and p elements */\n</style>\n<h1>My Styled Page</h1>\n<p>This paragraph needs styling.</p>\n",
+   "solution": "<style>\nh1 { color: #2563eb; font-size: 2em; margin-bottom: 0.5em; }\np { color: #374151; line-height: 1.6; }\n</style>\n<h1>My Styled Page</h1>\n<p>This paragraph has been styled with CSS.</p>\n",
+   "tests": [
+    {
+     "name": "has a style tag",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<style>/i.test(html));"
+    },
+    {
+     "name": "has a color property",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/color\\s*:/i.test(html));"
+    },
+    {
+     "name": "has an h1 selector",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/h1\\s*\\{/i.test(html));"
+    },
+    {
+     "name": "has a p selector",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/p\\s*\\{/i.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "selectors",
+   "title": "CSS Selectors",
+   "chapterId": "selectors",
+   "content": "## Types of CSS Selectors\n\n**Element selector** — targets all elements of that type:\n```css\np { color: gray; }\n```\n\n**Class selector** — targets elements with that class (starts with `.`):\n```css\n.card { background: white; padding: 1em; }\n```\n\n**ID selector** — targets a unique element (starts with `#`):\n```css\n#title { font-size: 2em; }\n```\n\n**Descendant selector** — targets elements inside another:\n```css\n.card p { color: gray; }\n```\n\n**Pseudo-class** — targets elements in a state:\n```css\na:hover { color: red; }\nbutton:focus { outline: 2px solid blue; }\nli:first-child { font-weight: bold; }\n```\n\n### Specificity\n\nWhen multiple rules target the same element, the browser uses **specificity** to decide which wins. From lowest to highest priority:\n\n1. Element selectors (`p`, `h1`) — specificity **0-0-1**\n2. Class selectors (`.card`), pseudo-classes (`:hover`) — specificity **0-1-0**\n3. ID selectors (`#title`) — specificity **1-0-0**\n\nIf two rules have equal specificity, the one that appears **last** in the stylesheet wins. Inline `style` attributes override all of the above, and `!important` overrides everything (but avoid it when possible).\n\n### Your Task\n\nWrite CSS using a class selector (`.card`), an ID selector (`#title`), a descendant selector, and a pseudo-class.",
+   "starterCode": "<style>\n/* Use class, id, descendant, and pseudo-class selectors */\n</style>\n<div class=\"card\">\n  <h2 id=\"title\">Card Title</h2>\n  <p>Card content goes here.</p>\n  <a href=\"#\">Read more</a>\n</div>\n",
+   "solution": "<style>\n.card { background: #f9fafb; padding: 1em; border-radius: 8px; }\n#title { color: #1d4ed8; }\n.card p { color: #6b7280; }\na:hover { color: #dc2626; }\n</style>\n<div class=\"card\">\n  <h2 id=\"title\">Card Title</h2>\n  <p>Card content goes here.</p>\n  <a href=\"#\">Read more</a>\n</div>\n",
+   "tests": [
+    {
+     "name": "has a class selector",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\.[a-zA-Z]/i.test(html));"
+    },
+    {
+     "name": "has an id selector",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/#[a-zA-Z]/i.test(html));"
+    },
+    {
+     "name": "has a pseudo-class",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/:[a-z]+\\s*\\{/i.test(html));"
+    },
+    {
+     "name": "has a descendant selector",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\.\\w+\\s+[a-z]/i.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "colors",
+   "title": "Colors",
+   "chapterId": "selectors",
+   "content": "## CSS Color Formats\n\nCSS supports multiple color formats:\n\n**Named colors** — human-readable:\n```css\ncolor: tomato;\nbackground: lightblue;\n```\n\n**Hex** — `#RRGGBB` (red, green, blue in hex):\n```css\ncolor: #e11d48;       /* red */\ncolor: #3b82f6;       /* blue */\ncolor: #fff;          /* white shorthand */\n```\n\n**RGB** — values 0–255:\n```css\ncolor: rgb(34, 197, 94);\nbackground: rgba(0, 0, 0, 0.5);  /* with alpha */\n```\n\n**HSL** — hue (0–360°), saturation (%), lightness (%):\n```css\ncolor: hsl(271, 81%, 56%);\nbackground: hsl(220, 100%, 97%);\n```\n\nHSL is great for creating color palettes — keep the hue, vary the lightness.\n\n### Your Task\n\nStyle 4 paragraphs using named, hex, RGB, and HSL color formats.",
+   "starterCode": "<style>\n/* Style each paragraph with a different color format */\n</style>\n<p class=\"named\">Named color</p>\n<p class=\"hex\">Hex color</p>\n<p class=\"rgb\">RGB color</p>\n<p class=\"hsl\">HSL color</p>\n",
+   "solution": "<style>\n.named { color: tomato; background: lightblue; padding: 8px; }\n.hex { color: #e11d48; background: #dbeafe; padding: 8px; }\n.rgb { color: rgb(34, 197, 94); background: rgb(240, 253, 244); padding: 8px; }\n.hsl { color: hsl(271, 81%, 56%); background: hsl(270, 100%, 98%); padding: 8px; }\n</style>\n<p class=\"named\">Named colors</p>\n<p class=\"hex\">Hex colors</p>\n<p class=\"rgb\">RGB colors</p>\n<p class=\"hsl\">HSL colors</p>\n",
+   "tests": [
+    {
+     "name": "uses hex color notation",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/#[0-9a-fA-F]{3,6}/.test(html));"
+    },
+    {
+     "name": "uses rgb() color notation",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/rgb\\(/i.test(html));"
+    },
+    {
+     "name": "uses hsl() color notation",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/hsl\\(/i.test(html));"
+    },
+    {
+     "name": "uses a named color",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/color\\s*:\\s*[a-z]+/i.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "typography",
+   "title": "Typography",
+   "chapterId": "selectors",
+   "content": "## CSS Typography\n\nControl how text looks with these properties:\n\n```css\nh1 {\n  font-family: Georgia, serif;    /* font stack */\n  font-size: 2rem;                /* size */\n  font-weight: bold;              /* 100-900 or bold/normal */\n  font-style: italic;\n  line-height: 1.5;               /* spacing between lines */\n  letter-spacing: 0.05em;        /* space between letters */\n  text-transform: uppercase;     /* uppercase, lowercase, capitalize */\n  text-decoration: underline;    /* underline, none, line-through */\n  text-align: center;            /* left, right, center, justify */\n}\n```\n\n**Font stacks** list fallback fonts:\n```css\nfont-family: \"Helvetica Neue\", Arial, sans-serif;\n```\n\n**Units:**\n- `rem` — relative to root font size (16px by default)\n- `em` — relative to parent element's font size\n- `px` — absolute pixels\n\n### Your Task\n\nStyle headings and paragraphs with `font-family`, `font-size`, `font-weight`, and `line-height`.",
+   "starterCode": "<style>\n/* Style h1 and p with typography properties */\n</style>\n<h1>Beautiful Typography</h1>\n<p>This paragraph uses custom font settings.</p>\n<p class=\"small\">Smaller, lighter text.</p>\n",
+   "solution": "<style>\nh1 { font-family: Georgia, serif; font-size: 2rem; font-weight: bold; }\np { font-family: Arial, sans-serif; font-size: 1rem; line-height: 1.7; letter-spacing: 0.02em; }\n.small { font-size: 0.875rem; font-weight: 300; }\n</style>\n<h1>Beautiful Typography</h1>\n<p>This paragraph uses custom font settings for better readability.</p>\n<p class=\"small\">Smaller, lighter text for captions and metadata.</p>\n",
+   "tests": [
+    {
+     "name": "uses font-family",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/font-family\\s*:/i.test(html));"
+    },
+    {
+     "name": "uses font-size",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/font-size\\s*:/i.test(html));"
+    },
+    {
+     "name": "uses line-height",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/line-height\\s*:/i.test(html));"
+    },
+    {
+     "name": "uses font-weight",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/font-weight\\s*:/i.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "box-model",
+   "title": "The Box Model",
+   "chapterId": "box-model",
+   "content": "## The CSS Box Model\n\nEvery HTML element is a rectangular box with four layers:\n\n```\n┌─────────────────────────────┐\n│           margin            │\n│  ┌───────────────────────┐  │\n│  │        border         │  │\n│  │  ┌─────────────────┐  │  │\n│  │  │     padding     │  │  │\n│  │  │  ┌───────────┐  │  │  │\n│  │  │  │  content  │  │  │  │\n│  │  │  └───────────┘  │  │  │\n│  │  └─────────────────┘  │  │\n│  └───────────────────────┘  │\n└─────────────────────────────┘\n```\n\nBy default, `width` and `height` only size the **content** box — padding and border add to the total size. Fix this with:\n\n```css\n* {\n  box-sizing: border-box;\n}\n```\n\nWith `border-box`, `width` includes padding and border — much easier to reason about.\n\n```css\n.box {\n  width: 200px;      /* total width including padding & border */\n  height: 100px;\n  padding: 16px;\n  border: 2px solid black;\n  box-sizing: border-box;\n}\n```\n\n### Your Task\n\nSet `box-sizing: border-box` globally and create two boxes with explicit `width` and `height`.",
+   "starterCode": "<style>\n/* Apply box-sizing globally and create two boxes */\n</style>\n<div class=\"box\">Box 1</div>\n<div class=\"tall\">Box 2</div>\n",
+   "solution": "<style>\n* { box-sizing: border-box; }\n.box { width: 200px; height: 100px; background: #bfdbfe; padding: 8px; }\n.tall { width: 150px; height: 200px; background: #bbf7d0; padding: 8px; }\n</style>\n<div class=\"box\">200×100 box</div>\n<div class=\"tall\">150×200 box</div>\n",
+   "tests": [
+    {
+     "name": "uses box-sizing",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/box-sizing\\s*:/i.test(html));"
+    },
+    {
+     "name": "uses width property",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bwidth\\s*:/i.test(html));"
+    },
+    {
+     "name": "uses height property",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bheight\\s*:/i.test(html));"
+    },
+    {
+     "name": "uses border-box value",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/border-box/i.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "margins-padding",
+   "title": "Margins & Padding",
+   "chapterId": "box-model",
+   "content": "## Margins and Padding\n\nBoth use the same shorthand syntax:\n\n```css\n/* All four sides */\nmargin: 16px;\n\n/* Top/bottom, Left/right */\nmargin: 16px 24px;\n\n/* Top, Right, Bottom, Left (clockwise) */\nmargin: 8px 16px 24px 32px;\n\n/* Individual sides */\nmargin-top: 8px;\nmargin-right: 16px;\nmargin-bottom: 8px;\nmargin-left: 16px;\n```\n\n**Center horizontally** with `auto`:\n```css\n.container {\n  width: 600px;\n  margin: 0 auto;  /* top/bottom: 0, left/right: auto */\n}\n```\n\n**Negative margins** pull elements closer:\n```css\n.overlap { margin-top: -20px; }\n```\n\nPadding uses the same syntax but adds space *inside* the border.\n\n### Your Task\n\nCreate a card with `margin` (including `auto` for centering) and `padding`.",
+   "starterCode": "<style>\n/* Use margin and padding */\n</style>\n<div class=\"card\">\n  <p class=\"spaced\">Content</p>\n</div>\n",
+   "solution": "<style>\n.card { margin: 20px auto; padding: 24px; background: #f8fafc; width: 300px; }\n.spaced { margin-top: 16px; margin-bottom: 16px; padding-left: 8px; padding-right: 8px; }\n</style>\n<div class=\"card\">\n  <p class=\"spaced\">Content with spacing</p>\n</div>\n",
+   "tests": [
+    {
+     "name": "uses margin property",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bmargin\\s*:/i.test(html));"
+    },
+    {
+     "name": "uses padding property",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bpadding\\s*:/i.test(html));"
+    },
+    {
+     "name": "uses auto for centering",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/auto/i.test(html));"
+    },
+    {
+     "name": "uses margin with auto shorthand",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/margin\\s*:.*auto/i.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "borders",
+   "title": "Borders",
+   "chapterId": "box-model",
+   "content": "## CSS Borders\n\nThe `border` shorthand sets width, style, and color:\n\n```css\nborder: 2px solid #3b82f6;\n```\n\nBorder styles: `solid`, `dashed`, `dotted`, `double`, `none`\n\nIndividual sides:\n```css\nborder-top: 3px solid red;\nborder-right: 1px dashed gray;\nborder-bottom: none;\n```\n\n**Rounded corners** with `border-radius`:\n```css\nborder-radius: 8px;         /* all corners */\nborder-radius: 50%;          /* circle */\nborder-radius: 8px 0 8px 0;  /* top-left, top-right, bottom-right, bottom-left */\n```\n\n**Outline** is like border but outside the box model (doesn't affect layout):\n```css\noutline: 2px solid blue;\noutline-offset: 4px;\n```\n\n### Your Task\n\nCreate elements with a solid border, a dashed border, and rounded corners.",
+   "starterCode": "<style>\n/* Create solid, dashed, and rounded borders */\n</style>\n<div class=\"solid\">Solid border</div>\n<div class=\"dashed\">Dashed border</div>\n<div class=\"rounded\">Rounded corners</div>\n<div class=\"circle\"></div>\n",
+   "solution": "<style>\n.solid { border: 2px solid #3b82f6; padding: 12px; margin: 8px 0; }\n.dashed { border: 2px dashed #ef4444; padding: 12px; margin: 8px 0; }\n.rounded { border: 1px solid #6b7280; border-radius: 8px; padding: 12px; margin: 8px 0; }\n.circle { width: 60px; height: 60px; border-radius: 50%; background: #a78bfa; }\n</style>\n<div class=\"solid\">Solid border</div>\n<div class=\"dashed\">Dashed border</div>\n<div class=\"rounded\">Rounded corners</div>\n<div class=\"circle\"></div>\n",
+   "tests": [
+    {
+     "name": "uses the border property",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bborder\\s*:/i.test(html));"
+    },
+    {
+     "name": "uses border-radius",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/border-radius\\s*:/i.test(html));"
+    },
+    {
+     "name": "uses solid border style",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/solid/i.test(html));"
+    },
+    {
+     "name": "uses dashed border style",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/dashed/i.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "display",
+   "title": "Display Types",
+   "chapterId": "box-model",
+   "content": "## CSS Display Property\n\nThe `display` property controls how an element participates in layout:\n\n**`block`** — full width, starts on new line (`div`, `p`, `h1`)\n```css\ndisplay: block;\n```\n\n**`inline`** — width/height ignored, flows with text (`span`, `a`, `strong`)\n```css\ndisplay: inline;\n```\n\n**`inline-block`** — flows with text but respects width/height:\n```css\ndisplay: inline-block;\nwidth: 100px;\nheight: 50px;\n```\n\n**`none`** — hides the element completely (no space reserved):\n```css\ndisplay: none;\n```\n\n**`visibility: hidden`** — hides but keeps space:\n```css\nvisibility: hidden;\n```\n\n### Your Task\n\nCreate elements demonstrating `block`, `inline`, `inline-block`, and `none` display values.",
+   "starterCode": "<style>\n/* Use block, inline, inline-block, and none display values */\n</style>\n<div class=\"block-el\">Block</div>\n<span class=\"inline-el\">Inline A</span>\n<span class=\"inline-el\">Inline B</span>\n<div class=\"inline-block-el\">Box 1</div>\n<div class=\"inline-block-el\">Box 2</div>\n<div class=\"hidden\">Hidden</div>\n",
+   "solution": "<style>\n.block-el { display: block; background: #dbeafe; padding: 8px; margin: 4px 0; }\n.inline-el { display: inline; background: #fef9c3; padding: 2px 4px; }\n.inline-block-el { display: inline-block; background: #dcfce7; padding: 8px; margin: 4px; width: 80px; height: 40px; }\n.hidden { display: none; }\n</style>\n<div class=\"block-el\">Block element</div>\n<span class=\"inline-el\">Inline A</span>\n<span class=\"inline-el\">Inline B</span>\n<div class=\"inline-block-el\">Box 1</div>\n<div class=\"inline-block-el\">Box 2</div>\n<div class=\"hidden\">Hidden</div>\n",
+   "tests": [
+    {
+     "name": "uses display block",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/display\\s*:\\s*block/i.test(html));"
+    },
+    {
+     "name": "uses display inline",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/display\\s*:\\s*inline/i.test(html));"
+    },
+    {
+     "name": "uses display none",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/display\\s*:\\s*none/i.test(html));"
+    },
+    {
+     "name": "uses inline-block",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/inline-block/i.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "positioning",
+   "title": "Positioning",
+   "chapterId": "layout",
+   "content": "## CSS Positioning\n\nThe `position` property controls how an element is placed:\n\n**`static`** (default) — normal document flow.\n\n**`relative`** — offset from its normal position:\n```css\n.box { position: relative; top: 10px; left: 20px; }\n```\n\n**`absolute`** — removed from flow, positioned relative to nearest non-static ancestor:\n```css\n.parent { position: relative; }\n.child  { position: absolute; top: 0; right: 0; }\n```\n\n**`fixed`** — positioned relative to the viewport, stays when scrolling:\n```css\n.nav { position: fixed; top: 0; width: 100%; }\n```\n\n**`sticky`** — relative until a scroll threshold, then fixed:\n```css\n.header { position: sticky; top: 0; }\n```\n\n**`z-index`** — stacking order (higher = on top):\n```css\n.modal { z-index: 100; }\n```\n\n### Your Task\n\nCreate a container with `position: relative`, an absolutely-positioned child, and a sticky element using `z-index`.",
+   "starterCode": "<style>\n/* Use relative, absolute, sticky positioning and z-index */\n</style>\n<div class=\"sticky-nav\">Sticky Nav</div>\n<div class=\"container\">\n  <p>Container</p>\n  <div class=\"absolute-box\">Absolute</div>\n</div>\n",
+   "solution": "<style>\n.container { position: relative; width: 300px; height: 200px; background: #f1f5f9; }\n.absolute-box { position: absolute; top: 20px; right: 20px; background: #fbbf24; padding: 8px; }\n.sticky-nav { position: sticky; top: 0; background: #1e40af; color: white; padding: 8px; z-index: 10; }\n</style>\n<div class=\"sticky-nav\">Sticky Navigation</div>\n<div class=\"container\">\n  <p>Relative container</p>\n  <div class=\"absolute-box\">Absolute</div>\n</div>\n",
+   "tests": [
+    {
+     "name": "uses position relative",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/position\\s*:\\s*relative/i.test(html));"
+    },
+    {
+     "name": "uses position absolute",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/position\\s*:\\s*absolute/i.test(html));"
+    },
+    {
+     "name": "uses position sticky",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/position\\s*:\\s*sticky/i.test(html));"
+    },
+    {
+     "name": "uses z-index",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/z-index\\s*:/i.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "flexbox",
+   "title": "Flexbox",
+   "chapterId": "layout",
+   "content": "## CSS Flexbox\n\nFlexbox makes one-dimensional layouts easy. Apply `display: flex` to the **container**:\n\n```css\n.container {\n  display: flex;\n  flex-direction: row;        /* row (default) | column */\n  justify-content: center;    /* main axis alignment */\n  align-items: center;        /* cross axis alignment */\n  gap: 16px;                  /* space between items */\n}\n```\n\n**`justify-content`** values: `flex-start`, `flex-end`, `center`, `space-between`, `space-around`, `space-evenly`\n\n**`align-items`** values: `flex-start`, `flex-end`, `center`, `stretch`, `baseline`\n\n**Flex items** (the children):\n```css\n.item {\n  flex: 1;          /* grow to fill available space */\n  flex-shrink: 0;   /* don't shrink */\n}\n```\n\nCentering anything with flexbox:\n```css\n.center {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n```\n\n### Your Task\n\nCreate a flex container with items aligned using `flex-direction`, `align-items`, `justify-content`, and `gap`.",
+   "starterCode": "<style>\n/* Create a flexbox layout */\n</style>\n<div class=\"flex-container\">\n  <div class=\"flex-item\">Item 1</div>\n  <div class=\"flex-item\">Item 2</div>\n  <div class=\"flex-item\">Item 3</div>\n</div>\n",
+   "solution": "<style>\n.flex-container { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; padding: 16px; background: #f8fafc; }\n.flex-item { background: #bfdbfe; padding: 12px 20px; border-radius: 4px; }\n</style>\n<div class=\"flex-container\">\n  <div class=\"flex-item\">Item 1</div>\n  <div class=\"flex-item\">Item 2</div>\n  <div class=\"flex-item\">Item 3</div>\n</div>\n",
+   "tests": [
+    {
+     "name": "uses display flex",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/display\\s*:\\s*flex/i.test(html));"
+    },
+    {
+     "name": "uses flex-direction",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/flex-direction\\s*:/i.test(html));"
+    },
+    {
+     "name": "uses align-items",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/align-items\\s*:/i.test(html));"
+    },
+    {
+     "name": "uses justify-content",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/justify-content\\s*:/i.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "grid",
+   "title": "CSS Grid",
+   "chapterId": "layout",
+   "content": "## CSS Grid\n\nGrid makes two-dimensional layouts easy. Apply `display: grid` to the container:\n\n```css\n.grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);  /* 3 equal columns */\n  grid-template-rows: auto;\n  gap: 16px;\n}\n```\n\n**`fr`** — \"fraction\" unit; `1fr 2fr 1fr` = 25%, 50%, 25%\n\n**`repeat()`** shorthand:\n```css\ngrid-template-columns: repeat(4, 1fr);     /* 4 equal columns */\ngrid-template-columns: 200px repeat(3, 1fr); /* fixed + fluid */\n```\n\n**Spanning** multiple cells:\n```css\n.wide { grid-column: span 2; }     /* spans 2 columns */\n.tall { grid-row: span 3; }        /* spans 3 rows */\n.hero { grid-column: 1 / -1; }    /* full width */\n```\n\n### Your Task\n\nCreate a 3-column grid with `gap` and at least one item that `span`s 2 columns.",
+   "starterCode": "<style>\n/* Create a CSS grid layout */\n</style>\n<div class=\"grid\">\n  <div class=\"grid-item\">1</div>\n  <div class=\"grid-item\">2</div>\n  <div class=\"grid-item\">3</div>\n  <div class=\"span-2\">Spans 2</div>\n  <div class=\"grid-item\">5</div>\n</div>\n",
+   "solution": "<style>\n.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 16px; }\n.grid-item { background: #ddd6fe; padding: 20px; border-radius: 4px; text-align: center; }\n.span-2 { grid-column: span 2; background: #bbf7d0; padding: 20px; border-radius: 4px; }\n</style>\n<div class=\"grid\">\n  <div class=\"grid-item\">1</div>\n  <div class=\"grid-item\">2</div>\n  <div class=\"grid-item\">3</div>\n  <div class=\"span-2\">Spans 2</div>\n  <div class=\"grid-item\">5</div>\n</div>\n",
+   "tests": [
+    {
+     "name": "uses display grid",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/display\\s*:\\s*grid/i.test(html));"
+    },
+    {
+     "name": "uses grid-template-columns",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/grid-template-columns\\s*:/i.test(html));"
+    },
+    {
+     "name": "uses gap property",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bgap\\s*:/i.test(html));"
+    },
+    {
+     "name": "uses grid-column span",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/grid-column\\s*:/i.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "backgrounds",
+   "title": "Backgrounds",
+   "chapterId": "styling",
+   "content": "## CSS Backgrounds\n\n**Solid color:**\n```css\nbackground-color: #dbeafe;\n/* or */\nbackground: #dbeafe;\n```\n\n**Linear gradient:**\n```css\nbackground: linear-gradient(135deg, #667eea, #764ba2);\nbackground: linear-gradient(to right, red, orange, yellow);\n```\n\n**Radial gradient:**\n```css\nbackground: radial-gradient(circle, #f9a8d4, #c084fc);\n```\n\n**Background image:**\n```css\nbackground-image: url(\"photo.jpg\");\nbackground-size: cover;    /* cover | contain | 100px | 50% */\nbackground-position: center;\nbackground-repeat: no-repeat;\n```\n\n**Shorthand:**\n```css\nbackground: url(\"photo.jpg\") center/cover no-repeat;\n```\n\n### Your Task\n\nCreate three elements with different background types: solid color, linear gradient, and radial gradient.",
+   "starterCode": "<style>\n/* Use solid, linear-gradient, and radial-gradient backgrounds */\n</style>\n<div class=\"solid-bg\">Solid background</div>\n<div class=\"gradient-bg\">Linear gradient</div>\n<div class=\"radial-bg\">Radial gradient</div>\n",
+   "solution": "<style>\n.solid-bg { background-color: #dbeafe; padding: 20px; margin: 8px 0; }\n.gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; margin: 8px 0; }\n.radial-bg { background: radial-gradient(circle, #f9a8d4, #c084fc); padding: 20px; margin: 8px 0; }\n</style>\n<div class=\"solid-bg\">Solid background</div>\n<div class=\"gradient-bg\">Linear gradient</div>\n<div class=\"radial-bg\">Radial gradient</div>\n",
+   "tests": [
+    {
+     "name": "uses background-color property",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/background-color\\s*:/i.test(html));"
+    },
+    {
+     "name": "uses linear-gradient",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/linear-gradient/i.test(html));"
+    },
+    {
+     "name": "uses radial-gradient",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/radial-gradient/i.test(html));"
+    },
+    {
+     "name": "uses background property",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/background\\s*:/i.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "transitions",
+   "title": "Transitions",
+   "chapterId": "styling",
+   "content": "## CSS Transitions\n\nTransitions animate property changes smoothly:\n\n```css\n.btn {\n  background: blue;\n  transition: background 0.3s ease;\n}\n.btn:hover {\n  background: darkblue;\n}\n```\n\n**Transition shorthand:** `property duration timing-function delay`\n\n```css\ntransition: background 0.3s ease;\ntransition: all 0.2s ease-in-out;\ntransition: color 0.2s, transform 0.3s;  /* multiple */\n```\n\n**Timing functions:**\n- `ease` — slow → fast → slow (default)\n- `ease-in` — starts slow\n- `ease-out` — ends slow\n- `ease-in-out` — starts and ends slow\n- `linear` — constant speed\n- `cubic-bezier(0.4, 0, 0.2, 1)` — custom\n\n**Transform** for smooth animations:\n```css\n.card:hover {\n  transform: scale(1.05);       /* scale up 5% */\n  transform: translateY(-4px);  /* lift up */\n  transform: rotate(10deg);     /* rotate */\n}\n```\n\n### Your Task\n\nCreate a button and a box, each with a transition on hover. Use both `transition` and `transform`.",
+   "starterCode": "<style>\n/* Add transitions and hover transforms */\n</style>\n<button class=\"btn\">Hover Me</button>\n<div class=\"box\"></div>\n",
+   "solution": "<style>\n.btn { background: #3b82f6; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; transition: background 0.3s ease, transform 0.2s ease; }\n.btn:hover { background: #1d4ed8; transform: scale(1.05); }\n.box { width: 100px; height: 100px; background: #f472b6; margin-top: 16px; transition: all 0.4s ease-in-out; }\n.box:hover { width: 150px; background: #be185d; }\n</style>\n<button class=\"btn\">Hover Me</button>\n<div class=\"box\"></div>\n",
+   "tests": [
+    {
+     "name": "uses the transition property",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\btransition\\s*:/i.test(html));"
+    },
+    {
+     "name": "uses an easing function",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/ease/i.test(html));"
+    },
+    {
+     "name": "uses the transform property",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\btransform\\s*:/i.test(html));"
+    },
+    {
+     "name": "has a :hover state",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/:hover\\s*\\{/i.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "animations",
+   "title": "Animations",
+   "chapterId": "styling",
+   "content": "## CSS Animations\n\nAnimations use `@keyframes` to define steps, then the `animation` property to apply them:\n\n```css\n@keyframes slide-in {\n  from { transform: translateX(-100%); }\n  to   { transform: translateX(0); }\n}\n\n.element {\n  animation: slide-in 0.5s ease forwards;\n}\n```\n\n**`animation` shorthand:** `name duration timing-function delay iteration-count direction fill-mode`\n\n```css\nanimation: bounce 1s ease-in-out infinite;\nanimation: spin 2s linear infinite;\n```\n\n**Iteration count:** `1`, `3`, `infinite`\n\n**Fill mode:** `forwards` (keep end state), `backwards` (apply start state during delay)\n\n**Multi-step keyframes:**\n```css\n@keyframes pulse {\n  0%   { transform: scale(1); }\n  50%  { transform: scale(1.1); }\n  100% { transform: scale(1); }\n}\n```\n\n### Your Task\n\nCreate two animations using `@keyframes`: a bouncing effect and a spinning loader.",
+   "starterCode": "<style>\n/* Create @keyframes animations */\n</style>\n<div class=\"bouncing\"></div>\n<div class=\"spinning\"></div>\n",
+   "solution": "<style>\n@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }\n@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }\n.bouncing { width: 50px; height: 50px; background: #f59e0b; border-radius: 50%; animation: bounce 1s ease-in-out infinite; margin-bottom: 16px; }\n.spinning { width: 50px; height: 50px; border: 4px solid #6366f1; border-top-color: transparent; border-radius: 50%; animation: spin 1s linear infinite; }\n</style>\n<div class=\"bouncing\"></div>\n<div class=\"spinning\"></div>\n",
+   "tests": [
+    {
+     "name": "uses @keyframes",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/@keyframes/i.test(html));"
+    },
+    {
+     "name": "uses animation property",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\banimation\\s*:/i.test(html));"
+    },
+    {
+     "name": "uses infinite iteration",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/infinite/i.test(html));"
+    },
+    {
+     "name": "uses transform in keyframes",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/transform\\s*:/i.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "responsive",
+   "title": "Responsive Design",
+   "chapterId": "styling",
+   "content": "## Responsive Design with Media Queries\n\nMedia queries apply CSS only when certain conditions are met:\n\n```css\n@media (min-width: 768px) {\n  .grid { grid-template-columns: repeat(2, 1fr); }\n}\n\n@media (max-width: 640px) {\n  .nav { display: none; }\n}\n```\n\n**Mobile-first approach** — start with mobile styles, then add larger screens:\n```css\n/* Mobile (default) */\n.grid { grid-template-columns: 1fr; }\n\n/* Tablet */\n@media (min-width: 768px) {\n  .grid { grid-template-columns: repeat(2, 1fr); }\n}\n\n/* Desktop */\n@media (min-width: 1024px) {\n  .grid { grid-template-columns: repeat(3, 1fr); }\n}\n```\n\n**Common breakpoints:**\n- 640px — small phones\n- 768px — tablets\n- 1024px — laptops\n- 1280px — desktops\n\n**Relative units:**\n- `em` / `rem` — scales with font size\n- `%` — relative to parent\n- `vw` / `vh` — viewport width/height\n\n### Your Task\n\nCreate a responsive grid layout that shows 1 column on mobile, 2 on tablet (`768px+`), and 3 on desktop (`1024px+`).",
+   "starterCode": "<style>\n/* Create a responsive grid with media queries */\n.container { max-width: 1200px; margin: 0 auto; padding: 0 1rem; }\n.grid { display: grid; gap: 1rem; }\n/* Add media queries here */\n</style>\n<div class=\"container\">\n  <div class=\"grid\">\n    <div class=\"card\">Card 1</div>\n    <div class=\"card\">Card 2</div>\n    <div class=\"card\">Card 3</div>\n  </div>\n</div>\n",
+   "solution": "<style>\n.container { max-width: 1200px; margin: 0 auto; padding: 0 1rem; }\n.grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }\n@media (min-width: 768px) { .grid { grid-template-columns: repeat(2, 1fr); } }\n@media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, 1fr); } }\n.card { background: #f8fafc; padding: 1.5rem; border-radius: 8px; border: 1px solid #e2e8f0; }\n</style>\n<div class=\"container\">\n  <div class=\"grid\">\n    <div class=\"card\">Card 1</div>\n    <div class=\"card\">Card 2</div>\n    <div class=\"card\">Card 3</div>\n  </div>\n</div>\n",
+   "tests": [
+    {
+     "name": "uses @media queries",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/@media/i.test(html));"
+    },
+    {
+     "name": "uses min-width breakpoints",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/min-width/i.test(html));"
+    },
+    {
+     "name": "uses max-width constraint",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/max-width\\s*:/i.test(html));"
+    },
+    {
+     "name": "has multiple media queries",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log((html.match(/@media/gi)||[]).length >= 2);"
+    }
+   ]
+  }
+ ]
+}

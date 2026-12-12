@@ -1,0 +1,311 @@
+{
+ "id": "haskell",
+ "title": "Haskell",
+ "description": "Learn Haskell from the ground up. Master pure functions, pattern matching, list comprehensions, folds, lambdas, and the Maybe type — the language that makes functional programming beautiful.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><text x=\"3\" y=\"26\" font-size=\"26\" font-family=\"Georgia, serif\" fill=\"#5D4F85\">λ</text></svg>",
+ "language": "haskell",
+ "runtimeLabel": "Haskell",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "basics",
+   "title": "Basics"
+  },
+  {
+   "id": "functions",
+   "title": "Functions"
+  },
+  {
+   "id": "lists",
+   "title": "Lists"
+  },
+  {
+   "id": "functional",
+   "title": "Functional Patterns"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Haskell?\n\nHaskell is a purely functional, statically typed programming language with lazy evaluation. Learning Haskell changes how you think about programming — even if you never write it professionally.\n\n- **Pure functions** -- No hidden state, no side effects. Every function takes inputs and returns outputs. The same input always produces the same output.\n- **Strong type system** -- Haskell's types catch entire classes of bugs at compile time. The famous saying: \"If it compiles, it often works.\"\n- **Pattern matching** -- Destructure data with elegance. Define functions by cases, matching on shape and value simultaneously.\n- **Lazy evaluation** -- Haskell only computes values when needed. You can define infinite lists and only use the parts you want.\n- **Conciseness** -- Haskell programs are often a fraction of the length of equivalent imperative code.\n\n## The Story\n\nHaskell was born in 1987 when a committee of researchers decided that the proliferation of lazy functional languages needed a single, open standard. Named after the logician Haskell Curry, version 1.0 was released in 1990. GHC (Glasgow Haskell Compiler) is the de-facto standard implementation.\n\n## What You Will Learn\n\nThis course contains **15 lessons** organized into **4 chapters**:\n\n1. **Basics** -- Printing output, variables and bindings, arithmetic, and strings.\n2. **Functions** -- Defining functions, if expressions, guards, and pattern matching.\n3. **Lists** -- Creating lists, ranges, map, filter, take, drop, zip, and list comprehensions.\n4. **Functional Patterns** -- Lambdas, folds, where/let bindings, and the Maybe type.\n\nLet's get started.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## Congratulations\n\nYou have completed all 15 lessons. You now understand Haskell's core ideas: pure functions, pattern matching, list comprehensions, higher-order functions, folds, and the Maybe type.\n\n## What to Explore Next\n\n- **Type classes** -- `Eq`, `Ord`, `Show`, `Functor`, `Monad` — Haskell's polymorphism mechanism.\n- **Monads** -- The abstraction behind `IO`, `Maybe`, `Either`, and `List`.\n- **Algebraic data types** -- `data Tree a = Leaf | Node a (Tree a) (Tree a)` — how Haskell models the world.\n\n## References\n\n- [Learn You a Haskell for Great Good!](http://learnyouahaskell.com/) — The classic free online introduction.\n- [Real World Haskell](http://book.realworldhaskell.org/) — Practical Haskell for production use.\n- [Haskell Wiki](https://wiki.haskell.org/) — Community-maintained documentation.\n"
+ },
+ "lessons": [
+  {
+   "id": "hello-world",
+   "title": "Hello, World!",
+   "chapterId": "basics",
+   "content": "## Your First Haskell Program\n\nThe entry point of every Haskell program is `main`, an IO action. To print a line of text, use `putStrLn`:\n\n```haskell\nmain :: IO ()\nmain = putStrLn \"Hello, World!\"\n```\n\n`putStrLn` prints a string followed by a newline. You can also use:\n- `putStr` — prints without a newline\n- `print` — prints any showable value (adds quotes around strings)\n\n```haskell\nmain = do\n  putStrLn \"Hello\"   -- Hello\n  putStr \"no newline\"\n  print 42           -- 42\n```\n\n### Comments\n\nSingle-line comments start with `--`:\n\n```haskell\n-- This is a comment\nmain = putStrLn \"code\"  -- inline comment\n```\n\n### Your Task\n\nPrint exactly `Hello, World!` using `putStrLn`.",
+   "starterCode": "main :: IO ()\nmain = putStrLn \"Hello, World!\"\n",
+   "solution": "main :: IO ()\nmain = putStrLn \"Hello, World!\"\n",
+   "tests": [
+    {
+     "name": "prints Hello, World!",
+     "expected": "Hello, World!\n"
+    }
+   ]
+  },
+  {
+   "id": "variables",
+   "title": "Variables",
+   "chapterId": "basics",
+   "content": "## Variables in Haskell\n\nIn Haskell, variables are immutable bindings. Once bound, a value never changes. You bind values inside a `do` block using `let`:\n\n```haskell\nmain :: IO ()\nmain = do\n  let name = \"Alice\"\n  let age = 30\n  putStrLn name\n  print age\n```\n\n### Types\n\nHaskell is statically typed. Common types:\n\n| Value | Type |\n|-------|------|\n| `42` | `Int` |\n| `3.14` | `Double` |\n| `\"hello\"` | `String` |\n| `True` | `Bool` |\n\nYou can optionally annotate types:\n\n```haskell\nlet x :: Int\n    x = 42\n```\n\n### show\n\n`show` converts any showable value to a `String`:\n\n```haskell\nputStrLn (show 42)   -- \"42\"\n```\n\n### Your Task\n\nBind `name` to `\"Haskell\"` and `year` to `1990`, then print them each on their own line using `putStrLn` and `show`.",
+   "starterCode": "main :: IO ()\nmain = do\n  let name = \"Haskell\"\n  let year = 1990\n  putStrLn name\n  putStrLn (show year)\n",
+   "solution": "main :: IO ()\nmain = do\n  let name = \"Haskell\"\n  let year = 1990\n  putStrLn name\n  putStrLn (show year)\n",
+   "tests": [
+    {
+     "name": "prints name and year",
+     "expected": "Haskell\n1990\n"
+    }
+   ]
+  },
+  {
+   "id": "arithmetic",
+   "title": "Arithmetic",
+   "chapterId": "basics",
+   "content": "## Arithmetic in Haskell\n\nHaskell supports the standard arithmetic operators:\n\n```haskell\nmain :: IO ()\nmain = do\n  print (2 + 3)    -- 5\n  print (10 - 4)   -- 6\n  print (3 * 7)    -- 21\n  print (15 `div` 4)  -- 3  (integer division)\n  print (15 `mod` 4)  -- 3  (remainder)\n  print (2 ^ 10)   -- 1024\n```\n\n### Integer vs Float Division\n\nUse `div` for integer division (like `//` in Python). The `/` operator is for floating-point numbers:\n\n```haskell\nprint (7 `div` 2)   -- 3\nprint (7.0 / 2.0)  -- 3.5\n```\n\n### Negative Numbers\n\nWrap negatives in parentheses when passing to functions:\n\n```haskell\nprint (abs (-5))   -- 5\nprint (negate 3)   -- -3\n```\n\n### Your Task\n\nCompute and print:\n1. `100 `div` 7`\n2. `100 `mod` 7`\n3. `2 ^ 8`",
+   "starterCode": "main :: IO ()\nmain = do\n  print (100 `div` 7)\n  print (100 `mod` 7)\n  print (2 ^ 8)\n",
+   "solution": "main :: IO ()\nmain = do\n  print (100 `div` 7)\n  print (100 `mod` 7)\n  print (2 ^ 8)\n",
+   "tests": [
+    {
+     "name": "prints 14, 2, 256",
+     "expected": "14\n2\n256\n"
+    }
+   ]
+  },
+  {
+   "id": "strings",
+   "title": "Strings",
+   "chapterId": "basics",
+   "content": "## Strings in Haskell\n\nIn Haskell, `String` is an alias for `[Char]` — a list of characters. This gives you all list operations for free.\n\n### Concatenation\n\nUse `++` to concatenate strings:\n\n```haskell\nputStrLn (\"Hello\" ++ \", \" ++ \"World!\")\n-- Hello, World!\n```\n\n### Useful Functions\n\n```haskell\nlength \"hello\"        -- 5\nreverse \"hello\"       -- \"olleh\"\nwords \"foo bar baz\"   -- [\"foo\",\"bar\",\"baz\"]\nunwords [\"foo\",\"bar\"] -- \"foo bar\"\n```\n\n### Converting Numbers to Strings\n\nUse `show` to convert a number to its string representation:\n\n```haskell\nlet msg = \"The answer is \" ++ show 42\nputStrLn msg   -- The answer is 42\n```\n\n### Your Task\n\nBuild the string `\"Haskell has 7 letters\"` using `++` and `show`, then print it. (Use `length \"Haskell\"` to get the count.)",
+   "starterCode": "main :: IO ()\nmain = do\n  let word = \"Haskell\"\n  let msg = word ++ \" has \" ++ show (length word) ++ \" letters\"\n  putStrLn msg\n",
+   "solution": "main :: IO ()\nmain = do\n  let word = \"Haskell\"\n  let msg = word ++ \" has \" ++ show (length word) ++ \" letters\"\n  putStrLn msg\n",
+   "tests": [
+    {
+     "name": "prints Haskell has 7 letters",
+     "expected": "Haskell has 7 letters\n"
+    }
+   ]
+  },
+  {
+   "id": "defining-functions",
+   "title": "Defining Functions",
+   "chapterId": "functions",
+   "content": "## Defining Functions\n\nFunctions in Haskell are defined at the top level, outside of `main`:\n\n```haskell\nadd :: Int -> Int -> Int\nadd x y = x + y\n\nmain :: IO ()\nmain = print (add 3 4)   -- 7\n```\n\nThe type signature `Int -> Int -> Int` means: takes two `Int`s, returns an `Int`. Type signatures are optional (Haskell infers them) but good practice.\n\n### Calling Functions\n\nFunction application uses a space — no parentheses needed unless grouping:\n\n```haskell\nadd 3 4        -- 7\nadd (add 1 2) 4  -- 7  (grouped)\n```\n\n### Multiple Arguments\n\nHaskell functions are curried: `add 3` returns a function that adds 3 to its argument:\n\n```haskell\naddThree = add 3\naddThree 10    -- 13\n```\n\n### How Tests Work\n\nSome tests extract your function definitions and run them with different inputs. When you see a test fail, it means your function was called with a new argument — make sure your logic is general, not hard-coded!\n\n### Your Task\n\nDefine a function `double` that multiplies its argument by 2, then print `double 21`.",
+   "starterCode": "double :: Int -> Int\ndouble x = x * 2\n\nmain :: IO ()\nmain = print (double 21)\n",
+   "solution": "double :: Int -> Int\ndouble x = x * 2\n\nmain :: IO ()\nmain = print (double 21)\n",
+   "tests": [
+    {
+     "name": "double 21 = 42",
+     "expected": "42\n"
+    },
+    {
+     "name": "double works",
+     "code": "{{FUNC}}\nmain :: IO ()\nmain = print (double 5)\n",
+     "expected": "10\n"
+    }
+   ]
+  },
+  {
+   "id": "if-expressions",
+   "title": "If Expressions",
+   "chapterId": "functions",
+   "content": "## If Expressions\n\nIn Haskell, `if` is an **expression**, not a statement. It always produces a value. Both branches must exist and have the same type:\n\n```haskell\nabsolute :: Int -> Int\nabsolute n = if n < 0 then -n else n\n```\n\nUnlike many languages, the `else` branch is mandatory.\n\n### In do-blocks\n\nYou can use `if` inside a `do` block too:\n\n```haskell\nmain :: IO ()\nmain = do\n  let x = 10\n  putStrLn (if x > 5 then \"big\" else \"small\")\n```\n\n### Nesting\n\n```haskell\nclassify :: Int -> String\nclassify n = if n < 0 then \"negative\"\n             else if n == 0 then \"zero\"\n             else \"positive\"\n```\n\n### Your Task\n\nDefine `maxOf` that returns the larger of two integers using `if/then/else`. Then print `maxOf 17 42`.",
+   "starterCode": "maxOf :: Int -> Int -> Int\nmaxOf a b = if a > b then a else b\n\nmain :: IO ()\nmain = print (maxOf 17 42)\n",
+   "solution": "maxOf :: Int -> Int -> Int\nmaxOf a b = if a > b then a else b\n\nmain :: IO ()\nmain = print (maxOf 17 42)\n",
+   "tests": [
+    {
+     "name": "maxOf 17 42 = 42",
+     "expected": "42\n"
+    },
+    {
+     "name": "maxOf picks larger",
+     "code": "{{FUNC}}\nmain :: IO ()\nmain = print (maxOf 99 1)\n",
+     "expected": "99\n"
+    }
+   ]
+  },
+  {
+   "id": "guards",
+   "title": "Guards",
+   "chapterId": "functions",
+   "content": "## Guards\n\nGuards are a clean alternative to nested `if/then/else`. They use `|` to list conditions:\n\n```haskell\nbmi :: Double -> String\nbmi b\n  | b < 18.5  = \"Underweight\"\n  | b < 25.0  = \"Normal\"\n  | b < 30.0  = \"Overweight\"\n  | otherwise = \"Obese\"\n```\n\n`otherwise` is just `True` — a catch-all guard.\n\nGuards are evaluated top-to-bottom; the first matching branch wins.\n\n### Compared to if/then/else\n\nGuards are preferred when you have three or more conditions:\n\n```haskell\n-- Harder to read:\nsign n = if n > 0 then \"positive\" else if n < 0 then \"negative\" else \"zero\"\n\n-- Cleaner with guards:\nsign :: Int -> String\nsign n\n  | n > 0     = \"positive\"\n  | n < 0     = \"negative\"\n  | otherwise = \"zero\"\n```\n\n### Your Task\n\nDefine `grade` that maps a score to a letter grade:\n- 90–100 → `\"A\"`\n- 80–89 → `\"B\"`\n- 70–79 → `\"C\"`\n- otherwise → `\"F\"`\n\nThen print `grade 85`.",
+   "starterCode": "grade :: Int -> String\ngrade score\n  | score >= 90 = \"A\"\n  | score >= 80 = \"B\"\n  | score >= 70 = \"C\"\n  | otherwise   = \"F\"\n\nmain :: IO ()\nmain = putStrLn (grade 85)\n",
+   "solution": "grade :: Int -> String\ngrade score\n  | score >= 90 = \"A\"\n  | score >= 80 = \"B\"\n  | score >= 70 = \"C\"\n  | otherwise   = \"F\"\n\nmain :: IO ()\nmain = putStrLn (grade 85)\n",
+   "tests": [
+    {
+     "name": "grade 85 = B",
+     "expected": "B\n"
+    },
+    {
+     "name": "grade 95 = A",
+     "code": "{{FUNC}}\nmain :: IO ()\nmain = putStrLn (grade 95)\n",
+     "expected": "A\n"
+    },
+    {
+     "name": "grade 55 = F",
+     "code": "{{FUNC}}\nmain :: IO ()\nmain = putStrLn (grade 55)\n",
+     "expected": "F\n"
+    }
+   ]
+  },
+  {
+   "id": "pattern-matching",
+   "title": "Pattern Matching",
+   "chapterId": "functions",
+   "content": "## Pattern Matching\n\nHaskell functions can have multiple equations, each matching a different pattern. Let's see this with factorial — a classic math function where `factorial(n)` means `n * (n-1) * ... * 1`, and `factorial(0)` is defined as `1`. For example, `factorial(5) = 5 * 4 * 3 * 2 * 1 = 120`.\n\nIn Haskell, we can express this naturally with pattern matching — one equation for the base case (`0`) and one for everything else:\n\n```haskell\nfactorial :: Int -> Int\nfactorial 0 = 1\nfactorial n = n * factorial (n - 1)\n```\n\nPatterns are tried top-to-bottom. The first matching equation is used. When we call `factorial 3`, it doesn't match `0`, so the second equation fires: `3 * factorial 2`, which expands to `3 * 2 * factorial 1`, then `3 * 2 * 1 * factorial 0`, and finally `factorial 0` matches the first equation and returns `1`.\n\n### Wildcard Pattern\n\nUse `_` to match anything without binding it:\n\n```haskell\nisZero :: Int -> Bool\nisZero 0 = True\nisZero _ = False\n```\n\n### List Patterns\n\nYou can pattern match on list structure with `[]` (empty) and `(x:xs)` (head:tail):\n\n```haskell\nmyHead :: [a] -> a\nmyHead (x:_) = x\n```\n\n### Your Task\n\nDefine `factorial` using pattern matching (base case `0 = 1`, recursive case). Print `factorial 10`.",
+   "starterCode": "factorial :: Int -> Int\nfactorial 0 = 1\nfactorial n = n * factorial (n - 1)\n\nmain :: IO ()\nmain = print (factorial 10)\n",
+   "solution": "factorial :: Int -> Int\nfactorial 0 = 1\nfactorial n = n * factorial (n - 1)\n\nmain :: IO ()\nmain = print (factorial 10)\n",
+   "tests": [
+    {
+     "name": "factorial 10 = 3628800",
+     "expected": "3628800\n"
+    },
+    {
+     "name": "factorial 0 = 1",
+     "code": "{{FUNC}}\nmain :: IO ()\nmain = print (factorial 0)\n",
+     "expected": "1\n"
+    },
+    {
+     "name": "factorial 5 = 120",
+     "code": "{{FUNC}}\nmain :: IO ()\nmain = print (factorial 5)\n",
+     "expected": "120\n"
+    }
+   ]
+  },
+  {
+   "id": "lists",
+   "title": "Lists",
+   "chapterId": "lists",
+   "content": "## Lists\n\nLists are Haskell's fundamental data structure. All elements must have the same type.\n\n```haskell\nlet nums = [1, 2, 3, 4, 5]\nlet greets = [\"hello\", \"world\"]\n```\n\n### Ranges\n\nUse `[a..b]` to generate a range:\n\n```haskell\n[1..5]    -- [1,2,3,4,5]\n[2,4..10] -- [2,4,6,8,10]\n```\n\n### Basic Functions\n\n```haskell\nhead [1,2,3]   -- 1\ntail [1,2,3]   -- [2,3]\nlength [1,2,3] -- 3\nnull []        -- True\nnull [1]       -- False\n```\n\n### Cons Operator (:)\n\n`:` prepends an element to a list:\n\n```haskell\n1 : [2, 3]    -- [1,2,3]\n0 : [1..4]    -- [0,1,2,3,4]\n```\n\n### Your Task\n\nCreate the list `[1..10]` and print:\n1. Its length\n2. Its head\n3. Its last element using `last`",
+   "starterCode": "main :: IO ()\nmain = do\n  let xs = [1..10]\n  print (length xs)\n  print (head xs)\n  print (last xs)\n",
+   "solution": "main :: IO ()\nmain = do\n  let xs = [1..10]\n  print (length xs)\n  print (head xs)\n  print (last xs)\n",
+   "tests": [
+    {
+     "name": "prints 10, 1, 10",
+     "expected": "10\n1\n10\n"
+    }
+   ]
+  },
+  {
+   "id": "list-operations",
+   "title": "List Operations",
+   "chapterId": "lists",
+   "content": "## List Operations\n\nHaskell's standard library has many useful list functions:\n\n### map and filter\n\n`map` applies a function to every element. `filter` keeps elements that satisfy a predicate:\n\n```haskell\nmap (*2) [1,2,3]        -- [2,4,6]\nfilter even [1..10]     -- [2,4,6,8,10]\n```\n\n### take and drop\n\n```haskell\ntake 3 [1..10]   -- [1,2,3]\ndrop 3 [1..10]   -- [4,5,6,7,8,9,10]\n```\n\n### zip\n\nPairs up elements from two lists:\n\n```haskell\nzip [1,2,3] [\"a\",\"b\",\"c\"]\n-- [(1,\"a\"),(2,\"b\"),(3,\"c\")]\n```\n\n### reverse\n\n```haskell\nreverse [1..5]   -- [5,4,3,2,1]\n```\n\n### Your Task\n\nStarting from `[1..20]`:\n1. Filter to keep only odd numbers\n2. Take the first 5 of those\n3. Print the result",
+   "starterCode": "main :: IO ()\nmain = do\n  let xs = [1..20]\n  let odds = filter odd xs\n  let result = take 5 odds\n  print result\n",
+   "solution": "main :: IO ()\nmain = do\n  let xs = [1..20]\n  let odds = filter odd xs\n  let result = take 5 odds\n  print result\n",
+   "tests": [
+    {
+     "name": "first 5 odd numbers",
+     "expected": "[1,3,5,7,9]\n"
+    }
+   ]
+  },
+  {
+   "id": "list-comprehensions",
+   "title": "List Comprehensions",
+   "chapterId": "lists",
+   "content": "## List Comprehensions\n\nList comprehensions offer a concise syntax for building lists, inspired by set-builder notation:\n\n```haskell\n[x * 2 | x <- [1..5]]\n-- [2,4,6,8,10]\n```\n\nRead as: \"for each `x` drawn from `[1..5]`, produce `x * 2`\".\n\n### With Guards\n\nAdd predicates after the generator:\n\n```haskell\n[x | x <- [1..20], even x]\n-- [2,4,6,8,10,12,14,16,18,20]\n\n[x | x <- [1..30], x `mod` 3 == 0]\n-- [3,6,9,12,15,18,21,24,27,30]\n```\n\n### Multiple Generators\n\n```haskell\n[(x, y) | x <- [1..3], y <- [1..3], x /= y]\n-- [(1,2),(1,3),(2,1),(2,3),(3,1),(3,2)]\n```\n\n### Your Task\n\nUse a list comprehension to generate all perfect squares up to 100, then print them. (Squares: 1, 4, 9, ..., 100)",
+   "starterCode": "main :: IO ()\nmain = do\n  let squares = [x * x | x <- [1..10]]\n  print squares\n",
+   "solution": "main :: IO ()\nmain = do\n  let squares = [x * x | x <- [1..10]]\n  print squares\n",
+   "tests": [
+    {
+     "name": "perfect squares up to 100",
+     "expected": "[1,4,9,16,25,36,49,64,81,100]\n"
+    }
+   ]
+  },
+  {
+   "id": "folds",
+   "title": "Folds",
+   "chapterId": "lists",
+   "content": "## Folds\n\nFolds reduce a list to a single value by repeatedly applying a function.\n\n### foldl\n\n`foldl` processes left-to-right with an accumulator:\n\n```haskell\nfoldl (+) 0 [1,2,3,4,5]   -- 15\nfoldl (*) 1 [1..5]         -- 120\n```\n\nThe signature: `foldl :: (b -> a -> b) -> b -> [a] -> b`\n- First arg: combining function `(accumulator -> element -> new_accumulator)`\n- Second arg: initial accumulator\n- Third arg: the list\n\nThe combining function is often written as an inline **lambda** using backslash notation (e.g., `\\acc x -> acc + x`). The `\\` resembles the Greek letter lambda. We will cover lambdas in more detail in the next lesson.\n\n### foldr\n\n`foldr` processes right-to-left:\n\n```haskell\nfoldr (:) [] [1,2,3]   -- [1,2,3]  (identity on lists)\n```\n\n### Handy Shortcuts\n\n`sum` and `product` are built on folds:\n\n```haskell\nsum [1..100]      -- 5050\nproduct [1..5]    -- 120\n```\n\n### Your Task\n\nUse `foldl` to compute the sum of squares of `[1..5]` (1 + 4 + 9 + 16 + 25 = 55). Print the result.",
+   "starterCode": "main :: IO ()\nmain = do\n  let sumOfSquares = foldl (\\acc x -> acc + x * x) 0 [1..5]\n  print sumOfSquares\n",
+   "solution": "main :: IO ()\nmain = do\n  let sumOfSquares = foldl (\\acc x -> acc + x * x) 0 [1..5]\n  print sumOfSquares\n",
+   "tests": [
+    {
+     "name": "sum of squares 1..5 = 55",
+     "expected": "55\n"
+    }
+   ]
+  },
+  {
+   "id": "lambdas",
+   "title": "Lambdas",
+   "chapterId": "functional",
+   "content": "## Lambda Expressions\n\nLambdas (anonymous functions) use backslash notation — the `\\` resembles the Greek letter λ:\n\n```haskell\n\\x -> x + 1          -- adds 1\n\\x y -> x * y        -- multiplies two numbers\n```\n\n### With Higher-Order Functions\n\nLambdas are most useful when passed to `map`, `filter`, `foldl`, etc.:\n\n```haskell\nmap (\\x -> x * x) [1..5]\n-- [1,4,9,16,25]\n\nfilter (\\x -> x > 3) [1..6]\n-- [4,5,6]\n```\n\n### Partial Application\n\nOften, a lambda can be replaced with partial application:\n\n```haskell\nmap (\\x -> x + 10) [1,2,3]\n-- same as:\nmap (+10) [1,2,3]\n-- [11,12,13]\n```\n\n### Your Task\n\nUse `map` with a lambda to convert a list of temperatures in Celsius to Fahrenheit. Formula: `f = c * 9 / 5 + 32`. Print the result for `[0, 20, 37, 100]`.",
+   "starterCode": "main :: IO ()\nmain = do\n  let celsius = [0, 20, 37, 100]\n  let fahrenheit = map (\\c -> c * 9 `div` 5 + 32) celsius\n  print fahrenheit\n",
+   "solution": "main :: IO ()\nmain = do\n  let celsius = [0, 20, 37, 100]\n  let fahrenheit = map (\\c -> c * 9 `div` 5 + 32) celsius\n  print fahrenheit\n",
+   "tests": [
+    {
+     "name": "converts Celsius to Fahrenheit",
+     "expected": "[32,68,98,212]\n"
+    }
+   ]
+  },
+  {
+   "id": "where-let",
+   "title": "Where and Let",
+   "chapterId": "functional",
+   "content": "## Where and Let\n\nHaskell has two ways to introduce local bindings: `where` and `let ... in`.\n\n### where\n\n`where` goes at the end of a function definition and scopes over the whole body:\n\n```haskell\nbmiCategory :: Double -> String\nbmiCategory weight\n  | bmi < 18.5  = \"Underweight\"\n  | bmi < 25.0  = \"Normal\"\n  | otherwise   = \"Overweight\"\n  where\n    bmi = weight / (1.75 * 1.75)\n```\n\n### let ... in\n\n`let ... in` is an expression — it can appear anywhere an expression is expected:\n\n```haskell\ncircleArea :: Double -> Double\ncircleArea r =\n  let pi_ = 3.14159\n      r2  = r * r\n  in pi_ * r2\n```\n\n### In do-blocks\n\nInside `do`, use just `let` (without `in`):\n\n```haskell\nmain = do\n  let x = 10\n      y = 20\n  print (x + y)\n```\n\n### Your Task\n\nDefine `hypotenuse` that computes the hypotenuse `sqrt(a² + b²)` using a `where` clause for intermediate values. Print `hypotenuse 3 4`.",
+   "starterCode": "hypotenuse :: Double -> Double -> Double\nhypotenuse a b = sqrt sumOfSquares\n  where\n    sumOfSquares = a * a + b * b\n\nmain :: IO ()\nmain = print (hypotenuse 3 4)\n",
+   "solution": "hypotenuse :: Double -> Double -> Double\nhypotenuse a b = sqrt sumOfSquares\n  where\n    sumOfSquares = a * a + b * b\n\nmain :: IO ()\nmain = print (hypotenuse 3 4)\n",
+   "tests": [
+    {
+     "name": "hypotenuse 3 4 = 5.0",
+     "expected": "5.0\n"
+    }
+   ]
+  },
+  {
+   "id": "module-system",
+   "title": "Module System",
+   "chapterId": "functional",
+   "content": "## Module System\n\nHaskell's standard library is organized into **modules**. By default, only `Prelude` is imported. To use functions from other modules, you need an `import` statement at the top of your file.\n\n### Basic Imports\n\nImport an entire module to bring all its exports into scope:\n\n```haskell\nimport Data.Char\nimport Data.List\n```\n\nNow you can use `toUpper`, `sort`, `nub`, etc. directly.\n\n### Importing Specific Functions\n\nTo avoid cluttering your namespace, import only what you need:\n\n```haskell\nimport Data.Char (toUpper, isAlpha)\nimport Data.List (sort, nub)\n```\n\n### Qualified Imports\n\nWhen two modules export functions with the same name, use qualified imports:\n\n```haskell\nimport qualified Data.Map as Map\n\nmyMap = Map.fromList [(\"a\", 1), (\"b\", 2)]\nvalue = Map.lookup \"a\" myMap  -- Just 1\n```\n\nWith `qualified`, you must always use the prefix: `Map.lookup`, not just `lookup`.\n\n### Common Modules\n\n| Module | Key Functions |\n|--------|--------------|\n| `Data.Char` | `toUpper`, `toLower`, `isAlpha`, `isDigit` |\n| `Data.List` | `sort`, `nub`, `group`, `intercalate` |\n| `Data.Map` | `fromList`, `lookup`, `insert`, `member` |\n| `Data.Maybe` | `fromMaybe`, `isJust`, `isNothing` |\n\n### Your Task\n\n1. Import `Data.Char` (specifically `toUpper` and `isAlpha`)\n2. Import `Data.List` (specifically `sort` and `intercalate`)\n3. Define `shout` that converts a string to uppercase using `map toUpper`\n4. Define `onlyLetters` that filters a string to only alphabetic characters using `filter isAlpha`\n5. Print `shout \"hello\"`\n6. Print `onlyLetters \"h3ll0 w0rld\"`\n7. Print `sort [3, 1, 4, 1, 5]`\n8. Print `intercalate \", \" [\"one\", \"two\", \"three\"]`",
+   "starterCode": "import Data.Char (toUpper, isAlpha)\nimport Data.List (sort, intercalate)\n\nshout :: String -> String\nshout = map toUpper\n\nonlyLetters :: String -> String\nonlyLetters = filter isAlpha\n\nmain :: IO ()\nmain = do\n  putStrLn (shout \"hello\")\n  putStrLn (onlyLetters \"h3ll0 w0rld\")\n  print (sort [3, 1, 4, 1, 5])\n  putStrLn (intercalate \", \" [\"one\", \"two\", \"three\"])\n",
+   "solution": "import Data.Char (toUpper, isAlpha)\nimport Data.List (sort, intercalate)\n\nshout :: String -> String\nshout = map toUpper\n\nonlyLetters :: String -> String\nonlyLetters = filter isAlpha\n\nmain :: IO ()\nmain = do\n  putStrLn (shout \"hello\")\n  putStrLn (onlyLetters \"h3ll0 w0rld\")\n  print (sort [3, 1, 4, 1, 5])\n  putStrLn (intercalate \", \" [\"one\", \"two\", \"three\"])\n",
+   "tests": [
+    {
+     "name": "shout and module functions",
+     "expected": "HELLO\nhllwrld\n[1,1,3,4,5]\none, two, three\n"
+    },
+    {
+     "name": "shout on mixed case",
+     "code": "import Data.Char (toUpper)\n{{FUNC}}\nmain :: IO ()\nmain = putStrLn (shout \"Hello World\")\n",
+     "expected": "HELLO WORLD\n"
+    },
+    {
+     "name": "onlyLetters filters digits and spaces",
+     "code": "import Data.Char (isAlpha)\n{{FUNC}}\nmain :: IO ()\nmain = putStrLn (onlyLetters \"a1b2c3\")\n",
+     "expected": "abc\n"
+    }
+   ]
+  },
+  {
+   "id": "maybe",
+   "title": "Maybe",
+   "chapterId": "functional",
+   "content": "## Maybe\n\n`Maybe` represents a value that might be absent. Instead of `null`, Haskell uses:\n- `Just x` — the value `x` is present\n- `Nothing` — no value\n\n```haskell\nsafeDiv :: Int -> Int -> Maybe Int\nsafeDiv _ 0 = Nothing\nsafeDiv a b = Just (a `div` b)\n```\n\n### Pattern Matching on Maybe\n\n```haskell\ndescribe :: Maybe Int -> String\ndescribe Nothing  = \"no value\"\ndescribe (Just x) = \"got \" ++ show x\n```\n\n### fromMaybe\n\n`fromMaybe` (from `Data.Maybe`) provides a default for `Nothing`:\n\n```haskell\nimport Data.Maybe (fromMaybe)\n\nfromMaybe 0 (Just 42)   -- 42\nfromMaybe 0 Nothing     -- 0\n```\n\n### Your Task\n\nDefine `safeHead` that returns `Just` the first element of a list, or `Nothing` for an empty list. Then:\n- Print `fromMaybe (-1) (safeHead [10, 20, 30])`\n- Print `fromMaybe (-1) (safeHead [])`",
+   "starterCode": "import Data.Maybe (fromMaybe)\n\nsafeHead :: [Int] -> Maybe Int\nsafeHead [] = Nothing\nsafeHead (x:_) = Just x\n\nmain :: IO ()\nmain = do\n  print (fromMaybe (-1) (safeHead [10, 20, 30]))\n  print (fromMaybe (-1) (safeHead []))\n",
+   "solution": "import Data.Maybe (fromMaybe)\n\nsafeHead :: [Int] -> Maybe Int\nsafeHead [] = Nothing\nsafeHead (x:_) = Just x\n\nmain :: IO ()\nmain = do\n  print (fromMaybe (-1) (safeHead [10, 20, 30]))\n  print (fromMaybe (-1) (safeHead []))\n",
+   "tests": [
+    {
+     "name": "safeHead on non-empty and empty",
+     "expected": "10\n-1\n"
+    },
+    {
+     "name": "safeHead empty = Nothing",
+     "code": "{{FUNC}}\nmain :: IO ()\nmain = print (safeHead ([] :: [Int]))\n",
+     "expected": "Nothing\n"
+    },
+    {
+     "name": "safeHead non-empty = Just",
+     "code": "{{FUNC}}\nmain :: IO ()\nmain = print (safeHead [42])\n",
+     "expected": "Just 42\n"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,563 @@
+{
+ "id": "calculus",
+ "title": "calculus",
+ "description": "Learn why Calculus 1 in C is worth learning and what this interactive course covers.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><text x=\"2\" y=\"26\" font-size=\"28\" font-family=\"Georgia, serif\" fill=\"#A8B9CC\">∫</text></svg>",
+ "language": "c",
+ "runtimeLabel": "TCC compiler",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "limits-and-derivatives",
+   "title": "Limits & Derivatives"
+  },
+  {
+   "id": "derivative-applications",
+   "title": "Derivative Applications"
+  },
+  {
+   "id": "integration",
+   "title": "Integration"
+  },
+  {
+   "id": "integral-applications",
+   "title": "Integral Applications"
+  },
+  {
+   "id": "differentiation-rules",
+   "title": "Differentiation Rules"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Calculus?\n\nCalculus is the mathematics of change. It was invented independently by Newton and Leibniz in the 17th century to solve problems that algebra couldn't — the slope of a curve at a single point, the area under an arbitrary shape, the motion of planets.\n\nToday, calculus underpins:\n\n- **Physics** -- every differential equation in mechanics, electromagnetism, and quantum theory\n- **Engineering** -- control systems, signal processing, structural analysis\n- **Machine learning** -- gradient descent is pure applied calculus: minimize a loss function by following the negative gradient\n- **Finance** -- Black-Scholes option pricing, continuous compounding\n- **Computer graphics** -- curves, surfaces, and physically-based rendering\n\n## Why Implement It in C?\n\nMost calculus courses focus on analytic techniques: the power rule, integration by parts, u-substitution. This course takes a different angle — you implement the **numerical algorithms** that compute what pen-and-paper calculus describes.\n\nThis approach:\n\n- Reveals the limit definition of the derivative as actual code\n- Shows why some methods converge faster than others\n- Prepares you for scientific computing, simulation, and numerical analysis\n- Builds deep intuition: you can't implement something you don't understand\n\n## What You Will Learn\n\nThis course covers the core of **Calculus 1** through C implementations:\n\n1. **Limits & Derivatives** -- Numerical limits, central difference formula, second derivative, tangent line linearization\n2. **Derivative Applications** -- Newton's method for root finding, finding critical points, the Mean Value Theorem\n3. **Integration** -- Left/right Riemann sums, midpoint rule, trapezoidal rule, Simpson's rule\n4. **Integral Applications** -- Average value, area between curves, volume of revolution (disk method)\n\nEvery function uses **function pointers** — C's way of passing functions as arguments. This is the gateway to understanding higher-order functions and functional programming.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## Congratulations\n\nYou have completed all 15 lessons. You can now implement the core algorithms of Calculus 1 in C — from numerical limits and derivatives through Riemann sums, Simpson's rule, and volumes of revolution.\n\n## What to Explore Next\n\n- **Calculus 2** -- Integration techniques (by parts, trig substitution, partial fractions), sequences and series, Taylor series, polar coordinates\n- **Multivariable Calculus** -- Partial derivatives, gradient, divergence, curl, multiple integrals, Stokes' theorem\n- **Numerical Analysis** -- Adaptive step-size methods, Gaussian quadrature, spline interpolation — the professional tools built on these foundations\n- **Differential Equations** -- Everything here feeds directly into ODEs and PDEs\n\n## Key Formulas to Remember\n\n| Concept | Formula |\n|---------|---------|\n| Central difference | `f'(x) ≈ (f(x+h) - f(x-h)) / (2h)` |\n| Second derivative | `f''(x) ≈ (f(x+h) - 2f(x) + f(x-h)) / h²` |\n| Newton's method | `xₙ₊₁ = xₙ - f(xₙ)/f'(xₙ)` |\n| Trapezoidal rule | `h/2·[f(x₀) + 2f(x₁) + ... + 2f(xₙ₋₁) + f(xₙ)]` |\n| Simpson's rule | `h/3·[f(x₀) + 4f(x₁) + 2f(x₂) + ... + 4f(xₙ₋₁) + f(xₙ)]` |\n| Volume of revolution | `π ∫_a^b f(x)² dx` |\n\n## References\n\n- [Calculus](https://www.stewartcalculus.com/) by James Stewart -- the standard university textbook\n- [Calculus Made Easy](https://calculusmadeeasy.org/) by Silvanus P. Thompson -- free, clear, and written in 1910\n- [Numerical Recipes in C](http://numerical.recipes/) -- the practitioner's guide to numerical algorithms\n"
+ },
+ "lessons": [
+  {
+   "id": "limit",
+   "title": "Numerical Limits",
+   "chapterId": "limits-and-derivatives",
+   "content": "## Limits\n\nThe **limit** is the foundation of calculus. Informally, $\\lim_{x \\to a} f(x) = L$ means: as $x$ gets arbitrarily close to $a$, $f(x)$ gets arbitrarily close to $L$.\n\n### Why Limits Matter\n\nLimits let us deal with quantities we can't compute directly — like the slope of a curve at a single point, or the sum of infinitely many terms.\n\n### Numerical Approximation\n\nWe can approximate a limit numerically by evaluating $f$ at points very close to $a$, approaching from both sides:\n\n$$\\lim_{x \\to a} f(x) \\approx \\frac{f(a - h) + f(a + h)}{2}$$\n\nFor a smooth function, this central average is very accurate when $h$ is small (e.g., `h = 1e-7`).\n\n### Examples\n\n| Function | Point | Limit |\n|----------|-------|-------|\n| $x^2$ | $x \\to 3$ | $9$ |\n| $\\frac{x^2 - 4}{x - 2}$ | $x \\to 2$ | $4$ |\n| $\\frac{\\sin x}{x}$ | $x \\to 0$ | $1$ |\n\nThe third example is famous: $f(0)$ is undefined (division by zero), but the limit exists.\n\n### Removable Discontinuities\n\nWhen $f(a)$ is undefined but the limit exists, the point is called a **removable discontinuity**. The function $\\frac{x^2 - 4}{x - 2} = \\frac{(x+2)(x-2)}{x-2} = x + 2$ has a hole at $x = 2$, but the limit is $4$.\n\n### Your Task\n\nImplement `double limit(double (*f)(double), double x, double h)` that approximates the limit of $f$ at $x$ using step size $h$.",
+   "starterCode": "#include <stdio.h>\n\ndouble limit(double (*f)(double), double x, double h) {\n\treturn (f(x - h) + f(x + h)) / 2.0;\n}\n\ndouble quad(double x) { return x * x; }\n\nint main() {\n\t/* limit of x^2 as x -> 3 is 9 */\n\tprintf(\"%.4f\\n\", limit(quad, 3.0, 1e-7));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble limit(double (*f)(double), double x, double h) {\n\treturn (f(x - h) + f(x + h)) / 2.0;\n}\n\ndouble quad(double x) { return x * x; }\n\nint main() {\n\tprintf(\"%.4f\\n\", limit(quad, 3.0, 1e-7));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "limit of x^2 at x=3 is 9",
+     "expected": "9.0000\n"
+    },
+    {
+     "name": "limit of x^3 at x=2 is 8",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble cubic(double x) { return x * x * x; }\nint main() {\n\tprintf(\"%.4f\\n\", limit(cubic, 2.0, 1e-7));\n\treturn 0;\n}",
+     "expected": "8.0000\n"
+    },
+    {
+     "name": "removable discontinuity: (x^2-4)/(x-2) at x=2 is 4",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble removable(double x) { return (x * x - 4.0) / (x - 2.0); }\nint main() {\n\tprintf(\"%.4f\\n\", limit(removable, 2.0, 1e-7));\n\treturn 0;\n}",
+     "expected": "4.0000\n"
+    },
+    {
+     "name": "limit of 3x+1 at x=0 is 1",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble linear(double x) { return 3.0 * x + 1.0; }\nint main() {\n\tprintf(\"%.4f\\n\", limit(linear, 0.0, 1e-7));\n\treturn 0;\n}",
+     "expected": "1.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "derivative",
+   "title": "The Derivative",
+   "chapterId": "limits-and-derivatives",
+   "content": "## The Derivative\n\nThe **derivative** of $f$ at $x$ is the instantaneous rate of change — the slope of the tangent line at that point:\n\n$$f'(x) = \\lim_{h \\to 0} \\frac{f(x+h) - f(x)}{h}$$\n\n### Central Difference Formula\n\nThe forward difference $\\frac{f(x+h) - f(x)}{h}$ has error $O(h)$.\nThe **central difference** is more accurate — error $O(h^2)$:\n\n$$f'(x) \\approx \\frac{f(x+h) - f(x-h)}{2h}$$\n\nThis is what you should implement. With `h = 1e-6`, results match analytic derivatives to 9+ significant figures.\n\n### Analytic Derivatives\n\nFor reference, the exact rules you can verify numerically:\n\n| Function | Derivative |\n|----------|-----------|\n| $x^n$ | $n \\cdot x^{n-1}$ (power rule) |\n| $\\sin(x)$ | $\\cos(x)$ |\n| $e^x$ | $e^x$ |\n| $\\ln(x)$ | $\\frac{1}{x}$ |\n| $f(g(x))$ | $f'(g(x)) \\cdot g'(x)$ (chain rule) |\n\n### Verification\n\nFor $f(x) = x^2$:\n- Analytic: $f'(2) = 2 \\cdot 2 = 4$\n- Central difference: $\\frac{(2+h)^2 - (2-h)^2}{2h} = \\frac{8h}{2h} = 4$ ✓ (exact, regardless of $h$)\n\n### Your Task\n\nImplement `double derivative(double (*f)(double), double x, double h)` using the central difference formula.",
+   "starterCode": "#include <stdio.h>\n\ndouble derivative(double (*f)(double), double x, double h) {\n\treturn (f(x + h) - f(x - h)) / (2.0 * h);\n}\n\ndouble quad(double x) { return x * x; }\n\nint main() {\n\t/* f'(x) = 2x, so f'(3) = 6 */\n\tprintf(\"%.4f\\n\", derivative(quad, 3.0, 1e-6));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble derivative(double (*f)(double), double x, double h) {\n\treturn (f(x + h) - f(x - h)) / (2.0 * h);\n}\n\ndouble quad(double x) { return x * x; }\n\nint main() {\n\tprintf(\"%.4f\\n\", derivative(quad, 3.0, 1e-6));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "d/dx[x^2] at x=3 is 6",
+     "expected": "6.0000\n"
+    },
+    {
+     "name": "d/dx[x^2] at x=2 is 4",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", derivative(quad, 2.0, 1e-6));\n\treturn 0;\n}",
+     "expected": "4.0000\n"
+    },
+    {
+     "name": "d/dx[x^3] at x=3 is 27",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble cubic(double x) { return x * x * x; }\nint main() {\n\tprintf(\"%.4f\\n\", derivative(cubic, 3.0, 1e-6));\n\treturn 0;\n}",
+     "expected": "27.0000\n"
+    },
+    {
+     "name": "d/dx[5x+2] is 5 everywhere",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble lin(double x) { return 5.0 * x + 2.0; }\nint main() {\n\tprintf(\"%.4f\\n\", derivative(lin, 100.0, 1e-6));\n\treturn 0;\n}",
+     "expected": "5.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "second-derivative",
+   "title": "Second Derivative",
+   "chapterId": "limits-and-derivatives",
+   "content": "## The Second Derivative\n\nThe **second derivative** $f''(x)$ is the derivative of $f'(x)$ — the rate of change of the slope.\n\n### Geometric Meaning\n\n- $f''(x) > 0$: curve is **concave up** (holds water, like a bowl)\n- $f''(x) < 0$: curve is **concave down** (spills water, like a hill)\n- $f''(x) = 0$: possible **inflection point** (concavity changes)\n\n### Numerical Formula\n\nThe second derivative can be approximated directly from $f$ without computing $f'$ first:\n\n$$f''(x) \\approx \\frac{f(x+h) - 2f(x) + f(x-h)}{h^2}$$\n\n**Derivation**: expand $f(x+h)$ and $f(x-h)$ using Taylor series:\n\n$$f(x+h) = f(x) + h f'(x) + \\frac{h^2}{2} f''(x) + O(h^3)$$\n\n$$f(x-h) = f(x) - h f'(x) + \\frac{h^2}{2} f''(x) + O(h^3)$$\n\nAdd them: $f(x+h) + f(x-h) = 2f(x) + h^2 f''(x)$, so:\n\n$$f''(x) = \\frac{f(x+h) - 2f(x) + f(x-h)}{h^2}$$\n\n### Inflection Points\n\nAt an inflection point, $f''(c) = 0$ and the sign of $f''$ changes. Example: $f(x) = x^3$ has an inflection at $x = 0$.\n\n### Second Derivative Test\n\nFor a critical point $c$ where $f'(c) = 0$:\n- $f''(c) > 0$ → local **minimum**\n- $f''(c) < 0$ → local **maximum**\n- $f''(c) = 0$ → inconclusive\n\n### Your Task\n\nImplement `double second_derivative(double (*f)(double), double x, double h)`.",
+   "starterCode": "#include <stdio.h>\n\ndouble second_derivative(double (*f)(double), double x, double h) {\n\treturn (f(x + h) - 2.0 * f(x) + f(x - h)) / (h * h);\n}\n\ndouble quad(double x) { return x * x; }\n\nint main() {\n\t/* f''(x) = 2 for x^2 */\n\tprintf(\"%.4f\\n\", second_derivative(quad, 5.0, 1e-4));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble second_derivative(double (*f)(double), double x, double h) {\n\treturn (f(x + h) - 2.0 * f(x) + f(x - h)) / (h * h);\n}\n\ndouble quad(double x) { return x * x; }\n\nint main() {\n\tprintf(\"%.4f\\n\", second_derivative(quad, 5.0, 1e-4));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "f''(x) = 2 for x^2",
+     "expected": "2.0000\n"
+    },
+    {
+     "name": "f''(x) = 6x for x^3, at x=5 gives 30",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble cubic(double x) { return x * x * x; }\nint main() {\n\tprintf(\"%.4f\\n\", second_derivative(cubic, 5.0, 1e-4));\n\treturn 0;\n}",
+     "expected": "30.0000\n"
+    },
+    {
+     "name": "f''(x) = 12x^2 for x^4, at x=2 gives 48",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble quartic(double x) { return x * x * x * x; }\nint main() {\n\tprintf(\"%.4f\\n\", second_derivative(quartic, 2.0, 1e-4));\n\treturn 0;\n}",
+     "expected": "48.0000\n"
+    },
+    {
+     "name": "f'' of a linear function is 0",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble lin(double x) { return 3.0 * x + 7.0; }\nint main() {\n\tprintf(\"%.4f\\n\", second_derivative(lin, 10.0, 1e-4));\n\treturn 0;\n}",
+     "expected": "0.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "tangent-line",
+   "title": "Tangent Line",
+   "chapterId": "limits-and-derivatives",
+   "content": "## Tangent Line\n\nThe **tangent line** at a point $(x_0, f(x_0))$ is the line that just touches the curve there, with slope equal to $f'(x_0)$.\n\n### Equation\n\n$$y = f(x_0) + f'(x_0) \\cdot (x - x_0)$$\n\nThis is the **point-slope form** of a line, using the derivative as the slope.\n\n### Linearization\n\nThe tangent line is also called the **linear approximation** (or linearization) of $f$ near $x_0$:\n\n$$f(x) \\approx f(x_0) + f'(x_0) \\cdot (x - x_0) \\quad \\text{for } x \\text{ near } x_0$$\n\nThis is the foundation of calculus-based approximation. It says: near any point, a smooth curve looks like a straight line.\n\n### Example\n\nFor $f(x) = x^2$ at $x_0 = 3$:\n- $f(3) = 9$\n- $f'(3) = 6$\n- Tangent line: $y = 9 + 6(x - 3) = 6x - 9$\n- At $x = 4$: $y = 15$ (exact: $f(4) = 16$, error = 1 — small for nearby $x$)\n\n### Normal Line\n\nThe **normal line** is perpendicular to the tangent:\n\n$$y = f(x_0) - \\frac{1}{f'(x_0)} \\cdot (x - x_0)$$\n\n### Your Task\n\nImplement `double tangent_y(double (*f)(double), double x0, double x, double h)` that returns the y-value of the tangent line at $x_0$, evaluated at $x$. Use the central difference formula to compute $f'(x_0)$.",
+   "starterCode": "#include <stdio.h>\n\ndouble tangent_y(double (*f)(double), double x0, double x, double h) {\n\tdouble slope = (f(x0 + h) - f(x0 - h)) / (2.0 * h);\n\treturn f(x0) + slope * (x - x0);\n}\n\ndouble quad(double x) { return x * x; }\n\nint main() {\n\t/* tangent to x^2 at x0=3, eval at x=4: 9 + 6*(4-3) = 15 */\n\tprintf(\"%.4f\\n\", tangent_y(quad, 3.0, 4.0, 1e-6));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble tangent_y(double (*f)(double), double x0, double x, double h) {\n\tdouble slope = (f(x0 + h) - f(x0 - h)) / (2.0 * h);\n\treturn f(x0) + slope * (x - x0);\n}\n\ndouble quad(double x) { return x * x; }\n\nint main() {\n\tprintf(\"%.4f\\n\", tangent_y(quad, 3.0, 4.0, 1e-6));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "tangent to x^2 at x0=3, eval at x=4 is 15",
+     "expected": "15.0000\n"
+    },
+    {
+     "name": "tangent at tangent point equals f(x0)",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", tangent_y(quad, 3.0, 3.0, 1e-6));\n\treturn 0;\n}",
+     "expected": "9.0000\n"
+    },
+    {
+     "name": "tangent to x^3 at x0=2, eval at x=3: f(2)=8, f'(2)=12, y=20",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble cubic(double x) { return x * x * x; }\nint main() {\n\tprintf(\"%.4f\\n\", tangent_y(cubic, 2.0, 3.0, 1e-6));\n\treturn 0;\n}",
+     "expected": "20.0000\n"
+    },
+    {
+     "name": "tangent to 2x+1 at any x0 is the line itself: at x0=0 eval at x=5 gives 11",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble lin(double x) { return 2.0 * x + 1.0; }\nint main() {\n\tprintf(\"%.4f\\n\", tangent_y(lin, 0.0, 5.0, 1e-6));\n\treturn 0;\n}",
+     "expected": "11.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "newtons-method",
+   "title": "Newton's Method",
+   "chapterId": "derivative-applications",
+   "content": "## Newton's Method\n\n**Newton's method** (also called Newton-Raphson) finds roots of $f(x) = 0$ using derivatives. It is one of the most important applications of calculus in numerical computing.\n\n### Idea\n\nStarting from a guess $x_0$, draw the tangent line at $(x_0, f(x_0))$. Where does the tangent line cross the x-axis? That crossing is a better guess.\n\n$$\\text{Tangent line: } y = f(x_0) + f'(x_0) \\cdot (x - x_0)$$\n\n$$\\text{Set } y = 0: \\quad x_1 = x_0 - \\frac{f(x_0)}{f'(x_0)}$$\n\nRepeat: $x_{n+1} = x_n - \\dfrac{f(x_n)}{f'(x_n)}$\n\n### Convergence\n\nNewton's method has **quadratic convergence**: the number of correct decimal places roughly doubles each iteration. Starting from a decent guess, 10 iterations typically gives machine precision (15+ digits).\n\n### Example: $\\sqrt{2}$\n\nFind the root of $f(x) = x^2 - 2$, so $f'(x) = 2x$:\n\n$$x_0 = 2.0$$\n$$x_1 = 2 - \\frac{4-2}{4} = 2 - 0.5 = 1.5$$\n$$x_2 = 1.5 - \\frac{2.25-2}{3} = 1.5 - 0.0833 = 1.4167$$\n$$x_3 = 1.4167 - \\cdots = 1.41422$$\n\nAfter 5 steps: $1.41421356$ — 8 correct digits from 3 iterations.\n\n### Pitfalls\n\n- If $f'(x_n) = 0$, the method fails (division by zero)\n- A bad initial guess can diverge or cycle\n- Works best near a simple root where $f'(x) \\neq 0$\n\n### Your Task\n\nImplement `double newton(double (*f)(double), double (*df)(double), double x0, int iters)` that applies Newton's method for `iters` iterations.",
+   "starterCode": "#include <stdio.h>\n\ndouble newton(double (*f)(double), double (*df)(double), double x0, int iters) {\n\tdouble x = x0;\n\tfor (int i = 0; i < iters; i++) {\n\t\tx = x - f(x) / df(x);\n\t}\n\treturn x;\n}\n\ndouble f_sqrt2(double x) { return x * x - 2.0; }\ndouble df_sqrt2(double x) { return 2.0 * x; }\n\nint main() {\n\t/* root of x^2 - 2 = 0 is sqrt(2) ~ 1.41421 */\n\tprintf(\"%.5f\\n\", newton(f_sqrt2, df_sqrt2, 2.0, 20));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble newton(double (*f)(double), double (*df)(double), double x0, int iters) {\n\tdouble x = x0;\n\tfor (int i = 0; i < iters; i++) {\n\t\tx = x - f(x) / df(x);\n\t}\n\treturn x;\n}\n\ndouble f_sqrt2(double x) { return x * x - 2.0; }\ndouble df_sqrt2(double x) { return 2.0 * x; }\n\nint main() {\n\tprintf(\"%.5f\\n\", newton(f_sqrt2, df_sqrt2, 2.0, 20));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "Newton finds sqrt(2) from x0=2",
+     "expected": "1.41421\n"
+    },
+    {
+     "name": "root of x^2 - 9 is 3",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble f9(double x) { return x * x - 9.0; }\ndouble df9(double x) { return 2.0 * x; }\nint main() {\n\tprintf(\"%.5f\\n\", newton(f9, df9, 4.0, 20));\n\treturn 0;\n}",
+     "expected": "3.00000\n"
+    },
+    {
+     "name": "root of x^3 - 8 is 2",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble fc(double x) { return x * x * x - 8.0; }\ndouble dfc(double x) { return 3.0 * x * x; }\nint main() {\n\tprintf(\"%.5f\\n\", newton(fc, dfc, 3.0, 20));\n\treturn 0;\n}",
+     "expected": "2.00000\n"
+    },
+    {
+     "name": "one Newton step for linear f=x-1 from x0=100 converges immediately",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble fl(double x) { return x - 1.0; }\ndouble dfl(double x) { return 1.0; }\nint main() {\n\tprintf(\"%.5f\\n\", newton(fl, dfl, 100.0, 1));\n\treturn 0;\n}",
+     "expected": "1.00000\n"
+    }
+   ]
+  },
+  {
+   "id": "critical-points",
+   "title": "Critical Points",
+   "chapterId": "derivative-applications",
+   "content": "## Critical Points\n\nA **critical point** is where $f'(x) = 0$ or $f'(x)$ is undefined. Critical points are candidates for local maxima and minima.\n\n### Finding Critical Points Numerically\n\nWe use **bisection** on $f'(x)$: if $f'(a) < 0$ and $f'(b) > 0$ (or vice versa), by the Intermediate Value Theorem there must be a zero of $f'$ between $a$ and $b$.\n\n$$\\text{while } (b - a) > \\text{tolerance}:$$\n$$\\quad m = \\frac{a + b}{2}$$\n$$\\quad \\text{if } f'(a) \\text{ and } f'(m) \\text{ have the same sign: } a = m$$\n$$\\quad \\text{else: } b = m$$\n$$\\text{return } \\frac{a + b}{2}$$\n\n### Classifying Critical Points\n\nOnce we find $c$ where $f'(c) = 0$:\n\n| Second derivative | Classification |\n|-------------------|---------------|\n| $f''(c) > 0$ | Local **minimum** (concave up) |\n| $f''(c) < 0$ | Local **maximum** (concave down) |\n| $f''(c) = 0$ | Inconclusive (use first derivative test) |\n\n### Example\n\nFor $f(x) = x^2 - 4x + 3$:\n- $f'(x) = 2x - 4 = 0$ → $x = 2$\n- $f''(2) = 2 > 0$ → local minimum\n- $f(2) = 4 - 8 + 3 = -1$ is the minimum value\n\n### Global Extrema\n\nOn a closed interval $[a, b]$, the global max/min occurs either at a critical point or at an endpoint. Evaluate $f$ at all critical points and both endpoints, take the largest/smallest.\n\n### Your Task\n\nImplement `double critical_point(double (*f)(double), double a, double b, int n, double h)` that uses bisection on $f'$ to find a critical point in $[a, b]$. Run $n$ bisection steps; $h$ is the step for numerical differentiation.",
+   "starterCode": "#include <stdio.h>\n\ndouble critical_point(double (*f)(double), double a, double b, int n, double h) {\n\tdouble fa = (f(a + h) - f(a - h)) / (2.0 * h);\n\tfor (int i = 0; i < n; i++) {\n\t\tdouble m = (a + b) / 2.0;\n\t\tdouble fm = (f(m + h) - f(m - h)) / (2.0 * h);\n\t\tif (fm == 0.0) { a = b = m; break; }\n\t\tif (fa * fm < 0.0) { b = m; }\n\t\telse { a = m; fa = fm; }\n\t}\n\treturn (a + b) / 2.0;\n}\n\ndouble parabola(double x) { return x * x; }\n\nint main() {\n\t/* x^2 has critical point (minimum) at x=0 */\n\tprintf(\"%.4f\\n\", critical_point(parabola, -2.0, 2.0, 60, 1e-6));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble critical_point(double (*f)(double), double a, double b, int n, double h) {\n\tdouble fa = (f(a + h) - f(a - h)) / (2.0 * h);\n\tfor (int i = 0; i < n; i++) {\n\t\tdouble m = (a + b) / 2.0;\n\t\tdouble fm = (f(m + h) - f(m - h)) / (2.0 * h);\n\t\tif (fm == 0.0) { a = b = m; break; }\n\t\tif (fa * fm < 0.0) { b = m; }\n\t\telse { a = m; fa = fm; }\n\t}\n\treturn (a + b) / 2.0;\n}\n\ndouble parabola(double x) { return x * x; }\n\nint main() {\n\tprintf(\"%.4f\\n\", critical_point(parabola, -2.0, 2.0, 60, 1e-6));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "x^2 has critical point at x=0",
+     "expected": "0.0000\n"
+    },
+    {
+     "name": "(x-3)^2 has critical point at x=3",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble shifted(double x) { return (x - 3.0) * (x - 3.0); }\nint main() {\n\tprintf(\"%.4f\\n\", critical_point(shifted, 0.0, 6.0, 60, 1e-6));\n\treturn 0;\n}",
+     "expected": "3.0000\n"
+    },
+    {
+     "name": "x^3 - 3x has critical point at x=1 in [0,2]",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble cubic(double x) { return x * x * x - 3.0 * x; }\nint main() {\n\tprintf(\"%.4f\\n\", critical_point(cubic, 0.0, 2.0, 60, 1e-6));\n\treturn 0;\n}",
+     "expected": "1.0000\n"
+    },
+    {
+     "name": "-(x-2)^2 has critical point at x=2",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble inverted(double x) { return -(x - 2.0) * (x - 2.0); }\nint main() {\n\tprintf(\"%.4f\\n\", critical_point(inverted, 0.0, 4.0, 60, 1e-6));\n\treturn 0;\n}",
+     "expected": "2.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "mean-value-theorem",
+   "title": "Mean Value Theorem",
+   "chapterId": "derivative-applications",
+   "content": "## Mean Value Theorem\n\nThe **Mean Value Theorem (MVT)** is one of the most important theorems in calculus:\n\n> If $f$ is continuous on $[a, b]$ and differentiable on $(a, b)$, then there exists at least one point $c \\in (a, b)$ such that:\n>\n> $$f'(c) = \\frac{f(b) - f(a)}{b - a}$$\n\nIn plain English: at some point, the **instantaneous rate of change** equals the **average rate of change** over the interval.\n\n### Geometric Interpretation\n\nDraw the secant line through $(a, f(a))$ and $(b, f(b))$. The MVT says there is at least one point where the tangent line is **parallel** to that secant line.\n\n### Finding the MVT Point Numerically\n\nWe want $c$ where $f'(c) = \\frac{f(b) - f(a)}{b - a}$. This is a root-finding problem on $g(x) = f'(x) - \\text{slope}$, solved by bisection.\n\n### Example\n\nFor $f(x) = x^2$ on $[0, 4]$:\n- Average slope: $\\frac{16 - 0}{4 - 0} = 4$\n- $f'(c) = 2c = 4$ → $c = 2$ ✓ (which is the midpoint — always true for parabolas)\n\n### Applications\n\n- **Speed enforcement**: if your average speed between two cameras was 80 mph, at some moment you were going exactly 80 mph\n- **Proof of L'Hôpital's rule**\n- **Error estimation** in numerical integration\n- **Rolle's Theorem**: special case where $f(a) = f(b)$, implying $f'(c) = 0$\n\n### Your Task\n\nImplement `double mvt_point(double (*f)(double), double a, double b, int n, double h)` that finds the MVT point $c$ using bisection on $g(x) = f'(x) - \\text{average\\_slope}$.",
+   "starterCode": "#include <stdio.h>\n\ndouble mvt_point(double (*f)(double), double a, double b, int n, double h) {\n\tdouble avg_slope = (f(b) - f(a)) / (b - a);\n\tdouble lo = a, hi = b;\n\tdouble flo = (f(lo + h) - f(lo - h)) / (2.0 * h) - avg_slope;\n\tfor (int i = 0; i < n; i++) {\n\t\tdouble m = (lo + hi) / 2.0;\n\t\tdouble fm = (f(m + h) - f(m - h)) / (2.0 * h) - avg_slope;\n\t\tif (flo * fm < 0.0) { hi = m; }\n\t\telse { lo = m; flo = fm; }\n\t}\n\treturn (lo + hi) / 2.0;\n}\n\ndouble quad(double x) { return x * x; }\n\nint main() {\n\t/* x^2 on [0,4]: avg slope=4, f'(c)=2c=4 -> c=2 */\n\tprintf(\"%.4f\\n\", mvt_point(quad, 0.0, 4.0, 60, 1e-6));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble mvt_point(double (*f)(double), double a, double b, int n, double h) {\n\tdouble avg_slope = (f(b) - f(a)) / (b - a);\n\tdouble lo = a, hi = b;\n\tdouble flo = (f(lo + h) - f(lo - h)) / (2.0 * h) - avg_slope;\n\tfor (int i = 0; i < n; i++) {\n\t\tdouble m = (lo + hi) / 2.0;\n\t\tdouble fm = (f(m + h) - f(m - h)) / (2.0 * h) - avg_slope;\n\t\tif (flo * fm < 0.0) { hi = m; }\n\t\telse { lo = m; flo = fm; }\n\t}\n\treturn (lo + hi) / 2.0;\n}\n\ndouble quad(double x) { return x * x; }\n\nint main() {\n\tprintf(\"%.4f\\n\", mvt_point(quad, 0.0, 4.0, 60, 1e-6));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "x^2 on [0,4]: MVT point is c=2",
+     "expected": "2.0000\n"
+    },
+    {
+     "name": "x^2 on [1,5]: avg slope=6, c=3",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", mvt_point(quad, 1.0, 5.0, 60, 1e-6));\n\treturn 0;\n}",
+     "expected": "3.0000\n"
+    },
+    {
+     "name": "x^3 on [0,3]: avg slope=9, 3c^2=9 -> c=sqrt(3)~1.7321",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble cubic(double x) { return x * x * x; }\nint main() {\n\tprintf(\"%.4f\\n\", mvt_point(cubic, 0.0, 3.0, 60, 1e-6));\n\treturn 0;\n}",
+     "expected": "1.7321\n"
+    },
+    {
+     "name": "x^3-x on [0,2]: avg slope=3, 3c^2-1=3 -> c=2/sqrt(3)~1.1547",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble f(double x) { return x * x * x - x; }\nint main() {\n\tprintf(\"%.4f\\n\", mvt_point(f, 0.0, 2.0, 60, 1e-6));\n\treturn 0;\n}",
+     "expected": "1.1547\n"
+    }
+   ]
+  },
+  {
+   "id": "left-riemann",
+   "title": "Left Riemann Sum",
+   "chapterId": "integration",
+   "content": "## The Definite Integral\n\nThe **definite integral** $\\int_a^b f(x)\\, dx$ is the signed area between $f$ and the x-axis from $a$ to $b$.\n\nIt is defined as the limit of **Riemann sums** — sums of rectangle areas:\n\n$$\\int_a^b f(x)\\, dx = \\lim_{n \\to \\infty} \\sum_{i} f(x_i) \\cdot \\Delta x$$\n\nwhere $\\Delta x = \\frac{b-a}{n}$ and $x_i$ is some point in the $i$-th subinterval.\n\n### Left Riemann Sum\n\nUse the **left endpoint** of each subinterval:\n\n$$\\sum_{i=0}^{n-1} f(a + i \\cdot h) \\cdot h \\quad \\text{where } h = \\frac{b-a}{n}$$\n\n```\na    a+h  a+2h       b\n|----|----|----...---|\n^    ^    ^\nleft endpoints used\n```\n\n### Accuracy\n\nFor an increasing function, the left sum **underestimates** the integral (the rectangles don't reach the curve). For a decreasing function, it **overestimates**. Error is $O(h)$ — halving $n$ halves the error.\n\n### Example\n\n$\\int_0^1 x^2\\, dx$ with $n=4$, $h=0.25$:\n- $0.25 \\cdot (f(0) + f(0.25) + f(0.5) + f(0.75))$\n- $= 0.25 \\cdot (0 + 0.0625 + 0.25 + 0.5625)$\n- $= 0.25 \\cdot 0.875 = 0.21875$\n- Exact: $\\frac{1}{3} \\approx 0.3333$ — the left sum underestimates\n\n### Your Task\n\nImplement `double riemann_left(double (*f)(double), double a, double b, int n)`.",
+   "starterCode": "#include <stdio.h>\n\ndouble riemann_left(double (*f)(double), double a, double b, int n) {\n\tdouble h = (b - a) / n;\n\tdouble sum = 0.0;\n\tfor (int i = 0; i < n; i++) {\n\t\tsum += f(a + i * h);\n\t}\n\treturn sum * h;\n}\n\ndouble constant(double x) { return 3.0; }\n\nint main() {\n\t/* integral of 3 from 0 to 4 = 12 */\n\tprintf(\"%.4f\\n\", riemann_left(constant, 0.0, 4.0, 1000));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble riemann_left(double (*f)(double), double a, double b, int n) {\n\tdouble h = (b - a) / n;\n\tdouble sum = 0.0;\n\tfor (int i = 0; i < n; i++) {\n\t\tsum += f(a + i * h);\n\t}\n\treturn sum * h;\n}\n\ndouble constant(double x) { return 3.0; }\n\nint main() {\n\tprintf(\"%.4f\\n\", riemann_left(constant, 0.0, 4.0, 1000));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "integral of 3 from 0 to 4 is 12",
+     "expected": "12.0000\n"
+    },
+    {
+     "name": "integral of 1 from 0 to 5 is 5",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble one(double x) { return 1.0; }\nint main() {\n\tprintf(\"%.4f\\n\", riemann_left(one, 0.0, 5.0, 1000));\n\treturn 0;\n}",
+     "expected": "5.0000\n"
+    },
+    {
+     "name": "n=1 left sum uses f(a): f(x)=x on [0,4] gives 0*4=0",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble id(double x) { return x; }\nint main() {\n\tprintf(\"%.4f\\n\", riemann_left(id, 0.0, 4.0, 1));\n\treturn 0;\n}",
+     "expected": "0.0000\n"
+    },
+    {
+     "name": "n=2 left sum for x on [0,2]: h=1, f(0)+f(1) = 1",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble id(double x) { return x; }\nint main() {\n\tprintf(\"%.4f\\n\", riemann_left(id, 0.0, 2.0, 2));\n\treturn 0;\n}",
+     "expected": "1.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "right-riemann",
+   "title": "Right Riemann Sum",
+   "chapterId": "integration",
+   "content": "## Right Riemann Sum\n\nUse the **right endpoint** of each subinterval:\n\n$$\\sum_{i=1}^{n} f(a + i \\cdot h) \\cdot h \\quad \\text{where } h = \\frac{b-a}{n}$$\n\n```\na    a+h  a+2h       b\n|----|----|----|...|\n     ^    ^         ^\n     right endpoints used\n```\n\n### Left vs. Right vs. Exact\n\nFor $\\int_0^1 x^2\\, dx = \\frac{1}{3}$:\n\n| Method | n=10 | n=100 | n=1000 |\n|--------|------|-------|--------|\n| Left   | 0.285 | 0.328 | 0.332  |\n| Right  | 0.385 | 0.338 | 0.334  |\n| Exact  | 0.333 | 0.333 | 0.333  |\n\nThe left sum underestimates (for increasing $f$) and the right sum overestimates. The true integral is sandwiched between them:\n\n$$\\text{riemann\\_left}(f, a, b, n) \\leq \\int_a^b f(x)\\, dx \\leq \\text{riemann\\_right}(f, a, b, n)$$\n\n(assuming $f$ is increasing; swap inequality if decreasing)\n\n### Average of Left and Right\n\nThe average of the left and right Riemann sums is the **trapezoidal rule** (next lesson), which has $O(h^2)$ error.\n\n### Your Task\n\nImplement `double riemann_right(double (*f)(double), double a, double b, int n)`. The loop runs from $i=1$ to $i=n$ (inclusive).",
+   "starterCode": "#include <stdio.h>\n\ndouble riemann_right(double (*f)(double), double a, double b, int n) {\n\tdouble h = (b - a) / n;\n\tdouble sum = 0.0;\n\tfor (int i = 1; i <= n; i++) {\n\t\tsum += f(a + i * h);\n\t}\n\treturn sum * h;\n}\n\ndouble constant(double x) { return 3.0; }\n\nint main() {\n\t/* integral of 3 from 0 to 4 = 12 */\n\tprintf(\"%.4f\\n\", riemann_right(constant, 0.0, 4.0, 1000));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble riemann_right(double (*f)(double), double a, double b, int n) {\n\tdouble h = (b - a) / n;\n\tdouble sum = 0.0;\n\tfor (int i = 1; i <= n; i++) {\n\t\tsum += f(a + i * h);\n\t}\n\treturn sum * h;\n}\n\ndouble constant(double x) { return 3.0; }\n\nint main() {\n\tprintf(\"%.4f\\n\", riemann_right(constant, 0.0, 4.0, 1000));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "integral of 3 from 0 to 4 is 12",
+     "expected": "12.0000\n"
+    },
+    {
+     "name": "n=1 right sum uses f(b): f(x)=x on [0,4] gives 4*4=16",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble id(double x) { return x; }\nint main() {\n\tprintf(\"%.4f\\n\", riemann_right(id, 0.0, 4.0, 1));\n\treturn 0;\n}",
+     "expected": "16.0000\n"
+    },
+    {
+     "name": "n=2 right sum for x on [0,2]: h=1, f(1)+f(2)=3",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble id(double x) { return x; }\nint main() {\n\tprintf(\"%.4f\\n\", riemann_right(id, 0.0, 2.0, 2));\n\treturn 0;\n}",
+     "expected": "3.0000\n"
+    },
+    {
+     "name": "integral of 2 from 1 to 5 is 8",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble two(double x) { return 2.0; }\nint main() {\n\tprintf(\"%.4f\\n\", riemann_right(two, 1.0, 5.0, 10));\n\treturn 0;\n}",
+     "expected": "8.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "midpoint-rule",
+   "title": "Midpoint Rule",
+   "chapterId": "integration",
+   "content": "## Midpoint Rule\n\nUse the **midpoint** of each subinterval:\n\n$$\\sum_{i=0}^{n-1} f\\!\\left(a + \\left(i + 0.5\\right) h\\right) \\cdot h$$\n\n```\na   a+h  a+2h        b\n|----|----|----...----|\n ^    ^    ^\n midpoints used\n```\n\n### Why Midpoints Are Better\n\nThe midpoint rule has $O(h^2)$ error — the same order as the trapezoidal rule, and better than left/right ($O(h)$). Intuitively, the midpoint is the \"best representative\" of a subinterval because it cancels out the linear error terms from both sides.\n\n### Comparison for $\\int_0^1 x^2\\, dx = \\frac{1}{3}$\n\n| $n$ | Left | Midpoint | Trapezoid | Right |\n|---|------|----------|-----------|-------|\n| 4 | 0.219 | **0.328** | 0.344 | 0.469 |\n\nThe midpoint rule is more accurate than both left and right for the same $n$.\n\n### Exact for Linear Functions\n\nThe midpoint rule integrates **linear functions exactly**, regardless of $n$. For $f(x) = 2x + 1$ on $[0, 3]$:\n- $\\int_0^3 (2x+1)\\, dx = \\left[x^2+x\\right]_0^3 = 12$\n- Midpoint rule with any $n$: $\\sum f(a + (i+0.5)h) \\cdot h = 12$ ✓\n\n### Your Task\n\nImplement `double riemann_mid(double (*f)(double), double a, double b, int n)`.",
+   "starterCode": "#include <stdio.h>\n\ndouble riemann_mid(double (*f)(double), double a, double b, int n) {\n\tdouble h = (b - a) / n;\n\tdouble sum = 0.0;\n\tfor (int i = 0; i < n; i++) {\n\t\tsum += f(a + (i + 0.5) * h);\n\t}\n\treturn sum * h;\n}\n\ndouble linear(double x) { return 2.0 * x + 1.0; }\n\nint main() {\n\t/* integral of 2x+1 from 0 to 3 = 12 (exact for any n) */\n\tprintf(\"%.4f\\n\", riemann_mid(linear, 0.0, 3.0, 3));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble riemann_mid(double (*f)(double), double a, double b, int n) {\n\tdouble h = (b - a) / n;\n\tdouble sum = 0.0;\n\tfor (int i = 0; i < n; i++) {\n\t\tsum += f(a + (i + 0.5) * h);\n\t}\n\treturn sum * h;\n}\n\ndouble linear(double x) { return 2.0 * x + 1.0; }\n\nint main() {\n\tprintf(\"%.4f\\n\", riemann_mid(linear, 0.0, 3.0, 3));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "integral of 2x+1 from 0 to 3 is 12 (exact for any n)",
+     "expected": "12.0000\n"
+    },
+    {
+     "name": "integral of x on [0,2] with n=2: f(0.5)+f(1.5) = 2",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble id(double x) { return x; }\nint main() {\n\tprintf(\"%.4f\\n\", riemann_mid(id, 0.0, 2.0, 2));\n\treturn 0;\n}",
+     "expected": "2.0000\n"
+    },
+    {
+     "name": "integral of constant 4 from 0 to 3 is 12",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble four(double x) { return 4.0; }\nint main() {\n\tprintf(\"%.4f\\n\", riemann_mid(four, 0.0, 3.0, 100));\n\treturn 0;\n}",
+     "expected": "12.0000\n"
+    },
+    {
+     "name": "x^2 on [0,1] with n=1: f(0.5)=0.25",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble quad(double x) { return x * x; }\nint main() {\n\tprintf(\"%.4f\\n\", riemann_mid(quad, 0.0, 1.0, 1));\n\treturn 0;\n}",
+     "expected": "0.2500\n"
+    }
+   ]
+  },
+  {
+   "id": "trapezoid",
+   "title": "Trapezoidal Rule",
+   "chapterId": "integration",
+   "content": "## Trapezoidal Rule\n\nInstead of rectangles, use **trapezoids** — connect adjacent points with line segments:\n\n$$\\frac{h}{2} \\cdot \\left[f(a) + 2f(a+h) + 2f(a+2h) + \\cdots + 2f(b-h) + f(b)\\right]$$\n\nwhere $h = \\frac{b-a}{n}$.\n\n### Derivation\n\nEach trapezoid has two parallel sides $f(x_i)$ and $f(x_{i+1})$ and width $h$. Its area is $\\frac{h \\cdot (f(x_i) + f(x_{i+1}))}{2}$. Sum all $n$ trapezoids — the interior points appear twice:\n\n$$\\text{Area} = \\frac{h}{2} \\cdot \\left[f(x_0) + 2f(x_1) + 2f(x_2) + \\cdots + 2f(x_{n-1}) + f(x_n)\\right]$$\n\n### Accuracy\n\nError is $O(h^2)$ — halving $n$ reduces error by factor of 4. The trapezoidal rule is **exact for linear functions**.\n\n### Error Formula\n\n$$\\text{Error} \\leq \\frac{(b-a)^3}{12n^2} \\cdot \\max|f''(x)|$$\n\nFor $f(x) = \\sin(x)$, $\\max|f''| = 1$, so on $[0, \\pi]$ with $n=100$: error $\\leq \\frac{\\pi^3}{120000} \\approx 0.000258$.\n\n### Comparison\n\n| Rule | Error order | Exact for |\n|------|------------|-----------|\n| Left/Right | $O(h)$ | Constants |\n| Trapezoid | $O(h^2)$ | Linear |\n| Simpson | $O(h^4)$ | Cubic |\n\n### Your Task\n\nImplement `double trapezoid(double (*f)(double), double a, double b, int n)`.",
+   "starterCode": "#include <stdio.h>\n\ndouble trapezoid(double (*f)(double), double a, double b, int n) {\n\tdouble h = (b - a) / n;\n\tdouble sum = f(a) + f(b);\n\tfor (int i = 1; i < n; i++) {\n\t\tsum += 2.0 * f(a + i * h);\n\t}\n\treturn sum * h / 2.0;\n}\n\ndouble id(double x) { return x; }\n\nint main() {\n\t/* integral of x from 0 to 4 = 8 (exact for linear f) */\n\tprintf(\"%.4f\\n\", trapezoid(id, 0.0, 4.0, 4));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble trapezoid(double (*f)(double), double a, double b, int n) {\n\tdouble h = (b - a) / n;\n\tdouble sum = f(a) + f(b);\n\tfor (int i = 1; i < n; i++) {\n\t\tsum += 2.0 * f(a + i * h);\n\t}\n\treturn sum * h / 2.0;\n}\n\ndouble id(double x) { return x; }\n\nint main() {\n\tprintf(\"%.4f\\n\", trapezoid(id, 0.0, 4.0, 4));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "integral of x from 0 to 4 is 8 (exact for linear)",
+     "expected": "8.0000\n"
+    },
+    {
+     "name": "integral of constant 1 from 0 to 2 is 2",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble one(double x) { return 1.0; }\nint main() {\n\tprintf(\"%.4f\\n\", trapezoid(one, 0.0, 2.0, 10));\n\treturn 0;\n}",
+     "expected": "2.0000\n"
+    },
+    {
+     "name": "3x+2 from 1 to 3 is 16 (n=1 still exact for linear)",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble lin(double x) { return 3.0 * x + 2.0; }\nint main() {\n\tprintf(\"%.4f\\n\", trapezoid(lin, 1.0, 3.0, 1));\n\treturn 0;\n}",
+     "expected": "16.0000\n"
+    },
+    {
+     "name": "x^2 from 0 to 1 with n=1000 approaches 1/3",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble quad(double x) { return x * x; }\nint main() {\n\tprintf(\"%.3f\\n\", trapezoid(quad, 0.0, 1.0, 1000));\n\treturn 0;\n}",
+     "expected": "0.333\n"
+    }
+   ]
+  },
+  {
+   "id": "simpsons-rule",
+   "title": "Simpson's Rule",
+   "chapterId": "integration",
+   "content": "## Simpson's Rule\n\n**Simpson's rule** fits a **parabola** through each pair of subintervals (3 points: left, mid, right) instead of a line (trapezoid).\n\n### Formula\n\nWith $n$ subintervals (**$n$ must be even**), $h = \\frac{b-a}{n}$:\n\n$$\\frac{h}{3} \\cdot \\left[f(x_0) + 4f(x_1) + 2f(x_2) + 4f(x_3) + 2f(x_4) + \\cdots + 4f(x_{n-1}) + f(x_n)\\right]$$\n\nPattern of coefficients: **1, 4, 2, 4, 2, ..., 4, 1**\n\nOdd-indexed points get weight **4**, even-indexed interior points get weight **2**, endpoints get weight **1**.\n\n### Why 1-4-2-4-1?\n\nEach pair of subintervals uses the exact integral of the parabola through 3 points, which equals $\\frac{h}{3}(f(a) + 4f(\\text{mid}) + f(b))$. Combining $\\frac{n}{2}$ such pairs gives the pattern.\n\n### Accuracy\n\nError is $O(h^4)$ — much better than trapezoid ($O(h^2)$):\n\n$$\\text{Error} \\leq \\frac{(b-a)^5}{180 n^4} \\cdot \\max|f^{(4)}(x)|$$\n\nSimpson's rule is **exact for polynomials of degree $\\leq 3$**.\n\n### Comparison for $\\int_0^1 x^2\\, dx = \\frac{1}{3}$\n\n| $n$ | Trapezoid | Simpson's |\n|---|-----------|-----------|\n| 2 | 0.375 | **0.3333** (exact!) |\n| 4 | 0.344 | **0.3333** (exact!) |\n\nSimpson's rule gives the exact answer for $x^2$ with just $n=2$!\n\n### Your Task\n\nImplement `double simpson(double (*f)(double), double a, double b, int n)`. Assume $n$ is even.",
+   "starterCode": "#include <stdio.h>\n\ndouble simpson(double (*f)(double), double a, double b, int n) {\n\tdouble h = (b - a) / n;\n\tdouble sum = f(a) + f(b);\n\tfor (int i = 1; i < n; i++) {\n\t\tsum += (i % 2 == 0 ? 2.0 : 4.0) * f(a + i * h);\n\t}\n\treturn sum * h / 3.0;\n}\n\ndouble quad(double x) { return x * x; }\n\nint main() {\n\t/* x^2 from 0 to 1: Simpson is exact -> 1/3 */\n\tprintf(\"%.4f\\n\", simpson(quad, 0.0, 1.0, 2));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble simpson(double (*f)(double), double a, double b, int n) {\n\tdouble h = (b - a) / n;\n\tdouble sum = f(a) + f(b);\n\tfor (int i = 1; i < n; i++) {\n\t\tsum += (i % 2 == 0 ? 2.0 : 4.0) * f(a + i * h);\n\t}\n\treturn sum * h / 3.0;\n}\n\ndouble quad(double x) { return x * x; }\n\nint main() {\n\tprintf(\"%.4f\\n\", simpson(quad, 0.0, 1.0, 2));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "x^2 from 0 to 1 with n=2: exactly 1/3",
+     "expected": "0.3333\n"
+    },
+    {
+     "name": "x^3 from 0 to 2 with n=2: exactly 4",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble cubic(double x) { return x * x * x; }\nint main() {\n\tprintf(\"%.4f\\n\", simpson(cubic, 0.0, 2.0, 2));\n\treturn 0;\n}",
+     "expected": "4.0000\n"
+    },
+    {
+     "name": "constant 1 from 0 to 3 with n=6 is 3",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble one(double x) { return 1.0; }\nint main() {\n\tprintf(\"%.4f\\n\", simpson(one, 0.0, 3.0, 6));\n\treturn 0;\n}",
+     "expected": "3.0000\n"
+    },
+    {
+     "name": "x^2 from 0 to 2 with n=4: exactly 8/3",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", simpson(quad, 0.0, 2.0, 4));\n\treturn 0;\n}",
+     "expected": "2.6667\n"
+    }
+   ]
+  },
+  {
+   "id": "average-value",
+   "title": "Average Value of a Function",
+   "chapterId": "integral-applications",
+   "content": "## Average Value of a Function\n\nThe **average value** of $f$ on $[a, b]$ is:\n\n$$f_{\\text{avg}} = \\frac{1}{b-a} \\int_a^b f(x)\\, dx$$\n\nThis generalizes the discrete average $\\frac{f_1 + f_2 + \\cdots + f_n}{n}$ to a continuous function.\n\n### Mean Value Theorem for Integrals\n\nIf $f$ is continuous on $[a, b]$, there exists $c \\in [a, b]$ such that:\n\n$$f(c) = f_{\\text{avg}} = \\frac{1}{b-a} \\int_a^b f(x)\\, dx$$\n\nIn other words, $f$ actually achieves its average value somewhere in the interval.\n\n### Geometric Interpretation\n\nThe average value is the height of a rectangle with base $(b-a)$ that has the **same area** as the region under $f$:\n\n$$f_{\\text{avg}} \\cdot (b-a) = \\int_a^b f(x)\\, dx$$\n\n### Examples\n\n- $f(x) = x$ on $[0, 4]$: $f_{\\text{avg}} = \\frac{1}{4} \\cdot 8 = 2$ (the midpoint — makes sense for a linear function)\n- $f(x) = x^2$ on $[0, 3]$: $f_{\\text{avg}} = \\frac{1}{3} \\cdot 9 = 3$\n- $f(x) = 1$ on any interval: $f_{\\text{avg}} = 1$ (average of a constant is itself)\n\n### Applications\n\n- Average temperature over a day\n- Average power consumed over a cycle\n- Average speed over a journey (area under speed-time curve divided by time)\n\n### Your Task\n\nImplement `double average_value(double (*f)(double), double a, double b, int n)` using the midpoint rule internally.",
+   "starterCode": "#include <stdio.h>\n\ndouble average_value(double (*f)(double), double a, double b, int n) {\n\tdouble h = (b - a) / n;\n\tdouble sum = 0.0;\n\tfor (int i = 0; i < n; i++) {\n\t\tsum += f(a + (i + 0.5) * h);\n\t}\n\treturn sum * h / (b - a);\n}\n\ndouble id(double x) { return x; }\n\nint main() {\n\t/* average of x on [0,4] = 2 */\n\tprintf(\"%.4f\\n\", average_value(id, 0.0, 4.0, 10000));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble average_value(double (*f)(double), double a, double b, int n) {\n\tdouble h = (b - a) / n;\n\tdouble sum = 0.0;\n\tfor (int i = 0; i < n; i++) {\n\t\tsum += f(a + (i + 0.5) * h);\n\t}\n\treturn sum * h / (b - a);\n}\n\ndouble id(double x) { return x; }\n\nint main() {\n\tprintf(\"%.4f\\n\", average_value(id, 0.0, 4.0, 10000));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "average of x on [0,4] is 2",
+     "expected": "2.0000\n"
+    },
+    {
+     "name": "average of constant 1 on any interval is 1",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble one(double x) { return 1.0; }\nint main() {\n\tprintf(\"%.4f\\n\", average_value(one, 0.0, 5.0, 1000));\n\treturn 0;\n}",
+     "expected": "1.0000\n"
+    },
+    {
+     "name": "average of x^2 on [0,3] is 3",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble quad(double x) { return x * x; }\nint main() {\n\tprintf(\"%.4f\\n\", average_value(quad, 0.0, 3.0, 10000));\n\treturn 0;\n}",
+     "expected": "3.0000\n"
+    },
+    {
+     "name": "average of constant 2 on [-1,5] is 2",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble two(double x) { return 2.0; }\nint main() {\n\tprintf(\"%.4f\\n\", average_value(two, -1.0, 5.0, 1000));\n\treturn 0;\n}",
+     "expected": "2.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "area-between",
+   "title": "Area Between Curves",
+   "chapterId": "integral-applications",
+   "content": "## Area Between Two Curves\n\nThe area between two curves $f(x)$ and $g(x)$ on $[a, b]$ is:\n\n$$A = \\int_a^b |f(x) - g(x)|\\, dx$$\n\nThe absolute value handles the case where the curves cross (one is above the other at different points).\n\n### When $f \\geq g$ Everywhere\n\nIf $f(x) \\geq g(x)$ throughout $[a, b]$, the area simplifies to:\n\n$$A = \\int_a^b [f(x) - g(x)]\\, dx = \\int_a^b f(x)\\, dx - \\int_a^b g(x)\\, dx$$\n\n### Finding Intersection Points\n\nTo split the interval where the curves cross, find $x$ where $f(x) = g(x)$ — this is a root-finding problem.\n\n### Classic Example\n\nArea between $y = x$ and $y = x^2$ on $[0, 1]$:\n- $x \\geq x^2$ on $[0, 1]$ since $x - x^2 = x(1-x) \\geq 0$\n- Area $= \\int_0^1 (x - x^2)\\, dx = \\left[\\frac{x^2}{2} - \\frac{x^3}{3}\\right]_0^1 = \\frac{1}{2} - \\frac{1}{3} = \\frac{1}{6} \\approx 0.1667$\n\n### Numerically\n\nUse the midpoint rule on $|f(x) - g(x)|$:\n\n```c\nfor (int i = 0; i < n; i++) {\n    double x = a + (i + 0.5) * h;\n    double diff = f(x) - g(x);\n    sum += (diff < 0 ? -diff : diff);  /* abs */\n}\n```\n\n### Your Task\n\nImplement `double area_between(double (*f)(double), double (*g)(double), double a, double b, int n)` that returns $\\int_a^b |f(x) - g(x)|\\, dx$.",
+   "starterCode": "#include <stdio.h>\n\ndouble area_between(double (*f)(double), double (*g)(double),\n                    double a, double b, int n) {\n\tdouble h = (b - a) / n;\n\tdouble sum = 0.0;\n\tfor (int i = 0; i < n; i++) {\n\t\tdouble x = a + (i + 0.5) * h;\n\t\tdouble diff = f(x) - g(x);\n\t\tsum += (diff < 0.0 ? -diff : diff);\n\t}\n\treturn sum * h;\n}\n\ndouble id(double x) { return x; }\ndouble zero(double x) { return 0.0; }\n\nint main() {\n\t/* area between y=x and y=0 on [0,3] = integral of x = 4.5 */\n\tprintf(\"%.4f\\n\", area_between(id, zero, 0.0, 3.0, 10000));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble area_between(double (*f)(double), double (*g)(double),\n                    double a, double b, int n) {\n\tdouble h = (b - a) / n;\n\tdouble sum = 0.0;\n\tfor (int i = 0; i < n; i++) {\n\t\tdouble x = a + (i + 0.5) * h;\n\t\tdouble diff = f(x) - g(x);\n\t\tsum += (diff < 0.0 ? -diff : diff);\n\t}\n\treturn sum * h;\n}\n\ndouble id(double x) { return x; }\ndouble zero(double x) { return 0.0; }\n\nint main() {\n\tprintf(\"%.4f\\n\", area_between(id, zero, 0.0, 3.0, 10000));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "area between y=x and y=0 on [0,3] is 4.5",
+     "expected": "4.5000\n"
+    },
+    {
+     "name": "area between y=x and y=x^2 on [0,1] is 1/6",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble sq(double x) { return x * x; }\nint main() {\n\tprintf(\"%.4f\\n\", area_between(id, sq, 0.0, 1.0, 10000));\n\treturn 0;\n}",
+     "expected": "0.1667\n"
+    },
+    {
+     "name": "area between y=4 and y=x^2 on [0,2] is 16/3",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble four(double x) { return 4.0; }\ndouble sq(double x) { return x * x; }\nint main() {\n\tprintf(\"%.4f\\n\", area_between(four, sq, 0.0, 2.0, 10000));\n\treturn 0;\n}",
+     "expected": "5.3333\n"
+    },
+    {
+     "name": "area between y=x^2 and y=x^3 on [0,1] is 1/12",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble sq(double x) { return x * x; }\ndouble cb(double x) { return x * x * x; }\nint main() {\n\tprintf(\"%.4f\\n\", area_between(sq, cb, 0.0, 1.0, 10000));\n\treturn 0;\n}",
+     "expected": "0.0833\n"
+    }
+   ]
+  },
+  {
+   "id": "volume-revolution",
+   "title": "Volume of Revolution",
+   "chapterId": "integral-applications",
+   "content": "## Volume of Revolution\n\nRotating a curve $y = f(x)$ around the **x-axis** sweeps out a solid. We can find its volume using the **disk method**.\n\n### Disk Method\n\nAt each $x$, the cross-section is a disk with radius $f(x)$ and area $\\pi [f(x)]^2$. Integrating these areas:\n\n$$V = \\pi \\int_a^b [f(x)]^2\\, dx$$\n\n### Washer Method\n\nRotating the region between two curves $f(x)$ (outer) and $g(x)$ (inner):\n\n$$V = \\pi \\int_a^b \\left([f(x)]^2 - [g(x)]^2\\right) dx$$\n\nEach cross-section is a **washer** (disk with hole).\n\n### Classic Examples\n\n**Cylinder**: rotate $f(x) = r$ (constant) on $[0, h]$:\n\n$$V = \\pi r^2 h$$\n\n**Cone**: rotate $f(x) = \\frac{rx}{h}$ (line) on $[0, h]$:\n\n$$V = \\pi \\int_0^h \\left(\\frac{rx}{h}\\right)^2 dx = \\frac{\\pi r^2}{h^2} \\cdot \\frac{h^3}{3} = \\frac{\\pi r^2 h}{3}$$\n\n**Sphere**: rotate $f(x) = \\sqrt{r^2 - x^2}$ on $[-r, r]$:\n\n$$V = \\pi \\int_{-r}^{r} (r^2 - x^2)\\, dx = \\frac{4}{3}\\pi r^3$$\n\n### Numerical Implementation\n\nUse the midpoint rule:\n\n```c\n#define PI 3.14159265358979\nfor each midpoint x:\n    sum += f(x) * f(x)\nreturn PI * sum * h\n```\n\n### Your Task\n\nImplement `double volume_disk(double (*f)(double), double a, double b, int n)` that computes $\\pi \\int_a^b [f(x)]^2\\, dx$ using the midpoint rule.",
+   "starterCode": "#include <stdio.h>\n#define PI 3.14159265358979\n\ndouble volume_disk(double (*f)(double), double a, double b, int n) {\n\tdouble h = (b - a) / n;\n\tdouble sum = 0.0;\n\tfor (int i = 0; i < n; i++) {\n\t\tdouble x = a + (i + 0.5) * h;\n\t\tdouble r = f(x);\n\t\tsum += r * r;\n\t}\n\treturn PI * sum * h;\n}\n\ndouble unit(double x) { return 1.0; }\n\nint main() {\n\t/* cylinder of radius 1, height 2: V = pi*1*2 ~ 6.2832 */\n\tprintf(\"%.4f\\n\", volume_disk(unit, 0.0, 2.0, 10000));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#define PI 3.14159265358979\n\ndouble volume_disk(double (*f)(double), double a, double b, int n) {\n\tdouble h = (b - a) / n;\n\tdouble sum = 0.0;\n\tfor (int i = 0; i < n; i++) {\n\t\tdouble x = a + (i + 0.5) * h;\n\t\tdouble r = f(x);\n\t\tsum += r * r;\n\t}\n\treturn PI * sum * h;\n}\n\ndouble unit(double x) { return 1.0; }\n\nint main() {\n\tprintf(\"%.4f\\n\", volume_disk(unit, 0.0, 2.0, 10000));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "cylinder radius=1 height=2: V = 2*pi ~ 6.2832",
+     "expected": "6.2832\n"
+    },
+    {
+     "name": "cylinder radius=2 height=3: V = 12*pi ~ 37.6991",
+     "code": "#include <stdio.h>\n#define PI 3.14159265358979\n{{FUNC}}\ndouble two(double x) { return 2.0; }\nint main() {\n\tprintf(\"%.4f\\n\", volume_disk(two, 0.0, 3.0, 10000));\n\treturn 0;\n}",
+     "expected": "37.6991\n"
+    },
+    {
+     "name": "cone: rotate y=x on [0,3]: V = pi*9 ~ 28.2743",
+     "code": "#include <stdio.h>\n#define PI 3.14159265358979\n{{FUNC}}\ndouble id(double x) { return x; }\nint main() {\n\tprintf(\"%.4f\\n\", volume_disk(id, 0.0, 3.0, 10000));\n\treturn 0;\n}",
+     "expected": "28.2743\n"
+    },
+    {
+     "name": "rotate y=x on [0,1]: V = pi/3 ~ 1.0472",
+     "code": "#include <stdio.h>\n#define PI 3.14159265358979\n{{FUNC}}\ndouble id(double x) { return x; }\nint main() {\n\tprintf(\"%.4f\\n\", volume_disk(id, 0.0, 1.0, 10000));\n\treturn 0;\n}",
+     "expected": "1.0472\n"
+    }
+   ]
+  },
+  {
+   "id": "chain-rule",
+   "title": "Chain Rule",
+   "chapterId": "differentiation-rules",
+   "content": "## The Chain Rule\n\nThe **chain rule** handles derivatives of composed functions $f(g(x))$:\n\n$$\\frac{d}{dx}\\bigl[f(g(x))\\bigr] = f'(g(x)) \\cdot g'(x)$$\n\n### Examples\n\n| $h(x)$ | $f$, $g$ | $h'(x)$ |\n|--------|----------|---------|\n| $\\sin(x^2)$ | $f=\\sin$, $g=x^2$ | $\\cos(x^2) \\cdot 2x$ |\n| $e^{3x}$ | $f=e^u$, $g=3x$ | $3e^{3x}$ |\n| $\\sqrt{x^2+1}$ | $f=\\sqrt{u}$, $g=x^2+1$ | $x/\\sqrt{x^2+1}$ |\n\n### Numerical Chain Derivative\n\nWe can approximate the chain derivative numerically using the **central difference** formula applied to the composition:\n\n$$\\frac{d}{dx}\\bigl[f(g(x))\\bigr] \\approx \\frac{f(g(x+h)) - f(g(x-h))}{2h}$$\n\nThis is just the standard central difference, but applied to the composed function $f \\circ g$:\n\n```c\ndouble chain_deriv(double (*f)(double), double (*g)(double),\n                   double x, double h) {\n    return (f(g(x + h)) - f(g(x - h))) / (2.0 * h);\n}\n```\n\n### Verification\n\nFor $h(x) = \\sin(x^2)$ at $x = 1$:\n- Analytic: $h'(1) = \\cos(1^2) \\cdot 2 \\cdot 1 = 2\\cos(1) \\approx 1.0806$\n- Numerical with $h = 10^{-6}$: should match to 4+ decimal places\n\n### Your Task\n\nImplement `double chain_deriv(f, g, x, h)` using the central difference on the composition $f(g(x))$.",
+   "starterCode": "#include <stdio.h>\n#include <math.h>\n\ndouble chain_deriv(double (*f)(double), double (*g)(double),\n                   double x, double h) {\n\t/* central difference of f(g(x)) */\n\treturn 0.0;\n}\n\ndouble sq(double x) { return x * x; }\n\nint main() {\n\t/* d/dx[sin(x^2)] at x=1 = 2*cos(1) ≈ 1.0806 */\n\tprintf(\"%.4f\\n\", chain_deriv(sin, sq, 1.0, 1e-6));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <math.h>\n\ndouble chain_deriv(double (*f)(double), double (*g)(double),\n                   double x, double h) {\n\treturn (f(g(x + h)) - f(g(x - h))) / (2.0 * h);\n}\n\ndouble sq(double x) { return x * x; }\n\nint main() {\n\tprintf(\"%.4f\\n\", chain_deriv(sin, sq, 1.0, 1e-6));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "d/dx[sin(x²)] at x=1 = 2cos(1) ≈ 1.0806",
+     "expected": "1.0806\n"
+    },
+    {
+     "name": "d/dx[cos(x²)] at x=0 = 0 (sin(0)·0 = 0)",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\ndouble cosw(double x) { return cos(x); }\nint main() {\n\tprintf(\"%.4f\\n\", chain_deriv(cosw, sq, 0.0, 1e-6));\n\treturn 0;\n}",
+     "expected": "0.0000\n"
+    },
+    {
+     "name": "d/dx[sqrt(x+1)] at x=3 = 1/(2*sqrt(4)) = 0.25",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\ndouble shift(double x) { return x + 1.0; }\nint main() {\n\tprintf(\"%.4f\\n\", chain_deriv(sqrt, shift, 3.0, 1e-6));\n\treturn 0;\n}",
+     "expected": "0.2500\n"
+    },
+    {
+     "name": "d/dx[sin(2x)] at x=0 = 2cos(0) = 2",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\ndouble dbl(double x) { return 2.0 * x; }\nint main() {\n\tprintf(\"%.4f\\n\", chain_deriv(sin, dbl, 0.0, 1e-6));\n\treturn 0;\n}",
+     "expected": "2.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "lhopital",
+   "title": "L'Hôpital's Rule",
+   "chapterId": "differentiation-rules",
+   "content": "## L'Hôpital's Rule\n\nWhen a limit has the **indeterminate form** $0/0$ or $\\infty/\\infty$, L'Hôpital's rule lets you evaluate it using derivatives:\n\n$$\\lim_{x \\to a} \\frac{f(x)}{g(x)} = \\lim_{x \\to a} \\frac{f'(x)}{g'(x)}$$\n\nprovided the right-hand limit exists and $g'(a) \\neq 0$.\n\n### Classic Examples\n\n$$\\lim_{x \\to 0} \\frac{\\sin x}{x} = \\frac{\\cos 0}{1} = 1$$\n\n$$\\lim_{x \\to 1} \\frac{x^2 - 1}{x - 1} = \\frac{2x}{1}\\bigg|_{x=1} = 2$$\n\n$$\\lim_{x \\to 0} \\frac{e^x - 1}{x} = \\frac{e^0}{1} = 1$$\n\n### Numerical Implementation\n\nNumerically, we approximate $f'(a)$ and $g'(a)$ using central differences with a small $h$:\n\n```c\ndouble lhopital(double (*f)(double), double (*g)(double),\n                double x0, double h) {\n    double df = (f(x0 + h) - f(x0 - h)) / (2.0 * h);\n    double dg = (g(x0 + h) - g(x0 - h)) / (2.0 * h);\n    return df / dg;\n}\n```\n\nThis avoids the $f(a)/g(a)$ $0/0$ problem by working with the derivatives directly.\n\n### When to Apply It\n\nL'Hôpital applies when you have $0/0$ or $\\pm\\infty/\\infty$. It does **not** apply to other forms like $0 \\cdot \\infty$ or $1^\\infty$ directly — those need algebraic manipulation first.\n\n### Your Task\n\nImplement `double lhopital(f, g, x0, h)` that returns $f'(x_0) / g'(x_0)$ using central differences.",
+   "starterCode": "#include <stdio.h>\n#include <math.h>\n\ndouble lhopital(double (*f)(double), double (*g)(double),\n                double x0, double h) {\n\t/* f'(x0) / g'(x0) via central differences */\n\treturn 0.0;\n}\n\ndouble sinf_(double x) { return sin(x); }\ndouble id(double x)    { return x; }\n\nint main() {\n\t/* lim sin(x)/x as x→0 = 1 */\n\tprintf(\"%.4f\\n\", lhopital(sinf_, id, 0.0, 1e-6));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <math.h>\n\ndouble lhopital(double (*f)(double), double (*g)(double),\n                double x0, double h) {\n\tdouble df = (f(x0 + h) - f(x0 - h)) / (2.0 * h);\n\tdouble dg = (g(x0 + h) - g(x0 - h)) / (2.0 * h);\n\treturn df / dg;\n}\n\ndouble sinf_(double x) { return sin(x); }\ndouble id(double x)    { return x; }\n\nint main() {\n\tprintf(\"%.4f\\n\", lhopital(sinf_, id, 0.0, 1e-6));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "lim sin(x)/x as x→0 = 1",
+     "expected": "1.0000\n"
+    },
+    {
+     "name": "lim (x²-1)/(x-1) as x→1 = 2",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\ndouble f(double x) { return x*x - 1.0; }\ndouble g(double x) { return x - 1.0; }\nint main() {\n\tprintf(\"%.4f\\n\", lhopital(f, g, 1.0, 1e-6));\n\treturn 0;\n}",
+     "expected": "2.0000\n"
+    },
+    {
+     "name": "lim (e^x-1)/x as x→0 = 1",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\ndouble f(double x) { return exp(x) - 1.0; }\ndouble g(double x) { return x; }\nint main() {\n\tprintf(\"%.4f\\n\", lhopital(f, g, 0.0, 1e-6));\n\treturn 0;\n}",
+     "expected": "1.0000\n"
+    },
+    {
+     "name": "lim (x²-4)/(x-2) as x→2 = 4",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\ndouble f(double x) { return x*x - 4.0; }\ndouble g(double x) { return x - 2.0; }\nint main() {\n\tprintf(\"%.4f\\n\", lhopital(f, g, 2.0, 1e-6));\n\treturn 0;\n}",
+     "expected": "4.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "gradient-descent",
+   "title": "Gradient Descent",
+   "chapterId": "differentiation-rules",
+   "content": "## Gradient Descent\n\n**Gradient descent** is the most widely used optimization algorithm in machine learning. It minimizes a function by repeatedly stepping in the direction of the **negative gradient** (steepest descent):\n\n$$x_{n+1} = x_n - \\alpha \\cdot f'(x_n)$$\n\nwhere $\\alpha$ is the **learning rate** (step size).\n\n### Intuition\n\nImagine standing on a hilly landscape, trying to reach the lowest point. At each step, you look at the slope (gradient) under your feet and take a step downhill. With a small enough step size, you converge to a local minimum.\n\n### Convergence\n\nFor a convex function $f(x) = (x - x^*)^2$, the update rule gives:\n\n$$x_{n+1} = x_n - \\alpha \\cdot 2(x_n - x^*) = (1 - 2\\alpha)(x_n - x^*)+ x^*$$\n\nThe error shrinks by factor $|1 - 2\\alpha|$ at each step. For $\\alpha = 0.1$, the factor is $0.8$ — the error halves approximately every 3 steps.\n\n### Example\n\nMinimize $f(x) = (x - 3)^2$, so $f'(x) = 2(x-3)$:\n\n```c\ndouble df(double x) { return 2.0 * (x - 3.0); }\n\ndouble x = 0.0;\nfor (int i = 0; i < 100; i++) {\n    x = x - 0.1 * df(x);\n}\nprintf(\"%.4f\\n\", x);  // 3.0000\n```\n\n### Choosing the Learning Rate\n\n- **Too large**: diverges (overshoots the minimum)\n- **Too small**: converges very slowly\n- **Just right**: converges reliably\n\n### Your Task\n\nImplement `double grad_descent(df, start, lr, steps)` that performs gradient descent on the function with derivative `df`.",
+   "starterCode": "#include <stdio.h>\n\ndouble grad_descent(double (*df)(double), double start,\n                    double lr, int steps) {\n\t/* x -= lr * df(x) for each step */\n\treturn 0.0;\n}\n\ndouble df_quad(double x) { return 2.0 * (x - 3.0); }\n\nint main() {\n\t/* minimize (x-3)^2 from x=0 */\n\tprintf(\"%.4f\\n\", grad_descent(df_quad, 0.0, 0.1, 100));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble grad_descent(double (*df)(double), double start,\n                    double lr, int steps) {\n\tdouble x = start;\n\tfor (int i = 0; i < steps; i++) {\n\t\tx = x - lr * df(x);\n\t}\n\treturn x;\n}\n\ndouble df_quad(double x) { return 2.0 * (x - 3.0); }\n\nint main() {\n\tprintf(\"%.4f\\n\", grad_descent(df_quad, 0.0, 0.1, 100));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "minimize (x-3)² from x=0 converges to 3",
+     "expected": "3.0000\n"
+    },
+    {
+     "name": "minimize (x+2)² from x=10 converges to -2",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble df(double x) { return 2.0 * (x + 2.0); }\nint main() {\n\tprintf(\"%.4f\\n\", grad_descent(df, 10.0, 0.1, 200));\n\treturn 0;\n}",
+     "expected": "-2.0000\n"
+    },
+    {
+     "name": "minimize (x-7)² from x=0 converges to 7",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble df(double x) { return 2.0 * (x - 7.0); }\nint main() {\n\tprintf(\"%.4f\\n\", grad_descent(df, 0.0, 0.1, 200));\n\treturn 0;\n}",
+     "expected": "7.0000\n"
+    },
+    {
+     "name": "start at minimum: no movement",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble df(double x) { return 2.0 * (x - 5.0); }\nint main() {\n\tprintf(\"%.4f\\n\", grad_descent(df, 5.0, 0.1, 100));\n\treturn 0;\n}",
+     "expected": "5.0000\n"
+    }
+   ]
+  }
+ ]
+}

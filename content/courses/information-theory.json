@@ -1,0 +1,547 @@
+{
+ "id": "information-theory",
+ "title": "Information Theory in Python",
+ "description": "Learn information theory by implementing Shannon's framework in Python. Compute self-information, Shannon entropy, joint and conditional entropy, mutual information, KL divergence, cross-entropy, Huffman code lengths, channel capacity, and Levenshtein distance from scratch.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><text x=\"2\" y=\"24\" font-size=\"14\" font-family=\"monospace\" fill=\"#A8B9CC\">H(X)</text></svg>",
+ "language": "python",
+ "runtimeLabel": "Python runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "entropy",
+   "title": "Entropy and Information"
+  },
+  {
+   "id": "divergence",
+   "title": "Divergence and Distance"
+  },
+  {
+   "id": "coding",
+   "title": "Source Coding"
+  },
+  {
+   "id": "channel",
+   "title": "Channel Capacity"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why Information Theory?\n\nInformation theory, founded by Claude Shannon in 1948, is the mathematical foundation of modern communication, compression, and machine learning. Every time you send a message, compress a file, or train a neural network, you are applying information theory.\n\n- **Entropy** — quantifies uncertainty and the fundamental limits of compression.\n- **Mutual information** — measures statistical dependence, used in feature selection and causal inference.\n- **KL divergence and cross-entropy** — the loss functions of modern deep learning.\n- **Channel capacity** — the theoretical maximum throughput of any noisy communication system.\n- **Coding theory** — bridges abstract math with practical data compression.\n\nThis course implements every concept from scratch in Python, giving you both the mathematical intuition and the computational tools."
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## What's Next?\n\nWith information theory mastered, you are ready for:\n\n- **Machine Learning** — cross-entropy loss, mutual information feature selection, variational autoencoders\n- **Statistics** — maximum likelihood, Bayesian inference, the connection between KL divergence and likelihood ratios\n- **Cryptography** — Shannon's perfect secrecy, one-time pads, and entropy in key generation\n- **Signal Processing** — source coding, channel coding, and the Shannon-Hartley theorem"
+ },
+ "lessons": [
+  {
+   "id": "self-information",
+   "title": "Self-Information",
+   "chapterId": "entropy",
+   "content": "## Self-Information\n\n**Self-information** (also called **surprisal**) quantifies how much information is gained when you learn that an event with probability $p$ has occurred.\n\n$$I(p) = -\\log_2(p) \\text{ bits}$$\n\n### Intuition\n\n- A **certain event** ($p = 1$) carries **0 bits** of information — you already knew it would happen.\n- A **coin flip** ($p = 0.5$) carries **1 bit** — you need one yes/no question to resolve it.\n- A **rare event** ($p = 0.125$) carries **3 bits** — it takes three yes/no questions to pin down.\n\n### Log Base Choice\n\nUsing $\\log_2$ gives information in **bits**. Using $\\ln$ gives **nats**. This course uses bits throughout.\n\n### Example\n\n$$I(0.25) = -\\log_2(0.25) = -\\log_2(2^{-2}) = 2 \\text{ bits}$$\n\n```python\nimport math\n\ndef self_information(p):\n    return -math.log2(p)\n\nprint(self_information(0.5))   # 1.0 bit\nprint(self_information(0.25))  # 2.0 bits\n```\n\n### Your Task\n\nImplement three equivalent functions:\n- `self_information(p)` — returns $-\\log_2(p)$\n- `information_content(p)` — same formula\n- `surprise(p)` — same formula (different name used in some literature)\n\nAll three should return results in bits.",
+   "starterCode": "import math\n\ndef self_information(p):\n    # Return -log2(p) in bits\n    pass\n\ndef information_content(p):\n    # Same as self_information\n    pass\n\ndef surprise(p):\n    # Same as self_information\n    pass\n\nprint(self_information(0.5))\nprint(self_information(0.25))\n",
+   "solution": "import math\n\ndef self_information(p):\n    return -math.log2(p)\n\ndef information_content(p):\n    return -math.log2(p)\n\ndef surprise(p):\n    return -math.log2(p)\n\nprint(self_information(0.5))\nprint(self_information(0.25))\n",
+   "tests": [
+    {
+     "name": "self_information(0.5) = 1.0, self_information(0.25) = 2.0",
+     "expected": "1.0\n2.0\n"
+    },
+    {
+     "name": "self_information(0.125) = 3.0 bits",
+     "code": "{{FUNC}}\nprint(self_information(0.125))",
+     "expected": "3.0\n"
+    },
+    {
+     "name": "information_content(0.5) = 1.0",
+     "code": "{{FUNC}}\nprint(information_content(0.5))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "surprise(0.25) = 2.0",
+     "code": "{{FUNC}}\nprint(surprise(0.25))",
+     "expected": "2.0\n"
+    },
+    {
+     "name": "round(self_information(0.1), 4) = 3.3219",
+     "code": "{{FUNC}}\nprint(round(self_information(0.1), 4))",
+     "expected": "3.3219\n"
+    }
+   ]
+  },
+  {
+   "id": "entropy",
+   "title": "Shannon Entropy",
+   "chapterId": "entropy",
+   "content": "## Shannon Entropy\n\n**Shannon entropy** measures the average uncertainty in a probability distribution. Given a discrete random variable $X$ with probability mass function $p(x)$:\n\n$$H(X) = -\\sum_{x} p(x) \\log_2 p(x) \\quad \\text{bits}$$\n\n(Terms where $p(x) = 0$ are defined as $0 \\cdot \\log_2 0 = 0$ by convention.)\n\n### Key Properties\n\n| Distribution | Entropy |\n|---|---|\n| Deterministic ($p=1$ for one outcome) | $H = 0$ |\n| Uniform over $n$ outcomes | $H = \\log_2 n$ (maximum) |\n\n### Uniform Entropy\n\nFor a uniform distribution over $n$ equally likely outcomes:\n\n$$H_{\\text{uniform}}(n) = \\log_2 n$$\n\nThis is the **maximum possible entropy** for any distribution over $n$ outcomes — uniform distributions are the most uncertain.\n\n### Example\n\nFor a fair coin ($p = 0.5$ each): $H = -(0.5 \\log_2 0.5 + 0.5 \\log_2 0.5) = 1$ bit.\n\nFor a biased coin ($p = 0.9$, $1-p = 0.1$): $H \\approx 0.469$ bits (less uncertainty).\n\n```python\nimport math\n\ndef shannon_entropy(probs):\n    return sum(-p * math.log2(p) for p in probs if p > 0)\n\nprint(shannon_entropy([0.5, 0.5]))  # 1.0\nprint(shannon_entropy([0.25]*4))    # 2.0\n```\n\n### Your Task\n\nImplement:\n- `shannon_entropy(probs)` — $H(X)$ for a list of probabilities (skip zeros)\n- `uniform_entropy(n)` — $\\log_2 n$\n- `max_entropy_dist(n)` — returns $[1/n, 1/n, \\ldots]$ (list of $n$ equal probs)",
+   "starterCode": "import math\n\ndef shannon_entropy(probs):\n    # Return -sum(p * log2(p)) for p > 0\n    pass\n\ndef uniform_entropy(n):\n    # Return log2(n)\n    pass\n\ndef max_entropy_dist(n):\n    # Return [1/n] * n\n    pass\n\nprint(shannon_entropy([0.5, 0.5]))\nprint(shannon_entropy([0.25]*4))\nprint(uniform_entropy(4))\n",
+   "solution": "import math\n\ndef shannon_entropy(probs):\n    return sum(-p * math.log2(p) for p in probs if p > 0)\n\ndef uniform_entropy(n):\n    return math.log2(n)\n\ndef max_entropy_dist(n):\n    return [1/n] * n\n\nprint(shannon_entropy([0.5, 0.5]))\nprint(shannon_entropy([0.25]*4))\nprint(uniform_entropy(4))\n",
+   "tests": [
+    {
+     "name": "shannon_entropy([0.5,0.5])=1.0, [0.25]*4=2.0, uniform_entropy(4)=2.0",
+     "expected": "1.0\n2.0\n2.0\n"
+    },
+    {
+     "name": "shannon_entropy([1.0]) = 0.0 (deterministic)",
+     "code": "{{FUNC}}\nprint(shannon_entropy([1.0]))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "uniform_entropy(8) = 3.0",
+     "code": "{{FUNC}}\nprint(uniform_entropy(8))",
+     "expected": "3.0\n"
+    },
+    {
+     "name": "max_entropy_dist(2) = [0.5, 0.5]",
+     "code": "{{FUNC}}\nprint(max_entropy_dist(2))",
+     "expected": "[0.5, 0.5]\n"
+    },
+    {
+     "name": "round(shannon_entropy([0.7, 0.3]), 4) = 0.8813",
+     "code": "{{FUNC}}\nprint(round(shannon_entropy([0.7, 0.3]), 4))",
+     "expected": "0.8813\n"
+    }
+   ]
+  },
+  {
+   "id": "joint-entropy",
+   "title": "Joint Entropy",
+   "chapterId": "entropy",
+   "content": "## Joint Entropy\n\n**Joint entropy** $H(X, Y)$ measures the total uncertainty in a pair of random variables $(X, Y)$ together.\n\n$$H(X, Y) = -\\sum_{x,y} p(x,y) \\log_2 p(x,y)$$\n\nThis is just Shannon entropy applied to the **joint distribution** — flatten the probability matrix and sum over all cells.\n\n### Marginal Distributions\n\nFrom a joint distribution $p(x, y)$, you can recover each variable's distribution by **summing out** the other:\n\n$$p(x) = \\sum_y p(x, y) \\qquad p(y) = \\sum_x p(x, y)$$\n\nIn matrix notation: marginal of $X$ = row sums, marginal of $Y$ = column sums.\n\n### Key Bound\n\n$$\\max(H(X), H(Y)) \\leq H(X, Y) \\leq H(X) + H(Y)$$\n\n- The lower bound holds when one variable **determines** the other.\n- The upper bound holds when $X$ and $Y$ are **independent**: $p(x, y) = p(x)\\,p(y)$.\n\n### Example\n\nFor a uniform $2 \\times 2$ joint distribution (each cell $= 0.25$):\n$$H(X, Y) = -4 \\cdot 0.25 \\log_2 0.25 = 2 \\text{ bits}$$\n\n```python\nimport math\n\ndef joint_entropy(joint_probs):\n    result = 0.0\n    for row in joint_probs:\n        for p in row:\n            if p > 0:\n                result += -p * math.log2(p)\n    return result\n\nj = [[0.25, 0.25], [0.25, 0.25]]\nprint(joint_entropy(j))   # 2.0\n```\n\n### Your Task\n\nImplement:\n- `joint_entropy(joint_probs)` — entropy of a 2D list (matrix of joint probabilities)\n- `marginal_x(joint)` — list of row sums $p(x)$\n- `marginal_y(joint)` — list of column sums $p(y)$",
+   "starterCode": "import math\n\ndef joint_entropy(joint_probs):\n    # Flatten the matrix and compute entropy\n    pass\n\ndef marginal_x(joint):\n    # Return list of row sums\n    pass\n\ndef marginal_y(joint):\n    # Return list of column sums\n    pass\n\nj = [[0.25, 0.25], [0.25, 0.25]]\nprint(joint_entropy(j))\nprint(marginal_x(j))\nprint(marginal_y(j))\n",
+   "solution": "import math\n\ndef joint_entropy(joint_probs):\n    result = 0.0\n    for row in joint_probs:\n        for p in row:\n            if p > 0:\n                result += -p * math.log2(p)\n    return result\n\ndef marginal_x(joint):\n    return [sum(row) for row in joint]\n\ndef marginal_y(joint):\n    n_cols = len(joint[0])\n    return [sum(joint[i][j] for i in range(len(joint))) for j in range(n_cols)]\n\nj = [[0.25, 0.25], [0.25, 0.25]]\nprint(joint_entropy(j))\nprint(marginal_x(j))\nprint(marginal_y(j))\n",
+   "tests": [
+    {
+     "name": "uniform 2x2: H(X,Y)=2.0, marginals=[0.5,0.5]",
+     "expected": "2.0\n[0.5, 0.5]\n[0.5, 0.5]\n"
+    },
+    {
+     "name": "joint_entropy([[0.5,0.0],[0.0,0.5]]) = 1.0",
+     "code": "{{FUNC}}\nprint(joint_entropy([[0.5, 0.0], [0.0, 0.5]]))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "marginal_x([[0.5,0.0],[0.0,0.5]]) = [0.5, 0.5]",
+     "code": "{{FUNC}}\nprint(marginal_x([[0.5, 0.0], [0.0, 0.5]]))",
+     "expected": "[0.5, 0.5]\n"
+    },
+    {
+     "name": "marginal_y([[0.5,0.0],[0.0,0.5]]) = [0.5, 0.5]",
+     "code": "{{FUNC}}\nprint(marginal_y([[0.5, 0.0], [0.0, 0.5]]))",
+     "expected": "[0.5, 0.5]\n"
+    },
+    {
+     "name": "round(joint_entropy([[0.3,0.1],[0.2,0.4]]), 4) = 1.8464",
+     "code": "{{FUNC}}\nprint(round(joint_entropy([[0.3, 0.1], [0.2, 0.4]]), 4))",
+     "expected": "1.8464\n"
+    }
+   ]
+  },
+  {
+   "id": "conditional-entropy",
+   "title": "Conditional Entropy",
+   "chapterId": "entropy",
+   "content": "## Conditional Entropy\n\n**Conditional entropy** $H(Y | X)$ measures the average uncertainty remaining in $Y$ **after** you observe $X$.\n\n### Chain Rule\n\nThe most useful formula uses the chain rule of entropy:\n\n$$H(Y | X) = H(X, Y) - H(X)$$\n$$H(X | Y) = H(X, Y) - H(Y)$$\n\nThese hold because:\n- Knowing $X$ perfectly predicts $Y$ ⟹ $H(Y|X) = 0$\n- Independent $X$ and $Y$ ⟹ $H(Y|X) = H(Y)$ (knowing $X$ tells you nothing about $Y$)\n\n### Key Inequalities\n\n$$0 \\leq H(Y|X) \\leq H(Y)$$\n\n- **Lower bound 0**: $Y$ is determined by $X$ (deterministic channel)\n- **Upper bound $H(Y)$**: $X$ and $Y$ are independent\n\n### Example\n\nIf $X$ and $Y$ are independent and uniform over 2 values each:\n$$H(Y|X) = H(X,Y) - H(X) = 2 - 1 = 1 \\text{ bit}$$\n\nIf $Y = X$ deterministically:\n$$H(Y|X) = H(X,Y) - H(X) = 1 - 1 = 0 \\text{ bits}$$\n\n```python\nimport math\n\ndef shannon_entropy(probs):\n    return sum(-p * math.log2(p) for p in probs if p > 0)\n\ndef joint_entropy(joint_probs):\n    result = 0.0\n    for row in joint_probs:\n        for p in row:\n            if p > 0:\n                result += -p * math.log2(p)\n    return result\n\ndef conditional_entropy_yx(joint):\n    # H(Y|X) = H(X,Y) - H(X)\n    hxy = joint_entropy(joint)\n    hx = shannon_entropy([sum(row) for row in joint])\n    return hxy - hx\n```\n\n### Your Task\n\nImplement:\n- `conditional_entropy_yx(joint)` — $H(Y|X) = H(X,Y) - H(X)$\n- `conditional_entropy_xy(joint)` — $H(X|Y) = H(X,Y) - H(Y)$\n\nBoth take a 2D list of joint probabilities.",
+   "starterCode": "import math\n\ndef shannon_entropy(probs):\n    return sum(-p * math.log2(p) for p in probs if p > 0)\n\ndef joint_entropy(joint_probs):\n    result = 0.0\n    for row in joint_probs:\n        for p in row:\n            if p > 0:\n                result += -p * math.log2(p)\n    return result\n\ndef conditional_entropy_yx(joint):\n    # H(Y|X) = H(X,Y) - H(X)\n    pass\n\ndef conditional_entropy_xy(joint):\n    # H(X|Y) = H(X,Y) - H(Y)\n    pass\n\nj = [[0.25, 0.25], [0.25, 0.25]]\nprint(conditional_entropy_yx(j))\nprint(conditional_entropy_xy(j))\n",
+   "solution": "import math\n\ndef shannon_entropy(probs):\n    return sum(-p * math.log2(p) for p in probs if p > 0)\n\ndef joint_entropy(joint_probs):\n    result = 0.0\n    for row in joint_probs:\n        for p in row:\n            if p > 0:\n                result += -p * math.log2(p)\n    return result\n\ndef conditional_entropy_yx(joint):\n    hxy = joint_entropy(joint)\n    hx = shannon_entropy([sum(row) for row in joint])\n    return hxy - hx\n\ndef conditional_entropy_xy(joint):\n    hxy = joint_entropy(joint)\n    n_cols = len(joint[0])\n    hy = shannon_entropy([sum(joint[i][j] for i in range(len(joint))) for j in range(n_cols)])\n    return hxy - hy\n\nj = [[0.25, 0.25], [0.25, 0.25]]\nprint(conditional_entropy_yx(j))\nprint(conditional_entropy_xy(j))\n",
+   "tests": [
+    {
+     "name": "independent 2x2: H(Y|X)=1.0, H(X|Y)=1.0",
+     "expected": "1.0\n1.0\n"
+    },
+    {
+     "name": "H(Y|X) deterministic [[0.5,0],[0,0.5]] = 0.0",
+     "code": "{{FUNC}}\nprint(conditional_entropy_yx([[0.5, 0.0], [0.0, 0.5]]))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "H(X|Y) deterministic [[0.5,0],[0,0.5]] = 0.0",
+     "code": "{{FUNC}}\nprint(conditional_entropy_xy([[0.5, 0.0], [0.0, 0.5]]))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "H(Y|X) of uniform 2x2 = H(Y) (independence)",
+     "code": "{{FUNC}}\nj = [[0.25, 0.25], [0.25, 0.25]]\nprint(conditional_entropy_yx(j) == 1.0)",
+     "expected": "True\n"
+    },
+    {
+     "name": "H(X|Y) is non-negative",
+     "code": "{{FUNC}}\nimport random\nj = [[0.3, 0.1], [0.2, 0.4]]\nresult = conditional_entropy_xy(j)\nprint(result >= 0)",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "mutual-information",
+   "title": "Mutual Information",
+   "chapterId": "entropy",
+   "content": "## Mutual Information\n\n**Mutual information** $I(X; Y)$ measures how much knowing one variable reduces uncertainty about the other.\n\n$$I(X; Y) = H(X) + H(Y) - H(X, Y)$$\n\nEquivalently:\n$$I(X; Y) = H(X) - H(X|Y) = H(Y) - H(Y|X)$$\n\n### Properties\n\n- **Non-negative**: $I(X; Y) \\geq 0$ always\n- **Symmetric**: $I(X; Y) = I(Y; X)$\n- **Zero for independence**: $I(X; Y) = 0$ iff $X \\perp Y$\n- **Maximum**: $I(X; Y) \\leq \\min(H(X), H(Y))$\n\n### Normalized Mutual Information\n\nMutual information values depend on entropy magnitude, making comparisons across different datasets difficult. **Normalized MI** scales it to $[0, 1]$:\n\n$$\\text{NMI}(X, Y) = \\frac{I(X; Y)}{\\sqrt{H(X) \\cdot H(Y)}}$$\n\nIf $H(X) = 0$ or $H(Y) = 0$, return $0.0$ (no uncertainty to reduce).\n\n### Example\n\nFor independent uniform variables: $H(X) = H(Y) = 1$, $H(X,Y) = 2$, so $I = 1 + 1 - 2 = 0$.\n\nFor fully correlated variables ($Y = X$): $H(X,Y) = H(X) = H(Y) = 1$, so $I = 1$.\n\n```python\nimport math\n\ndef mutual_information(joint):\n    mx = [sum(row) for row in joint]\n    n_cols = len(joint[0])\n    my = [sum(joint[i][j] for i in range(len(joint))) for j in range(n_cols)]\n    hx = sum(-p * math.log2(p) for p in mx if p > 0)\n    hy = sum(-p * math.log2(p) for p in my if p > 0)\n    hxy = sum(-p * math.log2(p) for row in joint for p in row if p > 0)\n    return hx + hy - hxy\n```\n\n### Your Task\n\nImplement:\n- `mutual_information(joint)` — $I(X;Y) = H(X) + H(Y) - H(X,Y)$\n- `normalized_mi(joint)` — $I(X;Y) / \\sqrt{H(X) \\cdot H(Y)}$; return $0.0$ if denominator is zero",
+   "starterCode": "import math\n\ndef mutual_information(joint):\n    # I(X;Y) = H(X) + H(Y) - H(X,Y)\n    pass\n\ndef normalized_mi(joint):\n    # NMI = I(X;Y) / sqrt(H(X) * H(Y)), return 0.0 if H(X)=0 or H(Y)=0\n    pass\n\nj1 = [[0.5, 0.0], [0.0, 0.5]]  # perfectly correlated\nj2 = [[0.25, 0.25], [0.25, 0.25]]  # independent\nprint(mutual_information(j1))\nprint(normalized_mi(j1))\n",
+   "solution": "import math\n\ndef mutual_information(joint):\n    mx = [sum(row) for row in joint]\n    n_cols = len(joint[0])\n    my = [sum(joint[i][j] for i in range(len(joint))) for j in range(n_cols)]\n    hx = sum(-p * math.log2(p) for p in mx if p > 0)\n    hy = sum(-p * math.log2(p) for p in my if p > 0)\n    hxy = sum(-p * math.log2(p) for row in joint for p in row if p > 0)\n    return hx + hy - hxy\n\ndef normalized_mi(joint):\n    mx = [sum(row) for row in joint]\n    n_cols = len(joint[0])\n    my = [sum(joint[i][j] for i in range(len(joint))) for j in range(n_cols)]\n    hx = sum(-p * math.log2(p) for p in mx if p > 0)\n    hy = sum(-p * math.log2(p) for p in my if p > 0)\n    mi = mutual_information(joint)\n    denom = math.sqrt(hx * hy)\n    if denom == 0:\n        return 0.0\n    return mi / denom\n\nj1 = [[0.5, 0.0], [0.0, 0.5]]\nj2 = [[0.25, 0.25], [0.25, 0.25]]\nprint(mutual_information(j1))\nprint(normalized_mi(j1))\n",
+   "tests": [
+    {
+     "name": "perfectly correlated: MI=1.0, NMI=1.0",
+     "expected": "1.0\n1.0\n"
+    },
+    {
+     "name": "independent: MI=0.0",
+     "code": "{{FUNC}}\nj = [[0.25, 0.25], [0.25, 0.25]]\nprint(mutual_information(j))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "independent: NMI=0.0",
+     "code": "{{FUNC}}\nj = [[0.25, 0.25], [0.25, 0.25]]\nprint(normalized_mi(j))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "MI is non-negative",
+     "code": "{{FUNC}}\nj = [[0.4, 0.1], [0.1, 0.4]]\nprint(mutual_information(j) >= 0)",
+     "expected": "True\n"
+    },
+    {
+     "name": "round(MI [[0.4,0.1],[0.1,0.4]], 4) = 0.2781",
+     "code": "{{FUNC}}\nj = [[0.4, 0.1], [0.1, 0.4]]\nprint(round(mutual_information(j), 4))",
+     "expected": "0.2781\n"
+    }
+   ]
+  },
+  {
+   "id": "kl-divergence",
+   "title": "KL Divergence",
+   "chapterId": "divergence",
+   "content": "## Kullback-Leibler Divergence\n\n**KL divergence** (also called **relative entropy**) measures how different distribution $Q$ is from a reference distribution $P$:\n\n$$D_{KL}(P \\| Q) = \\sum_i p_i \\log_2 \\frac{p_i}{q_i}$$\n\nTerms where $p_i = 0$ are skipped (since $0 \\log 0 = 0$).\n\n### Critical Property: Asymmetry\n\n$$D_{KL}(P \\| Q) \\neq D_{KL}(Q \\| P) \\text{ in general}$$\n\nKL divergence is **not** a true distance metric — it violates symmetry and the triangle inequality. This asymmetry matters in machine learning: the direction $P \\| Q$ penalizes placing low probability mass where $P$ has high mass.\n\n### Non-Negativity (Gibbs' Inequality)\n\n$$D_{KL}(P \\| Q) \\geq 0$$\n\nwith equality if and only if $P = Q$ everywhere.\n\n### Numerical Stability\n\nWhen $q_i = 0$ but $p_i > 0$, $D_{KL}$ is technically infinite. In practice, add a small $\\varepsilon = 10^{-15}$ to each $q_i$ to avoid division by zero:\n\n$$D_{KL}(P \\| Q) \\approx \\sum_{p_i > 0} p_i \\log_2 \\frac{p_i}{q_i + \\varepsilon}$$\n\n```python\nimport math\n\ndef kl_divergence(p, q):\n    epsilon = 1e-15\n    return sum(p[i] * math.log2(p[i] / (q[i] + epsilon))\n               for i in range(len(p)) if p[i] > 0)\n\np = [0.8, 0.2]\nq = [0.6, 0.4]\nprint(round(kl_divergence(p, q), 4))  # 0.132\n```\n\n### Your Task\n\nImplement `kl_divergence(p, q)`:\n- Add $\\varepsilon = 10^{-15}$ to each $q_i$\n- Sum only over terms where $p_i > 0$\n- Return result in bits",
+   "starterCode": "import math\n\ndef kl_divergence(p, q):\n    # KL(P||Q) = sum(p[i] * log2(p[i] / (q[i] + 1e-15)) for p[i] > 0)\n    pass\n\np = [0.8, 0.2]\nq = [0.6, 0.4]\nprint(round(kl_divergence(p, q), 4))\n",
+   "solution": "import math\n\ndef kl_divergence(p, q):\n    epsilon = 1e-15\n    return sum(p[i] * math.log2(p[i] / (q[i] + epsilon))\n               for i in range(len(p)) if p[i] > 0)\n\np = [0.8, 0.2]\nq = [0.6, 0.4]\nprint(round(kl_divergence(p, q), 4))\n",
+   "tests": [
+    {
+     "name": "round(kl_divergence([0.8,0.2],[0.6,0.4]), 4) = 0.132",
+     "expected": "0.132\n"
+    },
+    {
+     "name": "round(kl_divergence([0.5,0.5],[0.25,0.75]), 4) = 0.2075",
+     "code": "{{FUNC}}\nprint(round(kl_divergence([0.5, 0.5], [0.25, 0.75]), 4))",
+     "expected": "0.2075\n"
+    },
+    {
+     "name": "KL is non-negative for different distributions",
+     "code": "{{FUNC}}\nprint(kl_divergence([0.7, 0.3], [0.4, 0.6]) > 0)",
+     "expected": "True\n"
+    },
+    {
+     "name": "KL is asymmetric: KL(P||Q) != KL(Q||P) in general",
+     "code": "{{FUNC}}\np = [0.9, 0.1]\nq = [0.5, 0.5]\nprint(round(kl_divergence(p, q), 4) != round(kl_divergence(q, p), 4))",
+     "expected": "True\n"
+    },
+    {
+     "name": "round(kl_divergence([0.3,0.7],[0.6,0.4]), 4) = 0.2651",
+     "code": "{{FUNC}}\nprint(round(kl_divergence([0.3, 0.7], [0.6, 0.4]), 4))",
+     "expected": "0.2651\n"
+    }
+   ]
+  },
+  {
+   "id": "cross-entropy",
+   "title": "Cross-Entropy",
+   "chapterId": "divergence",
+   "content": "## Cross-Entropy\n\n**Cross-entropy** $H(P, Q)$ measures the average number of bits needed to encode events from distribution $P$ using a code optimized for distribution $Q$:\n\n$$H(P, Q) = -\\sum_i p_i \\log_2 q_i$$\n\n### Relationship to KL Divergence\n\n$$H(P, Q) = H(P) + D_{KL}(P \\| Q)$$\n\nThis decomposition shows:\n- $H(P)$ — the irreducible entropy of $P$ (minimum bits needed)\n- $D_{KL}(P \\| Q)$ — extra bits wasted by using the wrong model $Q$\n\nSince $D_{KL} \\geq 0$, we have $H(P, Q) \\geq H(P)$ always.\n\n### In Machine Learning\n\nCross-entropy is the standard **loss function for classification**. With true labels $P$ (one-hot vectors) and model predictions $Q$ (softmax outputs):\n\n$$\\mathcal{L} = -\\sum_i y_i \\log_2 \\hat{y}_i$$\n\nWhen $P$ is one-hot (true class probability = 1, all others = 0), this simplifies to just $-\\log_2(\\hat{y}_{\\text{true}})$.\n\n```python\nimport math\n\ndef cross_entropy(p, q):\n    epsilon = 1e-15\n    return -sum(p[i] * math.log2(q[i] + epsilon)\n                for i in range(len(p)) if p[i] > 0)\n\np = [0.8, 0.2]\nq = [0.6, 0.4]\nprint(round(cross_entropy(p, q), 4))  # 0.854\n```\n\n### Your Task\n\nImplement:\n- `cross_entropy(p, q)` — $H(P,Q) = -\\sum p_i \\log_2(q_i + \\varepsilon)$ for $p_i > 0$\n- `cross_entropy_loss(y_true, y_pred)` — same function, ML naming convention",
+   "starterCode": "import math\n\ndef cross_entropy(p, q):\n    # H(P,Q) = -sum(p[i] * log2(q[i] + 1e-15) for p[i] > 0)\n    pass\n\ndef cross_entropy_loss(y_true, y_pred):\n    # Same as cross_entropy, ML convention name\n    pass\n\np = [0.8, 0.2]\nq = [0.6, 0.4]\nprint(round(cross_entropy(p, q), 4))\nprint(round(cross_entropy_loss([1.0, 0.0], [0.9, 0.1]), 4))\n",
+   "solution": "import math\n\ndef cross_entropy(p, q):\n    epsilon = 1e-15\n    return -sum(p[i] * math.log2(q[i] + epsilon)\n                for i in range(len(p)) if p[i] > 0)\n\ndef cross_entropy_loss(y_true, y_pred):\n    epsilon = 1e-15\n    return -sum(y_true[i] * math.log2(y_pred[i] + epsilon)\n                for i in range(len(y_true)) if y_true[i] > 0)\n\np = [0.8, 0.2]\nq = [0.6, 0.4]\nprint(round(cross_entropy(p, q), 4))\nprint(round(cross_entropy_loss([1.0, 0.0], [0.9, 0.1]), 4))\n",
+   "tests": [
+    {
+     "name": "cross_entropy([0.8,0.2],[0.6,0.4])=0.854, loss([1,0],[0.9,0.1])=0.152",
+     "expected": "0.854\n0.152\n"
+    },
+    {
+     "name": "cross_entropy([0.5,0.5],[0.5,0.5]) = 1.0",
+     "code": "{{FUNC}}\nprint(round(cross_entropy([0.5, 0.5], [0.5, 0.5]), 4))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "H(p,q) >= H(p): cross entropy >= shannon entropy",
+     "code": "{{FUNC}}\nimport math\np = [0.6, 0.4]\nq = [0.3, 0.7]\nhp = sum(-x * math.log2(x) for x in p if x > 0)\nhpq = cross_entropy(p, q)\nprint(round(hpq, 4) >= round(hp, 4))",
+     "expected": "True\n"
+    },
+    {
+     "name": "cross_entropy_loss([1.0,0.0],[0.9,0.1]) = cross_entropy([1.0,0.0],[0.9,0.1])",
+     "code": "{{FUNC}}\na = cross_entropy([1.0, 0.0], [0.9, 0.1])\nb = cross_entropy_loss([1.0, 0.0], [0.9, 0.1])\nprint(round(a, 10) == round(b, 10))",
+     "expected": "True\n"
+    },
+    {
+     "name": "round(cross_entropy([0.5,0.5],[0.25,0.75]), 4) = 1.2075",
+     "code": "{{FUNC}}\nprint(round(cross_entropy([0.5, 0.5], [0.25, 0.75]), 4))",
+     "expected": "1.2075\n"
+    }
+   ]
+  },
+  {
+   "id": "js-divergence",
+   "title": "Jensen-Shannon Divergence",
+   "chapterId": "divergence",
+   "content": "## Jensen-Shannon Divergence\n\nThe **Jensen-Shannon divergence** (JSD) fixes KL divergence's asymmetry by averaging the KL from each distribution to their mixture:\n\n$$\\text{JSD}(P \\| Q) = \\frac{1}{2} D_{KL}(P \\| M) + \\frac{1}{2} D_{KL}(Q \\| M)$$\n\nwhere $M = \\frac{P + Q}{2}$ is the **mixture distribution** (element-wise average).\n\n### Key Properties\n\n- **Symmetric**: $\\text{JSD}(P \\| Q) = \\text{JSD}(Q \\| P)$\n- **Bounded**: $0 \\leq \\text{JSD} \\leq 1$ when using $\\log_2$\n- **Square root is a metric**: $\\sqrt{\\text{JSD}(P, Q)}$ satisfies the triangle inequality\n\n### Interpretation\n\n| JSD | Meaning |\n|-----|---------|\n| 0 | $P = Q$ (identical distributions) |\n| 1 | $P$ and $Q$ have **disjoint supports** (completely different) |\n\n### Jensen-Shannon Distance\n\nThe square root of JSD is a proper **metric**:\n\n$$\\text{JSD-distance}(P, Q) = \\sqrt{\\text{JSD}(P \\| Q)}$$\n\n```python\nimport math\n\ndef js_divergence(p, q):\n    m = [(p[i] + q[i]) / 2 for i in range(len(p))]\n    kl_pm = sum(p[i] * math.log2(p[i] / m[i]) for i in range(len(p)) if p[i] > 0)\n    kl_qm = sum(q[i] * math.log2(q[i] / m[i]) for i in range(len(q)) if q[i] > 0)\n    return 0.5 * kl_pm + 0.5 * kl_qm\n\np = [0.5, 0.5]\nq = [0.25, 0.75]\nprint(round(js_divergence(p, q), 4))  # 0.0488\n```\n\n### Your Task\n\nImplement:\n- `js_divergence(p, q)` — $0.5 \\cdot D_{KL}(P \\| M) + 0.5 \\cdot D_{KL}(Q \\| M)$ where $M = (P+Q)/2$\n- `js_distance(p, q)` — $\\sqrt{\\text{JSD}(P \\| Q)}$",
+   "starterCode": "import math\n\ndef js_divergence(p, q):\n    # m = (p + q) / 2 element-wise\n    # return 0.5 * KL(p||m) + 0.5 * KL(q||m)\n    pass\n\ndef js_distance(p, q):\n    # sqrt(js_divergence(p, q))\n    pass\n\np = [0.5, 0.5]\nq = [0.25, 0.75]\nprint(round(js_divergence(p, q), 4))\nprint(round(js_distance(p, q), 4))\n",
+   "solution": "import math\n\ndef js_divergence(p, q):\n    m = [(p[i] + q[i]) / 2 for i in range(len(p))]\n    kl_pm = sum(p[i] * math.log2(p[i] / m[i]) for i in range(len(p)) if p[i] > 0)\n    kl_qm = sum(q[i] * math.log2(q[i] / m[i]) for i in range(len(q)) if q[i] > 0)\n    return 0.5 * kl_pm + 0.5 * kl_qm\n\ndef js_distance(p, q):\n    return math.sqrt(js_divergence(p, q))\n\np = [0.5, 0.5]\nq = [0.25, 0.75]\nprint(round(js_divergence(p, q), 4))\nprint(round(js_distance(p, q), 4))\n",
+   "tests": [
+    {
+     "name": "JSD([0.5,0.5],[0.25,0.75])=0.0488, distance=0.2209",
+     "expected": "0.0488\n0.2209\n"
+    },
+    {
+     "name": "js_divergence([0.5,0.5],[0.5,0.5]) = 0.0",
+     "code": "{{FUNC}}\nprint(js_divergence([0.5, 0.5], [0.5, 0.5]))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "js_divergence([1.0,0.0],[0.0,1.0]) = 1.0 (max, disjoint supports)",
+     "code": "{{FUNC}}\nprint(round(js_divergence([1.0, 0.0], [0.0, 1.0]), 4))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "js_distance([1.0,0.0],[0.0,1.0]) = 1.0",
+     "code": "{{FUNC}}\nprint(round(js_distance([1.0, 0.0], [0.0, 1.0]), 4))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "JSD is symmetric",
+     "code": "{{FUNC}}\np = [0.7, 0.3]\nq = [0.2, 0.8]\nprint(round(js_divergence(p, q), 8) == round(js_divergence(q, p), 8))",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "total-variation",
+   "title": "Total Variation and Hellinger Distance",
+   "chapterId": "divergence",
+   "content": "## Total Variation Distance\n\nThe **total variation (TV) distance** is the maximum possible difference in probability assigned to any event:\n\n$$\\text{TV}(P, Q) = \\frac{1}{2} \\sum_i |p_i - q_i|$$\n\nThe factor of $1/2$ ensures TV $\\in [0, 1]$.\n\n### Properties\n\n- **Metric**: TV satisfies symmetry, non-negativity, and triangle inequality\n- **Bounded**: $0 \\leq \\text{TV}(P, Q) \\leq 1$\n- **TV = 0** iff $P = Q$; **TV = 1** iff $P$ and $Q$ have disjoint supports\n\n### Hellinger Distance\n\nThe **Hellinger distance** is another probability metric based on the $L^2$ norm of square-root probabilities:\n\n$$H(P, Q) = \\sqrt{\\frac{1}{2} \\sum_i \\left(\\sqrt{p_i} - \\sqrt{q_i}\\right)^2}$$\n\nIt is also bounded in $[0, 1]$ and has useful relationships to both TV distance and KL divergence.\n\n### Comparison of Distances\n\n| Distance | Formula | Range |\n|----------|---------|-------|\n| Total Variation | $\\frac{1}{2}\\sum|p_i - q_i|$ | $[0, 1]$ |\n| Hellinger | $\\sqrt{\\frac{1}{2}\\sum(\\sqrt{p_i}-\\sqrt{q_i})^2}$ | $[0, 1]$ |\n| JS Distance | $\\sqrt{\\text{JSD}(P,Q)}$ | $[0, 1]$ |\n\n```python\nimport math\n\ndef total_variation(p, q):\n    return 0.5 * sum(abs(p[i] - q[i]) for i in range(len(p)))\n\ndef hellinger_distance(p, q):\n    return math.sqrt(0.5 * sum((math.sqrt(p[i]) - math.sqrt(q[i]))**2\n                                for i in range(len(p))))\n\np = [0.7, 0.3]\nq = [0.4, 0.6]\nprint(round(total_variation(p, q), 4))    # 0.3\nprint(round(hellinger_distance(p, q), 4)) # 0.2158\n```\n\n### Your Task\n\nImplement:\n- `total_variation(p, q)` — $\\frac{1}{2} \\sum_i |p_i - q_i|$\n- `hellinger_distance(p, q)` — $\\sqrt{\\frac{1}{2} \\sum_i (\\sqrt{p_i} - \\sqrt{q_i})^2}$",
+   "starterCode": "import math\n\ndef total_variation(p, q):\n    # 0.5 * sum(|p[i] - q[i]|)\n    pass\n\ndef hellinger_distance(p, q):\n    # sqrt(0.5 * sum((sqrt(p[i]) - sqrt(q[i]))^2))\n    pass\n\np = [0.7, 0.3]\nq = [0.4, 0.6]\nprint(round(total_variation(p, q), 4))\nprint(round(hellinger_distance(p, q), 4))\n",
+   "solution": "import math\n\ndef total_variation(p, q):\n    return 0.5 * sum(abs(p[i] - q[i]) for i in range(len(p)))\n\ndef hellinger_distance(p, q):\n    return math.sqrt(0.5 * sum((math.sqrt(p[i]) - math.sqrt(q[i]))**2\n                                for i in range(len(p))))\n\np = [0.7, 0.3]\nq = [0.4, 0.6]\nprint(round(total_variation(p, q), 4))\nprint(round(hellinger_distance(p, q), 4))\n",
+   "tests": [
+    {
+     "name": "TV([0.7,0.3],[0.4,0.6])=0.3, Hellinger=0.2158",
+     "expected": "0.3\n0.2158\n"
+    },
+    {
+     "name": "total_variation([0.5,0.5],[0.5,0.5]) = 0.0",
+     "code": "{{FUNC}}\nprint(total_variation([0.5, 0.5], [0.5, 0.5]))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "total_variation([1.0,0.0],[0.0,1.0]) = 1.0",
+     "code": "{{FUNC}}\nprint(total_variation([1.0, 0.0], [0.0, 1.0]))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "hellinger_distance([0.5,0.5],[0.5,0.5]) = 0.0",
+     "code": "{{FUNC}}\nprint(hellinger_distance([0.5, 0.5], [0.5, 0.5]))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "hellinger_distance([1.0,0.0],[0.0,1.0]) = 1.0",
+     "code": "{{FUNC}}\nprint(round(hellinger_distance([1.0, 0.0], [0.0, 1.0]), 4))",
+     "expected": "1.0\n"
+    }
+   ]
+  },
+  {
+   "id": "huffman-lengths",
+   "title": "Huffman Code Lengths",
+   "chapterId": "coding",
+   "content": "## Huffman Code Lengths\n\n**Huffman coding** is a lossless data compression scheme that assigns shorter codes to more frequent symbols and longer codes to rarer ones.\n\n### Optimal Code Length Formula\n\nFor a symbol with probability $p$, the **optimal code length** (in bits) is:\n\n$$\\ell(p) = \\lceil -\\log_2 p \\rceil$$\n\nA simplified but instructive greedy approximation uses the floor:\n\n$$\\ell(p) = \\max(1, \\lfloor -\\log_2 p \\rfloor)$$\n\nThe minimum of 1 bit ensures every symbol gets at least one bit.\n\n### Average Code Length\n\nOnce lengths are assigned, the **average code length** is:\n\n$$\\bar{\\ell} = \\sum_i p_i \\cdot \\ell_i \\text{ bits/symbol}$$\n\n### Shannon's Source Coding Theorem\n\nFor any uniquely decodable code:\n\n$$H(X) \\leq \\bar{\\ell} < H(X) + 1$$\n\nHuffman coding achieves this bound: the average length is within 1 bit of the entropy.\n\n### Example\n\nFor probabilities $[0.5, 0.25, 0.125, 0.125]$:\n- Lengths: $[\\lfloor 1 \\rfloor, \\lfloor 2 \\rfloor, \\lfloor 3 \\rfloor, \\lfloor 3 \\rfloor] = [1, 2, 3, 3]$\n- Average: $0.5 \\cdot 1 + 0.25 \\cdot 2 + 0.125 \\cdot 3 + 0.125 \\cdot 3 = 1.75$ bits\n- Entropy: $H = 1.75$ bits (exactly matched here!)\n\n```python\nimport math\n\ndef huffman_code_lengths(probs):\n    return [max(1, math.floor(-math.log2(p))) for p in probs]\n\ndef average_code_length(probs, lengths):\n    return sum(p * l for p, l in zip(probs, lengths))\n\nprobs = [0.5, 0.25, 0.125, 0.125]\nlengths = huffman_code_lengths(probs)\nprint(lengths)                            # [1, 2, 3, 3]\nprint(average_code_length(probs, lengths)) # 1.75\n```\n\n### Your Task\n\nImplement:\n- `huffman_code_lengths(probs)` — returns list of lengths using $\\max(1, \\lfloor -\\log_2 p \\rfloor)$\n- `average_code_length(probs, lengths)` — returns $\\sum p_i \\ell_i$",
+   "starterCode": "import math\n\ndef huffman_code_lengths(probs):\n    # Return [max(1, floor(-log2(p))) for p in probs]\n    pass\n\ndef average_code_length(probs, lengths):\n    # Return sum(p * l for p, l in zip(probs, lengths))\n    pass\n\nprobs = [0.5, 0.25, 0.125, 0.125]\nlengths = huffman_code_lengths(probs)\nprint(lengths)\nprint(average_code_length(probs, lengths))\n",
+   "solution": "import math\n\ndef huffman_code_lengths(probs):\n    return [max(1, math.floor(-math.log2(p))) for p in probs]\n\ndef average_code_length(probs, lengths):\n    return sum(p * l for p, l in zip(probs, lengths))\n\nprobs = [0.5, 0.25, 0.125, 0.125]\nlengths = huffman_code_lengths(probs)\nprint(lengths)\nprint(average_code_length(probs, lengths))\n",
+   "tests": [
+    {
+     "name": "[0.5,0.25,0.125,0.125] -> lengths=[1,2,3,3], avg=1.75",
+     "expected": "[1, 2, 3, 3]\n1.75\n"
+    },
+    {
+     "name": "huffman_code_lengths([0.5, 0.5]) = [1, 1]",
+     "code": "{{FUNC}}\nprint(huffman_code_lengths([0.5, 0.5]))",
+     "expected": "[1, 1]\n"
+    },
+    {
+     "name": "huffman_code_lengths([0.25]*4) = [2, 2, 2, 2]",
+     "code": "{{FUNC}}\nprint(huffman_code_lengths([0.25, 0.25, 0.25, 0.25]))",
+     "expected": "[2, 2, 2, 2]\n"
+    },
+    {
+     "name": "average_code_length([0.5,0.5],[1,1]) = 1.0",
+     "code": "{{FUNC}}\nprint(average_code_length([0.5, 0.5], [1, 1]))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "average_code_length([0.25]*4,[2,2,2,2]) = 2.0",
+     "code": "{{FUNC}}\nprint(average_code_length([0.25, 0.25, 0.25, 0.25], [2, 2, 2, 2]))",
+     "expected": "2.0\n"
+    }
+   ]
+  },
+  {
+   "id": "entropy-coding",
+   "title": "Coding Efficiency and Redundancy",
+   "chapterId": "coding",
+   "content": "## Coding Efficiency and Redundancy\n\nHaving computed the entropy $H$ and the average code length $\\bar{\\ell}$, we can evaluate how well a code performs.\n\n### Coding Efficiency\n\n**Coding efficiency** is the fraction of the average code length that is information (not waste):\n\n$$\\eta = \\frac{H}{\\bar{\\ell}}$$\n\n- $\\eta = 1.0$ — perfect: the code achieves the entropy bound\n- $\\eta < 1.0$ — the code is longer than necessary\n\n### Redundancy\n\n**Redundancy** is the extra bits per symbol beyond the entropy:\n\n$$R = \\bar{\\ell} - H$$\n\nShannon's source coding theorem guarantees $R < 1$ bit for Huffman codes.\n\n### Compression Ratio\n\n**Compression ratio** compares original and compressed sizes:\n\n$$\\text{CR} = \\frac{\\text{original bits}}{\\text{compressed bits}}$$\n\n- CR $> 1$ — compression achieved\n- CR $= 1$ — no gain\n- CR $< 1$ — expansion (the data was incompressible)\n\n### Example\n\nWith $H = 1.75$ bits, $\\bar{\\ell} = 1.75$ bits:\n$$\\eta = 1.75/1.75 = 1.0 \\quad R = 0.0 \\text{ bits}$$\n\nWith $H = 1.75$ bits, $\\bar{\\ell} = 2.0$ bits:\n$$\\eta = 1.75/2.0 = 0.875 \\quad R = 0.25 \\text{ bits}$$\n\n```python\ndef coding_efficiency(H, avg_length):\n    return H / avg_length\n\ndef redundancy(H, avg_length):\n    return avg_length - H\n\ndef compression_ratio(original_bits, compressed_bits):\n    return original_bits / compressed_bits\n\nprint(round(coding_efficiency(1.75, 2.0), 4))  # 0.875\nprint(redundancy(1.75, 2.0))                    # 0.25\nprint(compression_ratio(1000, 800))             # 1.25\n```\n\n### Your Task\n\nImplement:\n- `coding_efficiency(H, avg_length)` — $H / \\bar{\\ell}$\n- `redundancy(H, avg_length)` — $\\bar{\\ell} - H$\n- `compression_ratio(original_bits, compressed_bits)` — ratio of sizes",
+   "starterCode": "def coding_efficiency(H, avg_length):\n    # Return H / avg_length\n    pass\n\ndef redundancy(H, avg_length):\n    # Return avg_length - H\n    pass\n\ndef compression_ratio(original_bits, compressed_bits):\n    # Return original_bits / compressed_bits\n    pass\n\nprint(round(coding_efficiency(1.75, 2.0), 4))\nprint(redundancy(1.75, 2.0))\nprint(compression_ratio(1000, 800))\n",
+   "solution": "def coding_efficiency(H, avg_length):\n    return H / avg_length\n\ndef redundancy(H, avg_length):\n    return avg_length - H\n\ndef compression_ratio(original_bits, compressed_bits):\n    return original_bits / compressed_bits\n\nprint(round(coding_efficiency(1.75, 2.0), 4))\nprint(redundancy(1.75, 2.0))\nprint(compression_ratio(1000, 800))\n",
+   "tests": [
+    {
+     "name": "efficiency(1.75,2.0)=0.875, redundancy=0.25, ratio(1000,800)=1.25",
+     "expected": "0.875\n0.25\n1.25\n"
+    },
+    {
+     "name": "coding_efficiency(1.75, 1.75) = 1.0 (perfect)",
+     "code": "{{FUNC}}\nprint(coding_efficiency(1.75, 1.75))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "redundancy(2.0, 2.0) = 0.0",
+     "code": "{{FUNC}}\nprint(redundancy(2.0, 2.0))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "compression_ratio(100, 50) = 2.0",
+     "code": "{{FUNC}}\nprint(compression_ratio(100, 50))",
+     "expected": "2.0\n"
+    },
+    {
+     "name": "round(compression_ratio(1000, 700), 4) = 1.4286",
+     "code": "{{FUNC}}\nprint(round(compression_ratio(1000, 700), 4))",
+     "expected": "1.4286\n"
+    }
+   ]
+  },
+  {
+   "id": "lempel-ziv",
+   "title": "LZ Complexity and Run-Length Encoding",
+   "chapterId": "coding",
+   "content": "## Lempel-Ziv Complexity\n\n**LZ complexity** (LZ78 variant) measures the number of distinct phrases in the LZ78 parsing of a string. It quantifies the **structural complexity** of a sequence.\n\n### LZ78 Parsing Algorithm\n\nParse the string left to right, building up a phrase one character at a time:\n1. Start with an empty phrase and an empty dictionary\n2. Add the next character to the current phrase\n3. If the phrase is **not** in the dictionary: add it, increment the count, reset phrase to empty\n4. If the phrase **is** in the dictionary: keep extending\n\nAfter the loop, any leftover phrase that wasn't added counts as one more phrase.\n\n```python\ndef lz_complexity(s):\n    if not s:\n        return 0\n    phrases = set()\n    phrase = \"\"\n    c = 0\n    for ch in s:\n        phrase += ch\n        if phrase not in phrases:\n            phrases.add(phrase)\n            c += 1\n            phrase = \"\"\n    if phrase:\n        c += 1\n    return c\n```\n\n### Trace Example: `'aababc'`\n\n| Step | char | phrase | in dict? | action |\n|------|------|--------|----------|--------|\n| 0 | a | 'a' | no | add 'a', c=1 |\n| 1 | a | 'a' | yes | extend |\n| 2 | b | 'ab' | no | add 'ab', c=2 |\n| 3 | a | 'a' | yes | extend |\n| 4 | b | 'ab' | yes | extend |\n| 5 | c | 'abc' | no | add 'abc', c=3 |\n\nResult: **3 phrases**\n\n## Run-Length Encoding\n\n**RLE** compresses repeated characters by storing (character, count) pairs:\n\n$$\\texttt{aaabbc} \\to [(\\texttt{a}, 3), (\\texttt{b}, 2), (\\texttt{c}, 1)]$$\n\n### Your Task\n\nImplement:\n- `lz_complexity(s)` — LZ78 phrase count\n- `run_length_encode(s)` — list of `(char, count)` tuples",
+   "starterCode": "def lz_complexity(s):\n    # LZ78 parsing: count distinct new phrases\n    # Return 0 for empty string\n    pass\n\ndef run_length_encode(s):\n    # Return list of (char, count) tuples\n    pass\n\nprint(lz_complexity('aababc'))\nprint(run_length_encode('aaabbc'))\n",
+   "solution": "def lz_complexity(s):\n    if not s:\n        return 0\n    phrases = set()\n    phrase = \"\"\n    c = 0\n    for ch in s:\n        phrase += ch\n        if phrase not in phrases:\n            phrases.add(phrase)\n            c += 1\n            phrase = \"\"\n    if phrase:\n        c += 1\n    return c\n\ndef run_length_encode(s):\n    if not s:\n        return []\n    result = []\n    current = s[0]\n    count = 1\n    for ch in s[1:]:\n        if ch == current:\n            count += 1\n        else:\n            result.append((current, count))\n            current = ch\n            count = 1\n    result.append((current, count))\n    return result\n\nprint(lz_complexity('aababc'))\nprint(run_length_encode('aaabbc'))\n",
+   "tests": [
+    {
+     "name": "lz_complexity('aababc')=3, run_length_encode('aaabbc')=[('a',3),('b',2),('c',1)]",
+     "expected": "3\n[('a', 3), ('b', 2), ('c', 1)]\n"
+    },
+    {
+     "name": "lz_complexity('abcd') = 4 (all different, each new phrase)",
+     "code": "{{FUNC}}\nprint(lz_complexity('abcd'))",
+     "expected": "4\n"
+    },
+    {
+     "name": "lz_complexity('aaaa') = 3",
+     "code": "{{FUNC}}\nprint(lz_complexity('aaaa'))",
+     "expected": "3\n"
+    },
+    {
+     "name": "run_length_encode('abcd') = [('a',1),('b',1),('c',1),('d',1)]",
+     "code": "{{FUNC}}\nprint(run_length_encode('abcd'))",
+     "expected": "[('a', 1), ('b', 1), ('c', 1), ('d', 1)]\n"
+    },
+    {
+     "name": "lz_complexity('ab') = 2",
+     "code": "{{FUNC}}\nprint(lz_complexity('ab'))",
+     "expected": "2\n"
+    }
+   ]
+  },
+  {
+   "id": "channel-capacity",
+   "title": "Channel Capacity",
+   "chapterId": "channel",
+   "content": "## Channel Capacity\n\n**Shannon's channel capacity** is the maximum rate at which information can be transmitted reliably over a noisy channel:\n\n$$C = \\max_{p(X)} I(X; Y) \\text{ bits/channel use}$$\n\n### Binary Symmetric Channel (BSC)\n\nThe simplest noisy channel flips each bit independently with probability $p$:\n\n$$\\text{BSC}(p): \\begin{cases} P(Y=0|X=0) = 1-p \\\\ P(Y=1|X=0) = p \\\\ P(Y=0|X=1) = p \\\\ P(Y=1|X=1) = 1-p \\end{cases}$$\n\n### BSC Capacity\n\nThe maximum MI over BSC($p$) is achieved by the **uniform input distribution**:\n\n$$C_{\\text{BSC}}(p) = 1 - H_b(p)$$\n\nwhere $H_b(p)$ is the **binary entropy function**:\n\n$$H_b(p) = -p \\log_2 p - (1-p) \\log_2(1-p)$$\n\n### Special Cases\n\n| Error probability | Capacity |\n|---|---|\n| $p = 0$ (noiseless) | $C = 1$ bit |\n| $p = 0.5$ (pure noise) | $C = 0$ bits |\n| $p = 1$ (inverted) | $C = 1$ bit (just flip output) |\n\n```python\nimport math\n\ndef binary_entropy(p):\n    if p <= 0 or p >= 1:\n        return 0.0\n    return -p * math.log2(p) - (1-p) * math.log2(1-p)\n\ndef binary_channel_capacity(p_error):\n    return 1 - binary_entropy(p_error)\n\nprint(binary_channel_capacity(0.0))   # 1.0\nprint(binary_channel_capacity(0.5))   # 0.0\nprint(round(binary_channel_capacity(0.1), 4))  # 0.531\n```\n\n### Your Task\n\nImplement:\n- `binary_entropy(p)` — $H_b(p)$; return $0.0$ for $p \\leq 0$ or $p \\geq 1$\n- `binary_channel_capacity(p_error)` — $1 - H_b(p)$\n- `bsc_capacity(p)` — alias for `binary_channel_capacity`",
+   "starterCode": "import math\n\ndef binary_entropy(p):\n    # Return 0.0 for p <= 0 or p >= 1\n    # Otherwise: -p*log2(p) - (1-p)*log2(1-p)\n    pass\n\ndef binary_channel_capacity(p_error):\n    # 1 - binary_entropy(p_error)\n    pass\n\ndef bsc_capacity(p):\n    # Alias for binary_channel_capacity\n    pass\n\nprint(binary_channel_capacity(0.0))\nprint(binary_channel_capacity(0.5))\nprint(round(bsc_capacity(0.1), 4))\n",
+   "solution": "import math\n\ndef binary_entropy(p):\n    if p <= 0 or p >= 1:\n        return 0.0\n    return -p * math.log2(p) - (1-p) * math.log2(1-p)\n\ndef binary_channel_capacity(p_error):\n    return 1 - binary_entropy(p_error)\n\ndef bsc_capacity(p):\n    return binary_channel_capacity(p)\n\nprint(binary_channel_capacity(0.0))\nprint(binary_channel_capacity(0.5))\nprint(round(bsc_capacity(0.1), 4))\n",
+   "tests": [
+    {
+     "name": "capacity(0.0)=1.0, capacity(0.5)=0.0, bsc(0.1)=0.531",
+     "expected": "1.0\n0.0\n0.531\n"
+    },
+    {
+     "name": "binary_channel_capacity(1.0) = 1.0 (inverted channel)",
+     "code": "{{FUNC}}\nprint(binary_channel_capacity(1.0))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "binary_entropy(0.5) = 1.0 (maximum binary entropy)",
+     "code": "{{FUNC}}\nprint(binary_entropy(0.5))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "binary_entropy(0.0) = 0.0",
+     "code": "{{FUNC}}\nprint(binary_entropy(0.0))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "round(bsc_capacity(0.3), 4) = 0.1187",
+     "code": "{{FUNC}}\nprint(round(bsc_capacity(0.3), 4))",
+     "expected": "0.1187\n"
+    }
+   ]
+  },
+  {
+   "id": "channel-matrix",
+   "title": "Channel Matrix and Mutual Information",
+   "chapterId": "channel",
+   "content": "## Channel Matrix\n\nA **discrete memoryless channel** is fully described by its **channel matrix** (also called transition matrix or stochastic matrix):\n\n$$W_{ij} = P(Y = j \\mid X = i)$$\n\nRow $i$ gives the conditional distribution of output $Y$ given input $X = i$. Each row sums to 1.\n\n### Computing Output Probabilities\n\nGiven input distribution $p(X)$ and channel matrix $W$, the **marginal output distribution** is:\n\n$$P(Y = j) = \\sum_i P(X = i) \\cdot W_{ij}$$\n\nIn matrix form: $\\mathbf{p}_Y = \\mathbf{p}_X \\cdot W$.\n\n### Mutual Information Through a Channel\n\nThe mutual information between input and output is:\n\n$$I(X; Y) = H(X) + H(Y) - H(X, Y)$$\n\nThe joint distribution needed for $H(X, Y)$ is:\n\n$$P(X = i, Y = j) = P(X = i) \\cdot W_{ij}$$\n\n### Examples\n\n**Noiseless (identity) channel**: $W = I$ (identity matrix) → $I(X; Y) = H(X)$, no information lost.\n\n**Completely noisy**: each row of $W$ is identical → output is independent of input → $I(X; Y) = 0$.\n\n```python\nimport math\n\ndef channel_output_probs(input_probs, channel_matrix):\n    n_in = len(input_probs)\n    n_out = len(channel_matrix[0])\n    return [sum(input_probs[i] * channel_matrix[i][j]\n                for i in range(n_in)) for j in range(n_out)]\n\nidentity = [[1.0, 0.0], [0.0, 1.0]]\nprint(channel_output_probs([0.5, 0.5], identity))  # [0.5, 0.5]\n```\n\n### Your Task\n\nImplement:\n- `channel_output_probs(input_probs, channel_matrix)` — $P(Y=j) = \\sum_i p_i W_{ij}$\n- `channel_mutual_info(input_probs, channel_matrix)` — $I(X; Y)$ using the joint distribution",
+   "starterCode": "import math\n\ndef channel_output_probs(input_probs, channel_matrix):\n    # P(Y=j) = sum(input_probs[i] * channel_matrix[i][j])\n    pass\n\ndef channel_mutual_info(input_probs, channel_matrix):\n    # Build joint P(X=i,Y=j) = input_probs[i] * channel_matrix[i][j]\n    # I(X;Y) = H(X) + H(Y) - H(X,Y)\n    pass\n\nidentity = [[1.0, 0.0], [0.0, 1.0]]\nprint(channel_output_probs([0.5, 0.5], identity))\nprint(channel_mutual_info([0.5, 0.5], identity))\n",
+   "solution": "import math\n\ndef channel_output_probs(input_probs, channel_matrix):\n    n_in = len(input_probs)\n    n_out = len(channel_matrix[0])\n    return [sum(input_probs[i] * channel_matrix[i][j]\n                for i in range(n_in)) for j in range(n_out)]\n\ndef channel_mutual_info(input_probs, channel_matrix):\n    output_probs = channel_output_probs(input_probs, channel_matrix)\n    n_in = len(input_probs)\n    n_out = len(channel_matrix[0])\n    joint = [[input_probs[i] * channel_matrix[i][j]\n              for j in range(n_out)] for i in range(n_in)]\n    hx = sum(-p * math.log2(p) for p in input_probs if p > 0)\n    hy = sum(-p * math.log2(p) for p in output_probs if p > 0)\n    hxy = sum(-p * math.log2(p) for row in joint for p in row if p > 0)\n    return hx + hy - hxy\n\nidentity = [[1.0, 0.0], [0.0, 1.0]]\nprint(channel_output_probs([0.5, 0.5], identity))\nprint(channel_mutual_info([0.5, 0.5], identity))\n",
+   "tests": [
+    {
+     "name": "identity channel: output=[0.5,0.5], MI=1.0",
+     "expected": "[0.5, 0.5]\n1.0\n"
+    },
+    {
+     "name": "fully noisy channel: MI=0.0",
+     "code": "{{FUNC}}\nconfused = [[0.5, 0.5], [0.5, 0.5]]\nprint(channel_mutual_info([0.5, 0.5], confused))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "BSC(0.1) with uniform input: MI=0.531",
+     "code": "{{FUNC}}\nbsc = [[0.9, 0.1], [0.1, 0.9]]\nprint(round(channel_mutual_info([0.5, 0.5], bsc), 4))",
+     "expected": "0.531\n"
+    },
+    {
+     "name": "channel_output_probs: BSC uniform input -> [0.5, 0.5]",
+     "code": "{{FUNC}}\nbsc = [[0.9, 0.1], [0.1, 0.9]]\nprint(channel_output_probs([0.5, 0.5], bsc))",
+     "expected": "[0.5, 0.5]\n"
+    },
+    {
+     "name": "MI(identity channel) = H(X)",
+     "code": "{{FUNC}}\nimport math\nidentity = [[1.0, 0.0], [0.0, 1.0]]\np = [0.7, 0.3]\nmi = channel_mutual_info(p, identity)\nhx = sum(-x * math.log2(x) for x in p if x > 0)\nprint(round(mi, 8) == round(hx, 8))",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "rate-distortion",
+   "title": "Distortion Measures",
+   "chapterId": "channel",
+   "content": "## Distortion Measures\n\n**Rate-distortion theory** studies the tradeoff between compression rate and reconstruction quality. Central to it are **distortion measures** that quantify how different two strings or sequences are.\n\n### Hamming Distance\n\nThe **Hamming distance** counts positions where two equal-length strings differ:\n\n$$d_H(x, y) = \\sum_{i=1}^n \\mathbf{1}[x_i \\neq y_i]$$\n\nUsed to measure **bit errors** in digital communications.\n\n### Bit Error Rate\n\nThe **BER** normalizes Hamming distance by string length:\n\n$$\\text{BER}(x, y) = \\frac{d_H(x, y)}{n}$$\n\n### Edit Distance (Levenshtein)\n\n**Edit distance** is the minimum number of single-character **insertions, deletions, or substitutions** needed to transform string $s$ into string $t$. Unlike Hamming distance, strings can have different lengths.\n\nThe classic dynamic programming solution:\n\n$$dp[i][j] = \\begin{cases} i & \\text{if } j = 0 \\\\ j & \\text{if } i = 0 \\\\ dp[i-1][j-1] & \\text{if } s[i] = t[j] \\\\ 1 + \\min(dp[i-1][j],\\ dp[i][j-1],\\ dp[i-1][j-1]) & \\text{otherwise} \\end{cases}$$\n\n```python\ndef edit_distance(s, t):\n    m, n = len(s), len(t)\n    dp = [[0] * (n+1) for _ in range(m+1)]\n    for i in range(m+1): dp[i][0] = i\n    for j in range(n+1): dp[0][j] = j\n    for i in range(1, m+1):\n        for j in range(1, n+1):\n            if s[i-1] == t[j-1]:\n                dp[i][j] = dp[i-1][j-1]\n            else:\n                dp[i][j] = 1 + min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1])\n    return dp[m][n]\n\nprint(edit_distance('kitten', 'sitting'))  # 3\n```\n\n### Your Task\n\nImplement:\n- `hamming_distance(x, y)` — count differing positions (same-length strings)\n- `bit_error_rate(x, y)` — Hamming distance divided by length\n- `edit_distance(s, t)` — Levenshtein distance via dynamic programming",
+   "starterCode": "def hamming_distance(x, y):\n    # Count positions where x[i] != y[i]\n    pass\n\ndef bit_error_rate(x, y):\n    # hamming_distance(x, y) / len(x)\n    pass\n\ndef edit_distance(s, t):\n    # Levenshtein distance via DP\n    pass\n\nprint(hamming_distance('abc', 'aXc'))\nprint(bit_error_rate('1010', '1000'))\nprint(edit_distance('kitten', 'sitting'))\n",
+   "solution": "def hamming_distance(x, y):\n    return sum(1 for a, b in zip(x, y) if a != b)\n\ndef bit_error_rate(x, y):\n    return hamming_distance(x, y) / len(x)\n\ndef edit_distance(s, t):\n    m, n = len(s), len(t)\n    dp = [[0] * (n+1) for _ in range(m+1)]\n    for i in range(m+1):\n        dp[i][0] = i\n    for j in range(n+1):\n        dp[0][j] = j\n    for i in range(1, m+1):\n        for j in range(1, n+1):\n            if s[i-1] == t[j-1]:\n                dp[i][j] = dp[i-1][j-1]\n            else:\n                dp[i][j] = 1 + min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1])\n    return dp[m][n]\n\nprint(hamming_distance('abc', 'aXc'))\nprint(bit_error_rate('1010', '1000'))\nprint(edit_distance('kitten', 'sitting'))\n",
+   "tests": [
+    {
+     "name": "hamming('abc','aXc')=1, ber('1010','1000')=0.25, edit('kitten','sitting')=3",
+     "expected": "1\n0.25\n3\n"
+    },
+    {
+     "name": "hamming_distance('1010', '1000') = 1",
+     "code": "{{FUNC}}\nprint(hamming_distance('1010', '1000'))",
+     "expected": "1\n"
+    },
+    {
+     "name": "edit_distance('abc', 'abc') = 0",
+     "code": "{{FUNC}}\nprint(edit_distance('abc', 'abc'))",
+     "expected": "0\n"
+    },
+    {
+     "name": "edit_distance('', 'abc') = 3",
+     "code": "{{FUNC}}\nprint(edit_distance('', 'abc'))",
+     "expected": "3\n"
+    },
+    {
+     "name": "edit_distance('abc', 'aXc') = 1",
+     "code": "{{FUNC}}\nprint(edit_distance('abc', 'aXc'))",
+     "expected": "1\n"
+    }
+   ]
+  }
+ ]
+}

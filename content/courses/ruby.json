@@ -1,0 +1,395 @@
+{
+ "id": "ruby",
+ "title": "Ruby",
+ "description": "RubyLearn Ruby from scratch. Master variables, strings, arrays, hashes, iterators, classes, and modules — the expressive language behind Rails, GitHub, and Shopify.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><polygon points=\"16,3 27,11 27,21 16,29 5,21 5,11\" fill=\"#CC342D\"></polygon><polygon points=\"16,3 27,11 16,16\" fill=\"#E86060\" opacity=\"0.5\"></polygon><polygon points=\"16,16 5,11 5,21 16,29\" fill=\"#7B1010\" opacity=\"0.5\"></polygon><line x1=\"5\" y1=\"11\" x2=\"27\" y2=\"11\" stroke=\"#FF9090\" stroke-width=\"0.8\" opacity=\"0.4\"></line></svg>",
+ "language": "ruby",
+ "runtimeLabel": "ruby.wasm",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "basics",
+   "title": "Basics"
+  },
+  {
+   "id": "numbers",
+   "title": "Numbers"
+  },
+  {
+   "id": "collections",
+   "title": "Collections"
+  },
+  {
+   "id": "control_flow",
+   "title": "Control Flow"
+  },
+  {
+   "id": "methods_oop",
+   "title": "Methods & OOP"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Ruby?\n\nRuby is a language designed for programmer happiness. Matz (Yukihiro Matsumoto) created it in 1995 with a single guiding principle: make programming enjoyable. The result is a language that reads almost like English, rewards elegance, and gets out of your way.\n\n- **Expressive** -- Ruby code is concise and readable. A task that takes 10 lines in Java often takes 2 in Ruby.\n- **Everything is an object** -- In Ruby, even integers and booleans are objects with methods. `5.times`, `\"hello\".upcase`, `[1,2,3].map`.\n- **Flexible** -- Ruby embraces the idea that there is more than one way to do things. Blocks, procs, lambdas, open classes — the language bends to you.\n- **Rails** -- Ruby on Rails, the web framework created by DHH, revolutionized web development. GitHub, Shopify, Basecamp, and Airbnb were all built on Rails.\n- **Great for beginners** -- Ruby's syntax is forgiving and the error messages are helpful. It is one of the best first languages.\n\n## The Story\n\nYukihiro \"Matz\" Matsumoto began designing Ruby in 1993 and released the first version in 1995. He was inspired by Perl, Smalltalk, Eiffel, Ada, and Lisp — taking what he loved from each.\n\nRuby remained relatively obscure outside Japan until 2004, when David Heinemeier Hansson (DHH) released Ruby on Rails. Rails showed what Ruby was capable of: a web application framework that made building CRUD apps dramatically faster. The Rails community exploded, and Ruby exploded with it.\n\nToday, Ruby is mature, stable, and widely used in web development, scripting, and DevOps tooling. The MRI (Matz's Ruby Interpreter) is the reference implementation, but JRuby and TruffleRuby bring Ruby to the JVM and GraalVM.\n\n## Who Uses Ruby\n\nRuby powers some of the world's most recognizable products:\n\n- **GitHub** -- the largest code hosting platform in the world, built on Rails.\n- **Shopify** -- e-commerce platform serving over a million merchants, running on a massive Rails monolith.\n- **Basecamp** -- the original Rails app, still running on Ruby.\n- **Airbnb** -- started on Rails and still uses Ruby extensively.\n- **Stripe** -- uses Ruby for parts of its payment infrastructure.\n\n## What You Will Learn\n\nThis course contains **15 lessons** organized into **5 chapters**:\n\n1. **Basics** -- `puts`, variables, strings with interpolation, and string methods.\n2. **Numbers** -- Integer and Float arithmetic, comparison operators, and boolean logic.\n3. **Collections** -- Arrays, Hashes, and Ranges — Ruby's three core collection types.\n4. **Control Flow** -- Conditionals with `if`/`unless`, loops with `while`/`until`, and iterators: `each`, `map`, `select`, `reduce`.\n5. **Methods & OOP** -- Defining methods with default parameters, blocks and `yield`, classes with instance variables, and modules as mixins.\n\nEach lesson explains a concept, shows examples, and gives you an exercise to write and run in your browser.\n\nLet's get started.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## Congratulations\n\nYou have completed all 15 lessons. You now know Ruby's core: variables, strings, numbers, arrays, hashes, ranges, control flow, iterators, methods, blocks, classes, and modules.\n\nThat is a real foundation. You can read Ruby code, write Ruby programs, and start exploring the vast Ruby ecosystem.\n\n## What to Explore Next\n\nHere are the natural next steps:\n\n- **Ruby on Rails** -- The most popular Ruby framework. Build web applications with models, views, controllers, and a database in hours. Start with the [Rails Guides](https://guides.rubyonrails.org/).\n- **RubyGems** -- Ruby's package manager. Over 100,000 gems available. `gem install` and `require` to add any library.\n- **Symbols and frozen strings** -- Ruby's performance optimization for immutable string-like values.\n- **Procs and Lambdas** -- First-class functions in Ruby. Understand the difference between `Proc.new`, `proc {}`, and `lambda {}`.\n- **Comparable and Enumerable** -- Two of Ruby's most useful modules. Include them in your classes to get dozens of free methods.\n- **File I/O** -- `File.read`, `File.write`, and processing files line by line.\n- **Regular expressions** -- Ruby has native regex support: `\"hello\" =~ /e(l+)o/`.\n- **Testing** -- RSpec and Minitest, the two dominant testing frameworks. TDD is a core Ruby community value.\n\n## Build Something\n\nThe best way to learn is to build:\n\n- **A command-line tool** -- process CSV files, generate reports, or automate a repetitive task.\n- **A web scraper** -- use the Nokogiri gem to parse HTML and extract data from websites.\n- **A REST API** -- use Sinatra (a lightweight framework) to build a simple HTTP API.\n- **A Rails app** -- follow the official Rails tutorial and build a blog or to-do app with a real database.\n\n## References\n\n- [The Ruby Programming Language](https://www.oreilly.com/library/view/the-ruby-programming/9780596516178/) by Matz and David Flanagan (O'Reilly) -- the definitive Ruby book.\n- [Programming Ruby (the Pickaxe)](https://pragprog.com/titles/ruby5/programming-ruby-3-3-5th-edition/) by Dave Thomas -- the classic Ruby reference.\n- [Ruby Documentation](https://ruby-doc.org/) -- official API docs for the standard library.\n- [RubyGems](https://rubygems.org/) -- the Ruby package repository.\n- [Ruby on Rails Guides](https://guides.rubyonrails.org/) -- comprehensive guides for the most popular Ruby framework.\n- [The Odin Project](https://www.theodinproject.com/paths/full-stack-ruby-on-rails) -- free, comprehensive full-stack curriculum using Ruby and Rails.\n"
+ },
+ "lessons": [
+  {
+   "id": "hello-world",
+   "title": "Hello, World!",
+   "chapterId": "basics",
+   "content": "## Your First Ruby Program\n\nRuby's built-in method for printing output is `puts`:\n\n```ruby\nputs \"Hello, World!\"\n```\n\n`puts` prints the value and adds a newline at the end. You can also use `print` (no newline) and `p` (prints the inspect representation):\n\n```ruby\nputs \"hello\"    # hello\nprint \"hi\"      # hi (no newline)\np 42            # 42\np \"text\"        # \"text\" (with quotes)\n```\n\n### Comments\n\nSingle-line comments start with `#`:\n\n```ruby\n# This is a comment\nputs \"code\"  # This is also a comment\n```\n\n### Your Task\n\nPrint exactly `Hello, World!` using `puts`.",
+   "starterCode": "# Print \"Hello, World!\"\n",
+   "solution": "puts \"Hello, World!\"\n",
+   "tests": [
+    {
+     "name": "prints Hello, World!",
+     "expected": "Hello, World!\n"
+    },
+    {
+     "name": "output starts with Hello",
+     "expected": "Hello, World!\n"
+    },
+    {
+     "name": "output contains exclamation mark",
+     "expected": "Hello, World!\n"
+    }
+   ]
+  },
+  {
+   "id": "variables",
+   "title": "Variables",
+   "chapterId": "basics",
+   "content": "## Variables in Ruby\n\nRuby variables are assigned with `=`. You don't declare types — Ruby figures them out:\n\n```ruby\nname = \"Alice\"    # String\nage = 30          # Integer\nheight = 5.8      # Float\nactive = true     # Boolean\n```\n\nRuby has four main scalar types:\n- **String** — text in double or single quotes: `\"hello\"` or `'hello'`\n- **Integer** — whole numbers: `42`, `-7`, `1_000_000`\n- **Float** — decimal numbers: `3.14`, `-0.5`\n- **Boolean** — `true` or `false`\n\nThere is also `nil`, Ruby's \"nothing\" value.\n\n`puts` converts any value to a string before printing:\n\n```ruby\nputs 42      # \"42\"\nputs true    # \"true\"\nputs nil     # (empty line)\n```\n\n### Your Task\n\nCreate four variables:\n- `name` = `\"Alice\"`\n- `age` = `30`\n- `height` = `5.8`\n- `active` = `true`\n\nPrint each on its own line.",
+   "starterCode": "name = \"\"\nage = 0\nheight = 0.0\nactive = false\n# Print each variable on its own line\n",
+   "solution": "name = \"Alice\"\nage = 30\nheight = 5.8\nactive = true\nputs name\nputs age\nputs height\nputs active\n",
+   "tests": [
+    {
+     "name": "prints all four variables",
+     "expected": "Alice\n30\n5.8\ntrue\n"
+    },
+    {
+     "name": "first line is the name",
+     "expected": "Alice\n30\n5.8\ntrue\n"
+    },
+    {
+     "name": "boolean value is last",
+     "expected": "Alice\n30\n5.8\ntrue\n"
+    }
+   ]
+  },
+  {
+   "id": "strings",
+   "title": "Strings",
+   "chapterId": "basics",
+   "content": "## Strings in Ruby\n\nRuby strings support **interpolation** — embed any expression inside `#{}`:\n\n```ruby\nname = \"World\"\nputs \"Hello, #{name}!\"    # Hello, World!\nputs \"2 + 2 = #{2 + 2}\"  # 2 + 2 = 4\n```\n\nUse single quotes for literal strings (no interpolation):\n\n```ruby\nputs 'Hello, #{name}!'   # Hello, #{name}! (literal)\n```\n\n### Common String Methods\n\n```ruby\ns = \"hello\"\nputs s.upcase      # HELLO\nputs s.downcase    # hello\nputs s.length      # 5\nputs s.reverse     # olleh\nputs s.capitalize  # Hello\nputs s.include?(\"ell\")  # true\n```\n\n### Your Task\n\nGiven `name = \"World\"`, print five lines:\n1. `Hello, World!` (using interpolation)\n2. `name` in uppercase\n3. `name` in lowercase\n4. The length of `name`\n5. `name` reversed",
+   "starterCode": "name = \"World\"\n# Print: \"Hello, World!\", upcase, downcase, length, reverse\n",
+   "solution": "name = \"World\"\nputs \"Hello, #{name}!\"\nputs name.upcase\nputs name.downcase\nputs name.length\nputs name.reverse\n",
+   "tests": [
+    {
+     "name": "interpolation, upcase, downcase, length, reverse",
+     "expected": "Hello, World!\nWORLD\nworld\n5\ndlroW\n"
+    },
+    {
+     "name": "includes uppercase version",
+     "expected": "Hello, World!\nWORLD\nworld\n5\ndlroW\n"
+    },
+    {
+     "name": "includes reversed string",
+     "expected": "Hello, World!\nWORLD\nworld\n5\ndlroW\n"
+    }
+   ]
+  },
+  {
+   "id": "numbers",
+   "title": "Numbers",
+   "chapterId": "numbers",
+   "content": "## Numbers in Ruby\n\nRuby has two main numeric types: **Integer** and **Float**.\n\n### Integer Arithmetic\n\n```ruby\nputs 2 + 3    # 5\nputs 10 - 4   # 6\nputs 3 * 7    # 21\nputs 2 ** 8   # 256  (exponentiation)\nputs 17 / 5   # 3    (integer division — truncates)\nputs 17 % 5   # 2    (remainder / modulo)\n```\n\nInteger division **truncates** toward zero — `17 / 5` is `3`, not `3.4`.\n\n### Float Arithmetic\n\nUse a float operand to get a float result:\n\n```ruby\nputs 10.0 / 4   # 2.5\nputs 1.5 + 2.5  # 4.0\n```\n\n### Useful Methods\n\n```ruby\nputs -7.abs      # 7   (absolute value — careful: -7.abs is -(7.abs) = -7!)\nputs (-7).abs    # 7   (correct)\nputs 3.14.round  # 3\nputs 3.14.ceil   # 4\nputs 3.14.floor  # 3\n```\n\n### Your Task\n\nPrint the results of:\n1. `2 ** 10`\n2. `10 / 3`\n3. `10.0 / 4`\n4. `17 % 5`",
+   "starterCode": "# Print: 2**10, 10/3, 10.0/4, 17%5\n",
+   "solution": "puts 2 ** 10\nputs 10 / 3\nputs 10.0 / 4\nputs 17 % 5\n",
+   "tests": [
+    {
+     "name": "exponent, integer division, float division, and modulo",
+     "expected": "1024\n3\n2.5\n2\n"
+    },
+    {
+     "name": "exponentiation result is correct",
+     "code": "puts 2 ** 10",
+     "expected": "1024\n"
+    },
+    {
+     "name": "modulo result is correct",
+     "code": "puts 17 % 5",
+     "expected": "2\n"
+    }
+   ]
+  },
+  {
+   "id": "comparisons",
+   "title": "Comparisons",
+   "chapterId": "numbers",
+   "content": "## Comparisons and Booleans\n\nComparison operators return `true` or `false`:\n\n```ruby\nputs 5 > 3    # true\nputs 5 < 3    # false\nputs 5 >= 5   # true\nputs 5 <= 4   # false\nputs 5 == 5   # true  (equality)\nputs 5 != 4   # true  (not equal)\n```\n\n### Logical Operators\n\n```ruby\nputs true && false   # false  (AND)\nputs true || false   # true   (OR)\nputs !true           # false  (NOT)\n```\n\nRuby also has the word forms `and`, `or`, `not` — but prefer `&&`, `||`, `!` in expressions.\n\n### Truthiness\n\nIn Ruby, **only `false` and `nil` are falsy**. Everything else — including `0` and `\"\"` — is truthy:\n\n```ruby\nputs !!0    # true  (0 is truthy in Ruby!)\nputs !!nil  # false\n```\n\n### Your Task\n\nPrint the result of each expression:\n1. `5 > 3`\n2. `5 == 5`\n3. `5 != 4`\n4. `3 <= 3`\n5. `true && false`\n6. `true || false`\n7. `!true`",
+   "starterCode": "# Print results of seven comparison/logical expressions\n",
+   "solution": "puts 5 > 3\nputs 5 == 5\nputs 5 != 4\nputs 3 <= 3\nputs true && false\nputs true || false\nputs !true\n",
+   "tests": [
+    {
+     "name": "true, true, true, true, false, true, false",
+     "expected": "true\ntrue\ntrue\ntrue\nfalse\ntrue\nfalse\n"
+    },
+    {
+     "name": "AND operator returns false",
+     "code": "puts true && false",
+     "expected": "false\n"
+    },
+    {
+     "name": "OR operator returns true",
+     "code": "puts true || false",
+     "expected": "true\n"
+    }
+   ]
+  },
+  {
+   "id": "arrays",
+   "title": "Arrays",
+   "chapterId": "collections",
+   "content": "## Arrays in Ruby\n\nAn array is an ordered list of values, created with square brackets:\n\n```ruby\nfruits = [\"apple\", \"banana\", \"cherry\"]\nnumbers = [1, 2, 3, 4, 5]\nmixed = [1, \"hello\", true, nil]\n```\n\n### Accessing Elements\n\nArrays are zero-indexed. Negative indices count from the end:\n\n```ruby\nfruits = [\"apple\", \"banana\", \"cherry\"]\nputs fruits[0]    # apple\nputs fruits[-1]   # cherry (last element)\nputs fruits.first # apple\nputs fruits.last  # cherry\n```\n\n### Common Methods\n\n```ruby\nnumbers = [1, 2, 3]\nputs numbers.length   # 3\nnumbers.push(4)       # add to end: [1, 2, 3, 4]\nnumbers.pop           # remove from end: [1, 2, 3]\nputs numbers.join(\", \")  # \"1, 2, 3\"\nputs numbers.reverse.inspect  # [3, 2, 1]\nputs numbers.sort.inspect     # [1, 2, 3]\nputs numbers.include?(2)      # true\n```\n\nBy convention, Ruby methods ending in `?` return a boolean. You'll see this pattern throughout the standard library — `include?`, `empty?`, `nil?`, `even?`, and many more.\n\n### Your Task\n\nStarting with `numbers = [1, 2, 3, 4, 5]`:\n1. Print `numbers[0]`\n2. Print `numbers.length`\n3. Push `6` to the array\n4. Print `numbers.last`\n5. Print `numbers.join(\", \")`",
+   "starterCode": "numbers = [1, 2, 3, 4, 5]\n# 1. Print numbers[0]\n# 2. Print numbers.length\n# 3. Push 6\n# 4. Print numbers.last\n# 5. Print numbers.join(\", \")\n",
+   "solution": "numbers = [1, 2, 3, 4, 5]\nputs numbers[0]\nputs numbers.length\nnumbers.push(6)\nputs numbers.last\nputs numbers.join(\", \")\n",
+   "tests": [
+    {
+     "name": "prints 1, 5, 6, and joined array",
+     "expected": "1\n5\n6\n1, 2, 3, 4, 5, 6\n"
+    },
+    {
+     "name": "array first element is 1",
+     "code": "numbers = [1, 2, 3, 4, 5]\nputs numbers[0]",
+     "expected": "1\n"
+    },
+    {
+     "name": "push adds element to end",
+     "code": "numbers = [1, 2, 3, 4, 5]\nnumbers.push(6)\nputs numbers.last",
+     "expected": "6\n"
+    }
+   ]
+  },
+  {
+   "id": "hashes",
+   "title": "Hashes",
+   "chapterId": "collections",
+   "content": "## Hashes in Ruby\n\nA hash is a collection of key-value pairs, similar to a dictionary. Keys are most often **symbols** (prefixed with `:`):\n\n```ruby\nperson = { name: \"Alice\", age: 30, city: \"Paris\" }\nputs person[:name]   # Alice\nputs person[:age]    # 30\n```\n\nYou can also use strings as keys, but symbols are more common:\n\n```ruby\nconfig = { \"host\" => \"localhost\", \"port\" => 5432 }\nputs config[\"host\"]  # localhost\n```\n\n### Adding and Updating\n\n```ruby\nperson = { name: \"Alice\", age: 30 }\nperson[:city] = \"Paris\"     # add new key\nperson[:age] = 31           # update existing key\n```\n\n### Common Methods\n\n```ruby\nh = { a: 1, b: 2, c: 3 }\nputs h.keys.inspect    # [:a, :b, :c]\nputs h.values.inspect  # [1, 2, 3]\nputs h.length          # 3\nputs h.key?(:a)        # true\n```\n\n### Your Task\n\nStarting with `person = { name: \"Alice\", age: 30, city: \"Paris\" }`:\n1. Print `person[:name]`\n2. Print `person[:age]`\n3. Add key `country` with value `\"France\"`\n4. Print `person.keys.length`\n5. Print `person[:country]`",
+   "starterCode": "person = { name: \"Alice\", age: 30, city: \"Paris\" }\n# 1. Print person[:name]\n# 2. Print person[:age]\n# 3. Add :country => \"France\"\n# 4. Print person.keys.length\n# 5. Print person[:country]\n",
+   "solution": "person = { name: \"Alice\", age: 30, city: \"Paris\" }\nputs person[:name]\nputs person[:age]\nperson[:country] = \"France\"\nputs person.keys.length\nputs person[:country]\n",
+   "tests": [
+    {
+     "name": "Alice, 30, 4, France",
+     "expected": "Alice\n30\n4\nFrance\n"
+    },
+    {
+     "name": "hash access by symbol key",
+     "code": "person = { name: \"Alice\", age: 30 }\nputs person[:name]",
+     "expected": "Alice\n"
+    },
+    {
+     "name": "adding a key increases length",
+     "code": "person = { name: \"Alice\", age: 30 }\nperson[:city] = \"Paris\"\nputs person.keys.length",
+     "expected": "3\n"
+    }
+   ]
+  },
+  {
+   "id": "ranges",
+   "title": "Ranges",
+   "chapterId": "collections",
+   "content": "## Ranges in Ruby\n\nA range represents a sequence of values between two endpoints:\n\n```ruby\n(1..5)    # inclusive: 1, 2, 3, 4, 5\n(1...5)   # exclusive: 1, 2, 3, 4  (excludes 5)\n('a'..'e')  # character range: a, b, c, d, e\n```\n\nTwo dots `...` means \"up to but not including\" the end.\n\n### Common Operations\n\n```ruby\nr = (1..5)\nputs r.include?(3)       # true\nputs r.to_a.inspect      # [1, 2, 3, 4, 5]\nputs r.min               # 1\nputs r.max               # 5\nputs r.sum               # 15\nputs r.count             # 5\n```\n\n### Iterating\n\nRanges work naturally with `each`:\n\n```ruby\n(1..3).each { |n| puts n }\n# 1\n# 2\n# 3\n```\n\n### Your Task\n\nPrint four values:\n1. Length of `(1..5)` as an array\n2. Length of `(1...5)` as an array\n3. Whether `7` is in `(1..10)`\n4. Sum of `(1..100)`",
+   "starterCode": "# Print: length of 1..5, length of 1...5, 7 in 1..10, sum of 1..100\n",
+   "solution": "puts (1..5).to_a.length\nputs (1...5).to_a.length\nputs (1..10).include?(7)\nputs (1..100).sum\n",
+   "tests": [
+    {
+     "name": "range size, exclusive range, include?, and sum",
+     "expected": "5\n4\ntrue\n5050\n"
+    },
+    {
+     "name": "inclusive range has correct length",
+     "code": "puts (1..5).to_a.length",
+     "expected": "5\n"
+    },
+    {
+     "name": "exclusive range excludes endpoint",
+     "code": "puts (1...5).to_a.length",
+     "expected": "4\n"
+    }
+   ]
+  },
+  {
+   "id": "conditionals",
+   "title": "Conditionals",
+   "chapterId": "control_flow",
+   "content": "## Conditionals in Ruby\n\nRuby's `if`/`elsif`/`else` works like most languages:\n\n```ruby\nscore = 85\n\nif score >= 90\n  puts \"A\"\nelsif score >= 80\n  puts \"B\"\nelsif score >= 70\n  puts \"C\"\nelse\n  puts \"F\"\nend\n```\n\n### unless\n\n`unless` is the opposite of `if` — it runs when the condition is **false**:\n\n```ruby\nunless score < 60\n  puts \"Passing\"\nend\n```\n\n### Inline (Modifier) Form\n\nYou can put `if` or `unless` at the end of a statement:\n\n```ruby\nputs \"Positive\" if x > 0\nputs \"Not zero\" unless x == 0\n```\n\n### Ternary Operator\n\n```ruby\nstatus = score >= 60 ? \"pass\" : \"fail\"\n```\n\n### Your Task\n\nWrite a method `grade(score)` that returns:\n- `\"A\"` for scores ≥ 90\n- `\"B\"` for scores ≥ 80\n- `\"C\"` for scores ≥ 70\n- `\"F\"` otherwise\n\nThen print `grade(95)`, `grade(82)`, `grade(71)`, `grade(60)`.",
+   "starterCode": "def grade(score)\n  # Return \"A\", \"B\", \"C\", or \"F\"\nend\n\nputs grade(95)\nputs grade(82)\nputs grade(71)\nputs grade(60)\n",
+   "solution": "def grade(score)\n  if score >= 90\n    \"A\"\n  elsif score >= 80\n    \"B\"\n  elsif score >= 70\n    \"C\"\n  else\n    \"F\"\n  end\nend\n\nputs grade(95)\nputs grade(82)\nputs grade(71)\nputs grade(60)\n",
+   "tests": [
+    {
+     "name": "A, B, C, F",
+     "expected": "A\nB\nC\nF\n"
+    },
+    {
+     "name": "grade(100) = A",
+     "code": "{{FUNC}}\nputs grade(100)",
+     "expected": "A\n"
+    },
+    {
+     "name": "grade(50) = F",
+     "code": "{{FUNC}}\nputs grade(50)",
+     "expected": "F\n"
+    }
+   ]
+  },
+  {
+   "id": "loops",
+   "title": "Loops",
+   "chapterId": "control_flow",
+   "content": "## Loops in Ruby\n\n### while\n\nRuns as long as a condition is true:\n\n```ruby\ni = 1\nwhile i <= 5\n  puts i\n  i += 1\nend\n```\n\n### until\n\nThe opposite of `while` — runs until the condition becomes true:\n\n```ruby\ni = 1\nuntil i > 5\n  puts i\n  i += 1\nend\n```\n\n### loop with break\n\n`loop` runs forever; use `break` to exit:\n\n```ruby\ni = 0\nloop do\n  i += 1\n  break if i >= 5\nend\nputs i  # 5\n```\n\n### times\n\nThe `times` method on integers is the most Ruby-idiomatic way to repeat something N times:\n\n```ruby\n3.times { puts \"hello\" }\n```\n\n### Your Task\n\nImplement `factorial(n)` using a `while` loop.\nThe factorial of n (written n!) is the product of all integers from 1 to n.\n- `factorial(0)` = 1\n- `factorial(5)` = 120\n\nPrint `factorial(5)` and `factorial(10)`.",
+   "starterCode": "def factorial(n)\n  # Use a while loop\nend\n\nputs factorial(5)\nputs factorial(10)\n",
+   "solution": "def factorial(n)\n  result = 1\n  i = 1\n  while i <= n\n    result *= i\n    i += 1\n  end\n  result\nend\n\nputs factorial(5)\nputs factorial(10)\n",
+   "tests": [
+    {
+     "name": "factorial(5)=120, factorial(10)=3628800",
+     "expected": "120\n3628800\n"
+    },
+    {
+     "name": "factorial(0) = 1",
+     "code": "{{FUNC}}\nputs factorial(0)",
+     "expected": "1\n"
+    },
+    {
+     "name": "factorial(1) = 1",
+     "code": "{{FUNC}}\nputs factorial(1)",
+     "expected": "1\n"
+    }
+   ]
+  },
+  {
+   "id": "iterators",
+   "title": "Iterators",
+   "chapterId": "control_flow",
+   "content": "## Iterators in Ruby\n\nRuby's arrays come with powerful iterator methods that take a **block** — code between `{ }` or `do...end`:\n\n### each\n\nRuns a block for every element:\n\n```ruby\n[1, 2, 3].each { |n| puts n * 2 }\n# 2\n# 4\n# 6\n```\n\n### map\n\nTransforms each element, returns a new array:\n\n```ruby\nsquares = [1, 2, 3, 4].map { |n| n ** 2 }\nputs squares.inspect  # [1, 4, 9, 16]\n```\n\n### select / reject\n\nFilter elements based on a condition:\n\n```ruby\nevens = (1..10).select { |n| n.even? }\nodds = (1..10).reject { |n| n.even? }\nputs evens.inspect  # [2, 4, 6, 8, 10]\n```\n\n### reduce\n\nAccumulate a value across all elements:\n\n```ruby\ntotal = [1, 2, 3, 4, 5].reduce(0) { |sum, n| sum + n }\nputs total  # 15\n```\n\n### Your Task\n\nGiven `numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]`:\n1. Use `map` to double each number; print joined with `\", \"`\n2. Use `select` to get even numbers; print joined with `\", \"`\n3. Use `reduce` to sum all numbers; print the total",
+   "starterCode": "numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\n# 1. doubles = map { |n| n * 2 }, print joined\n# 2. evens = select { |n| n.even? }, print joined\n# 3. total = reduce(0) { |sum, n| sum + n }, print\n",
+   "solution": "numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\ndoubles = numbers.map { |n| n * 2 }\nputs doubles.join(\", \")\nevens = numbers.select { |n| n.even? }\nputs evens.join(\", \")\ntotal = numbers.reduce(0) { |sum, n| sum + n }\nputs total\n",
+   "tests": [
+    {
+     "name": "doubles, evens, sum",
+     "expected": "2, 4, 6, 8, 10, 12, 14, 16, 18, 20\n2, 4, 6, 8, 10\n55\n"
+    },
+    {
+     "name": "map doubles each number",
+     "code": "numbers = [1, 2, 3, 4, 5]\nputs numbers.map { |n| n * 2 }.join(\", \")",
+     "expected": "2, 4, 6, 8, 10\n"
+    },
+    {
+     "name": "reduce sums correctly",
+     "code": "numbers = [1, 2, 3, 4, 5]\nputs numbers.reduce(0) { |sum, n| sum + n }",
+     "expected": "15\n"
+    }
+   ]
+  },
+  {
+   "id": "methods",
+   "title": "Methods",
+   "chapterId": "methods_oop",
+   "content": "## Methods in Ruby\n\nDefine a method with `def` and close it with `end`:\n\n```ruby\ndef greet(name)\n  puts \"Hello, #{name}!\"\nend\n\ngreet(\"Alice\")  # Hello, Alice!\n```\n\n### Return Values\n\nThe last expression in a method is **automatically returned** — no `return` keyword needed:\n\n```ruby\ndef square(n)\n  n * n\nend\n\nputs square(5)  # 25\n```\n\nYou can also use `return` explicitly to exit early.\n\n### Default Parameters\n\nParameters can have default values:\n\n```ruby\ndef greet(name, greeting = \"Hello\")\n  \"#{greeting}, #{name}!\"\nend\n\nputs greet(\"Alice\")         # Hello, Alice!\nputs greet(\"Bob\", \"Hi\")    # Hi, Bob!\n```\n\n### Your Task\n\nWrite a method `full_name(first, last, separator = \" \")` that returns the full name with the separator between first and last.\n\nPrint `full_name(\"John\", \"Doe\")` and `full_name(\"John\", \"Doe\", \"_\")`.",
+   "starterCode": "def full_name(first, last, separator = \" \")\n  # Return \"first separator last\"\nend\n\nputs full_name(\"John\", \"Doe\")\nputs full_name(\"John\", \"Doe\", \"_\")\n",
+   "solution": "def full_name(first, last, separator = \" \")\n  \"#{first}#{separator}#{last}\"\nend\n\nputs full_name(\"John\", \"Doe\")\nputs full_name(\"John\", \"Doe\", \"_\")\n",
+   "tests": [
+    {
+     "name": "John Doe, John_Doe",
+     "expected": "John Doe\nJohn_Doe\n"
+    },
+    {
+     "name": "full_name(\"Alice\", \"Smith\") = \"Alice Smith\"",
+     "code": "{{FUNC}}\nputs full_name(\"Alice\", \"Smith\")",
+     "expected": "Alice Smith\n"
+    },
+    {
+     "name": "full_name(\"a\", \"b\", \"-\") = \"a-b\"",
+     "code": "{{FUNC}}\nputs full_name(\"a\", \"b\", \"-\")",
+     "expected": "a-b\n"
+    }
+   ]
+  },
+  {
+   "id": "blocks",
+   "title": "Blocks",
+   "chapterId": "methods_oop",
+   "content": "## Blocks in Ruby\n\nA **block** is a chunk of code you pass to a method, written between `{ }` or `do...end`:\n\n```ruby\n[1, 2, 3].each { |n| puts n }\n\n[1, 2, 3].each do |n|\n  puts n\nend\n```\n\nBoth forms are equivalent. Convention: use `{ }` for one-liners, `do...end` for multi-line.\n\n### yield\n\nInside a method, use `yield` to call the block that was passed:\n\n```ruby\ndef run_twice\n  yield\n  yield\nend\n\nrun_twice { puts \"hello\" }\n# hello\n# hello\n```\n\n### block_given?\n\nCheck if a block was provided before yielding:\n\n```ruby\ndef maybe_run\n  if block_given?\n    yield\n  else\n    puts \"no block\"\n  end\nend\n```\n\n### Passing Values to the Block\n\n`yield` can pass arguments to the block:\n\n```ruby\ndef repeat(n)\n  n.times { |i| yield i }\nend\n\nrepeat(3) { |i| puts \"step #{i}\" }\n# step 0\n# step 1\n# step 2\n```\n\n### Your Task\n\nWrite a method `apply_twice` that calls the block twice using `yield`.\n\nThen call it with a block that `puts \"Hello!\"`.",
+   "starterCode": "def apply_twice\n  # yield twice\nend\n\napply_twice { puts \"Hello!\" }\n",
+   "solution": "def apply_twice\n  yield\n  yield\nend\n\napply_twice { puts \"Hello!\" }\n",
+   "tests": [
+    {
+     "name": "Hello! twice",
+     "expected": "Hello!\nHello!\n"
+    },
+    {
+     "name": "apply_twice yields with different block",
+     "code": "{{FUNC}}\napply_twice { puts \"Ruby\" }",
+     "expected": "Ruby\nRuby\n"
+    },
+    {
+     "name": "apply_twice runs block exactly two times",
+     "code": "{{FUNC}}\ncount = 0\napply_twice { count += 1 }\nputs count",
+     "expected": "2\n"
+    }
+   ]
+  },
+  {
+   "id": "classes",
+   "title": "Classes",
+   "chapterId": "methods_oop",
+   "content": "## Classes in Ruby\n\nA class is a blueprint for objects. Define one with `class` and `end`:\n\n```ruby\nclass Dog\n  def initialize(name)\n    @name = name    # instance variable\n  end\n\n  def bark\n    \"#{@name} says: Woof!\"\n  end\nend\n\ndog = Dog.new(\"Rex\")\nputs dog.bark    # Rex says: Woof!\n```\n\n### Instance Variables\n\nInstance variables start with `@` and are private by default. Use `attr_reader`, `attr_writer`, or `attr_accessor` to expose them:\n\n```ruby\nclass Person\n  attr_reader :name     # creates a getter\n  attr_accessor :age    # creates getter and setter\n\n  def initialize(name, age)\n    @name = name\n    @age = age\n  end\nend\n\np = Person.new(\"Alice\", 30)\nputs p.name   # Alice\np.age = 31\nputs p.age    # 31\n```\n\n### to_s\n\nOverride `to_s` to control how an object is printed:\n\n```ruby\nclass Point\n  def initialize(x, y)\n    @x = x\n    @y = y\n  end\n\n  def to_s\n    \"(#{@x}, #{@y})\"\n  end\nend\n\nputs Point.new(3, 4)  # (3, 4)\n```\n\n### Scope Resolution Operator (::)\n\nThe `::` operator accesses constants and methods inside a module or class. For example, `Math::PI` retrieves the `PI` constant from the built-in `Math` module. You'll see this pattern frequently with namespaced code.\n\n### Your Task\n\nCreate a `Circle` class with:\n- `initialize(radius)` — stores the radius as `@radius`\n- `area` — returns `(Math::PI * @radius ** 2).round(2)`\n- `to_s` — returns `\"Circle(radius=<radius>)\"`\n\nCreate `Circle.new(5)`, print its string form and its area.",
+   "starterCode": "class Circle\n  def initialize(radius)\n    # store radius\n  end\n\n  def area\n    # return Math::PI * @radius ** 2, rounded to 2 decimal places\n  end\n\n  def to_s\n    # return \"Circle(radius=<radius>)\"\n  end\nend\n\nc = Circle.new(5)\nputs c.to_s\nputs c.area\n",
+   "solution": "class Circle\n  def initialize(radius)\n    @radius = radius\n  end\n\n  def area\n    (Math::PI * @radius ** 2).round(2)\n  end\n\n  def to_s\n    \"Circle(radius=#{@radius})\"\n  end\nend\n\nc = Circle.new(5)\nputs c.to_s\nputs c.area\n",
+   "tests": [
+    {
+     "name": "Circle(radius=5), 78.54",
+     "expected": "Circle(radius=5)\n78.54\n"
+    },
+    {
+     "name": "Circle with radius 1",
+     "code": "class Circle\n  def initialize(radius)\n    @radius = radius\n  end\n  def area\n    (Math::PI * @radius ** 2).round(2)\n  end\n  def to_s\n    \"Circle(radius=#{@radius})\"\n  end\nend\nc = Circle.new(1)\nputs c.to_s\nputs c.area",
+     "expected": "Circle(radius=1)\n3.14\n"
+    },
+    {
+     "name": "Circle with radius 10",
+     "code": "class Circle\n  def initialize(radius)\n    @radius = radius\n  end\n  def area\n    (Math::PI * @radius ** 2).round(2)\n  end\n  def to_s\n    \"Circle(radius=#{@radius})\"\n  end\nend\nc = Circle.new(10)\nputs c.to_s\nputs c.area",
+     "expected": "Circle(radius=10)\n314.16\n"
+    }
+   ]
+  },
+  {
+   "id": "modules",
+   "title": "Modules",
+   "chapterId": "methods_oop",
+   "content": "## Modules in Ruby\n\nA **module** is a collection of methods and constants that can be mixed into classes. Unlike classes, modules cannot be instantiated directly.\n\n### Modules as Mixins\n\nUse `include` to add a module's methods to a class:\n\n```ruby\nmodule Greetable\n  def greet\n    \"Hello, I'm #{name}!\"\n  end\nend\n\nclass Person\n  include Greetable\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\nend\n\nalice = Person.new(\"Alice\")\nputs alice.greet   # Hello, I'm Alice!\n```\n\nThe module's method `greet` can call `name` because it will be mixed into classes that define it.\n\n### Namespacing\n\nModules also serve as namespaces to organize related code:\n\n```ruby\nmodule MathUtils\n  PI = 3.14159\n\n  def self.circle_area(r)\n    PI * r ** 2\n  end\nend\n\nputs MathUtils::PI                # 3.14159\nputs MathUtils.circle_area(5)    # 78.53975\n```\n\n### Multiple Mixins\n\nA class can include multiple modules:\n\n```ruby\nmodule Swimmable\n  def swim; \"swimming!\"; end\nend\n\nmodule Flyable\n  def fly; \"flying!\"; end\nend\n\nclass Duck\n  include Swimmable\n  include Flyable\nend\n\nd = Duck.new\nputs d.swim   # swimming!\nputs d.fly    # flying!\n```\n\n### Your Task\n\nCreate a module `Describable` with a method `describe` that returns `\"#{self.class}: #{name}\"`.\n\nCreate a class `Animal` that includes `Describable`, has `attr_reader :name`, and an `initialize(name)` method.\n\nCreate a variable `cat` set to `Animal.new(\"Whiskers\")` and print `cat.describe`.",
+   "starterCode": "module Describable\n  def describe\n    # Return \"ClassName: name\"\n  end\nend\n\nclass Animal\n  include Describable\n  attr_reader :name\n\n  def initialize(name)\n    # store name\n  end\nend\n\ncat = Animal.new(\"Whiskers\")\nputs cat.describe\n",
+   "solution": "module Describable\n  def describe\n    \"#{self.class}: #{name}\"\n  end\nend\n\nclass Animal\n  include Describable\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\nend\n\ncat = Animal.new(\"Whiskers\")\nputs cat.describe\n",
+   "tests": [
+    {
+     "name": "Animal: Whiskers",
+     "expected": "Animal: Whiskers\n"
+    },
+    {
+     "name": "describe works with different name",
+     "code": "module Describable\n  def describe\n    \"#{self.class}: #{name}\"\n  end\nend\nclass Animal\n  include Describable\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\nend\ndog = Animal.new(\"Buddy\")\nputs dog.describe",
+     "expected": "Animal: Buddy\n"
+    },
+    {
+     "name": "module mixin provides describe method",
+     "code": "module Describable\n  def describe\n    \"#{self.class}: #{name}\"\n  end\nend\nclass Animal\n  include Describable\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\nend\ncat = Animal.new(\"Luna\")\nputs cat.describe",
+     "expected": "Animal: Luna\n"
+    }
+   ]
+  }
+ ]
+}

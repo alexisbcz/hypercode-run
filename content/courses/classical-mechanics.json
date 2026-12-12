@@ -1,0 +1,487 @@
+{
+ "id": "classical-mechanics",
+ "title": "Classical Mechanics in C",
+ "description": "Classical Mechanics in CLearn classical mechanics by implementing the algorithms in C. Compute velocity, free fall, projectile range, Newton's laws, friction, energy, momentum, oscillations, and gravitational force from scratch.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><line x1=\"4\" y1=\"4\" x2=\"20\" y2=\"4\"></line><line x1=\"12\" y1=\"4\" x2=\"22\" y2=\"22\"></line><circle cx=\"22\" cy=\"24\" r=\"3\" fill=\"currentColor\" fill-opacity=\"0.3\"></circle><path d=\"M8 14 Q16 18 22 22\" stroke-dasharray=\"3,2\" opacity=\"0.5\"></path></svg>",
+ "language": "c",
+ "runtimeLabel": "TCC compiler",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "kinematics",
+   "title": "Kinematics"
+  },
+  {
+   "id": "forces",
+   "title": "Forces & Newton's Laws"
+  },
+  {
+   "id": "energy-and-momentum",
+   "title": "Energy & Momentum"
+  },
+  {
+   "id": "oscillations-and-gravitation",
+   "title": "Oscillations & Gravitation"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Classical Mechanics in C?\n\nClassical mechanics is the foundation of all physics. Every other field — thermodynamics, electromagnetism, quantum mechanics — builds on Newton's laws and the concept of energy. This course implements each fundamental law as a C function and verifies it numerically.\n\n- **Kinematics** — Velocity, free fall, and projectile motion: how objects move through space and time\n- **Forces & Newton's Laws** — Acceleration, friction, and centripetal motion: the causes of motion\n- **Energy & Momentum** — Kinetic and potential energy, elastic collisions, and power: the conserved quantities that make physics tractable\n- **Oscillations & Gravitation** — Simple harmonic motion, spring and pendulum periods, torque, and Newton's law of universal gravitation\n\n## The Computational Approach\n\nRather than solving equations by hand, you implement each formula in C and verify it against known results. This builds both physical intuition and numerical fluency — the same approach used in physics simulations, game engines, and spacecraft trajectory planning.\n\n## Prerequisites\n\nBasic C programming (variables, functions, loops, `printf`). The C course on this platform is good preparation. No prior physics knowledge required — every concept is introduced from first principles.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## Congratulations\n\nYou have completed all 15 lessons of Classical Mechanics in C. You can now compute velocity, free-fall distance, projectile range, Newton's-law acceleration, friction and centripetal forces, kinetic and potential energy, elastic collision outcomes, power, SHM displacement, spring and pendulum periods, torque, and Newton's gravitational force — all from scratch in C.\n\n## What to Explore Next\n\n- **Waves & Acoustics in JavaScript** — The next physics course: apply SHM to travelling waves, interference, Doppler effect, and resonance — then hear the results with the Web Audio API\n- **Circuits in C** — Ohm's law, RC transients, RLC oscillators: apply Newton's-style differential equations to electric circuits\n- **Orbital Mechanics in Three.js** — Use RK4 to integrate Newton's gravitational law and render live planetary orbits\n- **Calculus in C** — Numerical derivatives and integrals: the mathematical backbone behind every physics simulation\n\n## Key Formulas\n\n| Concept | Formula |\n|---------|---------|\n| Average velocity | `v = Δx / Δt` |\n| Free fall | `h = v₀t + ½gt²` |\n| Projectile range | `R = v₀² sin(2θ) / g` |\n| Newton's 2nd law | `a = F / m` |\n| Friction | `f = μN` |\n| Centripetal | `a = v² / r` |\n| Kinetic energy | `KE = ½mv²` |\n| Potential energy | `PE = mgh` |\n| Elastic collision | `v₁' = ((m₁−m₂)v₁ + 2m₂v₂) / (m₁+m₂)` |\n| Power | `P = W / t` |\n| SHM | `x = A cos(ωt)` |\n| Spring period | `T = 2π√(m/k)` |\n| Pendulum period | `T = 2π√(L/g)` |\n| Torque | `τ = Fr sin(θ)` |\n| Gravity | `F = Gm₁m₂/r²` |\n\n## References\n\n- [Feynman Lectures on Physics Vol. 1](https://www.feynmanlectures.caltech.edu/) — the most readable introduction to mechanics\n- [Classical Mechanics — Taylor](https://uscibooks.aip.org/books/classical-mechanics/) — the standard undergraduate text\n"
+ },
+ "lessons": [
+  {
+   "id": "velocity",
+   "title": "Average Velocity",
+   "chapterId": "kinematics",
+   "content": "## Velocity and Displacement\n\n**Displacement** is the change in position: $\\Delta x = x_1 - x_0$.\n\n**Average velocity** is displacement divided by elapsed time:\n\n$$v = \\frac{\\Delta x}{\\Delta t} = \\frac{x_1 - x_0}{\\Delta t}$$\n\nUnits: metres per second (m/s). Velocity can be negative — it just means motion in the negative direction.\n\n### Examples\n\n| $x_0$ (m) | $x_1$ (m) | $\\Delta t$ (s) | $v$ (m/s) |\n|--------|--------|--------|---------|\n| 0 | 10 | 2 | **5.0** |\n| 100 | 50 | 5 | **−10.0** |\n| 0 | 100 | 4 | **25.0** |\n\n### Instantaneous vs Average\n\nAverage velocity is measured over a finite interval. As $\\Delta t \\to 0$, it becomes the **instantaneous velocity** — the derivative $dx/dt$. For constant velocity the two are identical.\n\n### Your Task\n\nImplement `velocity(x0, x1, dt)` that returns average velocity in m/s.",
+   "starterCode": "#include <stdio.h>\n\ndouble velocity(double x0, double x1, double dt) {\n    /* v = (x1 - x0) / dt */\n    return 0;\n}\n\nint main() {\n    printf(\"%.4f\\n\", velocity(0, 10, 2));    /* 5.0000  */\n    printf(\"%.4f\\n\", velocity(100, 50, 5));  /* -10.0000 */\n    printf(\"%.4f\\n\", velocity(0, 100, 4));   /* 25.0000 */\n    return 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble velocity(double x0, double x1, double dt) {\n    return (x1 - x0) / dt;\n}\n\nint main() {\n    printf(\"%.4f\\n\", velocity(0, 10, 2));    /* 5.0000  */\n    printf(\"%.4f\\n\", velocity(100, 50, 5));  /* -10.0000 */\n    printf(\"%.4f\\n\", velocity(0, 100, 4));   /* 25.0000 */\n    return 0;\n}\n",
+   "tests": [
+    {
+     "name": "10 m in 2 s → 5.0000 m/s",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", velocity(0, 10, 2)); return 0; }",
+     "expected": "5.0000\n"
+    },
+    {
+     "name": "Moving backwards: 100→50 in 5 s → -10.0000 m/s",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", velocity(100, 50, 5)); return 0; }",
+     "expected": "-10.0000\n"
+    },
+    {
+     "name": "0→100 m in 4 s → 25.0000 m/s",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", velocity(0, 100, 4)); return 0; }",
+     "expected": "25.0000\n"
+    },
+    {
+     "name": "5→20 m in 3 s → 5.0000 m/s",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", velocity(5, 20, 3)); return 0; }",
+     "expected": "5.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "free-fall",
+   "title": "Free Fall",
+   "chapterId": "kinematics",
+   "content": "## Free Fall Under Gravity\n\nNear Earth's surface, gravity accelerates every object downward at:\n\n$$g = 9.81 \\ \\text{m/s}^2$$\n\nFor an object with initial downward velocity $v_0$, the distance fallen after time $t$ is:\n\n$$h(t) = v_0 t + \\frac{1}{2}g t^2$$\n\nThe first term is the constant-velocity contribution. The second term is the quadratic acceleration term — it grows as $t^2$.\n\n### Examples\n\n| $v_0$ (m/s) | $t$ (s) | $h$ (m) |\n|----------|-------|-------|\n| 0 | 1 | 4.905 |\n| 0 | 2 | 19.62 |\n| 5 | 2 | 29.62 |\n| 10 | 3 | 74.145 |\n\n### Galileo's Insight\n\nGalileo showed that the distance fallen from rest is proportional to $t^2$. Doubling the fall time quadruples the distance fallen. Mass does not appear — all objects fall at the same rate (ignoring air resistance).\n\n### Your Task\n\nImplement `fallHeight(v0, t)` returning the distance fallen in metres.",
+   "starterCode": "#include <stdio.h>\n\n#define G 9.81\n\ndouble fallHeight(double v0, double t) {\n    /* h = v0*t + 0.5*G*t*t */\n    return 0;\n}\n\nint main() {\n    printf(\"%.4f\\n\", fallHeight(0, 1));   /* 4.9050  */\n    printf(\"%.4f\\n\", fallHeight(0, 2));   /* 19.6200 */\n    printf(\"%.4f\\n\", fallHeight(5, 2));   /* 29.6200 */\n    printf(\"%.4f\\n\", fallHeight(10, 3));  /* 74.1450 */\n    return 0;\n}\n",
+   "solution": "#include <stdio.h>\n\n#define G 9.81\n\ndouble fallHeight(double v0, double t) {\n    return v0 * t + 0.5 * G * t * t;\n}\n\nint main() {\n    printf(\"%.4f\\n\", fallHeight(0, 1));   /* 4.9050  */\n    printf(\"%.4f\\n\", fallHeight(0, 2));   /* 19.6200 */\n    printf(\"%.4f\\n\", fallHeight(5, 2));   /* 29.6200 */\n    printf(\"%.4f\\n\", fallHeight(10, 3));  /* 74.1450 */\n    return 0;\n}\n",
+   "tests": [
+    {
+     "name": "Dropped from rest, 1 s → 4.9050 m",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", fallHeight(0, 1)); return 0; }",
+     "expected": "4.9050\n"
+    },
+    {
+     "name": "Dropped from rest, 2 s → 19.6200 m",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", fallHeight(0, 2)); return 0; }",
+     "expected": "19.6200\n"
+    },
+    {
+     "name": "v0=5 m/s, 2 s → 29.6200 m",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", fallHeight(5, 2)); return 0; }",
+     "expected": "29.6200\n"
+    },
+    {
+     "name": "v0=10 m/s, 3 s → 74.1450 m",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", fallHeight(10, 3)); return 0; }",
+     "expected": "74.1450\n"
+    }
+   ]
+  },
+  {
+   "id": "projectile-range",
+   "title": "Projectile Range",
+   "chapterId": "kinematics",
+   "content": "## Projectile Motion\n\nWhen an object is launched at speed $v_0$ and angle $\\theta$ above horizontal (ignoring air resistance), it follows a parabolic path. Horizontal and vertical motion are **independent**.\n\n### Horizontal Range\n\nThe total horizontal distance (range) when landing at the same height:\n\n$$R = \\frac{v_0^2 \\sin(2\\theta)}{g}$$\n\n### Maximum Height\n\n$$h_{\\max} = \\frac{v_0^2 \\sin^2(\\theta)}{2g}$$\n\n### Key Observations\n\n- **45° gives maximum range**: $\\sin(2 \\times 45°) = \\sin(90°) = 1$\n- **Complementary angles have equal range**: 30° and 60° give the same $R$\n- Range scales as $v_0^2$ — doubling launch speed quadruples range\n\n### Examples at $v_0 = 20$ m/s\n\n| $\\theta$ | $R$ (m) |\n|---|-------|\n| 30° | 35.3119 |\n| 45° | 40.7747 |\n| 60° | 35.3119 |\n\n### Your Task\n\nImplement `projectileRange(v0, angle_deg)` returning range in metres.\n\n**Hint:** Convert degrees to radians: $\\text{angle\\_rad} = \\text{angle\\_deg} \\times \\pi / 180$.",
+   "starterCode": "#include <stdio.h>\n#include <math.h>\n\n#define G    9.81\n#define PI   3.14159265358979\n\ndouble projectileRange(double v0, double angle_deg) {\n    /* R = v0^2 * sin(2*theta) / g  (theta in radians) */\n    return 0;\n}\n\nint main() {\n    printf(\"%.4f\\n\", projectileRange(10, 45));  /* 10.1937 */\n    printf(\"%.4f\\n\", projectileRange(20, 45));  /* 40.7747 */\n    printf(\"%.4f\\n\", projectileRange(20, 30));  /* 35.3119 */\n    printf(\"%.4f\\n\", projectileRange(30, 45));  /* 91.7431 */\n    return 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <math.h>\n\n#define G    9.81\n#define PI   3.14159265358979\n\ndouble projectileRange(double v0, double angle_deg) {\n    double angle = angle_deg * PI / 180.0;\n    return v0 * v0 * sin(2.0 * angle) / G;\n}\n\nint main() {\n    printf(\"%.4f\\n\", projectileRange(10, 45));  /* 10.1937 */\n    printf(\"%.4f\\n\", projectileRange(20, 45));  /* 40.7747 */\n    printf(\"%.4f\\n\", projectileRange(20, 30));  /* 35.3119 */\n    printf(\"%.4f\\n\", projectileRange(30, 45));  /* 91.7431 */\n    return 0;\n}\n",
+   "tests": [
+    {
+     "name": "10 m/s at 45° → 10.1937 m",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", projectileRange(10, 45)); return 0; }",
+     "expected": "10.1937\n"
+    },
+    {
+     "name": "20 m/s at 45° → 40.7747 m (maximum range)",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", projectileRange(20, 45)); return 0; }",
+     "expected": "40.7747\n"
+    },
+    {
+     "name": "20 m/s at 30° → 35.3119 m",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", projectileRange(20, 30)); return 0; }",
+     "expected": "35.3119\n"
+    },
+    {
+     "name": "30 m/s at 45° → 91.7431 m",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", projectileRange(30, 45)); return 0; }",
+     "expected": "91.7431\n"
+    }
+   ]
+  },
+  {
+   "id": "acceleration",
+   "title": "Newton's Second Law",
+   "chapterId": "forces",
+   "content": "## Newton's Second Law\n\nThe most important equation in classical mechanics:\n\n$$F = ma quad Rightarrow quad a = \frac{F}{m}$$\n\n**Force** ($F$) is measured in Newtons ($\\text{N} = \\text{kg} \\cdot \\text{m/s}^2$).\n**Mass** ($m$) in kilograms.\n**Acceleration** ($a$) in m/s².\n\n### Physical Meaning\n\nA net force causes acceleration proportional to the force and inversely proportional to mass. A heavier object requires more force to achieve the same acceleration.\n\n### Examples\n\n| Force (N) | Mass (kg) | Acceleration (m/s²) |\n|-----------|-----------|---------------------|\n| 100 | 10 | **10.0** |\n| 50 | 2 | **25.0** |\n| 9.81 | 1 | **9.81** ← gravitational acceleration |\n| 200 | 8 | **25.0** |\n\n### Net Force\n\nThe $F$ in $F = ma$ is always the **net** force — the vector sum of all forces acting on the object. If you push a block with 50 N and friction provides 20 N opposing, the net force is 30 N.\n\n### Your Task\n\nImplement `acceleration(F, m)` returning acceleration in m/s².",
+   "starterCode": "#include <stdio.h>\n\ndouble acceleration(double F, double m) {\n    /* a = F / m */\n    return 0;\n}\n\nint main() {\n    printf(\"%.4f\\n\", acceleration(100, 10));  /* 10.0000 */\n    printf(\"%.4f\\n\", acceleration(50, 2));    /* 25.0000 */\n    printf(\"%.4f\\n\", acceleration(9.81, 1));  /* 9.8100  */\n    printf(\"%.4f\\n\", acceleration(200, 8));   /* 25.0000 */\n    return 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble acceleration(double F, double m) {\n    return F / m;\n}\n\nint main() {\n    printf(\"%.4f\\n\", acceleration(100, 10));  /* 10.0000 */\n    printf(\"%.4f\\n\", acceleration(50, 2));    /* 25.0000 */\n    printf(\"%.4f\\n\", acceleration(9.81, 1));  /* 9.8100  */\n    printf(\"%.4f\\n\", acceleration(200, 8));   /* 25.0000 */\n    return 0;\n}\n",
+   "tests": [
+    {
+     "name": "100 N on 10 kg → 10.0000 m/s²",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", acceleration(100, 10)); return 0; }",
+     "expected": "10.0000\n"
+    },
+    {
+     "name": "50 N on 2 kg → 25.0000 m/s²",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", acceleration(50, 2)); return 0; }",
+     "expected": "25.0000\n"
+    },
+    {
+     "name": "9.81 N on 1 kg → 9.8100 m/s² (gravity)",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", acceleration(9.81, 1)); return 0; }",
+     "expected": "9.8100\n"
+    },
+    {
+     "name": "200 N on 8 kg → 25.0000 m/s²",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", acceleration(200, 8)); return 0; }",
+     "expected": "25.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "friction",
+   "title": "Friction",
+   "chapterId": "forces",
+   "content": "## Friction\n\n**Friction** is the contact force that opposes relative motion between surfaces. It is modelled as proportional to the normal force:\n\n$$f = \\mu N$$\n\n- $\\mu$ (mu) — coefficient of friction (dimensionless, depends on surface pair)\n- $N$ — normal force in Newtons (perpendicular to surface)\n- $f$ — friction force in Newtons\n\n### Static vs Kinetic\n\n| Type | Condition | Typical $\\mu$ |\n|------|-----------|-----------|\n| Static ($\\mu_s$) | Object at rest | Higher |\n| Kinetic ($\\mu_k$) | Object sliding | Lower |\n\nFor a block on a horizontal surface: $N = mg$, so $f = \\mu mg$.\n\n### Typical Coefficients\n\n| Surface pair | $\\mu_k$ |\n|---|---|\n| Rubber on dry concrete | 0.8 |\n| Steel on steel | 0.57 |\n| Ice on ice | 0.03 |\n| Teflon on steel | 0.04 |\n\n### Your Task\n\nImplement `frictionForce(mu, N)` returning the friction force magnitude in Newtons.",
+   "starterCode": "#include <stdio.h>\n\ndouble frictionForce(double mu, double N) {\n    /* f = mu * N */\n    return 0;\n}\n\nint main() {\n    printf(\"%.4f\\n\", frictionForce(0.3, 100));  /* 30.0000 */\n    printf(\"%.4f\\n\", frictionForce(0.5, 50));   /* 25.0000 */\n    printf(\"%.4f\\n\", frictionForce(0.1, 200));  /* 20.0000 */\n    printf(\"%.4f\\n\", frictionForce(0.8, 75));   /* 60.0000 */\n    return 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble frictionForce(double mu, double N) {\n    return mu * N;\n}\n\nint main() {\n    printf(\"%.4f\\n\", frictionForce(0.3, 100));  /* 30.0000 */\n    printf(\"%.4f\\n\", frictionForce(0.5, 50));   /* 25.0000 */\n    printf(\"%.4f\\n\", frictionForce(0.1, 200));  /* 20.0000 */\n    printf(\"%.4f\\n\", frictionForce(0.8, 75));   /* 60.0000 */\n    return 0;\n}\n",
+   "tests": [
+    {
+     "name": "μ=0.3, N=100 N → 30.0000 N",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", frictionForce(0.3, 100)); return 0; }",
+     "expected": "30.0000\n"
+    },
+    {
+     "name": "μ=0.5, N=50 N → 25.0000 N",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", frictionForce(0.5, 50)); return 0; }",
+     "expected": "25.0000\n"
+    },
+    {
+     "name": "μ=0.1, N=200 N → 20.0000 N",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", frictionForce(0.1, 200)); return 0; }",
+     "expected": "20.0000\n"
+    },
+    {
+     "name": "μ=0.8, N=75 N → 60.0000 N",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", frictionForce(0.8, 75)); return 0; }",
+     "expected": "60.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "centripetal",
+   "title": "Centripetal Acceleration",
+   "chapterId": "forces",
+   "content": "## Circular Motion\n\nAn object moving in a circle at constant speed still **accelerates** — its direction changes continuously. This **centripetal acceleration** always points toward the centre:\n\n$$a_c = \\frac{v^2}{r}$$\n\n- $v$ — speed (m/s)\n- $r$ — radius of circular path (m)\n- $a_c$ — centripetal acceleration (m/s²)\n\n### Centripetal Force\n\nBy Newton's second law, the net force required to maintain circular motion:\n\n$$F_c = m a_c = \\frac{mv^2}{r}$$\n\nThis is not a new kind of force — it is whatever force provides the centripetal acceleration (tension in a string, gravity for orbits, friction for a car cornering).\n\n### Examples\n\n| $v$ (m/s) | $r$ (m) | $a_c$ (m/s²) |\n|---------|-------|------------|\n| 10 | 5 | **20.0** |\n| 20 | 4 | **100.0** |\n| 3 | 9 | **1.0** |\n| 15 | 10 | **22.5** |\n\n### Your Task\n\nImplement `centripetal(v, r)` returning centripetal acceleration in m/s².",
+   "starterCode": "#include <stdio.h>\n\ndouble centripetal(double v, double r) {\n    /* a = v^2 / r */\n    return 0;\n}\n\nint main() {\n    printf(\"%.4f\\n\", centripetal(10, 5));   /* 20.0000  */\n    printf(\"%.4f\\n\", centripetal(20, 4));   /* 100.0000 */\n    printf(\"%.4f\\n\", centripetal(3, 9));    /* 1.0000   */\n    printf(\"%.4f\\n\", centripetal(15, 10));  /* 22.5000  */\n    return 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble centripetal(double v, double r) {\n    return v * v / r;\n}\n\nint main() {\n    printf(\"%.4f\\n\", centripetal(10, 5));   /* 20.0000  */\n    printf(\"%.4f\\n\", centripetal(20, 4));   /* 100.0000 */\n    printf(\"%.4f\\n\", centripetal(3, 9));    /* 1.0000   */\n    printf(\"%.4f\\n\", centripetal(15, 10));  /* 22.5000  */\n    return 0;\n}\n",
+   "tests": [
+    {
+     "name": "v=10 m/s, r=5 m → 20.0000 m/s²",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", centripetal(10, 5)); return 0; }",
+     "expected": "20.0000\n"
+    },
+    {
+     "name": "v=20 m/s, r=4 m → 100.0000 m/s²",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", centripetal(20, 4)); return 0; }",
+     "expected": "100.0000\n"
+    },
+    {
+     "name": "v=3 m/s, r=9 m → 1.0000 m/s²",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", centripetal(3, 9)); return 0; }",
+     "expected": "1.0000\n"
+    },
+    {
+     "name": "v=15 m/s, r=10 m → 22.5000 m/s²",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", centripetal(15, 10)); return 0; }",
+     "expected": "22.5000\n"
+    }
+   ]
+  },
+  {
+   "id": "kinetic-energy",
+   "title": "Kinetic Energy",
+   "chapterId": "energy-and-momentum",
+   "content": "## Kinetic Energy\n\n**Kinetic energy** is the energy an object possesses by virtue of its motion:\n\n$$KE = \\frac{1}{2}mv^2$$\n\nUnits: Joules ($\\text{J} = \\text{kg} \\cdot \\text{m}^2/\\text{s}^2$).\n\n### Key Properties\n\n- Always **non-negative** ($v^2$ is always $\\geq 0$)\n- Scales with **mass linearly**: doubling mass doubles KE\n- Scales with **velocity squared**: doubling speed quadruples KE\n\n### Work-Energy Theorem\n\nThe net work done on an object equals its change in kinetic energy:\n\n$$W_{\\text{net}} = \\Delta KE = \\frac{1}{2}mv_f^2 - \\frac{1}{2}mv_i^2$$\n\nThis connects forces (work) to motion (energy) without needing to track the path taken.\n\n### Examples\n\n| $m$ (kg) | $v$ (m/s) | KE (J) |\n|--------|---------|--------|\n| 2 | 10 | **100** |\n| 5 | 4 | **40** |\n| 1 | 10 | **50** |\n| 70 | 10 | **3500** ← 70 kg person at 36 km/h |\n\n### Your Task\n\nImplement `kineticEnergy(m, v)` returning kinetic energy in Joules.",
+   "starterCode": "#include <stdio.h>\n\ndouble kineticEnergy(double m, double v) {\n    /* KE = 0.5 * m * v^2 */\n    return 0;\n}\n\nint main() {\n    printf(\"%.4f\\n\", kineticEnergy(2, 10));   /* 100.0000  */\n    printf(\"%.4f\\n\", kineticEnergy(5, 4));    /* 40.0000   */\n    printf(\"%.4f\\n\", kineticEnergy(1, 10));   /* 50.0000   */\n    printf(\"%.4f\\n\", kineticEnergy(70, 10));  /* 3500.0000 */\n    return 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble kineticEnergy(double m, double v) {\n    return 0.5 * m * v * v;\n}\n\nint main() {\n    printf(\"%.4f\\n\", kineticEnergy(2, 10));   /* 100.0000  */\n    printf(\"%.4f\\n\", kineticEnergy(5, 4));    /* 40.0000   */\n    printf(\"%.4f\\n\", kineticEnergy(1, 10));   /* 50.0000   */\n    printf(\"%.4f\\n\", kineticEnergy(70, 10));  /* 3500.0000 */\n    return 0;\n}\n",
+   "tests": [
+    {
+     "name": "2 kg at 10 m/s → 100.0000 J",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", kineticEnergy(2, 10)); return 0; }",
+     "expected": "100.0000\n"
+    },
+    {
+     "name": "5 kg at 4 m/s → 40.0000 J",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", kineticEnergy(5, 4)); return 0; }",
+     "expected": "40.0000\n"
+    },
+    {
+     "name": "1 kg at 10 m/s → 50.0000 J",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", kineticEnergy(1, 10)); return 0; }",
+     "expected": "50.0000\n"
+    },
+    {
+     "name": "70 kg at 10 m/s → 3500.0000 J",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", kineticEnergy(70, 10)); return 0; }",
+     "expected": "3500.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "potential-energy",
+   "title": "Gravitational Potential Energy",
+   "chapterId": "energy-and-momentum",
+   "content": "## Gravitational Potential Energy\n\nAn object at height $h$ above a reference level has **gravitational potential energy**:\n\n$$PE = mgh$$\n\n- $m$ — mass in kg\n- $g$ — 9.81 m/s² (gravitational acceleration)\n- $h$ — height above reference level in metres\n\n### Conservation of Energy\n\nIn the absence of friction, mechanical energy is conserved:\n\n$$KE + PE = \\text{constant}$$\n\n$$\\frac{1}{2}mv^2 + mgh = \\text{constant}$$\n\nThis means PE converts to KE as an object falls, and vice versa as it rises. A ball dropped from height $h$ reaches the ground with speed:\n\n$$v = \\sqrt{2gh}$$\n\n### Examples\n\n| $m$ (kg) | $h$ (m) | PE (J) |\n|--------|-------|--------|\n| 10 | 5 | **490.5** |\n| 1 | 10 | **98.1** |\n| 5 | 20 | **981.0** |\n| 70 | 2 | **1373.4** |\n\n### Your Task\n\nImplement `gravPE(m, h)` returning gravitational potential energy in Joules.",
+   "starterCode": "#include <stdio.h>\n\n#define G 9.81\n\ndouble gravPE(double m, double h) {\n    /* PE = m * G * h */\n    return 0;\n}\n\nint main() {\n    printf(\"%.4f\\n\", gravPE(10, 5));   /* 490.5000  */\n    printf(\"%.4f\\n\", gravPE(1, 10));   /* 98.1000   */\n    printf(\"%.4f\\n\", gravPE(5, 20));   /* 981.0000  */\n    printf(\"%.4f\\n\", gravPE(70, 2));   /* 1373.4000 */\n    return 0;\n}\n",
+   "solution": "#include <stdio.h>\n\n#define G 9.81\n\ndouble gravPE(double m, double h) {\n    return m * G * h;\n}\n\nint main() {\n    printf(\"%.4f\\n\", gravPE(10, 5));   /* 490.5000  */\n    printf(\"%.4f\\n\", gravPE(1, 10));   /* 98.1000   */\n    printf(\"%.4f\\n\", gravPE(5, 20));   /* 981.0000  */\n    printf(\"%.4f\\n\", gravPE(70, 2));   /* 1373.4000 */\n    return 0;\n}\n",
+   "tests": [
+    {
+     "name": "10 kg at 5 m → 490.5000 J",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", gravPE(10, 5)); return 0; }",
+     "expected": "490.5000\n"
+    },
+    {
+     "name": "1 kg at 10 m → 98.1000 J",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", gravPE(1, 10)); return 0; }",
+     "expected": "98.1000\n"
+    },
+    {
+     "name": "5 kg at 20 m → 981.0000 J",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", gravPE(5, 20)); return 0; }",
+     "expected": "981.0000\n"
+    },
+    {
+     "name": "70 kg at 2 m → 1373.4000 J",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", gravPE(70, 2)); return 0; }",
+     "expected": "1373.4000\n"
+    }
+   ]
+  },
+  {
+   "id": "elastic-collision",
+   "title": "Elastic Collision",
+   "chapterId": "energy-and-momentum",
+   "content": "## Conservation of Momentum\n\nIn any collision, **total momentum is conserved**:\n\n$$m_1 v_1 + m_2 v_2 = m_1 v_1' + m_2 v_2'$$\n\n### Elastic Collisions\n\nAn **elastic** collision also conserves kinetic energy. Solving both conservation equations simultaneously gives the final velocities:\n\n$$v_1' = \\frac{(m_1 - m_2)v_1 + 2m_2 v_2}{m_1 + m_2}$$\n\n$$v_2' = \\frac{(m_2 - m_1)v_2 + 2m_1 v_1}{m_1 + m_2}$$\n\n### Special Cases\n\n| Scenario | Result |\n|----------|--------|\n| Equal masses ($v_2=0$) | $v_1'=0$, $v_2'=v_1$ (complete transfer) |\n| Heavy hits light ($m_1 \\gg m_2$) | $v_1' \\approx v_1$, $v_2' \\approx 2v_1$ (light bounces fast) |\n| Light hits heavy ($m_1 \\ll m_2$) | $v_1' \\approx -v_1$, $v_2' \\approx 0$ (light bounces back) |\n\n### Examples\n\n| $m_1$ | $v_1$ | $m_2$ | $v_2$ | $v_1'$ |\n|----|----|----|----|----|\n| 1 | 10 | 1 | 0 | 0.0000 (stops) |\n| 2 | 10 | 1 | 0 | 3.3333 |\n| 1 | 0 | 2 | 5 | 6.6667 |\n\n### Your Task\n\nImplement `elasticV1(m1, v1, m2, v2)` returning the post-collision velocity of mass 1.",
+   "starterCode": "#include <stdio.h>\n\ndouble elasticV1(double m1, double v1, double m2, double v2) {\n    /* v1' = ((m1 - m2)*v1 + 2*m2*v2) / (m1 + m2) */\n    return 0;\n}\n\nint main() {\n    printf(\"%.4f\\n\", elasticV1(1, 10, 1, 0));   /* 0.0000  (equal mass, full transfer) */\n    printf(\"%.4f\\n\", elasticV1(2, 10, 1, 0));   /* 3.3333  */\n    printf(\"%.4f\\n\", elasticV1(1, 0, 2, 5));    /* 6.6667  */\n    printf(\"%.4f\\n\", elasticV1(3, 10, 3, 0));   /* 0.0000  (equal mass) */\n    return 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble elasticV1(double m1, double v1, double m2, double v2) {\n    return ((m1 - m2) * v1 + 2.0 * m2 * v2) / (m1 + m2);\n}\n\nint main() {\n    printf(\"%.4f\\n\", elasticV1(1, 10, 1, 0));   /* 0.0000  */\n    printf(\"%.4f\\n\", elasticV1(2, 10, 1, 0));   /* 3.3333  */\n    printf(\"%.4f\\n\", elasticV1(1, 0, 2, 5));    /* 6.6667  */\n    printf(\"%.4f\\n\", elasticV1(3, 10, 3, 0));   /* 0.0000  */\n    return 0;\n}\n",
+   "tests": [
+    {
+     "name": "Equal masses, 1 hits stationary → 0.0000 (full stop)",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", elasticV1(1, 10, 1, 0)); return 0; }",
+     "expected": "0.0000\n"
+    },
+    {
+     "name": "2 kg hits 1 kg → 3.3333 m/s",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", elasticV1(2, 10, 1, 0)); return 0; }",
+     "expected": "3.3333\n"
+    },
+    {
+     "name": "1 kg (rest) hit by 2 kg at 5 m/s → 6.6667 m/s",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", elasticV1(1, 0, 2, 5)); return 0; }",
+     "expected": "6.6667\n"
+    },
+    {
+     "name": "Equal masses 3 kg, v2=0 → 0.0000 (full stop)",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", elasticV1(3, 10, 3, 0)); return 0; }",
+     "expected": "0.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "power",
+   "title": "Power",
+   "chapterId": "energy-and-momentum",
+   "content": "## Power\n\n**Power** is the rate at which work is done — energy transferred per unit time:\n\n$$P = \\frac{W}{t}$$\n\nUnits: Watts ($\\text{W} = \\text{J/s}$). One watt is one joule delivered per second.\n\n### Alternative Forms\n\nSince $W = F \\cdot d$ and $v = d/t$:\n\n$$P = F \\cdot v$$\n\nPower equals force times velocity — useful for engines and motors.\n\n### Common Powers\n\n| Source | Power |\n|--------|-------|\n| Human at rest (basal) | ~80 W |\n| Cyclist (racing) | ~400 W |\n| Car engine | ~100,000 W (100 kW) |\n| Large wind turbine | ~5,000,000 W (5 MW) |\n\n### Horsepower\n\n1 horsepower (hp) $\\approx$ 746 W. A 100 hp engine $\\approx$ 74.6 kW.\n\n### Examples\n\n| Work (J) | Time (s) | Power (W) |\n|----------|----------|-----------|\n| 1000 | 10 | **100.0** |\n| 500 | 5 | **100.0** |\n| 3600 | 3600 | **1.0** (1 Wh in 1 h) |\n| 7500 | 1 | **7500.0** |\n\n### Your Task\n\nImplement `power(W, t)` returning power in Watts.",
+   "starterCode": "#include <stdio.h>\n\ndouble power(double W, double t) {\n    /* P = W / t */\n    return 0;\n}\n\nint main() {\n    printf(\"%.4f\\n\", power(1000, 10));    /* 100.0000  */\n    printf(\"%.4f\\n\", power(500, 5));      /* 100.0000  */\n    printf(\"%.4f\\n\", power(3600, 3600));  /* 1.0000    */\n    printf(\"%.4f\\n\", power(7500, 1));     /* 7500.0000 */\n    return 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble power(double W, double t) {\n    return W / t;\n}\n\nint main() {\n    printf(\"%.4f\\n\", power(1000, 10));    /* 100.0000  */\n    printf(\"%.4f\\n\", power(500, 5));      /* 100.0000  */\n    printf(\"%.4f\\n\", power(3600, 3600));  /* 1.0000    */\n    printf(\"%.4f\\n\", power(7500, 1));     /* 7500.0000 */\n    return 0;\n}\n",
+   "tests": [
+    {
+     "name": "1000 J in 10 s → 100.0000 W",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", power(1000, 10)); return 0; }",
+     "expected": "100.0000\n"
+    },
+    {
+     "name": "500 J in 5 s → 100.0000 W",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", power(500, 5)); return 0; }",
+     "expected": "100.0000\n"
+    },
+    {
+     "name": "3600 J in 3600 s → 1.0000 W",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", power(3600, 3600)); return 0; }",
+     "expected": "1.0000\n"
+    },
+    {
+     "name": "7500 J in 1 s → 7500.0000 W",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", power(7500, 1)); return 0; }",
+     "expected": "7500.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "shm-displacement",
+   "title": "Simple Harmonic Motion",
+   "chapterId": "oscillations-and-gravitation",
+   "content": "## Simple Harmonic Motion\n\n**Simple Harmonic Motion (SHM)** occurs when a restoring force is proportional to displacement (Hooke's law: $F = -kx$). The resulting motion is sinusoidal:\n\n$$x(t) = A \\cos(\\omega t)$$\n\n- $A$ — amplitude (maximum displacement, metres)\n- $\\omega$ — angular frequency (rad/s): $\\omega = 2\\pi f = 2\\pi / T$\n- $t$ — time (seconds)\n\nStarting at $t = 0$, the object is at maximum displacement $x = A$.\n\n### Key Quantities\n\n$$T = \\frac{2\\pi}{\\omega} qquad f = \\frac{\\omega}{2\\pi}$$\n\n### Velocity and Acceleration in SHM\n\n$$v(t) = -A\\omega \\sin(\\omega t)$$\n\n$$a(t) = -A\\omega^2 \\cos(\\omega t) = -\\omega^2 x$$\n\nThe acceleration always opposes displacement — this is the hallmark of SHM.\n\n### Examples\n\n| $A$ | $\\omega$ | $t$ | $x(t)$ |\n|---|---|---|------|\n| 1 | 1 | 0 | **1.0000** (at maximum) |\n| 5 | 2 | 0 | **5.0000** |\n| 3 | 1 | $\\pi$ | **−3.0000** (at minimum) |\n| 10 | 1 | $2\\pi$ | **10.0000** (back to start) |\n\n### Your Task\n\nImplement `shmX(A, omega, t)` returning displacement in metres.",
+   "starterCode": "#include <stdio.h>\n#include <math.h>\n\ndouble shmX(double A, double omega, double t) {\n    /* x = A * cos(omega * t) */\n    return 0;\n}\n\nint main() {\n    printf(\"%.4f\\n\", shmX(1, 1, 0));           /* 1.0000  (at start) */\n    printf(\"%.4f\\n\", shmX(5, 2, 0));           /* 5.0000  */\n    printf(\"%.4f\\n\", shmX(3, 1, 3.14159));     /* -3.0000 (at minimum) */\n    printf(\"%.4f\\n\", shmX(10, 1, 6.28318));    /* 10.0000 (full cycle) */\n    return 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <math.h>\n\ndouble shmX(double A, double omega, double t) {\n    return A * cos(omega * t);\n}\n\nint main() {\n    printf(\"%.4f\\n\", shmX(1, 1, 0));           /* 1.0000  */\n    printf(\"%.4f\\n\", shmX(5, 2, 0));           /* 5.0000  */\n    printf(\"%.4f\\n\", shmX(3, 1, 3.14159));     /* -3.0000 */\n    printf(\"%.4f\\n\", shmX(10, 1, 6.28318));    /* 10.0000 */\n    return 0;\n}\n",
+   "tests": [
+    {
+     "name": "A=1, ω=1, t=0 → 1.0000 (at maximum)",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", shmX(1, 1, 0)); return 0; }",
+     "expected": "1.0000\n"
+    },
+    {
+     "name": "A=5, ω=2, t=0 → 5.0000",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", shmX(5, 2, 0)); return 0; }",
+     "expected": "5.0000\n"
+    },
+    {
+     "name": "A=3, ω=1, t=π → -3.0000 (at minimum)",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", shmX(3, 1, 3.14159)); return 0; }",
+     "expected": "-3.0000\n"
+    },
+    {
+     "name": "A=10, ω=1, t=2π → 10.0000 (full cycle)",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", shmX(10, 1, 6.28318)); return 0; }",
+     "expected": "10.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "spring-period",
+   "title": "Spring-Mass Period",
+   "chapterId": "oscillations-and-gravitation",
+   "content": "## Period of a Spring-Mass System\n\nA mass $m$ on a spring with constant $k$ oscillates with angular frequency:\n\n$$\\omega = \\sqrt{\\frac{k}{m}}$$\n\nThe **period** (time for one complete oscillation):\n\n$$T = \\frac{2\\pi}{\\omega} = 2\\pi\\sqrt{\\frac{m}{k}}$$\n\nUnits: seconds.\n\n### Hooke's Law\n\nThe spring force: $F = -kx$. The spring constant $k$ (N/m) measures stiffness — a stiffer spring (larger $k$) oscillates faster.\n\n### Key Observations\n\n- **Period increases with mass**: heavier objects oscillate more slowly ($T \\propto \\sqrt{m}$)\n- **Period decreases with stiffness**: stiffer springs oscillate faster ($T \\propto 1/\\sqrt{k}$)\n- **Period is independent of amplitude**: whether you stretch the spring 1 cm or 10 cm, the period is the same (for ideal springs)\n\n### Examples\n\n| $m$ (kg) | $k$ (N/m) | $T$ (s) |\n|--------|---------|-------|\n| 1 | 1 | **6.2832** $= 2\\pi$ |\n| 4 | 1 | **12.5664** $= 4\\pi$ |\n| 1 | 4 | **3.1416** $= \\pi$ |\n| 2 | 8 | **3.1416** $= \\pi$ |\n\n### Your Task\n\nImplement `springPeriod(m, k)` returning the oscillation period in seconds.",
+   "starterCode": "#include <stdio.h>\n#include <math.h>\n\n#define PI 3.14159265358979\n\ndouble springPeriod(double m, double k) {\n    /* T = 2*PI * sqrt(m/k) */\n    return 0;\n}\n\nint main() {\n    printf(\"%.4f\\n\", springPeriod(1, 1));   /* 6.2832  */\n    printf(\"%.4f\\n\", springPeriod(4, 1));   /* 12.5664 */\n    printf(\"%.4f\\n\", springPeriod(1, 4));   /* 3.1416  */\n    printf(\"%.4f\\n\", springPeriod(2, 8));   /* 3.1416  */\n    return 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <math.h>\n\n#define PI 3.14159265358979\n\ndouble springPeriod(double m, double k) {\n    return 2.0 * PI * sqrt(m / k);\n}\n\nint main() {\n    printf(\"%.4f\\n\", springPeriod(1, 1));   /* 6.2832  */\n    printf(\"%.4f\\n\", springPeriod(4, 1));   /* 12.5664 */\n    printf(\"%.4f\\n\", springPeriod(1, 4));   /* 3.1416  */\n    printf(\"%.4f\\n\", springPeriod(2, 8));   /* 3.1416  */\n    return 0;\n}\n",
+   "tests": [
+    {
+     "name": "m=1 kg, k=1 N/m → 6.2832 s (= 2π)",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", springPeriod(1, 1)); return 0; }",
+     "expected": "6.2832\n"
+    },
+    {
+     "name": "m=4 kg, k=1 N/m → 12.5664 s (= 4π)",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", springPeriod(4, 1)); return 0; }",
+     "expected": "12.5664\n"
+    },
+    {
+     "name": "m=1 kg, k=4 N/m → 3.1416 s (= π)",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", springPeriod(1, 4)); return 0; }",
+     "expected": "3.1416\n"
+    },
+    {
+     "name": "m=2 kg, k=8 N/m → 3.1416 s (= π)",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", springPeriod(2, 8)); return 0; }",
+     "expected": "3.1416\n"
+    }
+   ]
+  },
+  {
+   "id": "pendulum-period",
+   "title": "Pendulum Period",
+   "chapterId": "oscillations-and-gravitation",
+   "content": "## The Simple Pendulum\n\nA mass on a string of length $L$, swinging under gravity, oscillates with period:\n\n$$T = 2\\pi\\sqrt{\\frac{L}{g}}$$\n\nwhere $g = 9.81$ m/s².\n\n### Historical Importance\n\nGalileo noticed that pendulum period is independent of amplitude (for small angles). This led to pendulum clocks — the most accurate timekeepers for 300 years, from Huygens (1656) to quartz oscillators (1920s).\n\n### The Small-Angle Approximation\n\nThis formula holds when the angle is small ($\\lesssim 15°$). For large angles, the true period is longer and requires an elliptic integral to compute exactly.\n\n### Period vs Spring-Mass\n\n| | Spring-Mass | Pendulum |\n|--|------------|---------|\n| Formula | $2\\pi\\sqrt{m/k}$ | $2\\pi\\sqrt{L/g}$ |\n| Restoring force | Spring: $F = kx$ | Gravity: $F \\approx mg\\theta$ |\n| Effective \"k\" | $k$ | $mg/L$ |\n\nFor the pendulum, the \"spring constant\" is $mg/L$ — so mass cancels out and period is mass-independent.\n\n### Examples\n\n| $L$ (m) | $T$ (s) |\n|-------|-------|\n| 1.000 | **2.0061** |\n| 4.000 | **4.0122** |\n| 9.810 | **6.2832** $= 2\\pi$ |\n| 0.248 | **0.9990** $\\approx 1$ s (a seconds pendulum) |\n\n### Your Task\n\nImplement `pendulumPeriod(L)` returning the period in seconds.",
+   "starterCode": "#include <stdio.h>\n#include <math.h>\n\n#define G  9.81\n#define PI 3.14159265358979\n\ndouble pendulumPeriod(double L) {\n    /* T = 2*PI * sqrt(L / G) */\n    return 0;\n}\n\nint main() {\n    printf(\"%.4f\\n\", pendulumPeriod(1));      /* 2.0061 */\n    printf(\"%.4f\\n\", pendulumPeriod(4));      /* 4.0121 */\n    printf(\"%.4f\\n\", pendulumPeriod(9.81));   /* 6.2832 */\n    printf(\"%.4f\\n\", pendulumPeriod(0.25));   /* 1.0030 */\n    return 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <math.h>\n\n#define G  9.81\n#define PI 3.14159265358979\n\ndouble pendulumPeriod(double L) {\n    return 2.0 * PI * sqrt(L / G);\n}\n\nint main() {\n    printf(\"%.4f\\n\", pendulumPeriod(1));      /* 2.0061 */\n    printf(\"%.4f\\n\", pendulumPeriod(4));      /* 4.0121 */\n    printf(\"%.4f\\n\", pendulumPeriod(9.81));   /* 6.2832 */\n    printf(\"%.4f\\n\", pendulumPeriod(0.25));   /* 1.0030 */\n    return 0;\n}\n",
+   "tests": [
+    {
+     "name": "L=1 m → 2.0061 s",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", pendulumPeriod(1)); return 0; }",
+     "expected": "2.0061\n"
+    },
+    {
+     "name": "L=4 m → 4.0121 s",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", pendulumPeriod(4)); return 0; }",
+     "expected": "4.0121\n"
+    },
+    {
+     "name": "L=9.81 m → 6.2832 s (= 2π)",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", pendulumPeriod(9.81)); return 0; }",
+     "expected": "6.2832\n"
+    },
+    {
+     "name": "L=0.25 m → 1.0030 s",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", pendulumPeriod(0.25)); return 0; }",
+     "expected": "1.0030\n"
+    }
+   ]
+  },
+  {
+   "id": "torque",
+   "title": "Torque",
+   "chapterId": "oscillations-and-gravitation",
+   "content": "## Torque\n\n**Torque** is the rotational analogue of force. It measures how effectively a force causes rotation about a pivot:\n\n$$\\tau = F r \\sin(\\theta)$$\n\n- $F$ — applied force (N)\n- $r$ — moment arm — distance from pivot to point of application (m)\n- $\\theta$ — angle between force vector and the moment arm\n- $\\tau$ — torque (N·m)\n\n### When is torque maximum?\n\nWhen $\\theta = 90°$ (force perpendicular to the arm): $\\sin(90°) = 1$, so $\\tau = Fr$.\n\nPushing a door at the handle (far from hinge, $\\theta = 90°$) is far more effective than pushing near the hinge or pushing at an angle.\n\n### Newton's 2nd Law for Rotation\n\n$$\\tau_{\\text{net}} = I \\alpha$$\n\nwhere $I$ is the moment of inertia and $\\alpha$ is angular acceleration — the rotational analogue of $F = ma$.\n\n### Examples\n\n| $F$ (N) | $r$ (m) | $\\theta$ | $\\tau$ (N·m) |\n|-------|-------|---|---------|\n| 10 | 2 | 90° | **20.0000** |\n| 10 | 2 | 30° | **10.0000** ($\\sin 30° = 0.5$) |\n| 50 | 3 | 90° | **150.0000** |\n| 100 | 0.5 | 45° | **35.3553** |\n\n### Your Task\n\nImplement `torque(F, r, angle_deg)` returning torque in N·m.",
+   "starterCode": "#include <stdio.h>\n#include <math.h>\n\n#define PI 3.14159265358979\n\ndouble torque(double F, double r, double angle_deg) {\n    /* tau = F * r * sin(angle_rad) */\n    return 0;\n}\n\nint main() {\n    printf(\"%.4f\\n\", torque(10, 2, 90));     /* 20.0000  */\n    printf(\"%.4f\\n\", torque(10, 2, 30));     /* 10.0000  */\n    printf(\"%.4f\\n\", torque(50, 3, 90));     /* 150.0000 */\n    printf(\"%.4f\\n\", torque(100, 0.5, 45));  /* 35.3553  */\n    return 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <math.h>\n\n#define PI 3.14159265358979\n\ndouble torque(double F, double r, double angle_deg) {\n    double angle = angle_deg * PI / 180.0;\n    return F * r * sin(angle);\n}\n\nint main() {\n    printf(\"%.4f\\n\", torque(10, 2, 90));     /* 20.0000  */\n    printf(\"%.4f\\n\", torque(10, 2, 30));     /* 10.0000  */\n    printf(\"%.4f\\n\", torque(50, 3, 90));     /* 150.0000 */\n    printf(\"%.4f\\n\", torque(100, 0.5, 45));  /* 35.3553  */\n    return 0;\n}\n",
+   "tests": [
+    {
+     "name": "F=10 N, r=2 m, θ=90° → 20.0000 N·m",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", torque(10, 2, 90)); return 0; }",
+     "expected": "20.0000\n"
+    },
+    {
+     "name": "F=10 N, r=2 m, θ=30° → 10.0000 N·m",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", torque(10, 2, 30)); return 0; }",
+     "expected": "10.0000\n"
+    },
+    {
+     "name": "F=50 N, r=3 m, θ=90° → 150.0000 N·m",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", torque(50, 3, 90)); return 0; }",
+     "expected": "150.0000\n"
+    },
+    {
+     "name": "F=100 N, r=0.5 m, θ=45° → 35.3553 N·m",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", torque(100, 0.5, 45)); return 0; }",
+     "expected": "35.3553\n"
+    }
+   ]
+  },
+  {
+   "id": "gravitational-force",
+   "title": "Newton's Law of Gravitation",
+   "chapterId": "oscillations-and-gravitation",
+   "content": "## Universal Gravitation\n\nEvery mass attracts every other mass. Newton's law of universal gravitation:\n\n$$F = \\frac{G m_1 m_2}{r^2}$$\n\n- $G = 6.674 \\times 10^{-11}$ N·m²/kg² — the gravitational constant\n- $m_1, m_2$ — masses in kg\n- $r$ — distance between centres in metres\n- $F$ — attractive force in Newtons\n\n### The Inverse-Square Law\n\nForce falls off as $1/r^2$. Double the distance $\\to$ one quarter the force. This is why the Moon orbits Earth rather than flying away — gravity weakens with distance, but never reaches zero.\n\n### Relation to $g = 9.81$ m/s²\n\nAt Earth's surface ($r = 6.371 \\times 10^6$ m, $M_{\\text{Earth}} = 5.972 \\times 10^{24}$ kg):\n\n$$g = \\frac{G M_{\\text{Earth}}}{r^2} \\approx 9.81 \\ \\text{m/s}^2$$\n\nThe familiar constant $g$ is just Newton's law applied at Earth's surface.\n\n### Examples (using $m_1 = m_2 = 10^{10}$ kg)\n\n| $r$ (m) | $F$ (N) |\n|-------|-------|\n| 1 | **6.6740** |\n| 2 | **1.6685** |\n| 10 | **0.0667** |\n\n### Your Task\n\nImplement `gravForce(m1, m2, r)` returning the gravitational force in Newtons.",
+   "starterCode": "#include <stdio.h>\n\n#define G_CONST 6.674e-11\n\ndouble gravForce(double m1, double m2, double r) {\n    /* F = G * m1 * m2 / r^2 */\n    return 0;\n}\n\nint main() {\n    printf(\"%.4f\\n\", gravForce(1e11, 1, 1));     /* 6.6740 */\n    printf(\"%.4f\\n\", gravForce(1e11, 1, 2));     /* 1.6685 */\n    printf(\"%.4f\\n\", gravForce(2e11, 1, 1));    /* 13.3480 */\n    printf(\"%.4f\\n\", gravForce(1e11, 1, 10));    /* 0.0667 */\n    return 0;\n}\n",
+   "solution": "#include <stdio.h>\n\n#define G_CONST 6.674e-11\n\ndouble gravForce(double m1, double m2, double r) {\n    return G_CONST * m1 * m2 / (r * r);\n}\n\nint main() {\n    printf(\"%.4f\\n\", gravForce(1e11, 1, 1));     /* 6.6740 */\n    printf(\"%.4f\\n\", gravForce(1e11, 1, 2));     /* 1.6685 */\n    printf(\"%.4f\\n\", gravForce(2e11, 1, 1));    /* 13.3480 */\n    printf(\"%.4f\\n\", gravForce(1e11, 1, 10));    /* 0.0667 */\n    return 0;\n}\n",
+   "tests": [
+    {
+     "name": "10¹⁰ kg × 10¹⁰ kg at 1 m → 6.6740 N",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", gravForce(1e11, 1, 1)); return 0; }",
+     "expected": "6.6740\n"
+    },
+    {
+     "name": "10¹⁰ kg × 10¹⁰ kg at 2 m → 1.6685 N (¼ force)",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", gravForce(1e11, 1, 2)); return 0; }",
+     "expected": "1.6685\n"
+    },
+    {
+     "name": "2×10¹⁰ kg × 10¹⁰ kg at 1 m → 13.3480 N",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", gravForce(2e11, 1, 1)); return 0; }",
+     "expected": "13.3480\n"
+    },
+    {
+     "name": "10¹⁰ kg × 10¹⁰ kg at 10 m → 0.0667 N",
+     "code": "{{FUNC}}\nint main() { printf(\"%.4f\\n\", gravForce(1e11, 1, 10)); return 0; }",
+     "expected": "0.0667\n"
+    }
+   ]
+  }
+ ]
+}

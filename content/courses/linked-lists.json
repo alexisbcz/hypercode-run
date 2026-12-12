@@ -1,0 +1,433 @@
+{
+ "id": "linked-lists",
+ "title": "Linked Lists in C",
+ "description": "Linked Lists in CMaster linked lists by implementing them from scratch in C. Build nodes with malloc, traverse and mutate lists, and solve classic interview problems: reversal, nth-from-end, and merging sorted lists.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"1\" y=\"12\" width=\"8\" height=\"8\" rx=\"1.5\"></rect><rect x=\"12\" y=\"12\" width=\"8\" height=\"8\" rx=\"1.5\"></rect><rect x=\"23\" y=\"12\" width=\"8\" height=\"8\" rx=\"1.5\"></rect><line x1=\"9\" y1=\"16\" x2=\"12\" y2=\"16\"></line><line x1=\"20\" y1=\"16\" x2=\"23\" y2=\"16\"></line><polyline points=\"21,14 23,16 21,18\"></polyline><polyline points=\"10,14 12,16 10,18\"></polyline></svg>",
+ "language": "c",
+ "runtimeLabel": "TCC compiler",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "the-node",
+   "title": "The Node"
+  },
+  {
+   "id": "insertions",
+   "title": "Insertions & Deletions"
+  },
+  {
+   "id": "deletions",
+   "title": "Search & Access"
+  },
+  {
+   "id": "classic",
+   "title": "Classic Problems"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Linked Lists?\n\nLinked lists are the foundational heap-allocated data structure. Before you can understand trees, graphs, hash tables, or memory allocators, you need to understand the linked list — because they all share the same core idea: nodes connected by pointers.\n\nThey appear everywhere in systems programming:\n\n- **Operating systems** — the Linux kernel uses doubly-linked lists extensively (process lists, wait queues, LRU caches).\n- **Memory allocators** — free blocks are tracked as a linked list.\n- **Compilers** — symbol tables and intermediate representations use linked structures.\n- **Undo/redo** — editor history is a linked list of states.\n\n## Why C?\n\nLinked lists without manual memory management are just exercises. In C, you call `malloc` to allocate each node, you own the pointer, and you call `free` when you are done. That is the full picture — no garbage collector hiding the cost.\n\nImplementing a linked list in C teaches you:\n\n- How heap allocation works at the function-call level.\n- Why pointer manipulation requires care (NULL checks, prev/cur tracking).\n- What languages like Python and Java are doing behind their list objects.\n\n## What You Will Learn\n\nThis course contains **12 lessons** organized into **4 chapters**:\n\n1. **The Node** — Define the `Node` struct, allocate nodes with `malloc`, traverse and print a list, and measure its length.\n2. **Insertions & Deletions** — Insert at the front (O(1)), insert at the back (O(n)), and remove the front node.\n3. **Search & Access** — Linear search, O(n) index access, and delete-by-value with the prev/cur two-pointer pattern.\n4. **Classic Problems** — Three interview staples: nth-from-end (fast/slow pointers), in-place reversal, and merging two sorted lists.\n\nEach lesson explains the algorithm, walks through a worked example, and gives you a function to implement.\n\nLet's build lists.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## Congratulations\n\nYou have implemented 12 linked list algorithms in C: node creation, traversal, length, push front/back, pop front, search, nth node, delete by value, nth from end, reverse, and merge sorted.\n\nThese are exactly the problems that come up in systems programming interviews and in real kernel/allocator code. You know them at the pointer level now — not just abstractly.\n\n## What to Explore Next\n\n- **Doubly-Linked Lists** — Add a `prev` pointer to each node. O(1) deletion anywhere (given the node pointer). The Linux kernel's list implementation uses this.\n- **Circular Lists** — The tail's `next` points back to the head. Useful for round-robin schedulers.\n- **Skip Lists** — Probabilistic multi-level linked lists that achieve O(log n) search. Used in Redis and LevelDB.\n- **XOR Lists** — Store `prev XOR next` in a single pointer field, halving memory use. A classic bit-manipulation trick.\n- **Memory Allocators** — Implement a free list allocator: `malloc` returns from the front of the free list; `free` inserts back in order.\n\n## Build Something\n\n- **A stack** — use push_front/pop_front to implement LIFO semantics with O(1) push and pop.\n- **A queue** — maintain head and tail pointers; O(1) enqueue at tail, O(1) dequeue at head.\n- **A sorted insert** — insert values in sorted order into a linked list (the basis of insertion sort).\n- **Cycle detection** — implement Floyd's tortoise-and-hare algorithm to detect if a list has a cycle.\n\n## References\n\n- *The C Programming Language* by Kernighan and Ritchie — Chapter 6 covers structs and the basics of pointer-linked data structures.\n- *Introduction to Algorithms* (CLRS) — Chapter 10 covers linked lists, stacks, and queues at depth.\n- [Linux kernel list.h](https://github.com/torvalds/linux/blob/master/include/linux/list.h) — the actual doubly-linked list implementation used throughout the Linux kernel. Read it after this course.\n"
+ },
+ "lessons": [
+  {
+   "id": "list-node",
+   "title": "The Node",
+   "chapterId": "the-node",
+   "content": "## Linked Lists\n\nA **linked list** is a sequence of nodes where each node holds a value and a pointer to the next node:\n\n```\n[1] -> [2] -> [3] -> [4] -> NULL\n```\n\nUnlike arrays, linked lists don't store elements in contiguous memory. Each node lives wherever `malloc` puts it — they're connected only by pointers.\n\nThis makes inserting and deleting at the front O(1), but random access O(n).\n\n### The Node Struct\n\n```c\nstruct Node {\n    int val;\n    struct Node *next;\n};\n```\n\n`next` points to the following node. The last node's `next` is `NULL`.\n\n### Creating Nodes\n\nAllocate each node with `malloc` and initialize its fields:\n\n```c\nstruct Node *new_node(int val) {\n    struct Node *n = (struct Node *)malloc(sizeof(struct Node));\n    n->val = val;\n    n->next = NULL;\n    return n;\n}\n```\n\n### Building a List Manually\n\n```c\nstruct Node *head = new_node(1);\nhead->next = new_node(2);\nhead->next->next = new_node(3);\n// [1] -> [2] -> [3] -> NULL\n```\n\n### Your Task\n\nImplement `struct Node *new_node(int val)` that allocates a node with the given value and `next = NULL`. Create a node with value `10` and print its value.",
+   "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *next;\n};\n\nstruct Node *new_node(int val) {\n\t// Allocate a Node, set val and next = NULL\n\treturn NULL;\n}\n\nint main() {\n\tstruct Node *n = new_node(10);\n\tprintf(\"%d\\n\", n->val);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *next;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->next = NULL;\n\treturn n;\n}\n\nint main() {\n\tstruct Node *n = new_node(10);\n\tprintf(\"%d\\n\", n->val);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "new_node(10) prints 10",
+     "expected": "10\n"
+    },
+    {
+     "name": "new_node(42)",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *n = new_node(42);\n\tprintf(\"%d\\n\", n->val);\n\treturn 0;\n}",
+     "expected": "42\n"
+    },
+    {
+     "name": "next is NULL",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *n = new_node(7);\n\tprintf(\"%d\\n\", n->val);\n\tprintf(\"%d\\n\", n->next == NULL ? 1 : 0);\n\treturn 0;\n}",
+     "expected": "7\n1\n"
+    },
+    {
+     "name": "link two nodes",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *a = new_node(1);\n\tstruct Node *b = new_node(2);\n\ta->next = b;\n\tprintf(\"%d\\n\", a->val);\n\tprintf(\"%d\\n\", a->next->val);\n\tprintf(\"%d\\n\", a->next->next == NULL ? 1 : 0);\n\treturn 0;\n}",
+     "expected": "1\n2\n1\n"
+    }
+   ]
+  },
+  {
+   "id": "print-list",
+   "title": "Print a List",
+   "chapterId": "the-node",
+   "content": "## Traversing a Linked List\n\nTo visit every node, start at `head` and follow `next` pointers until you hit `NULL`:\n\n```c\nvoid print_list(struct Node *head) {\n    struct Node *cur = head;\n    while (cur != NULL) {\n        printf(\"%d\\n\", cur->val);\n        cur = cur->next;\n    }\n}\n```\n\nThis is the fundamental linked list loop. It runs in O(n) time.\n\n### The Pattern\n\nEvery linked list traversal follows this pattern:\n\n```c\nstruct Node *cur = head;\nwhile (cur != NULL) {\n    // do something with cur->val\n    cur = cur->next;\n}\n```\n\nNotice:\n- Start `cur` at `head` (don't modify `head` — you'd lose the list!)\n- Check `cur != NULL` before accessing `cur->val`\n- Advance with `cur = cur->next` at each step\n\n### Printing vs. Modifying\n\nWhen you only need to read the list, use a local pointer (`cur`) instead of moving `head`. Once `head` advances past a node, you can't get back to it.\n\n### Your Task\n\nImplement `void print_list(struct Node *head)` that prints each node's value on its own line.",
+   "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *next;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->next = NULL;\n\treturn n;\n}\n\nvoid print_list(struct Node *head) {\n\t// Print each node's value on its own line\n}\n\nint main() {\n\tstruct Node *head = new_node(1);\n\thead->next = new_node(2);\n\thead->next->next = new_node(3);\n\tprint_list(head);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *next;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->next = NULL;\n\treturn n;\n}\n\nvoid print_list(struct Node *head) {\n\tstruct Node *cur = head;\n\twhile (cur != NULL) {\n\t\tprintf(\"%d\\n\", cur->val);\n\t\tcur = cur->next;\n\t}\n}\n\nint main() {\n\tstruct Node *head = new_node(1);\n\thead->next = new_node(2);\n\thead->next->next = new_node(3);\n\tprint_list(head);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "print [1,2,3]",
+     "expected": "1\n2\n3\n"
+    },
+    {
+     "name": "single node",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *head = new_node(42);\n\tprint_list(head);\n\treturn 0;\n}",
+     "expected": "42\n"
+    },
+    {
+     "name": "NULL list prints nothing",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tprint_list(NULL);\n\tprintf(\"done\\n\");\n\treturn 0;\n}",
+     "expected": "done\n"
+    },
+    {
+     "name": "print [10,20,30,40]",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *head = new_node(10);\n\thead->next = new_node(20);\n\thead->next->next = new_node(30);\n\thead->next->next->next = new_node(40);\n\tprint_list(head);\n\treturn 0;\n}",
+     "expected": "10\n20\n30\n40\n"
+    }
+   ]
+  },
+  {
+   "id": "list-length",
+   "title": "Length",
+   "chapterId": "the-node",
+   "content": "## Counting Nodes\n\nTo count the nodes in a list, traverse it and increment a counter:\n\n```c\nint list_length(struct Node *head) {\n    int count = 0;\n    struct Node *cur = head;\n    while (cur != NULL) {\n        count++;\n        cur = cur->next;\n    }\n    return count;\n}\n```\n\nThis runs in O(n) — there is no shortcut. You must visit every node.\n\nUnlike arrays, a linked list has no stored length. If you need the length frequently, you'd track it in a wrapper struct.\n\n### Empty List\n\nWhen `head` is `NULL`, the loop body never runs and the function returns `0`. Always handle the empty case.\n\n### Your Task\n\nImplement `int list_length(struct Node *head)` that returns the number of nodes.",
+   "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *next;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->next = NULL;\n\treturn n;\n}\n\nint list_length(struct Node *head) {\n\t// Return the number of nodes\n\treturn 0;\n}\n\nint main() {\n\tstruct Node *head = new_node(1);\n\thead->next = new_node(2);\n\thead->next->next = new_node(3);\n\tprintf(\"%d\\n\", list_length(head));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *next;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->next = NULL;\n\treturn n;\n}\n\nint list_length(struct Node *head) {\n\tint count = 0;\n\tstruct Node *cur = head;\n\twhile (cur != NULL) {\n\t\tcount++;\n\t\tcur = cur->next;\n\t}\n\treturn count;\n}\n\nint main() {\n\tstruct Node *head = new_node(1);\n\thead->next = new_node(2);\n\thead->next->next = new_node(3);\n\tprintf(\"%d\\n\", list_length(head));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "length of [1,2,3] = 3",
+     "expected": "3\n"
+    },
+    {
+     "name": "empty list = 0",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%d\\n\", list_length(NULL));\n\treturn 0;\n}",
+     "expected": "0\n"
+    },
+    {
+     "name": "single node = 1",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *head = new_node(99);\n\tprintf(\"%d\\n\", list_length(head));\n\treturn 0;\n}",
+     "expected": "1\n"
+    },
+    {
+     "name": "length of 5-node list = 5",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *head = new_node(1);\n\tstruct Node *cur = head;\n\tcur->next = new_node(2); cur = cur->next;\n\tcur->next = new_node(3); cur = cur->next;\n\tcur->next = new_node(4); cur = cur->next;\n\tcur->next = new_node(5);\n\tprintf(\"%d\\n\", list_length(head));\n\treturn 0;\n}",
+     "expected": "5\n"
+    }
+   ]
+  },
+  {
+   "id": "push-front",
+   "title": "Push Front",
+   "chapterId": "insertions",
+   "content": "## Inserting at the Front\n\nAdding a node to the front of a list is O(1) — the cheapest insertion in a linked list.\n\nCreate the new node, point its `next` to the current head, and return it as the new head:\n\n```c\nstruct Node *push_front(struct Node *head, int val) {\n    struct Node *n = new_node(val);\n    n->next = head;\n    return n;\n}\n```\n\n```\nBefore: [2] -> [3] -> NULL\nAfter:  [1] -> [2] -> [3] -> NULL   (push_front(head, 1))\n```\n\n### Why Return the New Head?\n\nIn C, if we just modify `n->next`, the caller's `head` variable still points to the old first node. We must return the new node and let the caller update their pointer:\n\n```c\nhead = push_front(head, 10);\n```\n\n### Push Order\n\nCalling `push_front` repeatedly builds the list in **reverse** order:\n\n```c\nhead = push_front(NULL, 1);  // [1]\nhead = push_front(head, 2);  // [2] -> [1]\nhead = push_front(head, 3);  // [3] -> [2] -> [1]\n```\n\n### Your Task\n\nImplement `struct Node *push_front(struct Node *head, int val)` that prepends a node and returns the new head.",
+   "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *next;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->next = NULL;\n\treturn n;\n}\n\nvoid print_list(struct Node *head) {\n\tstruct Node *cur = head;\n\twhile (cur != NULL) { printf(\"%d\\n\", cur->val); cur = cur->next; }\n}\n\nstruct Node *push_front(struct Node *head, int val) {\n\t// Create node, link it before head, return it\n\treturn head;\n}\n\nint main() {\n\tstruct Node *head = NULL;\n\thead = push_front(head, 1);\n\thead = push_front(head, 2);\n\thead = push_front(head, 3);\n\tprint_list(head);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *next;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->next = NULL;\n\treturn n;\n}\n\nvoid print_list(struct Node *head) {\n\tstruct Node *cur = head;\n\twhile (cur != NULL) { printf(\"%d\\n\", cur->val); cur = cur->next; }\n}\n\nstruct Node *push_front(struct Node *head, int val) {\n\tstruct Node *n = new_node(val);\n\tn->next = head;\n\treturn n;\n}\n\nint main() {\n\tstruct Node *head = NULL;\n\thead = push_front(head, 1);\n\thead = push_front(head, 2);\n\thead = push_front(head, 3);\n\tprint_list(head);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "push 1,2,3 front → [3,2,1]",
+     "expected": "3\n2\n1\n"
+    },
+    {
+     "name": "push onto empty list",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *head = NULL;\n\thead = push_front(head, 42);\n\tprint_list(head);\n\treturn 0;\n}",
+     "expected": "42\n"
+    },
+    {
+     "name": "new node becomes head",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *head = new_node(2);\n\thead = push_front(head, 1);\n\tprintf(\"%d\\n\", head->val);\n\tprintf(\"%d\\n\", head->next->val);\n\treturn 0;\n}",
+     "expected": "1\n2\n"
+    }
+   ]
+  },
+  {
+   "id": "push-back",
+   "title": "Push Back",
+   "chapterId": "insertions",
+   "content": "## Inserting at the Back\n\nAppending to the end of a list requires traversing to the last node — O(n).\n\nWalk until you find the node whose `next` is `NULL`, then attach the new node:\n\n```c\nstruct Node *push_back(struct Node *head, int val) {\n    struct Node *n = new_node(val);\n    if (head == NULL) return n;\n    struct Node *cur = head;\n    while (cur->next != NULL)\n        cur = cur->next;\n    cur->next = n;\n    return head;\n}\n```\n\n```\nBefore: [1] -> [2] -> NULL\nAfter:  [1] -> [2] -> [3] -> NULL   (push_back(head, 3))\n```\n\n### Empty List Edge Case\n\nIf `head` is `NULL`, the new node IS the list — return it directly.\n\n### Head Doesn't Change\n\nUnlike `push_front`, appending doesn't change the head. We still return `head` so callers can use the same pattern (`head = push_back(head, val)`).\n\n### Your Task\n\nImplement `struct Node *push_back(struct Node *head, int val)` that appends a node to the end and returns the head.",
+   "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *next;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->next = NULL;\n\treturn n;\n}\n\nvoid print_list(struct Node *head) {\n\tstruct Node *cur = head;\n\twhile (cur != NULL) { printf(\"%d\\n\", cur->val); cur = cur->next; }\n}\n\nstruct Node *push_back(struct Node *head, int val) {\n\t// Walk to end, attach new node, return head\n\treturn head;\n}\n\nint main() {\n\tstruct Node *head = NULL;\n\thead = push_back(head, 1);\n\thead = push_back(head, 2);\n\thead = push_back(head, 3);\n\tprint_list(head);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *next;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->next = NULL;\n\treturn n;\n}\n\nvoid print_list(struct Node *head) {\n\tstruct Node *cur = head;\n\twhile (cur != NULL) { printf(\"%d\\n\", cur->val); cur = cur->next; }\n}\n\nstruct Node *push_back(struct Node *head, int val) {\n\tstruct Node *n = new_node(val);\n\tif (head == NULL) return n;\n\tstruct Node *cur = head;\n\twhile (cur->next != NULL)\n\t\tcur = cur->next;\n\tcur->next = n;\n\treturn head;\n}\n\nint main() {\n\tstruct Node *head = NULL;\n\thead = push_back(head, 1);\n\thead = push_back(head, 2);\n\thead = push_back(head, 3);\n\tprint_list(head);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "push_back 1,2,3 → [1,2,3]",
+     "expected": "1\n2\n3\n"
+    },
+    {
+     "name": "push_back onto empty list",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *head = NULL;\n\thead = push_back(head, 7);\n\tprint_list(head);\n\treturn 0;\n}",
+     "expected": "7\n"
+    },
+    {
+     "name": "head unchanged after push_back",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *head = new_node(1);\n\tpush_back(head, 2);\n\tpush_back(head, 3);\n\tprintf(\"%d\\n\", head->val);\n\treturn 0;\n}",
+     "expected": "1\n"
+    },
+    {
+     "name": "push_back [5,4,3,2,1]",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *head = NULL;\n\thead = push_back(head, 5);\n\thead = push_back(head, 4);\n\thead = push_back(head, 3);\n\thead = push_back(head, 2);\n\thead = push_back(head, 1);\n\tprint_list(head);\n\treturn 0;\n}",
+     "expected": "5\n4\n3\n2\n1\n"
+    }
+   ]
+  },
+  {
+   "id": "pop-front",
+   "title": "Pop Front",
+   "chapterId": "insertions",
+   "content": "## Removing the First Node\n\nRemoving the head is O(1): advance the head pointer past the first node and free the old one.\n\n```c\nstruct Node *pop_front(struct Node *head) {\n    if (head == NULL) return NULL;\n    struct Node *old = head;\n    head = head->next;\n    free(old);\n    return head;\n}\n```\n\n```\nBefore: [1] -> [2] -> [3] -> NULL\nAfter:  [2] -> [3] -> NULL   (pop_front)\n```\n\n### Always Check for NULL\n\nIf the list is empty (`head == NULL`), return `NULL` immediately — don't dereference a null pointer.\n\n### Memory\n\nSave the old head pointer before advancing, then `free` it. Without `free`, the removed node leaks memory.\n\n### Return the New Head\n\nThe caller's `head` must be updated:\n\n```c\nhead = pop_front(head);\n```\n\n### Your Task\n\nImplement `struct Node *pop_front(struct Node *head)` that removes the first node and returns the new head.",
+   "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *next;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->next = NULL;\n\treturn n;\n}\n\nvoid print_list(struct Node *head) {\n\tstruct Node *cur = head;\n\twhile (cur != NULL) { printf(\"%d\\n\", cur->val); cur = cur->next; }\n}\n\nstruct Node *pop_front(struct Node *head) {\n\t// Remove first node, free it, return new head\n\treturn head;\n}\n\nint main() {\n\tstruct Node *head = new_node(1);\n\thead->next = new_node(2);\n\thead->next->next = new_node(3);\n\thead = pop_front(head);\n\thead = pop_front(head);\n\tprint_list(head);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *next;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->next = NULL;\n\treturn n;\n}\n\nvoid print_list(struct Node *head) {\n\tstruct Node *cur = head;\n\twhile (cur != NULL) { printf(\"%d\\n\", cur->val); cur = cur->next; }\n}\n\nstruct Node *pop_front(struct Node *head) {\n\tif (head == NULL) return NULL;\n\tstruct Node *old = head;\n\thead = head->next;\n\tfree(old);\n\treturn head;\n}\n\nint main() {\n\tstruct Node *head = new_node(1);\n\thead->next = new_node(2);\n\thead->next->next = new_node(3);\n\thead = pop_front(head);\n\thead = pop_front(head);\n\tprint_list(head);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "pop front twice from [1,2,3] → [3]",
+     "expected": "3\n"
+    },
+    {
+     "name": "pop empty list returns NULL",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *head = pop_front(NULL);\n\tprintf(\"%d\\n\", head == NULL ? 1 : 0);\n\treturn 0;\n}",
+     "expected": "1\n"
+    },
+    {
+     "name": "pop single node → empty",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *head = new_node(5);\n\thead = pop_front(head);\n\tprintf(\"%d\\n\", head == NULL ? 1 : 0);\n\treturn 0;\n}",
+     "expected": "1\n"
+    },
+    {
+     "name": "pop reveals correct next value",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *head = new_node(10);\n\thead->next = new_node(20);\n\thead->next->next = new_node(30);\n\thead = pop_front(head);\n\tprintf(\"%d\\n\", head->val);\n\treturn 0;\n}",
+     "expected": "20\n"
+    }
+   ]
+  },
+  {
+   "id": "search",
+   "title": "Search",
+   "chapterId": "deletions",
+   "content": "## Searching a Linked List\n\nTo find a value, scan the list until you find it or reach the end:\n\n```c\nint search(struct Node *head, int val) {\n    struct Node *cur = head;\n    while (cur != NULL) {\n        if (cur->val == val) return 1;\n        cur = cur->next;\n    }\n    return 0;\n}\n```\n\nReturn `1` if found, `0` if not.\n\nThis is O(n) in the worst case — linked lists have no random access, so there is no shortcut.\n\n### Comparison to Arrays\n\n- **Array**: `int a[n]` → binary search O(log n) if sorted\n- **Linked list**: must scan linearly O(n), even if sorted\n\nThe lack of random access is linked lists' main weakness. Their strength is O(1) insertion/deletion at the front.\n\n### Your Task\n\nImplement `int search(struct Node *head, int val)` that returns `1` if `val` is in the list, `0` otherwise.",
+   "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *next;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->next = NULL;\n\treturn n;\n}\n\nstruct Node *push_back(struct Node *head, int val) {\n\tstruct Node *n = new_node(val);\n\tif (head == NULL) return n;\n\tstruct Node *cur = head;\n\twhile (cur->next != NULL) cur = cur->next;\n\tcur->next = n;\n\treturn head;\n}\n\nint search(struct Node *head, int val) {\n\t// Return 1 if val found, 0 otherwise\n\treturn 0;\n}\n\nint main() {\n\tstruct Node *head = NULL;\n\thead = push_back(head, 10);\n\thead = push_back(head, 20);\n\thead = push_back(head, 30);\n\tprintf(\"%d\\n\", search(head, 20));\n\tprintf(\"%d\\n\", search(head, 99));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *next;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->next = NULL;\n\treturn n;\n}\n\nstruct Node *push_back(struct Node *head, int val) {\n\tstruct Node *n = new_node(val);\n\tif (head == NULL) return n;\n\tstruct Node *cur = head;\n\twhile (cur->next != NULL) cur = cur->next;\n\tcur->next = n;\n\treturn head;\n}\n\nint search(struct Node *head, int val) {\n\tstruct Node *cur = head;\n\twhile (cur != NULL) {\n\t\tif (cur->val == val) return 1;\n\t\tcur = cur->next;\n\t}\n\treturn 0;\n}\n\nint main() {\n\tstruct Node *head = NULL;\n\thead = push_back(head, 10);\n\thead = push_back(head, 20);\n\thead = push_back(head, 30);\n\tprintf(\"%d\\n\", search(head, 20));\n\tprintf(\"%d\\n\", search(head, 99));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "found=1, not found=0",
+     "expected": "1\n0\n"
+    },
+    {
+     "name": "search empty list = 0",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%d\\n\", search(NULL, 5));\n\treturn 0;\n}",
+     "expected": "0\n"
+    },
+    {
+     "name": "search first node",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *head = NULL;\n\thead = push_back(head, 1);\n\thead = push_back(head, 2);\n\thead = push_back(head, 3);\n\tprintf(\"%d\\n\", search(head, 1));\n\treturn 0;\n}",
+     "expected": "1\n"
+    },
+    {
+     "name": "search last node",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *head = NULL;\n\thead = push_back(head, 1);\n\thead = push_back(head, 2);\n\thead = push_back(head, 3);\n\tprintf(\"%d\\n\", search(head, 3));\n\treturn 0;\n}",
+     "expected": "1\n"
+    }
+   ]
+  },
+  {
+   "id": "nth-node",
+   "title": "Nth Node",
+   "chapterId": "deletions",
+   "content": "## Getting the Nth Node\n\nTo get the node at index `k` (0-indexed), advance a pointer `k` times from the head:\n\n```c\nstruct Node *nth_node(struct Node *head, int k) {\n    struct Node *cur = head;\n    while (k > 0 && cur != NULL) {\n        cur = cur->next;\n        k--;\n    }\n    return cur;\n}\n```\n\nReturns a pointer to the node, or `NULL` if `k` is out of bounds.\n\n### Example\n\n```\n[10] -> [20] -> [30] -> [40] -> NULL\n\nnth_node(head, 0) → [10]   (head)\nnth_node(head, 2) → [30]\nnth_node(head, 9) → NULL   (out of bounds)\n```\n\n### O(n) Access\n\nThis is the \"random access\" cost of linked lists. Unlike arrays, there is no pointer arithmetic shortcut — you must walk the list each time.\n\nThis is why linked lists are poor choices when you frequently need elements by index.\n\n### Your Task\n\nImplement `struct Node *nth_node(struct Node *head, int k)` that returns the node at index `k`, or `NULL` if out of bounds.",
+   "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *next;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->next = NULL;\n\treturn n;\n}\n\nstruct Node *push_back(struct Node *head, int val) {\n\tstruct Node *n = new_node(val);\n\tif (head == NULL) return n;\n\tstruct Node *cur = head;\n\twhile (cur->next != NULL) cur = cur->next;\n\tcur->next = n;\n\treturn head;\n}\n\nstruct Node *nth_node(struct Node *head, int k) {\n\t// Return node at index k, or NULL if out of bounds\n\treturn NULL;\n}\n\nint main() {\n\tstruct Node *head = NULL;\n\thead = push_back(head, 10);\n\thead = push_back(head, 20);\n\thead = push_back(head, 30);\n\thead = push_back(head, 40);\n\thead = push_back(head, 50);\n\tprintf(\"%d\\n\", nth_node(head, 0)->val);\n\tprintf(\"%d\\n\", nth_node(head, 2)->val);\n\tprintf(\"%d\\n\", nth_node(head, 4)->val);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *next;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->next = NULL;\n\treturn n;\n}\n\nstruct Node *push_back(struct Node *head, int val) {\n\tstruct Node *n = new_node(val);\n\tif (head == NULL) return n;\n\tstruct Node *cur = head;\n\twhile (cur->next != NULL) cur = cur->next;\n\tcur->next = n;\n\treturn head;\n}\n\nstruct Node *nth_node(struct Node *head, int k) {\n\tstruct Node *cur = head;\n\twhile (k > 0 && cur != NULL) {\n\t\tcur = cur->next;\n\t\tk--;\n\t}\n\treturn cur;\n}\n\nint main() {\n\tstruct Node *head = NULL;\n\thead = push_back(head, 10);\n\thead = push_back(head, 20);\n\thead = push_back(head, 30);\n\thead = push_back(head, 40);\n\thead = push_back(head, 50);\n\tprintf(\"%d\\n\", nth_node(head, 0)->val);\n\tprintf(\"%d\\n\", nth_node(head, 2)->val);\n\tprintf(\"%d\\n\", nth_node(head, 4)->val);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "index 0, 2, 4 → 10, 30, 50",
+     "expected": "10\n30\n50\n"
+    },
+    {
+     "name": "out of bounds returns NULL",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *head = new_node(1);\n\tprintf(\"%d\\n\", nth_node(head, 5) == NULL ? 1 : 0);\n\treturn 0;\n}",
+     "expected": "1\n"
+    },
+    {
+     "name": "index 0 is head",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *head = NULL;\n\thead = push_back(head, 99);\n\thead = push_back(head, 88);\n\tprintf(\"%d\\n\", nth_node(head, 0)->val);\n\treturn 0;\n}",
+     "expected": "99\n"
+    }
+   ]
+  },
+  {
+   "id": "delete-val",
+   "title": "Delete by Value",
+   "chapterId": "deletions",
+   "content": "## Deleting a Node by Value\n\nDeleting a node from the middle of the list requires a **previous pointer** — you need to update the preceding node's `next` to skip the deleted node.\n\n```c\nstruct Node *delete_val(struct Node *head, int val) {\n    if (head == NULL) return NULL;\n    if (head->val == val) {\n        struct Node *next = head->next;\n        free(head);\n        return next;\n    }\n    struct Node *prev = head;\n    struct Node *cur = head->next;\n    while (cur != NULL) {\n        if (cur->val == val) {\n            prev->next = cur->next;\n            free(cur);\n            return head;\n        }\n        prev = cur;\n        cur = cur->next;\n    }\n    return head;\n}\n```\n\n### The Three Cases\n\n1. **List is empty** — return `NULL`\n2. **Head matches** — new head is `head->next`; free old head\n3. **Middle/tail matches** — set `prev->next = cur->next`; free `cur`\n\n```\nDelete 3 from [1] -> [2] -> [3] -> [4] -> NULL\n                         prev  cur\n                         [2] -> [3] -> [4]\n                         [2]  →  ×  →  [4]\nResult: [1] -> [2] -> [4] -> NULL\n```\n\n### Only the First Occurrence\n\nThis removes the first node with the matching value. If duplicates exist, they remain.\n\n### Your Task\n\nImplement `struct Node *delete_val(struct Node *head, int val)` that removes the first occurrence of `val` and returns the new head.",
+   "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *next;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->next = NULL;\n\treturn n;\n}\n\nstruct Node *push_back(struct Node *head, int val) {\n\tstruct Node *n = new_node(val);\n\tif (head == NULL) return n;\n\tstruct Node *cur = head;\n\twhile (cur->next != NULL) cur = cur->next;\n\tcur->next = n;\n\treturn head;\n}\n\nvoid print_list(struct Node *head) {\n\tstruct Node *cur = head;\n\twhile (cur != NULL) { printf(\"%d\\n\", cur->val); cur = cur->next; }\n}\n\nstruct Node *delete_val(struct Node *head, int val) {\n\t// Remove first node with val, return new head\n\treturn head;\n}\n\nint main() {\n\tstruct Node *head = NULL;\n\thead = push_back(head, 1);\n\thead = push_back(head, 2);\n\thead = push_back(head, 3);\n\thead = push_back(head, 4);\n\thead = push_back(head, 5);\n\thead = delete_val(head, 3);\n\tprint_list(head);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *next;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->next = NULL;\n\treturn n;\n}\n\nstruct Node *push_back(struct Node *head, int val) {\n\tstruct Node *n = new_node(val);\n\tif (head == NULL) return n;\n\tstruct Node *cur = head;\n\twhile (cur->next != NULL) cur = cur->next;\n\tcur->next = n;\n\treturn head;\n}\n\nvoid print_list(struct Node *head) {\n\tstruct Node *cur = head;\n\twhile (cur != NULL) { printf(\"%d\\n\", cur->val); cur = cur->next; }\n}\n\nstruct Node *delete_val(struct Node *head, int val) {\n\tif (head == NULL) return NULL;\n\tif (head->val == val) {\n\t\tstruct Node *next = head->next;\n\t\tfree(head);\n\t\treturn next;\n\t}\n\tstruct Node *prev = head;\n\tstruct Node *cur = head->next;\n\twhile (cur != NULL) {\n\t\tif (cur->val == val) {\n\t\t\tprev->next = cur->next;\n\t\t\tfree(cur);\n\t\t\treturn head;\n\t\t}\n\t\tprev = cur;\n\t\tcur = cur->next;\n\t}\n\treturn head;\n}\n\nint main() {\n\tstruct Node *head = NULL;\n\thead = push_back(head, 1);\n\thead = push_back(head, 2);\n\thead = push_back(head, 3);\n\thead = push_back(head, 4);\n\thead = push_back(head, 5);\n\thead = delete_val(head, 3);\n\tprint_list(head);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "delete 3 from [1,2,3,4,5]",
+     "expected": "1\n2\n4\n5\n"
+    },
+    {
+     "name": "delete head",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *head = NULL;\n\thead = push_back(head, 1);\n\thead = push_back(head, 2);\n\thead = push_back(head, 3);\n\thead = delete_val(head, 1);\n\tprint_list(head);\n\treturn 0;\n}",
+     "expected": "2\n3\n"
+    },
+    {
+     "name": "delete tail",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *head = NULL;\n\thead = push_back(head, 1);\n\thead = push_back(head, 2);\n\thead = push_back(head, 3);\n\thead = delete_val(head, 3);\n\tprint_list(head);\n\treturn 0;\n}",
+     "expected": "1\n2\n"
+    },
+    {
+     "name": "delete value not in list",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *head = NULL;\n\thead = push_back(head, 1);\n\thead = push_back(head, 2);\n\thead = delete_val(head, 99);\n\tprint_list(head);\n\treturn 0;\n}",
+     "expected": "1\n2\n"
+    }
+   ]
+  },
+  {
+   "id": "nth-from-end",
+   "title": "Nth from End",
+   "chapterId": "classic",
+   "content": "## Finding the Nth Node from the End\n\nTo find the nth node from the end **in one pass**, use two pointers:\n\n1. Advance **fast** by `n` steps\n2. Move both **fast** and **slow** together until fast reaches NULL\n3. **slow** is now at the nth node from the end\n\n```c\nstruct Node *nth_from_end(struct Node *head, int n) {\n    struct Node *fast = head;\n    struct Node *slow = head;\n    while (n > 0 && fast != NULL) {\n        fast = fast->next;\n        n--;\n    }\n    if (fast == NULL && n > 0) return NULL; // out of bounds\n    while (fast != NULL) {\n        fast = fast->next;\n        slow = slow->next;\n    }\n    return slow;\n}\n```\n\n### Why It Works\n\n```\nList: [1] -> [2] -> [3] -> [4] -> [5] -> NULL    n=2\n\nStep 1 — advance fast by 2:\n  fast               → [3]\n  slow               → [1]\n\nStep 2 — move both until fast is NULL:\n  fast [3]->[4]->[5]->NULL  (2 steps)\n  slow [1]->[2]->[3]        (2 steps)\n\nslow points to [3] — the 2nd node from the end ✓\n```\n\n### Your Task\n\nImplement `struct Node *nth_from_end(struct Node *head, int n)` that returns the nth node from the end (1-indexed), or `NULL` if out of bounds.",
+   "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *next;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->next = NULL;\n\treturn n;\n}\n\nstruct Node *push_back(struct Node *head, int val) {\n\tstruct Node *n = new_node(val);\n\tif (head == NULL) return n;\n\tstruct Node *cur = head;\n\twhile (cur->next != NULL) cur = cur->next;\n\tcur->next = n;\n\treturn head;\n}\n\nstruct Node *nth_from_end(struct Node *head, int n) {\n\t// Return the nth node from the end (1-indexed)\n\treturn NULL;\n}\n\nint main() {\n\tstruct Node *head = NULL;\n\thead = push_back(head, 1);\n\thead = push_back(head, 2);\n\thead = push_back(head, 3);\n\thead = push_back(head, 4);\n\thead = push_back(head, 5);\n\tprintf(\"%d\\n\", nth_from_end(head, 1)->val);\n\tprintf(\"%d\\n\", nth_from_end(head, 3)->val);\n\tprintf(\"%d\\n\", nth_from_end(head, 5)->val);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *next;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->next = NULL;\n\treturn n;\n}\n\nstruct Node *push_back(struct Node *head, int val) {\n\tstruct Node *n = new_node(val);\n\tif (head == NULL) return n;\n\tstruct Node *cur = head;\n\twhile (cur->next != NULL) cur = cur->next;\n\tcur->next = n;\n\treturn head;\n}\n\nstruct Node *nth_from_end(struct Node *head, int n) {\n\tstruct Node *fast = head;\n\tstruct Node *slow = head;\n\twhile (n > 0 && fast != NULL) {\n\t\tfast = fast->next;\n\t\tn--;\n\t}\n\tif (n > 0) return NULL;\n\twhile (fast != NULL) {\n\t\tfast = fast->next;\n\t\tslow = slow->next;\n\t}\n\treturn slow;\n}\n\nint main() {\n\tstruct Node *head = NULL;\n\thead = push_back(head, 1);\n\thead = push_back(head, 2);\n\thead = push_back(head, 3);\n\thead = push_back(head, 4);\n\thead = push_back(head, 5);\n\tprintf(\"%d\\n\", nth_from_end(head, 1)->val);\n\tprintf(\"%d\\n\", nth_from_end(head, 3)->val);\n\tprintf(\"%d\\n\", nth_from_end(head, 5)->val);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "1st, 3rd, 5th from end of [1,2,3,4,5]",
+     "expected": "5\n3\n1\n"
+    },
+    {
+     "name": "2nd from end",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *head = NULL;\n\thead = push_back(head, 10);\n\thead = push_back(head, 20);\n\thead = push_back(head, 30);\n\tprintf(\"%d\\n\", nth_from_end(head, 2)->val);\n\treturn 0;\n}",
+     "expected": "20\n"
+    },
+    {
+     "name": "out of bounds returns NULL",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *head = new_node(1);\n\tprintf(\"%d\\n\", nth_from_end(head, 5) == NULL ? 1 : 0);\n\treturn 0;\n}",
+     "expected": "1\n"
+    },
+    {
+     "name": "last node from single-element list",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *head = new_node(42);\n\tprintf(\"%d\\n\", nth_from_end(head, 1)->val);\n\treturn 0;\n}",
+     "expected": "42\n"
+    }
+   ]
+  },
+  {
+   "id": "reverse",
+   "title": "Reverse a List",
+   "chapterId": "classic",
+   "content": "## Reversing a Linked List In-Place\n\nTo reverse a list, walk through it and flip each `next` pointer to point backward. You need three pointers: **prev**, **cur**, and **next**.\n\n```c\nstruct Node *reverse(struct Node *head) {\n    struct Node *prev = NULL;\n    struct Node *cur = head;\n    while (cur != NULL) {\n        struct Node *next = cur->next;\n        cur->next = prev;\n        prev = cur;\n        cur = next;\n    }\n    return prev;\n}\n```\n\n### Step-by-Step\n\n```\nInitial: NULL <- ? [1] -> [2] -> [3] -> NULL\n         prev   cur\n\nIteration 1:\n  next = cur->next   → [2]\n  cur->next = prev   → [1] -> NULL\n  prev = cur         → [1]\n  cur = next         → [2]\n\nIteration 2:\n  next = cur->next   → [3]\n  cur->next = prev   → [2] -> [1] -> NULL\n  prev = cur         → [2]\n  cur = next         → [3]\n\nIteration 3:\n  next = cur->next   → NULL\n  cur->next = prev   → [3] -> [2] -> [1] -> NULL\n  prev = cur         → [3]\n  cur = next         → NULL  ← loop ends\n\nReturn prev → [3] (new head)\n```\n\n### Your Task\n\nImplement `struct Node *reverse(struct Node *head)` that reverses the list in-place and returns the new head.",
+   "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *next;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->next = NULL;\n\treturn n;\n}\n\nstruct Node *push_back(struct Node *head, int val) {\n\tstruct Node *n = new_node(val);\n\tif (head == NULL) return n;\n\tstruct Node *cur = head;\n\twhile (cur->next != NULL) cur = cur->next;\n\tcur->next = n;\n\treturn head;\n}\n\nvoid print_list(struct Node *head) {\n\tstruct Node *cur = head;\n\twhile (cur != NULL) { printf(\"%d\\n\", cur->val); cur = cur->next; }\n}\n\nstruct Node *reverse(struct Node *head) {\n\t// Reverse the list in-place, return new head\n\treturn head;\n}\n\nint main() {\n\tstruct Node *head = NULL;\n\thead = push_back(head, 1);\n\thead = push_back(head, 2);\n\thead = push_back(head, 3);\n\thead = push_back(head, 4);\n\thead = push_back(head, 5);\n\thead = reverse(head);\n\tprint_list(head);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *next;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->next = NULL;\n\treturn n;\n}\n\nstruct Node *push_back(struct Node *head, int val) {\n\tstruct Node *n = new_node(val);\n\tif (head == NULL) return n;\n\tstruct Node *cur = head;\n\twhile (cur->next != NULL) cur = cur->next;\n\tcur->next = n;\n\treturn head;\n}\n\nvoid print_list(struct Node *head) {\n\tstruct Node *cur = head;\n\twhile (cur != NULL) { printf(\"%d\\n\", cur->val); cur = cur->next; }\n}\n\nstruct Node *reverse(struct Node *head) {\n\tstruct Node *prev = NULL;\n\tstruct Node *cur = head;\n\twhile (cur != NULL) {\n\t\tstruct Node *next = cur->next;\n\t\tcur->next = prev;\n\t\tprev = cur;\n\t\tcur = next;\n\t}\n\treturn prev;\n}\n\nint main() {\n\tstruct Node *head = NULL;\n\thead = push_back(head, 1);\n\thead = push_back(head, 2);\n\thead = push_back(head, 3);\n\thead = push_back(head, 4);\n\thead = push_back(head, 5);\n\thead = reverse(head);\n\tprint_list(head);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "reverse [1,2,3,4,5] → [5,4,3,2,1]",
+     "expected": "5\n4\n3\n2\n1\n"
+    },
+    {
+     "name": "reverse single node",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *head = new_node(7);\n\thead = reverse(head);\n\tprint_list(head);\n\treturn 0;\n}",
+     "expected": "7\n"
+    },
+    {
+     "name": "reverse NULL returns NULL",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *head = reverse(NULL);\n\tprintf(\"%d\\n\", head == NULL ? 1 : 0);\n\treturn 0;\n}",
+     "expected": "1\n"
+    },
+    {
+     "name": "reverse [1,2] → [2,1]",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *head = NULL;\n\thead = push_back(head, 1);\n\thead = push_back(head, 2);\n\thead = reverse(head);\n\tprint_list(head);\n\treturn 0;\n}",
+     "expected": "2\n1\n"
+    }
+   ]
+  },
+  {
+   "id": "merge-sorted",
+   "title": "Merge Sorted Lists",
+   "chapterId": "classic",
+   "content": "## Merging Two Sorted Linked Lists\n\nGiven two sorted lists, produce one merged sorted list by splicing together existing nodes — no new allocation needed.\n\n```c\nstruct Node *merge_sorted(struct Node *a, struct Node *b) {\n    struct Node dummy;\n    struct Node *tail = &dummy;\n    dummy.next = NULL;\n    while (a != NULL && b != NULL) {\n        if (a->val <= b->val) {\n            tail->next = a;\n            a = a->next;\n        } else {\n            tail->next = b;\n            b = b->next;\n        }\n        tail = tail->next;\n    }\n    tail->next = (a != NULL) ? a : b;\n    return dummy.next;\n}\n```\n\n### The Dummy Head Trick\n\nA **dummy (sentinel) node** before the real head lets you avoid special-casing the first node. You always append to `tail->next` and advance `tail`. At the end, `dummy.next` is the real head.\n\n### Draining the Remainder\n\nWhen one list is exhausted, the other is already sorted — attach it directly with `tail->next = a != NULL ? a : b`.\n\n### Example\n\n```\na: [1] -> [3] -> [5] -> NULL\nb: [2] -> [4] -> [6] -> NULL\n\nCompare 1 vs 2 → take 1   tail: dummy->[1]\nCompare 3 vs 2 → take 2   tail: dummy->[1]->[2]\nCompare 3 vs 4 → take 3   tail: dummy->[1]->[2]->[3]\nCompare 5 vs 4 → take 4   tail: dummy->[1]->[2]->[3]->[4]\nCompare 5 vs 6 → take 5   tail: ...->[5]\nCompare (a done) vs 6 → attach b\nResult: [1]->[2]->[3]->[4]->[5]->[6]->NULL\n```\n\n### Your Task\n\nImplement `struct Node *merge_sorted(struct Node *a, struct Node *b)` that merges two sorted lists and returns the head of the merged list.",
+   "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *next;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->next = NULL;\n\treturn n;\n}\n\nstruct Node *push_back(struct Node *head, int val) {\n\tstruct Node *n = new_node(val);\n\tif (head == NULL) return n;\n\tstruct Node *cur = head;\n\twhile (cur->next != NULL) cur = cur->next;\n\tcur->next = n;\n\treturn head;\n}\n\nvoid print_list(struct Node *head) {\n\tstruct Node *cur = head;\n\twhile (cur != NULL) { printf(\"%d\\n\", cur->val); cur = cur->next; }\n}\n\nstruct Node *merge_sorted(struct Node *a, struct Node *b) {\n\t// Merge two sorted lists, return new head\n\treturn NULL;\n}\n\nint main() {\n\tstruct Node *a = NULL;\n\ta = push_back(a, 1);\n\ta = push_back(a, 3);\n\ta = push_back(a, 5);\n\tstruct Node *b = NULL;\n\tb = push_back(b, 2);\n\tb = push_back(b, 4);\n\tb = push_back(b, 6);\n\tstruct Node *merged = merge_sorted(a, b);\n\tprint_list(merged);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *next;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->next = NULL;\n\treturn n;\n}\n\nstruct Node *push_back(struct Node *head, int val) {\n\tstruct Node *n = new_node(val);\n\tif (head == NULL) return n;\n\tstruct Node *cur = head;\n\twhile (cur->next != NULL) cur = cur->next;\n\tcur->next = n;\n\treturn head;\n}\n\nvoid print_list(struct Node *head) {\n\tstruct Node *cur = head;\n\twhile (cur != NULL) { printf(\"%d\\n\", cur->val); cur = cur->next; }\n}\n\nstruct Node *merge_sorted(struct Node *a, struct Node *b) {\n\tstruct Node dummy;\n\tstruct Node *tail = &dummy;\n\tdummy.next = NULL;\n\twhile (a != NULL && b != NULL) {\n\t\tif (a->val <= b->val) {\n\t\t\ttail->next = a;\n\t\t\ta = a->next;\n\t\t} else {\n\t\t\ttail->next = b;\n\t\t\tb = b->next;\n\t\t}\n\t\ttail = tail->next;\n\t}\n\ttail->next = (a != NULL) ? a : b;\n\treturn dummy.next;\n}\n\nint main() {\n\tstruct Node *a = NULL;\n\ta = push_back(a, 1);\n\ta = push_back(a, 3);\n\ta = push_back(a, 5);\n\tstruct Node *b = NULL;\n\tb = push_back(b, 2);\n\tb = push_back(b, 4);\n\tb = push_back(b, 6);\n\tstruct Node *merged = merge_sorted(a, b);\n\tprint_list(merged);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "merge [1,3,5] and [2,4,6]",
+     "expected": "1\n2\n3\n4\n5\n6\n"
+    },
+    {
+     "name": "merge with empty list",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *a = NULL;\n\ta = push_back(a, 1);\n\ta = push_back(a, 2);\n\ta = push_back(a, 3);\n\tstruct Node *merged = merge_sorted(a, NULL);\n\tprint_list(merged);\n\treturn 0;\n}",
+     "expected": "1\n2\n3\n"
+    },
+    {
+     "name": "merge two single-element lists",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *a = new_node(5);\n\tstruct Node *b = new_node(3);\n\tstruct Node *merged = merge_sorted(a, b);\n\tprint_list(merged);\n\treturn 0;\n}",
+     "expected": "3\n5\n"
+    },
+    {
+     "name": "merge lists with duplicates",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *a = NULL;\n\ta = push_back(a, 1);\n\ta = push_back(a, 3);\n\tstruct Node *b = NULL;\n\tb = push_back(b, 1);\n\tb = push_back(b, 3);\n\tstruct Node *merged = merge_sorted(a, b);\n\tprint_list(merged);\n\treturn 0;\n}",
+     "expected": "1\n1\n3\n3\n"
+    }
+   ]
+  },
+  {
+   "id": "doubly-linked-list",
+   "title": "Doubly Linked List",
+   "chapterId": "classic",
+   "content": "## Doubly Linked Lists\n\nA **doubly linked list** extends the singly linked list by adding a `prev` pointer to each node. Every node knows both its successor and its predecessor.\n\n```c\nstruct DNode {\n    int val;\n    struct DNode *prev;\n    struct DNode *next;\n};\n```\n\n```\nNULL <-> [1] <-> [2] <-> [3] <-> NULL\n```\n\n### Insert at Head\n\nCreate a new node, point its `next` to the old head, and update the old head's `prev`:\n\n```c\nstruct DNode *insert_head(struct DNode *head, int val) {\n    struct DNode *n = new_dnode(val);\n    n->next = head;\n    if (head != NULL) head->prev = n;\n    return n;\n}\n```\n\n### Insert at Tail\n\nWalk to the last node and attach:\n\n```c\nstruct DNode *insert_tail(struct DNode *head, int val) {\n    struct DNode *n = new_dnode(val);\n    if (head == NULL) return n;\n    struct DNode *cur = head;\n    while (cur->next != NULL) cur = cur->next;\n    cur->next = n;\n    n->prev = cur;\n    return head;\n}\n```\n\n### Delete a Node by Value\n\nFind the node, then rewire its neighbors to skip over it:\n\n```c\nstruct DNode *delete_node(struct DNode *head, int val) {\n    struct DNode *cur = head;\n    while (cur != NULL) {\n        if (cur->val == val) {\n            if (cur->prev) cur->prev->next = cur->next;\n            else head = cur->next;          // deleting head\n            if (cur->next) cur->next->prev = cur->prev;\n            free(cur);\n            return head;\n        }\n        cur = cur->next;\n    }\n    return head;\n}\n```\n\n### Backward Traversal\n\nBecause each node has a `prev` pointer, you can walk the list in reverse from the tail:\n\n```c\nvoid print_reverse(struct DNode *head) {\n    if (head == NULL) return;\n    struct DNode *cur = head;\n    while (cur->next != NULL) cur = cur->next;\n    while (cur != NULL) {\n        printf(\"%d\\n\", cur->val);\n        cur = cur->prev;\n    }\n}\n```\n\n### Your Task\n\nImplement all four functions: `insert_head`, `insert_tail`, `delete_node`, and `print_reverse`.",
+   "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct DNode {\n\tint val;\n\tstruct DNode *prev;\n\tstruct DNode *next;\n};\n\nstruct DNode *new_dnode(int val) {\n\tstruct DNode *n = (struct DNode *)malloc(sizeof(struct DNode));\n\tn->val = val;\n\tn->prev = NULL;\n\tn->next = NULL;\n\treturn n;\n}\n\nvoid print_list(struct DNode *head) {\n\tstruct DNode *cur = head;\n\twhile (cur != NULL) { printf(\"%d\\n\", cur->val); cur = cur->next; }\n}\n\nstruct DNode *insert_head(struct DNode *head, int val) {\n\t// Insert at the front, return new head\n\treturn head;\n}\n\nstruct DNode *insert_tail(struct DNode *head, int val) {\n\t// Insert at the back, return head\n\treturn head;\n}\n\nstruct DNode *delete_node(struct DNode *head, int val) {\n\t// Delete first node with given val, return head\n\treturn head;\n}\n\nvoid print_reverse(struct DNode *head) {\n\t// Walk to tail, then print backward\n}\n\nint main() {\n\tstruct DNode *head = NULL;\n\thead = insert_tail(head, 1);\n\thead = insert_tail(head, 2);\n\thead = insert_tail(head, 3);\n\tprint_list(head);\n\tprintf(\"---\\n\");\n\tprint_reverse(head);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct DNode {\n\tint val;\n\tstruct DNode *prev;\n\tstruct DNode *next;\n};\n\nstruct DNode *new_dnode(int val) {\n\tstruct DNode *n = (struct DNode *)malloc(sizeof(struct DNode));\n\tn->val = val;\n\tn->prev = NULL;\n\tn->next = NULL;\n\treturn n;\n}\n\nvoid print_list(struct DNode *head) {\n\tstruct DNode *cur = head;\n\twhile (cur != NULL) { printf(\"%d\\n\", cur->val); cur = cur->next; }\n}\n\nstruct DNode *insert_head(struct DNode *head, int val) {\n\tstruct DNode *n = new_dnode(val);\n\tn->next = head;\n\tif (head != NULL) head->prev = n;\n\treturn n;\n}\n\nstruct DNode *insert_tail(struct DNode *head, int val) {\n\tstruct DNode *n = new_dnode(val);\n\tif (head == NULL) return n;\n\tstruct DNode *cur = head;\n\twhile (cur->next != NULL) cur = cur->next;\n\tcur->next = n;\n\tn->prev = cur;\n\treturn head;\n}\n\nstruct DNode *delete_node(struct DNode *head, int val) {\n\tstruct DNode *cur = head;\n\twhile (cur != NULL) {\n\t\tif (cur->val == val) {\n\t\t\tif (cur->prev) cur->prev->next = cur->next;\n\t\t\telse head = cur->next;\n\t\t\tif (cur->next) cur->next->prev = cur->prev;\n\t\t\tfree(cur);\n\t\t\treturn head;\n\t\t}\n\t\tcur = cur->next;\n\t}\n\treturn head;\n}\n\nvoid print_reverse(struct DNode *head) {\n\tif (head == NULL) return;\n\tstruct DNode *cur = head;\n\twhile (cur->next != NULL) cur = cur->next;\n\twhile (cur != NULL) {\n\t\tprintf(\"%d\\n\", cur->val);\n\t\tcur = cur->prev;\n\t}\n}\n\nint main() {\n\tstruct DNode *head = NULL;\n\thead = insert_tail(head, 1);\n\thead = insert_tail(head, 2);\n\thead = insert_tail(head, 3);\n\tprint_list(head);\n\tprintf(\"---\\n\");\n\tprint_reverse(head);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "insert_tail and forward print",
+     "expected": "1\n2\n3\n---\n3\n2\n1\n"
+    },
+    {
+     "name": "insert_head builds reversed order",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct DNode *head = NULL;\n\thead = insert_head(head, 1);\n\thead = insert_head(head, 2);\n\thead = insert_head(head, 3);\n\tprint_list(head);\n\treturn 0;\n}",
+     "expected": "3\n2\n1\n"
+    },
+    {
+     "name": "delete middle node",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct DNode *head = NULL;\n\thead = insert_tail(head, 1);\n\thead = insert_tail(head, 2);\n\thead = insert_tail(head, 3);\n\thead = delete_node(head, 2);\n\tprint_list(head);\n\tprintf(\"---\\n\");\n\tprint_reverse(head);\n\treturn 0;\n}",
+     "expected": "1\n3\n---\n3\n1\n"
+    },
+    {
+     "name": "delete head node",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct DNode *head = NULL;\n\thead = insert_tail(head, 10);\n\thead = insert_tail(head, 20);\n\thead = insert_tail(head, 30);\n\thead = delete_node(head, 10);\n\tprint_list(head);\n\treturn 0;\n}",
+     "expected": "20\n30\n"
+    }
+   ]
+  },
+  {
+   "id": "cycle-detection",
+   "title": "Cycle Detection",
+   "chapterId": "classic",
+   "content": "## Floyd's Cycle Detection\n\nA **cycle** in a linked list means some node's `next` pointer points back to an earlier node, creating an infinite loop. Traversing such a list with a simple `while (cur != NULL)` would never terminate.\n\n```\n[1] -> [2] -> [3] -> [4] -> [5]\n              ^                |\n              |________________|\n```\n\n### The Tortoise and Hare Algorithm\n\nFloyd's algorithm uses two pointers moving at different speeds:\n\n- **Slow** (tortoise): moves one step at a time\n- **Fast** (hare): moves two steps at a time\n\nIf there is a cycle, the fast pointer will eventually lap the slow pointer and they will meet inside the cycle. If there is no cycle, the fast pointer reaches `NULL`.\n\n```c\nint has_cycle(struct Node *head) {\n    struct Node *slow = head;\n    struct Node *fast = head;\n    while (fast != NULL && fast->next != NULL) {\n        slow = slow->next;\n        fast = fast->next->next;\n        if (slow == fast) return 1;\n    }\n    return 0;\n}\n```\n\n### Why Does It Work?\n\nOnce both pointers are inside the cycle, the distance between them shrinks by 1 on every iteration (fast gains one step, but they are in a loop). So they are guaranteed to collide.\n\n### Time & Space Complexity\n\n- **Time**: O(n) — the pointers meet within at most one full traversal of the cycle\n- **Space**: O(1) — only two pointers, no extra data structures\n\n### Your Task\n\nImplement `int has_cycle(struct Node *head)` that returns `1` if the list contains a cycle, and `0` otherwise.",
+   "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *next;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->next = NULL;\n\treturn n;\n}\n\nint has_cycle(struct Node *head) {\n\t// Use Floyd's tortoise and hare algorithm\n\treturn 0;\n}\n\nint main() {\n\tstruct Node *a = new_node(1);\n\tstruct Node *b = new_node(2);\n\tstruct Node *c = new_node(3);\n\tstruct Node *d = new_node(4);\n\ta->next = b;\n\tb->next = c;\n\tc->next = d;\n\td->next = b;\n\tprintf(\"%d\\n\", has_cycle(a));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *next;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->next = NULL;\n\treturn n;\n}\n\nint has_cycle(struct Node *head) {\n\tstruct Node *slow = head;\n\tstruct Node *fast = head;\n\twhile (fast != NULL && fast->next != NULL) {\n\t\tslow = slow->next;\n\t\tfast = fast->next->next;\n\t\tif (slow == fast) return 1;\n\t}\n\treturn 0;\n}\n\nint main() {\n\tstruct Node *a = new_node(1);\n\tstruct Node *b = new_node(2);\n\tstruct Node *c = new_node(3);\n\tstruct Node *d = new_node(4);\n\ta->next = b;\n\tb->next = c;\n\tc->next = d;\n\td->next = b;\n\tprintf(\"%d\\n\", has_cycle(a));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "cycle detected (loop at node 2)",
+     "expected": "1\n"
+    },
+    {
+     "name": "no cycle in linear list",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *a = new_node(1);\n\tstruct Node *b = new_node(2);\n\tstruct Node *c = new_node(3);\n\ta->next = b;\n\tb->next = c;\n\tprintf(\"%d\\n\", has_cycle(a));\n\treturn 0;\n}",
+     "expected": "0\n"
+    },
+    {
+     "name": "cycle at head (single node points to itself)",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *a = new_node(42);\n\ta->next = a;\n\tprintf(\"%d\\n\", has_cycle(a));\n\treturn 0;\n}",
+     "expected": "1\n"
+    },
+    {
+     "name": "empty list returns 0",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%d\\n\", has_cycle(NULL));\n\treturn 0;\n}",
+     "expected": "0\n"
+    }
+   ]
+  }
+ ]
+}

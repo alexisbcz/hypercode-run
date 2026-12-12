@@ -1,0 +1,499 @@
+{
+ "id": "mathematical-physics",
+ "title": "Mathematical Physics in Python",
+ "description": "Learn mathematical physics by implementing the essential tools of theoretical physics in Python. Compute Fourier series, DFT, Laplace transforms, Legendre/Hermite/Bessel polynomials, the Gamma function, heat and wave equation solutions, Euler-Lagrange equations, Green's functions, perturbation theory, tensor operations, and Monte Carlo integration from scratch.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><text x=\"4\" y=\"26\" font-size=\"22\" font-family=\"Georgia, serif\" fill=\"#A8B9CC\">∂</text></svg>",
+ "language": "python",
+ "runtimeLabel": "Python runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "transforms",
+   "title": "Transforms"
+  },
+  {
+   "id": "special-functions",
+   "title": "Special Functions"
+  },
+  {
+   "id": "pdes",
+   "title": "Partial Differential Equations"
+  },
+  {
+   "id": "variational",
+   "title": "Variational Methods"
+  },
+  {
+   "id": "numerical",
+   "title": "Numerical Methods"
+  },
+  {
+   "id": "quantum-methods",
+   "title": "Quantum Methods"
+  },
+  {
+   "id": "geometry",
+   "title": "Differential Geometry"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why Mathematical Physics?\n\nMathematical physics is the toolkit of theoretical physics — the collection of analytical and numerical methods that physicists use to solve the equations governing nature. Fourier transforms decompose signals into frequencies. Special functions — Legendre polynomials, Bessel functions, Hermite polynomials — are the exact solutions to the differential equations of quantum mechanics, electrostatics, and wave propagation. Green's functions express the response of a system to any forcing in terms of its response to a point source.\n\nThis course implements these methods from scratch in pure Python. No scipy, no numpy — just the mathematics expressed as functions. Each lesson introduces one technique, explains why it matters in physics, and asks you to write the algorithm as code.\n\nYou will implement:\n\n- **Fourier series** — Decompose a periodic function into sine and cosine harmonics\n- **Discrete Fourier Transform** — Compute the frequency spectrum of a discrete signal\n- **Legendre polynomials** — Solutions to Legendre's equation; appear in multipole expansions and quantum angular momentum\n- **Gamma function** — The Lanczos approximation; generalizes the factorial to real and complex arguments\n- **Bessel functions** — Solutions to Bessel's equation; govern waves in cylindrical geometries\n- **Hermite polynomials** — Eigenfunctions of the quantum harmonic oscillator\n- **Heat equation** — Separation of variables and Fourier mode decomposition\n- **Wave equation** — d'Alembert's solution and standing waves\n- **Euler-Lagrange equation** — The calculus of variations; the pendulum and the principle of least action\n- **Runge-Kutta RK4** — Fourth-order numerical integration of ordinary differential equations\n- **Laplace transform** — Analytic transform pairs and numerical integration\n- **Green's functions** — The impulse response of the 1D Poisson equation\n- **Perturbation theory** — First-order energy corrections for the particle in a box\n- **Tensor operations** — Metric tensor, Christoffel symbols, and index gymnastics in polar coordinates\n- **Monte Carlo integration** — Random sampling, variance reduction, and π from uniform deviates"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## What's Next\n\nYou have implemented the core toolkit of mathematical physics. Here are natural next steps:\n\n- **Signal Processing** — The DFT you implemented is the foundation; FFT algorithms, digital filters, and spectral analysis extend it to real-world signals.\n- **Quantum Mechanics** — Hermite and Legendre polynomials are the wavefunctions of the harmonic oscillator and hydrogen atom. The perturbation theory lesson is the first step toward time-dependent quantum mechanics.\n- **General Relativity** — Tensor operations and Christoffel symbols are the language of curved spacetime and Einstein's field equations.\n- **Differential Equations** — The RK4 and heat equation methods generalize to stiff ODEs, finite element methods, and spectral solvers.\n\n## Resources\n\n- **Mathematical Methods for Physics and Engineering** by Riley, Hobson & Bence — The most comprehensive undergraduate reference; covers every topic in this course.\n- **Mathematical Physics** by Hassani — Rigorous graduate-level treatment of all the methods here.\n- **Numerical Recipes** by Press et al. — The practical guide to implementing numerical algorithms.\n- **Methods of Mathematical Physics** by Courant & Hilbert — The classic two-volume reference for PDEs and spectral theory."
+ },
+ "lessons": [
+  {
+   "id": "fourier-series",
+   "title": "Fourier Series",
+   "chapterId": "transforms",
+   "content": "# Fourier Series\n\nA **Fourier series** decomposes a periodic function into a sum of sines and cosines. For a function f(x) with period 2L, the series is:\n\n$$f_N(x) = \\frac{a_0}{2} + \\sum_{n=1}^{N} \\left[ a_n \\cos\\left(\\frac{n\\pi x}{L}\\right) + b_n \\sin\\left(\\frac{n\\pi x}{L}\\right) \\right]$$\n\nThe Fourier coefficients are computed via integration:\n\n- **DC component:** $a_0 = \\frac{1}{L} \\int_{-L}^{L} f(x)\\, dx$\n- **Cosine coefficients:** $a_n = \\frac{1}{L} \\int_{-L}^{L} f(x) \\cos\\left(\\frac{n\\pi x}{L}\\right) dx$\n- **Sine coefficients:** $b_n = \\frac{1}{L} \\int_{-L}^{L} f(x) \\sin\\left(\\frac{n\\pi x}{L}\\right) dx$\n\n## Numerical Integration\n\nWe represent f(x) by N evenly spaced sample points on [-L, L) using a **midpoint grid**:\n\n$$x_i = -L + \\frac{2L(i + 0.5)}{N}, \\quad i = 0, 1, \\ldots, N-1$$\n\nThe step size is $\\Delta x = 2L/N$. The integrals become sums:\n\n$$a_0 \\approx \\frac{1}{L} \\sum_{i=0}^{N-1} f(x_i)\\, \\Delta x$$\n\n$$a_n \\approx \\frac{1}{L} \\sum_{i=0}^{N-1} f(x_i) \\cos\\left(\\frac{n\\pi x_i}{L}\\right) \\Delta x$$\n\n$$b_n \\approx \\frac{1}{L} \\sum_{i=0}^{N-1} f(x_i) \\sin\\left(\\frac{n\\pi x_i}{L}\\right) \\Delta x$$\n\n## Square Wave Example\n\nA **square wave** on $[-\\pi, \\pi]$ is $f(x) = 1$ if $x > 0$, else $-1$. Its Fourier series contains only odd sine harmonics:\n\n$$f(x) = \\frac{4}{\\pi} \\left[ \\sin(x) + \\frac{\\sin(3x)}{3} + \\frac{\\sin(5x)}{5} + \\cdots \\right]$$\n\nSo $b_1 = 4/\\pi \\approx 1.2732$, $b_3 = 4/(3\\pi) \\approx 0.4244$, and all $a_n = 0$.\n\n## Your Task\n\nImplement the four Fourier series functions. Use N=1000 sample points on the midpoint grid. The `f_values` input is a list of N function values at the grid points.\n",
+   "starterCode": "import math\n\ndef fourier_a0(f_values, L):\n    pass\n\ndef fourier_an(f_values, L, n):\n    pass\n\ndef fourier_bn(f_values, L, n):\n    pass\n\ndef fourier_reconstruct(x, a0, an_list, bn_list, L):\n    pass\n",
+   "solution": "import math\n\ndef fourier_a0(f_values, L):\n    N = len(f_values)\n    dx = 2.0 * L / N\n    return sum(f * dx for f in f_values) / L\n\ndef fourier_an(f_values, L, n):\n    N = len(f_values)\n    dx = 2.0 * L / N\n    xs = [-L + 2.0 * L * (i + 0.5) / N for i in range(N)]\n    return sum(f_values[i] * math.cos(n * math.pi * xs[i] / L) * dx for i in range(N)) / L\n\ndef fourier_bn(f_values, L, n):\n    N = len(f_values)\n    dx = 2.0 * L / N\n    xs = [-L + 2.0 * L * (i + 0.5) / N for i in range(N)]\n    return sum(f_values[i] * math.sin(n * math.pi * xs[i] / L) * dx for i in range(N)) / L\n\ndef fourier_reconstruct(x, a0, an_list, bn_list, L):\n    result = a0 / 2.0\n    for idx, an in enumerate(an_list):\n        result += an * math.cos((idx + 1) * math.pi * x / L)\n    for idx, bn in enumerate(bn_list):\n        result += bn * math.sin((idx + 1) * math.pi * x / L)\n    return result\n",
+   "tests": [
+    {
+     "name": "a0 of square wave ≈ 0",
+     "expected": "0.0000\n",
+     "code": "{{FUNC}}\nimport math\nL = math.pi\nN = 1000\nxs = [-L + 2.0*L*(i+0.5)/N for i in range(N)]\nf_values = [1.0 if x > 0 else -1.0 for x in xs]\nprint(f\"{fourier_a0(f_values, L):.4f}\")"
+    },
+    {
+     "name": "b1 of square wave ≈ 4/pi",
+     "expected": "1.2732\n",
+     "code": "{{FUNC}}\nimport math\nL = math.pi\nN = 1000\nxs = [-L + 2.0*L*(i+0.5)/N for i in range(N)]\nf_values = [1.0 if x > 0 else -1.0 for x in xs]\nprint(f\"{fourier_bn(f_values, L, 1):.4f}\")"
+    },
+    {
+     "name": "b3 of square wave ≈ 4/(3pi)",
+     "expected": "0.4244\n",
+     "code": "{{FUNC}}\nimport math\nL = math.pi\nN = 1000\nxs = [-L + 2.0*L*(i+0.5)/N for i in range(N)]\nf_values = [1.0 if x > 0 else -1.0 for x in xs]\nprint(f\"{fourier_bn(f_values, L, 3):.4f}\")"
+    },
+    {
+     "name": "partial reconstruction at x=0.5",
+     "expected": "1.0337\n",
+     "code": "{{FUNC}}\nimport math\nprint(f\"{fourier_reconstruct(0.5, 0.0, [], [1.2732, 0.0, 0.4244], math.pi):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "dft",
+   "title": "Discrete Fourier Transform",
+   "chapterId": "transforms",
+   "content": "# Discrete Fourier Transform\n\nThe **Discrete Fourier Transform (DFT)** converts a finite sequence of N samples $x[0], x[1], \\ldots, x[N-1]$ into a sequence of complex frequency components $X[0], X[1], \\ldots, X[N-1]$:\n\n$$X[k] = \\sum_{n=0}^{N-1} x[n]\\, e^{-2\\pi i k n / N}$$\n\nThe DFT reveals which frequencies are present in the signal.\n\n## Power Spectrum\n\nThe **power spectrum** measures the energy at each frequency:\n\n$$P[k] = \\frac{|X[k]|^2}{N^2}$$\n\nFor a pure cosine $x[n] = \\cos(2\\pi k_0 n / N)$, the power spectrum has peaks at $k = k_0$ and $k = N - k_0$ (the aliased component), each with value $0.25$.\n\n## Inverse DFT\n\nThe **inverse DFT** reconstructs the original signal from frequency components:\n\n$$x[n] = \\frac{1}{N} \\sum_{k=0}^{N-1} X[k]\\, e^{2\\pi i k n / N}$$\n\nThe round-trip $\\text{IDFT}(\\text{DFT}(x)) = x$ is exact (up to floating-point precision).\n\n## Frequency Resolution\n\nIf the signal has a sampling interval $\\Delta t$, the frequency resolution is:\n\n$$\\Delta f = \\frac{1}{N \\Delta t}$$\n\nFrequencies range from $0$ to $(N-1)/(N \\Delta t)$, and the Nyquist frequency is $1/(2\\Delta t)$.\n\n## Complexity\n\nThe direct DFT requires $O(N^2)$ operations. The Fast Fourier Transform (FFT) reduces this to $O(N \\log N)$ by exploiting symmetry, but here we implement the straightforward $O(N^2)$ version to understand the definition.\n\n## Your Task\n\nImplement the DFT, power spectrum, and inverse DFT. Represent complex numbers as (real, imag) tuples. Use only Python's built-in `math` and `cmath` modules.\n",
+   "starterCode": "import math\nimport cmath\n\ndef dft(x_list):\n    pass\n\ndef power_spectrum(x_list):\n    pass\n\ndef idft(X_list):\n    pass\n",
+   "solution": "import math\nimport cmath\n\ndef dft(x_list):\n    N = len(x_list)\n    X = []\n    for k in range(N):\n        val = sum(x_list[n] * cmath.exp(-2j * math.pi * k * n / N) for n in range(N))\n        X.append((val.real, val.imag))\n    return X\n\ndef power_spectrum(x_list):\n    N = len(x_list)\n    X = dft(x_list)\n    return [(re ** 2 + im ** 2) / (N ** 2) for re, im in X]\n\ndef idft(X_list):\n    N = len(X_list)\n    result = []\n    for n in range(N):\n        val = sum((X_list[k][0] + 1j * X_list[k][1]) * cmath.exp(2j * math.pi * k * n / N) for k in range(N))\n        result.append(val.real / N)\n    return result\n",
+   "tests": [
+    {
+     "name": "power spectrum peak at k=1 for cosine",
+     "expected": "0.2500\n",
+     "code": "{{FUNC}}\nimport math\nx = [math.cos(2*math.pi*k/8) for k in range(8)]\nprint(f\"{power_spectrum(x)[1]:.4f}\")"
+    },
+    {
+     "name": "aliased component at k=7",
+     "expected": "0.2500\n",
+     "code": "{{FUNC}}\nimport math\nx = [math.cos(2*math.pi*k/8) for k in range(8)]\nprint(f\"{power_spectrum(x)[7]:.4f}\")"
+    },
+    {
+     "name": "DC component near zero",
+     "expected": "0.0000\n",
+     "code": "{{FUNC}}\nimport math\nx = [math.cos(2*math.pi*k/8) for k in range(8)]\nprint(f\"{power_spectrum(x)[0]:.4f}\")"
+    },
+    {
+     "name": "round-trip IDFT(DFT(x)) first element",
+     "expected": "1.0000\n",
+     "code": "{{FUNC}}\nx = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]\nX = dft(x)\nrec = idft(X)\nprint(f\"{rec[0]:.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "legendre",
+   "title": "Legendre Polynomials",
+   "chapterId": "special-functions",
+   "content": "# Legendre Polynomials\n\n**Legendre polynomials** $P_n(x)$ are solutions to Legendre's differential equation and arise naturally in problems with spherical symmetry, such as solving the Laplace equation in spherical coordinates.\n\n## Three-Term Recurrence\n\nThe polynomials can be generated efficiently using the recurrence relation:\n\n$$(n+1) P_{n+1}(x) = (2n+1)\\, x\\, P_n(x) - n\\, P_{n-1}(x)$$\n\nwith initial conditions $P_0(x) = 1$ and $P_1(x) = x$.\n\nThe first few polynomials:\n- $P_0(x) = 1$\n- $P_1(x) = x$\n- $P_2(x) = \\frac{1}{2}(3x^2 - 1)$\n- $P_3(x) = \\frac{1}{2}(5x^3 - 3x)$\n- $P_4(x) = \\frac{1}{8}(35x^4 - 30x^2 + 3)$\n\n## Orthogonality\n\nLegendre polynomials are orthogonal on $[-1, 1]$:\n\n$$\\int_{-1}^{1} P_m(x)\\, P_n(x)\\, dx = \\frac{2}{2n+1}\\, \\delta_{mn}$$\n\nThe normalization constant $\\|P_n\\|^2 = 2/(2n+1)$ is returned by `legendre_norm(n)`.\n\n## Rodrigues' Formula\n\nAn explicit formula using derivatives:\n\n$$P_n(x) = \\frac{1}{2^n n!} \\frac{d^n}{dx^n} (x^2 - 1)^n$$\n\n## Legendre Series\n\nAny sufficiently smooth function on $[-1, 1]$ can be expanded in a **Legendre series**:\n\n$$f(x) \\approx \\sum_{n=0}^{N} c_n P_n(x)$$\n\nThe coefficients are $c_n = \\frac{2n+1}{2} \\int_{-1}^{1} f(x) P_n(x)\\, dx$.\n\n## Your Task\n\nImplement the three functions below. Use only Python's `math` module and built-in functions.\n",
+   "starterCode": "import math\n\ndef legendre_P(n, x):\n    pass\n\ndef legendre_norm(n):\n    pass\n\ndef legendre_series_eval(coeffs, x):\n    pass\n",
+   "solution": "import math\n\ndef legendre_P(n, x):\n    if n == 0:\n        return 1.0\n    if n == 1:\n        return float(x)\n    p_prev = 1.0\n    p_curr = float(x)\n    for k in range(1, n):\n        p_next = ((2 * k + 1) * x * p_curr - k * p_prev) / (k + 1)\n        p_prev = p_curr\n        p_curr = p_next\n    return p_curr\n\ndef legendre_norm(n):\n    return 2.0 / (2 * n + 1)\n\ndef legendre_series_eval(coeffs, x):\n    return sum(coeffs[n] * legendre_P(n, x) for n in range(len(coeffs)))\n",
+   "tests": [
+    {
+     "name": "P_2(0.5)",
+     "expected": "-0.1250\n",
+     "code": "{{FUNC}}\nprint(f\"{legendre_P(2, 0.5):.4f}\")"
+    },
+    {
+     "name": "P_3(0.5)",
+     "expected": "-0.4375\n",
+     "code": "{{FUNC}}\nprint(f\"{legendre_P(3, 0.5):.4f}\")"
+    },
+    {
+     "name": "P_4(0.0)",
+     "expected": "0.3750\n",
+     "code": "{{FUNC}}\nprint(f\"{legendre_P(4, 0.0):.4f}\")"
+    },
+    {
+     "name": "Legendre series [1, 0, 2] at x=0.5",
+     "expected": "0.7500\n",
+     "code": "{{FUNC}}\nprint(f\"{legendre_series_eval([1, 0, 2], 0.5):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "gamma-function",
+   "title": "Gamma Function",
+   "chapterId": "special-functions",
+   "content": "# Gamma Function\n\nThe **Gamma function** $\\Gamma(n)$ generalizes the factorial to real (and complex) numbers:\n\n$$\\Gamma(n) = \\int_0^\\infty t^{n-1} e^{-t}\\, dt$$\n\nFor positive integers: $\\Gamma(n) = (n-1)!$\n\n## Key Properties\n\n- **Recurrence:** $\\Gamma(n+1) = n\\, \\Gamma(n)$\n- **Half-integer:** $\\Gamma(1/2) = \\sqrt{\\pi}$, $\\Gamma(3/2) = \\frac{1}{2}\\sqrt{\\pi}$\n- **Reflection formula:** $\\Gamma(x)\\, \\Gamma(1-x) = \\frac{\\pi}{\\sin(\\pi x)}$\n\n## Stirling's Approximation\n\nFor large $n$, the log-gamma function is approximated by:\n\n$$\\ln \\Gamma(n) \\approx \\left(n - \\tfrac{1}{2}\\right) \\ln n - n + \\tfrac{1}{2} \\ln(2\\pi)$$\n\nThis is the basis for `log_gamma(n)`.\n\n## Lanczos Approximation\n\nThe **Lanczos approximation** computes $\\Gamma(z)$ accurately for positive reals using a set of precomputed coefficients. For $n \\geq 0.5$, let $z = n - 1$:\n\n$$\\Gamma(z+1) = \\sqrt{2\\pi}\\, t^{z+0.5}\\, e^{-t}\\, A_g(z)$$\n\nwhere $t = z + g + 0.5$ and:\n\n$$A_g(z) = c_0 + \\sum_{k=1}^{g+1} \\frac{c_k}{z + k}$$\n\nFor $n < 0.5$, use the reflection formula:\n\n$$\\Gamma(n) = \\frac{\\pi}{\\sin(\\pi n)\\, \\Gamma(1-n)}$$\n\n## Beta Function\n\nThe **Beta function** is defined as:\n\n$$B(a, b) = \\frac{\\Gamma(a)\\, \\Gamma(b)}{\\Gamma(a+b)} = \\int_0^1 t^{a-1}(1-t)^{b-1}\\, dt$$\n\nIt arises in probability (Beta distribution), combinatorics, and integration.\n\n## Your Task\n\nImplement `gamma` using the Lanczos approximation with $g=7$ and the 9-coefficient vector below. Implement `log_gamma` using Stirling's approximation. Implement `beta_function` using the Gamma function.\n\nLanczos coefficients (g=7):\n```\n[0.99999999999980993, 676.5203681218851, -1259.1392167224028,\n 771.32342877765313, -176.61502916214059, 12.507343278686905,\n -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7]\n```\n",
+   "starterCode": "import math\n\ndef gamma(n):\n    pass\n\ndef log_gamma(n):\n    pass\n\ndef beta_function(a, b):\n    pass\n",
+   "solution": "import math\n\ndef gamma(n):\n    if n < 0.5:\n        return math.pi / (math.sin(math.pi * n) * gamma(1.0 - n))\n    z = n - 1.0\n    g = 7\n    p = [\n        0.99999999999980993,\n        676.5203681218851,\n        -1259.1392167224028,\n        771.32342877765313,\n        -176.61502916214059,\n        12.507343278686905,\n        -0.13857109526572012,\n        9.9843695780195716e-6,\n        1.5056327351493116e-7,\n    ]\n    x = p[0]\n    for i in range(1, g + 2):\n        x += p[i] / (z + i)\n    t = z + g + 0.5\n    return math.sqrt(2.0 * math.pi) * t ** (z + 0.5) * math.exp(-t) * x\n\ndef log_gamma(n):\n    return (n - 0.5) * math.log(n) - n + 0.5 * math.log(2.0 * math.pi)\n\ndef beta_function(a, b):\n    return gamma(a) * gamma(b) / gamma(a + b)\n",
+   "tests": [
+    {
+     "name": "gamma(5) = 24",
+     "expected": "24.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{gamma(5):.4f}\")"
+    },
+    {
+     "name": "gamma(0.5) = sqrt(pi)",
+     "expected": "1.7725\n",
+     "code": "{{FUNC}}\nprint(f\"{gamma(0.5):.4f}\")"
+    },
+    {
+     "name": "gamma(1.5) = 0.5*sqrt(pi)",
+     "expected": "0.8862\n",
+     "code": "{{FUNC}}\nprint(f\"{gamma(1.5):.4f}\")"
+    },
+    {
+     "name": "beta(2, 3) = 1/12",
+     "expected": "0.0833\n",
+     "code": "{{FUNC}}\nprint(f\"{beta_function(2, 3):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "bessel",
+   "title": "Bessel Functions",
+   "chapterId": "special-functions",
+   "content": "# Bessel Functions\n\n**Bessel functions** $J_n(x)$ are solutions to Bessel's differential equation:\n\n$$x^2 y'' + x y' + (x^2 - n^2) y = 0$$\n\nThey arise in problems with cylindrical symmetry: heat conduction in cylinders, electromagnetic waveguides, and quantum mechanics in cylindrical potentials.\n\n## Series Definition\n\nThe Bessel function of the first kind of order $n$ is defined by the convergent series:\n\n$$J_n(x) = \\sum_{m=0}^{\\infty} \\frac{(-1)^m}{m!\\, \\Gamma(m+n+1)} \\left(\\frac{x}{2}\\right)^{2m+n}$$\n\nFor integer $n$, $\\Gamma(m+n+1) = (m+n)!$, so the series simplifies.\n\nThe first few values:\n- $J_0(0) = 1$, $J_0(2.4048) \\approx 0$ (first zero)\n- $J_1(0) = 0$, $J_1(1) \\approx 0.4401$\n\n## Recurrence Relation\n\nGiven $J_0$ and $J_1$, higher orders are computed by the **forward recurrence**:\n\n$$J_{n+1}(x) = \\frac{2n}{x} J_n(x) - J_{n-1}(x)$$\n\nThis recurrence is numerically stable for computing $J_n$ when going upward in $n$ at fixed $x > 0$.\n\n## Important Zeros\n\n| Function | First zero | Second zero |\n|----------|-----------|-------------|\n| $J_0(x)$ | 2.4048    | 5.5201      |\n| $J_1(x)$ | 3.8317    | 7.0156      |\n\nThese zeros determine the resonant frequencies in cylindrical cavities.\n\n## Wronskian\n\nThe Wronskian of $J_0$ and $J_1$ satisfies:\n\n$$J_0(x) J_1'(x) - J_1(x) J_0'(x) = -\\frac{1}{x}$$\n\nThis identity is a consequence of Bessel's equation and can be used to check numerical accuracy.\n\n## Your Task\n\nImplement the three Bessel function routines. Use 20-term series for $J_0$ and $J_1$. For $\\Gamma(m+n+1)$ with integer $n$, you may use the factorial $(m+n)!$. Use only Python's `math` module.\n",
+   "starterCode": "import math\n\ndef bessel_J0(x):\n    pass\n\ndef bessel_J1(x):\n    pass\n\ndef bessel_Jn(n, x):\n    pass\n",
+   "solution": "import math\n\ndef bessel_J0(x):\n    def factorial(k):\n        result = 1\n        for i in range(2, k + 1):\n            result *= i\n        return result\n    result = 0.0\n    for m in range(20):\n        term = ((-1) ** m) / (factorial(m) ** 2) * (x / 2.0) ** (2 * m)\n        result += term\n    return result\n\ndef bessel_J1(x):\n    def factorial(k):\n        result = 1\n        for i in range(2, k + 1):\n            result *= i\n        return result\n    result = 0.0\n    for m in range(20):\n        term = ((-1) ** m) / (factorial(m) * factorial(m + 1)) * (x / 2.0) ** (2 * m + 1)\n        result += term\n    return result\n\ndef bessel_Jn(n, x):\n    if n == 0:\n        return bessel_J0(x)\n    if n == 1:\n        return bessel_J1(x)\n    j_prev = bessel_J0(x)\n    j_curr = bessel_J1(x)\n    for k in range(1, n):\n        j_next = (2.0 * k / x) * j_curr - j_prev\n        j_prev = j_curr\n        j_curr = j_next\n    return j_curr\n",
+   "tests": [
+    {
+     "name": "J0(0) = 1",
+     "expected": "1.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{bessel_J0(0):.4f}\")"
+    },
+    {
+     "name": "J0(2.4048) ≈ 0 (first zero)",
+     "expected": "0.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{bessel_J0(2.4048):.4f}\")"
+    },
+    {
+     "name": "J1(1.0)",
+     "expected": "0.4401\n",
+     "code": "{{FUNC}}\nprint(f\"{bessel_J1(1.0):.4f}\")"
+    },
+    {
+     "name": "J2(1.0) via recurrence",
+     "expected": "0.1149\n",
+     "code": "{{FUNC}}\nprint(f\"{bessel_Jn(2, 1.0):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "hermite",
+   "title": "Hermite Polynomials",
+   "chapterId": "special-functions",
+   "content": "# Hermite Polynomials\n\n**Hermite polynomials** (physicists' convention) $H_n(x)$ appear as the eigenfunctions of the quantum harmonic oscillator. They satisfy the differential equation:\n\n$$H_n''(x) - 2x\\, H_n'(x) + 2n\\, H_n(x) = 0$$\n\n## Three-Term Recurrence\n\nThe most efficient way to evaluate $H_n(x)$ is via the recurrence relation:\n\n$$H_0(x) = 1, \\quad H_1(x) = 2x$$\n\n$$H_{n+1}(x) = 2x\\, H_n(x) - 2n\\, H_{n-1}(x)$$\n\nThe first few polynomials are:\n\n| $n$ | $H_n(x)$ |\n|-----|----------|\n| 0 | $1$ |\n| 1 | $2x$ |\n| 2 | $4x^2 - 2$ |\n| 3 | $8x^3 - 12x$ |\n| 4 | $16x^4 - 48x^2 + 12$ |\n\n## Quantum Harmonic Oscillator\n\nThe normalized energy eigenstates of the quantum harmonic oscillator (in dimensionless units) are:\n\n$$\\psi_n(x) = \\frac{1}{\\sqrt{2^n\\, n!\\, \\sqrt{\\pi}}}\\, H_n(x)\\, e^{-x^2/2}$$\n\nThese satisfy $\\int_{-\\infty}^{\\infty} |\\psi_n(x)|^2\\, dx = 1$.\n\nThe probability density of finding the particle at position $x$ in state $n$ is:\n\n$$P_n(x) = |\\psi_n(x)|^2 = \\frac{H_n(x)^2\\, e^{-x^2}}{2^n\\, n!\\, \\sqrt{\\pi}}$$\n\n## Your Task\n\nImplement `hermite_H(n, x)` using the three-term recurrence. Implement `qho_wavefunction(n, x)` for the normalized wavefunction $\\psi_n(x)$. Implement `qho_probability(n, x)` for the probability density $|\\psi_n(x)|^2$.\n\nAll constants (factorials, normalization, etc.) must be computed inside the function bodies.\n",
+   "starterCode": "import math\n\ndef hermite_H(n, x):\n    pass\n\ndef qho_wavefunction(n, x):\n    pass\n\ndef qho_probability(n, x):\n    pass\n",
+   "solution": "import math\n\ndef hermite_H(n, x):\n    if n == 0:\n        return 1.0\n    elif n == 1:\n        return 2.0 * x\n    h_prev2 = 1.0\n    h_prev1 = 2.0 * x\n    for k in range(1, n):\n        h = 2.0 * x * h_prev1 - 2.0 * k * h_prev2\n        h_prev2 = h_prev1\n        h_prev1 = h\n    return h_prev1\n\ndef qho_wavefunction(n, x):\n    norm = 1.0 / math.sqrt(2**n * math.factorial(n) * math.sqrt(math.pi))\n    return norm * hermite_H(n, x) * math.exp(-x**2 / 2.0)\n\ndef qho_probability(n, x):\n    psi = qho_wavefunction(n, x)\n    return psi ** 2\n",
+   "tests": [
+    {
+     "name": "hermite_H(0, 1.0) = 1",
+     "expected": "1.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{hermite_H(0, 1.0):.4f}\")"
+    },
+    {
+     "name": "hermite_H(2, 1.0) = 2",
+     "expected": "2.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{hermite_H(2, 1.0):.4f}\")"
+    },
+    {
+     "name": "hermite_H(3, 0.5) = -5",
+     "expected": "-5.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{hermite_H(3, 0.5):.4f}\")"
+    },
+    {
+     "name": "qho_wavefunction(0, 0.0) = pi^(-1/4)",
+     "expected": "0.7511\n",
+     "code": "{{FUNC}}\nprint(f\"{qho_wavefunction(0, 0.0):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "heat-equation",
+   "title": "Heat Equation",
+   "chapterId": "pdes",
+   "content": "# Heat Equation\n\nThe **1D heat equation** describes how temperature $u(x, t)$ diffuses through a material:\n\n$$\\frac{\\partial u}{\\partial t} = \\alpha\\, \\frac{\\partial^2 u}{\\partial x^2}$$\n\nwhere $\\alpha > 0$ is the thermal diffusivity.\n\n## Separation of Variables\n\nFor the rod $x \\in [0, L]$ with **Dirichlet boundary conditions** $u(0,t) = u(L,t) = 0$ and initial condition $u(x, 0) = f(x)$, the solution is:\n\n$$u(x, t) = \\sum_{n=1}^{\\infty} B_n \\sin\\!\\left(\\frac{n\\pi x}{L}\\right) \\exp\\!\\left(-\\alpha\\left(\\frac{n\\pi}{L}\\right)^2 t\\right)$$\n\n## Fourier Coefficients\n\nThe Fourier sine coefficients $B_n$ are determined by projecting the initial condition onto the sine basis:\n\n$$B_n = \\frac{2}{L} \\int_0^L f(x) \\sin\\!\\left(\\frac{n\\pi x}{L}\\right) dx$$\n\nEach mode $n$ decays exponentially in time with rate $\\alpha(n\\pi/L)^2$. High-frequency modes decay fastest — this is why heat smooths out sharp features rapidly.\n\n## Numerical Integration\n\nGiven $f$ sampled on a uniform grid of $N_{\\text{grid}}$ interior points $x_k = k \\cdot L / N_{\\text{grid}}$ for $k = 1, \\ldots, N_{\\text{grid}} - 1$, approximate the integral with the rectangle rule:\n\n$$B_n \\approx \\frac{2}{L} \\sum_{k=1}^{N_{\\text{grid}}-1} f(x_k) \\sin\\!\\left(\\frac{n\\pi x_k}{L}\\right) \\Delta x$$\n\nwhere $\\Delta x = L / N_{\\text{grid}}$.\n\n## Example\n\nFor $f(x) = \\sin(\\pi x / L)$, only $B_1 = 1$ is nonzero (all other $B_n = 0$), giving:\n\n$$u(x, t) = \\sin\\!\\left(\\frac{\\pi x}{L}\\right) e^{-\\alpha(\\pi/L)^2 t}$$\n\nThe temperature profile maintains its sinusoidal shape but decays uniformly.\n\n## Your Task\n\nImplement `heat_coefficient_Bn(f_values, L, n, N_grid=100)` where `f_values` is a list of $N_{\\text{grid}}-1$ interior sample values. Implement `heat_solution(x, t, alpha, L, Bn_list)` that evaluates the series given a precomputed list $[B_1, B_2, \\ldots]$. Implement `heat_series(x, t, alpha, L, f_values, N_terms=10)` that computes coefficients and evaluates the solution in one call.\n",
+   "starterCode": "import math\n\ndef heat_coefficient_Bn(f_values, L, n, N_grid=100):\n    pass\n\ndef heat_solution(x, t, alpha, L, Bn_list):\n    pass\n\ndef heat_series(x, t, alpha, L, f_values, N_terms=10):\n    pass\n",
+   "solution": "import math\n\ndef heat_coefficient_Bn(f_values, L, n, N_grid=100):\n    dx = L / N_grid\n    total = 0.0\n    for i, fval in enumerate(f_values):\n        x = (i + 1) * dx\n        total += fval * math.sin(n * math.pi * x / L) * dx\n    return (2.0 / L) * total\n\ndef heat_solution(x, t, alpha, L, Bn_list):\n    result = 0.0\n    for i, Bn in enumerate(Bn_list):\n        n = i + 1\n        result += Bn * math.sin(n * math.pi * x / L) * math.exp(-alpha * (n * math.pi / L)**2 * t)\n    return result\n\ndef heat_series(x, t, alpha, L, f_values, N_terms=10):\n    Bn_list = [heat_coefficient_Bn(f_values, L, n) for n in range(1, N_terms + 1)]\n    return heat_solution(x, t, alpha, L, Bn_list)\n",
+   "tests": [
+    {
+     "name": "Bn for sin(pi*x/L) initial condition",
+     "expected": "1.0000\n",
+     "code": "{{FUNC}}\nimport math\nf_vals = [math.sin(math.pi * k / 100) for k in range(1, 100)]\nprint(f\"{heat_coefficient_Bn(f_vals, 1.0, 1):.4f}\")"
+    },
+    {
+     "name": "heat_solution at x=0.5, t=0.1, alpha=1",
+     "expected": "0.3727\n",
+     "code": "{{FUNC}}\nprint(f\"{heat_solution(0.5, 0.1, 1.0, 1.0, [1.0]):.4f}\")"
+    },
+    {
+     "name": "heat_solution at t=0 equals initial condition",
+     "expected": "1.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{heat_solution(0.5, 0.0, 1.0, 1.0, [1.0]):.4f}\")"
+    },
+    {
+     "name": "heat_solution at x=0.25, t=0.1",
+     "expected": "0.2635\n",
+     "code": "{{FUNC}}\nprint(f\"{heat_solution(0.25, 0.1, 1.0, 1.0, [1.0]):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "wave-equation",
+   "title": "Wave Equation",
+   "chapterId": "pdes",
+   "content": "# Wave Equation\n\nThe **1D wave equation** governs the propagation of waves (sound, light, strings):\n\n$$\\frac{\\partial^2 u}{\\partial t^2} = c^2\\, \\frac{\\partial^2 u}{\\partial x^2}$$\n\nwhere $c$ is the wave speed.\n\n## d'Alembert's Solution\n\nFor an **infinite domain** with initial displacement $f(x)$ and initial velocity $g(x)$, the general solution is:\n\n$$u(x, t) = \\frac{f(x - ct) + f(x + ct)}{2} + \\frac{1}{2c} \\int_{x-ct}^{x+ct} g(s)\\, ds$$\n\nThis has a beautiful physical interpretation: the wave splits into a right-traveling copy and a left-traveling copy of the initial displacement, each at speed $c$.\n\nFor zero initial velocity ($g = 0$):\n\n$$u(x, t) = \\frac{f(x - ct) + f(x + ct)}{2}$$\n\n## Standing Waves\n\nOn a finite domain $[0, L]$ with Dirichlet boundary conditions, the normal modes are **standing waves**:\n\n$$u_n(x, t) = \\sin\\!\\left(\\frac{n\\pi x}{L}\\right) \\cos\\!\\left(\\frac{n\\pi c t}{L}\\right)$$\n\nThe angular frequencies are $\\omega_n = n\\pi c / L$, giving the harmonic series of the string.\n\n## Dispersion Relation\n\nFor a non-dispersive medium, the **dispersion relation** is:\n\n$$\\omega = c\\, k$$\n\nThe **phase velocity** (speed of a wave crest) equals the **group velocity** (speed of energy transport):\n\n$$v_{\\text{phase}} = \\frac{\\omega}{k} = c$$\n\n## Your Task\n\nImplement `dalembert(x, t, c, f_func, g_func=None)` using d'Alembert's formula. If `g_func` is provided, integrate numerically using 100 midpoint steps; if `g_func=None`, use zero initial velocity. Implement `standing_wave(x, t, c, L, n=1)` for the $n$-th normal mode. Implement `wave_phase_velocity(omega, k)` returning $\\omega/k$.\n",
+   "starterCode": "import math\n\ndef dalembert(x, t, c, f_func, g_func=None):\n    pass\n\ndef standing_wave(x, t, c, L, n=1):\n    pass\n\ndef wave_phase_velocity(omega, k):\n    pass\n",
+   "solution": "import math\n\ndef dalembert(x, t, c, f_func, g_func=None):\n    result = (f_func(x - c * t) + f_func(x + c * t)) / 2.0\n    if g_func is not None:\n        a = x - c * t\n        b = x + c * t\n        n_steps = 100\n        h = (b - a) / n_steps\n        integral = 0.0\n        for i in range(n_steps):\n            s = a + (i + 0.5) * h\n            integral += g_func(s) * h\n        result += integral / (2.0 * c)\n    return result\n\ndef standing_wave(x, t, c, L, n=1):\n    return math.sin(n * math.pi * x / L) * math.cos(n * math.pi * c * t / L)\n\ndef wave_phase_velocity(omega, k):\n    return omega / k\n",
+   "tests": [
+    {
+     "name": "standing_wave at t=0 is pure spatial mode",
+     "expected": "1.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{standing_wave(0.5, 0.0, 1.0, 1.0):.4f}\")"
+    },
+    {
+     "name": "standing_wave at quarter period is zero",
+     "expected": "0.0000\n",
+     "code": "{{FUNC}}\nimport math\nprint(f\"{standing_wave(0.5, 0.5, 1.0, 1.0):.4f}\")"
+    },
+    {
+     "name": "d'Alembert with Gaussian initial displacement",
+     "expected": "0.1840\n",
+     "code": "{{FUNC}}\nimport math\nprint(f\"{dalembert(2.0, 1.0, 1.0, lambda x: math.exp(-x**2)):.4f}\")"
+    },
+    {
+     "name": "wave phase velocity omega/k",
+     "expected": "5.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{wave_phase_velocity(10.0, 2.0):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "euler-lagrange",
+   "title": "Euler-Lagrange Equation",
+   "chapterId": "variational",
+   "content": "# Euler-Lagrange Equation\n\nThe **calculus of variations** asks: which function $y(x)$ extremizes the functional\n\n$$S[y] = \\int_{x_1}^{x_2} L(x, y, y')\\, dx$$\n\nwhere $L$ is the **Lagrangian density**? The answer is the **Euler-Lagrange equation**:\n\n$$\\frac{d}{dx}\\!\\left(\\frac{\\partial L}{\\partial y'}\\right) - \\frac{\\partial L}{\\partial y} = 0$$\n\n## Classic Examples\n\n**Shortest path:** $L = \\sqrt{1 + y'^2}$. The E-L equation gives $y'' = 0$, i.e., a straight line.\n\n**Brachistochrone:** The curve of fastest descent under gravity is a **cycloid**, found by minimizing the travel time functional.\n\n**Simple pendulum:** The Lagrangian $L = T - V = \\tfrac{1}{2}ml^2\\dot\\theta^2 - mgl(1-\\cos\\theta)$ gives the equation of motion:\n\n$$\\ddot\\theta + \\frac{g}{l}\\sin\\theta = 0$$\n\nIn the **small-angle approximation** ($\\sin\\theta \\approx \\theta$), this becomes simple harmonic motion with angular frequency $\\omega = \\sqrt{g/l}$.\n\n## Pendulum Period\n\nThe small-angle period is:\n\n$$T = 2\\pi\\sqrt{\\frac{l}{g}}$$\n\nThe **small-angle solution** is $\\theta(t) = \\theta_0 \\cos(\\omega t + \\phi)$.\n\n## Numerical Action\n\nGiven discrete sample points $(x_i, y_i)$, approximate $S[y]$ numerically:\n\n1. Estimate $y'_i \\approx (y_{i+1} - y_i) / (x_{i+1} - x_i)$ (forward difference).\n2. Evaluate $L$ at the midpoint of each interval.\n3. Sum: $S \\approx \\sum_i L(x_{\\text{mid}}, y_{\\text{mid}}, y'_i)\\, \\Delta x_i$.\n\n## Your Task\n\nImplement `action(L_func, y_values, x_values)` using the midpoint-rectangle rule above. Implement `pendulum_period_s(l_m, g=9.81)` for the small-angle period. Implement `pendulum_angle_rad(t_s, theta0_rad, l_m, g=9.81)` for the small-angle trajectory $\\theta_0 \\cos(\\omega t)$.\n\nAll constants must be computed inside the function bodies.\n",
+   "starterCode": "import math\n\ndef action(L_func, y_values, x_values):\n    pass\n\ndef pendulum_period_s(l_m, g=9.81):\n    pass\n\ndef pendulum_angle_rad(t_s, theta0_rad, l_m, g=9.81):\n    pass\n",
+   "solution": "import math\n\ndef action(L_func, y_values, x_values):\n    total = 0.0\n    n = len(x_values)\n    for i in range(n - 1):\n        dx = x_values[i + 1] - x_values[i]\n        yp = (y_values[i + 1] - y_values[i]) / dx\n        x_mid = (x_values[i] + x_values[i + 1]) / 2.0\n        y_mid = (y_values[i] + y_values[i + 1]) / 2.0\n        total += L_func(y_mid, yp, x_mid) * dx\n    return total\n\ndef pendulum_period_s(l_m, g=9.81):\n    return 2.0 * math.pi * math.sqrt(l_m / g)\n\ndef pendulum_angle_rad(t_s, theta0_rad, l_m, g=9.81):\n    omega = math.sqrt(g / l_m)\n    return theta0_rad * math.cos(omega * t_s)\n",
+   "tests": [
+    {
+     "name": "pendulum period for l=1m",
+     "expected": "2.0061\n",
+     "code": "{{FUNC}}\nprint(f\"{pendulum_period_s(1.0):.4f}\")"
+    },
+    {
+     "name": "pendulum period for l=0.25m",
+     "expected": "1.0030\n",
+     "code": "{{FUNC}}\nprint(f\"{pendulum_period_s(0.25):.4f}\")"
+    },
+    {
+     "name": "pendulum angle at t=0.5s",
+     "expected": "0.0005\n",
+     "code": "{{FUNC}}\nprint(f\"{pendulum_angle_rad(0.5, 0.1, 1.0):.4f}\")"
+    },
+    {
+     "name": "action of y'=1 (straight line, L=y'^2) equals 1",
+     "expected": "1.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{action(lambda y, yp, x: yp**2, [0, 0.5, 1.0], [0, 0.5, 1.0]):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "runge-kutta",
+   "title": "Runge-Kutta Method",
+   "chapterId": "numerical",
+   "content": "# Runge-Kutta 4th Order Method\n\nThe **Runge-Kutta 4th order method (RK4)** is the workhorse numerical integrator for ordinary differential equations $dy/dx = f(x, y)$. It achieves $O(h^4)$ global accuracy by sampling the slope at four points per step.\n\n## RK4 Algorithm\n\nGiven the current state $(x_n, y_n)$ and step size $h$:\n\n$$k_1 = h\\, f(x_n,\\, y_n)$$\n$$k_2 = h\\, f\\!\\left(x_n + \\tfrac{h}{2},\\, y_n + \\tfrac{k_1}{2}\\right)$$\n$$k_3 = h\\, f\\!\\left(x_n + \\tfrac{h}{2},\\, y_n + \\tfrac{k_2}{2}\\right)$$\n$$k_4 = h\\, f(x_n + h,\\, y_n + k_3)$$\n\n$$y_{n+1} = y_n + \\frac{k_1 + 2k_2 + 2k_3 + k_4}{6}$$\n\nThe weighted average gives RK4 its 4th-order accuracy: inner slopes are counted twice.\n\n## Harmonic Oscillator System\n\nThe harmonic oscillator $\\ddot{y} + \\omega^2 y = 0$ can be rewritten as a **system of two first-order ODEs**:\n\n$$\\frac{dy}{dt} = v, \\qquad \\frac{dv}{dt} = -\\omega^2 y$$\n\nRK4 is applied to both equations simultaneously at each step. With initial conditions $y(0) = 1$, $v(0) = 0$, the exact solution is $y(t) = \\cos(\\omega t)$.\n\n## Accuracy vs. Step Size\n\n| Step size $h$ | Global error for $dy/dx = y$ |\n|--------------|-------------------------------|\n| 0.1 | $\\sim 10^{-7}$ |\n| 0.01 | $\\sim 10^{-11}$ |\n\n## Your Task\n\nImplement `rk4_step(f, x, y, h)` that advances the solution by one step and returns the new $y$ value. Implement `rk4_solve(f, x0, y0, x_end, h)` that returns a list of `(x, y)` tuples for the full solution. Implement `harmonic_oscillator_rk4(omega, t_end, y0=1.0, v0=0.0, h=0.01)` that solves the harmonic oscillator system and returns `(t_values, y_values)` as lists.\n",
+   "starterCode": "import math\n\ndef rk4_step(f, x, y, h):\n    pass\n\ndef rk4_solve(f, x0, y0, x_end, h):\n    pass\n\ndef harmonic_oscillator_rk4(omega, t_end, y0=1.0, v0=0.0, h=0.01):\n    pass\n",
+   "solution": "import math\n\ndef rk4_step(f, x, y, h):\n    k1 = h * f(x, y)\n    k2 = h * f(x + h / 2.0, y + k1 / 2.0)\n    k3 = h * f(x + h / 2.0, y + k2 / 2.0)\n    k4 = h * f(x + h, y + k3)\n    return y + (k1 + 2.0 * k2 + 2.0 * k3 + k4) / 6.0\n\ndef rk4_solve(f, x0, y0, x_end, h):\n    results = [(x0, y0)]\n    x, y = x0, y0\n    while x < x_end - 1e-12:\n        y = rk4_step(f, x, y, h)\n        x += h\n        results.append((x, y))\n    return results\n\ndef harmonic_oscillator_rk4(omega, t_end, y0=1.0, v0=0.0, h=0.01):\n    t, y, v = 0.0, y0, v0\n    t_vals = [t]\n    y_vals = [y]\n    while t < t_end - 1e-12:\n        k1y = h * v\n        k1v = h * (-omega**2 * y)\n        k2y = h * (v + k1v / 2.0)\n        k2v = h * (-omega**2 * (y + k1y / 2.0))\n        k3y = h * (v + k2v / 2.0)\n        k3v = h * (-omega**2 * (y + k2y / 2.0))\n        k4y = h * (v + k3v)\n        k4v = h * (-omega**2 * (y + k3y))\n        y += (k1y + 2.0 * k2y + 2.0 * k3y + k4y) / 6.0\n        v += (k1v + 2.0 * k2v + 2.0 * k3v + k4v) / 6.0\n        t += h\n        t_vals.append(t)\n        y_vals.append(y)\n    return (t_vals, y_vals)\n",
+   "tests": [
+    {
+     "name": "rk4_step matches e^0.1 for dy/dx=y",
+     "expected": "1.1052\n",
+     "code": "{{FUNC}}\nprint(f\"{rk4_step(lambda x, y: y, 0, 1, 0.1):.4f}\")"
+    },
+    {
+     "name": "rk4_solve matches e^1 for dy/dx=y",
+     "expected": "2.7183\n",
+     "code": "{{FUNC}}\nsol = rk4_solve(lambda x, y: y, 0, 1, 1, 0.01)\nprint(f\"{sol[-1][1]:.4f}\")"
+    },
+    {
+     "name": "harmonic oscillator at t=pi gives cos(pi)=-1",
+     "expected": "-1.0000\n",
+     "code": "{{FUNC}}\nimport math\nt_vals, y_vals = harmonic_oscillator_rk4(1.0, math.pi)\nprint(f\"{y_vals[-1]:.4f}\")"
+    },
+    {
+     "name": "harmonic oscillator omega=2 at t=pi gives cos(2pi)≈0.9999",
+     "expected": "0.9999\n",
+     "code": "{{FUNC}}\nimport math\nt_vals, y_vals = harmonic_oscillator_rk4(2.0, math.pi)\nprint(f\"{y_vals[-1]:.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "laplace-transform",
+   "title": "Laplace Transform",
+   "chapterId": "transforms",
+   "content": "# Laplace Transform\n\nThe **Laplace transform** converts a time-domain function f(t) into a complex-frequency-domain function F(s):\n\n$$F(s) = \\mathcal{L}\\{f(t)\\} = \\int_0^{\\infty} f(t)\\, e^{-st}\\, dt$$\n\nIt is one of the most powerful tools in mathematical physics, turning differential equations into algebraic ones.\n\n## Common Transform Pairs\n\n| f(t) | F(s) |\n|------|------|\n| 1 | 1/s |\n| $e^{at}$ | $1/(s-a)$ |\n| $\\sin(\\omega t)$ | $\\omega/(s^2+\\omega^2)$ |\n| $\\cos(\\omega t)$ | $s/(s^2+\\omega^2)$ |\n| $t^n$ | $n!/s^{n+1}$ |\n\n## The Convolution Theorem\n\nIf $F(s) = \\mathcal{L}\\{f\\}$ and $G(s) = \\mathcal{L}\\{g\\}$, then:\n\n$$\\mathcal{L}\\{f * g\\} = F(s)\\cdot G(s)$$\n\nwhere the convolution is $$(f*g)(t) = \\int_0^t f(\\tau) g(t-\\tau)\\, d\\tau$$\n\nThis makes solving linear ODEs with initial conditions straightforward: apply the transform, solve the algebraic equation, then invert.\n\n## Numerical Laplace Transform\n\nFor functions without a closed-form transform, we approximate:\n\n$$F(s) \\approx \\sum_{i=0}^{N-1} f(t_i)\\, e^{-s\\, t_i}\\, \\Delta t$$\n\nwhere $t_i = i \\cdot \\Delta t$ and $\\Delta t = T_{\\max}/N$. This rectangle-rule quadrature works well when f(t) decays fast enough that the tail beyond $T_{\\max}$ is negligible.\n\n## Implementation\n\nImplement the following functions:\n\n- `laplace_exp(a, s)` — analytic: returns $1/(s-a)$\n- `laplace_sin(omega, s)` — analytic: returns $\\omega/(s^2+\\omega^2)$\n- `laplace_cos(omega, s)` — analytic: returns $s/(s^2+\\omega^2)$\n- `laplace_tn(n, s)` — analytic: returns $n!/s^{n+1}$\n- `laplace_numerical(f_func, s, T_max=20, N=10000)` — numerical rectangle-rule approximation\n\n```python\nimport math\n\ndef laplace_exp(a, s):\n    return 1.0 / (s - a)\n\ndef laplace_sin(omega, s):\n    return omega / (s**2 + omega**2)\n```\n",
+   "starterCode": "import math\n\ndef laplace_exp(a, s):\n    pass\n\ndef laplace_sin(omega, s):\n    pass\n\ndef laplace_cos(omega, s):\n    pass\n\ndef laplace_tn(n, s):\n    pass\n\ndef laplace_numerical(f_func, s, T_max=20, N=10000):\n    pass\n",
+   "solution": "import math\n\ndef laplace_exp(a, s):\n    return 1.0 / (s - a)\n\ndef laplace_sin(omega, s):\n    return omega / (s**2 + omega**2)\n\ndef laplace_cos(omega, s):\n    return s / (s**2 + omega**2)\n\ndef laplace_tn(n, s):\n    factorial_n = math.factorial(n)\n    return factorial_n / s**(n + 1)\n\ndef laplace_numerical(f_func, s, T_max=20, N=10000):\n    dt = T_max / N\n    total = 0.0\n    for i in range(N):\n        t = i * dt\n        total += f_func(t) * math.exp(-s * t) * dt\n    return total\n",
+   "tests": [
+    {
+     "name": "laplace_sin(2.0, 3.0) = omega/(s^2+omega^2) = 2/13",
+     "expected": "0.1538\n",
+     "code": "{{FUNC}}\nprint(f\"{laplace_sin(2.0, 3.0):.4f}\")"
+    },
+    {
+     "name": "laplace_cos(2.0, 3.0) = s/(s^2+omega^2) = 3/13",
+     "expected": "0.2308\n",
+     "code": "{{FUNC}}\nprint(f\"{laplace_cos(2.0, 3.0):.4f}\")"
+    },
+    {
+     "name": "laplace_tn(2, 2.0) = 2!/2^3 = 0.25",
+     "expected": "0.2500\n",
+     "code": "{{FUNC}}\nprint(f\"{laplace_tn(2, 2.0):.4f}\")"
+    },
+    {
+     "name": "laplace_numerical of exp(-t) at s=2 ≈ 1/3",
+     "expected": "0.3343\n",
+     "code": "{{FUNC}}\nprint(f\"{laplace_numerical(lambda t: math.exp(-t), 2.0):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "greens-functions",
+   "title": "Green's Functions",
+   "chapterId": "pdes",
+   "content": "# Green's Functions\n\nA **Green's function** is the impulse response of a differential operator — the solution when the source term is a Dirac delta. If $\\mathcal{L}$ is a linear differential operator, then:\n\n$$\\mathcal{L}\\, G(\\mathbf{r}, \\mathbf{r}') = \\delta(\\mathbf{r} - \\mathbf{r}')$$\n\nOnce we have G, the solution to $\\mathcal{L}\\, u = f$ is:\n\n$$u(\\mathbf{r}) = \\int G(\\mathbf{r}, \\mathbf{r}')\\, f(\\mathbf{r}')\\, d\\mathbf{r}'$$\n\n## 1D Poisson Equation\n\nFor $-d^2u/dx^2 = f(x)$ on $[0, L]$ with $u(0) = u(L) = 0$:\n\n$$G(x, x') = \\frac{1}{L} \\min(x, x')\\bigl(L - \\max(x, x')\\bigr)$$\n\nThis has a characteristic \"tent\" shape — it is continuous with a kink at $x = x'$.\n\nThe solution is then:\n\n$$u(x) = \\int_0^L G(x, x')\\, f(x')\\, dx'$$\n\nFor example, if $f(x) = 1$ (constant forcing), the solution is $u(x) = x(L-x)/2$ — a parabolic profile that satisfies the boundary conditions and the equation.\n\n## Free-Space Green's Function (1D Laplacian)\n\nIn 1D free space (no boundary conditions), the Green's function for $-d^2/dx^2$ is:\n\n$$G(x, x') = -\\frac{|x - x'|}{2}$$\n\n## Numerical Solution via Green's Function\n\nWe discretise $x'$ into $N$ points and approximate the integral as a sum:\n\n$$u(x) \\approx \\sum_{i=0}^{N-1} G(x, x_i')\\, f(x_i')\\, \\Delta x'$$\n\nwhere $x_i' = (i + 0.5) \\cdot L/N$ and $\\Delta x' = L/N$.\n\n## Implementation\n\n- `greens_1d_poisson(x, x_prime, L)` — returns $G(x, x')$ for the 1D Poisson problem\n- `greens_free_space_1d(x, x_prime)` — returns $-|x - x'|/2$\n- `poisson_solution(x, f_values, L, N=100)` — evaluates $u(x)$ by summing $G \\cdot f \\cdot \\Delta x$\n\n```python\nimport math\n\ndef greens_1d_poisson(x, x_prime, L):\n    return (1.0 / L) * min(x, x_prime) * (L - max(x, x_prime))\n```\n",
+   "starterCode": "import math\n\ndef greens_1d_poisson(x, x_prime, L):\n    pass\n\ndef greens_free_space_1d(x, x_prime):\n    pass\n\ndef poisson_solution(x, f_values, L, N=100):\n    pass\n",
+   "solution": "import math\n\ndef greens_1d_poisson(x, x_prime, L):\n    return (1.0 / L) * min(x, x_prime) * (L - max(x, x_prime))\n\ndef greens_free_space_1d(x, x_prime):\n    return -abs(x - x_prime) / 2.0\n\ndef poisson_solution(x, f_values, L, N=100):\n    dx = L / N\n    result = 0.0\n    for i in range(N):\n        x_prime = (i + 0.5) * dx\n        result += greens_1d_poisson(x, x_prime, L) * f_values[i] * dx\n    return result\n",
+   "tests": [
+    {
+     "name": "greens_1d_poisson(0.3, 0.7, 1.0) = 0.3 * 0.3 = 0.09",
+     "expected": "0.0900\n",
+     "code": "{{FUNC}}\nprint(f\"{greens_1d_poisson(0.3, 0.7, 1.0):.4f}\")"
+    },
+    {
+     "name": "greens_1d_poisson(0.5, 0.5, 1.0) = 0.5 * 0.5 = 0.25",
+     "expected": "0.2500\n",
+     "code": "{{FUNC}}\nprint(f\"{greens_1d_poisson(0.5, 0.5, 1.0):.4f}\")"
+    },
+    {
+     "name": "greens_free_space_1d(1.0, 3.0) = -|1-3|/2 = -1.0",
+     "expected": "-1.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{greens_free_space_1d(1.0, 3.0):.4f}\")"
+    },
+    {
+     "name": "poisson_solution with f=1 gives u(0.5) = 0.5*0.5/2 = 0.125",
+     "expected": "0.1250\n",
+     "code": "{{FUNC}}\nprint(f\"{poisson_solution(0.5, [1.0]*100, 1.0):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "perturbation-theory",
+   "title": "Perturbation Theory",
+   "chapterId": "quantum-methods",
+   "content": "# Perturbation Theory\n\n**Perturbation theory** lets us find approximate solutions to quantum systems that are \"close\" to a solvable one. We write the Hamiltonian as:\n\n$$H = H_0 + \\lambda H'$$\n\nwhere $H_0$ has known solutions $H_0 |n\\rangle = E_n^{(0)} |n\\rangle$ and $\\lambda H'$ is a small perturbation.\n\n## First-Order Energy Correction\n\nThe first-order correction to the energy of state $|n\\rangle$ is simply the expectation value of the perturbation:\n\n$$E_n^{(1)} = \\langle n | H' | n \\rangle = \\int \\psi_n^*(x)\\, H'(x)\\, \\psi_n(x)\\, dx$$\n\n## Particle in a Box\n\nThe **1D particle in a box** (infinite square well) on $[0, L]$ is a classic exactly solvable system:\n\n$$\\psi_n(x) = \\sqrt{\\frac{2}{L}} \\sin\\!\\left(\\frac{n\\pi x}{L}\\right), \\quad E_n^{(0)} = \\frac{n^2 \\pi^2 \\hbar^2}{2 m L^2}$$\n\nwith $n = 1, 2, 3, \\ldots$ (quantum number starts at 1).\n\n### Common Perturbations\n\n- **Constant perturbation** $H' = V_0$: correction is $E_n^{(1)} = V_0$ for all $n$ (the wavefunctions are already orthonormal and $\\int \\psi_n^2 = 1$).\n- **Linear ramp** $H' = V_0 x/L$: correction is $E_n^{(1)} = V_0/2$ for all $n$ (by symmetry of the sin² integral).\n\n## Physical Constants\n\nUsing SI units with $\\hbar = 1.055 \\times 10^{-34}$ J·s, $m_e = 9.109 \\times 10^{-31}$ kg, and $1\\,\\text{eV} = 1.602 \\times 10^{-19}$ J.\n\n## Implementation\n\n- `pib_wavefunction(x, n, L)` — $\\psi_n(x) = \\sqrt{2/L}\\sin(n\\pi x/L)$\n- `pib_energy_eV(n, L_nm)` — unperturbed energy in eV for a box of width $L_{\\text{nm}}$ nanometres\n- `first_order_correction(V_func, n, L, N=1000)` — numerically integrates $\\langle n|V|n\\rangle$ over $[0,L]$\n\n```python\nimport math\n\ndef pib_wavefunction(x, n, L):\n    return math.sqrt(2.0 / L) * math.sin(n * math.pi * x / L)\n\ndef pib_energy_eV(n, L_nm):\n    hbar = 1.055e-34\n    m = 9.109e-31\n    eV = 1.602e-19\n    L = L_nm * 1e-9\n    return n**2 * math.pi**2 * hbar**2 / (2 * m * L**2) / eV\n```\n",
+   "starterCode": "import math\n\ndef pib_wavefunction(x, n, L):\n    pass\n\ndef pib_energy_eV(n, L_nm):\n    pass\n\ndef first_order_correction(V_func, n, L, N=1000):\n    pass\n",
+   "solution": "import math\n\ndef pib_wavefunction(x, n, L):\n    return math.sqrt(2.0 / L) * math.sin(n * math.pi * x / L)\n\ndef pib_energy_eV(n, L_nm):\n    hbar = 1.055e-34\n    m = 9.109e-31\n    eV = 1.602e-19\n    L = L_nm * 1e-9\n    return n**2 * math.pi**2 * hbar**2 / (2 * m * L**2) / eV\n\ndef first_order_correction(V_func, n, L, N=1000):\n    dx = L / N\n    result = 0.0\n    for i in range(N):\n        x = (i + 0.5) * dx\n        psi = pib_wavefunction(x, n, L)\n        result += psi * V_func(x) * psi * dx\n    return result\n",
+   "tests": [
+    {
+     "name": "pib_energy_eV(1, 1.0) ground state of 1nm box",
+     "expected": "0.3764\n",
+     "code": "{{FUNC}}\nprint(f\"{pib_energy_eV(1, 1.0):.4f}\")"
+    },
+    {
+     "name": "pib_energy_eV(2, 1.0) = 4 * E_1",
+     "expected": "1.5056\n",
+     "code": "{{FUNC}}\nprint(f\"{pib_energy_eV(2, 1.0):.4f}\")"
+    },
+    {
+     "name": "first_order_correction with V=1 (constant) = 1.0",
+     "expected": "1.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{first_order_correction(lambda x: 1.0, 1, 1.0):.4f}\")"
+    },
+    {
+     "name": "first_order_correction with V=x (linear ramp) = L/2 = 0.5",
+     "expected": "0.5000\n",
+     "code": "{{FUNC}}\nprint(f\"{first_order_correction(lambda x: x, 1, 1.0):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "tensor-operations",
+   "title": "Tensor Operations",
+   "chapterId": "geometry",
+   "content": "# Tensor Operations\n\n**Tensors** are the natural language of modern physics — from the stress tensor in continuum mechanics to the Riemann curvature tensor in general relativity.\n\n## Transformation Law\n\nA rank-2 contravariant tensor transforms as:\n\n$$T'^{ij} = \\Lambda^i_{;k}\\, \\Lambda^j_{;l}\\, T^{kl}$$\n\nwhere $\\Lambda$ is the transformation matrix (Jacobian). This is just a double matrix multiplication.\n\n## The Metric Tensor\n\nThe **metric tensor** $g_{ij}$ encodes the geometry of space. It raises and lowers indices:\n\n$$T_i = g_{ij}\\, T^j, \\qquad T^i = g^{ij}\\, T_j$$\n\nwhere $g^{ij}$ is the inverse metric. In flat 3D Cartesian space $g_{ij} = \\delta_{ij}$ (identity).\n\n## Polar Coordinates (2D)\n\nIn polar coordinates $(r, \\theta)$, the metric is:\n\n$$g = \\begin{pmatrix} 1 & 0 \\\\ 0 & r^2 \\end{pmatrix}$$\n\nThe inverse is $g^{rr} = 1$, $g^{\\theta\\theta} = 1/r^2$.\n\n## Christoffel Symbols\n\nThe **Christoffel symbols** encode how basis vectors change across the manifold:\n\n$$\\Gamma^k_{;ij} = \\frac{1}{2}\\, g^{kl}\\bigl(\\partial_i g_{jl} + \\partial_j g_{il} - \\partial_l g_{ij}\\bigr)$$\n\nFor 2D polar coordinates, the non-zero Christoffel symbols are:\n\n$$\\Gamma^r_{;\\theta\\theta} = -r, \\qquad \\Gamma^\\theta_{;r\\theta} = \\Gamma^\\theta_{;\\theta r} = \\frac{1}{r}$$\n\nAll other components vanish. These give rise to the fictitious forces (centripetal, Coriolis) in rotating frames.\n\n## Index Raising\n\nGiven a covariant tensor $T_{ij}$ and the inverse metric $g^{ij}$, we raise the first index:\n\n$$T^i_{;j} = g^{ik}\\, T_{kj}$$\n\n## Implementation\n\n- `tensor_contract(A, B)` — matrix multiply two 2D lists (works for any square size)\n- `metric_polar(r)` — returns the 2x2 polar metric as a list of lists\n- `christoffel_polar_r_theta_theta(r)` — returns $\\Gamma^r_{;\\theta\\theta} = -r$\n- `christoffel_polar_theta_r_theta(r)` — returns $\\Gamma^\\theta_{;r\\theta} = 1/r$\n- `raise_index(T_lower, g_inv)` — computes $T^i_{;j} = g^{ik} T_{kj}$\n\n```python\ndef metric_polar(r):\n    return [[1.0, 0.0], [0.0, r**2]]\n\ndef christoffel_polar_r_theta_theta(r):\n    return -r\n```\n",
+   "starterCode": "import math\n\ndef tensor_contract(A, B):\n    pass\n\ndef metric_polar(r):\n    pass\n\ndef christoffel_polar_r_theta_theta(r):\n    pass\n\ndef christoffel_polar_theta_r_theta(r):\n    pass\n\ndef raise_index(T_lower, g_inv):\n    pass\n",
+   "solution": "import math\n\ndef tensor_contract(A, B):\n    n = len(A)\n    m = len(B[0])\n    k = len(B)\n    C = [[0.0] * m for _ in range(n)]\n    for i in range(n):\n        for j in range(m):\n            for l in range(k):\n                C[i][j] += A[i][l] * B[l][j]\n    return C\n\ndef metric_polar(r):\n    return [[1.0, 0.0], [0.0, r**2]]\n\ndef christoffel_polar_r_theta_theta(r):\n    return -r\n\ndef christoffel_polar_theta_r_theta(r):\n    return 1.0 / r\n\ndef raise_index(T_lower, g_inv):\n    n = len(T_lower)\n    T_upper = [[0.0] * n for _ in range(n)]\n    for i in range(n):\n        for j in range(n):\n            for k in range(n):\n                T_upper[i][j] += g_inv[i][k] * T_lower[k][j]\n    return T_upper\n",
+   "tests": [
+    {
+     "name": "christoffel_polar_r_theta_theta(2.0) = -r = -2.0",
+     "expected": "-2.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{christoffel_polar_r_theta_theta(2.0):.4f}\")"
+    },
+    {
+     "name": "christoffel_polar_theta_r_theta(2.0) = 1/r = 0.5",
+     "expected": "0.5000\n",
+     "code": "{{FUNC}}\nprint(f\"{christoffel_polar_theta_r_theta(2.0):.4f}\")"
+    },
+    {
+     "name": "metric_polar(3.0)[1][1] = r^2 = 9.0",
+     "expected": "9.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{metric_polar(3.0)[1][1]:.4f}\")"
+    },
+    {
+     "name": "tensor_contract([[1,2],[3,4]], [[5,6],[7,8]])[0][0] = 19",
+     "expected": "19.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{tensor_contract([[1,2],[3,4]], [[5,6],[7,8]])[0][0]:.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "monte-carlo",
+   "title": "Monte Carlo Integration",
+   "chapterId": "numerical",
+   "content": "# Monte Carlo Integration\n\n**Monte Carlo integration** uses random sampling to estimate integrals — particularly powerful in high dimensions where deterministic quadrature becomes infeasible.\n\n## Basic Idea\n\nTo compute $\\int_a^b f(x)\\, dx$, draw $N$ uniform random samples $x_i \\in [a, b]$ and estimate:\n\n$$\\int_a^b f(x)\\, dx \\approx \\frac{b-a}{N} \\sum_{i=1}^N f(x_i)$$\n\nThe **error** scales as $1/\\sqrt{N}$ regardless of dimension — a huge advantage over grid-based methods in $d$ dimensions (which scale as $1/N^{2/d}$).\n\n## Importance Sampling\n\nWhen $f$ is sharply peaked, plain sampling is inefficient. Instead, sample from a distribution $p(x)$ that is large where $f$ is large:\n\n$$\\int f(x)\\, dx = \\int \\frac{f(x)}{p(x)}\\, p(x)\\, dx \\approx \\frac{1}{N} \\sum_{i=1}^N \\frac{f(x_i)}{p(x_i)}$$\n\nOptimal choice: $p(x) \\propto |f(x)|$ (reduces variance to zero for positive $f$).\n\n## Estimating π\n\nA classic application: generate random points $(x, y) \\in [0,1)^2$. The fraction landing inside the unit quarter-circle ($x^2 + y^2 < 1$) converges to $\\pi/4$:\n\n$$\\pi \\approx \\frac{4 \\cdot \\text{(points inside circle)}}{N}$$\n\n## Reproducible Randomness: LCG\n\nFor reproducibility, we use a **Linear Congruential Generator (LCG)**:\n\n$$s_{n+1} = (a \\cdot s_n + c) \\bmod m, \\qquad x_n = s_n / m$$\n\nwith parameters $a = 1{,}664{,}525$, $c = 1{,}013{,}904{,}223$, $m = 2^{32}$ (Numerical Recipes constants). Starting from a seed $s_0$, this generates a deterministic sequence of uniform pseudo-random numbers in $[0, 1)$.\n\n## Implementation\n\n- `lcg_random(seed, n)` — returns list of $n$ uniform $[0,1)$ values via LCG\n- `monte_carlo_integrate(f_func, a, b, N=10000, seed=42)` — plain Monte Carlo estimate\n- `monte_carlo_pi(N=10000, seed=42)` — estimate $\\pi$ using the unit circle method\n\n```python\nimport math\n\ndef lcg_random(seed, n):\n    a = 1664525\n    c = 1013904223\n    m = 2**32\n    state = seed\n    result = []\n    for _ in range(n):\n        state = (a * state + c) % m\n        result.append(state / m)\n    return result\n```\n",
+   "starterCode": "import math\n\ndef lcg_random(seed, n):\n    pass\n\ndef monte_carlo_integrate(f_func, a, b, N=10000, seed=42):\n    pass\n\ndef monte_carlo_pi(N=10000, seed=42):\n    pass\n",
+   "solution": "import math\n\ndef lcg_random(seed, n):\n    a = 1664525\n    c = 1013904223\n    m = 2**32\n    state = seed\n    result = []\n    for _ in range(n):\n        state = (a * state + c) % m\n        result.append(state / m)\n    return result\n\ndef monte_carlo_integrate(f_func, a, b, N=10000, seed=42):\n    xs = lcg_random(seed, N)\n    total = 0.0\n    for x_unit in xs:\n        x = a + (b - a) * x_unit\n        total += f_func(x)\n    return (b - a) * total / N\n\ndef monte_carlo_pi(N=10000, seed=42):\n    vals = lcg_random(seed, 2 * N)\n    count = 0\n    for i in range(N):\n        x = vals[2 * i]\n        y = vals[2 * i + 1]\n        if x * x + y * y < 1.0:\n            count += 1\n    return 4.0 * count / N\n",
+   "tests": [
+    {
+     "name": "lcg_random(42, 5)[0] first value from seed=42",
+     "expected": "0.252345\n",
+     "code": "{{FUNC}}\nprint(f\"{lcg_random(42, 5)[0]:.6f}\")"
+    },
+    {
+     "name": "monte_carlo_integrate(x^2, 0, 1, N=100000) ≈ 1/3",
+     "expected": "0.3343\n",
+     "code": "{{FUNC}}\nprint(f\"{monte_carlo_integrate(lambda x: x**2, 0, 1, N=100000, seed=42):.4f}\")"
+    },
+    {
+     "name": "monte_carlo_integrate(sin(x), 0, pi, N=100000) ≈ 2.0",
+     "expected": "2.0038\n",
+     "code": "{{FUNC}}\nprint(f\"{monte_carlo_integrate(lambda x: math.sin(x), 0, math.pi, N=100000, seed=42):.4f}\")"
+    },
+    {
+     "name": "monte_carlo_pi(N=100000) ≈ pi",
+     "expected": "3.1500\n",
+     "code": "{{FUNC}}\nprint(f\"{monte_carlo_pi(N=100000, seed=42):.4f}\")"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,487 @@
+{
+ "id": "time-series",
+ "title": "time-series",
+ "description": "Learn why Time Series Analysis in Python is worth learning and what this interactive course covers.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><polyline points=\"4,24 8,18 12,20 16,12 20,16 24,8 28,10\" stroke=\"#10b981\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></polyline><line x1=\"4\" y1=\"28\" x2=\"28\" y2=\"28\" stroke=\"#10b981\" stroke-width=\"1.5\" stroke-linecap=\"round\"></line></svg>",
+ "language": "python",
+ "runtimeLabel": "Python runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "autocorrelation",
+   "title": "Autocorrelation"
+  },
+  {
+   "id": "stationarity",
+   "title": "Stationarity"
+  },
+  {
+   "id": "arma-models",
+   "title": "ARMA Models"
+  },
+  {
+   "id": "volatility-models",
+   "title": "Volatility Models"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why Time Series Analysis?\n\nFinancial prices are time series — sequences of values indexed by time. Understanding their structure is essential for forecasting, risk management, and strategy design. This course implements the canonical models of time series analysis in pure Python, from basic autocorrelation to GARCH volatility modeling.\n\nYou will implement:\n\n- **Autocorrelation** — ACF, PACF, stationarity tests, differencing, and integration\n- **ARMA Models** — MA(q), AR(p), ARMA(p,q), and ARIMA forecasting\n- **Smoothing Methods** — Exponential smoothing and Holt-Winters linear trend\n- **Volatility Models** — Volatility clustering, ARCH, GARCH(1,1), realized volatility, and Kalman filtering"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## What's Next\n\n- **Algorithmic Trading** — Use time series models to build systematic signals\n- **Risk Management** — GARCH volatility forecasts power VaR and position sizing\n- **Portfolio Theory** — Cointegration and dynamic hedge ratios via the Kalman filter\n"
+ },
+ "lessons": [
+  {
+   "id": "acf",
+   "title": "Autocorrelation Function (ACF)",
+   "chapterId": "autocorrelation",
+   "content": "## Autocorrelation Function (ACF)\n\nThe **Autocorrelation Function (ACF)** measures how correlated a time series is with a lagged version of itself. It is the foundation of time series analysis.\n\nFor a time series `xs` of length `n` with mean `μ`, the ACF at lag `k` is:\n\n```\nacf(xs, k) = Σ(xs[i] - μ)(xs[i+k] - μ) / Σ(xs[i] - μ)²\n```\n\nwhere the sums run over valid indices. By definition, `acf(xs, 0) = 1.0`.\n\nHigh ACF at lag 1 means each value is strongly correlated with the previous one. ACF decaying slowly indicates a non-stationary or AR process.\n\n### Task\n\nImplement `acf(xs, lag)` which returns the autocorrelation of the series at the given lag.\n\n- For `lag == 0`, return `1.0`\n- Otherwise use the formula above\n",
+   "starterCode": "def mean(xs):\n    return sum(xs) / len(xs)\n\ndef acf(xs, lag):\n    # Return autocorrelation at given lag\n    # Hint: acf(xs, 0) = 1.0\n    pass\n",
+   "solution": "def mean(xs):\n    return sum(xs) / len(xs)\n\ndef acf(xs, lag):\n    if lag == 0:\n        return 1.0\n    n = len(xs)\n    m = mean(xs)\n    numerator = sum((xs[i] - m) * (xs[i + lag] - m) for i in range(n - lag))\n    denominator = sum((x - m) ** 2 for x in xs)\n    return numerator / denominator\n",
+   "tests": [
+    {
+     "name": "acf at lag 0 is 1.0",
+     "code": "{{FUNC}}\nprint(round(acf([1,2,3,4,5,6,7,8], 0), 4))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "acf([1,2,3,4,5,6,7,8], lag=1)",
+     "code": "{{FUNC}}\nprint(round(acf([1,2,3,4,5,6,7,8], 1), 4))",
+     "expected": "0.625\n"
+    },
+    {
+     "name": "acf([1,2,3,4,5,6,7,8], lag=2)",
+     "code": "{{FUNC}}\nprint(round(acf([1,2,3,4,5,6,7,8], 2), 4))",
+     "expected": "0.2738\n"
+    },
+    {
+     "name": "acf([1,2,3,4,5,6,7,8], lag=3)",
+     "code": "{{FUNC}}\nprint(round(acf([1,2,3,4,5,6,7,8], 3), 4))",
+     "expected": "-0.0298\n"
+    }
+   ]
+  },
+  {
+   "id": "pacf",
+   "title": "Partial Autocorrelation (PACF)",
+   "chapterId": "autocorrelation",
+   "content": "## Partial Autocorrelation (PACF)\n\nThe **Partial Autocorrelation Function (PACF)** at lag `k` measures the correlation between `xs[t]` and `xs[t-k]` after removing the effects of all intermediate lags.\n\nPACF is computed using the **Levinson-Durbin recursion** on the Yule-Walker equations:\n\n1. `φ[1][1] = acf(xs, 1)`\n2. For each `k ≥ 2`:\n   - `φ[k][k] = (acf(k) - Σ φ[k-1][j] * acf(k-j)) / (1 - Σ φ[k-1][j] * acf(j))`\n   - `φ[k][j] = φ[k-1][j] - φ[k][k] * φ[k-1][k-j]` for `j = 1..k-1`\n3. `pacf(xs, k) = φ[k][k]`\n\nPACF cuts off at the AR order — a PACF that drops to zero after lag `p` suggests an AR(p) model.\n\n### Task\n\nImplement `pacf(xs, lag)` using the Levinson-Durbin recursion.\n\n- `pacf(xs, 0) = 1.0`\n- `pacf(xs, 1) = acf(xs, 1)`\n- For higher lags, use the Yule-Walker approach above\n",
+   "starterCode": "def mean(xs):\n    return sum(xs) / len(xs)\n\ndef acf(xs, lag):\n    if lag == 0:\n        return 1.0\n    n = len(xs)\n    m = mean(xs)\n    numerator = sum((xs[i] - m) * (xs[i + lag] - m) for i in range(n - lag))\n    denominator = sum((x - m) ** 2 for x in xs)\n    return numerator / denominator\n\ndef pacf(xs, lag):\n    # Use Levinson-Durbin recursion\n    pass\n",
+   "solution": "def mean(xs):\n    return sum(xs) / len(xs)\n\ndef acf(xs, lag):\n    if lag == 0:\n        return 1.0\n    n = len(xs)\n    m = mean(xs)\n    numerator = sum((xs[i] - m) * (xs[i + lag] - m) for i in range(n - lag))\n    denominator = sum((x - m) ** 2 for x in xs)\n    return numerator / denominator\n\ndef pacf(xs, lag):\n    if lag == 0:\n        return 1.0\n    if lag == 1:\n        return acf(xs, 1)\n    r = [acf(xs, k) for k in range(lag + 1)]\n    phi = [[0.0] * (lag + 1) for _ in range(lag + 1)]\n    phi[1][1] = r[1]\n    for k in range(2, lag + 1):\n        num = r[k] - sum(phi[k-1][j] * r[k-j] for j in range(1, k))\n        den = 1.0 - sum(phi[k-1][j] * r[j] for j in range(1, k))\n        phi[k][k] = num / den\n        for j in range(1, k):\n            phi[k][j] = phi[k-1][j] - phi[k][k] * phi[k-1][k-j]\n    return phi[lag][lag]\n",
+   "tests": [
+    {
+     "name": "pacf at lag 1 equals acf at lag 1",
+     "code": "{{FUNC}}\nprint(round(pacf([1,2,3,4,5,6,7,8,9,10], 1), 4))",
+     "expected": "0.7\n"
+    },
+    {
+     "name": "pacf([1..10], lag=2)",
+     "code": "{{FUNC}}\nprint(round(pacf([1,2,3,4,5,6,7,8,9,10], 2), 4))",
+     "expected": "-0.1527\n"
+    },
+    {
+     "name": "pacf([1..10], lag=3)",
+     "code": "{{FUNC}}\nprint(round(pacf([1,2,3,4,5,6,7,8,9,10], 3), 4))",
+     "expected": "-0.1549\n"
+    },
+    {
+     "name": "pacf at lag 0 is 1.0",
+     "code": "{{FUNC}}\nprint(round(pacf([1,2,3,4,5,6,7,8,9,10], 0), 4))",
+     "expected": "1.0\n"
+    }
+   ]
+  },
+  {
+   "id": "stationarity-adf",
+   "title": "Stationarity & ADF Test",
+   "chapterId": "autocorrelation",
+   "content": "## Stationarity & the ADF Test\n\nA time series is **stationary** if its statistical properties (mean, variance) do not change over time. Most forecasting models assume stationarity.\n\n### Variance-Ratio Test\n\nA simple check: split the series in half and compare the variances of both halves. If the ratio is close to 1, the series may be stationary.\n\n```\nis_stationary(xs, threshold=0.5):\n    half = len(xs) // 2\n    ratio = variance(xs[:half]) / variance(xs[half:])\n    return |ratio - 1| < threshold\n```\n\n### Augmented Dickey-Fuller (ADF) Statistic\n\nThe ADF test regresses the first-difference `Δxs[t]` on `xs[t-1]`:\n\n```\nΔxs[t] = intercept + slope * xs[t-1] + ε[t]\n```\n\nThe t-statistic of `slope` is the ADF statistic. A very negative value (e.g., < -3) suggests stationarity.\n\n### Task\n\nImplement `is_stationary(xs, threshold=0.5)` and `adf_statistic(xs)`.\n",
+   "starterCode": "import math\n\ndef mean(xs):\n    return sum(xs) / len(xs)\n\ndef variance(xs):\n    m = mean(xs)\n    return sum((x - m) ** 2 for x in xs) / len(xs)\n\ndef is_stationary(xs, threshold=0.5):\n    # Compare variance of first half vs second half\n    pass\n\ndef adf_statistic(xs):\n    # Regress diff(xs) on xs[:-1], return t-statistic of slope\n    pass\n",
+   "solution": "import math\n\ndef mean(xs):\n    return sum(xs) / len(xs)\n\ndef variance(xs):\n    m = mean(xs)\n    return sum((x - m) ** 2 for x in xs) / len(xs)\n\ndef is_stationary(xs, threshold=0.5):\n    n = len(xs)\n    half = n // 2\n    v1 = variance(xs[:half])\n    v2 = variance(xs[half:])\n    if v2 == 0:\n        return v1 == 0\n    ratio = v1 / v2\n    return abs(ratio - 1.0) < threshold\n\ndef adf_statistic(xs):\n    dxs = [xs[i+1] - xs[i] for i in range(len(xs)-1)]\n    y = dxs\n    x = xs[:-1]\n    n = len(y)\n    mx = mean(x)\n    my = mean(y)\n    cov_xy = sum((x[i] - mx) * (y[i] - my) for i in range(n)) / n\n    var_x = variance(x)\n    slope = cov_xy / var_x\n    intercept = my - slope * mx\n    resids = [y[i] - (intercept + slope * x[i]) for i in range(n)]\n    s2 = sum(r**2 for r in resids) / max(n - 2, 1)\n    if s2 == 0:\n        return 0.0\n    se = math.sqrt(s2 / (n * var_x))\n    return slope / se\n",
+   "tests": [
+    {
+     "name": "oscillating series is stationary",
+     "code": "{{FUNC}}\nxs = [0.5, -0.3, 0.4, -0.2, 0.6, -0.4, 0.3, -0.5, 0.4, -0.3, 0.5, -0.4]\nprint(is_stationary(xs, 0.5))",
+     "expected": "True\n"
+    },
+    {
+     "name": "growing series is not stationary",
+     "code": "{{FUNC}}\nxs = [1.0, 2.5, 2.0, 3.5, 3.0, 5.0, 6.0, 7.5, 8.0, 10.0, 11.0, 13.0]\nprint(is_stationary(xs, 0.5))",
+     "expected": "False\n"
+    },
+    {
+     "name": "adf_statistic for stationary series is very negative",
+     "code": "{{FUNC}}\nxs = [0.5, -0.3, 0.4, -0.2, 0.6, -0.4, 0.3, -0.5, 0.4, -0.3, 0.5, -0.4]\nprint(round(adf_statistic(xs), 4))",
+     "expected": "-14.4254\n"
+    },
+    {
+     "name": "adf_statistic for trending series is near zero or positive",
+     "code": "{{FUNC}}\nxs = [1.0, 2.5, 2.0, 3.5, 3.0, 5.0, 6.0, 7.5, 8.0, 10.0, 11.0, 13.0]\nprint(round(adf_statistic(xs), 4))",
+     "expected": "0.8436\n"
+    }
+   ]
+  },
+  {
+   "id": "differencing",
+   "title": "Differencing & Integration",
+   "chapterId": "autocorrelation",
+   "content": "## Differencing & Integration\n\n**Differencing** transforms a non-stationary series into a stationary one by computing successive differences. A series differenced `d` times is said to be integrated of order `d`, written I(d).\n\nFirst-order differencing:\n```\nΔxs[t] = xs[t] - xs[t-1]\n```\n\nSecond-order differencing applies it twice:\n```\nΔ²xs[t] = Δxs[t] - Δxs[t-1]\n```\n\n**Undifferencing** (integration) reconstructs the original series from differences and an initial value:\n```\nxs[0] = x0\nxs[t] = xs[t-1] + dxs[t-1]\n```\n\n### Task\n\nImplement:\n- `difference(xs, d=1)` — apply d-th order differencing\n- `undifference(dxs, x0)` — reconstruct series from first differences and starting value\n",
+   "starterCode": "def difference(xs, d=1):\n    # Apply d-th order differencing\n    pass\n\ndef undifference(dxs, x0):\n    # Reconstruct series: start at x0, accumulate dxs\n    pass\n",
+   "solution": "def difference(xs, d=1):\n    result = list(xs)\n    for _ in range(d):\n        result = [result[i+1] - result[i] for i in range(len(result)-1)]\n    return result\n\ndef undifference(dxs, x0):\n    result = [x0]\n    for dx in dxs:\n        result.append(result[-1] + dx)\n    return result\n",
+   "tests": [
+    {
+     "name": "first-order difference of [1,3,6,10,15]",
+     "code": "{{FUNC}}\nprint(difference([1,3,6,10,15]))",
+     "expected": "[2, 3, 4, 5]\n"
+    },
+    {
+     "name": "second-order difference of [1,3,6,10,15]",
+     "code": "{{FUNC}}\nprint(difference([1,3,6,10,15], 2))",
+     "expected": "[1, 1, 1]\n"
+    },
+    {
+     "name": "undifference reconstructs original series",
+     "code": "{{FUNC}}\nprint(undifference([2,3,4,5], 1))",
+     "expected": "[1, 3, 6, 10, 15]\n"
+    },
+    {
+     "name": "difference then undifference is identity",
+     "code": "{{FUNC}}\nxs = [1, 4, 9, 16, 25]\ndxs = difference(xs)\nprint(undifference(dxs, xs[0]))",
+     "expected": "[1, 4, 9, 16, 25]\n"
+    }
+   ]
+  },
+  {
+   "id": "ma-model",
+   "title": "MA(q) Model",
+   "chapterId": "stationarity",
+   "content": "## Moving Average MA(q) Model\n\nA **Moving Average** model of order `q` expresses each value as a linear combination of current and past error terms:\n\n```\ny[t] = ε[t] + θ₁·ε[t-1] + θ₂·ε[t-2] + ... + θq·ε[t-q]\n```\n\nwhere `ε[t]` is white noise (the error at time t) and `θ` are the MA coefficients.\n\nMA models are always stationary. The ACF of an MA(q) process cuts off after lag `q` — a key diagnostic.\n\n### One-step Forecast\n\nThe one-step ahead forecast for MA(q) uses past errors only (the future error is zero by expectation):\n```\nŷ[t+1] = θ₁·ε[t] + θ₂·ε[t-1] + ... + θq·ε[t-q+1]\n```\n\n### Task\n\nImplement:\n- `ma_simulate(errors, theta)` — produce the MA(q) series given errors and coefficients\n- `ma_forecast(errors, theta)` — one-step forecast using past errors\n",
+   "starterCode": "def ma_simulate(errors, theta):\n    # y[t] = errors[t] + theta[0]*errors[t-1] + theta[1]*errors[t-2] + ...\n    pass\n\ndef ma_forecast(errors, theta):\n    # One-step forecast: theta[0]*errors[-1] + theta[1]*errors[-2] + ...\n    pass\n",
+   "solution": "def ma_simulate(errors, theta):\n    q = len(theta)\n    n = len(errors)\n    result = []\n    for t in range(n):\n        val = errors[t]\n        for j in range(q):\n            if t - j - 1 >= 0:\n                val += theta[j] * errors[t - j - 1]\n        result.append(val)\n    return result\n\ndef ma_forecast(errors, theta):\n    q = len(theta)\n    forecast = sum(theta[j] * errors[-(j+1)] for j in range(min(q, len(errors))))\n    return forecast\n",
+   "tests": [
+    {
+     "name": "ma_simulate with theta=[0.5, 0.3]",
+     "code": "{{FUNC}}\nerrors = [0.5, -0.3, 0.2, -0.1, 0.4]\ntheta = [0.5, 0.3]\nprint([round(v, 4) for v in ma_simulate(errors, theta)])",
+     "expected": "[0.5, -0.05, 0.2, -0.09, 0.41]\n"
+    },
+    {
+     "name": "ma_forecast with theta=[0.5, 0.3]",
+     "code": "{{FUNC}}\nerrors = [0.5, -0.3, 0.2, -0.1, 0.4]\ntheta = [0.5, 0.3]\nprint(round(ma_forecast(errors, theta), 4))",
+     "expected": "0.17\n"
+    },
+    {
+     "name": "ma_simulate with theta=[0.6]",
+     "code": "{{FUNC}}\nerrors = [1.0, -0.5, 0.3, -0.2]\ntheta = [0.6]\nprint([round(v, 4) for v in ma_simulate(errors, theta)])",
+     "expected": "[1.0, 0.1, 0.0, -0.02]\n"
+    },
+    {
+     "name": "ma_forecast with theta=[0.6]",
+     "code": "{{FUNC}}\nerrors = [1.0, -0.5, 0.3, -0.2]\ntheta = [0.6]\nprint(round(ma_forecast(errors, theta), 4))",
+     "expected": "-0.12\n"
+    }
+   ]
+  },
+  {
+   "id": "ar-model",
+   "title": "AR(p) Model",
+   "chapterId": "stationarity",
+   "content": "## Autoregressive AR(p) Model\n\nAn **Autoregressive** model of order `p` expresses each value as a linear combination of its own past values:\n\n```\ny[t] = φ₁·y[t-1] + φ₂·y[t-2] + ... + φp·y[t-p] + ε[t]\n```\n\nwhere `φ` are the AR coefficients and `ε[t]` is white noise. For simplicity, our simulation omits the noise term.\n\nAR models are stationary when the roots of the characteristic polynomial lie outside the unit circle. For AR(1): |φ₁| < 1.\n\n### One-step Forecast\n\n```\nŷ[t+1] = φ₁·y[t] + φ₂·y[t-1] + ... + φp·y[t-p+1]\n```\n\n### Task\n\nImplement:\n- `ar_simulate(xs_init, phi, n)` — simulate `n` new values starting from initial values `xs_init`; return only the new values\n- `ar_forecast(xs, phi)` — one-step forecast using the last p values\n",
+   "starterCode": "def ar_simulate(xs_init, phi, n):\n    # Simulate n new AR(p) values, return only the new values\n    pass\n\ndef ar_forecast(xs, phi):\n    # One-step forecast: weighted sum of last p values\n    pass\n",
+   "solution": "def ar_simulate(xs_init, phi, n):\n    p = len(phi)\n    xs = list(xs_init)\n    for _ in range(n):\n        val = sum(phi[j] * xs[-(j+1)] for j in range(p))\n        xs.append(val)\n    return xs[len(xs_init):]\n\ndef ar_forecast(xs, phi):\n    p = len(phi)\n    return sum(phi[j] * xs[-(j+1)] for j in range(p))\n",
+   "tests": [
+    {
+     "name": "ar_simulate AR(1) phi=[0.5] from [1.0], 4 steps",
+     "code": "{{FUNC}}\nprint([round(v, 4) for v in ar_simulate([1.0], [0.5], 4)])",
+     "expected": "[0.5, 0.25, 0.125, 0.0625]\n"
+    },
+    {
+     "name": "ar_simulate AR(2) phi=[0.5, 0.2] from [1.0, 0.5], 4 steps",
+     "code": "{{FUNC}}\nprint([round(v, 4) for v in ar_simulate([1.0, 0.5], [0.5, 0.2], 4)])",
+     "expected": "[0.45, 0.325, 0.2525, 0.1913]\n"
+    },
+    {
+     "name": "ar_forecast with phi=[0.5]",
+     "code": "{{FUNC}}\nprint(round(ar_forecast([1.0, 0.8, 0.6, 0.4], [0.5]), 4))",
+     "expected": "0.2\n"
+    },
+    {
+     "name": "ar_forecast with phi=[0.5, 0.2]",
+     "code": "{{FUNC}}\nprint(round(ar_forecast([1.0, 0.8, 0.6, 0.4], [0.5, 0.2]), 4))",
+     "expected": "0.32\n"
+    }
+   ]
+  },
+  {
+   "id": "arma-model",
+   "title": "ARMA(p,q) Model",
+   "chapterId": "stationarity",
+   "content": "## ARMA(p,q) Model\n\nThe **ARMA(p,q)** model combines AR and MA components:\n\n```\ny[t] = φ₁·y[t-1] + ... + φp·y[t-p] + ε[t] + θ₁·ε[t-1] + ... + θq·ε[t-q]\n```\n\nIt is one of the most widely used models in time series analysis. ARMA models require stationarity — for non-stationary series, we use ARIMA (which adds differencing).\n\n### Simulation\n\nTo simulate ARMA(p,q), initialize with `xs_init` values and pad past errors with zeros. At each step:\n1. AR part: weighted sum of last `p` y-values\n2. MA part: current error plus weighted sum of last `q` errors\n3. New value = AR part + MA part\n\n### One-step Forecast\n\nFor forecasting, the future error is 0 (expectation):\n```\nŷ[t+1] = φ₁·y[t] + ... + φp·y[t-p+1] + θ₁·ε[t] + ... + θq·ε[t-q+1]\n```\n\n### Task\n\nImplement:\n- `arma_simulate(xs_init, phi, theta, errors, n)`\n- `arma_forecast(xs, errors, phi, theta)`\n",
+   "starterCode": "def arma_simulate(xs_init, phi, theta, errors, n):\n    # Simulate n steps of ARMA(p,q)\n    # Pad past errors with 0s for the initial values\n    pass\n\ndef arma_forecast(xs, errors, phi, theta):\n    # One-step forecast (future error = 0)\n    pass\n",
+   "solution": "def arma_simulate(xs_init, phi, theta, errors, n):\n    p = len(phi)\n    q = len(theta)\n    xs = list(xs_init)\n    all_errors = [0.0] * len(xs_init) + list(errors)\n    for t in range(n):\n        ar_part = sum(phi[j] * xs[-(j+1)] for j in range(min(p, len(xs))))\n        e_idx = len(xs_init) + t\n        cur_e = all_errors[e_idx] if e_idx < len(all_errors) else 0.0\n        ma_part = cur_e + sum(theta[j] * all_errors[e_idx - j - 1] for j in range(min(q, e_idx)))\n        xs.append(ar_part + ma_part)\n    return xs[len(xs_init):]\n\ndef arma_forecast(xs, errors, phi, theta):\n    p = len(phi)\n    q = len(theta)\n    ar_part = sum(phi[j] * xs[-(j+1)] for j in range(min(p, len(xs))))\n    ma_part = sum(theta[j] * errors[-(j+1)] for j in range(min(q, len(errors))))\n    return ar_part + ma_part\n",
+   "tests": [
+    {
+     "name": "arma_simulate phi=[0.5], theta=[0.3]",
+     "code": "{{FUNC}}\nerrors = [0.1, -0.2, 0.3, -0.1]\nprint([round(v, 4) for v in arma_simulate([1.0], [0.5], [0.3], errors, 4)])",
+     "expected": "[0.6, 0.13, 0.305, 0.1425]\n"
+    },
+    {
+     "name": "arma_forecast phi=[0.5], theta=[0.3]",
+     "code": "{{FUNC}}\nerrors = [0.1, -0.2, 0.3, -0.1]\nxs = [1.0] + arma_simulate([1.0], [0.5], [0.3], errors, 4)\nprint(round(arma_forecast(xs, errors, [0.5], [0.3]), 4))",
+     "expected": "0.0412\n"
+    },
+    {
+     "name": "arma_simulate phi=[0.7], theta=[0.4]",
+     "code": "{{FUNC}}\nerrors = [0.5, -0.3, 0.2]\nprint([round(v, 4) for v in arma_simulate([2.0], [0.7], [0.4], errors, 3)])",
+     "expected": "[1.9, 1.23, 0.941]\n"
+    },
+    {
+     "name": "arma_forecast phi=[0.7], theta=[0.4]",
+     "code": "{{FUNC}}\nerrors = [0.5, -0.3, 0.2]\nxs = [2.0] + arma_simulate([2.0], [0.7], [0.4], errors, 3)\nprint(round(arma_forecast(xs, errors, [0.7], [0.4]), 4))",
+     "expected": "0.7387\n"
+    }
+   ]
+  },
+  {
+   "id": "arima-forecast",
+   "title": "ARIMA Forecast",
+   "chapterId": "stationarity",
+   "content": "## ARIMA(p,d,q) Forecast\n\n**ARIMA** (AutoRegressive Integrated Moving Average) extends ARMA to handle non-stationary series by differencing `d` times before applying ARMA.\n\nThe workflow:\n1. **Difference** the series `d` times → get a stationary differenced series\n2. **Forecast** the differenced series using AR(p) (for simplicity, assuming zero noise and no MA term in future steps)\n3. **Undifference** the forecasts back to the original scale\n\n### Forecasting Steps\n\nGiven series `xs`, parameters `p`, `d`, `q`, AR coefficients `phi`, and steps ahead `n_ahead`:\n\n1. Compute `dxs = difference(xs, d)`\n2. For each future step, forecast next differenced value: `ŷ_diff = Σ φⱼ · dxs[-(j+1)]`\n3. Append forecast to `dxs` (iterating forward)\n4. Undifference: `last = xs[-1]`, then `last += fd` for each forecasted difference\n\n### Task\n\nImplement `arima_forecast(xs, p, d, q, phi, theta, n_ahead)` that returns a list of `n_ahead` forecasted values.\n",
+   "starterCode": "def difference(xs, d=1):\n    result = list(xs)\n    for _ in range(d):\n        result = [result[i+1] - result[i] for i in range(len(result)-1)]\n    return result\n\ndef arima_forecast(xs, p, d, q, phi, theta, n_ahead):\n    # 1. Difference d times\n    # 2. Forecast n_ahead steps on differenced series using AR(p)\n    # 3. Undifference back to original scale (start from xs[-1])\n    pass\n",
+   "solution": "def difference(xs, d=1):\n    result = list(xs)\n    for _ in range(d):\n        result = [result[i+1] - result[i] for i in range(len(result)-1)]\n    return result\n\ndef arima_forecast(xs, p, d, q, phi, theta, n_ahead):\n    dxs = list(difference(xs, d))\n    forecasted_diff = []\n    current = list(dxs)\n    for _ in range(n_ahead):\n        ar_val = sum(phi[j] * current[-(j+1)] for j in range(min(len(phi), len(current))))\n        current.append(ar_val)\n        forecasted_diff.append(ar_val)\n    result = []\n    last = xs[-1]\n    for fd in forecasted_diff:\n        last = last + fd\n        result.append(last)\n    return result\n",
+   "tests": [
+    {
+     "name": "arima_forecast AR(1) d=1 on linear trend phi=0.8",
+     "code": "{{FUNC}}\nxs = [1.0, 2.0, 3.0, 4.0, 5.0]\nprint([round(v, 4) for v in arima_forecast(xs, 1, 1, 0, [0.8], [], 3)])",
+     "expected": "[5.8, 6.44, 6.952]\n"
+    },
+    {
+     "name": "arima_forecast AR(1) d=1 on quadratic series phi=0.5",
+     "code": "{{FUNC}}\nxs = [2.0, 4.0, 7.0, 11.0]\nprint([round(v, 4) for v in arima_forecast(xs, 1, 1, 0, [0.5], [], 2)])",
+     "expected": "[13.0, 14.0]\n"
+    },
+    {
+     "name": "arima_forecast AR(1) d=1 phi=1.0 follows constant difference",
+     "code": "{{FUNC}}\nxs = [1.0, 3.0, 5.0, 7.0]\nprint([round(v, 4) for v in arima_forecast(xs, 1, 1, 0, [1.0], [], 2)])",
+     "expected": "[9.0, 11.0]\n"
+    },
+    {
+     "name": "arima_forecast AR(1) d=1 exponentially growing differences",
+     "code": "{{FUNC}}\nxs = [1.0, 2.0, 4.0, 8.0]\nprint([round(v, 4) for v in arima_forecast(xs, 1, 1, 0, [0.9], [], 2)])",
+     "expected": "[11.6, 14.84]\n"
+    }
+   ]
+  },
+  {
+   "id": "exp-smoothing",
+   "title": "Exponential Smoothing",
+   "chapterId": "arma-models",
+   "content": "## Exponential Smoothing\n\n**Simple Exponential Smoothing (SES)** forecasts by computing a weighted average where recent observations get higher weight. The weights decay exponentially into the past.\n\nThe smoothed series `s` is computed as:\n```\ns[0] = xs[0]\ns[t] = α · xs[t] + (1 - α) · s[t-1]\n```\n\nwhere `α ∈ (0, 1)` is the smoothing parameter:\n- **α close to 1**: reacts quickly to recent data\n- **α close to 0**: heavy smoothing, slow to react\n\n### Forecast\n\nThe one-step ahead forecast is simply the last smoothed value:\n```\nŷ[t+1] = s[t]\n```\n\n### Task\n\nImplement:\n- `exp_smooth(xs, alpha)` → list of smoothed values (same length as xs)\n- `exp_smooth_forecast(xs, alpha)` → one-step ahead forecast\n",
+   "starterCode": "def exp_smooth(xs, alpha):\n    # s[0] = xs[0]; s[t] = alpha*xs[t] + (1-alpha)*s[t-1]\n    pass\n\ndef exp_smooth_forecast(xs, alpha):\n    # Forecast = last smoothed value\n    pass\n",
+   "solution": "def exp_smooth(xs, alpha):\n    if not xs:\n        return []\n    s = [xs[0]]\n    for i in range(1, len(xs)):\n        s.append(alpha * xs[i] + (1 - alpha) * s[-1])\n    return s\n\ndef exp_smooth_forecast(xs, alpha):\n    s = exp_smooth(xs, alpha)\n    return s[-1]\n",
+   "tests": [
+    {
+     "name": "exp_smooth([1,2,3,4,5], alpha=0.3)",
+     "code": "{{FUNC}}\nprint([round(v, 4) for v in exp_smooth([1.0, 2.0, 3.0, 4.0, 5.0], 0.3)])",
+     "expected": "[1.0, 1.3, 1.81, 2.467, 3.2269]\n"
+    },
+    {
+     "name": "exp_smooth_forecast([1,2,3,4,5], alpha=0.3)",
+     "code": "{{FUNC}}\nprint(round(exp_smooth_forecast([1.0, 2.0, 3.0, 4.0, 5.0], 0.3), 4))",
+     "expected": "3.2269\n"
+    },
+    {
+     "name": "exp_smooth([10,12,9,11,13], alpha=0.5)",
+     "code": "{{FUNC}}\nprint([round(v, 4) for v in exp_smooth([10.0, 12.0, 9.0, 11.0, 13.0], 0.5)])",
+     "expected": "[10.0, 11.0, 10.0, 10.5, 11.75]\n"
+    },
+    {
+     "name": "exp_smooth_forecast([10,12,9,11,13], alpha=0.5)",
+     "code": "{{FUNC}}\nprint(round(exp_smooth_forecast([10.0, 12.0, 9.0, 11.0, 13.0], 0.5), 4))",
+     "expected": "11.75\n"
+    }
+   ]
+  },
+  {
+   "id": "holt-winters",
+   "title": "Holt-Winters Method",
+   "chapterId": "arma-models",
+   "content": "## Holt-Winters (Holt's Linear Trend Method)\n\n**Holt's linear trend method** extends simple exponential smoothing to capture trends by maintaining two components: a **level** and a **trend**.\n\n### Update equations\n\nInitialize:\n```\nl[0] = xs[0]\nb[0] = xs[1] - xs[0]\n```\n\nFor t = 1, 2, ...:\n```\nl[t] = α · xs[t] + (1 - α) · (l[t-1] + b[t-1])\nb[t] = β · (l[t] - l[t-1]) + (1 - β) · b[t-1]\n```\n\n- `α` — smoothing parameter for the level\n- `β` — smoothing parameter for the trend\n\n### Forecasting h steps ahead\n\n```\nŷ[T+h] = l[T] + h · b[T]\n```\n\n### Task\n\nImplement:\n- `holt_linear(xs, alpha, beta)` → returns (levels, trends) as two lists\n- `holt_forecast(xs, alpha, beta, h)` → h-step ahead forecast\n",
+   "starterCode": "def holt_linear(xs, alpha, beta):\n    # Returns (levels, trends) lists of same length as xs\n    # Initialize: l[0] = xs[0], b[0] = xs[1] - xs[0]\n    pass\n\ndef holt_forecast(xs, alpha, beta, h):\n    # h-step forecast: l[-1] + h * b[-1]\n    pass\n",
+   "solution": "def holt_linear(xs, alpha, beta):\n    if len(xs) < 2:\n        return [], []\n    l = [xs[0]]\n    b = [xs[1] - xs[0]]\n    for i in range(1, len(xs)):\n        l_new = alpha * xs[i] + (1 - alpha) * (l[-1] + b[-1])\n        b_new = beta * (l_new - l[-1]) + (1 - beta) * b[-1]\n        l.append(l_new)\n        b.append(b_new)\n    return l, b\n\ndef holt_forecast(xs, alpha, beta, h):\n    l, b = holt_linear(xs, alpha, beta)\n    return l[-1] + h * b[-1]\n",
+   "tests": [
+    {
+     "name": "holt_linear on perfectly linear series",
+     "code": "{{FUNC}}\nl, b = holt_linear([3.0, 5.0, 7.0, 9.0, 11.0], 0.5, 0.3)\nprint([round(v, 4) for v in l])",
+     "expected": "[3.0, 5.0, 7.0, 9.0, 11.0]\n"
+    },
+    {
+     "name": "holt_forecast on linear series 1-step",
+     "code": "{{FUNC}}\nprint(round(holt_forecast([3.0, 5.0, 7.0, 9.0, 11.0], 0.5, 0.3, 1), 4))",
+     "expected": "13.0\n"
+    },
+    {
+     "name": "holt_forecast on non-linear series 1-step",
+     "code": "{{FUNC}}\nprint(round(holt_forecast([3.0, 5.0, 8.0, 10.0, 14.0], 0.5, 0.3, 1), 4))",
+     "expected": "15.5121\n"
+    },
+    {
+     "name": "holt_forecast on non-linear series 2-step",
+     "code": "{{FUNC}}\nprint(round(holt_forecast([3.0, 5.0, 8.0, 10.0, 14.0], 0.5, 0.3, 2), 4))",
+     "expected": "18.0105\n"
+    }
+   ]
+  },
+  {
+   "id": "volatility-clustering",
+   "title": "Volatility Clustering",
+   "chapterId": "arma-models",
+   "content": "## Volatility Clustering\n\nA well-known stylized fact in financial time series: **large price moves tend to cluster together**. Periods of high volatility are followed by more high volatility.\n\n### Log Returns\n\nFor a price series `prices`, the log return at time `t` is:\n```\nr[t] = ln(prices[t+1] / prices[t])\n```\n\n### Squared Returns\n\nSquared returns are a proxy for volatility:\n```\nr[t]² \n```\n\nHigh squared return = high volatility at that point.\n\n### Volatility Cluster Ratio\n\nThe fraction of returns with squared return exceeding a threshold:\n```\ncluster_ratio = count(r[t]² > threshold) / n\n```\n\n### Task\n\nImplement:\n- `squared_returns(prices)` → list of squared log returns\n- `volatility_cluster_ratio(prices, threshold)` → fraction of high-volatility observations\n",
+   "starterCode": "import math\n\ndef squared_returns(prices):\n    # Compute log returns then square them\n    pass\n\ndef volatility_cluster_ratio(prices, threshold):\n    # Fraction of squared returns above threshold\n    pass\n",
+   "solution": "import math\n\ndef squared_returns(prices):\n    log_rets = [math.log(prices[i+1] / prices[i]) for i in range(len(prices)-1)]\n    return [r**2 for r in log_rets]\n\ndef volatility_cluster_ratio(prices, threshold):\n    sq = squared_returns(prices)\n    high_vol = sum(1 for v in sq if v > threshold)\n    return high_vol / len(sq)\n",
+   "tests": [
+    {
+     "name": "squared_returns for price series",
+     "code": "{{FUNC}}\nprices = [100.0, 102.0, 99.0, 105.0, 103.0, 108.0, 104.0, 110.0]\nprint([round(v, 6) for v in squared_returns(prices)])",
+     "expected": "[0.000392, 0.000891, 0.003462, 0.00037, 0.002247, 0.001424, 0.003146]\n"
+    },
+    {
+     "name": "volatility_cluster_ratio above 0.0005",
+     "code": "{{FUNC}}\nprices = [100.0, 102.0, 99.0, 105.0, 103.0, 108.0, 104.0, 110.0]\nprint(round(volatility_cluster_ratio(prices, 0.0005), 4))",
+     "expected": "0.7143\n"
+    },
+    {
+     "name": "squared_returns for smaller price series",
+     "code": "{{FUNC}}\nprices = [10.0, 11.0, 10.5, 12.0, 11.5, 13.0]\nprint([round(v, 6) for v in squared_returns(prices)])",
+     "expected": "[0.009084, 0.002164, 0.017831, 0.001811, 0.015031]\n"
+    },
+    {
+     "name": "volatility_cluster_ratio all above threshold",
+     "code": "{{FUNC}}\nprices = [10.0, 11.0, 10.5, 12.0, 11.5, 13.0]\nprint(round(volatility_cluster_ratio(prices, 0.001), 4))",
+     "expected": "1.0\n"
+    }
+   ]
+  },
+  {
+   "id": "arch-model",
+   "title": "ARCH Model",
+   "chapterId": "volatility-models",
+   "content": "## ARCH Model (Autoregressive Conditional Heteroskedasticity)\n\nThe **ARCH(1)** model, introduced by Robert Engle (1982), captures volatility clustering by modeling the conditional variance as a function of past squared returns:\n\n```\nh[t] = ω + α · r[t-1]²\n```\n\nwhere:\n- `h[t]` = conditional variance at time t\n- `ω` = long-run variance base (omega > 0)\n- `α` = ARCH coefficient (0 < α < 1)\n- `r[t-1]` = return at t-1\n- `h[0]` = variance of the return series (sample variance)\n\nThe return at each step is: `r[t] = ε[t] · √h[t]` where `ε[t] ~ N(0,1)`.\n\n### Task\n\nImplement:\n- `arch_variance(returns, omega, alpha)` → list of ARCH(1) conditional variances\n- `arch_simulate(n, omega, alpha, seed)` → simulate `n` ARCH(1) returns using a seeded RNG\n",
+   "starterCode": "import math\nimport random\n\ndef arch_variance(returns, omega, alpha):\n    # h[0] = variance(returns); h[t] = omega + alpha * returns[t-1]^2\n    pass\n\ndef arch_simulate(n, omega, alpha, seed=42):\n    # Use random.Random(seed) and .gauss(0,1)\n    # r[t] = gauss(0,1) * sqrt(h[t])\n    pass\n",
+   "solution": "import math\nimport random\n\ndef arch_variance(returns, omega, alpha):\n    n = len(returns)\n    mean_r = sum(returns) / n\n    h0 = sum((r - mean_r)**2 for r in returns) / n\n    h = [h0]\n    for t in range(1, n):\n        h.append(omega + alpha * returns[t-1]**2)\n    return h\n\ndef arch_simulate(n, omega, alpha, seed=42):\n    rng = random.Random(seed)\n    h = [omega / (1 - alpha) if alpha < 1 else omega]\n    returns = []\n    for t in range(n):\n        e = rng.gauss(0, 1)\n        r = e * math.sqrt(h[-1])\n        returns.append(r)\n        h.append(omega + alpha * r**2)\n    return returns\n",
+   "tests": [
+    {
+     "name": "arch_variance initial variance",
+     "code": "{{FUNC}}\nreturns = [0.1, -0.2, 0.3, -0.1, 0.15]\nprint(round(arch_variance(returns, 0.01, 0.5)[0], 6))",
+     "expected": "0.032\n"
+    },
+    {
+     "name": "arch_variance full sequence",
+     "code": "{{FUNC}}\nreturns = [0.1, -0.2, 0.3, -0.1, 0.15]\nprint([round(v, 6) for v in arch_variance(returns, 0.01, 0.5)])",
+     "expected": "[0.032, 0.015, 0.03, 0.055, 0.015]\n"
+    },
+    {
+     "name": "arch_variance with omega=0.02 alpha=0.4",
+     "code": "{{FUNC}}\nreturns = [0.05, -0.1, 0.08, -0.03]\nprint([round(v, 6) for v in arch_variance(returns, 0.02, 0.4)])",
+     "expected": "[0.00495, 0.021, 0.024, 0.02256]\n"
+    },
+    {
+     "name": "arch_simulate 5 returns with seed=42",
+     "code": "{{FUNC}}\nprint([round(v, 4) for v in arch_simulate(5, 0.01, 0.5, seed=42)])",
+     "expected": "[-0.0204, -0.0175, -0.0112, 0.0704, -0.0143]\n"
+    }
+   ]
+  },
+  {
+   "id": "garch-model",
+   "title": "GARCH(1,1) Model",
+   "chapterId": "volatility-models",
+   "content": "## GARCH(1,1) Model\n\nThe **GARCH(1,1)** (Generalized ARCH) model by Bollerslev (1986) extends ARCH by also incorporating lagged conditional variances:\n\n```\nh[t] = ω + α · r[t-1]² + β · h[t-1]\n```\n\nwhere:\n- `h[t]` = conditional variance at time t\n- `ω` = base constant (omega > 0)\n- `α` = ARCH coefficient (sensitivity to recent shocks)\n- `β` = GARCH coefficient (persistence of variance)\n- Stationarity requires `α + β < 1`\n\nThe initial variance `h[0]` is set to the sample variance of the returns.\n\nGARCH(1,1) is the workhorse volatility model in finance — it captures both volatility clustering and mean reversion in variance.\n\n### Task\n\nImplement `garch_variance(returns, omega, alpha, beta_g)` that returns the list of conditional variances.\n",
+   "starterCode": "def garch_variance(returns, omega, alpha, beta_g):\n    # h[0] = sample variance of returns\n    # h[t] = omega + alpha * returns[t-1]^2 + beta_g * h[t-1]\n    pass\n",
+   "solution": "def garch_variance(returns, omega, alpha, beta_g):\n    n = len(returns)\n    mean_r = sum(returns) / n\n    h0 = sum((r - mean_r)**2 for r in returns) / n\n    h = [h0]\n    for t in range(1, n):\n        h.append(omega + alpha * returns[t-1]**2 + beta_g * h[-1])\n    return h\n",
+   "tests": [
+    {
+     "name": "garch_variance initial variance",
+     "code": "{{FUNC}}\nreturns = [0.1, -0.2, 0.15, -0.05, 0.2]\nprint(round(garch_variance(returns, 0.01, 0.1, 0.8)[0], 6))",
+     "expected": "0.0214\n"
+    },
+    {
+     "name": "garch_variance full sequence",
+     "code": "{{FUNC}}\nreturns = [0.1, -0.2, 0.15, -0.05, 0.2]\nprint([round(v, 6) for v in garch_variance(returns, 0.01, 0.1, 0.8)])",
+     "expected": "[0.0214, 0.02812, 0.036496, 0.041447, 0.043407]\n"
+    },
+    {
+     "name": "garch_variance omega=0.005 alpha=0.15 beta=0.75",
+     "code": "{{FUNC}}\nreturns = [0.05, -0.1, 0.08, -0.15, 0.1]\nprint([round(v, 6) for v in garch_variance(returns, 0.005, 0.15, 0.75)])",
+     "expected": "[0.010264, 0.013073, 0.016305, 0.018189, 0.022016]\n"
+    },
+    {
+     "name": "garch variance increases after large return",
+     "code": "{{FUNC}}\nreturns = [0.01, 0.5, 0.01, 0.01, 0.01]\nh = garch_variance(returns, 0.01, 0.2, 0.7)\nprint(h[2] > h[1])",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "realized-volatility",
+   "title": "Realized Volatility",
+   "chapterId": "volatility-models",
+   "content": "## Realized Volatility\n\n**Realized volatility** is a non-parametric measure of volatility computed directly from observed high-frequency price data. Unlike GARCH, it doesn't assume a parametric model.\n\n### Definition\n\nGiven a price series, compute the log returns and take the square root of the sum of squared returns:\n\n```\nRV = √(Σ r[t]²)\n```\n\nwhere `r[t] = ln(prices[t+1] / prices[t])`.\n\n### Annualization\n\nTo express realized volatility on an annualized basis, scale by the square root of the number of trading periods per year:\n\n```\nRV_annual = RV × √(252 / n)\n```\n\nwhere `n` is the number of return observations and 252 is the typical number of trading days per year.\n\n### Task\n\nImplement:\n- `realized_vol(prices)` → square root of sum of squared log returns\n- `annualized_realized_vol(prices)` → annualized realized volatility\n",
+   "starterCode": "import math\n\ndef realized_vol(prices):\n    # sqrt(sum of squared log returns)\n    pass\n\ndef annualized_realized_vol(prices):\n    # realized_vol * sqrt(252 / n) where n = len(prices) - 1\n    pass\n",
+   "solution": "import math\n\ndef realized_vol(prices):\n    log_rets = [math.log(prices[i+1] / prices[i]) for i in range(len(prices)-1)]\n    return math.sqrt(sum(r**2 for r in log_rets))\n\ndef annualized_realized_vol(prices):\n    n = len(prices) - 1\n    rv = realized_vol(prices)\n    return rv * math.sqrt(252 / n)\n",
+   "tests": [
+    {
+     "name": "realized_vol for 6 prices",
+     "code": "{{FUNC}}\nprices = [100.0, 101.0, 99.5, 102.0, 101.5, 103.0]\nprint(round(realized_vol(prices), 4))",
+     "expected": "0.0343\n"
+    },
+    {
+     "name": "annualized_realized_vol for 6 prices",
+     "code": "{{FUNC}}\nprices = [100.0, 101.0, 99.5, 102.0, 101.5, 103.0]\nprint(round(annualized_realized_vol(prices), 4))",
+     "expected": "0.2437\n"
+    },
+    {
+     "name": "realized_vol for 5 prices",
+     "code": "{{FUNC}}\nprices = [50.0, 52.0, 51.0, 53.0, 54.0]\nprint(round(realized_vol(prices), 4))",
+     "expected": "0.0612\n"
+    },
+    {
+     "name": "annualized_realized_vol for 5 prices",
+     "code": "{{FUNC}}\nprices = [50.0, 52.0, 51.0, 53.0, 54.0]\nprint(round(annualized_realized_vol(prices), 4))",
+     "expected": "0.4857\n"
+    }
+   ]
+  },
+  {
+   "id": "kalman-filter",
+   "title": "Kalman Filter (1D)",
+   "chapterId": "volatility-models",
+   "content": "## Kalman Filter (1D)\n\nThe **Kalman filter** is an optimal recursive estimator for linear systems with Gaussian noise. In 1D, it tracks a hidden state from noisy observations.\n\n### State space model\n\n```\nState:       x[t] = x[t-1] + noise_q    (process noise variance q)\nObservation: z[t] = x[t] + noise_r      (observation noise variance r)\n```\n\n### One-step update\n\nGiven current estimate `x_est` with uncertainty `p_est`:\n\n**Predict:**\n```\nx_pred = x_est\np_pred = p_est + q\n```\n\n**Update (using observation z):**\n```\nK = p_pred / (p_pred + r)          (Kalman gain)\nx_new = x_pred + K * (z - x_pred)  (updated estimate)\np_new = (1 - K) * p_pred           (updated uncertainty)\n```\n\n### Task\n\nImplement:\n- `kalman_update(x_est, p_est, z, q, r_noise)` → returns (x_new, p_new)\n- `kalman_filter(observations, q, r_noise, x0, p0)` → list of filtered state estimates\n",
+   "starterCode": "def kalman_update(x_est, p_est, z, q, r_noise):\n    # Predict then update\n    # Return (x_new, p_new)\n    pass\n\ndef kalman_filter(observations, q, r_noise, x0, p0):\n    # Apply kalman_update for each observation\n    # Return list of estimates\n    pass\n",
+   "solution": "def kalman_update(x_est, p_est, z, q, r_noise):\n    x_pred = x_est\n    p_pred = p_est + q\n    K = p_pred / (p_pred + r_noise)\n    x_new = x_pred + K * (z - x_pred)\n    p_new = (1 - K) * p_pred\n    return x_new, p_new\n\ndef kalman_filter(observations, q, r_noise, x0, p0):\n    x_est, p_est = x0, p0\n    estimates = []\n    for z in observations:\n        x_est, p_est = kalman_update(x_est, p_est, z, q, r_noise)\n        estimates.append(x_est)\n    return estimates\n",
+   "tests": [
+    {
+     "name": "kalman_update single step x_est=0",
+     "code": "{{FUNC}}\nx_new, p_new = kalman_update(0.0, 1.0, 1.0, 0.1, 0.5)\nprint(round(x_new, 4), round(p_new, 4))",
+     "expected": "0.6875 0.3438\n"
+    },
+    {
+     "name": "kalman_update single step x_est=5",
+     "code": "{{FUNC}}\nx_new, p_new = kalman_update(5.0, 2.0, 6.0, 0.2, 1.0)\nprint(round(x_new, 4), round(p_new, 4))",
+     "expected": "5.6875 0.6875\n"
+    },
+    {
+     "name": "kalman_filter on [1,2,3,4,5]",
+     "code": "{{FUNC}}\nprint([round(v, 4) for v in kalman_filter([1.0, 2.0, 3.0, 4.0, 5.0], 0.1, 0.5, 0.0, 1.0)])",
+     "expected": "[0.6875, 1.3046, 1.9849, 2.7416, 3.5665]\n"
+    },
+    {
+     "name": "kalman_filter on noisy observations",
+     "code": "{{FUNC}}\nprint([round(v, 4) for v in kalman_filter([10.0, 11.0, 9.0, 12.0], 0.5, 2.0, 10.0, 1.0)])",
+     "expected": "[10.0, 10.4043, 9.8489, 10.6927]\n"
+    }
+   ]
+  }
+ ]
+}

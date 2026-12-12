@@ -1,0 +1,487 @@
+{
+ "id": "graphs",
+ "title": "Graphs in Python",
+ "description": "Master graph algorithms in Python. Implement BFS, DFS, Dijkstra, Bellman-Ford, topological sort, Union-Find, Kruskal's MST, and PageRank from scratch.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><circle cx=\"16\" cy=\"6\" r=\"3\" fill=\"currentColor\" stroke=\"none\"></circle><circle cx=\"6\" cy=\"22\" r=\"3\" fill=\"currentColor\" stroke=\"none\"></circle><circle cx=\"26\" cy=\"22\" r=\"3\" fill=\"currentColor\" stroke=\"none\"></circle><circle cx=\"16\" cy=\"16\" r=\"3\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.6\"></circle><line x1=\"16\" y1=\"9\" x2=\"6\" y2=\"19\"></line><line x1=\"16\" y1=\"9\" x2=\"26\" y2=\"19\"></line><line x1=\"9\" y1=\"22\" x2=\"23\" y2=\"22\"></line><line x1=\"16\" y1=\"9\" x2=\"16\" y2=\"13\"></line><line x1=\"16\" y1=\"19\" x2=\"9\" y2=\"21\"></line><line x1=\"16\" y1=\"19\" x2=\"23\" y2=\"21\"></line></svg>",
+ "language": "python",
+ "runtimeLabel": "Pyodide",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "graph-basics",
+   "title": "Graph Basics"
+  },
+  {
+   "id": "graph-properties",
+   "title": "Graph Properties"
+  },
+  {
+   "id": "shortest-paths",
+   "title": "Shortest Paths"
+  },
+  {
+   "id": "advanced-algorithms",
+   "title": "Advanced Algorithms"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Graph Algorithms?\n\nGraphs are one of the most powerful abstractions in computer science. They model relationships between things — web pages and links, cities and roads, users and friendships, tasks and dependencies. Nearly every complex problem at scale can be framed as a graph problem.\n\n- **Social networks** — Facebook, LinkedIn, Twitter are graphs. Shortest path gives degrees of separation. PageRank ranks influence.\n- **Maps & Navigation** — Google Maps uses Dijkstra and A* to find shortest routes.\n- **Compilers** — Topological sort orders declarations. Cycle detection finds circular imports.\n- **Networking** — Routing protocols (OSPF) use shortest-path algorithms.\n- **Machine Learning** — Knowledge graphs, graph neural networks, dependency parsing.\n\n## What You Will Learn\n\nThis course implements the core graph algorithms from scratch in Python:\n\n- **Representations**: adjacency lists — the foundation of all graph algorithms\n- **Traversals**: BFS (level-by-level) and DFS (deep-first) — the building blocks\n- **Connectivity**: has_path, connected components, bipartite check\n- **Cycle detection**: undirected (parent tracking) and directed (3-color DFS)\n- **Topological sort**: Kahn's algorithm for ordering DAGs\n- **Shortest paths**: Dijkstra (non-negative weights) and Bellman-Ford (negative weights)\n- **Union-Find**: path compression and union by rank — nearly O(1) per operation\n- **Minimum Spanning Tree**: Kruskal's algorithm using Union-Find\n- **PageRank**: the algorithm behind Google Search\n\nEvery function is tested against concrete examples with known correct outputs.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## What to Explore Next\n\n### More Graph Algorithms\n- **A* Search** — Dijkstra with a heuristic. Used for pathfinding in games and maps. Requires an admissible heuristic.\n- **Floyd-Warshall** — All-pairs shortest paths in O(V³). Great for dense graphs or when you need distances between all pairs.\n- **Tarjan's SCC** — Strongly Connected Components in a single DFS pass. More efficient than Kosaraju's.\n- **Network Flow** — Edmonds-Karp (BFS-based Ford-Fulkerson) for max flow / min cut problems.\n- **Articulation Points & Bridges** — Find critical infrastructure nodes/edges in a network.\n\n### Applications\n- **Word Ladder** — BFS on a graph where words are nodes and edges connect words differing by one letter.\n- **Course Schedule** — LeetCode 207/210: topological sort with cycle detection.\n- **Number of Islands** — DFS/BFS on a 2D grid graph.\n- **Alien Dictionary** — Topological sort from character ordering constraints.\n\n### Tools & Libraries\n- **NetworkX** — The Python graph library. Implements hundreds of algorithms, visualizes graphs, handles massive networks.\n- **igraph** — Fast graph analysis for Python and R.\n- **Gephi** — Graph visualization and exploration tool.\n- **Neo4j** — Graph database for storing and querying graph-structured data with Cypher query language.\n\n### Further Reading\n- *Introduction to Algorithms* (CLRS) — Chapters 22-25 cover all graph algorithms in depth.\n- *Algorithm Design Manual* by Steven Skiena — Practical graph algorithms with real-world applications.\n- [CP-algorithms.com](https://cp-algorithms.com/) — Detailed explanations with implementations for competitive programming.\n- [LeetCode Graph Problems](https://leetcode.com/tag/graph/) — 200+ practice problems from easy to hard.\n"
+ },
+ "lessons": [
+  {
+   "id": "adjacency-list",
+   "title": "Adjacency List",
+   "chapterId": "graph-basics",
+   "content": "## Graph Representation: Adjacency List\n\nA graph is a set of **nodes** (vertices) connected by **edges**. The adjacency list is the most common representation — a dictionary mapping each node to its list of neighbors.\n\n```\nGraph:    0 — 1\n          |   |\n          2 — 3\n\nAdjacency list:\n{0: [1, 2], 1: [0, 3], 2: [0, 3], 3: [1, 2]}\n```\n\n### Why Adjacency List?\n\n- **Space:** O(V + E) — much better than a matrix for sparse graphs\n- **Iteration:** O(degree) to iterate a node's neighbors\n- **Check edge:** O(degree) — use a set of neighbors for O(1)\n\n### Building from Edges\n\n```python\ndef build_graph(n, edges):\n    graph = {i: [] for i in range(n)}   # n nodes: 0..n-1\n    for u, v in edges:\n        graph[u].append(v)\n        graph[v].append(u)              # undirected\n    return graph\n```\n\n### Directed vs Undirected\n\n```python\n# Directed: only one direction\ngraph[u].append(v)\n\n# Undirected: both directions\ngraph[u].append(v)\ngraph[v].append(u)\n```\n\n### Your Task\n\nImplement `build_graph(n, edges)` that creates an **undirected** adjacency list for a graph with `n` nodes (labeled `0` to `n-1`) from a list of edge tuples `(u, v)`.",
+   "starterCode": "def build_graph(n, edges):\n    graph = {i: [] for i in range(n)}\n    for u, v in edges:\n        # Add v to u's neighbors and u to v's neighbors\n        pass\n    return graph\n\ng = build_graph(4, [(0,1),(0,2),(1,3),(2,3)])\nprint(sorted(g[0]))\nprint(sorted(g[3]))\nprint(len(g))\n",
+   "solution": "def build_graph(n, edges):\n    graph = {i: [] for i in range(n)}\n    for u, v in edges:\n        graph[u].append(v)\n        graph[v].append(u)\n    return graph\n\ng = build_graph(4, [(0,1),(0,2),(1,3),(2,3)])\nprint(sorted(g[0]))\nprint(sorted(g[3]))\nprint(len(g))\n",
+   "tests": [
+    {
+     "name": "node 0 has neighbors 1 and 2",
+     "code": "{{FUNC}}\ng = build_graph(4, [(0,1),(0,2),(1,3),(2,3)])\nprint(sorted(g[0]))",
+     "expected": "[1, 2]\n"
+    },
+    {
+     "name": "undirected: 1 in g[0] and 0 in g[1]",
+     "code": "{{FUNC}}\ng = build_graph(3, [(0,1)])\nprint(1 in g[0])\nprint(0 in g[1])",
+     "expected": "True\nTrue\n"
+    },
+    {
+     "name": "graph has n nodes",
+     "code": "{{FUNC}}\ng = build_graph(5, [(0,1)])\nprint(len(g))",
+     "expected": "5\n"
+    },
+    {
+     "name": "isolated node has empty neighbors",
+     "code": "{{FUNC}}\ng = build_graph(3, [(0,1)])\nprint(g[2])",
+     "expected": "[]\n"
+    }
+   ]
+  },
+  {
+   "id": "bfs",
+   "title": "Breadth-First Search",
+   "chapterId": "graph-basics",
+   "content": "## Breadth-First Search (BFS)\n\nBFS explores a graph **level by level** — all nodes at distance 1, then distance 2, and so on. It uses a **queue** (FIFO).\n\n```\nGraph: 0 — 1 — 3\n       |\n       2\n\nBFS from 0: [0, 1, 2, 3]\n```\n\n### Algorithm\n\n```python\nfrom collections import deque\n\ndef bfs(graph, start):\n    visited = []\n    seen = {start}\n    queue = deque([start])\n\n    while queue:\n        node = queue.popleft()   # FIFO\n        visited.append(node)\n        for nb in graph[node]:\n            if nb not in seen:\n                seen.add(nb)     # mark before enqueuing!\n                queue.append(nb)\n    return visited\n```\n\n**Key:** mark nodes as seen **when enqueuing**, not when visiting. This prevents duplicates in the queue.\n\n### Properties\n\n| Property | BFS |\n|----------|-----|\n| Data structure | Queue (deque) |\n| Time | O(V + E) |\n| Space | O(V) |\n| Finds shortest path? | **Yes** (unweighted) |\n| Order | Level-by-level |\n\n### Applications\n\n- Shortest path in unweighted graphs\n- Level-order traversal of trees\n- Finding connected components\n- Web crawlers, social network analysis\n\n### Your Task\n\nImplement `bfs(graph, start)` that returns a list of all reachable nodes in BFS order.",
+   "starterCode": "from collections import deque\n\ndef bfs(graph, start):\n    visited = []\n    seen = {start}\n    queue = deque([start])\n    while queue:\n        node = queue.popleft()\n        visited.append(node)\n        # Enqueue unvisited neighbors\n    return visited\n\ng = {0: [1, 2], 1: [0, 3], 2: [0, 3], 3: [1, 2]}\nprint(bfs(g, 0))\n",
+   "solution": "from collections import deque\n\ndef bfs(graph, start):\n    visited = []\n    seen = {start}\n    queue = deque([start])\n    while queue:\n        node = queue.popleft()\n        visited.append(node)\n        for nb in graph[node]:\n            if nb not in seen:\n                seen.add(nb)\n                queue.append(nb)\n    return visited\n\ng = {0: [1, 2], 1: [0, 3], 2: [0, 3], 3: [1, 2]}\nprint(bfs(g, 0))\n",
+   "tests": [
+    {
+     "name": "BFS starts at start node",
+     "code": "{{FUNC}}\ng = {0: [1, 2], 1: [0, 3], 2: [0, 3], 3: [1, 2]}\nresult = bfs(g, 0)\nprint(result[0])",
+     "expected": "0\n"
+    },
+    {
+     "name": "BFS visits all nodes",
+     "code": "{{FUNC}}\ng = {0: [1, 2], 1: [0, 3], 2: [0, 3], 3: [1, 2]}\nprint(sorted(bfs(g, 0)))",
+     "expected": "[0, 1, 2, 3]\n"
+    },
+    {
+     "name": "BFS level order on simple graph",
+     "code": "{{FUNC}}\ng = {0: [1, 2], 1: [0], 2: [0, 3], 3: [2]}\nprint(bfs(g, 0))",
+     "expected": "[0, 1, 2, 3]\n"
+    },
+    {
+     "name": "BFS on single node",
+     "code": "{{FUNC}}\ng = {0: []}\nprint(bfs(g, 0))",
+     "expected": "[0]\n"
+    }
+   ]
+  },
+  {
+   "id": "dfs",
+   "title": "Depth-First Search",
+   "chapterId": "graph-basics",
+   "content": "## Depth-First Search (DFS)\n\nDFS explores a graph by going **as deep as possible** before backtracking. It uses a **stack** — either explicit (iterative) or the call stack (recursive).\n\n```\nGraph: 0 — 1 — 3\n       |\n       2\n\nDFS from 0: [0, 1, 3, 2]  (dive into 1 fully before visiting 2)\n```\n\n### Recursive DFS\n\n```python\ndef dfs(graph, start):\n    visited = []\n    seen = set()\n\n    def _dfs(node):\n        seen.add(node)\n        visited.append(node)\n        for nb in graph[node]:\n            if nb not in seen:\n                _dfs(nb)\n\n    _dfs(start)\n    return visited\n```\n\n### Properties\n\n| Property | DFS |\n|----------|-----|\n| Data structure | Stack / recursion |\n| Time | O(V + E) |\n| Space | O(V) |\n| Finds shortest path? | No |\n| Order | Deep-first |\n\n### DFS vs BFS\n\n- **BFS** is ideal for finding the **shortest path** in unweighted graphs\n- **DFS** is ideal for **cycle detection**, **topological sort**, and **SCC**\n- Both visit all nodes in O(V + E)\n\n### Applications\n\n- Cycle detection\n- Topological sorting\n- Maze solving\n- Connected components\n- Finding strongly connected components\n\n### Your Task\n\nImplement `dfs(graph, start)` that returns all reachable nodes in DFS order using recursion.",
+   "starterCode": "def dfs(graph, start):\n    visited = []\n    seen = set()\n\n    def _dfs(node):\n        seen.add(node)\n        visited.append(node)\n        for nb in graph[node]:\n            if nb not in seen:\n                _dfs(nb)\n\n    _dfs(start)\n    return visited\n\ng = {0: [1, 2], 1: [0, 3], 2: [0, 3], 3: [1, 2]}\nprint(dfs(g, 0))\n",
+   "solution": "def dfs(graph, start):\n    visited = []\n    seen = set()\n\n    def _dfs(node):\n        seen.add(node)\n        visited.append(node)\n        for nb in graph[node]:\n            if nb not in seen:\n                _dfs(nb)\n\n    _dfs(start)\n    return visited\n\ng = {0: [1, 2], 1: [0, 3], 2: [0, 3], 3: [1, 2]}\nprint(dfs(g, 0))\n",
+   "tests": [
+    {
+     "name": "DFS starts at start node",
+     "code": "{{FUNC}}\ng = {0: [1, 2], 1: [0, 3], 2: [0, 3], 3: [1, 2]}\nresult = dfs(g, 0)\nprint(result[0])",
+     "expected": "0\n"
+    },
+    {
+     "name": "DFS visits all nodes",
+     "code": "{{FUNC}}\ng = {0: [1, 2], 1: [0, 3], 2: [0, 3], 3: [1, 2]}\nprint(sorted(dfs(g, 0)))",
+     "expected": "[0, 1, 2, 3]\n"
+    },
+    {
+     "name": "DFS dives deep: order 0,1,3,2",
+     "code": "{{FUNC}}\ng = {0: [1, 2], 1: [0, 3], 2: [0, 3], 3: [1, 2]}\nprint(dfs(g, 0))",
+     "expected": "[0, 1, 3, 2]\n"
+    },
+    {
+     "name": "DFS on linear path",
+     "code": "{{FUNC}}\ng = {0: [1], 1: [0, 2], 2: [1, 3], 3: [2]}\nprint(dfs(g, 0))",
+     "expected": "[0, 1, 2, 3]\n"
+    }
+   ]
+  },
+  {
+   "id": "has-path",
+   "title": "Has Path",
+   "chapterId": "graph-basics",
+   "content": "## Has Path\n\nA fundamental graph question: is there a route from node A to node B?\n\nThis is solved with a standard BFS or DFS traversal starting from the source, stopping early when the destination is found.\n\n### BFS Approach\n\n```python\nfrom collections import deque\n\ndef has_path(graph, src, dst):\n    if src == dst:\n        return True\n    seen = {src}\n    queue = deque([src])\n    while queue:\n        node = queue.popleft()\n        for nb in graph[node]:\n            if nb == dst:\n                return True\n            if nb not in seen:\n                seen.add(nb)\n                queue.append(nb)\n    return False\n```\n\n### Disconnected Graphs\n\nIf the graph is **disconnected** (not all nodes reachable from each other), BFS/DFS will only explore the component reachable from `src`:\n\n```\nComponent 1: 0 — 1      Component 2: 2 — 3\n\nhas_path(g, 0, 3)  →  False\nhas_path(g, 0, 1)  →  True\n```\n\n### Time and Space\n\n- **Time:** O(V + E) — worst case visits all nodes and edges\n- **Space:** O(V) — the seen set\n\n### Your Task\n\nImplement `has_path(graph, src, dst)` that returns `True` if there is a path from `src` to `dst`, `False` otherwise. Use BFS.",
+   "starterCode": "from collections import deque\n\ndef has_path(graph, src, dst):\n    if src == dst:\n        return True\n    seen = {src}\n    queue = deque([src])\n    while queue:\n        node = queue.popleft()\n        for nb in graph[node]:\n            if nb == dst:\n                return True\n            if nb not in seen:\n                # Mark seen and enqueue\n                pass\n    return False\n\n# Connected component\ng = {0: [1, 2], 1: [0, 3], 2: [0], 3: [1]}\nprint(has_path(g, 0, 3))\n\n# Disconnected\ng2 = {0: [1], 1: [0], 2: [3], 3: [2]}\nprint(has_path(g2, 0, 3))\n",
+   "solution": "from collections import deque\n\ndef has_path(graph, src, dst):\n    if src == dst:\n        return True\n    seen = {src}\n    queue = deque([src])\n    while queue:\n        node = queue.popleft()\n        for nb in graph[node]:\n            if nb == dst:\n                return True\n            if nb not in seen:\n                seen.add(nb)\n                queue.append(nb)\n    return False\n\ng = {0: [1, 2], 1: [0, 3], 2: [0], 3: [1]}\nprint(has_path(g, 0, 3))\n\ng2 = {0: [1], 1: [0], 2: [3], 3: [2]}\nprint(has_path(g2, 0, 3))\n",
+   "tests": [
+    {
+     "name": "src == dst → True",
+     "code": "{{FUNC}}\ng = {0: [1], 1: [0]}\nprint(has_path(g, 0, 0))",
+     "expected": "True\n"
+    },
+    {
+     "name": "directly connected → True",
+     "code": "{{FUNC}}\ng = {0: [1], 1: [0]}\nprint(has_path(g, 0, 1))",
+     "expected": "True\n"
+    },
+    {
+     "name": "path through multiple nodes",
+     "code": "{{FUNC}}\ng = {0: [1, 2], 1: [0, 3], 2: [0], 3: [1]}\nprint(has_path(g, 0, 3))",
+     "expected": "True\n"
+    },
+    {
+     "name": "disconnected components → False",
+     "code": "{{FUNC}}\ng = {0: [1], 1: [0], 2: [3], 3: [2]}\nprint(has_path(g, 0, 3))",
+     "expected": "False\n"
+    }
+   ]
+  },
+  {
+   "id": "connected-components",
+   "title": "Connected Components",
+   "chapterId": "graph-properties",
+   "content": "## Connected Components\n\nA **connected component** is a maximal set of nodes where every pair has a path between them. A connected graph has exactly one component.\n\n```\nGraph: 0 — 1     2 — 3     4\n\nComponents: {0,1}, {2,3}, {4}\ncount = 3\n```\n\n### Algorithm\n\nIterate over all nodes. For each **unvisited** node, start a BFS/DFS — this discovers one complete component. Count how many times you start a new traversal.\n\n```python\ndef count_components(n, edges):\n    graph = {i: [] for i in range(n)}\n    for u, v in edges:\n        graph[u].append(v)\n        graph[v].append(u)\n\n    seen = set()\n    count = 0\n\n    def visit(node):\n        seen.add(node)\n        for nb in graph[node]:\n            if nb not in seen:\n                visit(nb)\n\n    for node in range(n):\n        if node not in seen:\n            count += 1\n            visit(node)\n\n    return count\n```\n\n### Applications\n\n- Network connectivity analysis\n- Image segmentation (connected pixels)\n- Finding islands in a grid\n- Social network clustering\n\n### Your Task\n\nImplement `count_components(n, edges)` that returns the number of connected components in an undirected graph with `n` nodes.",
+   "starterCode": "def count_components(n, edges):\n    graph = {i: [] for i in range(n)}\n    for u, v in edges:\n        graph[u].append(v)\n        graph[v].append(u)\n\n    seen = set()\n    count = 0\n\n    def visit(node):\n        seen.add(node)\n        for nb in graph[node]:\n            if nb not in seen:\n                visit(nb)\n\n    for node in range(n):\n        if node not in seen:\n            # Start a new component\n            pass\n\n    return count\n\nprint(count_components(5, [(0,1),(1,2),(3,4)]))\nprint(count_components(4, [(0,1),(1,2),(2,3)]))\nprint(count_components(4, []))\n",
+   "solution": "def count_components(n, edges):\n    graph = {i: [] for i in range(n)}\n    for u, v in edges:\n        graph[u].append(v)\n        graph[v].append(u)\n\n    seen = set()\n    count = 0\n\n    def visit(node):\n        seen.add(node)\n        for nb in graph[node]:\n            if nb not in seen:\n                visit(nb)\n\n    for node in range(n):\n        if node not in seen:\n            count += 1\n            visit(node)\n\n    return count\n\nprint(count_components(5, [(0,1),(1,2),(3,4)]))\nprint(count_components(4, [(0,1),(1,2),(2,3)]))\nprint(count_components(4, []))\n",
+   "tests": [
+    {
+     "name": "two components: {0,1,2} and {3,4}",
+     "code": "{{FUNC}}\nprint(count_components(5, [(0,1),(1,2),(3,4)]))",
+     "expected": "2\n"
+    },
+    {
+     "name": "fully connected → 1",
+     "code": "{{FUNC}}\nprint(count_components(4, [(0,1),(1,2),(2,3)]))",
+     "expected": "1\n"
+    },
+    {
+     "name": "no edges → n components",
+     "code": "{{FUNC}}\nprint(count_components(4, []))",
+     "expected": "4\n"
+    },
+    {
+     "name": "single node → 1",
+     "code": "{{FUNC}}\nprint(count_components(1, []))",
+     "expected": "1\n"
+    }
+   ]
+  },
+  {
+   "id": "cycle-detection",
+   "title": "Cycle Detection",
+   "chapterId": "graph-properties",
+   "content": "## Cycle Detection (Undirected)\n\nA **cycle** is a path that starts and ends at the same node. Detecting cycles is fundamental to many graph algorithms (e.g., checking if a graph is a tree).\n\n```\nTree (no cycle):   Cycle:\n    0                0 — 1\n    |                |   |\n    1                2 — 3\n    |\n    2\n```\n\n### DFS with Parent Tracking\n\nIn an undirected graph, during DFS, a cycle exists if we encounter an **already-visited neighbor that isn't our immediate parent**.\n\n```python\ndef has_cycle(graph):\n    seen = set()\n\n    def dfs(node, parent):\n        seen.add(node)\n        for nb in graph[node]:\n            if nb not in seen:\n                if dfs(nb, node):\n                    return True\n            elif nb != parent:      # visited neighbor ≠ parent → cycle!\n                return True\n        return False\n\n    for node in graph:\n        if node not in seen:\n            if dfs(node, -1):\n                return True\n    return False\n```\n\n### Why ignore the parent?\n\nIn an undirected graph, every edge appears in both directions. When we visit node 1 from node 0, node 0 is in 1's neighbors. That's not a cycle — it's just the edge we came from.\n\n### Your Task\n\nImplement `has_cycle(graph)` that returns `True` if the undirected graph contains a cycle, `False` otherwise. The graph is passed as an adjacency list.",
+   "starterCode": "def has_cycle(graph):\n    seen = set()\n\n    def dfs(node, parent):\n        seen.add(node)\n        for nb in graph[node]:\n            if nb not in seen:\n                if dfs(nb, node):\n                    return True\n            elif nb != parent:\n                return True\n        return False\n\n    for node in graph:\n        if node not in seen:\n            if dfs(node, -1):\n                return True\n    return False\n\n# No cycle: a tree\ng1 = {0: [1, 2], 1: [0, 3], 2: [0], 3: [1]}\nprint(has_cycle(g1))\n\n# Cycle: 0-1-2-0\ng2 = {0: [1, 2], 1: [0, 2], 2: [0, 1]}\nprint(has_cycle(g2))\n",
+   "solution": "def has_cycle(graph):\n    seen = set()\n\n    def dfs(node, parent):\n        seen.add(node)\n        for nb in graph[node]:\n            if nb not in seen:\n                if dfs(nb, node):\n                    return True\n            elif nb != parent:\n                return True\n        return False\n\n    for node in graph:\n        if node not in seen:\n            if dfs(node, -1):\n                return True\n    return False\n\ng1 = {0: [1, 2], 1: [0, 3], 2: [0], 3: [1]}\nprint(has_cycle(g1))\n\ng2 = {0: [1, 2], 1: [0, 2], 2: [0, 1]}\nprint(has_cycle(g2))\n",
+   "tests": [
+    {
+     "name": "tree graph → no cycle",
+     "code": "{{FUNC}}\ng = {0: [1, 2], 1: [0, 3], 2: [0], 3: [1]}\nprint(has_cycle(g))",
+     "expected": "False\n"
+    },
+    {
+     "name": "triangle → cycle",
+     "code": "{{FUNC}}\ng = {0: [1, 2], 1: [0, 2], 2: [0, 1]}\nprint(has_cycle(g))",
+     "expected": "True\n"
+    },
+    {
+     "name": "single edge → no cycle",
+     "code": "{{FUNC}}\ng = {0: [1], 1: [0]}\nprint(has_cycle(g))",
+     "expected": "False\n"
+    },
+    {
+     "name": "square graph → cycle",
+     "code": "{{FUNC}}\ng = {0: [1, 3], 1: [0, 2], 2: [1, 3], 3: [2, 0]}\nprint(has_cycle(g))",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "topological-sort",
+   "title": "Topological Sort",
+   "chapterId": "graph-properties",
+   "content": "## Topological Sort\n\nA **topological ordering** of a directed acyclic graph (DAG) lists nodes such that every edge `u → v` has `u` appearing before `v`.\n\n```\n0 → 1 → 3\n↓       ↑\n2 ———→\nTopological order: [0, 1, 2, 3]\n```\n\n### Kahn's Algorithm (BFS-based)\n\n1. Compute **in-degree** (number of incoming edges) for each node\n2. Start with all nodes of **in-degree 0** (no dependencies)\n3. Repeatedly remove a zero-in-degree node, add to result, and decrease in-degrees of its neighbors\n\n```python\nimport heapq\nfrom collections import defaultdict\n\ndef topological_sort(n, edges):\n    graph = defaultdict(list)\n    in_degree = [0] * n\n    for u, v in edges:\n        graph[u].append(v)\n        in_degree[v] += 1\n\n    # Min-heap for deterministic output\n    heap = [i for i in range(n) if in_degree[i] == 0]\n    heapq.heapify(heap)\n    result = []\n\n    while heap:\n        node = heapq.heappop(heap)\n        result.append(node)\n        for nb in graph[node]:\n            in_degree[nb] -= 1\n            if in_degree[nb] == 0:\n                heapq.heappush(heap, nb)\n\n    return result if len(result) == n else []  # [] if cycle\n```\n\n### Applications\n\n- Build systems (compile A before B)\n- Course prerequisites\n- Task scheduling\n- Package dependency resolution\n\n### Your Task\n\nImplement `topological_sort(n, edges)` using Kahn's algorithm with a min-heap for deterministic output. Return an empty list if the graph has a cycle.",
+   "starterCode": "import heapq\nfrom collections import defaultdict\n\ndef topological_sort(n, edges):\n    graph = defaultdict(list)\n    in_degree = [0] * n\n    for u, v in edges:\n        graph[u].append(v)\n        in_degree[v] += 1\n\n    heap = [i for i in range(n) if in_degree[i] == 0]\n    heapq.heapify(heap)\n    result = []\n\n    while heap:\n        node = heapq.heappop(heap)\n        result.append(node)\n        for nb in graph[node]:\n            in_degree[nb] -= 1\n            if in_degree[nb] == 0:\n                # Push nb onto heap\n                pass\n\n    return result if len(result) == n else []\n\nprint(topological_sort(4, [(0,1),(0,2),(1,3),(2,3)]))\nprint(topological_sort(3, [(0,1),(1,2)]))\n",
+   "solution": "import heapq\nfrom collections import defaultdict\n\ndef topological_sort(n, edges):\n    graph = defaultdict(list)\n    in_degree = [0] * n\n    for u, v in edges:\n        graph[u].append(v)\n        in_degree[v] += 1\n\n    heap = [i for i in range(n) if in_degree[i] == 0]\n    heapq.heapify(heap)\n    result = []\n\n    while heap:\n        node = heapq.heappop(heap)\n        result.append(node)\n        for nb in graph[node]:\n            in_degree[nb] -= 1\n            if in_degree[nb] == 0:\n                heapq.heappush(heap, nb)\n\n    return result if len(result) == n else []\n\nprint(topological_sort(4, [(0,1),(0,2),(1,3),(2,3)]))\nprint(topological_sort(3, [(0,1),(1,2)]))\n",
+   "tests": [
+    {
+     "name": "diamond DAG → [0, 1, 2, 3]",
+     "code": "{{FUNC}}\nprint(topological_sort(4, [(0,1),(0,2),(1,3),(2,3)]))",
+     "expected": "[0, 1, 2, 3]\n"
+    },
+    {
+     "name": "linear chain → [0, 1, 2]",
+     "code": "{{FUNC}}\nprint(topological_sort(3, [(0,1),(1,2)]))",
+     "expected": "[0, 1, 2]\n"
+    },
+    {
+     "name": "cycle → empty list",
+     "code": "{{FUNC}}\nprint(topological_sort(3, [(0,1),(1,2),(2,0)]))",
+     "expected": "[]\n"
+    },
+    {
+     "name": "no edges → [0, 1, 2]",
+     "code": "{{FUNC}}\nprint(topological_sort(3, []))",
+     "expected": "[0, 1, 2]\n"
+    }
+   ]
+  },
+  {
+   "id": "dijkstra",
+   "title": "Dijkstra's Algorithm",
+   "chapterId": "shortest-paths",
+   "content": "## Dijkstra's Algorithm\n\nDijkstra's algorithm finds the **shortest path from a source to all other nodes** in a graph with **non-negative weights**. It uses a min-heap (priority queue) for efficiency.\n\n```\n      4\n  0 ——— 1\n  |     |\n1 |     | 1\n  |     |\n  2 ——— 3\n      2\n\ndijkstra(graph, 0):\n  dist[0] = 0\n  dist[1] = 3   (0→2→1, cost 1+2=3, faster than direct edge 4)\n  dist[2] = 1\n  dist[3] = 3   (0→2→3, cost 1+2)\n```\n\n### Algorithm\n\n```python\nimport heapq\n\ndef dijkstra(graph, start):\n    # graph = {node: [(neighbor, weight), ...]}\n    dist = {node: float('inf') for node in graph}\n    dist[start] = 0\n    heap = [(0, start)]    # (distance, node)\n\n    while heap:\n        d, node = heapq.heappop(heap)\n        if d > dist[node]:\n            continue        # outdated entry\n        for nb, weight in graph[node]:\n            new_dist = d + weight\n            if new_dist < dist[nb]:\n                dist[nb] = new_dist\n                heapq.heappush(heap, (new_dist, nb))\n\n    return dist\n```\n\n### Complexity\n\n- **Time:** O((V + E) log V) with a binary heap\n- **Space:** O(V)\n- **Limitation:** Doesn't work with negative edge weights (use Bellman-Ford instead)\n\n### Your Task\n\nImplement `dijkstra(graph, start)` that returns a dictionary of shortest distances from `start` to every other node. The graph is a dict `{node: [(neighbor, weight), ...]}`.",
+   "starterCode": "import heapq\n\ndef dijkstra(graph, start):\n    dist = {node: float('inf') for node in graph}\n    dist[start] = 0\n    heap = [(0, start)]\n\n    while heap:\n        d, node = heapq.heappop(heap)\n        if d > dist[node]:\n            continue\n        for nb, weight in graph[node]:\n            new_dist = d + weight\n            if new_dist < dist[nb]:\n                dist[nb] = new_dist\n                # Push (new_dist, nb) onto heap\n    return dist\n\ng = {\n    0: [(1, 4), (2, 1)],\n    1: [(3, 1)],\n    2: [(1, 2), (3, 5)],\n    3: []\n}\nd = dijkstra(g, 0)\nprint(d[0], d[1], d[2], d[3])\n",
+   "solution": "import heapq\n\ndef dijkstra(graph, start):\n    dist = {node: float('inf') for node in graph}\n    dist[start] = 0\n    heap = [(0, start)]\n\n    while heap:\n        d, node = heapq.heappop(heap)\n        if d > dist[node]:\n            continue\n        for nb, weight in graph[node]:\n            new_dist = d + weight\n            if new_dist < dist[nb]:\n                dist[nb] = new_dist\n                heapq.heappush(heap, (new_dist, nb))\n    return dist\n\ng = {\n    0: [(1, 4), (2, 1)],\n    1: [(3, 1)],\n    2: [(1, 2), (3, 5)],\n    3: []\n}\nd = dijkstra(g, 0)\nprint(d[0], d[1], d[2], d[3])\n",
+   "tests": [
+    {
+     "name": "distance to self is 0",
+     "code": "{{FUNC}}\ng = {0: [(1, 4), (2, 1)], 1: [(3, 1)], 2: [(1, 2), (3, 5)], 3: []}\nd = dijkstra(g, 0)\nprint(d[0])",
+     "expected": "0\n"
+    },
+    {
+     "name": "shortest path 0→1 via node 2",
+     "code": "{{FUNC}}\ng = {0: [(1, 4), (2, 1)], 1: [(3, 1)], 2: [(1, 2), (3, 5)], 3: []}\nd = dijkstra(g, 0)\nprint(d[1])",
+     "expected": "3\n"
+    },
+    {
+     "name": "direct edge 0→2 costs 1",
+     "code": "{{FUNC}}\ng = {0: [(1, 4), (2, 1)], 1: [(3, 1)], 2: [(1, 2), (3, 5)], 3: []}\nd = dijkstra(g, 0)\nprint(d[2])",
+     "expected": "1\n"
+    },
+    {
+     "name": "shortest path 0→3 = 4",
+     "code": "{{FUNC}}\ng = {0: [(1, 4), (2, 1)], 1: [(3, 1)], 2: [(1, 2), (3, 5)], 3: []}\nd = dijkstra(g, 0)\nprint(d[3])",
+     "expected": "4\n"
+    }
+   ]
+  },
+  {
+   "id": "shortest-path",
+   "title": "Shortest Path (BFS)",
+   "chapterId": "shortest-paths",
+   "content": "## Reconstructing the Shortest Path\n\nDijkstra finds shortest *distances*, but often you need the actual *path* — the sequence of nodes to traverse.\n\nFor **unweighted graphs**, BFS naturally finds the shortest path. For weighted graphs, modify Dijkstra to track predecessors.\n\n### BFS with Parent Tracking\n\n```python\nfrom collections import deque\n\ndef shortest_path(graph, src, dst):\n    if src == dst:\n        return [src]\n    parent = {src: None}\n    queue = deque([src])\n    while queue:\n        node = queue.popleft()\n        for nb in graph[node]:\n            if nb not in parent:\n                parent[nb] = node\n                if nb == dst:\n                    # Reconstruct: follow parent pointers back\n                    path = []\n                    curr = dst\n                    while curr is not None:\n                        path.append(curr)\n                        curr = parent[curr]\n                    return path[::-1]\n                queue.append(nb)\n    return []    # no path found\n```\n\n### Reconstruction Pattern\n\nThe trick is to store **where we came from** (`parent` dict). When we reach the destination, we walk backward through the parents and reverse the result:\n\n```python\npath = []\ncurr = dst\nwhile curr is not None:\n    path.append(curr)\n    curr = parent[curr]\nreturn path[::-1]\n```\n\n### Your Task\n\nImplement `shortest_path(graph, src, dst)` that returns the list of nodes on the shortest path (BFS) from `src` to `dst`. Return an empty list if no path exists.",
+   "starterCode": "from collections import deque\n\ndef shortest_path(graph, src, dst):\n    if src == dst:\n        return [src]\n    parent = {src: None}\n    queue = deque([src])\n    while queue:\n        node = queue.popleft()\n        for nb in graph[node]:\n            if nb not in parent:\n                parent[nb] = node\n                if nb == dst:\n                    path = []\n                    curr = dst\n                    while curr is not None:\n                        path.append(curr)\n                        curr = parent[curr]\n                    return path[::-1]\n                queue.append(nb)\n    return []\n\ng = {0: [1], 1: [0, 2], 2: [1, 3], 3: [2]}\nprint(shortest_path(g, 0, 3))\n\ng2 = {0: [1], 1: [0], 2: [3], 3: [2]}\nprint(shortest_path(g2, 0, 3))\n",
+   "solution": "from collections import deque\n\ndef shortest_path(graph, src, dst):\n    if src == dst:\n        return [src]\n    parent = {src: None}\n    queue = deque([src])\n    while queue:\n        node = queue.popleft()\n        for nb in graph[node]:\n            if nb not in parent:\n                parent[nb] = node\n                if nb == dst:\n                    path = []\n                    curr = dst\n                    while curr is not None:\n                        path.append(curr)\n                        curr = parent[curr]\n                    return path[::-1]\n                queue.append(nb)\n    return []\n\ng = {0: [1], 1: [0, 2], 2: [1, 3], 3: [2]}\nprint(shortest_path(g, 0, 3))\n\ng2 = {0: [1], 1: [0], 2: [3], 3: [2]}\nprint(shortest_path(g2, 0, 3))\n",
+   "tests": [
+    {
+     "name": "path on linear graph",
+     "code": "{{FUNC}}\ng = {0: [1], 1: [0, 2], 2: [1, 3], 3: [2]}\nprint(shortest_path(g, 0, 3))",
+     "expected": "[0, 1, 2, 3]\n"
+    },
+    {
+     "name": "src == dst",
+     "code": "{{FUNC}}\ng = {0: [1], 1: [0]}\nprint(shortest_path(g, 0, 0))",
+     "expected": "[0]\n"
+    },
+    {
+     "name": "no path → empty list",
+     "code": "{{FUNC}}\ng = {0: [1], 1: [0], 2: [3], 3: [2]}\nprint(shortest_path(g, 0, 3))",
+     "expected": "[]\n"
+    },
+    {
+     "name": "path length is 2",
+     "code": "{{FUNC}}\ng = {0: [1, 2], 1: [0, 3], 2: [0, 3], 3: [1, 2]}\npath = shortest_path(g, 0, 3)\nprint(len(path))",
+     "expected": "3\n"
+    }
+   ]
+  },
+  {
+   "id": "directed-cycle",
+   "title": "Directed Cycle Detection",
+   "chapterId": "graph-properties",
+   "content": "## Cycle Detection in Directed Graphs\n\nDetecting cycles in **directed** graphs is more complex than undirected ones. A back edge in undirected DFS always means a cycle — but in directed graphs, we need to distinguish a **back edge** (true cycle) from a **cross edge** (harmless).\n\n### Three-Color DFS\n\nTrack each node's state:\n- **White (0):** unvisited\n- **Gray (1):** currently in the DFS call stack (being explored)\n- **Black (2):** fully explored\n\nA cycle exists when we find a **gray neighbor** — a node still on the current path:\n\n```python\ndef has_cycle_directed(n, edges):\n    graph = {i: [] for i in range(n)}\n    for u, v in edges:\n        graph[u].append(v)\n\n    color = [0] * n  # 0=white, 1=gray, 2=black\n\n    def dfs(node):\n        color[node] = 1   # gray: in stack\n        for nb in graph[node]:\n            if color[nb] == 1:   # gray neighbor → back edge → cycle!\n                return True\n            if color[nb] == 0 and dfs(nb):\n                return True\n        color[node] = 2   # black: done\n        return False\n\n    for node in range(n):\n        if color[node] == 0:\n            if dfs(node):\n                return True\n    return False\n```\n\n### Key Difference vs Undirected\n\n```\nDirected:  0 → 1 → 2      0 → 1 → 2 → 0\n                           No cycle    Cycle (0 turns gray again)\n\nUndirected: 0 — 1 — 2 always has no cycle (it's just a path)\n```\n\n### Your Task\n\nImplement `has_cycle_directed(n, edges)` where `edges` is a list of directed edge tuples `(u, v)`.",
+   "starterCode": "def has_cycle_directed(n, edges):\n    graph = {i: [] for i in range(n)}\n    for u, v in edges:\n        graph[u].append(v)\n\n    color = [0] * n  # 0=white, 1=gray, 2=black\n\n    def dfs(node):\n        color[node] = 1\n        for nb in graph[node]:\n            if color[nb] == 1:\n                return True\n            if color[nb] == 0 and dfs(nb):\n                return True\n        color[node] = 2\n        return False\n\n    for node in range(n):\n        if color[node] == 0:\n            if dfs(node):\n                return True\n    return False\n\nprint(has_cycle_directed(3, [(0,1),(1,2)]))\nprint(has_cycle_directed(3, [(0,1),(1,2),(2,0)]))\nprint(has_cycle_directed(4, [(0,1),(1,2),(2,3),(3,1)]))\n",
+   "solution": "def has_cycle_directed(n, edges):\n    graph = {i: [] for i in range(n)}\n    for u, v in edges:\n        graph[u].append(v)\n\n    color = [0] * n\n\n    def dfs(node):\n        color[node] = 1\n        for nb in graph[node]:\n            if color[nb] == 1:\n                return True\n            if color[nb] == 0 and dfs(nb):\n                return True\n        color[node] = 2\n        return False\n\n    for node in range(n):\n        if color[node] == 0:\n            if dfs(node):\n                return True\n    return False\n\nprint(has_cycle_directed(3, [(0,1),(1,2)]))\nprint(has_cycle_directed(3, [(0,1),(1,2),(2,0)]))\nprint(has_cycle_directed(4, [(0,1),(1,2),(2,3),(3,1)]))\n",
+   "tests": [
+    {
+     "name": "linear chain → no cycle",
+     "code": "{{FUNC}}\nprint(has_cycle_directed(3, [(0,1),(1,2)]))",
+     "expected": "False\n"
+    },
+    {
+     "name": "0→1→2→0 → cycle",
+     "code": "{{FUNC}}\nprint(has_cycle_directed(3, [(0,1),(1,2),(2,0)]))",
+     "expected": "True\n"
+    },
+    {
+     "name": "back edge in chain",
+     "code": "{{FUNC}}\nprint(has_cycle_directed(4, [(0,1),(1,2),(2,3),(3,1)]))",
+     "expected": "True\n"
+    },
+    {
+     "name": "no edges → no cycle",
+     "code": "{{FUNC}}\nprint(has_cycle_directed(4, []))",
+     "expected": "False\n"
+    }
+   ]
+  },
+  {
+   "id": "bipartite",
+   "title": "Bipartite Check",
+   "chapterId": "graph-properties",
+   "content": "## Bipartite Graphs\n\nA graph is **bipartite** if its nodes can be split into two groups such that every edge connects a node from group A to a node from group B — never two nodes within the same group.\n\n```\nBipartite:         Not bipartite:\nA: {0, 2}          Triangle\nB: {1, 3}          0 — 1\n0 — 1              |   |\n|   |              2 ——\n2 — 3\n```\n\nA graph is bipartite if and only if it contains **no odd-length cycles**.\n\n### BFS 2-Coloring\n\nAssign colors 0 and 1 alternately. If two adjacent nodes end up the same color, the graph is not bipartite:\n\n```python\nfrom collections import deque\n\ndef is_bipartite(graph):\n    color = {}\n    for start in graph:\n        if start in color:\n            continue\n        color[start] = 0\n        queue = deque([start])\n        while queue:\n            node = queue.popleft()\n            for nb in graph[node]:\n                if nb not in color:\n                    color[nb] = 1 - color[node]  # opposite color\n                    queue.append(nb)\n                elif color[nb] == color[node]:   # same color → not bipartite\n                    return False\n    return True\n```\n\n### Applications\n\n- Job scheduling (workers ↔ tasks)\n- Matching problems (e.g., marriage problem)\n- Testing if a graph has an odd cycle\n- 2-colorability (map coloring with 2 colors)\n\n### Your Task\n\nImplement `is_bipartite(graph)` using BFS 2-coloring.",
+   "starterCode": "from collections import deque\n\ndef is_bipartite(graph):\n    color = {}\n    for start in graph:\n        if start in color:\n            continue\n        color[start] = 0\n        queue = deque([start])\n        while queue:\n            node = queue.popleft()\n            for nb in graph[node]:\n                if nb not in color:\n                    color[nb] = 1 - color[node]\n                    queue.append(nb)\n                elif color[nb] == color[node]:\n                    return False\n    return True\n\n# Even cycle (bipartite)\ng1 = {0: [1, 3], 1: [0, 2], 2: [1, 3], 3: [2, 0]}\nprint(is_bipartite(g1))\n\n# Triangle (not bipartite, odd cycle)\ng2 = {0: [1, 2], 1: [0, 2], 2: [0, 1]}\nprint(is_bipartite(g2))\n",
+   "solution": "from collections import deque\n\ndef is_bipartite(graph):\n    color = {}\n    for start in graph:\n        if start in color:\n            continue\n        color[start] = 0\n        queue = deque([start])\n        while queue:\n            node = queue.popleft()\n            for nb in graph[node]:\n                if nb not in color:\n                    color[nb] = 1 - color[node]\n                    queue.append(nb)\n                elif color[nb] == color[node]:\n                    return False\n    return True\n\ng1 = {0: [1, 3], 1: [0, 2], 2: [1, 3], 3: [2, 0]}\nprint(is_bipartite(g1))\n\ng2 = {0: [1, 2], 1: [0, 2], 2: [0, 1]}\nprint(is_bipartite(g2))\n",
+   "tests": [
+    {
+     "name": "square (even cycle) → bipartite",
+     "code": "{{FUNC}}\ng = {0: [1, 3], 1: [0, 2], 2: [1, 3], 3: [2, 0]}\nprint(is_bipartite(g))",
+     "expected": "True\n"
+    },
+    {
+     "name": "triangle (odd cycle) → not bipartite",
+     "code": "{{FUNC}}\ng = {0: [1, 2], 1: [0, 2], 2: [0, 1]}\nprint(is_bipartite(g))",
+     "expected": "False\n"
+    },
+    {
+     "name": "path graph → bipartite",
+     "code": "{{FUNC}}\ng = {0: [1], 1: [0, 2], 2: [1, 3], 3: [2]}\nprint(is_bipartite(g))",
+     "expected": "True\n"
+    },
+    {
+     "name": "K2,2 complete bipartite",
+     "code": "{{FUNC}}\ng = {0: [2, 3], 1: [2, 3], 2: [0, 1], 3: [0, 1]}\nprint(is_bipartite(g))",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "union-find",
+   "title": "Union-Find",
+   "chapterId": "advanced-algorithms",
+   "content": "## Union-Find (Disjoint Set Union)\n\nUnion-Find is a data structure that tracks a partition of elements into disjoint sets. It supports two operations:\n\n- **find(x):** which set does x belong to? (returns the set's representative)\n- **union(a, b):** merge the sets containing a and b\n\n### Implementation\n\n```python\nclass UnionFind:\n    def __init__(self, n):\n        self.parent = list(range(n))  # each node is its own parent\n        self.rank = [0] * n\n\n    def find(self, x):\n        if self.parent[x] != x:\n            self.parent[x] = self.find(self.parent[x])  # path compression\n        return self.parent[x]\n\n    def union(self, a, b):\n        ra, rb = self.find(a), self.find(b)\n        if ra == rb:\n            return False   # already in the same set\n        if self.rank[ra] < self.rank[rb]:\n            ra, rb = rb, ra\n        self.parent[rb] = ra\n        if self.rank[ra] == self.rank[rb]:\n            self.rank[ra] += 1\n        return True\n\n    def connected(self, a, b):\n        return self.find(a) == self.find(b)\n```\n\n### Two Optimizations\n\n**Path Compression:** `find` flattens the tree as it walks up — every node on the path points directly to the root after the call.\n\n**Union by Rank:** always attach the smaller tree under the larger one to keep the tree shallow.\n\nWith both: nearly O(1) amortized per operation (O(α(n)) — inverse Ackermann).\n\n### Applications\n\n- Kruskal's MST\n- Cycle detection\n- Network connectivity\n- Percolation theory\n\n### Your Task\n\nImplement the `UnionFind` class with `find(x)`, `union(a, b)`, and `connected(a, b)` methods using path compression and union by rank.",
+   "starterCode": "class UnionFind:\n    def __init__(self, n):\n        self.parent = list(range(n))\n        self.rank = [0] * n\n\n    def find(self, x):\n        if self.parent[x] != x:\n            self.parent[x] = self.find(self.parent[x])\n        return self.parent[x]\n\n    def union(self, a, b):\n        ra, rb = self.find(a), self.find(b)\n        if ra == rb:\n            return False\n        if self.rank[ra] < self.rank[rb]:\n            ra, rb = rb, ra\n        self.parent[rb] = ra\n        if self.rank[ra] == self.rank[rb]:\n            self.rank[ra] += 1\n        return True\n\n    def connected(self, a, b):\n        return self.find(a) == self.find(b)\n\nuf = UnionFind(5)\nprint(uf.connected(0, 1))\nuf.union(0, 1)\nuf.union(1, 2)\nprint(uf.connected(0, 2))\nprint(uf.connected(0, 3))\n",
+   "solution": "class UnionFind:\n    def __init__(self, n):\n        self.parent = list(range(n))\n        self.rank = [0] * n\n\n    def find(self, x):\n        if self.parent[x] != x:\n            self.parent[x] = self.find(self.parent[x])\n        return self.parent[x]\n\n    def union(self, a, b):\n        ra, rb = self.find(a), self.find(b)\n        if ra == rb:\n            return False\n        if self.rank[ra] < self.rank[rb]:\n            ra, rb = rb, ra\n        self.parent[rb] = ra\n        if self.rank[ra] == self.rank[rb]:\n            self.rank[ra] += 1\n        return True\n\n    def connected(self, a, b):\n        return self.find(a) == self.find(b)\n\nuf = UnionFind(5)\nprint(uf.connected(0, 1))\nuf.union(0, 1)\nuf.union(1, 2)\nprint(uf.connected(0, 2))\nprint(uf.connected(0, 3))\n",
+   "tests": [
+    {
+     "name": "initially not connected",
+     "code": "{{FUNC}}\nuf = UnionFind(4)\nprint(uf.connected(0, 1))",
+     "expected": "False\n"
+    },
+    {
+     "name": "connected after union",
+     "code": "{{FUNC}}\nuf = UnionFind(4)\nuf.union(0, 1)\nprint(uf.connected(0, 1))",
+     "expected": "True\n"
+    },
+    {
+     "name": "transitive connectivity",
+     "code": "{{FUNC}}\nuf = UnionFind(4)\nuf.union(0, 1)\nuf.union(1, 2)\nprint(uf.connected(0, 2))",
+     "expected": "True\n"
+    },
+    {
+     "name": "union returns False for same set",
+     "code": "{{FUNC}}\nuf = UnionFind(3)\nuf.union(0, 1)\nprint(uf.union(0, 1))",
+     "expected": "False\n"
+    }
+   ]
+  },
+  {
+   "id": "kruskal",
+   "title": "Kruskal's MST",
+   "chapterId": "advanced-algorithms",
+   "content": "## Kruskal's Minimum Spanning Tree\n\nA **Minimum Spanning Tree (MST)** connects all nodes with the minimum total edge weight using exactly `n-1` edges and no cycles.\n\n```\nGraph:          MST:\n0 -1- 1         0 -1- 1\n|     |               |\n4     2               2\n|     |               |\n3 -3- 2         3 -3- 2\n\nMST weight = 1 + 2 + 3 = 6\n```\n\n### Kruskal's Algorithm\n\n1. Sort all edges by weight (ascending)\n2. For each edge `(u, v, weight)`:\n   - If `u` and `v` are in **different components** (use Union-Find): add edge to MST\n   - Otherwise: skip (would create a cycle)\n3. Stop when you have `n-1` edges\n\n```python\ndef kruskal_mst(n, edges):\n    # edges = [(weight, u, v)]\n    parent = list(range(n))\n\n    def find(x):\n        while parent[x] != x:\n            parent[x] = parent[parent[x]]\n            x = parent[x]\n        return x\n\n    def union(a, b):\n        ra, rb = find(a), find(b)\n        if ra == rb: return False\n        parent[rb] = ra\n        return True\n\n    total = 0\n    for weight, u, v in sorted(edges):\n        if union(u, v):\n            total += weight\n    return total\n```\n\n### Complexity\n\n- **Time:** O(E log E) — dominated by sorting\n- **Space:** O(V) — the Union-Find structure\n\n### Your Task\n\nImplement `kruskal_mst(n, edges)` that returns the **total weight** of the minimum spanning tree. Edges are given as `(weight, u, v)` tuples.",
+   "starterCode": "def kruskal_mst(n, edges):\n    # edges = [(weight, u, v)]\n    parent = list(range(n))\n\n    def find(x):\n        while parent[x] != x:\n            parent[x] = parent[parent[x]]\n            x = parent[x]\n        return x\n\n    def union(a, b):\n        ra, rb = find(a), find(b)\n        if ra == rb:\n            return False\n        parent[rb] = ra\n        return True\n\n    total = 0\n    for weight, u, v in sorted(edges):\n        if union(u, v):\n            # Add weight to total\n            pass\n    return total\n\nedges = [(1,0,1),(4,0,3),(2,1,2),(5,1,3),(3,2,3)]\nprint(kruskal_mst(4, edges))\n\nedges2 = [(1,0,1),(2,1,2),(3,0,2)]\nprint(kruskal_mst(3, edges2))\n",
+   "solution": "def kruskal_mst(n, edges):\n    parent = list(range(n))\n\n    def find(x):\n        while parent[x] != x:\n            parent[x] = parent[parent[x]]\n            x = parent[x]\n        return x\n\n    def union(a, b):\n        ra, rb = find(a), find(b)\n        if ra == rb:\n            return False\n        parent[rb] = ra\n        return True\n\n    total = 0\n    for weight, u, v in sorted(edges):\n        if union(u, v):\n            total += weight\n    return total\n\nedges = [(1,0,1),(4,0,3),(2,1,2),(5,1,3),(3,2,3)]\nprint(kruskal_mst(4, edges))\n\nedges2 = [(1,0,1),(2,1,2),(3,0,2)]\nprint(kruskal_mst(3, edges2))\n",
+   "tests": [
+    {
+     "name": "4-node MST weight = 6",
+     "code": "{{FUNC}}\nedges = [(1,0,1),(4,0,3),(2,1,2),(5,1,3),(3,2,3)]\nprint(kruskal_mst(4, edges))",
+     "expected": "6\n"
+    },
+    {
+     "name": "triangle MST weight = 3",
+     "code": "{{FUNC}}\nedges = [(1,0,1),(2,1,2),(3,0,2)]\nprint(kruskal_mst(3, edges))",
+     "expected": "3\n"
+    },
+    {
+     "name": "single edge",
+     "code": "{{FUNC}}\nprint(kruskal_mst(2, [(5,0,1)]))",
+     "expected": "5\n"
+    },
+    {
+     "name": "picks minimum edges",
+     "code": "{{FUNC}}\nedges = [(10,0,1),(1,0,1),(2,1,2)]\nprint(kruskal_mst(3, edges))",
+     "expected": "3\n"
+    }
+   ]
+  },
+  {
+   "id": "bellman-ford",
+   "title": "Bellman-Ford",
+   "chapterId": "shortest-paths",
+   "content": "## Bellman-Ford Algorithm\n\nBellman-Ford finds shortest paths from a source like Dijkstra, but handles **negative edge weights**. It also detects **negative-weight cycles** (where the shortest path would be −∞).\n\n### Algorithm\n\nRelax all edges `n-1` times (the maximum number of edges in any shortest path without cycles):\n\n```python\ndef bellman_ford(n, edges, src):\n    # edges = [(u, v, weight)]\n    dist = [float('inf')] * n\n    dist[src] = 0\n\n    for _ in range(n - 1):\n        for u, v, w in edges:\n            if dist[u] + w < dist[v]:\n                dist[v] = dist[u] + w\n\n    # Check for negative cycles\n    for u, v, w in edges:\n        if dist[u] + w < dist[v]:\n            return None   # negative cycle detected\n\n    return dist\n```\n\n### Why n-1 Iterations?\n\nA shortest path in a graph without negative cycles visits at most `n-1` edges. After `n-1` relaxations, all shortest paths are found. A `n`-th relaxation that still improves means there's a negative cycle.\n\n### Dijkstra vs Bellman-Ford\n\n| | Dijkstra | Bellman-Ford |\n|--|---------|-------------|\n| Negative weights | ❌ No | ✅ Yes |\n| Negative cycles | ❌ No | ✅ Detects |\n| Time | O((V+E) log V) | O(V·E) |\n| Best for | Dense positive | Negative weights |\n\n### Your Task\n\nImplement `bellman_ford(n, edges, src)` that returns a list of shortest distances from `src` to every node (index = node id), or `None` if a negative cycle is detected.",
+   "starterCode": "def bellman_ford(n, edges, src):\n    # edges = [(u, v, weight)]\n    dist = [float('inf')] * n\n    dist[src] = 0\n\n    for _ in range(n - 1):\n        for u, v, w in edges:\n            if dist[u] + w < dist[v]:\n                dist[v] = dist[u] + w\n\n    # Check for negative cycles\n    for u, v, w in edges:\n        if dist[u] + w < dist[v]:\n            return None\n\n    return dist\n\nedges = [(0,1,4),(0,2,1),(2,1,2),(1,3,1)]\nd = bellman_ford(4, edges, 0)\nprint(d[1], d[2], d[3])\n\n# Negative weight (no cycle)\nedges2 = [(0,1,5),(1,2,-2),(0,2,3)]\nd2 = bellman_ford(3, edges2, 0)\nprint(d2[2])\n",
+   "solution": "def bellman_ford(n, edges, src):\n    dist = [float('inf')] * n\n    dist[src] = 0\n\n    for _ in range(n - 1):\n        for u, v, w in edges:\n            if dist[u] + w < dist[v]:\n                dist[v] = dist[u] + w\n\n    for u, v, w in edges:\n        if dist[u] + w < dist[v]:\n            return None\n\n    return dist\n\nedges = [(0,1,4),(0,2,1),(2,1,2),(1,3,1)]\nd = bellman_ford(4, edges, 0)\nprint(d[1], d[2], d[3])\n\nedges2 = [(0,1,5),(1,2,-2),(0,2,3)]\nd2 = bellman_ford(3, edges2, 0)\nprint(d2[2])\n",
+   "tests": [
+    {
+     "name": "distance to source is 0",
+     "code": "{{FUNC}}\nedges = [(0,1,4),(0,2,1),(2,1,2),(1,3,1)]\nd = bellman_ford(4, edges, 0)\nprint(d[0])",
+     "expected": "0\n"
+    },
+    {
+     "name": "shortest path via intermediate node",
+     "code": "{{FUNC}}\nedges = [(0,1,4),(0,2,1),(2,1,2),(1,3,1)]\nd = bellman_ford(4, edges, 0)\nprint(d[1])",
+     "expected": "3\n"
+    },
+    {
+     "name": "handles negative weight edge",
+     "code": "{{FUNC}}\nedges = [(0,1,5),(1,2,-2),(0,2,3)]\nd = bellman_ford(3, edges, 0)\nprint(d[2])",
+     "expected": "3\n"
+    },
+    {
+     "name": "negative cycle → None",
+     "code": "{{FUNC}}\nedges = [(0,1,1),(1,2,-3),(2,0,1)]\nprint(bellman_ford(3, edges, 0))",
+     "expected": "None\n"
+    }
+   ]
+  },
+  {
+   "id": "pagerank",
+   "title": "PageRank",
+   "chapterId": "advanced-algorithms",
+   "content": "## PageRank\n\nPageRank is the algorithm that made Google. It measures the importance of nodes in a graph based on the structure of incoming links — a node is important if important nodes link to it.\n\n### The Formula\n\n```\nPR(u) = (1 - d) / N  +  d * Σ PR(v) / out_degree(v)\n                          v → u\n```\n\n- `d` = damping factor (usually 0.85) — probability of following a link\n- `(1 - d) / N` = probability of jumping to a random node\n- The sum is over all nodes `v` that link to `u`\n\n### Iterative Computation\n\nRepeat until convergence (or for a fixed number of iterations):\n\n```python\ndef page_rank(graph, iterations=20, damping=0.85):\n    n = len(graph)\n    rank = {node: 1.0 / n for node in graph}\n\n    for _ in range(iterations):\n        new_rank = {}\n        for node in graph:\n            score = (1 - damping) / n\n            for src in graph:\n                if node in graph[src] and len(graph[src]) > 0:\n                    score += damping * rank[src] / len(graph[src])\n            new_rank[node] = score\n        rank = new_rank\n\n    return rank\n```\n\n### Intuition\n\n- Nodes with **many incoming links** get high rank\n- Links from **high-rank nodes** are worth more than links from low-rank nodes\n- The damping factor models a random surfer who occasionally jumps to a random page\n\n### Your Task\n\nImplement `page_rank(graph, iterations, damping)` where `graph` is a dict `{node: [outgoing neighbors]}`. Return a dict of `{node: rank}` scores.",
+   "starterCode": "def page_rank(graph, iterations=20, damping=0.85):\n    n = len(graph)\n    rank = {node: 1.0 / n for node in graph}\n\n    for _ in range(iterations):\n        new_rank = {}\n        for node in graph:\n            score = (1 - damping) / n\n            for src in graph:\n                if node in graph[src] and len(graph[src]) > 0:\n                    score += damping * rank[src] / len(graph[src])\n            new_rank[node] = score\n        rank = new_rank\n\n    return rank\n\n# Star: node 0 receives all links\ng = {0: [], 1: [0], 2: [0], 3: [0]}\nrank = page_rank(g, iterations=30)\nprint(max(rank, key=rank.get))\n\n# Cycle: all equal\ng2 = {0: [1], 1: [2], 2: [0]}\nrank2 = page_rank(g2, iterations=50)\nprint(round(rank2[0], 2))\n",
+   "solution": "def page_rank(graph, iterations=20, damping=0.85):\n    n = len(graph)\n    rank = {node: 1.0 / n for node in graph}\n\n    for _ in range(iterations):\n        new_rank = {}\n        for node in graph:\n            score = (1 - damping) / n\n            for src in graph:\n                if node in graph[src] and len(graph[src]) > 0:\n                    score += damping * rank[src] / len(graph[src])\n            new_rank[node] = score\n        rank = new_rank\n\n    return rank\n\ng = {0: [], 1: [0], 2: [0], 3: [0]}\nrank = page_rank(g, iterations=30)\nprint(max(rank, key=rank.get))\n\ng2 = {0: [1], 1: [2], 2: [0]}\nrank2 = page_rank(g2, iterations=50)\nprint(round(rank2[0], 2))\n",
+   "tests": [
+    {
+     "name": "hub node has highest rank",
+     "code": "{{FUNC}}\ng = {0: [], 1: [0], 2: [0], 3: [0]}\nrank = page_rank(g, iterations=30)\nprint(max(rank, key=rank.get))",
+     "expected": "0\n"
+    },
+    {
+     "name": "symmetric cycle → equal ranks",
+     "code": "{{FUNC}}\ng = {0: [1], 1: [2], 2: [0]}\nrank = page_rank(g, iterations=50)\nprint(round(rank[0], 2))\nprint(round(rank[1], 2))",
+     "expected": "0.33\n0.33\n"
+    },
+    {
+     "name": "returns all nodes",
+     "code": "{{FUNC}}\ng = {0: [1], 1: [2], 2: [0]}\nrank = page_rank(g)\nprint(sorted(rank.keys()))",
+     "expected": "[0, 1, 2]\n"
+    },
+    {
+     "name": "ranks sum to approximately 1",
+     "code": "{{FUNC}}\ng = {0: [1], 1: [2], 2: [0]}\nrank = page_rank(g, iterations=100)\nprint(round(sum(rank.values()), 1))",
+     "expected": "1.0\n"
+    }
+   ]
+  }
+ ]
+}

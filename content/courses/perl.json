@@ -1,0 +1,426 @@
+{
+ "id": "perl",
+ "title": "Perl",
+ "description": "Learn Perl from scratch — scalars, arrays, hashes, control flow, subroutines, string operations, and regular expressions. Runs in your browser via a JS transpiler.",
+ "icon": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" class=\"shrink-0 text-muted-foreground/40 transition-all group-hover:text-foreground group-hover:translate-x-0.5\"><path d=\"M6 3.5L10.5 8L6 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+ "language": "perl",
+ "runtimeLabel": "JS Transpiler",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "basics",
+   "title": "Perl Basics"
+  },
+  {
+   "id": "control-flow",
+   "title": "Control Flow"
+  },
+  {
+   "id": "data",
+   "title": "Data Structures"
+  },
+  {
+   "id": "functions",
+   "title": "Functions & I/O"
+  },
+  {
+   "id": "advanced",
+   "title": "Advanced Perl"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why Perl?\n\nPerl is a highly capable, feature-rich programming language with over 35 years of development. It was designed for text processing and remains unmatched for quick data manipulation, system administration, and glue code.\n\n- **Text processing** — Perl's regular expressions and string operations are legendary. It was built to process text, and it shows.\n- **CPAN** — the Comprehensive Perl Archive Network has over 200,000 modules covering everything from web frameworks to bioinformatics.\n- **Practical extraction** — Perl excels at reading files, extracting data, and generating reports. One-liners can replace entire shell scripts.\n- **Cross-platform** — Perl runs on virtually every operating system and comes pre-installed on most Unix-like systems.\n- **Mature ecosystem** — used in production at Amazon, BBC, Booking.com, and countless infrastructure tools worldwide.\n\n## What You Will Learn\n\nThis course has **15 lessons** organized into **5 chapters**:\n\n1. **Perl Basics** — hello world, scalar variables, arithmetic, and string operations.\n2. **Control Flow** — if/unless, while/until, for/foreach loops.\n3. **Data Structures** — arrays, hashes, and data operations like join and split.\n4. **Functions & I/O** — subroutines, string functions, grep, and map.\n5. **Advanced Perl** — data processing and a capstone project combining everything.\n\nEach lesson runs in your browser via a Perl-to-JavaScript transpiler — no installation required.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## What's Next\n\nYou have completed the Perl course. You can now write idiomatic Perl — declaring variables, manipulating strings, working with arrays and hashes, writing subroutines, and processing data.\n\n## Go Deeper\n\n- **Regular expressions** — Perl's regex engine supports lookahead, lookbehind, named captures, and more.\n- **References and complex data structures** — build arrays of hashes, hashes of arrays, and nested data structures using references.\n- **Object-oriented Perl** — use bless, packages, and Moose/Moo for OOP.\n- **CPAN modules** — explore DBI for databases, LWP for web requests, JSON for data interchange, and thousands more.\n- **One-liners** — use perl -e and perl -ne for powerful command-line text processing.\n\n## Resources\n\n- [Perl Official Documentation](https://perldoc.perl.org/) — the official language reference.\n- [Modern Perl](http://modernperlbooks.com/) by chromatic — a free book on writing clean, modern Perl.\n- [Learning Perl](https://www.oreilly.com/library/view/learning-perl-8th/9781492094944/) by Randal Schwartz — the classic introductory book.\n- [Exercism Perl Track](https://exercism.org/tracks/perl5) — practice problems with mentoring.\n"
+ },
+ "lessons": [
+  {
+   "id": "hello-perl",
+   "title": "Hello, Perl!",
+   "chapterId": "basics",
+   "content": "## Your First Perl Program\n\nIn Perl, `print` outputs text to the screen. You need to add `\\n` for a newline:\n\n```perl\nprint \"Hello, World!\\n\";\n```\n\nThe `say` function works like `print` but automatically adds a newline:\n\n```perl\nsay \"Hello, World!\";\n```\n\nEvery statement in Perl ends with a semicolon `;`.\n\n### Comments\n\n```perl\n# This is a comment\n```\n\n### Your Task\n\nPrint exactly `Hello, Perl!` using `say`.",
+   "starterCode": "say \"Hello, Perl!\";\n",
+   "solution": "say \"Hello, Perl!\";\n",
+   "tests": [
+    {
+     "name": "prints Hello, Perl!",
+     "expected": "Hello, Perl!\n"
+    },
+    {
+     "name": "prints greeting with print",
+     "expected": "Hello, World!\n",
+     "code": "{{FUNC}}\nprint \"Hello, World!\\n\";"
+    },
+    {
+     "name": "prints a number",
+     "expected": "42\n",
+     "code": "{{FUNC}}\nsay 42;"
+    }
+   ]
+  },
+  {
+   "id": "scalars",
+   "title": "Scalar Variables",
+   "chapterId": "basics",
+   "content": "## Scalar Variables\n\nIn Perl, scalar variables hold a single value -- a number, a string, or a reference. They are prefixed with `$`:\n\n```perl\nmy $name = \"Alice\";\nmy $age = 30;\nmy $pi = 3.14159;\n```\n\nThe `my` keyword declares a new variable with lexical scope.\n\n### Numbers\n\nPerl handles integers and floating-point numbers seamlessly:\n\n```perl\nmy $x = 10;\nmy $y = 3.5;\nmy $z = $x + $y;   # 13.5\n```\n\n### Strings\n\nStrings can be single-quoted (literal) or double-quoted (with interpolation):\n\n```perl\nmy $greeting = 'Hello';        # no interpolation\nmy $message = \"Hi, $name!\";   # interpolates $name\n```\n\n### Your Task\n\nDeclare a variable `$language` set to `\"Perl\"` and print `I am learning Perl` using string interpolation.",
+   "starterCode": "my $language = \"Perl\";\nsay \"I am learning $language\";\n",
+   "solution": "my $language = \"Perl\";\nsay \"I am learning $language\";\n",
+   "tests": [
+    {
+     "name": "prints I am learning Perl",
+     "expected": "I am learning Perl\n"
+    },
+    {
+     "name": "scalar integer",
+     "expected": "42\n",
+     "code": "my $x = 42;\nsay $x;"
+    },
+    {
+     "name": "scalar float",
+     "expected": "3.14\n",
+     "code": "my $pi = 3.14;\nsay $pi;"
+    }
+   ]
+  },
+  {
+   "id": "arithmetic",
+   "title": "Arithmetic",
+   "chapterId": "basics",
+   "content": "## Arithmetic Operations\n\nPerl supports the standard arithmetic operators:\n\n| Operator | Meaning |\n|----------|---------|\n| `+` | Addition |\n| `-` | Subtraction |\n| `*` | Multiplication |\n| `/` | Division |\n| `%` | Modulo |\n| `**` | Exponentiation |\n\n```perl\nmy $sum = 10 + 3;     # 13\nmy $diff = 10 - 3;    # 7\nmy $prod = 10 * 3;    # 30\nmy $quot = 10 / 3;    # 3.33333...\nmy $mod = 10 % 3;     # 1\nmy $pow = 2 ** 8;     # 256\n```\n\n### Compound Assignment\n\n```perl\nmy $x = 10;\n$x += 5;   # $x is now 15\n$x -= 3;   # $x is now 12\n$x *= 2;   # $x is now 24\n```\n\n### Your Task\n\nCalculate `2 ** 10` (two to the power of ten) and print the result.",
+   "starterCode": "my $result = 2 ** 10;\nsay $result;\n",
+   "solution": "my $result = 2 ** 10;\nsay $result;\n",
+   "tests": [
+    {
+     "name": "prints 1024",
+     "expected": "1024\n"
+    },
+    {
+     "name": "modulo operator",
+     "expected": "1\n",
+     "code": "my $x = 10 % 3;\nsay $x;"
+    },
+    {
+     "name": "compound assignment",
+     "expected": "25\n",
+     "code": "my $x = 10;\n$x += 15;\nsay $x;"
+    }
+   ]
+  },
+  {
+   "id": "strings",
+   "title": "Strings",
+   "chapterId": "basics",
+   "content": "## Working with Strings\n\nPerl has two kinds of string literals:\n\n### Double-Quoted Strings\n\nDouble-quoted strings interpolate variables and escape sequences:\n\n```perl\nmy $name = \"World\";\nsay \"Hello, $name!\";     # Hello, World!\nsay \"Tab:\\there\";        # Tab:\there\nsay \"Newline:\\n\";        # prints a newline\n```\n\n### Single-Quoted Strings\n\nSingle-quoted strings are literal -- no interpolation:\n\n```perl\nsay 'Hello, $name!';     # Hello, $name!  (literally)\n```\n\n### String Concatenation\n\nThe dot `.` operator concatenates strings:\n\n```perl\nmy $full = \"Hello\" . \", \" . \"World!\";\nsay $full;   # Hello, World!\n```\n\n### String Repetition\n\nThe `x` operator repeats a string:\n\n```perl\nsay \"ha\" x 3;   # hahaha\n```\n\n### String Functions\n\n```perl\nsay uc(\"hello\");        # HELLO\nsay lc(\"HELLO\");        # hello\nsay length(\"Perl\");     # 4\n```\n\n### Your Task\n\nCreate two variables `$first` and `$last`, concatenate them with a space, and print the full name.",
+   "starterCode": "my $first = \"Larry\";\nmy $last = \"Wall\";\nmy $full = $first . \" \" . $last;\nsay $full;\n",
+   "solution": "my $first = \"Larry\";\nmy $last = \"Wall\";\nmy $full = $first . \" \" . $last;\nsay $full;\n",
+   "tests": [
+    {
+     "name": "prints Larry Wall",
+     "expected": "Larry Wall\n"
+    },
+    {
+     "name": "string repetition",
+     "expected": "hahaha\n",
+     "code": "say \"ha\" x 3;"
+    },
+    {
+     "name": "uc function",
+     "expected": "HELLO\n",
+     "code": "say uc(\"hello\");"
+    },
+    {
+     "name": "length function",
+     "expected": "4\n",
+     "code": "say length(\"Perl\");"
+    }
+   ]
+  },
+  {
+   "id": "if-unless",
+   "title": "If / Unless",
+   "chapterId": "control-flow",
+   "content": "## Conditional Statements\n\n### if / elsif / else\n\n```perl\nmy $x = 10;\nif ($x > 0) {\n    say \"positive\";\n} elsif ($x == 0) {\n    say \"zero\";\n} else {\n    say \"negative\";\n}\n```\n\n### Comparison Operators\n\nPerl has separate operators for numbers and strings:\n\n| Numeric | String | Meaning |\n|---------|--------|---------|\n| `==` | `eq` | Equal |\n| `!=` | `ne` | Not equal |\n| `<` | `lt` | Less than |\n| `>` | `gt` | Greater than |\n| `<=` | `le` | Less or equal |\n| `>=` | `ge` | Greater or equal |\n\n### unless\n\n`unless` is the opposite of `if` -- it executes when the condition is false:\n\n```perl\nmy $age = 20;\nunless ($age < 18) {\n    say \"adult\";\n}\n```\n\n### Your Task\n\nWrite an if/elsif/else that classifies a number: print `positive`, `zero`, or `negative`.",
+   "starterCode": "my $x = 42;\nif ($x > 0) {\n    say \"positive\";\n} elsif ($x == 0) {\n    say \"zero\";\n} else {\n    say \"negative\";\n}\n",
+   "solution": "my $x = 42;\nif ($x > 0) {\n    say \"positive\";\n} elsif ($x == 0) {\n    say \"zero\";\n} else {\n    say \"negative\";\n}\n",
+   "tests": [
+    {
+     "name": "positive number",
+     "expected": "positive\n"
+    },
+    {
+     "name": "zero",
+     "expected": "zero\n",
+     "code": "my $x = 0;\nif ($x > 0) {\n    say \"positive\";\n} elsif ($x == 0) {\n    say \"zero\";\n} else {\n    say \"negative\";\n}"
+    },
+    {
+     "name": "negative number",
+     "expected": "negative\n",
+     "code": "my $x = -5;\nif ($x > 0) {\n    say \"positive\";\n} elsif ($x == 0) {\n    say \"zero\";\n} else {\n    say \"negative\";\n}"
+    },
+    {
+     "name": "unless works",
+     "expected": "adult\n",
+     "code": "my $age = 20;\nunless ($age < 18) {\n    say \"adult\";\n}"
+    }
+   ]
+  },
+  {
+   "id": "while-until",
+   "title": "While / Until",
+   "chapterId": "control-flow",
+   "content": "## While Loops\n\nA `while` loop runs as long as its condition is true:\n\n```perl\nmy $i = 1;\nwhile ($i <= 5) {\n    say $i;\n    $i++;\n}\n```\n\n### Until Loops\n\n`until` is the opposite of `while` -- it runs until the condition becomes true:\n\n```perl\nmy $count = 0;\nuntil ($count == 3) {\n    say $count;\n    $count++;\n}\n```\n\n### Increment / Decrement\n\n```perl\n$x++;   # increment by 1\n$x--;   # decrement by 1\n$x += 5;  # add 5\n```\n\n### Your Task\n\nPrint the numbers 1 through 5, each on its own line, using a `while` loop.",
+   "starterCode": "my $i = 1;\nwhile ($i <= 5) {\n    say $i;\n    $i++;\n}\n",
+   "solution": "my $i = 1;\nwhile ($i <= 5) {\n    say $i;\n    $i++;\n}\n",
+   "tests": [
+    {
+     "name": "prints 1 through 5",
+     "expected": "1\n2\n3\n4\n5\n"
+    },
+    {
+     "name": "until loop",
+     "expected": "0\n1\n2\n",
+     "code": "my $count = 0;\nuntil ($count == 3) {\n    say $count;\n    $count++;\n}"
+    },
+    {
+     "name": "decrement loop",
+     "expected": "3\n2\n1\n",
+     "code": "my $i = 3;\nwhile ($i > 0) {\n    say $i;\n    $i--;\n}"
+    }
+   ]
+  },
+  {
+   "id": "for-foreach",
+   "title": "For / Foreach",
+   "chapterId": "control-flow",
+   "content": "## For Loops\n\nPerl's `for` loop can iterate over a range:\n\n```perl\nfor my $i (1..5) {\n    say $i;\n}\n```\n\nThe `1..5` range operator produces the list `(1, 2, 3, 4, 5)`.\n\n### Foreach\n\n`foreach` iterates over a list or array:\n\n```perl\nmy @colors = (\"red\", \"green\", \"blue\");\nforeach my $color (@colors) {\n    say $color;\n}\n```\n\nIn Perl, `for` and `foreach` are interchangeable:\n\n```perl\nfor my $color (@colors) {\n    say $color;\n}\n```\n\n### Your Task\n\nPrint the squares of numbers 1 through 5 (1, 4, 9, 16, 25), each on its own line.",
+   "starterCode": "for my $i (1..5) {\n    my $square = $i * $i;\n    say $square;\n}\n",
+   "solution": "for my $i (1..5) {\n    my $square = $i * $i;\n    say $square;\n}\n",
+   "tests": [
+    {
+     "name": "prints squares 1-5",
+     "expected": "1\n4\n9\n16\n25\n"
+    },
+    {
+     "name": "foreach over array",
+     "expected": "red\ngreen\nblue\n",
+     "code": "my @colors = (\"red\", \"green\", \"blue\");\nforeach my $color (@colors) {\n    say $color;\n}"
+    },
+    {
+     "name": "range iteration",
+     "expected": "3\n4\n5\n6\n7\n",
+     "code": "for my $i (3..7) {\n    say $i;\n}"
+    }
+   ]
+  },
+  {
+   "id": "arrays",
+   "title": "Arrays",
+   "chapterId": "data",
+   "content": "## Arrays\n\nArrays in Perl are ordered lists of scalars, prefixed with `@`:\n\n```perl\nmy @fruits = (\"apple\", \"banana\", \"cherry\");\n```\n\n### Accessing Elements\n\nUse `$` (scalar) to access a single element by index (0-based):\n\n```perl\nsay $fruits[0];   # apple\nsay $fruits[1];   # banana\nsay $fruits[-1];  # cherry (last element)\n```\n\n### Array Length\n\n```perl\nmy $len = scalar(@fruits);   # 3\n```\n\n### Modifying Arrays\n\n```perl\npush @fruits, \"date\";       # add to end\nmy $last = pop @fruits;     # remove from end\nunshift @fruits, \"avocado\"; # add to front\nmy $first = shift @fruits;  # remove from front\n```\n\n### Your Task\n\nCreate an array of three numbers, push a fourth, then print each element on its own line using a foreach loop.",
+   "starterCode": "my @nums = (10, 20, 30);\npush @nums, 40;\nforeach my $n (@nums) {\n    say $n;\n}\n",
+   "solution": "my @nums = (10, 20, 30);\npush @nums, 40;\nforeach my $n (@nums) {\n    say $n;\n}\n",
+   "tests": [
+    {
+     "name": "prints four numbers",
+     "expected": "10\n20\n30\n40\n"
+    },
+    {
+     "name": "array access by index",
+     "expected": "banana\n",
+     "code": "my @fruits = (\"apple\", \"banana\", \"cherry\");\nsay $fruits[1];"
+    },
+    {
+     "name": "scalar gives length",
+     "expected": "3\n",
+     "code": "my @arr = (1, 2, 3);\nsay scalar(@arr);"
+    },
+    {
+     "name": "pop removes last",
+     "expected": "3\n1\n2\n",
+     "code": "my @arr = (1, 2, 3);\nmy $last = pop @arr;\nsay $last;\nforeach my $n (@arr) {\n    say $n;\n}"
+    }
+   ]
+  },
+  {
+   "id": "hashes",
+   "title": "Hashes",
+   "chapterId": "data",
+   "content": "## Hashes\n\nHashes (associative arrays) map keys to values, prefixed with `%`:\n\n```perl\nmy %ages = (\n    alice => 30,\n    bob   => 25,\n    carol => 35,\n);\n```\n\nThe `=>` (fat comma) automatically quotes the key on its left.\n\n### Accessing Values\n\nUse `$hash{key}`:\n\n```perl\nsay $ages{alice};   # 30\nsay $ages{bob};     # 25\n```\n\n### Adding / Modifying Entries\n\n```perl\n$ages{dave} = 28;        # add new key\n$ages{alice} = 31;       # update existing\n```\n\n### Deleting Entries\n\n```perl\ndelete $ages{bob};\n```\n\n### Checking Existence\n\n```perl\nif (exists $ages{carol}) {\n    say \"found carol\";\n}\n```\n\n### Your Task\n\nCreate a hash with three people and their ages, then print each person's name and age.",
+   "starterCode": "my %ages = (\n    alice => 30,\n    bob => 25,\n    carol => 35,\n);\nsay $ages{alice};\nsay $ages{bob};\nsay $ages{carol};\n",
+   "solution": "my %ages = (\n    alice => 30,\n    bob => 25,\n    carol => 35,\n);\nsay $ages{alice};\nsay $ages{bob};\nsay $ages{carol};\n",
+   "tests": [
+    {
+     "name": "prints three ages",
+     "expected": "30\n25\n35\n"
+    },
+    {
+     "name": "add and read key",
+     "expected": "28\n",
+     "code": "my %h = (a => 1);\n$h{b} = 28;\nsay $h{b};"
+    },
+    {
+     "name": "exists check",
+     "expected": "yes\n",
+     "code": "my %h = (x => 10);\nif (exists $h{x}) {\n    say \"yes\";\n}"
+    }
+   ]
+  },
+  {
+   "id": "references",
+   "title": "Array & Hash Operations",
+   "chapterId": "data",
+   "content": "## Working with Arrays and Hashes\n\n### Joining Arrays\n\n`join` creates a string from an array:\n\n```perl\nmy @words = (\"hello\", \"world\");\nsay join(\" \", @words);   # hello world\nsay join(\", \", @words);  # hello, world\n```\n\n### Splitting Strings\n\n`split` creates an array from a string:\n\n```perl\nmy @parts = split(\",\", \"a,b,c\");\nsay $parts[0];   # a\nsay $parts[1];   # b\n```\n\n### Sorting and Reversing\n\n```perl\nmy @nums = (3, 1, 4, 1, 5);\nmy @sorted = sort @nums;\nmy @rev = reverse @nums;\n```\n\n### Keys and Values\n\nExtract keys or values from a hash:\n\n```perl\nmy %h = (a => 1, b => 2);\nmy @k = keys %h;\nmy @v = values %h;\n```\n\n### Your Task\n\nSplit the string `\"one,two,three\"` by comma and print each word on its own line.",
+   "starterCode": "my @words = split(\",\", \"one,two,three\");\nforeach my $w (@words) {\n    say $w;\n}\n",
+   "solution": "my @words = split(\",\", \"one,two,three\");\nforeach my $w (@words) {\n    say $w;\n}\n",
+   "tests": [
+    {
+     "name": "splits and prints words",
+     "expected": "one\ntwo\nthree\n"
+    },
+    {
+     "name": "join with space",
+     "expected": "hello world\n",
+     "code": "my @words = (\"hello\", \"world\");\nsay join(\" \", @words);"
+    },
+    {
+     "name": "join with comma",
+     "expected": "a, b, c\n",
+     "code": "my @words = (\"a\", \"b\", \"c\");\nsay join(\", \", @words);"
+    }
+   ]
+  },
+  {
+   "id": "subroutines",
+   "title": "Subroutines",
+   "chapterId": "functions",
+   "content": "## Subroutines\n\nFunctions in Perl are called subroutines. Define them with `sub`:\n\n```perl\nsub greet {\n    my ($name) = @_;\n    say \"Hello, $name!\";\n}\n\ngreet(\"Alice\");   # Hello, Alice!\n```\n\nThe special array `@_` contains the arguments passed to the subroutine.\n\n### Returning Values\n\nThe last expression evaluated is the return value, or use `return` explicitly:\n\n```perl\nsub add {\n    my ($a, $b) = @_;\n    return $a + $b;\n}\n\nsay add(3, 4);   # 7\n```\n\n### Multiple Parameters\n\n```perl\nsub max {\n    my ($a, $b) = @_;\n    if ($a > $b) {\n        return $a;\n    }\n    return $b;\n}\n```\n\n### Your Task\n\nWrite a subroutine `square` that takes a number and returns its square. Print the square of 7.",
+   "starterCode": "sub square {\n    my ($n) = @_;\n    return $n * $n;\n}\n\nsay square(7);\n",
+   "solution": "sub square {\n    my ($n) = @_;\n    return $n * $n;\n}\n\nsay square(7);\n",
+   "tests": [
+    {
+     "name": "square of 7 is 49",
+     "expected": "49\n"
+    },
+    {
+     "name": "square of 3 is 9",
+     "expected": "9\n",
+     "code": "{{FUNC}}\nsay square(3);"
+    },
+    {
+     "name": "square of 0 is 0",
+     "expected": "0\n",
+     "code": "{{FUNC}}\nsay square(0);"
+    },
+    {
+     "name": "square of 10 is 100",
+     "expected": "100\n",
+     "code": "{{FUNC}}\nsay square(10);"
+    }
+   ]
+  },
+  {
+   "id": "string-operations",
+   "title": "String Operations",
+   "chapterId": "functions",
+   "content": "## String Functions\n\nPerl has many built-in functions for manipulating strings.\n\n### Case Conversion\n\n```perl\nsay uc(\"hello\");    # HELLO\nsay lc(\"HELLO\");    # hello\n```\n\n### Substring\n\n`substr` extracts part of a string:\n\n```perl\nmy $str = \"Hello, World!\";\nsay substr($str, 0, 5);    # Hello\nsay substr($str, 7);       # World!\n```\n\n### String Length\n\n```perl\nsay length(\"Perl\");   # 4\n```\n\n### Finding Substrings\n\n`index` returns the position of a substring (-1 if not found):\n\n```perl\nmy $pos = index(\"Hello, World!\", \"World\");\nsay $pos;   # 7\n```\n\n### Sprintf\n\n`sprintf` formats strings (like C's sprintf):\n\n```perl\nmy $msg = sprintf(\"Name: %s, Age: %d\", \"Alice\", 30);\nsay $msg;\n```\n\n### Your Task\n\nWrite a subroutine `shout` that takes a string and returns it in uppercase. Print the result of calling `shout` with `\"hello\"`.",
+   "starterCode": "sub shout {\n    my ($str) = @_;\n    return uc($str);\n}\n\nsay shout(\"hello\");\n",
+   "solution": "sub shout {\n    my ($str) = @_;\n    return uc($str);\n}\n\nsay shout(\"hello\");\n",
+   "tests": [
+    {
+     "name": "shout hello",
+     "expected": "HELLO\n"
+    },
+    {
+     "name": "shout world",
+     "expected": "WORLD\n",
+     "code": "{{FUNC}}\nsay shout(\"world\");"
+    },
+    {
+     "name": "substr extraction",
+     "expected": "Hello\n",
+     "code": "my $str = \"Hello, World!\";\nsay substr($str, 0, 5);"
+    },
+    {
+     "name": "index finds position",
+     "expected": "7\n",
+     "code": "say index(\"Hello, World!\", \"World\");"
+    }
+   ]
+  },
+  {
+   "id": "regular-expressions",
+   "title": "Regular Expressions",
+   "chapterId": "functions",
+   "content": "## Regular Expressions\n\nPerl is famous for its powerful regular expression support. We will use `split` with regex patterns and build pattern-matching subroutines.\n\n### Split with Regex\n\n```perl\nmy @words = split(/\\s+/, \"hello   world   perl\");\n# (\"hello\", \"world\", \"perl\")\n```\n\n### Building a Validator\n\nYou can write subroutines that check patterns manually:\n\n```perl\nsub is_digit_string {\n    my ($str) = @_;\n    my @chars = split(\"\", $str);\n    foreach my $ch (@chars) {\n        if ($ch lt \"0\" or $ch gt \"9\") {\n            return 0;\n        }\n    }\n    return 1;\n}\n```\n\n### Grep and Map\n\n`grep` filters a list, `map` transforms it:\n\n```perl\nmy @nums = (1, 2, 3, 4, 5, 6);\nmy @evens = grep { $_ % 2 == 0 } @nums;   # (2, 4, 6)\nmy @doubled = map { $_ * 2 } @nums;         # (2, 4, 6, 8, 10, 12)\n```\n\n### Your Task\n\nUse `grep` to filter an array to only keep numbers greater than 3, then print each on its own line.",
+   "starterCode": "my @nums = (1, 2, 3, 4, 5, 6);\nmy @big = grep { $_ > 3 } @nums;\nforeach my $n (@big) {\n    say $n;\n}\n",
+   "solution": "my @nums = (1, 2, 3, 4, 5, 6);\nmy @big = grep { $_ > 3 } @nums;\nforeach my $n (@big) {\n    say $n;\n}\n",
+   "tests": [
+    {
+     "name": "filters numbers > 3",
+     "expected": "4\n5\n6\n"
+    },
+    {
+     "name": "map doubles values",
+     "expected": "2\n4\n6\n",
+     "code": "my @nums = (1, 2, 3);\nmy @doubled = map { $_ * 2 } @nums;\nforeach my $n (@doubled) {\n    say $n;\n}"
+    },
+    {
+     "name": "split on whitespace",
+     "expected": "hello\nworld\n",
+     "code": "my @words = split(\" \", \"hello world\");\nforeach my $w (@words) {\n    say $w;\n}"
+    }
+   ]
+  },
+  {
+   "id": "file-simulation",
+   "title": "Data Processing",
+   "chapterId": "advanced",
+   "content": "## Processing Structured Data\n\nIn real Perl programs, you often read data from files and process it line by line. We will simulate this by working with multi-line strings.\n\n### Processing CSV Data\n\n```perl\nmy @lines = (\"Alice,30\", \"Bob,25\", \"Carol,35\");\nforeach my $line (@lines) {\n    my @fields = split(\",\", $line);\n    say \"$fields[0] is $fields[1] years old\";\n}\n```\n\n### Building a Report\n\nCombine arrays and hashes to transform data:\n\n```perl\nmy @data = (\"apple:3\", \"banana:5\", \"cherry:2\");\nmy $total = 0;\nforeach my $item (@data) {\n    my @parts = split(\":\", $item);\n    $total += $parts[1];\n}\nsay \"Total: $total\";\n```\n\n### Accumulating Results\n\n```perl\nsub sum_array {\n    my @nums = @_;\n    my $total = 0;\n    foreach my $n (@nums) {\n        $total += $n;\n    }\n    return $total;\n}\n```\n\n### Your Task\n\nProcess an array of `\"name:score\"` strings. Print each person's name and score, then print the average score.",
+   "starterCode": "my @data = (\"Alice:90\", \"Bob:80\", \"Carol:70\");\nmy $total = 0;\nmy $count = 0;\nforeach my $entry (@data) {\n    my @parts = split(\":\", $entry);\n    say \"$parts[0] scored $parts[1]\";\n    $total += $parts[1];\n    $count++;\n}\nmy $avg = $total / $count;\nsay \"Average: $avg\";\n",
+   "solution": "my @data = (\"Alice:90\", \"Bob:80\", \"Carol:70\");\nmy $total = 0;\nmy $count = 0;\nforeach my $entry (@data) {\n    my @parts = split(\":\", $entry);\n    say \"$parts[0] scored $parts[1]\";\n    $total += $parts[1];\n    $count++;\n}\nmy $avg = $total / $count;\nsay \"Average: $avg\";\n",
+   "tests": [
+    {
+     "name": "prints scores and average",
+     "expected": "Alice scored 90\nBob scored 80\nCarol scored 70\nAverage: 80\n"
+    },
+    {
+     "name": "CSV split",
+     "expected": "Alice is 30 years old\nBob is 25 years old\n",
+     "code": "my @lines = (\"Alice,30\", \"Bob,25\");\nforeach my $line (@lines) {\n    my @fields = split(\",\", $line);\n    say \"$fields[0] is $fields[1] years old\";\n}"
+    },
+    {
+     "name": "sum accumulation",
+     "expected": "Total: 10\n",
+     "code": "my @data = (\"a:3\", \"b:5\", \"c:2\");\nmy $total = 0;\nforeach my $item (@data) {\n    my @parts = split(\":\", $item);\n    $total += $parts[1];\n}\nsay \"Total: $total\";"
+    }
+   ]
+  },
+  {
+   "id": "putting-it-together",
+   "title": "Putting It All Together",
+   "chapterId": "advanced",
+   "content": "## Putting It All Together\n\nLet's combine everything you have learned: scalars, arrays, hashes, loops, subroutines, and string operations.\n\n### Example: Word Frequency Counter\n\n```perl\nsub count_words {\n    my ($text) = @_;\n    my @words = split(\" \", $text);\n    my %freq;\n    foreach my $w (@words) {\n        my $lower = lc($w);\n        if (exists $freq{$lower}) {\n            $freq{$lower} += 1;\n        } else {\n            $freq{$lower} = 1;\n        }\n    }\n    return %freq;\n}\n```\n\n### Example: FizzBuzz\n\nThe classic interview problem -- combining loops, conditionals, and modulo:\n\n```perl\nfor my $i (1..15) {\n    if ($i % 15 == 0) {\n        say \"FizzBuzz\";\n    } elsif ($i % 3 == 0) {\n        say \"Fizz\";\n    } elsif ($i % 5 == 0) {\n        say \"Buzz\";\n    } else {\n        say $i;\n    }\n}\n```\n\n### Your Task\n\nWrite a subroutine `fizzbuzz` that takes a number `$n` and prints FizzBuzz from 1 to `$n`. Call it with 15.",
+   "starterCode": "sub fizzbuzz {\n    my ($n) = @_;\n    for my $i (1..$n) {\n        if ($i % 15 == 0) {\n            say \"FizzBuzz\";\n        } elsif ($i % 3 == 0) {\n            say \"Fizz\";\n        } elsif ($i % 5 == 0) {\n            say \"Buzz\";\n        } else {\n            say $i;\n        }\n    }\n}\n\nfizzbuzz(15);\n",
+   "solution": "sub fizzbuzz {\n    my ($n) = @_;\n    for my $i (1..$n) {\n        if ($i % 15 == 0) {\n            say \"FizzBuzz\";\n        } elsif ($i % 3 == 0) {\n            say \"Fizz\";\n        } elsif ($i % 5 == 0) {\n            say \"Buzz\";\n        } else {\n            say $i;\n        }\n    }\n}\n\nfizzbuzz(15);\n",
+   "tests": [
+    {
+     "name": "fizzbuzz 15",
+     "expected": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz\n"
+    },
+    {
+     "name": "fizzbuzz 5",
+     "expected": "1\n2\nFizz\n4\nBuzz\n",
+     "code": "{{FUNC}}\nfizzbuzz(5);"
+    },
+    {
+     "name": "fizzbuzz 3",
+     "expected": "1\n2\nFizz\n",
+     "code": "{{FUNC}}\nfizzbuzz(3);"
+    }
+   ]
+  }
+ ]
+}

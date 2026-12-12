@@ -1,0 +1,496 @@
+{
+ "id": "cryptography",
+ "title": "Cryptography in Python",
+ "description": "Cryptography in PythonLearn cryptography by implementing the algorithms in Python. Build Caesar, Vigenère, and XOR ciphers, Feistel networks, RSA and ElGamal public-key systems, DJB2 hashing, HMAC, Shamir's Secret Sharing, and Schnorr zero-knowledge proofs from scratch.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><rect x=\"8\" y=\"14\" width=\"16\" height=\"13\" rx=\"2\"></rect><path d=\"M11 14v-3a5 5 0 0 1 10 0v3\"></path><circle cx=\"16\" cy=\"20\" r=\"2\" fill=\"currentColor\" stroke=\"none\"></circle><line x1=\"16\" y1=\"22\" x2=\"16\" y2=\"25\"></line></svg>",
+ "language": "python",
+ "runtimeLabel": "Python runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "classical",
+   "title": "Classical Ciphers"
+  },
+  {
+   "id": "symmetric",
+   "title": "Symmetric Cryptography"
+  },
+  {
+   "id": "asymmetric",
+   "title": "Asymmetric Cryptography"
+  },
+  {
+   "id": "hash",
+   "title": "Hash Functions & MAC"
+  },
+  {
+   "id": "protocols",
+   "title": "Cryptographic Protocols"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## What Is Cryptography?\n\nCryptography is the science of securing communication — transforming information so that only authorized parties can read it. From Caesar's battlefield ciphers to the RSA keys that protect your bank transactions, cryptography sits at the intersection of mathematics, computer science, and security engineering.\n\nThis course implements the core algorithms of cryptography in pure Python — no libraries, no black boxes. You will build ciphers from scratch, implement public-key systems, construct hash functions, and explore the protocols that underpin modern security.\n\n## Prerequisites\n\n- Basic Python (functions, lists, string operations)\n- Modular arithmetic is helpful but reviewed where needed\n\n## What You Will Build\n\nThis course contains **15 lessons** organized into **5 chapters**:\n\n1. **Classical Ciphers** — Caesar, Vigenère, and XOR: the foundational ideas of substitution and stream ciphers.\n2. **Symmetric Cryptography** — Affine ciphers, block cipher modes (ECB and CBC), and Feistel networks — the structure behind DES and AES.\n3. **Asymmetric Cryptography** — Diffie-Hellman key exchange, RSA, and ElGamal: public-key systems based on hard mathematical problems.\n4. **Hash Functions & MAC** — DJB2, polynomial hashing, HMAC, and the birthday paradox that sets the security bar for collision resistance.\n5. **Cryptographic Protocols** — Commitment schemes, Shamir's Secret Sharing, and Schnorr zero-knowledge proofs.\n\nLet's start at the very beginning.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## What's Next\n\nYou have built cryptographic primitives from scratch — from Caesar ciphers to zero-knowledge proofs. Here are natural next steps:\n\n- **AES and ChaCha20** — The symmetric ciphers used in TLS today. AES uses a substitution-permutation network; ChaCha20 uses ARX (add-rotate-XOR) operations. Both are more sophisticated than the Feistel example here.\n- **Elliptic Curve Cryptography (ECC)** — Replace RSA's integer arithmetic with points on an elliptic curve. ECDH and ECDSA achieve the same security as RSA with much smaller key sizes.\n- **TLS and PKI** — The Transport Layer Security protocol combines Diffie-Hellman key exchange, digital signatures, and symmetric encryption. Certificate authorities form the Public Key Infrastructure that secures HTTPS.\n- **Post-Quantum Cryptography** — RSA and ECC are broken by Shor's algorithm on a quantum computer. NIST-standardized replacements (CRYSTALS-Kyber, CRYSTALS-Dilithium) use lattice-based hard problems.\n\n## Further Reading\n\n- **Introduction to Modern Cryptography** by Katz & Lindell — The standard academic text, rigorous and complete.\n- **A Graduate Course in Applied Cryptography** by Boneh & Shoup — Free online, covers everything from symmetric primitives to advanced protocols.\n- **The Cryptopals Challenges** ([cryptopals.com](https://cryptopals.com/)) — Hands-on challenges that break real-world crypto, including CBC padding oracles and HMAC timing attacks. Essential practice.\n- **Serious Cryptography** by Jean-Philippe Aumasson — Practical focus, covers AES, RSA, ECC, TLS, and hash functions with clear explanations.\n"
+ },
+ "lessons": [
+  {
+   "id": "caesar-cipher",
+   "title": "Caesar Cipher",
+   "chapterId": "classical",
+   "content": "## Caesar Cipher\n\nThe **Caesar cipher** is one of the oldest and simplest encryption techniques, named after Julius Caesar who reportedly used it to protect his military communications. It is a **substitution cipher** where each letter in the plaintext is shifted a fixed number of positions down the alphabet.\n\n### Encryption\n\nFor a shift of $k$, each letter at position $p$ (0-indexed, A=0, B=1, …, Z=25) becomes:\n\n$$c = (p + k) \\bmod 26$$\n\n### Decryption\n\nDecryption simply shifts in the opposite direction:\n\n$$p = (c - k) \\bmod 26$$\n\n### Example (shift = 3)\n\n| Plaintext  | H  | E  | L  | L  | O  |\n|------------|----|----|----|----|-----|\n| Shift +3   | K  | H  | O  | O  | R  |\n\n- `HELLO` → `KHOOR`\n\n### ROT13\n\nA special case with $k = 13$: since $13 + 13 = 26$, encryption and decryption are the same operation. ROT13 is its own inverse.\n\n### Security\n\nThe Caesar cipher has only 26 possible keys (0–25) and is trivially broken by **brute force** or **frequency analysis** — the letter distribution of English is preserved.\n\n### Your Task\n\nImplement:\n- `caesar_encrypt(text, shift)` — shift each alpha character by `shift` positions, preserving case and leaving non-alpha characters unchanged\n- `caesar_decrypt(text, shift)` — reverse the shift",
+   "starterCode": "def caesar_encrypt(text, shift):\n    # Shift each alphabetic character by shift positions\n    # Preserve case, leave non-alpha characters unchanged\n    pass\n\ndef caesar_decrypt(text, shift):\n    # Reverse the shift\n    pass\n\nprint(caesar_encrypt(\"HELLO\", 3))\nprint(caesar_decrypt(\"KHOOR\", 3))\n",
+   "solution": "def caesar_encrypt(text, shift):\n    result = []\n    for c in text:\n        if c.isalpha():\n            base = ord('A') if c.isupper() else ord('a')\n            result.append(chr((ord(c) - base + shift) % 26 + base))\n        else:\n            result.append(c)\n    return ''.join(result)\n\ndef caesar_decrypt(text, shift):\n    return caesar_encrypt(text, -shift)\n\nprint(caesar_encrypt(\"HELLO\", 3))\nprint(caesar_decrypt(\"KHOOR\", 3))\n",
+   "tests": [
+    {
+     "name": "caesar_encrypt('HELLO', 3) = 'KHOOR'",
+     "expected": "KHOOR\nHELLO\n"
+    },
+    {
+     "name": "caesar_encrypt with ROT13",
+     "code": "{{FUNC}}\nprint(caesar_encrypt(\"Hello, World!\", 13))",
+     "expected": "Uryyb, Jbeyq!\n"
+    },
+    {
+     "name": "caesar_decrypt is inverse of encrypt",
+     "code": "{{FUNC}}\nprint(caesar_decrypt(caesar_encrypt(\"Python\", 7), 7))",
+     "expected": "Python\n"
+    },
+    {
+     "name": "caesar_encrypt shift 0 is identity",
+     "code": "{{FUNC}}\nprint(caesar_encrypt(\"ABC\", 0))",
+     "expected": "ABC\n"
+    },
+    {
+     "name": "caesar_encrypt wraps around Z",
+     "code": "{{FUNC}}\nprint(caesar_encrypt(\"XYZ\", 3))",
+     "expected": "ABC\n"
+    }
+   ]
+  },
+  {
+   "id": "vigenere",
+   "title": "Vigenère Cipher",
+   "chapterId": "classical",
+   "content": "## Vigenère Cipher\n\nThe **Vigenère cipher** (1553) extends the Caesar cipher by using a **keyword** instead of a single shift. Each letter of the plaintext is shifted by the corresponding letter of the key (cycling through the key).\n\n### Encryption\n\nGiven plaintext $P$ and key $K$ (both uppercase letters), the $i$-th ciphertext letter is:\n\n$$C_i = (P_i + K_{i \\bmod |K|}) \\bmod 26$$\n\nwhere letter values are A=0, B=1, …, Z=25.\n\n### Decryption\n\n$$P_i = (C_i - K_{i \\bmod |K|}) \\bmod 26$$\n\n### Example\n\n| Index    | 0  | 1  | 2  | 3  | 4  |\n|----------|----|----|----|----|----|\n| Plaintext | H  | E  | L  | L  | O  |\n| Key      | K  | E  | Y  | K  | E  |\n| Shift    | 10 | 4  | 24 | 10 | 4  |\n| Cipher   | R  | I  | J  | V  | S  |\n\n- `HELLO` with key `KEY` → `RIJVS`\n\n### Security\n\nThe Vigenère cipher defeated frequency analysis for centuries — it was called the *\"le chiffre indéchiffrable\"* (the indecipherable cipher). Charles Babbage and Friedrich Kasiski independently broke it in the 19th century using the **Kasiski test**, which exploits repeated key cycles.\n\n### Your Task\n\nImplement (uppercase alphabetic characters only; non-alpha characters are skipped):\n- `vigenere_encrypt(text, key)` — encrypt using the Vigenère cipher\n- `vigenere_decrypt(text, key)` — decrypt",
+   "starterCode": "def vigenere_encrypt(text, key):\n    # Encrypt uppercase alpha only, skip non-alpha\n    # Key index advances only on alpha characters\n    pass\n\ndef vigenere_decrypt(text, key):\n    pass\n\nprint(vigenere_encrypt(\"HELLO\", \"KEY\"))\nprint(vigenere_decrypt(\"RIJVS\", \"KEY\"))\n",
+   "solution": "def vigenere_encrypt(text, key):\n    result = []\n    key = key.upper()\n    ki = 0\n    for c in text:\n        if c.isalpha():\n            shift = ord(key[ki % len(key)]) - ord('A')\n            result.append(chr((ord(c.upper()) - ord('A') + shift) % 26 + ord('A')))\n            ki += 1\n        else:\n            result.append(c)\n    return ''.join(result)\n\ndef vigenere_decrypt(text, key):\n    result = []\n    key = key.upper()\n    ki = 0\n    for c in text:\n        if c.isalpha():\n            shift = ord(key[ki % len(key)]) - ord('A')\n            result.append(chr((ord(c.upper()) - ord('A') - shift) % 26 + ord('A')))\n            ki += 1\n        else:\n            result.append(c)\n    return ''.join(result)\n\nprint(vigenere_encrypt(\"HELLO\", \"KEY\"))\nprint(vigenere_decrypt(\"RIJVS\", \"KEY\"))\n",
+   "tests": [
+    {
+     "name": "vigenere_encrypt('HELLO', 'KEY') = 'RIJVS'",
+     "expected": "RIJVS\nHELLO\n"
+    },
+    {
+     "name": "vigenere_encrypt('ATTACK', 'LEMON') = 'LXFOPV'",
+     "code": "{{FUNC}}\nprint(vigenere_encrypt(\"ATTACK\", \"LEMON\"))",
+     "expected": "LXFOPV\n"
+    },
+    {
+     "name": "vigenere_decrypt is inverse of encrypt",
+     "code": "{{FUNC}}\nprint(vigenere_decrypt(vigenere_encrypt(\"PYTHON\", \"SECRET\"), \"SECRET\"))",
+     "expected": "PYTHON\n"
+    },
+    {
+     "name": "vigenere_encrypt with single-char key is Caesar",
+     "code": "{{FUNC}}\nprint(vigenere_encrypt(\"ABC\", \"D\"))",
+     "expected": "DEF\n"
+    },
+    {
+     "name": "vigenere key cycles correctly",
+     "code": "{{FUNC}}\nprint(vigenere_encrypt(\"AAAAAA\", \"AB\"))",
+     "expected": "ABABAB\n"
+    }
+   ]
+  },
+  {
+   "id": "xor-cipher",
+   "title": "XOR Cipher",
+   "chapterId": "classical",
+   "content": "## XOR Cipher\n\nThe **XOR cipher** uses the exclusive-or operation to combine plaintext bytes with a key byte. It is a building block for many modern ciphers.\n\n### The XOR Operation\n\nXOR (⊕) has a remarkable property: it is its own inverse.\n\n$$a \\oplus b \\oplus b = a$$\n\nThis means encryption and decryption are **identical operations**: XOR the data with the key.\n\n### Byte-level Encryption\n\nGiven a list of plaintext bytes $[p_0, p_1, \\ldots]$ and a single-byte key $k$:\n\n$$c_i = p_i \\oplus k$$\n\nDecryption:\n\n$$p_i = c_i \\oplus k$$\n\n### Example\n\nEncrypting `\"Hi\"` (ASCII 72, 105) with key 42:\n\n| Byte | Plaintext | Key | Ciphertext |\n|------|-----------|-----|-----------|\n| 0    | 72 (H)    | 42  | 98        |\n| 1    | 105 (i)   | 42  | 67        |\n\n### Security\n\nSingle-byte XOR is trivially broken by **frequency analysis** — just try all 256 key values. Multi-byte XOR (Vigenère over bytes) is similarly weak. However, XOR with a **truly random key as long as the message** is the **One-Time Pad** — provably unbreakable (Shannon, 1949).\n\n### Your Task\n\nImplement:\n- `xor_encrypt(data, key)` — XOR each byte in `data` (list of ints) with `key`, return new list\n- `xor_decrypt(data, key)` — identical operation (XOR is its own inverse)",
+   "starterCode": "def xor_encrypt(data, key):\n    # XOR each integer in data with key\n    pass\n\ndef xor_decrypt(data, key):\n    # XOR is its own inverse — same as encrypt\n    pass\n\nprint(xor_encrypt([72, 101, 108, 108, 111], 42))\nprint(xor_decrypt([98, 67, 70, 70, 69], 42))\n",
+   "solution": "def xor_encrypt(data, key):\n    return [b ^ key for b in data]\n\ndef xor_decrypt(data, key):\n    return [b ^ key for b in data]\n\nprint(xor_encrypt([72, 101, 108, 108, 111], 42))\nprint(xor_decrypt([98, 67, 70, 70, 69], 42))\n",
+   "tests": [
+    {
+     "name": "xor_encrypt([72,101,108,108,111], 42) = [98,79,70,70,69]",
+     "expected": "[98, 79, 70, 70, 69]\n[72, 105, 108, 108, 111]\n"
+    },
+    {
+     "name": "xor_decrypt is inverse of xor_encrypt",
+     "code": "{{FUNC}}\nprint(xor_decrypt(xor_encrypt([1, 2, 3, 4, 5], 255), 255))",
+     "expected": "[1, 2, 3, 4, 5]\n"
+    },
+    {
+     "name": "xor with key 0 is identity",
+     "code": "{{FUNC}}\nprint(xor_encrypt([10, 20, 30], 0))",
+     "expected": "[10, 20, 30]\n"
+    },
+    {
+     "name": "xor with 0xFF flips all bits",
+     "code": "{{FUNC}}\nprint(xor_encrypt([0xFF, 0x00, 0xAA], 0xFF))",
+     "expected": "[0, 255, 85]\n"
+    }
+   ]
+  },
+  {
+   "id": "affine-cipher",
+   "title": "Affine Cipher",
+   "chapterId": "symmetric",
+   "content": "## Affine Cipher\n\nThe **affine cipher** generalizes the Caesar cipher with a linear transformation over $\\mathbb{Z}_{26}$.\n\n### Encryption\n\n$$E(x) = (a \\cdot x + b) \\bmod 26$$\n\nwhere $x$ is the letter value (A=0, …, Z=25), $a$ and $b$ are integer keys. $a$ must satisfy $\\gcd(a, 26) = 1$ so that decryption is possible.\n\nValid values of $a$: 1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25 (12 choices).\n\n### Decryption\n\n$$D(y) = a^{-1} \\cdot (y - b) \\bmod 26$$\n\nwhere $a^{-1}$ is the **modular inverse** of $a$ modulo 26.\n\n### Modular Inverse via Extended GCD\n\nThe **Extended Euclidean Algorithm** finds integers $x, y$ such that $ax + 26y = \\gcd(a, 26)$. When $\\gcd(a, 26) = 1$, we have $ax \\equiv 1 \\pmod{26}$, so $x$ is the modular inverse.\n\n```python\ndef extended_gcd(a, b):\n    if b == 0: return a, 1, 0\n    g, x, y = extended_gcd(b, a % b)\n    return g, y, x - (a // b) * y\n\ndef mod_inverse(a, m):\n    g, x, _ = extended_gcd(a, m)\n    return x % m   # ensure positive\n\nmod_inverse(5, 26)   # 21, since 5*21 = 105 = 4*26+1\n```\n\n### Example ($a=5$, $b=8$)\n\n| Plaintext | H(7) | E(4) | L(11) | L(11) | O(14) |\n|-----------|------|------|-------|-------|-------|\n| $5x+8$ mod 26 | 17 | 2 | 11 | 11 | 0 |\n| Ciphertext | R | C | L | L | A |\n\n### Your Task\n\nImplement:\n- `mod_inverse(a, m)` using extended GCD\n- `affine_encrypt(text, a, b)` — apply affine transformation, preserve case, skip non-alpha\n- `affine_decrypt(text, a, b)` — apply inverse transformation",
+   "starterCode": "def mod_inverse(a, m):\n    # Use extended GCD to find a^(-1) mod m\n    pass\n\ndef affine_encrypt(text, a, b):\n    # Encrypt: E(x) = (a*x + b) mod 26\n    pass\n\ndef affine_decrypt(text, a, b):\n    # Decrypt: D(y) = a_inv * (y - b) mod 26\n    pass\n\nprint(affine_encrypt(\"HELLO\", 5, 8))\nprint(affine_decrypt(\"RCLLA\", 5, 8))\n",
+   "solution": "def mod_inverse(a, m):\n    def extended_gcd(a, b):\n        if b == 0:\n            return a, 1, 0\n        g, x, y = extended_gcd(b, a % b)\n        return g, y, x - (a // b) * y\n    g, x, _ = extended_gcd(a, m)\n    return x % m\n\ndef affine_encrypt(text, a, b):\n    result = []\n    for c in text:\n        if c.isalpha():\n            base = ord('A') if c.isupper() else ord('a')\n            result.append(chr((a * (ord(c) - base) + b) % 26 + base))\n        else:\n            result.append(c)\n    return ''.join(result)\n\ndef affine_decrypt(text, a, b):\n    a_inv = mod_inverse(a, 26)\n    result = []\n    for c in text:\n        if c.isalpha():\n            base = ord('A') if c.isupper() else ord('a')\n            result.append(chr((a_inv * (ord(c) - base - b)) % 26 + base))\n        else:\n            result.append(c)\n    return ''.join(result)\n\nprint(affine_encrypt(\"HELLO\", 5, 8))\nprint(affine_decrypt(\"RCLLA\", 5, 8))\n",
+   "tests": [
+    {
+     "name": "affine_encrypt('HELLO', 5, 8) = 'RCLLA'",
+     "expected": "RCLLA\nHELLO\n"
+    },
+    {
+     "name": "mod_inverse(5, 26) = 21",
+     "code": "{{FUNC}}\nprint(mod_inverse(5, 26))",
+     "expected": "21\n"
+    },
+    {
+     "name": "affine_decrypt is inverse of affine_encrypt",
+     "code": "{{FUNC}}\nprint(affine_decrypt(affine_encrypt(\"PYTHON\", 7, 3), 7, 3))",
+     "expected": "PYTHON\n"
+    },
+    {
+     "name": "affine_encrypt with a=1 is Caesar",
+     "code": "{{FUNC}}\nprint(affine_encrypt(\"HELLO\", 1, 3))",
+     "expected": "KHOOR\n"
+    },
+    {
+     "name": "mod_inverse(3, 10) = 7",
+     "code": "{{FUNC}}\nprint(mod_inverse(3, 10))",
+     "expected": "7\n"
+    }
+   ]
+  },
+  {
+   "id": "block-cipher-modes",
+   "title": "Block Cipher Modes",
+   "chapterId": "symmetric",
+   "content": "## Block Cipher Modes of Operation\n\nA **block cipher** encrypts fixed-size blocks of plaintext. The same key encrypts each block, but **modes of operation** define how blocks are chained together. The choice of mode dramatically affects security.\n\n### ECB — Electronic Codebook\n\nThe simplest mode: each block is encrypted independently.\n\n$$C_i = E_k(P_i)$$\n\n**Fatal flaw**: identical plaintext blocks produce identical ciphertext blocks. The famous \"ECB penguin\" — encrypting a bitmap in ECB mode reveals the image structure.\n\n### CBC — Cipher Block Chaining\n\nEach block is XORed with the previous ciphertext block before encryption:\n\n$$C_i = E_k(P_i \\oplus C_{i-1})$$\n\nThe first block uses an **Initialization Vector (IV)**:\n\n$$C_0 = E_k(P_0 \\oplus IV)$$\n\n**Decryption**:\n\n$$P_i = D_k(C_i) \\oplus C_{i-1}$$\n\nCBC eliminates the ECB pattern flaw. Each ciphertext block depends on all previous plaintext blocks.\n\n### Our Simulation\n\nWe simulate the block cipher $E_k$ with simple XOR: $E_k(x) = x \\oplus k$.\n\n- **ECB**: $C_i = P_i \\oplus k$\n- **CBC encrypt**: $C_i = (P_i \\oplus C_{i-1}) \\oplus k$, starting with $C_{-1} = IV$\n- **CBC decrypt**: $P_i = (C_i \\oplus k) \\oplus C_{i-1}$\n\n### Your Task\n\nImplement:\n- `ecb_encrypt(blocks, key)` — XOR each block with key\n- `cbc_encrypt(blocks, key, iv)` — CBC encryption\n- `cbc_decrypt(blocks, key, iv)` — CBC decryption",
+   "starterCode": "def ecb_encrypt(blocks, key):\n    # XOR each block with key\n    pass\n\ndef cbc_encrypt(blocks, key, iv):\n    # CBC: XOR each block with previous ciphertext (start with iv), then XOR with key\n    pass\n\ndef cbc_decrypt(blocks, key, iv):\n    # CBC decrypt: XOR each block with key, then XOR with previous ciphertext\n    pass\n\nprint(ecb_encrypt([10, 20, 30], 5))\nprint(cbc_encrypt([10, 20, 30], 5, 0))\nprint(cbc_decrypt(cbc_encrypt([10, 20, 30], 5, 0), 5, 0))\n",
+   "solution": "def ecb_encrypt(blocks, key):\n    return [b ^ key for b in blocks]\n\ndef cbc_encrypt(blocks, key, iv):\n    result = []\n    prev = iv\n    for b in blocks:\n        enc = (b ^ prev) ^ key\n        result.append(enc)\n        prev = enc\n    return result\n\ndef cbc_decrypt(blocks, key, iv):\n    result = []\n    prev = iv\n    for b in blocks:\n        dec = (b ^ key) ^ prev\n        result.append(dec)\n        prev = b\n    return result\n\nprint(ecb_encrypt([10, 20, 30], 5))\nprint(cbc_encrypt([10, 20, 30], 5, 0))\nprint(cbc_decrypt(cbc_encrypt([10, 20, 30], 5, 0), 5, 0))\n",
+   "tests": [
+    {
+     "name": "ecb_encrypt([10,20,30], 5) = [15,17,27]",
+     "expected": "[15, 17, 27]\n[15, 30, 5]\n[10, 20, 30]\n"
+    },
+    {
+     "name": "cbc_decrypt reverses cbc_encrypt for arbitrary input",
+     "code": "{{FUNC}}\nplain = [100, 200, 150]\nenc = cbc_encrypt(plain, 42, 7)\nprint(cbc_decrypt(enc, 42, 7))",
+     "expected": "[100, 200, 150]\n"
+    },
+    {
+     "name": "ecb identical blocks produce identical ciphertext",
+     "code": "{{FUNC}}\nenc = ecb_encrypt([5, 5, 5], 3)\nprint(enc[0] == enc[1] == enc[2])",
+     "expected": "True\n"
+    },
+    {
+     "name": "cbc identical blocks produce different ciphertext",
+     "code": "{{FUNC}}\nenc = cbc_encrypt([5, 5, 5], 3, 0)\nprint(enc[0] == enc[1])",
+     "expected": "False\n"
+    }
+   ]
+  },
+  {
+   "id": "feistel",
+   "title": "Feistel Network",
+   "chapterId": "symmetric",
+   "content": "## Feistel Network\n\nA **Feistel network** (Horst Feistel, IBM, 1973) is a symmetric structure used in many block ciphers including DES. Its key insight: you can build an invertible cipher from a **non-invertible** round function.\n\n### One Round\n\nSplit the block into two halves $L$ and $R$. Apply the round function $F$ with round key $K$:\n\n$$L' = R$$\n$$R' = L \\oplus F(R, K)$$\n\nThe structure is **automatically invertible** — to reverse a round:\n$$R = L'$$\n$$L = R' \\oplus F(L', K)$$\n\n### Multi-round Encryption\n\nRepeat the round with different subkeys $K_1, K_2, \\ldots, K_n$. More rounds → more diffusion and confusion.\n\n### Our Simulation\n\nWe use 4-bit halves (from an 8-bit block: $L = \\text{byte} >> 4$, $R = \\text{byte} \\& 0xF$) with round function:\n\n$$F(R, K) = (R + K) \\bmod 256$$\n\nCombined in the round:\n$$L' = R, \\quad R' = L \\oplus (R + K) \\bmod 256$$\n\n### DES\n\nDES uses a 64-bit block with 16 Feistel rounds and 56-bit keys. It was the US federal standard from 1977 to 2001, superseded by AES.\n\n### Your Task\n\nImplement:\n- `feistel_round(L, R, K)` → `(new_L, new_R)` where `new_L = R`, `new_R = L XOR (R+K)%256`\n- `feistel_encrypt(plaintext, keys)` — apply rounds with each key in sequence\n- `feistel_decrypt(ciphertext, keys)` — apply rounds in reverse order using inverse round",
+   "starterCode": "def feistel_round(L, R, K):\n    # new_L = R, new_R = L XOR (R+K)%256\n    pass\n\ndef feistel_encrypt(plaintext, keys):\n    # Split: L = plaintext >> 4, R = plaintext & 0xF\n    # Apply feistel_round for each key\n    # Recombine: (L << 4) | R\n    pass\n\ndef feistel_decrypt(ciphertext, keys):\n    # Apply rounds in reverse order using inverse round\n    pass\n\nprint(feistel_round(5, 3, 2))\nprint(feistel_encrypt(0xAB, [3, 7]))\nprint(feistel_decrypt(feistel_encrypt(0xAB, [3, 7]), [3, 7]))\n",
+   "solution": "def feistel_round(L, R, K):\n    new_L = R\n    new_R = L ^ ((R + K) % 256)\n    return new_L, new_R\n\ndef feistel_encrypt(plaintext, keys):\n    L = plaintext >> 4\n    R = plaintext & 0xF\n    for K in keys:\n        L, R = feistel_round(L, R, K)\n    return (L << 4) | R\n\ndef feistel_decrypt(ciphertext, keys):\n    L = ciphertext >> 4\n    R = ciphertext & 0xF\n    for K in reversed(keys):\n        L_old = R ^ ((L + K) % 256)\n        R_old = L\n        L, R = L_old, R_old\n    return (L << 4) | R\n\nprint(feistel_round(5, 3, 2))\nprint(feistel_encrypt(0xAB, [3, 7]))\nprint(feistel_decrypt(feistel_encrypt(0xAB, [3, 7]), [3, 7]))\n",
+   "tests": [
+    {
+     "name": "feistel_round(5, 3, 2) = (3, 0)",
+     "expected": "(3, 0)\n64\n171\n"
+    },
+    {
+     "name": "feistel_decrypt inverts feistel_encrypt for keys [1,2]",
+     "code": "{{FUNC}}\nct = feistel_encrypt(42, [1, 2])\nprint(feistel_decrypt(ct, [1, 2]))",
+     "expected": "42\n"
+    },
+    {
+     "name": "feistel_round swaps halves with XOR diffusion",
+     "code": "{{FUNC}}\nL, R = feistel_round(0, 0, 5)\nprint(L, R)",
+     "expected": "0 5\n"
+    },
+    {
+     "name": "feistel_encrypt then decrypt with single key",
+     "code": "{{FUNC}}\nprint(feistel_decrypt(feistel_encrypt(0x12, [3]), [3]))",
+     "expected": "18\n"
+    }
+   ]
+  },
+  {
+   "id": "diffie-hellman",
+   "title": "Diffie-Hellman Key Exchange",
+   "chapterId": "asymmetric",
+   "content": "## Diffie-Hellman Key Exchange\n\nPublished by Whitfield Diffie and Martin Hellman in 1976, the **Diffie-Hellman key exchange** was the first practical public-key protocol. It allows two parties to establish a **shared secret over an insecure channel** without ever sending the secret itself.\n\n### The Protocol\n\nBoth parties agree on public parameters: a prime $p$ and a generator $g$ (a primitive root modulo $p$).\n\n1. **Alice** picks a private key $a$, computes public key $A = g^a \\bmod p$\n2. **Bob** picks a private key $b$, computes public key $B = g^b \\bmod p$\n3. Alice and Bob exchange $A$ and $B$ publicly\n4. **Alice** computes $s = B^a \\bmod p = g^{ab} \\bmod p$\n5. **Bob** computes $s = A^b \\bmod p = g^{ab} \\bmod p$\n\nBoth arrive at the same shared secret $s = g^{ab} \\bmod p$.\n\n### Why It's Secure\n\nAn eavesdropper sees $g$, $p$, $A = g^a \\bmod p$, and $B = g^b \\bmod p$, but cannot compute $g^{ab} \\bmod p$ without solving the **Discrete Logarithm Problem** — finding $a$ from $g^a \\bmod p$. This is believed to be computationally hard for large $p$.\n\n### Classic Example\n\n$g = 2$, $p = 23$ (a prime), $a = 6$, $b = 15$:\n\n| Party | Private | Public |\n|-------|---------|--------|\n| Alice | $a = 6$ | $A = 2^6 \\bmod 23 = 18$ |\n| Bob   | $b = 15$ | $B = 2^{15} \\bmod 23 = 16$ |\n\nShared secret: $B^a \\bmod 23 = 16^6 \\bmod 23 = 4 = A^b \\bmod 23$.\n\n### Your Task\n\nImplement:\n- `dh_public_key(g, private_key, p)` — compute $g^{\\text{private\\_key}} \\bmod p$\n- `dh_shared_secret(other_public, private_key, p)` — compute $\\text{other\\_public}^{\\text{private\\_key}} \\bmod p$",
+   "starterCode": "def dh_public_key(g, private_key, p):\n    # Compute g^private_key mod p\n    pass\n\ndef dh_shared_secret(other_public, private_key, p):\n    # Compute other_public^private_key mod p\n    pass\n\ng, p = 2, 23\na, b = 6, 15\nA = dh_public_key(g, a, p)\nB = dh_public_key(g, b, p)\nprint(A)\nprint(B)\nprint(dh_shared_secret(B, a, p))\nprint(dh_shared_secret(A, b, p))\n",
+   "solution": "def dh_public_key(g, private_key, p):\n    return pow(g, private_key, p)\n\ndef dh_shared_secret(other_public, private_key, p):\n    return pow(other_public, private_key, p)\n\ng, p = 2, 23\na, b = 6, 15\nA = dh_public_key(g, a, p)\nB = dh_public_key(g, b, p)\nprint(A)\nprint(B)\nprint(dh_shared_secret(B, a, p))\nprint(dh_shared_secret(A, b, p))\n",
+   "tests": [
+    {
+     "name": "DH public keys and shared secret with g=2, p=23, a=6, b=15",
+     "expected": "18\n16\n4\n4\n"
+    },
+    {
+     "name": "shared secrets are equal for both parties",
+     "code": "{{FUNC}}\ng, p, a, b = 5, 23, 4, 9\nA = dh_public_key(g, a, p)\nB = dh_public_key(g, b, p)\nprint(dh_shared_secret(B, a, p) == dh_shared_secret(A, b, p))",
+     "expected": "True\n"
+    },
+    {
+     "name": "dh_public_key with private_key=1 returns g",
+     "code": "{{FUNC}}\nprint(dh_public_key(7, 1, 23))",
+     "expected": "7\n"
+    },
+    {
+     "name": "dh_public_key with private_key=0 returns 1",
+     "code": "{{FUNC}}\nprint(dh_public_key(5, 0, 23))",
+     "expected": "1\n"
+    }
+   ]
+  },
+  {
+   "id": "rsa-system",
+   "title": "RSA Cryptosystem",
+   "chapterId": "asymmetric",
+   "content": "## RSA Cryptosystem\n\n**RSA** (Rivest–Shamir–Adleman, 1977) is the most widely deployed public-key cryptosystem. Its security rests on the **integer factorization problem** — factoring large numbers is believed to be computationally infeasible.\n\n### Key Generation\n\n1. Choose two distinct primes $p$ and $q$\n2. Compute $n = p \\cdot q$ (the **modulus**)\n3. Compute $\\varphi(n) = (p-1)(q-1)$ (Euler's totient)\n4. Choose $e$ coprime to $\\varphi(n)$ (the **public exponent**; common choice: $e = 65537$)\n5. Compute $d \\equiv e^{-1} \\pmod{\\varphi(n)}$ (the **private exponent**)\n\nPublic key: $(e, n)$ · Private key: $(d, n)$\n\n### Encryption and Decryption\n\n$$\\text{encrypt}(m) = m^e \\bmod n$$\n$$\\text{decrypt}(c) = c^d \\bmod n$$\n\n### Why It Works\n\nBy Euler's theorem: $m^{\\varphi(n)} \\equiv 1 \\pmod{n}$, so:\n\n$$c^d = (m^e)^d = m^{ed} = m^{1 + k\\varphi(n)} = m \\cdot (m^{\\varphi(n)})^k \\equiv m \\pmod{n}$$\n\n### Classic Example\n\n$p = 61$, $q = 53$, $e = 17$:\n- $n = 3233$\n- $\\varphi(n) = 3120$\n- $d = 17^{-1} \\bmod 3120 = 2753$\n\nEncrypt 42: $42^{17} \\bmod 3233 = 2557$\nDecrypt 2557: $2557^{2753} \\bmod 3233 = 42$\n\n### Your Task\n\nImplement:\n- `rsa_keypair(p, q, e)` → `(n, e, d)`\n- `rsa_encrypt(m, e, n)` — returns $m^e \\bmod n$\n- `rsa_decrypt(c, d, n)` — returns $c^d \\bmod n$\n\nUse Python's built-in `pow(base, exp, mod)` for efficient modular exponentiation.",
+   "starterCode": "def rsa_keypair(p, q, e):\n    # Compute n = p*q, phi = (p-1)*(q-1), d = e^-1 mod phi\n    # Return (n, e, d)\n    pass\n\ndef rsa_encrypt(m, e, n):\n    # Return m^e mod n\n    pass\n\ndef rsa_decrypt(c, d, n):\n    # Return c^d mod n\n    pass\n\nn, e, d = rsa_keypair(61, 53, 17)\nprint(n, e, d)\nc = rsa_encrypt(42, e, n)\nprint(c)\nprint(rsa_decrypt(c, d, n))\n",
+   "solution": "def rsa_keypair(p, q, e):\n    n = p * q\n    phi = (p - 1) * (q - 1)\n    def extended_gcd(a, b):\n        if b == 0:\n            return a, 1, 0\n        g, x, y = extended_gcd(b, a % b)\n        return g, y, x - (a // b) * y\n    _, x, _ = extended_gcd(e, phi)\n    d = x % phi\n    return (n, e, d)\n\ndef rsa_encrypt(m, e, n):\n    return pow(m, e, n)\n\ndef rsa_decrypt(c, d, n):\n    return pow(c, d, n)\n\nn, e, d = rsa_keypair(61, 53, 17)\nprint(n, e, d)\nc = rsa_encrypt(42, e, n)\nprint(c)\nprint(rsa_decrypt(c, d, n))\n",
+   "tests": [
+    {
+     "name": "rsa_keypair(61, 53, 17) = (3233, 17, 2753)",
+     "expected": "3233 17 2753\n2557\n42\n"
+    },
+    {
+     "name": "rsa encrypt then decrypt returns original",
+     "code": "{{FUNC}}\nn, e, d = rsa_keypair(61, 53, 17)\nprint(rsa_decrypt(rsa_encrypt(100, e, n), d, n))",
+     "expected": "100\n"
+    },
+    {
+     "name": "rsa_encrypt(1, e, n) = 1",
+     "code": "{{FUNC}}\nn, e, d = rsa_keypair(61, 53, 17)\nprint(rsa_encrypt(1, e, n))",
+     "expected": "1\n"
+    },
+    {
+     "name": "rsa_encrypt(0, e, n) = 0",
+     "code": "{{FUNC}}\nn, e, d = rsa_keypair(61, 53, 17)\nprint(rsa_encrypt(0, e, n))",
+     "expected": "0\n"
+    },
+    {
+     "name": "rsa works with different primes",
+     "code": "{{FUNC}}\nn, e, d = rsa_keypair(5, 11, 3)\nprint(rsa_decrypt(rsa_encrypt(7, e, n), d, n))",
+     "expected": "7\n"
+    }
+   ]
+  },
+  {
+   "id": "elgamal",
+   "title": "ElGamal Encryption",
+   "chapterId": "asymmetric",
+   "content": "## ElGamal Encryption\n\nThe **ElGamal cryptosystem** (Taher ElGamal, 1985) is a public-key scheme based on the **Discrete Logarithm Problem**, like Diffie-Hellman. Unlike RSA, ElGamal encryption is **probabilistic** — the same plaintext encrypted twice produces different ciphertexts (due to the random $k$), which is a security advantage.\n\n### Key Generation\n\nChoose a prime $p$, generator $g$, and private key $x$. The public key is:\n\n$$y = g^x \\bmod p$$\n\n### Encryption\n\nTo encrypt message $m$ with public key $y$, choose a random session key $k$:\n\n$$c_1 = g^k \\bmod p$$\n$$c_2 = m \\cdot y^k \\bmod p$$\n\nThe ciphertext is the pair $(c_1, c_2)$.\n\n### Decryption\n\nUsing private key $x$:\n\n$$m = c_2 \\cdot c_1^{-x} \\bmod p$$\n\nSince $c_1 = g^k$ and $y = g^x$:\n\n$$c_1^x = g^{kx} = y^k$$\n\nSo $c_2 \\cdot c_1^{-x} = m \\cdot y^k \\cdot y^{-k} = m$. ✓\n\n### Computing $c_1^{-x} \\bmod p$\n\nBy **Fermat's Little Theorem**, $c_1^{p-1} \\equiv 1 \\pmod{p}$, so $c_1^{-x} \\equiv c_1^{p-1-x} \\pmod{p}$.\n\n### Example\n\n$p=23$, $g=5$, private key $x=6$, public key $y = 5^6 \\bmod 23 = 8$.\n\nEncrypt $m=10$ with session key $k=3$:\n- $c_1 = 5^3 \\bmod 23 = 10$  ·  $c_2 = 10 \\cdot 8^3 \\bmod 23 = 10 \\cdot 6 \\bmod 23 = 14$\n\nDecrypt $(10, 14)$: $14 \\cdot 10^{23-1-6} \\bmod 23 = 14 \\cdot 10^{16} \\bmod 23 = 10$ ✓\n\n### Your Task\n\nImplement:\n- `elgamal_encrypt(m, g, pub_key, k, p)` → `(c1, c2)`\n- `elgamal_decrypt(c1, c2, priv_key, p)` → `m`",
+   "starterCode": "def elgamal_encrypt(m, g, pub_key, k, p):\n    # c1 = g^k mod p, c2 = m * pub_key^k mod p\n    pass\n\ndef elgamal_decrypt(c1, c2, priv_key, p):\n    # m = c2 * c1^(p-1-priv_key) mod p  (Fermat's little theorem for inverse)\n    pass\n\np, g = 23, 5\npriv = 6\npub = pow(g, priv, p)\nm = 10\nk = 3\nc1, c2 = elgamal_encrypt(m, g, pub, k, p)\nprint(c1, c2)\nprint(elgamal_decrypt(c1, c2, priv, p))\n",
+   "solution": "def elgamal_encrypt(m, g, pub_key, k, p):\n    c1 = pow(g, k, p)\n    c2 = (m * pow(pub_key, k, p)) % p\n    return (c1, c2)\n\ndef elgamal_decrypt(c1, c2, priv_key, p):\n    return (c2 * pow(c1, p - 1 - priv_key, p)) % p\n\np, g = 23, 5\npriv = 6\npub = pow(g, priv, p)\nm = 10\nk = 3\nc1, c2 = elgamal_encrypt(m, g, pub, k, p)\nprint(c1, c2)\nprint(elgamal_decrypt(c1, c2, priv, p))\n",
+   "tests": [
+    {
+     "name": "elgamal encrypt (p=23, g=5, priv=6, m=10, k=3) = (10, 14)",
+     "expected": "10 14\n10\n"
+    },
+    {
+     "name": "elgamal decrypt is inverse of encrypt",
+     "code": "{{FUNC}}\np, g = 23, 5\npriv = 4\npub = pow(g, priv, p)\nc1, c2 = elgamal_encrypt(7, g, pub, 2, p)\nprint(elgamal_decrypt(c1, c2, priv, p))",
+     "expected": "7\n"
+    },
+    {
+     "name": "elgamal encrypt m=1 gives known c2",
+     "code": "{{FUNC}}\np, g = 23, 5\npriv = 6\npub = pow(g, priv, p)\nc1, c2 = elgamal_encrypt(1, g, pub, 3, p)\nprint(c1)",
+     "expected": "10\n"
+    }
+   ]
+  },
+  {
+   "id": "simple-hash",
+   "title": "Hash Functions",
+   "chapterId": "hash",
+   "content": "## Hash Functions\n\nA **cryptographic hash function** maps an arbitrary-length input to a fixed-length output (the **digest** or **hash**). Good hash functions satisfy:\n\n- **Deterministic** — same input always produces same output\n- **Pre-image resistance** — given $h$, hard to find $m$ with $H(m) = h$\n- **Second pre-image resistance** — given $m_1$, hard to find $m_2 \\neq m_1$ with same hash\n- **Collision resistance** — hard to find any pair $(m_1, m_2)$ with the same hash\n- **Avalanche effect** — small input change drastically changes output\n\n### DJB2 Hash\n\nInvented by Daniel J. Bernstein, DJB2 is a simple non-cryptographic hash widely used in hash tables. Starting with the \"magic\" seed 5381:\n\n$$h_0 = 5381$$\n$$h_{i+1} = (h_i \\times 33) \\oplus \\text{ord}(c_i)$$\n$$\\text{result} = h_n \\bmod 2^{32}$$\n\nThe multiplication by 33 ($= 2^5 + 1$) combined with XOR gives good avalanche properties.\n\n### Polynomial Hash\n\nA polynomial rolling hash uses a base $b$ and prime modulus $m$:\n\n$$H(s) = \\sum_{i=0}^{n-1} \\text{ord}(s_i) \\cdot b^i \\bmod m$$\n\nThis is the foundation of **Rabin-Karp** string matching — a rolling window keeps the polynomial hash updated in $O(1)$ per step.\n\n### Your Task\n\nImplement:\n- `djb2_hash(s)` → 32-bit unsigned int (use `& 0xFFFFFFFF` at the end)\n- `polynomial_hash(s, base=31, mod=10**9+7)` — sum of `ord(c) * base^i` for each char",
+   "starterCode": "def djb2_hash(s):\n    # Start with hash = 5381\n    # For each char: hash = (hash * 33) ^ ord(c)\n    # Return hash & 0xFFFFFFFF\n    pass\n\ndef polynomial_hash(s, base=31, mod=10**9+7):\n    # Sum ord(c) * base^i mod m for i=0,1,...\n    pass\n\nprint(djb2_hash(\"hello\"))\nprint(djb2_hash(\"world\"))\nprint(polynomial_hash(\"abc\"))\n",
+   "solution": "def djb2_hash(s):\n    hash_val = 5381\n    for c in s:\n        hash_val = (hash_val * 33) ^ ord(c)\n    return hash_val & 0xFFFFFFFF\n\ndef polynomial_hash(s, base=31, mod=10**9+7):\n    result = 0\n    power = 1\n    for c in s:\n        result = (result + ord(c) * power) % mod\n        power = (power * base) % mod\n    return result\n\nprint(djb2_hash(\"hello\"))\nprint(djb2_hash(\"world\"))\nprint(polynomial_hash(\"abc\"))\n",
+   "tests": [
+    {
+     "name": "djb2_hash('hello') = 178056679",
+     "expected": "178056679\n191451879\n98274\n"
+    },
+    {
+     "name": "djb2_hash('') = 5381",
+     "code": "{{FUNC}}\nprint(djb2_hash(\"\"))",
+     "expected": "5381\n"
+    },
+    {
+     "name": "polynomial_hash('hello') = 105835282",
+     "code": "{{FUNC}}\nprint(polynomial_hash(\"hello\"))",
+     "expected": "105835282\n"
+    },
+    {
+     "name": "different strings produce different hashes",
+     "code": "{{FUNC}}\nprint(djb2_hash(\"abc\") == djb2_hash(\"abc\"))\nprint(djb2_hash(\"abc\") == djb2_hash(\"cba\"))",
+     "expected": "True\nFalse\n"
+    }
+   ]
+  },
+  {
+   "id": "hmac-simple",
+   "title": "HMAC — Keyed Hash",
+   "chapterId": "hash",
+   "content": "## HMAC — Hash-based Message Authentication Code\n\nA bare hash $H(m)$ does not authenticate who sent $m$ — anyone can compute it. A **MAC** (Message Authentication Code) requires knowing a secret key $k$ to produce the authentication tag.\n\n### Naive Approach and Its Flaw\n\nThe simplest idea: $H(k \\| m)$ (concatenate key and message). This is vulnerable to a **length-extension attack** for hash functions like SHA-1 and SHA-2: given $H(k \\| m)$, an attacker can compute $H(k \\| m \\| \\text{extra})$ without knowing $k$.\n\n### HMAC Construction\n\nThe **HMAC** standard (RFC 2104) avoids length extension by applying the key twice:\n\n$$\\text{HMAC}(k, m) = H\\bigl((k \\oplus \\text{opad}) \\| H((k \\oplus \\text{ipad}) \\| m)\\bigr)$$\n\nwhere `ipad = 0x36 repeated` and `opad = 0x5C repeated`.\n\n### Our Simplified HMAC\n\nWe implement a simplified version using DJB2:\n\n$$\\text{hmac\\_simple}(m, k) = \\text{djb2}(k \\| m \\| k) \\bmod 2^{32}$$\n\nWrapping the message with the key on both sides (like HMAC's double-key structure) prevents simple concatenation attacks.\n\n### Properties of MACs\n\n- **Unforgeability** — without the key, an attacker cannot produce a valid MAC\n- **Verification** — recompute MAC and compare; use constant-time comparison in production\n- **Different keys → different MACs** for the same message\n\n### Your Task\n\nImplement:\n- `djb2_hash(s)` — DJB2 hash (hash=5381, hash = hash*33 XOR ord(c), return hash & 0xFFFFFFFF)\n- `hmac_simple(message, key)` — returns `djb2_hash(key + message + key) & 0xFFFFFFFF`",
+   "starterCode": "def djb2_hash(s):\n    hash_val = 5381\n    for c in s:\n        hash_val = (hash_val * 33) ^ ord(c)\n    return hash_val & 0xFFFFFFFF\n\ndef hmac_simple(message, key):\n    # Compute djb2_hash(key + message + key) & 0xFFFFFFFF\n    pass\n\nprint(hmac_simple(\"hello\", \"secret\"))\nprint(hmac_simple(\"world\", \"secret\"))\n",
+   "solution": "def djb2_hash(s):\n    hash_val = 5381\n    for c in s:\n        hash_val = (hash_val * 33) ^ ord(c)\n    return hash_val & 0xFFFFFFFF\n\ndef hmac_simple(message, key):\n    return djb2_hash(key + message + key) & 0xFFFFFFFF\n\nprint(hmac_simple(\"hello\", \"secret\"))\nprint(hmac_simple(\"world\", \"secret\"))\n",
+   "tests": [
+    {
+     "name": "hmac_simple('hello', 'secret') = 3732535079",
+     "expected": "3732535079\n3329438119\n"
+    },
+    {
+     "name": "different keys give different MACs for same message",
+     "code": "{{FUNC}}\nprint(hmac_simple(\"hello\", \"key1\") == hmac_simple(\"hello\", \"key2\"))",
+     "expected": "False\n"
+    },
+    {
+     "name": "same key and message always gives same MAC",
+     "code": "{{FUNC}}\nprint(hmac_simple(\"hello\", \"key\") == hmac_simple(\"hello\", \"key\"))",
+     "expected": "True\n"
+    },
+    {
+     "name": "hmac changes when message changes",
+     "code": "{{FUNC}}\nprint(hmac_simple(\"hello\", \"k\") == hmac_simple(\"Hello\", \"k\"))",
+     "expected": "False\n"
+    }
+   ]
+  },
+  {
+   "id": "birthday-paradox",
+   "title": "Birthday Paradox & Hash Collisions",
+   "chapterId": "hash",
+   "content": "## Birthday Paradox and Hash Collisions\n\nHow many people must be in a room before two of them share a birthday? Surprisingly, only **23** people are needed for a >50% chance. This counter-intuitive result — the **birthday paradox** — directly determines the security of hash functions.\n\n### Birthday Attack on Hash Functions\n\nIf a hash function produces $n$-bit outputs ($2^n$ possible values), how many random inputs do we need before finding two with the same hash?\n\nThe birthday paradox gives us:\n\n$$P(\\text{collision after } k \\text{ hashes}) \\approx 1 - e^{-k(k-1)/(2 \\cdot 2^n)}$$\n\nFor a 50% collision probability, the threshold is approximately:\n\n$$k \\approx \\sqrt{2 \\cdot 2^n \\cdot \\ln 2} \\approx 1.177 \\cdot 2^{n/2}$$\n\n### Implications for Hash Security\n\n| Hash size | Collision threshold | Security level |\n|-----------|---------------------|----------------|\n| 32 bits   | ~77,163             | Toy — trivially broken |\n| 64 bits   | ~5 billion          | Weak — birthday in seconds |\n| 128 bits  | ~$2^{64}$           | MD5 range — compromised |\n| 256 bits  | ~$2^{128}$          | SHA-256 — considered secure |\n\n**Rule of thumb**: an $n$-bit hash provides only $n/2$ bits of collision resistance.\n\n### Your Task\n\nImplement:\n- `birthday_probability(n, hash_bits)` — probability of at least one collision among $n$ hashes of size `hash_bits` bits: $1 - e^{-n(n-1)/(2 \\cdot 2^{\\text{hash\\_bits}})}$\n- `collision_threshold(hash_bits, probability=0.5)` — minimum $n$ for collision probability $\\geq p$: $\\lceil \\sqrt{2 \\cdot 2^{\\text{hash\\_bits}} \\cdot \\ln(1/(1-p))} \\rceil$\n\nUse `import math` for `math.exp`, `math.log`, `math.sqrt`, `math.ceil`.",
+   "starterCode": "import math\n\ndef birthday_probability(n, hash_bits):\n    # P = 1 - exp(-n*(n-1) / (2 * 2**hash_bits))\n    pass\n\ndef collision_threshold(hash_bits, probability=0.5):\n    # k = ceil(sqrt(2 * 2**hash_bits * ln(1/(1-probability))))\n    pass\n\nprint(round(birthday_probability(1000, 16), 6))\nprint(collision_threshold(16))\nprint(collision_threshold(32))\n",
+   "solution": "import math\n\ndef birthday_probability(n, hash_bits):\n    return 1 - math.exp(-n * (n - 1) / (2 * 2**hash_bits))\n\ndef collision_threshold(hash_bits, probability=0.5):\n    return math.ceil(math.sqrt(2 * 2**hash_bits * math.log(1 / (1 - probability))))\n\nprint(round(birthday_probability(1000, 16), 6))\nprint(collision_threshold(16))\nprint(collision_threshold(32))\n",
+   "tests": [
+    {
+     "name": "birthday_probability(1000, 16) ≈ 0.99951",
+     "expected": "0.99951\n302\n77163\n"
+    },
+    {
+     "name": "birthday_probability(2, 32) is tiny",
+     "code": "{{FUNC}}\nprint(round(birthday_probability(2, 32), 10))",
+     "expected": "2e-10\n"
+    },
+    {
+     "name": "collision_threshold gives ~50% collision probability",
+     "code": "{{FUNC}}\nk = collision_threshold(16)\np = birthday_probability(k, 16)\nprint(p >= 0.5)",
+     "expected": "True\n"
+    },
+    {
+     "name": "birthday_probability(1, hash_bits) = 0",
+     "code": "{{FUNC}}\nprint(round(birthday_probability(1, 64), 6))",
+     "expected": "0.0\n"
+    }
+   ]
+  },
+  {
+   "id": "commitment-scheme",
+   "title": "Commitment Scheme",
+   "chapterId": "protocols",
+   "content": "## Cryptographic Commitment Scheme\n\nA **commitment scheme** lets one party (the committer) lock in a value without revealing it, then later prove they committed to that specific value. Think of sealing a prediction in an envelope — you can't change it after the fact, but the recipient can't see it yet.\n\n### Properties\n\n- **Hiding**: the commitment $C$ reveals nothing about the value $v$\n- **Binding**: once committed, the committer cannot change $v$ to a different value that produces the same $C$\n\n### Construction with a Nonce\n\nTo commit to value $v$, choose a random **nonce** (number used once) $r$:\n\n$$C = H(v, r)$$\n\nTo **reveal**: publish $(v, r)$. Anyone can verify by recomputing $H(v, r) = C$.\n\nThe nonce prevents dictionary attacks: without $r$, guessing $v$ from $C$ is infeasible.\n\n### Applications\n\n- **Mental poker** — commit to cards before any player reveals theirs\n- **Coin flipping over the wire** — both parties commit to random bits, then reveal simultaneously\n- **Zero-knowledge proofs** — commitments are a core building block\n- **Auction systems** — sealed bids that are opened simultaneously\n\n### Our Simulation\n\nWe simulate commitment with a simple hash:\n\n$$\\text{commit}(v, r) = (v \\times 1000003 \\oplus r) \\bmod 2^{32}$$\n\n(1000003 is a prime that gives good mixing.)\n\n### Your Task\n\nImplement:\n- `commit(value, nonce)` → `(value * 1000003 ^ nonce) & 0xFFFFFFFF`\n- `reveal(commitment, value, nonce)` → `bool`: check if recomputing gives the same commitment",
+   "starterCode": "def commit(value, nonce):\n    # Return (value * 1000003 ^ nonce) & 0xFFFFFFFF\n    pass\n\ndef reveal(commitment, value, nonce):\n    # Return True if commit(value, nonce) == commitment\n    pass\n\nc = commit(42, 12345)\nprint(c)\nprint(reveal(c, 42, 12345))\nprint(reveal(c, 43, 12345))\n",
+   "solution": "def commit(value, nonce):\n    return (value * 1000003 ^ nonce) & 0xFFFFFFFF\n\ndef reveal(commitment, value, nonce):\n    return commit(value, nonce) == commitment\n\nc = commit(42, 12345)\nprint(c)\nprint(reveal(c, 42, 12345))\nprint(reveal(c, 43, 12345))\n",
+   "tests": [
+    {
+     "name": "commit(42, 12345) and reveal",
+     "expected": "42004167\nTrue\nFalse\n"
+    },
+    {
+     "name": "reveal with wrong nonce returns False",
+     "code": "{{FUNC}}\nc = commit(42, 12345)\nprint(reveal(c, 42, 12346))",
+     "expected": "False\n"
+    },
+    {
+     "name": "commit(0, 0) = 0",
+     "code": "{{FUNC}}\nprint(commit(0, 0))",
+     "expected": "0\n"
+    },
+    {
+     "name": "commit is deterministic",
+     "code": "{{FUNC}}\nprint(commit(100, 999) == commit(100, 999))",
+     "expected": "True\n"
+    },
+    {
+     "name": "different values produce different commitments",
+     "code": "{{FUNC}}\nprint(commit(1, 0) == commit(2, 0))",
+     "expected": "False\n"
+    }
+   ]
+  },
+  {
+   "id": "secret-sharing",
+   "title": "Shamir's Secret Sharing",
+   "chapterId": "protocols",
+   "content": "## Shamir's Secret Sharing\n\n**Shamir's Secret Sharing** (Adi Shamir, 1979) splits a secret into $n$ shares such that any $t$ shares can reconstruct the secret, but any $t-1$ shares reveal absolutely nothing. This is called a **$(t, n)$-threshold scheme**.\n\n### Construction\n\n1. Represent the secret as an integer $s$ (the constant term of a polynomial)\n2. Choose a random polynomial of degree $t-1$:\n$$f(x) = s + a_1 x + a_2 x^2 + \\cdots + a_{t-1} x^{t-1} \\pmod{p}$$\nwhere $p$ is a prime larger than both $s$ and $n$\n3. Give party $i$ the share $(i, f(i))$ for $i = 1, 2, \\ldots, n$\n\n### Reconstruction — Lagrange Interpolation\n\nGiven $t$ shares $(x_1, y_1), \\ldots, (x_t, y_t)$, reconstruct $f(0) = s$ using **Lagrange interpolation** modulo $p$:\n\n$$s = f(0) = \\sum_{i=1}^{t} y_i \\prod_{j \\neq i} \\frac{-x_j}{x_i - x_j} \\pmod{p}$$\n\nThe modular division uses Fermat's little theorem: $a^{-1} \\equiv a^{p-2} \\pmod{p}$.\n\n### Security\n\nWith fewer than $t$ shares, the secret is information-theoretically hidden — any value of $s$ is equally likely. This is provably secure, unlike computational security assumptions.\n\n### Applications\n\n- **Distributed key management** — split private keys across multiple servers\n- **Disaster recovery** — $m$-of-$n$ backup schemes\n- **Secure multi-party computation** — building block for advanced protocols\n\n### Our Deterministic Version\n\nFor testability, we use deterministic coefficients: $a_i = (s \\times i \\times 1337) \\bmod p$ (instead of random).\n\n### Your Task\n\nImplement:\n- `shamir_share(secret, n, threshold, prime=2**31-1)` — generate $n$ shares using a degree-$(t-1)$ polynomial\n- `shamir_reconstruct(shares, prime=2**31-1)` — Lagrange interpolation to recover the secret",
+   "starterCode": "def shamir_share(secret, n, threshold, prime=2**31-1):\n    # Build polynomial: coeffs[0]=secret, coeffs[i]=(secret*(i)*1337)%prime for i=1..threshold-1\n    # Evaluate at x=1..n to get shares as list of (x, f(x)) pairs\n    pass\n\ndef shamir_reconstruct(shares, prime=2**31-1):\n    # Lagrange interpolation mod prime to find f(0)\n    pass\n\nshares = shamir_share(42, 3, 2)\nprint(shares)\nprint(shamir_reconstruct(shares[:2]))\nprint(shamir_reconstruct(shares[1:]))\n",
+   "solution": "def shamir_share(secret, n, threshold, prime=2**31-1):\n    coeffs = [secret]\n    for i in range(threshold - 1):\n        coeff = (secret * (i + 1) * 1337) % prime\n        coeffs.append(coeff)\n    shares = []\n    for x in range(1, n + 1):\n        y = 0\n        for j, c in enumerate(coeffs):\n            y = (y + c * pow(x, j, prime)) % prime\n        shares.append((x, y))\n    return shares\n\ndef shamir_reconstruct(shares, prime=2**31-1):\n    secret = 0\n    for i, (xi, yi) in enumerate(shares):\n        num = 1\n        den = 1\n        for j, (xj, _) in enumerate(shares):\n            if i != j:\n                num = (num * (-xj)) % prime\n                den = (den * (xi - xj)) % prime\n        lagrange = (yi * num * pow(den, prime - 2, prime)) % prime\n        secret = (secret + lagrange) % prime\n    return secret\n\nshares = shamir_share(42, 3, 2)\nprint(shares)\nprint(shamir_reconstruct(shares[:2]))\nprint(shamir_reconstruct(shares[1:]))\n",
+   "tests": [
+    {
+     "name": "shamir_share(42, 3, 2) and reconstruct",
+     "expected": "[(1, 56196), (2, 112350), (3, 168504)]\n42\n42\n"
+    },
+    {
+     "name": "reconstruct from shares [0] and [2]",
+     "code": "{{FUNC}}\nshares = shamir_share(42, 3, 2)\nprint(shamir_reconstruct([shares[0], shares[2]]))",
+     "expected": "42\n"
+    },
+    {
+     "name": "shamir works with secret=0",
+     "code": "{{FUNC}}\nshares = shamir_share(0, 3, 2)\nprint(shamir_reconstruct(shares[:2]))",
+     "expected": "0\n"
+    },
+    {
+     "name": "shamir works with threshold=3",
+     "code": "{{FUNC}}\nshares = shamir_share(100, 5, 3)\nprint(shamir_reconstruct(shares[:3]))",
+     "expected": "100\n"
+    }
+   ]
+  },
+  {
+   "id": "zero-knowledge",
+   "title": "Zero-Knowledge Proofs (Schnorr)",
+   "chapterId": "protocols",
+   "content": "## Zero-Knowledge Proofs\n\nA **zero-knowledge proof** (ZKP) lets a **prover** convince a **verifier** that they know a secret, without revealing the secret itself. Introduced by Goldwasser, Micali, and Rackoff (1985), ZKPs are a cornerstone of modern cryptography.\n\n### Three Properties of a ZKP\n\n- **Completeness** — if the prover knows the secret, they can always convince the verifier\n- **Soundness** — a cheating prover (who doesn't know the secret) cannot convince the verifier except with negligible probability\n- **Zero-knowledge** — the verifier learns nothing about the secret beyond its existence\n\n### Schnorr Identification Protocol\n\nThe **Schnorr protocol** (Claus Schnorr, 1989) proves knowledge of a **discrete logarithm** in zero-knowledge.\n\n**Setup**: prime $p$, subgroup of order $q$ (where $q | p-1$), generator $g$ of order $q$.\n\n**Public key**: $y = g^x \\bmod p$ (prover knows private key $x$).\n\n#### Protocol (3 moves):\n\n1. **Commit**: Prover picks random $r$, sends $t = g^r \\bmod p$\n2. **Challenge**: Verifier sends random $c$\n3. **Respond**: Prover sends $s = (r + c \\cdot x) \\bmod q$\n\n#### Verification:\n\n$$g^s \\stackrel{?}{=} t \\cdot y^c \\pmod{p}$$\n\nThis works because:\n$$g^s = g^{r + cx} = g^r \\cdot (g^x)^c = t \\cdot y^c$$\n\n### Example\n\n$p=23$, $q=11$, $g=2$, private key $x=3$, public key $y = 2^3 \\bmod 23 = 8$.\n\n- Commit: $r=5$, $t = 2^5 \\bmod 23 = 9$\n- Challenge: $c = 4$\n- Response: $s = (5 + 4 \\times 3) \\bmod 11 = 6$\n- Verify: $2^6 \\bmod 23 = 64 \\bmod 23 = 18 = 9 \\cdot 8^4 \\bmod 23$ ✓\n\n### Your Task\n\nImplement:\n- `schnorr_commitment(g, r, p)` → $g^r \\bmod p$\n- `schnorr_response(r, challenge, priv_key, q)` → $(r + \\text{challenge} \\times \\text{priv\\_key}) \\bmod q$\n- `schnorr_verify(g, pub_key, commitment, challenge, response, p, q)` → `bool`",
+   "starterCode": "def schnorr_commitment(g, r, p):\n    # Compute g^r mod p\n    pass\n\ndef schnorr_response(r, challenge, priv_key, q):\n    # Compute (r + challenge * priv_key) % q\n    pass\n\ndef schnorr_verify(g, pub_key, commitment, challenge, response, p, q):\n    # Verify: g^response mod p == commitment * pub_key^challenge mod p\n    pass\n\np, q, g = 23, 11, 2\npriv = 3\npub = pow(g, priv, p)\nr = 5\ncommitment = schnorr_commitment(g, r, p)\nchallenge = 4\nresponse = schnorr_response(r, challenge, priv, q)\nprint(commitment)\nprint(response)\nprint(schnorr_verify(g, pub, commitment, challenge, response, p, q))\n",
+   "solution": "def schnorr_commitment(g, r, p):\n    return pow(g, r, p)\n\ndef schnorr_response(r, challenge, priv_key, q):\n    return (r + challenge * priv_key) % q\n\ndef schnorr_verify(g, pub_key, commitment, challenge, response, p, q):\n    lhs = pow(g, response, p)\n    rhs = (commitment * pow(pub_key, challenge, p)) % p\n    return lhs == rhs\n\np, q, g = 23, 11, 2\npriv = 3\npub = pow(g, priv, p)\nr = 5\ncommitment = schnorr_commitment(g, r, p)\nchallenge = 4\nresponse = schnorr_response(r, challenge, priv, q)\nprint(commitment)\nprint(response)\nprint(schnorr_verify(g, pub, commitment, challenge, response, p, q))\n",
+   "tests": [
+    {
+     "name": "Schnorr protocol with p=23, q=11, g=2, priv=3",
+     "expected": "9\n6\nTrue\n"
+    },
+    {
+     "name": "schnorr_verify returns False with wrong response",
+     "code": "{{FUNC}}\np, q, g = 23, 11, 2\npriv = 3\npub = pow(g, priv, p)\nr = 5\ncommitment = schnorr_commitment(g, r, p)\nchallenge = 4\nresponse = schnorr_response(r, challenge, priv, q)\nprint(schnorr_verify(g, pub, commitment, challenge, response + 1, p, q))",
+     "expected": "False\n"
+    },
+    {
+     "name": "schnorr_commitment is just modular exponentiation",
+     "code": "{{FUNC}}\nprint(schnorr_commitment(2, 10, 23))",
+     "expected": "12\n"
+    },
+    {
+     "name": "schnorr_response is linear in challenge",
+     "code": "{{FUNC}}\nprint(schnorr_response(3, 0, 7, 11))",
+     "expected": "3\n"
+    }
+   ]
+  }
+ ]
+}

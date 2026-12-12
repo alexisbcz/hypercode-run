@@ -1,0 +1,487 @@
+{
+ "id": "thermodynamics",
+ "title": "Thermodynamics in Python",
+ "description": "Learn thermodynamics by implementing the equations in Python. Compute temperature conversions, ideal gas pressures, Carnot efficiencies, entropy changes, Boltzmann distributions, and Maxwell-Boltzmann speeds from scratch.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><rect x=\"13\" y=\"5\" width=\"6\" height=\"16\" rx=\"3\"></rect><circle cx=\"16\" cy=\"24\" r=\"4\"></circle><rect x=\"14\" y=\"16\" width=\"4\" height=\"5\" fill=\"currentColor\" fill-opacity=\"0.4\" stroke=\"none\"></rect><circle cx=\"16\" cy=\"24\" r=\"4\" fill=\"currentColor\" fill-opacity=\"0.3\" stroke=\"none\"></circle><line x1=\"19\" y1=\"9\" x2=\"22\" y2=\"9\" stroke-width=\"1\"></line><line x1=\"19\" y1=\"12\" x2=\"22\" y2=\"12\" stroke-width=\"1\"></line><line x1=\"19\" y1=\"15\" x2=\"22\" y2=\"15\" stroke-width=\"1\"></line></svg>",
+ "language": "python",
+ "runtimeLabel": "Python runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "laws",
+   "title": "Laws of Thermodynamics"
+  },
+  {
+   "id": "processes",
+   "title": "Thermodynamic Processes"
+  },
+  {
+   "id": "cycles",
+   "title": "Heat Engines & Cycles"
+  },
+  {
+   "id": "statistical",
+   "title": "Statistical Thermodynamics"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Thermodynamics?\n\nThermodynamics governs everything from steam engines to black holes. It answers questions like: why does heat flow from hot to cold, what is the maximum efficiency of any engine, and why can't you unscramble an egg?\n\nThe four laws of thermodynamics are among the most fundamental in all of physics. Unlike quantum mechanics or relativity, they apply at every scale — from individual molecules to the entire universe.\n\n## How This Course Works\n\nYou will implement thermodynamic calculations in pure Python — no libraries, just the laws of physics expressed as functions. Each lesson introduces one concept, explains the math, and asks you to write the equation as code.\n\n## What You Will Learn\n\nThis course contains **15 lessons** organized into **4 chapters**:\n\n1. **Laws of Thermodynamics** — Temperature scales, the First Law, heat capacity, the ideal gas law, and thermal expansion.\n2. **Thermodynamic Processes** — Isothermal and adiabatic processes, entropy, Gibbs free energy, and entropy of mixing.\n3. **Heat Engines & Cycles** — Carnot efficiency, the Carnot cycle, refrigerators, and heat pumps.\n4. **Statistical Thermodynamics** — Boltzmann distribution, partition functions, and the Maxwell-Boltzmann speed distribution.\n\nLet's start with temperature.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## What's Next\n\nYou have implemented the core equations of classical and statistical thermodynamics. Here are natural next steps:\n\n- **Quantum Statistical Mechanics** — Fermi-Dirac and Bose-Einstein distributions replace Maxwell-Boltzmann at quantum scales.\n- **Chemical Thermodynamics** — Reaction equilibria, electrochemistry, and phase diagrams using Gibbs free energy.\n- **Fluid Mechanics** — Bernoulli's equation, viscosity, and turbulence build on thermodynamic foundations.\n- **Classical Mechanics in C** — Extend your physics toolkit to Newton's laws, oscillations, and orbital mechanics.\n\n## Further Reading\n\n- **Thermodynamics: An Engineering Approach** by Çengel & Boles — The standard engineering textbook, rigorous and practical.\n- **Thermal Physics** by Kittel & Kroemer — Statistical mechanics from a physics perspective.\n- **An Introduction to Thermal Physics** by Schroeder — Accessible and beautifully written, great problems.\n"
+ },
+ "lessons": [
+  {
+   "id": "temperature-scales",
+   "title": "Temperature Scales",
+   "chapterId": "laws",
+   "content": "# Temperature Scales\n\nTemperature is a measure of the average kinetic energy of particles in a substance. Three major scales are used in science and everyday life: Celsius, Fahrenheit, and Kelvin.\n\n## The Kelvin Scale\n\nThe Kelvin scale is the SI unit of temperature and is fundamental to thermodynamics. It starts at **absolute zero**, the lowest theoretically possible temperature, where all thermal motion ceases.\n\n$$K = °C + 273.15$$\n\nAbsolute zero is defined as:\n\n$$0\\,\\text{K} = -273.15°C = -459.67°F$$\n\n## Celsius and Fahrenheit\n\nThe Celsius scale sets 0°C as the freezing point of water and 100°C as its boiling point at standard pressure.\n\nThe Fahrenheit scale sets 32°F as freezing and 212°F as boiling.\n\nConverting from Fahrenheit to Celsius:\n\n$$°C = \\frac{(°F - 32) \\times 5}{9}$$\n\nConverting from Celsius to Fahrenheit:\n\n$$°F = °C \\times \\frac{9}{5} + 32$$\n\n## Converting Kelvin to Fahrenheit\n\nCombining the two formulas above:\n\n$$°F = (K - 273.15) \\times \\frac{9}{5} + 32$$\n\n## Key Reference Points\n\n| Temperature | Kelvin | Celsius | Fahrenheit |\n|---|---|---|---|\n| Absolute zero | 0 K | −273.15°C | −459.67°F |\n| Water freezes | 273.15 K | 0°C | 32°F |\n| Body temperature | ~310 K | ~37°C | ~98.6°F |\n| Water boils | 373.15 K | 100°C | 212°F |\n\n## Your Task\n\nImplement the three conversion functions below.\n",
+   "starterCode": "def celsius_to_kelvin(c):\n    # Return the Kelvin equivalent of c degrees Celsius\n    pass\n\ndef fahrenheit_to_celsius(f):\n    # Return the Celsius equivalent of f degrees Fahrenheit\n    pass\n\ndef kelvin_to_fahrenheit(k):\n    # Return the Fahrenheit equivalent of k Kelvin\n    pass\n",
+   "solution": "def celsius_to_kelvin(c):\n    return c + 273.15\n\ndef fahrenheit_to_celsius(f):\n    return (f - 32) * 5 / 9\n\ndef kelvin_to_fahrenheit(k):\n    return (k - 273.15) * 9 / 5 + 32\n",
+   "tests": [
+    {
+     "name": "celsius_to_kelvin(0) = 273.15",
+     "code": "{{FUNC}}\nprint(celsius_to_kelvin(0))",
+     "expected": "273.15\n"
+    },
+    {
+     "name": "celsius_to_kelvin(100) = 373.15",
+     "code": "{{FUNC}}\nprint(celsius_to_kelvin(100))",
+     "expected": "373.15\n"
+    },
+    {
+     "name": "fahrenheit_to_celsius(32) = 0.0",
+     "code": "{{FUNC}}\nprint(fahrenheit_to_celsius(32))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "kelvin_to_fahrenheit(373.15) = 212.0",
+     "code": "{{FUNC}}\nprint(round(kelvin_to_fahrenheit(373.15), 2))",
+     "expected": "212.0\n"
+    }
+   ]
+  },
+  {
+   "id": "first-law",
+   "title": "The First Law of Thermodynamics",
+   "chapterId": "laws",
+   "content": "# The First Law of Thermodynamics\n\nThe First Law of Thermodynamics is a statement of **conservation of energy** applied to thermodynamic systems. It relates the change in internal energy of a system to the heat exchanged with its surroundings and the work done.\n\n## The Equation\n\n$$\\Delta U = Q - W$$\n\nWhere:\n- $\\Delta U$ is the change in **internal energy** of the system (J)\n- $Q$ is the **heat added to** the system (J) — positive when heat flows in, negative when it flows out\n- $W$ is the **work done by** the system (J) — positive when the system expands, negative when compressed\n\n## Sign Conventions\n\n| Quantity | Positive | Negative |\n|---|---|---|\n| $Q$ | Heat absorbed by system | Heat released by system |\n| $W$ | Work done by system | Work done on system |\n| $\\Delta U$ | Internal energy increases | Internal energy decreases |\n\n## Work by Expansion\n\nWhen a gas expands against a constant external pressure $P$, it does work on the surroundings:\n\n$$W = P \\Delta V$$\n\nWhere $\\Delta V = V_{\\text{final}} - V_{\\text{initial}}$ is the change in volume. If the gas is compressed, $\\Delta V < 0$ and the work is negative (work done **on** the system).\n\n## Examples\n\n**Isothermal process (constant temperature):** If a gas absorbs 1000 J of heat and does 1000 J of work expanding, then $\\Delta U = 1000 - 1000 = 0$. The internal energy does not change — consistent with constant temperature for an ideal gas.\n\n**Adiabatic compression:** If no heat is exchanged ($Q = 0$) but 500 J of work is done **on** the gas ($W = -500$), then $\\Delta U = 0 - (-500) = 500\\,\\text{J}$. The gas heats up.\n\n## Your Task\n\nImplement the two functions below using the First Law equations.\n",
+   "starterCode": "def internal_energy_change(Q, W):\n    # Return the change in internal energy given heat Q added and work W done by the system\n    pass\n\ndef work_by_expansion(P, delta_V):\n    # Return the work done by a gas expanding at constant pressure P by volume delta_V\n    pass\n",
+   "solution": "def internal_energy_change(Q, W):\n    return Q - W\n\ndef work_by_expansion(P, delta_V):\n    return P * delta_V\n",
+   "tests": [
+    {
+     "name": "ΔU = 500J heat, 200J work = 300J",
+     "code": "{{FUNC}}\nprint(internal_energy_change(500, 200))",
+     "expected": "300\n"
+    },
+    {
+     "name": "ΔU = 0 when Q = W",
+     "code": "{{FUNC}}\nprint(internal_energy_change(1000, 1000))",
+     "expected": "0\n"
+    },
+    {
+     "name": "W = PΔV: 101325 Pa × 0.001 m³ = 101.325 J",
+     "code": "{{FUNC}}\nprint(round(work_by_expansion(101325, 0.001), 3))",
+     "expected": "101.325\n"
+    },
+    {
+     "name": "ΔU with heat loss and compression",
+     "code": "{{FUNC}}\nprint(internal_energy_change(-200, -500))",
+     "expected": "300\n"
+    }
+   ]
+  },
+  {
+   "id": "heat-capacity",
+   "title": "Heat Capacity",
+   "chapterId": "laws",
+   "content": "# Heat Capacity\n\nHeat capacity describes how much heat energy a substance must absorb or release to change its temperature by a given amount. It is central to understanding how materials store and transfer thermal energy.\n\n## Specific Heat Capacity\n\nThe heat required to change the temperature of a mass $m$ by $\\Delta T$ is:\n\n$$Q = mc\\Delta T$$\n\nWhere:\n- $Q$ is the heat energy added (J)\n- $m$ is the mass (kg)\n- $c$ is the **specific heat capacity** of the material (J/kg·K)\n- $\\Delta T$ is the temperature change (K or °C — they are equivalent for differences)\n\n### Common Specific Heats\n\n| Material | $c$ (J/kg·K) |\n|---|---|\n| Water | 4186 |\n| Aluminium | 900 |\n| Iron | 450 |\n| Copper | 385 |\n\nWater's unusually high specific heat is why it is so effective as a coolant and why coastal climates are mild.\n\n## Molar Heat Capacity\n\nFor gases and chemical processes it is often more natural to work in moles. The molar heat capacity $C_v$ (at constant volume) gives:\n\n$$Q = nC_v\\Delta T$$\n\nWhere $n$ is the number of moles and $C_v$ has units of J/(mol·K).\n\n## Mayer's Relation for Ideal Gases\n\nFor an ideal gas, the molar heat capacity at constant pressure $C_p$ exceeds $C_v$ by exactly $R$, the universal gas constant:\n\n$$C_p = C_v + R$$\n\nWhere $R = 8.314\\,\\text{J/(mol·K)}$. This extra energy accounts for the work the gas does when it expands at constant pressure.\n\nFor a monatomic ideal gas: $C_v = \\frac{3}{2}R \\approx 12.47\\,\\text{J/(mol·K)}$ and $C_p = \\frac{5}{2}R \\approx 20.79\\,\\text{J/(mol·K)}$.\n\n## Your Task\n\nImplement the three functions below. Use $R = 8.314\\,\\text{J/(mol·K)}$ as a module-level constant.\n",
+   "starterCode": "R = 8.314  # Universal gas constant in J/(mol·K)\n\ndef heat_required(mass, specific_heat, delta_T):\n    # Return the heat needed to change 'mass' kg of material with 'specific_heat' by 'delta_T' degrees\n    pass\n\ndef molar_heat(n, Cv, delta_T):\n    # Return the heat needed for n moles with molar heat capacity Cv and temperature change delta_T\n    pass\n\ndef cp_from_cv(Cv):\n    # Return Cp given Cv using Mayer's relation for an ideal gas\n    pass\n",
+   "solution": "R = 8.314\n\ndef heat_required(mass, specific_heat, delta_T):\n    return mass * specific_heat * delta_T\n\ndef molar_heat(n, Cv, delta_T):\n    return n * Cv * delta_T\n\ndef cp_from_cv(Cv):\n    R = 8.314\n    return Cv + R\n",
+   "tests": [
+    {
+     "name": "1 kg water, 10°C rise: Q = 41860 J",
+     "code": "{{FUNC}}\nprint(heat_required(1.0, 4186, 10))",
+     "expected": "41860.0\n"
+    },
+    {
+     "name": "0.5 kg aluminium, 50°C rise: Q = 22500 J",
+     "code": "{{FUNC}}\nprint(heat_required(0.5, 900, 50))",
+     "expected": "22500.0\n"
+    },
+    {
+     "name": "2 mol at Cv=20.8, ΔT=30K: Q = 1248 J",
+     "code": "{{FUNC}}\nprint(molar_heat(2, 20.8, 30))",
+     "expected": "1248.0\n"
+    },
+    {
+     "name": "Cp = Cv + R: Cv=20.786 → Cp=29.1",
+     "code": "{{FUNC}}\nprint(round(cp_from_cv(20.786), 3))",
+     "expected": "29.1\n"
+    }
+   ]
+  },
+  {
+   "id": "ideal-gas",
+   "title": "The Ideal Gas Law",
+   "chapterId": "laws",
+   "content": "# The Ideal Gas Law\n\nThe ideal gas law combines Boyle's Law, Charles's Law, and Avogadro's Law into a single equation that describes the state of an ideal gas — one in which molecules have no volume and no intermolecular forces.\n\n## The Equation\n\n$$PV = nRT$$\n\nWhere:\n- $P$ is the **pressure** (Pa = N/m²)\n- $V$ is the **volume** (m³)\n- $n$ is the **amount** of gas (mol)\n- $R = 8.314\\,\\text{J/(mol·K)}$ is the **universal gas constant**\n- $T$ is the **absolute temperature** (K)\n\n## Three Rearrangements\n\nSolving for each variable:\n\n$$P = \\frac{nRT}{V}$$\n\n$$V = \\frac{nRT}{P}$$\n\n$$T = \\frac{PV}{nR}$$\n\n## Standard Conditions\n\nAt **standard temperature and pressure** (STP: $T = 273.15\\,\\text{K}$, $P = 101325\\,\\text{Pa}$), one mole of an ideal gas occupies approximately $22.4\\,\\text{L} = 0.0224\\,\\text{m}^3$.\n\nThis is the **molar volume** of an ideal gas at STP, a useful benchmark for checking calculations.\n\n## Limits of the Ideal Gas Model\n\nReal gases deviate from ideal behavior at:\n- **High pressure** — molecules are compressed close enough that their volume matters\n- **Low temperature** — intermolecular attractions become significant\n\nThe van der Waals equation corrects for these effects:\n\n$$\\left(P + \\frac{an^2}{V^2}\\right)(V - nb) = nRT$$\n\nWhere $a$ accounts for intermolecular attractions and $b$ accounts for molecular volume. For most introductory problems, the ideal gas law is an excellent approximation.\n\n## Your Task\n\nImplement the three functions below using $R = 8.314\\,\\text{J/(mol·K)}$.\n",
+   "starterCode": "R = 8.314  # Universal gas constant in J/(mol·K)\n\ndef ideal_gas_pressure(n, T, V):\n    # Return the pressure of n moles of gas at temperature T in volume V\n    pass\n\ndef ideal_gas_volume(n, T, P):\n    # Return the volume of n moles of gas at temperature T and pressure P\n    pass\n\ndef ideal_gas_temperature(P, V, n):\n    # Return the temperature of n moles of gas at pressure P in volume V\n    pass\n",
+   "solution": "R = 8.314\n\ndef ideal_gas_pressure(n, T, V):\n    R = 8.314\n    return n * R * T / V\n\ndef ideal_gas_volume(n, T, P):\n    R = 8.314\n    return n * R * T / P\n\ndef ideal_gas_temperature(P, V, n):\n    R = 8.314\n    return P * V / (n * R)\n",
+   "tests": [
+    {
+     "name": "P: n=2, T=300K, V=0.05m³",
+     "code": "{{FUNC}}\nprint(round(ideal_gas_pressure(2, 300, 0.05), 1))",
+     "expected": "99768.0\n"
+    },
+    {
+     "name": "V: n=1, T=273.15K, P=101325Pa (molar volume at STP)",
+     "code": "{{FUNC}}\nprint(round(ideal_gas_volume(1, 273.15, 101325), 5))",
+     "expected": "0.02241\n"
+    },
+    {
+     "name": "T: P=101325, V=0.02241, n=1",
+     "code": "{{FUNC}}\nprint(round(ideal_gas_temperature(101325, 0.02241, 1), 1))",
+     "expected": "273.1\n"
+    },
+    {
+     "name": "P: n=0.5, T=500K, V=0.02m³",
+     "code": "{{FUNC}}\nprint(round(ideal_gas_pressure(0.5, 500, 0.02), 1))",
+     "expected": "103925.0\n"
+    }
+   ]
+  },
+  {
+   "id": "thermal-expansion",
+   "title": "Thermal Expansion",
+   "chapterId": "laws",
+   "content": "# Thermal Expansion\n\nWhen a substance is heated, its particles move faster and tend to occupy more space, causing the material to expand. This phenomenon — **thermal expansion** — is important in engineering design, from bridge expansion joints to bimetallic thermostats.\n\n## Linear Expansion\n\nFor a solid rod or beam of initial length $L_0$, a temperature change $\\Delta T$ produces a length change:\n\n$$\\Delta L = \\alpha L_0 \\Delta T$$\n\nThe final length is therefore:\n\n$$L = L_0(1 + \\alpha \\Delta T)$$\n\nWhere $\\alpha$ is the **coefficient of linear expansion** (units: per °C or per K, since only differences matter).\n\n### Common Coefficients of Linear Expansion\n\n| Material | $\\alpha$ (per °C) |\n|---|---|\n| Steel | $12 \\times 10^{-6}$ |\n| Aluminium | $23 \\times 10^{-6}$ |\n| Copper | $17 \\times 10^{-6}$ |\n| Glass (Pyrex) | $3.3 \\times 10^{-6}$ |\n| Invar (Fe-Ni alloy) | $1.2 \\times 10^{-6}$ |\n\nInvar's exceptionally low $\\alpha$ makes it ideal for precision instruments.\n\n## Volumetric Expansion\n\nFor three-dimensional objects, the volume change is:\n\n$$\\Delta V = \\beta V_0 \\Delta T$$\n\nWhere $\\beta$ is the **coefficient of volumetric expansion**. For **isotropic solids** (equal expansion in all directions):\n\n$$\\beta \\approx 3\\alpha$$\n\nThis follows from $(1 + \\alpha \\Delta T)^3 \\approx 1 + 3\\alpha \\Delta T$ for small $\\alpha \\Delta T$.\n\nLiquids expand volumetrically but not linearly in a defined sense. For example, water has $\\beta \\approx 207 \\times 10^{-6}\\,\\text{per °C}$ near 20°C (water's expansion behavior is unusual near 4°C, where it reaches its maximum density).\n\n## Engineering Significance\n\nThermal expansion must be accounted for in:\n- **Bridge and rail design** — expansion gaps prevent buckling\n- **Pipeline systems** — expansion loops absorb length changes\n- **Precision instruments** — low-expansion alloys maintain dimensional stability\n- **Bimetallic strips** — two metals with different $\\alpha$ values bend when heated, acting as a temperature switch\n\n## Your Task\n\nImplement the three functions below.\n",
+   "starterCode": "def linear_expansion(alpha, L0, delta_T):\n    # Return the change in length ΔL for a rod with expansion coefficient alpha,\n    # initial length L0, and temperature change delta_T\n    pass\n\ndef final_length(alpha, L0, delta_T):\n    # Return the final length of the rod after thermal expansion\n    pass\n\ndef volumetric_expansion(beta, V0, delta_T):\n    # Return the change in volume ΔV for volumetric expansion coefficient beta,\n    # initial volume V0, and temperature change delta_T\n    pass\n",
+   "solution": "def linear_expansion(alpha, L0, delta_T):\n    return alpha * L0 * delta_T\n\ndef final_length(alpha, L0, delta_T):\n    return L0 * (1 + alpha * delta_T)\n\ndef volumetric_expansion(beta, V0, delta_T):\n    return beta * V0 * delta_T\n",
+   "tests": [
+    {
+     "name": "Steel rod 10m heated 100°C: ΔL = 0.012m",
+     "code": "{{FUNC}}\nprint(round(linear_expansion(12e-6, 10, 100), 4))",
+     "expected": "0.012\n"
+    },
+    {
+     "name": "Aluminium 1m heated 50°C: final length",
+     "code": "{{FUNC}}\nprint(round(final_length(23e-6, 1.0, 50), 6))",
+     "expected": "1.00115\n"
+    },
+    {
+     "name": "Water 1L heated 20°C: ΔV",
+     "code": "{{FUNC}}\nprint(round(volumetric_expansion(207e-6, 1.0, 20), 5))",
+     "expected": "0.00414\n"
+    },
+    {
+     "name": "Steel β≈3α: volumetric expansion of 1m³, 100°C",
+     "code": "{{FUNC}}\nprint(round(volumetric_expansion(3*12e-6, 1.0, 100), 4))",
+     "expected": "0.0036\n"
+    }
+   ]
+  },
+  {
+   "id": "isothermal-process",
+   "title": "Isothermal Process",
+   "chapterId": "processes",
+   "content": "# Isothermal Process\n\nAn isothermal process occurs at **constant temperature**. For an ideal gas, since $T$ is constant, the product $PV$ is also constant:\n\n$$PV = nRT = \\text{const}$$\n\n## Work Done in an Isothermal Process\n\nWhen a gas expands isothermally from volume $V_1$ to $V_2$, the work done **by** the gas is found by integrating $P\\,dV$ with $P = nRT/V$:\n\n$$W = \\int_{V_1}^{V_2} P\\,dV = nRT \\int_{V_1}^{V_2} \\frac{dV}{V} = nRT \\ln\\!\\left(\\frac{V_2}{V_1}\\right) = P_1 V_1 \\ln\\!\\left(\\frac{V_2}{V_1}\\right)$$\n\nIf $V_2 > V_1$ (expansion), $W > 0$ — the gas does positive work. If $V_2 < V_1$ (compression), $W < 0$.\n\n## Heat and Internal Energy\n\nFor an ideal gas, internal energy depends only on temperature. Since $T$ is constant:\n\n$$\\Delta U = 0 \\implies Q = W$$\n\nAll heat absorbed from the surroundings is converted entirely into work.\n\n## Boyle's Law\n\nAt constant temperature, pressure and volume are inversely proportional:\n\n$$P_1 V_1 = P_2 V_2 \\implies P_2 = \\frac{P_1 V_1}{V_2}$$\n\nSo doubling the volume halves the pressure — and vice versa.\n\n## Your Task\n\nImplement the two functions below.\n",
+   "starterCode": "import math\n\nR = 8.314\n\ndef isothermal_work(n, T, V1, V2):\n    # Work done by the gas during isothermal expansion/compression\n    # n: moles, T: temperature (K), V1/V2: initial/final volumes (m^3)\n    pass\n\ndef boyles_pressure(P1, V1, V2):\n    # Final pressure after isothermal change from V1 to V2\n    # P1: initial pressure (Pa), V1: initial volume, V2: final volume\n    pass\n",
+   "solution": "import math\n\nR = 8.314\n\ndef isothermal_work(n, T, V1, V2):\n    R = 8.314\n    return n * R * T * math.log(V2 / V1)\n\ndef boyles_pressure(P1, V1, V2):\n    return P1 * V1 / V2\n",
+   "tests": [
+    {
+     "name": "n=1 mol, T=300 K, volume doubles: W = RT·ln(2)",
+     "code": "{{FUNC}}\nprint(round(isothermal_work(1, 300, 1.0, 2.0), 2))",
+     "expected": "1728.85\n"
+    },
+    {
+     "name": "n=2 mol, T=400 K, V1=0.01 m³ → V2=0.05 m³",
+     "code": "{{FUNC}}\nprint(round(isothermal_work(2, 400, 0.01, 0.05), 2))",
+     "expected": "10704.69\n"
+    },
+    {
+     "name": "Boyle's law: P1=100 kPa, V1=2 L → V2=4 L gives P2=50 kPa",
+     "code": "{{FUNC}}\nprint(boyles_pressure(100000, 2, 4))",
+     "expected": "50000.0\n"
+    },
+    {
+     "name": "Isothermal compression: n=1, T=300 K, V halves → W is negative",
+     "code": "{{FUNC}}\nprint(round(isothermal_work(1, 300, 2.0, 1.0), 2))",
+     "expected": "-1728.85\n"
+    }
+   ]
+  },
+  {
+   "id": "adiabatic-process",
+   "title": "Adiabatic Process",
+   "chapterId": "processes",
+   "content": "# Adiabatic Process\n\nIn an adiabatic process, **no heat is exchanged** with the surroundings ($Q = 0$). From the First Law of Thermodynamics:\n\n$$\\Delta U = Q - W = -W$$\n\nAny work done by the gas comes entirely at the expense of its internal energy, so the temperature changes.\n\n## Adiabatic Relations for an Ideal Gas\n\nThe ratio of heat capacities $\\gamma = C_p / C_v$ governs adiabatic behaviour. Two useful relations:\n\n**Temperature–volume:**\n$$TV^{\\gamma-1} = \\text{const} \\implies T_2 = T_1\\!\\left(\\frac{V_1}{V_2}\\right)^{\\!\\gamma-1}$$\n\n**Pressure–volume:**\n$$PV^{\\gamma} = \\text{const} \\implies P_2 = P_1\\!\\left(\\frac{V_1}{V_2}\\right)^{\\!\\gamma}$$\n\n## Work Done by the Gas\n\nSince $Q = 0$, the work equals the drop in internal energy:\n\n$$W = \\frac{P_1 V_1 - P_2 V_2}{\\gamma - 1} = \\frac{nR(T_1 - T_2)}{\\gamma - 1}$$\n\n## Heat Capacity Ratios\n\n| Gas type | Example | $\\gamma$ | $C_v$ |\n|---|---|---|---|\n| Monatomic | He, Ar | $5/3 \\approx 1.667$ | $\\tfrac{3}{2}R$ |\n| Diatomic | N₂, O₂, air | $1.4$ | $\\tfrac{5}{2}R$ |\n\n## Your Task\n\nImplement the two functions below.\n",
+   "starterCode": "R = 8.314\n\ndef adiabatic_final_temp(T1, V1, V2, gamma):\n    # Final temperature after adiabatic expansion/compression\n    # T1: initial temperature (K), V1/V2: volumes, gamma: Cp/Cv\n    pass\n\ndef adiabatic_work(n, T1, T2, gamma):\n    # Work done BY the gas during an adiabatic process\n    # n: moles, T1: initial temp (K), T2: final temp (K), gamma: Cp/Cv\n    pass\n",
+   "solution": "R = 8.314\n\ndef adiabatic_final_temp(T1, V1, V2, gamma):\n    return T1 * (V1 / V2) ** (gamma - 1)\n\ndef adiabatic_work(n, T1, T2, gamma):\n    R = 8.314\n    return n * R * (T1 - T2) / (gamma - 1)\n",
+   "tests": [
+    {
+     "name": "Diatomic gas (γ=1.4): T2 when volume doubles from 300 K",
+     "code": "{{FUNC}}\nprint(round(adiabatic_final_temp(300, 1.0, 2.0, 1.4), 2))",
+     "expected": "227.36\n"
+    },
+    {
+     "name": "Monatomic gas (γ=5/3): T2 when volume triples from 300 K",
+     "code": "{{FUNC}}\nprint(round(adiabatic_final_temp(300, 1.0, 3.0, 5/3), 2))",
+     "expected": "144.22\n"
+    },
+    {
+     "name": "Adiabatic work: n=2 mol, diatomic, T drops from 400 K to 300 K",
+     "code": "{{FUNC}}\nprint(round(adiabatic_work(2, 400, 300, 1.4), 2))",
+     "expected": "4157.0\n"
+    },
+    {
+     "name": "Adiabatic work: n=1 mol, monatomic, T drops from 500 K to 300 K",
+     "code": "{{FUNC}}\nprint(round(adiabatic_work(1, 500, 300, 5/3), 2))",
+     "expected": "2494.2\n"
+    }
+   ]
+  },
+  {
+   "id": "entropy-change",
+   "title": "Entropy and the Second Law",
+   "chapterId": "processes",
+   "content": "# Entropy and the Second Law\n\n**Entropy** ($S$) is a state function measuring the dispersal of energy — loosely, the \"disorder\" of a system. For any reversible process:\n\n$$dS = \\frac{dQ_{\\text{rev}}}{T} \\implies \\Delta S = \\int \\frac{dQ_{\\text{rev}}}{T}$$\n\n## Isothermal Entropy Change\n\nAt constant temperature, the integral simplifies to:\n\n$$\\Delta S = \\frac{Q}{T}$$\n\n## Entropy Change of an Ideal Gas\n\nFor a general process taking an ideal gas from $(T_1, V_1)$ to $(T_2, V_2)$:\n\n$$\\Delta S = nC_v \\ln\\!\\frac{T_2}{T_1} + nR\\ln\\!\\frac{V_2}{V_1}$$\n\nThe first term captures the temperature change; the second captures the volume change.\n\n## Phase Transitions\n\nAt a phase transition (e.g. melting or boiling) the process is isothermal at temperature $T$:\n\n$$\\Delta S = \\frac{\\Delta H}{T}$$\n\nwhere $\\Delta H$ is the enthalpy of the transition (latent heat per mole).\n\n## The Second Law\n\nThe total entropy of an **isolated** system never decreases:\n\n$$\\Delta S_{\\text{universe}} \\geq 0$$\n\nEquality holds for reversible processes; strict inequality holds for irreversible ones.\n\n## Your Task\n\nImplement the three functions below.\n",
+   "starterCode": "import math\n\nR = 8.314\n\ndef entropy_isothermal(Q, T):\n    # Entropy change for an isothermal process\n    # Q: heat added to the system (J), T: temperature (K)\n    pass\n\ndef entropy_ideal_gas(n, Cv, T1, T2, V1, V2):\n    # Entropy change of n moles of ideal gas\n    # Cv: molar heat capacity at constant volume (J/mol/K)\n    # T1/T2: initial/final temperatures (K), V1/V2: volumes (m^3)\n    pass\n\ndef entropy_phase_transition(delta_H, T):\n    # Entropy change during a phase transition\n    # delta_H: enthalpy of transition (J/mol), T: transition temperature (K)\n    pass\n",
+   "solution": "import math\n\nR = 8.314\n\ndef entropy_isothermal(Q, T):\n    return Q / T\n\ndef entropy_ideal_gas(n, Cv, T1, T2, V1, V2):\n    R = 8.314\n    return n * Cv * math.log(T2 / T1) + n * R * math.log(V2 / V1)\n\ndef entropy_phase_transition(delta_H, T):\n    return delta_H / T\n",
+   "tests": [
+    {
+     "name": "Isothermal: Q=1000 J at T=300 K → ΔS = 3.333 J/K",
+     "code": "{{FUNC}}\nprint(round(entropy_isothermal(1000, 300), 3))",
+     "expected": "3.333\n"
+    },
+    {
+     "name": "Ideal gas: n=1, Cv=12.47 J/mol/K, temperature doubles, volume doubles",
+     "code": "{{FUNC}}\nprint(round(entropy_ideal_gas(1, 12.47, 300, 600, 1.0, 2.0), 4))",
+     "expected": "14.4064\n"
+    },
+    {
+     "name": "Ideal gas isothermal expansion: T unchanged, volume doubles",
+     "code": "{{FUNC}}\nprint(round(entropy_ideal_gas(1, 12.47, 300, 300, 1.0, 2.0), 4))",
+     "expected": "5.7628\n"
+    },
+    {
+     "name": "Water melting: ΔH=6010 J/mol at T=273.15 K",
+     "code": "{{FUNC}}\nprint(round(entropy_phase_transition(6010, 273.15), 2))",
+     "expected": "22.0\n"
+    }
+   ]
+  },
+  {
+   "id": "gibbs-energy",
+   "title": "Gibbs Free Energy",
+   "chapterId": "processes",
+   "content": "# Gibbs Free Energy\n\n**Gibbs free energy** $G$ is the thermodynamic potential that determines whether a process is spontaneous at constant temperature and pressure:\n\n$$G = H - TS$$\n$$\\Delta G = \\Delta H - T\\Delta S$$\n\n## Spontaneity Criterion\n\n| $\\Delta G$ | Meaning |\n|---|---|\n| $\\Delta G < 0$ | Spontaneous (process proceeds forward) |\n| $\\Delta G = 0$ | Equilibrium |\n| $\\Delta G > 0$ | Non-spontaneous (requires energy input) |\n\nNotice that a process can be spontaneous even if $\\Delta H > 0$ (endothermic), provided the entropy gain $T\\Delta S$ is large enough.\n\n## Relation to the Equilibrium Constant\n\nAt standard conditions, the standard Gibbs energy change $\\Delta G^\\circ$ is related to the equilibrium constant $K$ by:\n\n$$\\Delta G^\\circ = -RT\\ln K \\implies K = e^{-\\Delta G^\\circ/(RT)}$$\n\nA large negative $\\Delta G^\\circ$ gives $K \\gg 1$ (products strongly favoured).\n\n## Helmholtz Free Energy\n\nAt constant **volume** (rather than pressure), the relevant potential is the Helmholtz free energy:\n\n$$\\Delta A = \\Delta U - T\\Delta S$$\n\n## Your Task\n\nImplement the three functions below.\n",
+   "starterCode": "import math\n\nR = 8.314\n\ndef gibbs_free_energy(delta_H, T, delta_S):\n    # Gibbs free energy change\n    # delta_H: enthalpy change (J), T: temperature (K), delta_S: entropy change (J/K)\n    pass\n\ndef is_spontaneous(delta_G):\n    # Return True if the process is spontaneous (delta_G < 0)\n    pass\n\ndef equilibrium_constant(delta_G0, T):\n    # Equilibrium constant from standard Gibbs energy change\n    # delta_G0: standard Gibbs energy change (J/mol), T: temperature (K)\n    pass\n",
+   "solution": "import math\n\nR = 8.314\n\ndef gibbs_free_energy(delta_H, T, delta_S):\n    return delta_H - T * delta_S\n\ndef is_spontaneous(delta_G):\n    return delta_G < 0\n\ndef equilibrium_constant(delta_G0, T):\n    R = 8.314\n    return math.exp(-delta_G0 / (R * T))\n",
+   "tests": [
+    {
+     "name": "ΔG for exothermic reaction: ΔH=-100 kJ, T=298 K, ΔS=100 J/K",
+     "code": "{{FUNC}}\nprint(round(gibbs_free_energy(-100000, 298, 100), 1))",
+     "expected": "-129800\n"
+    },
+    {
+     "name": "Endothermic reaction ΔH=50 kJ at 298 K with ΔS=100 J/K is not spontaneous",
+     "code": "{{FUNC}}\nprint(is_spontaneous(gibbs_free_energy(50000, 298, 100)))",
+     "expected": "False\n"
+    },
+    {
+     "name": "Exothermic reaction ΔH=-50 kJ at 298 K with ΔS=100 J/K is spontaneous",
+     "code": "{{FUNC}}\nprint(is_spontaneous(gibbs_free_energy(-50000, 298, 100)))",
+     "expected": "True\n"
+    },
+    {
+     "name": "Equilibrium constant: ΔG°=-5000 J/mol at 298 K",
+     "code": "{{FUNC}}\nprint(round(equilibrium_constant(-5000, 298), 2))",
+     "expected": "7.52\n"
+    }
+   ]
+  },
+  {
+   "id": "entropy-mixing",
+   "title": "Entropy of Mixing",
+   "chapterId": "processes",
+   "content": "# Entropy of Mixing\n\nWhen two different ideal gases mix, entropy increases **even without any heat exchange**. This is called the **entropy of mixing** and arises purely from the increased number of accessible microstates.\n\n## Formula\n\nFor a mixture of $k$ ideal gas components:\n\n$$\\Delta S_{\\text{mix}} = -nR\\sum_{i} x_i \\ln x_i$$\n\nwhere $x_i = n_i / n_{\\text{total}}$ is the mole fraction of species $i$ and $n = \\sum_i n_i$ is the total number of moles. For two gases:\n\n$$\\Delta S_{\\text{mix}} = -R\\!\\left(n_1 \\ln x_1 + n_2 \\ln x_2\\right)$$\n\nSince $0 < x_i < 1$, each $\\ln x_i < 0$, so $\\Delta S_{\\text{mix}} > 0$ always — mixing is always spontaneous for ideal gases.\n\n## Maximum Mixing Entropy\n\n$\\Delta S_{\\text{mix}}$ is maximised when all mole fractions are equal ($x_i = 1/k$). For two gases this means $x_1 = x_2 = 0.5$.\n\n## Boltzmann's Entropy Formula\n\nLudwig Boltzmann connected macroscopic entropy to the microscopic world:\n\n$$S = k_B \\ln \\Omega$$\n\nwhere $k_B = 1.381 \\times 10^{-23}\\,\\text{J/K}$ is the Boltzmann constant and $\\Omega$ is the number of **microstates** consistent with the macroscopic state. More microstates $\\Rightarrow$ higher entropy.\n\n## Your Task\n\nImplement the two functions below.\n",
+   "starterCode": "import math\n\nR = 8.314\nk_B = 1.381e-23\n\ndef entropy_of_mixing(n1, n2):\n    # Entropy of mixing two ideal gases with n1 and n2 moles (J/K)\n    pass\n\ndef boltzmann_entropy(omega):\n    # Boltzmann entropy for omega microstates (J/K)\n    pass\n",
+   "solution": "import math\n\nR = 8.314\nk_B = 1.381e-23\n\ndef entropy_of_mixing(n1, n2):\n    R = 8.314\n    n_total = n1 + n2\n    x1 = n1 / n_total\n    x2 = n2 / n_total\n    return -R * (n1 * math.log(x1) + n2 * math.log(x2))\n\ndef boltzmann_entropy(omega):\n    k_B = 1.381e-23\n    return k_B * math.log(omega)\n",
+   "tests": [
+    {
+     "name": "Equal moles (1+1): ΔS_mix = 2R·ln(2)",
+     "code": "{{FUNC}}\nprint(round(entropy_of_mixing(1, 1), 2))",
+     "expected": "11.53\n"
+    },
+    {
+     "name": "Unequal moles (1+3): mixing entropy is less than maximum",
+     "code": "{{FUNC}}\nprint(round(entropy_of_mixing(1, 3), 2))",
+     "expected": "18.7\n"
+    },
+    {
+     "name": "Boltzmann: for Ω = e^100, S = 100·k_B",
+     "code": "{{FUNC}}\nprint(round(boltzmann_entropy(math.exp(100)) / 1.381e-23, 0))",
+     "expected": "100.0\n"
+    },
+    {
+     "name": "Double moles (2+2): mixing entropy scales with total moles",
+     "code": "{{FUNC}}\nprint(round(entropy_of_mixing(2, 2), 2))",
+     "expected": "23.05\n"
+    }
+   ]
+  },
+  {
+   "id": "carnot-efficiency",
+   "title": "Carnot Efficiency",
+   "chapterId": "cycles",
+   "content": "## Carnot Efficiency\n\nThe Carnot engine is the most efficient possible heat engine operating between two temperature reservoirs. Its efficiency depends **only** on the temperatures of those reservoirs:\n\n$$\\eta_{\\text{Carnot}} = 1 - \\frac{T_c}{T_h}$$\n\nwhere $T_h$ is the hot reservoir temperature and $T_c$ is the cold reservoir temperature, both measured in **Kelvin**.\n\nThis result follows directly from the Second Law of Thermodynamics: no real engine can exceed Carnot efficiency. As $T_c \\to 0$ the efficiency approaches 1, but absolute zero is unattainable (Third Law). As $T_c \\to T_h$ the efficiency approaches 0 — you cannot extract net work when both reservoirs are at the same temperature.\n\n### Coefficient of Performance (COP)\n\nA refrigerator is a heat engine run in reverse: it uses work input to move heat from a cold reservoir to a hot reservoir. The Carnot COP for a refrigerator is:\n\n$$\\text{COP}_{\\text{refrigerator}} = \\frac{Q_c}{W} = \\frac{T_c}{T_h - T_c}$$\n\nA high COP means the refrigerator is very efficient — it removes a lot of heat per unit of work input. Note that when $T_c$ is close to $T_h$, the COP is large (easy to pump heat across a small temperature difference), and when the gap is large the COP is small.\n\n### Key Insight\n\nThe Carnot efficiency sets an upper bound. Real engines (Otto, Diesel, Rankine) are always less efficient due to irreversibilities such as friction, heat transfer across finite temperature differences, and non-quasi-static processes.\n",
+   "starterCode": "def carnot_efficiency(T_hot, T_cold):\n    # Return the Carnot efficiency given T_hot and T_cold in Kelvin\n    pass\n\ndef carnot_cop_refrigerator(T_hot, T_cold):\n    # Return the Carnot COP for a refrigerator\n    pass\n",
+   "solution": "def carnot_efficiency(T_hot, T_cold):\n    return 1 - T_cold / T_hot\n\ndef carnot_cop_refrigerator(T_hot, T_cold):\n    return T_cold / (T_hot - T_cold)\n",
+   "tests": [
+    {
+     "name": "Carnot efficiency: T_hot=500K, T_cold=300K → η=0.4",
+     "code": "{{FUNC}}\nprint(carnot_efficiency(500, 300))",
+     "expected": "0.4\n"
+    },
+    {
+     "name": "Carnot efficiency: T_hot=800K, T_cold=300K → η=0.625",
+     "code": "{{FUNC}}\nprint(carnot_efficiency(800, 300))",
+     "expected": "0.625\n"
+    },
+    {
+     "name": "COP refrigerator: T_hot=300K, T_cold=250K → 5.0",
+     "code": "{{FUNC}}\nprint(carnot_cop_refrigerator(300, 250))",
+     "expected": "5.0\n"
+    },
+    {
+     "name": "Closer temperatures → lower efficiency",
+     "code": "{{FUNC}}\nprint(round(carnot_efficiency(310, 300), 4))",
+     "expected": "0.0323\n"
+    }
+   ]
+  },
+  {
+   "id": "carnot-cycle",
+   "title": "The Carnot Cycle",
+   "chapterId": "cycles",
+   "content": "## The Carnot Cycle\n\nA complete Carnot cycle consists of four reversible steps executed on a working substance (typically an ideal gas):\n\n1. **Isothermal expansion** at $T_h$: the gas expands slowly while absorbing heat $Q_h$ from the hot reservoir. Temperature is held constant.\n2. **Adiabatic expansion**: the gas continues to expand with no heat exchange. Temperature drops from $T_h$ to $T_c$.\n3. **Isothermal compression** at $T_c$: the gas is compressed slowly while rejecting heat $Q_c$ to the cold reservoir.\n4. **Adiabatic compression**: the gas is compressed with no heat exchange. Temperature rises from $T_c$ back to $T_h$.\n\n### Energy Relations\n\nThe net work output equals the difference between heat absorbed and heat rejected:\n\n$$W_{\\text{net}} = Q_h - Q_c$$\n\nThe efficiency relates these quantities:\n\n$$\\eta = \\frac{W_{\\text{net}}}{Q_h} = 1 - \\frac{T_c}{T_h}$$\n\nA fundamental result of the Carnot cycle is that the heat ratio equals the temperature ratio:\n\n$$\\frac{Q_c}{Q_h} = \\frac{T_c}{T_h}$$\n\nThis allows us to compute the heat rejected and work output given only $Q_h$ and the two reservoir temperatures:\n\n$$W = Q_h \\left(1 - \\frac{T_c}{T_h}\\right), \\qquad Q_c = Q_h \\cdot \\frac{T_c}{T_h}$$\n\n### Energy Conservation Check\n\nBy construction, $W + Q_c = Q_h$, confirming the First Law for the cycle (the working fluid returns to its original state after each complete cycle, so $\\Delta U = 0$).\n",
+   "starterCode": "def carnot_work(Q_h, T_hot, T_cold):\n    # Return the net work output of a Carnot engine\n    pass\n\ndef carnot_heat_rejected(Q_h, T_hot, T_cold):\n    # Return the heat rejected to the cold reservoir\n    pass\n",
+   "solution": "def carnot_work(Q_h, T_hot, T_cold):\n    eta = 1 - T_cold / T_hot\n    return eta * Q_h\n\ndef carnot_heat_rejected(Q_h, T_hot, T_cold):\n    return Q_h * T_cold / T_hot\n",
+   "tests": [
+    {
+     "name": "Work output: Q_h=1000J, T_hot=500K, T_cold=300K → 400J",
+     "code": "{{FUNC}}\nprint(carnot_work(1000, 500, 300))",
+     "expected": "400.0\n"
+    },
+    {
+     "name": "Heat rejected: Q_h=1000J, T_hot=500K, T_cold=300K → 600J",
+     "code": "{{FUNC}}\nprint(carnot_heat_rejected(1000, 500, 300))",
+     "expected": "600.0\n"
+    },
+    {
+     "name": "Energy conservation: W + Q_c = Q_h (Q_h=2000J, T_hot=800K, T_cold=300K)",
+     "code": "{{FUNC}}\nprint(carnot_work(2000, 800, 300) + carnot_heat_rejected(2000, 800, 300))",
+     "expected": "2000.0\n"
+    },
+    {
+     "name": "Work output: Q_h=5000J, T_hot=1000K, T_cold=300K → 3500J",
+     "code": "{{FUNC}}\nprint(carnot_work(5000, 1000, 300))",
+     "expected": "3500.0\n"
+    }
+   ]
+  },
+  {
+   "id": "heat-pumps",
+   "title": "Heat Pumps and Refrigerators",
+   "chapterId": "cycles",
+   "content": "## Heat Pumps and Refrigerators\n\nA heat pump is a device that transfers heat from a cold reservoir to a hot reservoir — the opposite of the natural direction of heat flow — by consuming work. Both refrigerators and heating heat pumps operate on this principle; they differ only in which heat transfer is the desired output.\n\n### Refrigerator\n\nA refrigerator's goal is to remove heat $Q_c$ from the cold space (e.g., the inside of a freezer). The Carnot COP for a refrigerator is:\n\n$$\\text{COP}_{\\text{ref}} = \\frac{Q_c}{W} = \\frac{T_c}{T_h - T_c}$$\n\nA higher COP means less work is needed per joule of heat removed. When $T_c$ is close to $T_h$ (small temperature difference), the COP is large.\n\n### Heating Heat Pump\n\nA heating heat pump's goal is to deliver heat $Q_h$ to the hot space (e.g., the interior of a building). The Carnot COP is:\n\n$$\\text{COP}_{\\text{hp}} = \\frac{Q_h}{W} = \\frac{T_h}{T_h - T_c}$$\n\n### Key Relationship\n\nThe two COPs are always related by:\n\n$$\\text{COP}_{\\text{hp}} = \\text{COP}_{\\text{ref}} + 1$$\n\nThis follows from energy conservation: $Q_h = Q_c + W$, so $Q_h/W = Q_c/W + 1$.\n\nA heat pump with $\\text{COP}_{\\text{hp}} = 4$ delivers 4 J of heat for every 1 J of electrical work consumed — far more efficient than a simple resistive heater (which has COP = 1).\n\n### Computing Heat Transferred\n\nGiven the COP and work input $W$:\n\n$$Q = \\text{COP} \\times W$$\n",
+   "starterCode": "def cop_refrigerator(T_hot, T_cold):\n    # Return the Carnot COP for a refrigerator\n    pass\n\ndef cop_heat_pump(T_hot, T_cold):\n    # Return the Carnot COP for a heat pump\n    pass\n\ndef heat_pumped(cop, W):\n    # Return the heat transferred given COP and work input W\n    pass\n",
+   "solution": "def cop_refrigerator(T_hot, T_cold):\n    return T_cold / (T_hot - T_cold)\n\ndef cop_heat_pump(T_hot, T_cold):\n    return T_hot / (T_hot - T_cold)\n\ndef heat_pumped(cop, W):\n    return cop * W\n",
+   "tests": [
+    {
+     "name": "COP_ref: T_hot=300K, T_cold=250K → 5.0",
+     "code": "{{FUNC}}\nprint(cop_refrigerator(300, 250))",
+     "expected": "5.0\n"
+    },
+    {
+     "name": "COP_hp: T_hot=300K, T_cold=250K → 6.0",
+     "code": "{{FUNC}}\nprint(cop_heat_pump(300, 250))",
+     "expected": "6.0\n"
+    },
+    {
+     "name": "COP_hp = COP_ref + 1",
+     "code": "{{FUNC}}\nprint(cop_heat_pump(400, 300) - cop_refrigerator(400, 300))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "Heat pump delivers Q_h = COP × W: COP=4, W=500J",
+     "code": "{{FUNC}}\nprint(heat_pumped(4, 500))",
+     "expected": "2000\n"
+    }
+   ]
+  },
+  {
+   "id": "boltzmann-distribution",
+   "title": "The Boltzmann Distribution",
+   "chapterId": "statistical",
+   "content": "## The Boltzmann Distribution\n\nStatistical mechanics connects microscopic energy levels to macroscopic thermodynamic properties. At thermal equilibrium, the probability that a system occupies a state with energy $E$ is given by the **Boltzmann distribution**:\n\n$$P(E) = \\frac{e^{-E/(k_B T)}}{Z}$$\n\nwhere $k_B = 1.381 \\times 10^{-23}\\,\\text{J/K}$ is the Boltzmann constant, $T$ is the absolute temperature in Kelvin, and $Z$ is the **partition function**.\n\n### Partition Function\n\nThe partition function sums the Boltzmann weights over all accessible states:\n\n$$Z = \\sum_i e^{-E_i / (k_B T)}$$\n\nIt acts as a normalisation constant ensuring all probabilities sum to 1. It also encodes all thermodynamic information about the system — free energy, entropy, and average energy can all be derived from $Z$.\n\n### Boltzmann Factor\n\nThe **ratio** of populations in two states with energies $E_1$ and $E_2$ is:\n\n$$\\frac{N_2}{N_1} = e^{-(E_2 - E_1)/(k_B T)}$$\n\nThis ratio is called the Boltzmann factor. When $E_2 > E_1$, higher states are exponentially less populated. At high $T$ the populations become equal; at low $T$ the ground state dominates.\n\n### Physical Intuition\n\nThe factor $e^{-E/(k_B T)}$ captures the competition between energy minimisation (favouring low-energy states) and thermal fluctuations (which can promote states to higher energies). The characteristic energy scale is $k_B T \\approx 4.1 \\times 10^{-21}\\,\\text{J}$ at room temperature (300 K).\n",
+   "starterCode": "import math\n\nk_B = 1.381e-23\n\ndef boltzmann_factor(E1, E2, T):\n    # Return the ratio N2/N1 = exp(-(E2-E1)/(k_B*T))\n    pass\n\ndef partition_function(energies, T):\n    # Return Z = sum of exp(-E/(k_B*T)) for each E in energies\n    pass\n\ndef boltzmann_probability(E, energies, T):\n    # Return the probability of the state with energy E\n    pass\n",
+   "solution": "import math\n\nk_B = 1.381e-23\n\ndef boltzmann_factor(E1, E2, T):\n    k_B = 1.381e-23\n    return math.exp(-(E2 - E1) / (k_B * T))\n\ndef partition_function(energies, T):\n    k_B = 1.381e-23\n    return sum(math.exp(-E / (k_B * T)) for E in energies)\n\ndef boltzmann_probability(E, energies, T):\n    k_B = 1.381e-23\n    Z = sum(math.exp(-ei / (k_B * T)) for ei in energies)\n    return math.exp(-E / (k_B * T)) / Z\n",
+   "tests": [
+    {
+     "name": "Boltzmann factor: E1=0, E2=k_B*T → ratio=e^{-1} ≈ 0.3679",
+     "code": "import math\n{{FUNC}}\nprint(round(boltzmann_factor(0, 1.381e-23 * 300, 300), 4))",
+     "expected": "0.3679\n"
+    },
+    {
+     "name": "Partition function: two levels at 0 and k_B*T → 1 + e^{-1} ≈ 1.3679",
+     "code": "import math\n{{FUNC}}\nprint(round(partition_function([0, 1.381e-23 * 300], 300), 4))",
+     "expected": "1.3679\n"
+    },
+    {
+     "name": "Probability of ground state (E=0) in two-level system ≈ 0.7311",
+     "code": "import math\n{{FUNC}}\nprint(round(boltzmann_probability(0, [0, 1.381e-23 * 300], 300), 4))",
+     "expected": "0.7311\n"
+    },
+    {
+     "name": "Equal energies → equal probabilities (each 0.5)",
+     "code": "import math\n{{FUNC}}\nprint(round(boltzmann_probability(0, [0, 0], 300), 1))",
+     "expected": "0.5\n"
+    }
+   ]
+  },
+  {
+   "id": "maxwell-boltzmann",
+   "title": "Maxwell-Boltzmann Speed Distribution",
+   "chapterId": "statistical",
+   "content": "## Maxwell-Boltzmann Speed Distribution\n\nIn an ideal gas at temperature $T$, molecules move with a wide range of speeds. The Maxwell-Boltzmann distribution describes how those speeds are distributed. Rather than all molecules moving at the same speed, the distribution is a broad bell-shaped curve with a characteristic spread determined by $T$ and the molecular mass $m$.\n\nThree characteristic speeds summarise the distribution:\n\n### Most Probable Speed\n\nThe speed at the peak of the distribution — the speed most molecules travel near:\n\n$$v_{\\text{mp}} = \\sqrt{\\frac{2k_B T}{m}} = \\sqrt{\\frac{2RT}{M}}$$\n\n### Mean Speed\n\nThe arithmetic average speed:\n\n$$\\bar{v} = \\sqrt{\\frac{8k_B T}{\\pi m}} = \\sqrt{\\frac{8RT}{\\pi M}}$$\n\n### Root-Mean-Square Speed\n\nThe square root of the average of the squared speeds. This is directly related to the average kinetic energy $\\langle KE \\rangle = \\tfrac{3}{2} k_B T$:\n\n$$v_{\\text{rms}} = \\sqrt{\\frac{3k_B T}{m}} = \\sqrt{\\frac{3RT}{M}}$$\n\nHere $R = 8.314\\,\\text{J/(mol·K)}$ is the gas constant and $M$ is the molar mass in **kg/mol**.\n\n### Speed Ordering\n\nThe three speeds always satisfy:\n\n$$v_{\\text{mp}} < \\bar{v} < v_{\\text{rms}}$$\n\nThis ordering reflects the asymmetry of the distribution: the high-speed tail pulls the mean and RMS above the peak.\n\n### Example Molar Masses\n\n| Gas | $M$ (kg/mol) |\n|-----|-------------|\n| H₂  | 0.002016    |\n| N₂  | 0.028014    |\n| O₂  | 0.032000    |\n\nHigher molar mass → slower speeds at the same temperature.\n",
+   "starterCode": "import math\n\nR = 8.314\n\ndef v_most_probable(M, T):\n    # Return the most probable speed in m/s\n    # M is molar mass in kg/mol, T is temperature in K\n    pass\n\ndef v_mean(M, T):\n    # Return the mean speed in m/s\n    pass\n\ndef v_rms(M, T):\n    # Return the root-mean-square speed in m/s\n    pass\n",
+   "solution": "import math\n\nR = 8.314\n\ndef v_most_probable(M, T):\n    R = 8.314\n    return math.sqrt(2 * R * T / M)\n\ndef v_mean(M, T):\n    R = 8.314\n    return math.sqrt(8 * R * T / (math.pi * M))\n\ndef v_rms(M, T):\n    R = 8.314\n    return math.sqrt(3 * R * T / M)\n",
+   "tests": [
+    {
+     "name": "N₂ at 300K: most probable speed ≈ 422.0 m/s",
+     "code": "import math\n{{FUNC}}\nprint(round(v_most_probable(0.028014, 300), 1))",
+     "expected": "422.0\n"
+    },
+    {
+     "name": "N₂ at 300K: mean speed ≈ 476.2 m/s",
+     "code": "import math\n{{FUNC}}\nprint(round(v_mean(0.028014, 300), 1))",
+     "expected": "476.2\n"
+    },
+    {
+     "name": "N₂ at 300K: rms speed ≈ 516.8 m/s",
+     "code": "import math\n{{FUNC}}\nprint(round(v_rms(0.028014, 300), 1))",
+     "expected": "516.8\n"
+    },
+    {
+     "name": "Speed ordering: v_mp < v_mean < v_rms",
+     "code": "import math\n{{FUNC}}\nprint(v_most_probable(0.028014, 300) < v_mean(0.028014, 300) < v_rms(0.028014, 300))",
+     "expected": "True\n"
+    }
+   ]
+  }
+ ]
+}

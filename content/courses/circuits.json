@@ -1,0 +1,472 @@
+{
+ "id": "circuits",
+ "title": "Circuits in C",
+ "description": "Circuits in CLearn analog circuit analysis by implementing the algorithms in C. From Ohm's law to Wheatstone bridges, RC transients, RLC oscillators, and frequency-domain filter design.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 16 H9\"></path><rect x=\"9\" y=\"13\" width=\"4\" height=\"6\" rx=\"0.5\"></rect><path d=\"M13 16 H16\"></path><rect x=\"16\" y=\"13\" width=\"4\" height=\"6\" rx=\"0.5\"></rect><path d=\"M20 16 H28\"></path><path d=\"M4 16 L4 24 L28 24 L28 16\"></path><circle cx=\"4\" cy=\"16\" r=\"1.5\" fill=\"currentColor\" stroke=\"none\"></circle></svg>",
+ "language": "c",
+ "runtimeLabel": "TCC compiler",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "dc-fundamentals",
+   "title": "DC Fundamentals"
+  },
+  {
+   "id": "circuit-analysis",
+   "title": "Circuit Analysis"
+  },
+  {
+   "id": "transient-response",
+   "title": "Transient Response"
+  },
+  {
+   "id": "ac-and-filters",
+   "title": "AC & Filters"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Circuits in C?\n\nElectronics is the foundation of every computing device — but circuit analysis is usually taught with hand calculations, not code. This course bridges that gap: every fundamental relationship is implemented as a C function and tested numerically.\n\n- **DC Fundamentals** -- Ohm's law, series and parallel resistance, voltage and current dividers — the building blocks of every circuit\n- **Circuit Analysis** -- Power dissipation, KCL node analysis, and the Wheatstone bridge — tools for solving arbitrary resistor networks\n- **Transient Response** -- RC and RL exponential transients, RLC oscillations via RK4 — how circuits behave in time, not just at steady state\n- **AC & Filters** -- Low-pass and high-pass filter gain, LC resonant frequency — the frequency domain and why it matters\n\n## The Computational Angle\n\nEach lesson asks you to implement a formula or numerical method in C. The verification is immediate: run your code and compare to the exact analytic result. When they match, you understand both the theory and the numbers.\n\nNo oscilloscope required. No breadboard. Just C and the equations.\n\n## Prerequisites\n\nBasic C programming (loops, arrays, pointers, function pointers). The ARM64 in C course on this platform is good preparation. No prior electronics knowledge needed — every concept is introduced from first principles.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## Congratulations\n\nYou have completed all 15 lessons of Circuits in C. You can now implement Ohm's law, series/parallel resistance, voltage and current dividers, power calculations, KCL node analysis, Wheatstone bridge, RC and RL transients, RLC oscillators (RK4), capacitor/inductor energy, and RC filter frequency response — all from scratch in C.\n\n## What to Explore Next\n\n- **SPICE** — Simulate arbitrary circuits using ngspice netlist format. The Circuits in C course is the perfect foundation for understanding what SPICE is computing.\n- **Signal Processing in Python** — Take filter design to the next level with scipy.signal: Butterworth filters, Bode plots, FFT analysis\n- **Differential Equations** — The RLC circuit is just one second-order ODE. The diffeq course generalizes RK4 to any system\n- **Embedded Systems** — Apply circuit knowledge to real hardware: ADC, PWM, I2C, SPI on microcontrollers\n\n## Key Formulas\n\n| Concept | Formula |\n|---------|---------|\n| Ohm's Law | `V = I·R` |\n| Series resistance | `R = R₁ + R₂ + ...` |\n| Parallel resistance | `1/R = 1/R₁ + 1/R₂ + ...` |\n| Voltage divider | `Vout = Vin·R₂/(R₁+R₂)` |\n| RC time constant | `τ = R·C` |\n| RC charging | `V(t) = Vs·(1 − e^{−t/τ})` |\n| RC low-pass gain | `|H| = 1/√(1+(ωRC)²)` |\n| LC resonance | `f₀ = 1/(2π√(LC))` |\n\n## References\n\n- [The Art of Electronics](https://artofelectronics.net/) by Horowitz & Hill — the definitive practical guide\n- [All About Circuits](https://www.allaboutcircuits.com/) — free online textbook series\n- [Falstad Circuit Simulator](https://www.falstad.com/circuit/) — interactive visual circuit simulation\n"
+ },
+ "lessons": [
+  {
+   "id": "ohm",
+   "title": "Ohm's Law",
+   "chapterId": "dc-fundamentals",
+   "content": "## Ohm's Law\n\n**Ohm's Law** is the most fundamental relationship in circuit analysis:\n\n```\nV = I · R\n```\n\nWhere:\n- **V** = voltage across the resistor (volts, V)\n- **I** = current through the resistor (amperes, A)\n- **R** = resistance (ohms, Ω)\n\n### The Three Forms\n\nRearranging gives you the form you need:\n\n```\nI = V / R     (find current from voltage and resistance)\nV = I · R     (find voltage from current and resistance)\nR = V / I     (find resistance from voltage and current)\n```\n\n### Physical Intuition\n\nThink of a resistor as a pipe carrying water:\n- **Voltage** is the pressure pushing the water\n- **Current** is the flow rate\n- **Resistance** is how narrow the pipe is\n\nDouble the pressure (voltage) → double the flow (current).\nDouble the pipe restriction (resistance) → half the flow.\n\n### Examples\n\n| Voltage (V) | Resistance (Ω) | Current (A) |\n|-------------|----------------|-------------|\n| 12 V | 4 Ω | **3 A** |\n| 5 V | 1000 Ω | **0.005 A** (5 mA) |\n| 9 V | 3 Ω | **3 A** |\n| 120 V | 60 Ω | **2 A** |\n\n### Your Task\n\nImplement `double ohms_law(double v, double r)` that returns the current through a resistor given voltage `v` and resistance `r`.",
+   "starterCode": "#include <stdio.h>\n\ndouble ohms_law(double v, double r) {\n\t/* return I = V / R */\n\treturn 0.0;\n}\n\nint main() {\n\t/* 12V across 4Ω → 3A */\n\tprintf(\"%.4f\\n\", ohms_law(12.0, 4.0));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble ohms_law(double v, double r) {\n\treturn v / r;\n}\n\nint main() {\n\tprintf(\"%.4f\\n\", ohms_law(12.0, 4.0));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "12V / 4Ω = 3A",
+     "expected": "3.0000\n"
+    },
+    {
+     "name": "5V / 1000Ω = 0.005A (5mA)",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", ohms_law(5.0, 1000.0));\n\treturn 0;\n}",
+     "expected": "0.0050\n"
+    },
+    {
+     "name": "9V / 3Ω = 3A",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", ohms_law(9.0, 3.0));\n\treturn 0;\n}",
+     "expected": "3.0000\n"
+    },
+    {
+     "name": "100V / 50Ω = 2A",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", ohms_law(100.0, 50.0));\n\treturn 0;\n}",
+     "expected": "2.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "series_r",
+   "title": "Series Resistance",
+   "chapterId": "dc-fundamentals",
+   "content": "## Resistors in Series\n\nWhen resistors are connected **end-to-end**, the same current flows through all of them. The total resistance is simply the sum:\n\n```\nR_total = R₁ + R₂ + R₃ + ... + Rₙ\n```\n\n### Why It's Additive\n\nEach resistor \"opposes\" the current. String them together and their opposition stacks up — like connecting multiple narrow pipes end-to-end.\n\n### Key Properties\n\n- **Same current** through every series resistor: I₁ = I₂ = ... = I\n- **Voltages add up** to the supply: V₁ + V₂ + ... = V_supply\n- Total resistance is **always greater** than any individual resistor\n\n### Examples\n\n| Resistors | Total |\n|-----------|-------|\n| 10Ω + 20Ω + 30Ω | **60Ω** |\n| 100Ω + 200Ω | **300Ω** |\n| 47Ω + 33Ω + 10Ω | **90Ω** |\n\n### Practical Note\n\nSeries circuits are used in Christmas lights (old style) and current-limiting resistors. If one series element fails open, the entire circuit breaks.\n\n### Your Task\n\nImplement `double series_resistance(double *r, int n)` that returns the total series resistance of `n` resistors stored in array `r`.",
+   "starterCode": "#include <stdio.h>\n\ndouble series_resistance(double *r, int n) {\n\t/* return R1 + R2 + ... + Rn */\n\treturn 0.0;\n}\n\nint main() {\n\tdouble r[] = {10.0, 20.0, 30.0};\n\tprintf(\"%.4f\\n\", series_resistance(r, 3));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble series_resistance(double *r, int n) {\n\tdouble total = 0.0;\n\tfor (int i = 0; i < n; i++) total += r[i];\n\treturn total;\n}\n\nint main() {\n\tdouble r[] = {10.0, 20.0, 30.0};\n\tprintf(\"%.4f\\n\", series_resistance(r, 3));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "10+20+30 = 60Ω",
+     "expected": "60.0000\n"
+    },
+    {
+     "name": "100+200 = 300Ω",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tdouble r[] = {100.0, 200.0};\n\tprintf(\"%.4f\\n\", series_resistance(r, 2));\n\treturn 0;\n}",
+     "expected": "300.0000\n"
+    },
+    {
+     "name": "47+33+10 = 90Ω",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tdouble r[] = {47.0, 33.0, 10.0};\n\tprintf(\"%.4f\\n\", series_resistance(r, 3));\n\treturn 0;\n}",
+     "expected": "90.0000\n"
+    },
+    {
+     "name": "1+1+1+1 = 4Ω",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tdouble r[] = {1.0, 1.0, 1.0, 1.0};\n\tprintf(\"%.4f\\n\", series_resistance(r, 4));\n\treturn 0;\n}",
+     "expected": "4.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "parallel_r",
+   "title": "Parallel Resistance",
+   "chapterId": "dc-fundamentals",
+   "content": "## Resistors in Parallel\n\nWhen resistors share the **same two nodes**, they are in parallel. Current splits among them.\n\n### The Formula\n\n```\n1/R_total = 1/R₁ + 1/R₂ + ... + 1/Rₙ\n```\n\nOr equivalently, summing the **conductances** (G = 1/R):\n\n```\nG_total = G₁ + G₂ + ... + Gₙ\nR_total  = 1 / G_total\n```\n\n### For Two Resistors\n\nThere's a handy shortcut:\n\n```\nR_total = (R₁ · R₂) / (R₁ + R₂)    (\"product over sum\")\n```\n\n### Key Properties\n\n- **Same voltage** across every parallel resistor\n- **Currents add** to give total current: I_total = I₁ + I₂ + ...\n- Total resistance is **always less** than the smallest individual resistor\n- Two equal resistors in parallel → half their value\n\n### Examples\n\n| Resistors | Total |\n|-----------|-------|\n| 10Ω || 10Ω | **5Ω** |\n| 6Ω || 3Ω | **2Ω** |\n| 100Ω || 100Ω || 100Ω | **33.3333Ω** |\n\n### Your Task\n\nImplement `double parallel_resistance(double *r, int n)` that returns the total parallel resistance.",
+   "starterCode": "#include <stdio.h>\n\ndouble parallel_resistance(double *r, int n) {\n\t/* 1/R_total = 1/R1 + 1/R2 + ... */\n\treturn 0.0;\n}\n\nint main() {\n\tdouble r[] = {10.0, 10.0};\n\tprintf(\"%.4f\\n\", parallel_resistance(r, 2));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble parallel_resistance(double *r, int n) {\n\tdouble g = 0.0;\n\tfor (int i = 0; i < n; i++) g += 1.0 / r[i];\n\treturn 1.0 / g;\n}\n\nint main() {\n\tdouble r[] = {10.0, 10.0};\n\tprintf(\"%.4f\\n\", parallel_resistance(r, 2));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "10Ω || 10Ω = 5Ω",
+     "expected": "5.0000\n"
+    },
+    {
+     "name": "6Ω || 3Ω = 2Ω",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tdouble r[] = {6.0, 3.0};\n\tprintf(\"%.4f\\n\", parallel_resistance(r, 2));\n\treturn 0;\n}",
+     "expected": "2.0000\n"
+    },
+    {
+     "name": "100Ω || 100Ω || 100Ω = 33.3333Ω",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tdouble r[] = {100.0, 100.0, 100.0};\n\tprintf(\"%.4f\\n\", parallel_resistance(r, 3));\n\treturn 0;\n}",
+     "expected": "33.3333\n"
+    },
+    {
+     "name": "4Ω || 4Ω = 2Ω",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tdouble r[] = {4.0, 4.0};\n\tprintf(\"%.4f\\n\", parallel_resistance(r, 2));\n\treturn 0;\n}",
+     "expected": "2.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "voltage_div",
+   "title": "Voltage Divider",
+   "chapterId": "dc-fundamentals",
+   "content": "## The Voltage Divider\n\nA **voltage divider** is two series resistors used to produce a fraction of the supply voltage:\n\n```\n    +Vin\n     |\n    [R1]\n     |\n     +---- Vout\n     |\n    [R2]\n     |\n    GND\n```\n\nThe output voltage:\n\n```\nVout = Vin · R2 / (R1 + R2)\n```\n\n### Derivation\n\nThe same current flows through R1 and R2 (series circuit):\n\n```\nI = Vin / (R1 + R2)\nVout = I · R2 = Vin · R2 / (R1 + R2)\n```\n\n### Intuition\n\nThe output is a **ratio**: Vout/Vin = R2/(R1+R2). Only the ratio of resistors matters, not their absolute values.\n\n- R1 = R2 → Vout = Vin/2 (splits evenly)\n- R2 >> R1 → Vout ≈ Vin (almost no drop on R1)\n- R2 << R1 → Vout ≈ 0 (almost all drop on R1)\n\n### Applications\n\n- Setting bias voltages in amplifiers\n- Scaling sensor outputs to ADC range\n- Level shifting (e.g., 5V → 3.3V logic)\n\n### Warning\n\nA voltage divider is only accurate when the load resistance is much larger than R2. A low-resistance load \"steals\" current and pulls Vout down.\n\n### Examples\n\n| Vin | R1 | R2 | Vout |\n|-----|----|----|------|\n| 12V | 10Ω | 10Ω | **6V** |\n| 5V | 3Ω | 2Ω | **2V** |\n| 9V | 2Ω | 1Ω | **3V** |\n| 10V | 3Ω | 7Ω | **7V** |\n\n### Your Task\n\nImplement `double voltage_divider(double vin, double r1, double r2)` that returns Vout.",
+   "starterCode": "#include <stdio.h>\n\ndouble voltage_divider(double vin, double r1, double r2) {\n\t/* Vout = Vin * R2 / (R1 + R2) */\n\treturn 0.0;\n}\n\nint main() {\n\t/* 12V with equal resistors → 6V */\n\tprintf(\"%.4f\\n\", voltage_divider(12.0, 10.0, 10.0));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble voltage_divider(double vin, double r1, double r2) {\n\treturn vin * r2 / (r1 + r2);\n}\n\nint main() {\n\tprintf(\"%.4f\\n\", voltage_divider(12.0, 10.0, 10.0));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "12V, R1=R2=10Ω → 6V",
+     "expected": "6.0000\n"
+    },
+    {
+     "name": "5V, R1=3Ω, R2=2Ω → 2V",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", voltage_divider(5.0, 3.0, 2.0));\n\treturn 0;\n}",
+     "expected": "2.0000\n"
+    },
+    {
+     "name": "9V, R1=2Ω, R2=1Ω → 3V",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", voltage_divider(9.0, 2.0, 1.0));\n\treturn 0;\n}",
+     "expected": "3.0000\n"
+    },
+    {
+     "name": "10V, R1=3Ω, R2=7Ω → 7V",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", voltage_divider(10.0, 3.0, 7.0));\n\treturn 0;\n}",
+     "expected": "7.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "current_div",
+   "title": "Current Divider",
+   "chapterId": "circuit-analysis",
+   "content": "## The Current Divider\n\nA **current divider** is two parallel resistors: total current splits between them.\n\n```\n     +---[R1]---+\nI →  |          | → I\n     +---[R2]---+\n```\n\nThe current through R1:\n\n```\nI1 = I_total · R2 / (R1 + R2)\n```\n\nNotice: **the other resistor** (R2) appears in the numerator.\n\n### Why the Opposite Resistor?\n\nBoth branches share the same voltage V. By Ohm's law:\n- I1 = V / R1\n- I2 = V / R2\n- I_total = V · (1/R1 + 1/R2) = V · (R1+R2)/(R1·R2)\n\nSolving for I1:\n\n```\nI1 = I_total · R2/(R1+R2)\n```\n\nThe lower the resistance in a branch, the **more** current it takes. The higher-resistance branch appears in the numerator because a larger R2 means R1's branch gets more.\n\n### Symmetry\n\n| Path | Current |\n|------|---------|\n| Through R1 | I_total · R2/(R1+R2) |\n| Through R2 | I_total · R1/(R1+R2) |\n\nThe two always sum to I_total. ✓\n\n### Examples\n\n| I_total | R1 | R2 | I₁ |\n|---------|----|----|----|\n| 6A | 2Ω | 3Ω | **3.6A** |\n| 10A | 5Ω | 5Ω | **5A** (split evenly) |\n| 12A | 3Ω | 6Ω | **8A** |\n\n### Your Task\n\nImplement `double current_divider(double itotal, double r1, double r2)` that returns the current through R1.",
+   "starterCode": "#include <stdio.h>\n\ndouble current_divider(double itotal, double r1, double r2) {\n\t/* I1 = Itotal * R2 / (R1 + R2) */\n\treturn 0.0;\n}\n\nint main() {\n\t/* 6A total, R1=2Ω, R2=3Ω → I1 = 3.6A */\n\tprintf(\"%.4f\\n\", current_divider(6.0, 2.0, 3.0));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble current_divider(double itotal, double r1, double r2) {\n\treturn itotal * r2 / (r1 + r2);\n}\n\nint main() {\n\tprintf(\"%.4f\\n\", current_divider(6.0, 2.0, 3.0));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "6A, R1=2Ω, R2=3Ω → I1=3.6A",
+     "expected": "3.6000\n"
+    },
+    {
+     "name": "10A equal resistors → I1=5A",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", current_divider(10.0, 5.0, 5.0));\n\treturn 0;\n}",
+     "expected": "5.0000\n"
+    },
+    {
+     "name": "12A, R1=3Ω, R2=6Ω → I1=8A",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", current_divider(12.0, 3.0, 6.0));\n\treturn 0;\n}",
+     "expected": "8.0000\n"
+    },
+    {
+     "name": "1A, R1=1Ω, R2=3Ω → I1=0.75A",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", current_divider(1.0, 1.0, 3.0));\n\treturn 0;\n}",
+     "expected": "0.7500\n"
+    }
+   ]
+  },
+  {
+   "id": "power_r",
+   "title": "Power Dissipation",
+   "chapterId": "circuit-analysis",
+   "content": "## Power in a Resistor\n\nWhen current flows through a resistor, electrical energy is converted to heat. The **power dissipated** is:\n\n```\nP = I² · R\n```\n\nUsing Ohm's law (V = IR), there are three equivalent forms:\n\n```\nP = I² · R       (use when you know I and R)\nP = V² / R       (use when you know V and R)\nP = V · I        (use when you know V and I)\n```\n\n### Unit: Watt (W)\n\n1 Watt = 1 Joule per second = 1 Volt × 1 Ampere\n\n### Resistor Ratings\n\nResistors have a **power rating** — the maximum power they can safely dissipate (commonly 1/8W, 1/4W, 1/2W, 1W). Exceed it and they fail or catch fire.\n\nBefore choosing a resistor, always verify:\n\n```\nP_calculated < P_rating\n```\n\nWith a 2× safety margin is good practice.\n\n### Examples\n\n| Current (A) | Resistance (Ω) | Power (W) |\n|-------------|----------------|-----------|\n| 2A | 5Ω | **20W** |\n| 1A | 10Ω | **10W** |\n| 3A | 4Ω | **36W** |\n| 0.1A | 100Ω | **1W** |\n\n### Energy Over Time\n\nIf the power is constant, energy consumed in time t:\n\n```\nE = P · t    (joules, if P in watts and t in seconds)\n```\n\n### Your Task\n\nImplement `double power_dissipated(double i, double r)` that returns the power dissipated as P = I² · R.",
+   "starterCode": "#include <stdio.h>\n\ndouble power_dissipated(double i, double r) {\n\t/* P = I^2 * R */\n\treturn 0.0;\n}\n\nint main() {\n\t/* 2A through 5Ω → 20W */\n\tprintf(\"%.4f\\n\", power_dissipated(2.0, 5.0));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble power_dissipated(double i, double r) {\n\treturn i * i * r;\n}\n\nint main() {\n\tprintf(\"%.4f\\n\", power_dissipated(2.0, 5.0));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "I=2A, R=5Ω → P=20W",
+     "expected": "20.0000\n"
+    },
+    {
+     "name": "I=1A, R=10Ω → P=10W",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", power_dissipated(1.0, 10.0));\n\treturn 0;\n}",
+     "expected": "10.0000\n"
+    },
+    {
+     "name": "I=3A, R=4Ω → P=36W",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", power_dissipated(3.0, 4.0));\n\treturn 0;\n}",
+     "expected": "36.0000\n"
+    },
+    {
+     "name": "I=0.1A, R=100Ω → P=1W",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", power_dissipated(0.1, 100.0));\n\treturn 0;\n}",
+     "expected": "1.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "node_v",
+   "title": "Node Voltage (KCL)",
+   "chapterId": "circuit-analysis",
+   "content": "## Kirchhoff's Current Law\n\n**Kirchhoff's Current Law (KCL)**: the sum of all currents entering a node equals the sum leaving. Equivalently, the **net current at any node is zero**:\n\n```\nΣ I = 0\n```\n\n### Solving for an Unknown Node Voltage\n\nConsider a floating node connected to n known voltage sources through resistors:\n\n```\nV1 --[R1]--+\nV2 --[R2]--+--- V_node  (unknown)\nV3 --[R3]--+\n```\n\nCurrent from source k into the node: Iₖ = (Vₖ − V_node) / Rₖ\n\nBy KCL, all these currents sum to zero:\n\n```\nΣ (Vₖ − V_node) / Rₖ = 0\n```\n\nSolving for V_node (the **weighted average** of the source voltages):\n\n```\nV_node = Σ(Vₖ / Rₖ) / Σ(1 / Rₖ)\n```\n\nEach source is weighted by its **conductance** (1/R). A lower resistance pulls the node voltage closer to its source.\n\n### Examples\n\n| Sources | Resistors | V_node |\n|---------|-----------|--------|\n| [12V, 0V] | [1Ω, 1Ω] | **6V** (simple average) |\n| [12V, 0V] | [1Ω, 2Ω] | **8V** (12V closer — lower R₁) |\n| [9V, 3V, 0V] | [1Ω, 1Ω, 1Ω] | **4V** (equal weight average) |\n\n### Your Task\n\nImplement `double node_voltage(double *v, double *r, int n)` that returns the unknown node voltage using the KCL formula above.",
+   "starterCode": "#include <stdio.h>\n\ndouble node_voltage(double *v, double *r, int n) {\n\t/* V_node = sum(v[i]/r[i]) / sum(1/r[i]) */\n\treturn 0.0;\n}\n\nint main() {\n\tdouble v[] = {12.0, 0.0};\n\tdouble r[] = {1.0,  1.0};\n\t/* Equal resistors → simple average: 6V */\n\tprintf(\"%.4f\\n\", node_voltage(v, r, 2));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble node_voltage(double *v, double *r, int n) {\n\tdouble num = 0.0, den = 0.0;\n\tfor (int i = 0; i < n; i++) {\n\t\tnum += v[i] / r[i];\n\t\tden += 1.0 / r[i];\n\t}\n\treturn num / den;\n}\n\nint main() {\n\tdouble v[] = {12.0, 0.0};\n\tdouble r[] = {1.0,  1.0};\n\tprintf(\"%.4f\\n\", node_voltage(v, r, 2));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "[12V,0V] via [1Ω,1Ω] → 6V",
+     "expected": "6.0000\n"
+    },
+    {
+     "name": "[12V,0V] via [1Ω,2Ω] → 8V (closer to 12V)",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tdouble v[] = {12.0, 0.0};\n\tdouble r[] = {1.0, 2.0};\n\tprintf(\"%.4f\\n\", node_voltage(v, r, 2));\n\treturn 0;\n}",
+     "expected": "8.0000\n"
+    },
+    {
+     "name": "[9V,3V,0V] via [1Ω,1Ω,1Ω] → 4V",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tdouble v[] = {9.0, 3.0, 0.0};\n\tdouble r[] = {1.0, 1.0, 1.0};\n\tprintf(\"%.4f\\n\", node_voltage(v, r, 3));\n\treturn 0;\n}",
+     "expected": "4.0000\n"
+    },
+    {
+     "name": "[10V,0V] via [2Ω,3Ω] → 6V",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tdouble v[] = {10.0, 0.0};\n\tdouble r[] = {2.0, 3.0};\n\tprintf(\"%.4f\\n\", node_voltage(v, r, 2));\n\treturn 0;\n}",
+     "expected": "6.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "wheatstone",
+   "title": "Wheatstone Bridge",
+   "chapterId": "circuit-analysis",
+   "content": "## The Wheatstone Bridge\n\nA **Wheatstone bridge** is a classic circuit for measuring unknown resistances with high precision. It consists of four resistors arranged in a diamond:\n\n```\n        +Vs\n       /    \\\n     [R1]  [R2]\n      |      |\n     (A)    (B)   ← Vout = VA - VB\n      |      |\n     [R3]  [R4]\n       \\    /\n        GND\n```\n\nThe output voltage:\n\n```\nVout = Vs · [R3/(R1+R3) − R4/(R2+R4)]\n```\n\n### Balanced vs. Unbalanced\n\nThe bridge is **balanced** (Vout = 0) when:\n\n```\nR1/R3 = R2/R4    (or equivalently: R1·R4 = R2·R3)\n```\n\nIn practice: fix R1, R2, R3 to known values, then adjust R4 until Vout = 0. At balance, R4 = R3·R2/R1.\n\n### Why It's Powerful\n\nAt balance, the measurement is **independent of Vs** — supply fluctuations don't affect the result. This makes it far more accurate than a simple voltage divider measurement.\n\n### Applications\n\n- Strain gauges (measuring force/deformation)\n- Precision thermometers (RTDs)\n- Pressure sensors\n- Any resistive sensor needing high precision\n\n### Examples\n\n| Vs | R1 | R2 | R3 | R4 | Vout |\n|----|----|----|----|----|------|\n| 10V | 10Ω | 10Ω | 10Ω | 10Ω | **0V** (balanced) |\n| 12V | 2Ω | 6Ω | 6Ω | 2Ω | **6V** |\n| 12V | 3Ω | 3Ω | 3Ω | 6Ω | **-2V** |\n\n### Your Task\n\nImplement `double wheatstone_bridge(double vs, double r1, double r2, double r3, double r4)` that returns Vout = VA − VB.",
+   "starterCode": "#include <stdio.h>\n\ndouble wheatstone_bridge(double vs, double r1, double r2,\n                          double r3, double r4) {\n\t/* Vout = Vs * (R3/(R1+R3) - R4/(R2+R4)) */\n\treturn 0.0;\n}\n\nint main() {\n\t/* Balanced: all 10Ω → 0V */\n\tprintf(\"%.4f\\n\", wheatstone_bridge(10.0, 10.0,10.0,10.0,10.0));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble wheatstone_bridge(double vs, double r1, double r2,\n                          double r3, double r4) {\n\tdouble va = vs * r3 / (r1 + r3);\n\tdouble vb = vs * r4 / (r2 + r4);\n\treturn va - vb;\n}\n\nint main() {\n\tprintf(\"%.4f\\n\", wheatstone_bridge(10.0, 10.0,10.0,10.0,10.0));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "balanced: all 10Ω → 0V",
+     "expected": "0.0000\n"
+    },
+    {
+     "name": "Vs=12, R1=2,R2=6,R3=6,R4=2 → +6V",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", wheatstone_bridge(12.0, 2.0,6.0,6.0,2.0));\n\treturn 0;\n}",
+     "expected": "6.0000\n"
+    },
+    {
+     "name": "Vs=12, R1=3,R2=3,R3=3,R4=6 → -2V",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", wheatstone_bridge(12.0, 3.0,3.0,3.0,6.0));\n\treturn 0;\n}",
+     "expected": "-2.0000\n"
+    },
+    {
+     "name": "Vs=10, ratio match R1/R3=R2/R4=0.5 → 0V",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", wheatstone_bridge(10.0, 1.0,2.0,2.0,4.0));\n\treturn 0;\n}",
+     "expected": "0.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "rc_charge",
+   "title": "RC Charging",
+   "chapterId": "transient-response",
+   "content": "## The RC Circuit: Charging\n\nAn RC circuit (resistor + capacitor in series) is the simplest circuit with memory — its behavior depends on history, not just the current input.\n\n```\n    Vs ---[R]---+---[C]--- GND\n                |\n               V(t)\n```\n\nWhen a voltage Vs is applied, the capacitor charges exponentially:\n\n```\nV(t) = Vs · (1 − e^(−t / τ))\n```\n\nWhere **τ = R · C** is the **time constant** (seconds).\n\n### The Time Constant\n\nAt t = τ: V = Vs · (1 − 1/e) ≈ **0.632 · Vs** (63.2% of final voltage)\n\n| t | V(t)/Vs |\n|---|---------|\n| 0 | 0% |\n| 1τ | 63.2% |\n| 2τ | 86.5% |\n| 3τ | 95.0% |\n| 5τ | 99.3% (considered \"fully charged\") |\n\n### Physical Intuition\n\nInitially, the capacitor is empty — all voltage drops across R and current flows freely. As the cap charges, its voltage rises, reducing the driving voltage (Vs − V_cap), which slows the current. The charging slows exponentially.\n\n### General Form (arbitrary initial voltage V₀)\n\n```\nV(t) = Vs + (V₀ − Vs) · e^(−t / τ)\n```\n\nThis covers both charging (V₀ < Vs) and partial charging (V₀ > 0).\n\n### Applications\n\n- Timing circuits (555 timer)\n- Debouncing switches\n- Power supply filtering\n- Analog delays and integrators\n\n### Your Task\n\nImplement `double rc_charge(double vs, double v0, double r, double c, double t)` that returns the capacitor voltage at time `t`.\n\nUse `#include <math.h>` for `exp`.",
+   "starterCode": "#include <stdio.h>\n#include <math.h>\n\ndouble rc_charge(double vs, double v0, double r, double c, double t) {\n\t/* V(t) = Vs + (V0 - Vs) * exp(-t / (R*C)) */\n\treturn 0.0;\n}\n\nint main() {\n\t/* Charging from 0V to 10V, R=1Ω, C=1F, t=0 → 0V */\n\tprintf(\"%.4f\\n\", rc_charge(10.0, 0.0, 1.0, 1.0, 0.0));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <math.h>\n\ndouble rc_charge(double vs, double v0, double r, double c, double t) {\n\tdouble tau = r * c;\n\treturn vs + (v0 - vs) * exp(-t / tau);\n}\n\nint main() {\n\tprintf(\"%.4f\\n\", rc_charge(10.0, 0.0, 1.0, 1.0, 0.0));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "t=0: V starts at V0=0",
+     "expected": "0.0000\n"
+    },
+    {
+     "name": "t→∞: V converges to Vs=10",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", rc_charge(10.0, 0.0, 1.0, 1.0, 100.0));\n\treturn 0;\n}",
+     "expected": "10.0000\n"
+    },
+    {
+     "name": "at t=τ: V ≈ 63.2% of Vs → 3.1606",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\nint main() {\n\t/* τ = 1s, Vs=5V, V0=0 → V(τ) = 5*(1-1/e) */\n\tprintf(\"%.4f\\n\", rc_charge(5.0, 0.0, 1.0, 1.0, 1.0));\n\treturn 0;\n}",
+     "expected": "3.1606\n"
+    },
+    {
+     "name": "discharging: Vs=0, V0=10, t→∞ → 0V",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", rc_charge(0.0, 10.0, 1.0, 1.0, 100.0));\n\treturn 0;\n}",
+     "expected": "0.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "rl_step",
+   "title": "RL Step Response",
+   "chapterId": "transient-response",
+   "content": "## The RL Circuit: Step Response\n\nAn inductor **resists changes in current** — the dual of a capacitor, which resists changes in voltage.\n\nWhen a voltage Vs is suddenly applied to a series RL circuit:\n\n```\nVs ---[R]---[L]--- GND\n```\n\nThe current builds up exponentially:\n\n```\nI(t) = (Vs / R) · (1 − e^(−t / τ))\n```\n\nWhere **τ = L / R** is the time constant (seconds).\n\n### The Duality with RC\n\n| RC circuit | RL circuit |\n|-----------|-----------|\n| Voltage V(t) builds up | Current I(t) builds up |\n| Final value: Vs (open cap) | Final value: Vs/R (short inductor) |\n| τ = R·C | τ = L/R |\n| Capacitor blocks DC (steady state) | Inductor passes DC (steady state) |\n\n### Time Constant τ = L/R\n\nAt t = τ: I = (Vs/R) · (1 − 1/e) ≈ **63.2%** of final current\n\n| t | I(t) |\n|---|------|\n| 0 | 0 |\n| τ | 63.2% of Vs/R |\n| 5τ | 99.3% of Vs/R |\n\n### Physical Intuition\n\nThe inductor's voltage is V_L = L · dI/dt. Initially, current is zero and V_L = Vs (all voltage across inductor). As current builds up, the voltage drop across R increases, reducing V_L, which slows the rate of change of current.\n\n### Applications\n\n- Motor drivers (inductors are motor windings)\n- Switching power supplies\n- RF filters and chokes\n- Flyback converters\n\n### Your Task\n\nImplement `double rl_step(double vs, double r, double l, double t)` that returns the current I(t) for a series RL circuit with step voltage Vs.\n\nUse `#include <math.h>` for `exp`.",
+   "starterCode": "#include <stdio.h>\n#include <math.h>\n\ndouble rl_step(double vs, double r, double l, double t) {\n\t/* I(t) = (Vs/R) * (1 - exp(-R*t/L)) */\n\treturn 0.0;\n}\n\nint main() {\n\t/* Vs=10V, R=5Ω, L=1H, t=0 → I=0 */\n\tprintf(\"%.4f\\n\", rl_step(10.0, 5.0, 1.0, 0.0));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <math.h>\n\ndouble rl_step(double vs, double r, double l, double t) {\n\treturn (vs / r) * (1.0 - exp(-r * t / l));\n}\n\nint main() {\n\tprintf(\"%.4f\\n\", rl_step(10.0, 5.0, 1.0, 0.0));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "t=0: I starts at 0",
+     "expected": "0.0000\n"
+    },
+    {
+     "name": "t→∞: I = Vs/R = 10/5 = 2A",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", rl_step(10.0, 5.0, 1.0, 100.0));\n\treturn 0;\n}",
+     "expected": "2.0000\n"
+    },
+    {
+     "name": "t→∞: I = 12/4 = 3A",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", rl_step(12.0, 4.0, 2.0, 100.0));\n\treturn 0;\n}",
+     "expected": "3.0000\n"
+    },
+    {
+     "name": "at t=τ=L/R: I ≈ 63.2% of Vs/R → 6.3212",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\nint main() {\n\t/* τ=1s, Vs=10V, R=1Ω → I(τ)=10*(1-1/e) */\n\tprintf(\"%.4f\\n\", rl_step(10.0, 1.0, 1.0, 1.0));\n\treturn 0;\n}",
+     "expected": "6.3212\n"
+    }
+   ]
+  },
+  {
+   "id": "rlc_transient",
+   "title": "RLC Transient (RK4)",
+   "chapterId": "transient-response",
+   "content": "## The RLC Circuit\n\nAdding an inductor to the RC circuit creates an **RLC circuit** — the complete second-order system. It can exhibit oscillation.\n\n```\nVs ---[R]---[L]---+--- GND\n                  |\n                 [C]\n                  |\n                 GND\n```\n\n### The Governing ODE\n\nBy KVL: Vs = V_R + V_L + V_C = R·I + L·dI/dt + (1/C)·∫I dt\n\nDifferentiating and substituting I = C·dV_C/dt:\n\n```\nL·C·V_C'' + R·C·V_C' + V_C = Vs\n```\n\nThis is a **second-order linear ODE**. We solve it numerically using **RK4**.\n\n### Damping Ratio\n\nThe behavior depends on α = R/(2L) and ω₀ = 1/√(LC):\n\n| Condition | Behavior |\n|-----------|----------|\n| α > ω₀ | **Overdamped**: slow exponential approach |\n| α = ω₀ | **Critically damped**: fastest approach, no oscillation |\n| α < ω₀ | **Underdamped**: oscillates around Vs |\n\n### Solving with RK4\n\nWe reduce to two first-order equations. Let x₁ = V_C and x₂ = dV_C/dt:\n\n```\ndx₁/dt = x₂\ndx₂/dt = (Vs − x₁ − R·C·x₂) / (L·C)\n```\n\nThen apply the RK4 integrator with step h over n steps.\n\n### Your Task\n\nImplement `double rlc_voltage(double vs, double r, double l, double c, double t, double dt)` that integrates the RLC circuit from t=0 to t using RK4 with step dt, starting from V_C(0) = 0 and dV_C/dt(0) = 0.\n\nUse `#include <math.h>` for any math functions needed.",
+   "starterCode": "#include <stdio.h>\n#include <math.h>\n\ndouble rlc_voltage(double vs, double r, double l, double c,\n                   double t, double dt) {\n\t/* RK4 integration of the RLC ODE */\n\tdouble x1 = 0.0; /* V_C */\n\tdouble x2 = 0.0; /* dV_C/dt */\n\tint steps = (int)(t / dt);\n\tfor (int i = 0; i < steps; i++) {\n\t\t/* TODO: apply one RK4 step */\n\t\t(void)x1; (void)x2;\n\t}\n\treturn x1;\n}\n\nint main() {\n\t/* Overdamped: large R → V_C approaches Vs */\n\tprintf(\"%.4f\\n\", rlc_voltage(10.0, 100.0, 1.0, 0.01, 15.0, 0.001));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <math.h>\n\ndouble rlc_voltage(double vs, double r, double l, double c,\n                   double t, double dt) {\n\tdouble x1 = 0.0;\n\tdouble x2 = 0.0;\n\tint steps = (int)(t / dt);\n\tfor (int i = 0; i < steps; i++) {\n\t\tdouble k1x1 = x2;\n\t\tdouble k1x2 = (vs - x1 - r*c*x2) / (l*c);\n\t\tdouble k2x1 = x2 + 0.5*dt*k1x2;\n\t\tdouble k2x2 = (vs - (x1 + 0.5*dt*k1x1) - r*c*(x2 + 0.5*dt*k1x2)) / (l*c);\n\t\tdouble k3x1 = x2 + 0.5*dt*k2x2;\n\t\tdouble k3x2 = (vs - (x1 + 0.5*dt*k2x1) - r*c*(x2 + 0.5*dt*k2x2)) / (l*c);\n\t\tdouble k4x1 = x2 + dt*k3x2;\n\t\tdouble k4x2 = (vs - (x1 + dt*k3x1) - r*c*(x2 + dt*k3x2)) / (l*c);\n\t\tx1 += dt*(k1x1 + 2*k2x1 + 2*k3x1 + k4x1) / 6.0;\n\t\tx2 += dt*(k1x2 + 2*k2x2 + 2*k3x2 + k4x2) / 6.0;\n\t}\n\treturn x1;\n}\n\nint main() {\n\tprintf(\"%.4f\\n\", rlc_voltage(10.0, 100.0, 1.0, 0.01, 15.0, 0.001));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "overdamped (R=100Ω): V_C → Vs=10 after 5s",
+     "expected": "10.0000\n"
+    },
+    {
+     "name": "at t=0: V_C = 0",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", rlc_voltage(10.0, 100.0, 1.0, 0.01, 0.0, 0.001));\n\treturn 0;\n}",
+     "expected": "0.0000\n"
+    },
+    {
+     "name": "critically damped (R=20Ω, L=1H, C=0.01F → α=10=ω₀): V_C → 10 after 2s",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", rlc_voltage(10.0, 20.0, 1.0, 0.01, 2.0, 0.001));\n\treturn 0;\n}",
+     "expected": "10.0000\n"
+    },
+    {
+     "name": "Vs=5V overdamped: V_C → 5 after 5s",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", rlc_voltage(5.0, 100.0, 1.0, 0.01, 15.0, 0.001));\n\treturn 0;\n}",
+     "expected": "5.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "cap_energy",
+   "title": "Energy in Capacitor & Inductor",
+   "chapterId": "transient-response",
+   "content": "## Stored Energy\n\nCapacitors and inductors don't dissipate energy like resistors — they **store** it.\n\n### Capacitor\n\nA capacitor stores energy in the electric field between its plates:\n\n```\nE_C = ½ · C · V²\n```\n\nUnits: farads × volts² = joules\n\n### Inductor\n\nAn inductor stores energy in its magnetic field:\n\n```\nE_L = ½ · L · I²\n```\n\nUnits: henries × amperes² = joules\n\n### Total Energy in RLC Circuit\n\nThe total stored energy at any instant:\n\n```\nE_total = ½·C·V_C² + ½·L·I²\n```\n\nIn an underdamped RLC circuit, energy oscillates between the capacitor and inductor, gradually dissipated by R.\n\n### Practical Examples\n\n| Component | Value | Condition | Energy |\n|-----------|-------|-----------|--------|\n| Capacitor | 1 mF | 5V | **12.5 mJ** |\n| Capacitor | 1 mF | 10V | **50 mJ** |\n| Inductor | 1 H | 2A | **2 J** |\n| Capacitor | 100 μF | 100V | **0.5 J** |\n\nNote: energy scales as **V²** for capacitors — doubling the voltage stores 4× the energy.\n\n### Applications\n\n- Camera flash: large capacitor discharged quickly through a xenon tube\n- Power supply filtering: capacitor releases stored energy during current spikes\n- Inductive kickback: inductor's stored energy causes voltage spike when current is interrupted\n\n### Your Task\n\nImplement `double stored_energy(double c, double vc, double l, double il)` that returns the total stored energy E = ½·C·V_C² + ½·L·I_L².",
+   "starterCode": "#include <stdio.h>\n\ndouble stored_energy(double c, double vc, double l, double il) {\n\t/* E = 0.5*C*Vc^2 + 0.5*L*Il^2 */\n\treturn 0.0;\n}\n\nint main() {\n\t/* C=0.001F, Vc=5V, no inductor → 12.5mJ */\n\tprintf(\"%.4f\\n\", stored_energy(0.001, 5.0, 0.0, 0.0));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ndouble stored_energy(double c, double vc, double l, double il) {\n\treturn 0.5*c*vc*vc + 0.5*l*il*il;\n}\n\nint main() {\n\tprintf(\"%.4f\\n\", stored_energy(0.001, 5.0, 0.0, 0.0));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "C=1mF at 5V → 12.5mJ = 0.0125J",
+     "expected": "0.0125\n"
+    },
+    {
+     "name": "C=1mF at 10V → 50mJ = 0.0500J",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", stored_energy(0.001, 10.0, 0.0, 0.0));\n\treturn 0;\n}",
+     "expected": "0.0500\n"
+    },
+    {
+     "name": "L=1H at 2A → 2J",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", stored_energy(0.0, 0.0, 1.0, 2.0));\n\treturn 0;\n}",
+     "expected": "2.0000\n"
+    },
+    {
+     "name": "combined: C=1F at 2V + L=1H at 2A = 2+2 = 4J",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", stored_energy(1.0, 2.0, 1.0, 2.0));\n\treturn 0;\n}",
+     "expected": "4.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "rc_lowpass",
+   "title": "RC Low-Pass Filter",
+   "chapterId": "ac-and-filters",
+   "content": "## Frequency Response\n\nSo far we've analyzed DC circuits (constant voltages). Real signals have **frequency content** — they oscillate. Different frequencies pass through a circuit differently.\n\n### The RC Low-Pass Filter\n\n```\nVin ---[R]---+--- Vout\n             |\n            [C]\n             |\n            GND\n```\n\nThe capacitor's impedance is Xc = 1/(jωC), where ω = 2πf. At low frequencies, Xc is large → Vout ≈ Vin. At high frequencies, Xc is small → Vout ≈ 0.\n\n### Voltage Gain (Magnitude)\n\n```\n|H(f)| = 1 / sqrt(1 + (2πfRC)²)\n```\n\nOr equivalently using ω = 2πf:\n\n```\n|H| = 1 / sqrt(1 + (ωRC)²)\n```\n\n### The Cutoff Frequency\n\nAt f_c = 1/(2πRC), gain = 1/√2 ≈ 0.7071 — the **−3 dB point**. This is where power is halved.\n\n| f | |H| | Meaning |\n|---|-----|---------|\n| 0 | 1.0000 | DC passes through |\n| f_c | 0.7071 | −3 dB (half power) |\n| 10·f_c | 0.0995 | mostly blocked |\n| 100·f_c | 0.0100 | almost completely blocked |\n\n### Applications\n\n- Audio: remove high-frequency hiss\n- ADC anti-aliasing: remove frequencies above Nyquist\n- Power supply: smooth rectified AC into near-DC\n- Signal smoothing / averaging\n\n### Your Task\n\nImplement `double rc_lowpass(double f, double r, double c)` that returns the voltage gain magnitude |H(f)|.\n\nUse `#include <math.h>` for `sqrt` and define `PI`.",
+   "starterCode": "#include <stdio.h>\n#include <math.h>\n\n#define PI 3.14159265358979\n\ndouble rc_lowpass(double f, double r, double c) {\n\t/* |H| = 1 / sqrt(1 + (2*pi*f*R*C)^2) */\n\treturn 0.0;\n}\n\nint main() {\n\t/* f=0 (DC) → gain=1 */\n\tprintf(\"%.4f\\n\", rc_lowpass(0.0, 1.0, 1.0));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <math.h>\n\n#define PI 3.14159265358979\n\ndouble rc_lowpass(double f, double r, double c) {\n\tdouble wrc = 2.0 * PI * f * r * c;\n\treturn 1.0 / sqrt(1.0 + wrc*wrc);\n}\n\nint main() {\n\tprintf(\"%.4f\\n\", rc_lowpass(0.0, 1.0, 1.0));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "f=0 (DC): gain = 1.0000",
+     "expected": "1.0000\n"
+    },
+    {
+     "name": "f=fc=1/(2π): gain = 1/√2 = 0.7071 (−3dB)",
+     "code": "#include <stdio.h>\n#include <math.h>\n#define PI 3.14159265358979\n{{FUNC}}\nint main() {\n\t/* fc = 1/(2*pi*R*C), R=1, C=1 → fc=1/(2*pi) */\n\tprintf(\"%.4f\\n\", rc_lowpass(1.0/(2.0*PI), 1.0, 1.0));\n\treturn 0;\n}",
+     "expected": "0.7071\n"
+    },
+    {
+     "name": "f=10*fc: gain ≈ 0.0995 (mostly blocked)",
+     "code": "#include <stdio.h>\n#include <math.h>\n#define PI 3.14159265358979\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", rc_lowpass(10.0/(2.0*PI), 1.0, 1.0));\n\treturn 0;\n}",
+     "expected": "0.0995\n"
+    },
+    {
+     "name": "R=1kΩ, C=1μF: fc=159Hz. At fc → 0.7071",
+     "code": "#include <stdio.h>\n#include <math.h>\n#define PI 3.14159265358979\n{{FUNC}}\nint main() {\n\tdouble r = 1000.0, c = 1e-6;\n\tdouble fc = 1.0 / (2.0 * PI * r * c);\n\tprintf(\"%.4f\\n\", rc_lowpass(fc, r, c));\n\treturn 0;\n}",
+     "expected": "0.7071\n"
+    }
+   ]
+  },
+  {
+   "id": "rc_highpass",
+   "title": "RC High-Pass Filter",
+   "chapterId": "ac-and-filters",
+   "content": "## The RC High-Pass Filter\n\nSwapping R and C swaps the behavior — now C is in series and R shunts to ground:\n\n```\nVin ---[C]---+--- Vout\n             |\n            [R]\n             |\n            GND\n```\n\nAt **low frequencies**: C has high impedance → blocks signal → Vout ≈ 0\n\nAt **high frequencies**: C has low impedance → passes signal → Vout ≈ Vin\n\n### Voltage Gain (Magnitude)\n\n```\n|H(f)| = (2πfRC) / sqrt(1 + (2πfRC)²)\n```\n\nOr writing ωRC = 2πfRC:\n\n```\n|H| = ωRC / sqrt(1 + (ωRC)²)\n```\n\n### Complementary to Low-Pass\n\nNotice: `|H_low|² + |H_high|² = 1`\n\nThe low-pass and high-pass filters are **complementary** — they share the same cutoff frequency f_c = 1/(2πRC) and together account for all signal power.\n\n| f | |H_high| | Meaning |\n|---|---------|---------|\n| 0 | 0.0000 | DC fully blocked |\n| f_c | 0.7071 | −3 dB (same as low-pass cutoff) |\n| 10·f_c | 0.9950 | mostly passed |\n| ∞ | 1.0000 | high freq passes fully |\n\n### Applications\n\n- **Coupling capacitors**: block DC bias between amplifier stages\n- **Bass cut** in audio equalizers\n- **Differentiator** (at low frequencies, output ∝ dVin/dt)\n- **AC coupling** oscilloscope inputs\n\n### Your Task\n\nImplement `double rc_highpass(double f, double r, double c)` that returns the voltage gain magnitude |H(f)|.",
+   "starterCode": "#include <stdio.h>\n#include <math.h>\n\n#define PI 3.14159265358979\n\ndouble rc_highpass(double f, double r, double c) {\n\t/* |H| = (2*pi*f*R*C) / sqrt(1 + (2*pi*f*R*C)^2) */\n\treturn 0.0;\n}\n\nint main() {\n\t/* f=0 (DC): blocked → 0 */\n\tprintf(\"%.4f\\n\", rc_highpass(0.0, 1.0, 1.0));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <math.h>\n\n#define PI 3.14159265358979\n\ndouble rc_highpass(double f, double r, double c) {\n\tdouble wrc = 2.0 * PI * f * r * c;\n\treturn wrc / sqrt(1.0 + wrc*wrc);\n}\n\nint main() {\n\tprintf(\"%.4f\\n\", rc_highpass(0.0, 1.0, 1.0));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "f=0 (DC): blocked → 0.0000",
+     "expected": "0.0000\n"
+    },
+    {
+     "name": "f=fc: gain = 0.7071 (same −3dB as low-pass)",
+     "code": "#include <stdio.h>\n#include <math.h>\n#define PI 3.14159265358979\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", rc_highpass(1.0/(2.0*PI), 1.0, 1.0));\n\treturn 0;\n}",
+     "expected": "0.7071\n"
+    },
+    {
+     "name": "f=10*fc: gain ≈ 0.9950 (mostly passed)",
+     "code": "#include <stdio.h>\n#include <math.h>\n#define PI 3.14159265358979\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", rc_highpass(10.0/(2.0*PI), 1.0, 1.0));\n\treturn 0;\n}",
+     "expected": "0.9950\n"
+    },
+    {
+     "name": "complementarity: |Hlow|²+|Hhigh|²=1 → sum=1",
+     "code": "#include <stdio.h>\n#include <math.h>\n#define PI 3.14159265358979\n{{FUNC}}\ndouble rc_lowpass(double f, double r, double c) {\n\tdouble wrc = 2.0*PI*f*r*c;\n\treturn 1.0 / sqrt(1.0 + wrc*wrc);\n}\nint main() {\n\tdouble f = 500.0, r = 1.0, c = 1.0;\n\tdouble hl = rc_lowpass(f, r, c);\n\tdouble hh = rc_highpass(f, r, c);\n\tprintf(\"%.4f\\n\", hl*hl + hh*hh);\n\treturn 0;\n}",
+     "expected": "1.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "lc_resonance",
+   "title": "LC Resonant Frequency",
+   "chapterId": "ac-and-filters",
+   "content": "## LC Resonance\n\nWhen an inductor and capacitor are connected together, they form a **resonant circuit** — energy oscillates between the magnetic field (inductor) and electric field (capacitor).\n\n### The Resonant Frequency\n\n```\nf₀ = 1 / (2π · √(L · C))\n```\n\nOr in angular frequency:\n\n```\nω₀ = 1 / √(L · C)    (rad/s)\n```\n\nAt resonance:\n- The inductive reactance equals the capacitive reactance: X_L = X_C\n- In a series RLC: impedance is minimized → maximum current\n- In a parallel RLC: impedance is maximized → minimum current\n\n### Physical Intuition\n\nThink of a pendulum: energy alternates between kinetic (inductor: ½LI²) and potential (capacitor: ½CV²). The resonant frequency is the natural \"swing rate.\"\n\n### Derivation\n\nAt resonance: ωL = 1/(ωC)  →  ω² = 1/(LC)  →  ω = 1/√(LC)  →  f = 1/(2π√(LC))\n\n### Bandwidth and Q Factor\n\nIn a real RLC circuit with resistance R:\n\n```\nQ = (1/R) · √(L/C)    (quality factor)\nBW = f₀ / Q           (bandwidth)\n```\n\nA high Q means a narrow, sharp resonance peak — good for radio tuning.\n\n### Examples\n\n| L | C | f₀ |\n|---|---|----|\n| 1H | 1F | **0.1592 Hz** |\n| 1mH | 1μF | **5033 Hz** (audio range) |\n| 100μH | 100pF | **1.59 MHz** (AM radio) |\n| 1μH | 1pF | **159 MHz** (FM radio) |\n\n### Applications\n\n- **Radio tuning**: adjust C to select a station\n- **Filters**: bandpass and notch filters\n- **Oscillators**: crystal oscillators, LC oscillators\n- **Wireless charging**: resonant coupling\n\n### Your Task\n\nImplement `double lc_resonance(double l, double c)` that returns the resonant frequency f₀ in Hz.\n\nUse `#include <math.h>` for `sqrt` and define `PI`.",
+   "starterCode": "#include <stdio.h>\n#include <math.h>\n\n#define PI 3.14159265358979\n\ndouble lc_resonance(double l, double c) {\n\t/* f0 = 1 / (2 * PI * sqrt(L * C)) */\n\treturn 0.0;\n}\n\nint main() {\n\t/* L=1H, C=1F → f0 = 1/(2π) ≈ 0.1592 Hz */\n\tprintf(\"%.4f\\n\", lc_resonance(1.0, 1.0));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <math.h>\n\n#define PI 3.14159265358979\n\ndouble lc_resonance(double l, double c) {\n\treturn 1.0 / (2.0 * PI * sqrt(l * c));\n}\n\nint main() {\n\tprintf(\"%.4f\\n\", lc_resonance(1.0, 1.0));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "L=1H, C=1F → 0.1592 Hz",
+     "expected": "0.1592\n"
+    },
+    {
+     "name": "L=0.001H, C=0.000001F → 5032.9 Hz",
+     "code": "#include <stdio.h>\n#include <math.h>\n#define PI 3.14159265358979\n{{FUNC}}\nint main() {\n\tprintf(\"%.1f\\n\", lc_resonance(0.001, 1e-6));\n\treturn 0;\n}",
+     "expected": "5032.9\n"
+    },
+    {
+     "name": "doubling L halves f₀ by √2 ≈ 0.7071",
+     "code": "#include <stdio.h>\n#include <math.h>\n#define PI 3.14159265358979\n{{FUNC}}\nint main() {\n\tdouble f1 = lc_resonance(1.0, 1.0);\n\tdouble f2 = lc_resonance(2.0, 1.0);\n\tprintf(\"%.4f\\n\", f2 / f1);\n\treturn 0;\n}",
+     "expected": "0.7071\n"
+    },
+    {
+     "name": "L=0.0001H, C=1e-10F → f₀ ≈ 1591549 Hz ≈ 1.59 MHz",
+     "code": "#include <stdio.h>\n#include <math.h>\n#define PI 3.14159265358979\n{{FUNC}}\nint main() {\n\tprintf(\"%.0f\\n\", lc_resonance(1e-4, 1e-10));\n\treturn 0;\n}",
+     "expected": "1591549\n"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,467 @@
+{
+ "id": "financial-math",
+ "title": "financial-math",
+ "description": "Learn why Financial Mathematics in Python is worth learning and what this interactive course covers.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><text x=\"3\" y=\"24\" font-size=\"20\" font-family=\"Georgia, serif\" fill=\"#10b981\">$</text><path d=\"M14 8 L28 8\" stroke=\"#10b981\" stroke-width=\"2\" stroke-linecap=\"round\"></path><path d=\"M14 14 L24 14\" stroke=\"#10b981\" stroke-width=\"2\" stroke-linecap=\"round\"></path><path d=\"M14 20 L26 20\" stroke=\"#10b981\" stroke-width=\"2\" stroke-linecap=\"round\"></path></svg>",
+ "language": "python",
+ "runtimeLabel": "Python runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "tvm",
+   "title": "Time Value of Money"
+  },
+  {
+   "id": "bond-math",
+   "title": "Bond Mathematics"
+  },
+  {
+   "id": "interest-rate-models",
+   "title": "Interest Rate Models"
+  },
+  {
+   "id": "yield-curves",
+   "title": "Yield Curves"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why Financial Mathematics?\n\nFinancial mathematics is the quantitative foundation of all of finance. Before you can price a bond, value an option, or manage a portfolio, you need to understand how money moves through time. This course builds that foundation from first principles — implementing every formula as a Python function.\n\nYou will implement:\n\n- **Time Value of Money** — Present value, future value, annuities, perpetuities, NPV, and IRR\n- **Bond Mathematics** — Coupon bond pricing, Macaulay duration, modified duration, convexity\n- **Yield Analysis** — Yield to maturity, spot rates, forward rates, and bootstrapping\n- **Interest Rate Models** — Continuous compounding, discount factors, and the Vasicek model\n- **Yield Curves** — Par rates, swap rates, and term structure construction"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## What's Next\n\n- **Quantitative Statistics** — Build on TVM with return distributions, risk metrics, and regression\n- **Portfolio Theory** — Apply discount rates to multi-asset portfolio optimization\n- **Options Pricing** — Black-Scholes uses continuous compounding and risk-neutral pricing\n- **Fixed Income** — Extend bond math to mortgage-backed securities, credit derivatives, and interest rate swaps\n"
+ },
+ "lessons": [
+  {
+   "id": "present-future-value",
+   "title": "Present & Future Value",
+   "chapterId": "tvm",
+   "content": "## Present & Future Value\n\nThe **time value of money** is the foundational principle of finance: a dollar today is worth more than a dollar in the future.\n\n### Future Value\n\nIf you invest \\$PV today at interest rate \\$r\\$ per period for \\$n\\$ periods:\n\n$$FV = PV \\cdot (1 + r)^n$$\n\n### Present Value\n\nTo find what a future amount is worth today (discounting):\n\n$$PV = \\frac{FV}{(1 + r)^n}$$\n\nThe factor $\\frac{1}{(1+r)^n}$ is called the **discount factor**.\n\n### Example\n\nInvest $1000 at 5% annually for 3 years:\n- FV = 1000 × (1.05)³ = $1157.63\n\nWhat is $1000 received in 3 years worth today at 5%?\n- PV = 1000 / (1.05)³ = $863.84\n\nImplement both functions using Python's `**` exponentiation operator.",
+   "starterCode": "def pv(fv, r, n):\n    # Present value: discount FV back n periods at rate r\n    pass\n\ndef fv(pv, r, n):\n    # Future value: grow PV forward n periods at rate r\n    pass",
+   "solution": "def pv(fv, r, n):\n    return fv / (1 + r) ** n\n\ndef fv(pv, r, n):\n    return pv * (1 + r) ** n",
+   "tests": [
+    {
+     "name": "pv(1000, 0.05, 3) ≈ 863.8376",
+     "code": "{{FUNC}}\nprint(round(pv(1000, 0.05, 3), 4))",
+     "expected": "863.8376\n"
+    },
+    {
+     "name": "fv(1000, 0.05, 3) ≈ 1157.625",
+     "code": "{{FUNC}}\nprint(round(fv(1000, 0.05, 3), 4))",
+     "expected": "1157.625\n"
+    },
+    {
+     "name": "pv(500, 0.1, 5) ≈ 310.4607",
+     "code": "{{FUNC}}\nprint(round(pv(500, 0.1, 5), 4))",
+     "expected": "310.4607\n"
+    },
+    {
+     "name": "pv(2000, 0.08, 10) ≈ 926.387",
+     "code": "{{FUNC}}\nprint(round(pv(2000, 0.08, 10), 4))",
+     "expected": "926.387\n"
+    }
+   ]
+  },
+  {
+   "id": "annuities",
+   "title": "Annuities & Perpetuities",
+   "chapterId": "tvm",
+   "content": "## Annuities & Perpetuities\n\nAn **annuity** is a series of equal payments made at regular intervals. A **perpetuity** pays forever.\n\n### Annuity Present Value\n\nFor payments of PMT per period over n periods at rate r:\n\n$$PV_{annuity} = PMT \\cdot \\frac{1 - (1+r)^{-n}}{r}$$\n\nThis formula sums the geometric series of discounted cash flows:\n$$PV = \\sum_{t=1}^{n} \\frac{PMT}{(1+r)^t}$$\n\n### Perpetuity Present Value\n\nWhen n → ∞, the annuity formula simplifies to:\n\n$$PV_{perpetuity} = \\frac{PMT}{r}$$\n\n### Examples\n\n- Annuity: $100/year for 5 years at 5% → PV = $432.95\n- Perpetuity: $100/year forever at 5% → PV = $2000\n\nThese are used to value bonds, loans, leases, and dividend-paying stocks.",
+   "starterCode": "def annuity_pv(pmt, r, n):\n    # Present value of annuity: PMT payments over n periods at rate r\n    pass\n\ndef perpetuity_pv(pmt, r):\n    # Present value of perpetuity: PMT payments forever at rate r\n    pass",
+   "solution": "def annuity_pv(pmt, r, n):\n    return pmt * (1 - (1 + r) ** -n) / r\n\ndef perpetuity_pv(pmt, r):\n    return pmt / r",
+   "tests": [
+    {
+     "name": "annuity_pv(100, 0.05, 5) ≈ 432.9477",
+     "code": "{{FUNC}}\nprint(round(annuity_pv(100, 0.05, 5), 4))",
+     "expected": "432.9477\n"
+    },
+    {
+     "name": "perpetuity_pv(100, 0.05) = 2000.0",
+     "code": "{{FUNC}}\nprint(round(perpetuity_pv(100, 0.05), 4))",
+     "expected": "2000.0\n"
+    },
+    {
+     "name": "annuity_pv(200, 0.08, 10) ≈ 1342.0163",
+     "code": "{{FUNC}}\nprint(round(annuity_pv(200, 0.08, 10), 4))",
+     "expected": "1342.0163\n"
+    },
+    {
+     "name": "annuity_pv(50, 0.03, 20) ≈ 743.8737",
+     "code": "{{FUNC}}\nprint(round(annuity_pv(50, 0.03, 20), 4))",
+     "expected": "743.8737\n"
+    }
+   ]
+  },
+  {
+   "id": "npv",
+   "title": "Net Present Value",
+   "chapterId": "tvm",
+   "content": "## Net Present Value\n\n**Net Present Value (NPV)** measures the value of an investment by summing all discounted cash flows, including the initial outlay.\n\n$$NPV = \\sum_{t=0}^{n} \\frac{CF_t}{(1+r)^t}$$\n\nWhere:\n- $CF_t$ is the cash flow at time $t$\n- $CF_0$ is typically negative (initial investment)\n- $r$ is the discount rate (required return)\n\n### Decision Rule\n\n- **NPV > 0**: Investment creates value — accept\n- **NPV < 0**: Investment destroys value — reject\n- **NPV = 0**: Investment earns exactly the required return\n\n### Example\n\nProject with initial cost $1000 and returns of $300, $400, $500 at 10%:\n\n$$NPV = -1000 + \\frac{300}{1.1} + \\frac{400}{1.1^2} + \\frac{500}{1.1^3} = -21.04$$\n\nThis project returns less than the 10% required rate, so it should be rejected.\n\nUse Python's `enumerate` to iterate with index for the time periods.",
+   "starterCode": "def npv(rate, cashflows):\n    # Net present value: sum of discounted cash flows\n    # cashflows[0] is at time 0 (typically the initial investment, negative)\n    pass",
+   "solution": "def npv(rate, cashflows):\n    return sum(cf / (1 + rate) ** t for t, cf in enumerate(cashflows))",
+   "tests": [
+    {
+     "name": "npv(0.1, [-1000, 300, 400, 500]) ≈ -21.0368",
+     "code": "{{FUNC}}\nprint(round(npv(0.1, [-1000, 300, 400, 500]), 4))",
+     "expected": "-21.0368\n"
+    },
+    {
+     "name": "npv(0.1, [-1000, 200, 200, 200]) is negative",
+     "code": "{{FUNC}}\nprint(round(npv(0.1, [-1000, 200, 200, 200]), 4))",
+     "expected": "-502.6296\n"
+    },
+    {
+     "name": "npv(0.05, [-500, 100, 200, 300]) ≈ 35.7953",
+     "code": "{{FUNC}}\nprint(round(npv(0.05, [-500, 100, 200, 300]), 4))",
+     "expected": "35.7953\n"
+    }
+   ]
+  },
+  {
+   "id": "irr",
+   "title": "Internal Rate of Return",
+   "chapterId": "tvm",
+   "content": "## Internal Rate of Return\n\nThe **Internal Rate of Return (IRR)** is the discount rate that makes an investment's NPV equal to zero:\n\n$$\\sum_{t=0}^{n} \\frac{CF_t}{(1+IRR)^t} = 0$$\n\n### Finding IRR with Bisection\n\nThere is no closed-form solution for IRR in general. We use **bisection search**:\n\n1. Set bounds: `lo = -0.9999`, `hi = 10.0`\n2. Compute midpoint: `mid = (lo + hi) / 2`\n3. If `npv(mid, cashflows) > 0`: IRR is higher → `lo = mid`\n4. If `npv(mid, cashflows) < 0`: IRR is lower → `hi = mid`\n5. Repeat ~1000 times for convergence\n\n### Decision Rule\n\n- **IRR > hurdle rate**: Accept the investment\n- **IRR < hurdle rate**: Reject the investment\n\n### Example\n\nFor cash flows [-1000, 300, 400, 500]: IRR ≈ 8.9%\n\nThis means the investment earns about 8.9% annually. If your required return is 10%, reject it (matches our NPV result).",
+   "starterCode": "def npv(rate, cashflows):\n    return sum(cf / (1 + rate) ** t for t, cf in enumerate(cashflows))\n\ndef irr(cashflows):\n    # Find the rate where npv(rate, cashflows) == 0 using bisection\n    # Use lo=-0.9999, hi=10.0, iterate 1000 times\n    pass",
+   "solution": "def npv(rate, cashflows):\n    return sum(cf / (1 + rate) ** t for t, cf in enumerate(cashflows))\n\ndef irr(cashflows):\n    lo, hi = -0.9999, 10.0\n    for _ in range(1000):\n        mid = (lo + hi) / 2\n        val = npv(mid, cashflows)\n        if abs(val) < 1e-10:\n            break\n        if val > 0:\n            lo = mid\n        else:\n            hi = mid\n    return (lo + hi) / 2",
+   "tests": [
+    {
+     "name": "irr([-1000, 300, 400, 500]) ≈ 0.089",
+     "code": "{{FUNC}}\nprint(round(irr([-1000, 300, 400, 500]), 4))",
+     "expected": "0.089\n"
+    },
+    {
+     "name": "irr([-1000, 200, 300, 600]) ≈ 0.0414",
+     "code": "{{FUNC}}\nprint(round(irr([-1000, 200, 300, 600]), 4))",
+     "expected": "0.0414\n"
+    },
+    {
+     "name": "irr([-500, 100, 200, 300]) ≈ 0.0821",
+     "code": "{{FUNC}}\nprint(round(irr([-500, 100, 200, 300]), 4))",
+     "expected": "0.0821\n"
+    }
+   ]
+  },
+  {
+   "id": "bond-pricing",
+   "title": "Bond Pricing",
+   "chapterId": "bond-math",
+   "content": "## Bond Pricing\n\nA **bond** is a fixed-income instrument that pays periodic coupon payments and returns the face value at maturity.\n\n### Bond Price Formula\n\n$$P = \\sum_{t=1}^{n} \\frac{C}{(1+y)^t} + \\frac{F}{(1+y)^n}$$\n\nWhere:\n- $P$ = bond price\n- $C$ = coupon payment = Face × Coupon Rate\n- $F$ = face value (par value)\n- $y$ = yield to maturity (YTM)\n- $n$ = number of periods\n\n### Price vs. Yield Relationship\n\n- **At par**: Coupon rate = YTM → Price = Face value\n- **At discount**: Coupon rate < YTM → Price < Face value\n- **At premium**: Coupon rate > YTM → Price > Face value\n\n### Example\n\nBond: Face = $1000, Coupon = 5%, YTM = 6%, 10 years:\n$$P = \\sum_{t=1}^{10} \\frac{50}{1.06^t} + \\frac{1000}{1.06^{10}} = \\$926.40$$\n\nThe bond trades at a discount because its coupon (5%) is below the market yield (6%).",
+   "starterCode": "def bond_price(face, coupon_rate, ytm, n):\n    # Price a coupon bond\n    # Coupon = face * coupon_rate paid each period\n    # Face value returned at period n\n    pass",
+   "solution": "def bond_price(face, coupon_rate, ytm, n):\n    coupon = face * coupon_rate\n    price = sum(coupon / (1 + ytm) ** t for t in range(1, n + 1))\n    price += face / (1 + ytm) ** n\n    return price",
+   "tests": [
+    {
+     "name": "bond_price(1000, 0.05, 0.05, 10) = 1000.0 (at par)",
+     "code": "{{FUNC}}\nprint(round(bond_price(1000, 0.05, 0.05, 10), 4))",
+     "expected": "1000.0\n"
+    },
+    {
+     "name": "bond_price(1000, 0.05, 0.06, 10) ≈ 926.3991 (discount)",
+     "code": "{{FUNC}}\nprint(round(bond_price(1000, 0.05, 0.06, 10), 4))",
+     "expected": "926.3991\n"
+    },
+    {
+     "name": "bond_price(1000, 0.05, 0.04, 10) ≈ 1081.109 (premium)",
+     "code": "{{FUNC}}\nprint(round(bond_price(1000, 0.05, 0.04, 10), 4))",
+     "expected": "1081.109\n"
+    },
+    {
+     "name": "bond_price(1000, 0.08, 0.06, 5) ≈ 1084.2473",
+     "code": "{{FUNC}}\nprint(round(bond_price(1000, 0.08, 0.06, 5), 4))",
+     "expected": "1084.2473\n"
+    }
+   ]
+  },
+  {
+   "id": "bond-duration",
+   "title": "Bond Duration",
+   "chapterId": "bond-math",
+   "content": "## Bond Duration\n\n**Duration** measures a bond's sensitivity to interest rate changes and its weighted-average time to receive cash flows.\n\n### Macaulay Duration\n\n$$D_{Mac} = \\frac{\\sum_{t=1}^{n} t \\cdot \\frac{CF_t}{(1+y)^t}}{P}$$\n\nThis is the weighted average of when cash flows arrive, weighted by their present values.\n\n### Modified Duration\n\n$$D_{Mod} = \\frac{D_{Mac}}{1 + y}$$\n\nModified duration approximates the **percentage price change** for a 1% change in yield:\n\n$$\\frac{\\Delta P}{P} \\approx -D_{Mod} \\cdot \\Delta y$$\n\n### Example\n\nA 10-year, 5% coupon bond at 5% YTM has:\n- Macaulay Duration ≈ 8.11 years\n- Modified Duration ≈ 7.72\n\nSo if yields rise by 1%, the bond price falls by approximately 7.72%.\n\n### Key Insights\n\n- Zero-coupon bonds have duration = maturity\n- Higher coupon → shorter duration (more early cash flows)\n- Higher yield → shorter duration",
+   "starterCode": "def bond_price(face, coupon_rate, ytm, n):\n    coupon = face * coupon_rate\n    price = sum(coupon / (1 + ytm) ** t for t in range(1, n + 1))\n    price += face / (1 + ytm) ** n\n    return price\n\ndef macaulay_duration(face, coupon_rate, ytm, n):\n    # Weighted average time to receive cash flows, weighted by PV\n    pass\n\ndef modified_duration(face, coupon_rate, ytm, n):\n    # Macaulay duration / (1 + ytm)\n    pass",
+   "solution": "def bond_price(face, coupon_rate, ytm, n):\n    coupon = face * coupon_rate\n    price = sum(coupon / (1 + ytm) ** t for t in range(1, n + 1))\n    price += face / (1 + ytm) ** n\n    return price\n\ndef macaulay_duration(face, coupon_rate, ytm, n):\n    coupon = face * coupon_rate\n    price = bond_price(face, coupon_rate, ytm, n)\n    weighted = sum(t * coupon / (1 + ytm) ** t for t in range(1, n + 1))\n    weighted += n * face / (1 + ytm) ** n\n    return weighted / price\n\ndef modified_duration(face, coupon_rate, ytm, n):\n    return macaulay_duration(face, coupon_rate, ytm, n) / (1 + ytm)",
+   "tests": [
+    {
+     "name": "macaulay_duration(1000, 0.05, 0.05, 10) ≈ 8.1078",
+     "code": "{{FUNC}}\nprint(round(macaulay_duration(1000, 0.05, 0.05, 10), 4))",
+     "expected": "8.1078\n"
+    },
+    {
+     "name": "modified_duration(1000, 0.05, 0.05, 10) ≈ 7.7217",
+     "code": "{{FUNC}}\nprint(round(modified_duration(1000, 0.05, 0.05, 10), 4))",
+     "expected": "7.7217\n"
+    },
+    {
+     "name": "macaulay_duration(1000, 0.08, 0.06, 5) ≈ 4.3422",
+     "code": "{{FUNC}}\nprint(round(macaulay_duration(1000, 0.08, 0.06, 5), 4))",
+     "expected": "4.3422\n"
+    },
+    {
+     "name": "modified_duration(1000, 0.08, 0.06, 5) ≈ 4.0964",
+     "code": "{{FUNC}}\nprint(round(modified_duration(1000, 0.08, 0.06, 5), 4))",
+     "expected": "4.0964\n"
+    }
+   ]
+  },
+  {
+   "id": "bond-convexity",
+   "title": "Bond Convexity",
+   "chapterId": "bond-math",
+   "content": "## Bond Convexity\n\n**Convexity** is the second-order measure of a bond's price sensitivity to yield changes. It captures the curvature in the price-yield relationship.\n\n### Full Price Change Approximation\n\n$$\\frac{\\Delta P}{P} \\approx -D_{Mod} \\cdot \\Delta y + \\frac{1}{2} \\cdot C \\cdot (\\Delta y)^2$$\n\nThe convexity term always adds value (positive for standard bonds), meaning bonds gain more when yields fall than they lose when yields rise.\n\n### Convexity Formula\n\n$$C = \\frac{1}{P} \\sum_{t=1}^{n} \\frac{t(t+1) \\cdot CF_t}{(1+y)^{t+2}}$$\n\nFor a coupon bond:\n\n$$C = \\frac{1}{P} \\left[ \\sum_{t=1}^{n} \\frac{t(t+1) \\cdot C}{(1+y)^{t+2}} + \\frac{n(n+1) \\cdot F}{(1+y)^{n+2}} \\right]$$\n\n### Properties\n\n- Longer maturity → higher convexity\n- Lower coupon → higher convexity\n- Lower yield → higher convexity\n- Convexity is always positive for standard bonds",
+   "starterCode": "def bond_price(face, coupon_rate, ytm, n):\n    coupon = face * coupon_rate\n    price = sum(coupon / (1 + ytm) ** t for t in range(1, n + 1))\n    price += face / (1 + ytm) ** n\n    return price\n\ndef bond_convexity(face, coupon_rate, ytm, n):\n    # Second-order sensitivity: sum of t*(t+1)*CF/(1+y)^(t+2) divided by price\n    pass",
+   "solution": "def bond_price(face, coupon_rate, ytm, n):\n    coupon = face * coupon_rate\n    price = sum(coupon / (1 + ytm) ** t for t in range(1, n + 1))\n    price += face / (1 + ytm) ** n\n    return price\n\ndef bond_convexity(face, coupon_rate, ytm, n):\n    coupon = face * coupon_rate\n    price = bond_price(face, coupon_rate, ytm, n)\n    conv = sum(t * (t + 1) * coupon / (1 + ytm) ** (t + 2) for t in range(1, n + 1))\n    conv += n * (n + 1) * face / (1 + ytm) ** (n + 2)\n    return conv / price",
+   "tests": [
+    {
+     "name": "bond_convexity(1000, 0.05, 0.05, 10) ≈ 74.9977",
+     "code": "{{FUNC}}\nprint(round(bond_convexity(1000, 0.05, 0.05, 10), 4))",
+     "expected": "74.9977\n"
+    },
+    {
+     "name": "bond_convexity(1000, 0.08, 0.06, 5) ≈ 22.05",
+     "code": "{{FUNC}}\nprint(round(bond_convexity(1000, 0.08, 0.06, 5), 4))",
+     "expected": "22.05\n"
+    },
+    {
+     "name": "bond_convexity(1000, 0.05, 0.06, 10) ≈ 72.5693",
+     "code": "{{FUNC}}\nprint(round(bond_convexity(1000, 0.05, 0.06, 10), 4))",
+     "expected": "72.5693\n"
+    }
+   ]
+  },
+  {
+   "id": "ytm",
+   "title": "Yield to Maturity",
+   "chapterId": "bond-math",
+   "content": "## Yield to Maturity\n\n**Yield to Maturity (YTM)** is the single discount rate that equates a bond's present value of cash flows to its market price. It is the bond's implied rate of return if held to maturity.\n\n$$P = \\sum_{t=1}^{n} \\frac{C}{(1+y)^t} + \\frac{F}{(1+y)^n}$$\n\nThere is no algebraic solution for $y$, so we solve numerically using **bisection search**.\n\n### Bisection Algorithm\n\n1. Set bounds: `lo = 0.0001`, `hi = 0.9999`\n2. Compute `mid = (lo + hi) / 2`\n3. If `bond_price(mid) > market_price`: yield must be higher → `lo = mid`\n4. If `bond_price(mid) < market_price`: yield must be lower → `hi = mid`\n5. Repeat ~1000 times\n\n### Known Relationships\n\n- If price = face value → YTM = coupon rate\n- If price < face value → YTM > coupon rate\n- If price > face value → YTM < coupon rate\n\nThese help sanity-check your implementation.",
+   "starterCode": "def bond_price(face, coupon_rate, ytm, n):\n    coupon = face * coupon_rate\n    price = sum(coupon / (1 + ytm) ** t for t in range(1, n + 1))\n    price += face / (1 + ytm) ** n\n    return price\n\ndef ytm(price, face, coupon_rate, n):\n    # Find the yield where bond_price equals the given market price\n    # Use bisection with lo=0.0001, hi=0.9999, 1000 iterations\n    pass",
+   "solution": "def bond_price(face, coupon_rate, y, n):\n    coupon = face * coupon_rate\n    price = sum(coupon / (1 + y) ** t for t in range(1, n + 1))\n    price += face / (1 + y) ** n\n    return price\n\ndef ytm(price, face, coupon_rate, n):\n    lo, hi = 0.0001, 0.9999\n    for _ in range(1000):\n        mid = (lo + hi) / 2\n        p = bond_price(face, coupon_rate, mid, n)\n        if abs(p - price) < 1e-10:\n            break\n        if p > price:\n            lo = mid\n        else:\n            hi = mid\n    return (lo + hi) / 2",
+   "tests": [
+    {
+     "name": "ytm(1000, 1000, 0.05, 10) = 0.05 (at par)",
+     "code": "{{FUNC}}\nprint(round(ytm(1000, 1000, 0.05, 10), 4))",
+     "expected": "0.05\n"
+    },
+    {
+     "name": "ytm(926.3991, 1000, 0.05, 10) = 0.06 (discount)",
+     "code": "{{FUNC}}\nprint(round(ytm(926.3991, 1000, 0.05, 10), 4))",
+     "expected": "0.06\n"
+    },
+    {
+     "name": "ytm(1081.109, 1000, 0.05, 10) = 0.04 (premium)",
+     "code": "{{FUNC}}\nprint(round(ytm(1081.109, 1000, 0.05, 10), 4))",
+     "expected": "0.04\n"
+    },
+    {
+     "name": "ytm(1084.2473, 1000, 0.08, 5) = 0.06",
+     "code": "{{FUNC}}\nprint(round(ytm(1084.2473, 1000, 0.08, 5), 4))",
+     "expected": "0.06\n"
+    }
+   ]
+  },
+  {
+   "id": "spot-rates",
+   "title": "Spot Rates & Zero Curve",
+   "chapterId": "interest-rate-models",
+   "content": "## Spot Rates & Zero Curve\n\nA **spot rate** (or zero rate) is the yield on a zero-coupon bond — the return on a single cash flow at a specific future date.\n\n### Zero-Coupon Bond Pricing\n\nA zero-coupon bond pays only face value $F$ at maturity, with no coupons:\n\n$$P = \\frac{F}{(1 + s_n)^n}$$\n\nSolving for the spot rate $s_n$:\n\n$$s_n = \\left(\\frac{F}{P}\\right)^{1/n} - 1$$\n\n### Zero Curve\n\nThe **zero curve** (or spot curve) plots spot rates across maturities. It shows the pure time value of money at each horizon, free of coupon reinvestment assumptions.\n\nUnlike YTM (which blends rates across periods), each spot rate is a clean rate for exactly that time horizon.\n\n### Examples\n\n| Price | Face | Maturity | Spot Rate |\n|-------|------|----------|-----------|\n| 975   | 1000 | 1 year   | 2.56%     |\n| 950   | 1000 | 2 years  | 2.60%     |\n| 900   | 1000 | 5 years  | 2.13%     |",
+   "starterCode": "def spot_rate(price, face, n):\n    # Compute the n-period spot rate from a zero-coupon bond price\n    pass",
+   "solution": "def spot_rate(price, face, n):\n    return (face / price) ** (1 / n) - 1",
+   "tests": [
+    {
+     "name": "spot_rate(950, 1000, 2) ≈ 0.026",
+     "code": "{{FUNC}}\nprint(round(spot_rate(950, 1000, 2), 4))",
+     "expected": "0.026\n"
+    },
+    {
+     "name": "spot_rate(900, 1000, 5) ≈ 0.0213",
+     "code": "{{FUNC}}\nprint(round(spot_rate(900, 1000, 5), 4))",
+     "expected": "0.0213\n"
+    },
+    {
+     "name": "spot_rate(800, 1000, 10) ≈ 0.0226",
+     "code": "{{FUNC}}\nprint(round(spot_rate(800, 1000, 10), 4))",
+     "expected": "0.0226\n"
+    },
+    {
+     "name": "spot_rate(975, 1000, 1) ≈ 0.0256",
+     "code": "{{FUNC}}\nprint(round(spot_rate(975, 1000, 1), 4))",
+     "expected": "0.0256\n"
+    }
+   ]
+  },
+  {
+   "id": "forward-rates",
+   "title": "Forward Rates",
+   "chapterId": "interest-rate-models",
+   "content": "## Forward Rates\n\nA **forward rate** is the implied future interest rate between two time periods, derived from current spot rates.\n\n### No-Arbitrage Derivation\n\nAn investor can either:\n1. Invest for $t_2$ years at spot rate $s_2$\n2. Invest for $t_1$ years at $s_1$, then roll over at forward rate $f$\n\nNo-arbitrage requires both strategies to produce the same result:\n\n$$(1 + s_2)^{t_2} = (1 + s_1)^{t_1} \\cdot (1 + f)^{t_2 - t_1}$$\n\n### Forward Rate Formula\n\n$$f(t_1, t_2) = \\left(\\frac{(1 + s_2)^{t_2}}{(1 + s_1)^{t_1}}\\right)^{\\frac{1}{t_2 - t_1}} - 1$$\n\n### Example\n\nSpot rates: 1-year = 3%, 2-year = 4%\n\n$$f(1, 2) = \\frac{1.04^2}{1.03^1} - 1 = \\frac{1.0816}{1.03} - 1 \\approx 5.01\\%$$\n\nThe market implies a 1-year rate of 5.01% starting one year from now.\n\n### Interpretation\n\nIf the forward rate exceeds current short rates, the market expects rates to rise.",
+   "starterCode": "def forward_rate(s1, s2, t1, t2):\n    # Implied forward rate from t1 to t2, given spot rates s1 (at t1) and s2 (at t2)\n    pass",
+   "solution": "def forward_rate(s1, s2, t1, t2):\n    return ((1 + s2) ** t2 / (1 + s1) ** t1) ** (1 / (t2 - t1)) - 1",
+   "tests": [
+    {
+     "name": "forward_rate(0.03, 0.04, 1, 2) ≈ 0.0501",
+     "code": "{{FUNC}}\nprint(round(forward_rate(0.03, 0.04, 1, 2), 4))",
+     "expected": "0.0501\n"
+    },
+    {
+     "name": "forward_rate(0.04, 0.05, 2, 3) ≈ 0.0703",
+     "code": "{{FUNC}}\nprint(round(forward_rate(0.04, 0.05, 2, 3), 4))",
+     "expected": "0.0703\n"
+    },
+    {
+     "name": "forward_rate(0.03, 0.05, 1, 3) ≈ 0.0601",
+     "code": "{{FUNC}}\nprint(round(forward_rate(0.03, 0.05, 1, 3), 4))",
+     "expected": "0.0601\n"
+    },
+    {
+     "name": "forward_rate(0.05, 0.06, 3, 5) ≈ 0.0752",
+     "code": "{{FUNC}}\nprint(round(forward_rate(0.05, 0.06, 3, 5), 4))",
+     "expected": "0.0752\n"
+    }
+   ]
+  },
+  {
+   "id": "bootstrapping",
+   "title": "Bootstrapping Yield Curve",
+   "chapterId": "interest-rate-models",
+   "content": "## Bootstrapping the Yield Curve\n\n**Bootstrapping** extracts spot rates from par bond prices iteratively. A **par bond** is priced at face value (price = 1), so its coupon rate equals its YTM.\n\n### Algorithm\n\nFor a par bond maturing in year $n$ with par rate $p_n$, and normalized face value = 1:\n\n$$1 = p_n \\sum_{t=1}^{n-1} d_t + (1 + p_n) \\cdot d_n$$\n\nWhere $d_t = \\frac{1}{(1+s_t)^t}$ is the discount factor at time $t$.\n\nSolving for $d_n$ (the unknown discount factor for year $n$):\n\n$$d_n = \\frac{1 - p_n \\sum_{t=1}^{n-1} d_t}{1 + p_n}$$\n\nThen: $s_n = d_n^{-1/n} - 1$\n\n### Step-by-Step\n\n1. Year 1: $s_1 = p_1$ (trivially, the 1-year par rate is the 1-year spot rate)\n2. Year 2: Use $s_1$ to compute $d_1$, solve for $d_2$, then $s_2$\n3. Year 3: Use $s_1, s_2$ to compute $d_1, d_2$, solve for $d_3$, then $s_3$\n4. Continue iterating...",
+   "starterCode": "def bootstrap_spot_rates(par_rates):\n    # Given a list of annual par rates [p1, p2, ...],\n    # return a list of spot rates [s1, s2, ...]\n    # Year 1: spot rate = par rate\n    # Year n: solve for discount factor using known spot rates\n    pass",
+   "solution": "def bootstrap_spot_rates(par_rates):\n    spot_rates = []\n    for i, par in enumerate(par_rates):\n        n = i + 1\n        if i == 0:\n            spot_rates.append(par)\n        else:\n            sum_dfs = sum(1 / (1 + spot_rates[j]) ** (j + 1) for j in range(i))\n            df_n = (1 - par * sum_dfs) / (1 + par)\n            spot_n = (1 / df_n) ** (1 / n) - 1\n            spot_rates.append(spot_n)\n    return spot_rates",
+   "tests": [
+    {
+     "name": "bootstrap [0.03, 0.035, 0.04] → [0.03, 0.0351, 0.0403]",
+     "code": "{{FUNC}}\nresult = bootstrap_spot_rates([0.03, 0.035, 0.04])\nfor r in result:\n    print(round(r, 4))",
+     "expected": "0.03\n0.0351\n0.0403\n"
+    },
+    {
+     "name": "bootstrap [0.04, 0.045, 0.05, 0.055] → [0.04, 0.0451, 0.0503, 0.0557]",
+     "code": "{{FUNC}}\nresult = bootstrap_spot_rates([0.04, 0.045, 0.05, 0.055])\nfor r in result:\n    print(round(r, 4))",
+     "expected": "0.04\n0.0451\n0.0503\n0.0557\n"
+    },
+    {
+     "name": "bootstrap [0.05] → [0.05] (single rate)",
+     "code": "{{FUNC}}\nresult = bootstrap_spot_rates([0.05])\nfor r in result:\n    print(round(r, 4))",
+     "expected": "0.05\n"
+    }
+   ]
+  },
+  {
+   "id": "continuous-compounding",
+   "title": "Continuous Compounding",
+   "chapterId": "interest-rate-models",
+   "content": "## Continuous Compounding\n\n**Continuous compounding** is the limit of compounding $n$ times per year as $n \\to \\infty$:\n\n$$\\lim_{n \\to \\infty} \\left(1 + \\frac{r}{n}\\right)^{nt} = e^{rt}$$\n\n### Continuous Future Value & Present Value\n\n$$FV = PV \\cdot e^{rt}$$\n$$PV = FV \\cdot e^{-rt}$$\n\nThis is widely used in derivatives pricing, stochastic calculus, and option theory.\n\n### Converting Between Rates\n\nA discrete rate $r_d$ compounded $n$ times per year is equivalent to continuous rate $r_c$:\n\n$$r_c = n \\cdot \\ln\\left(1 + \\frac{r_d}{n}\\right)$$\n\nFor annual compounding ($n = 1$):\n$$r_c = \\ln(1 + r_d)$$\n\n### Example\n\n$1000 invested at 5% continuously for 2 years:\n$$FV = 1000 \\cdot e^{0.05 \\times 2} = 1000 \\cdot e^{0.1} \\approx \\$1105.17$$\n\nUse Python's `math.exp()` and `math.log()` functions.",
+   "starterCode": "import math\n\ndef cont_fv(pv, r, t):\n    # Future value with continuous compounding\n    pass\n\ndef cont_pv(fv, r, t):\n    # Present value with continuous compounding\n    pass\n\ndef disc_to_cont(r_disc, n):\n    # Convert discrete rate (compounded n times/year) to equivalent continuous rate\n    pass",
+   "solution": "import math\n\ndef cont_fv(pv, r, t):\n    return pv * math.exp(r * t)\n\ndef cont_pv(fv, r, t):\n    return fv * math.exp(-r * t)\n\ndef disc_to_cont(r_disc, n):\n    return n * math.log(1 + r_disc / n)",
+   "tests": [
+    {
+     "name": "cont_fv(1000, 0.05, 2) ≈ 1105.1709",
+     "code": "{{FUNC}}\nprint(round(cont_fv(1000, 0.05, 2), 4))",
+     "expected": "1105.1709\n"
+    },
+    {
+     "name": "cont_pv(1000, 0.05, 2) ≈ 904.8374",
+     "code": "{{FUNC}}\nprint(round(cont_pv(1000, 0.05, 2), 4))",
+     "expected": "904.8374\n"
+    },
+    {
+     "name": "disc_to_cont(0.05, 1) ≈ 0.04879",
+     "code": "{{FUNC}}\nprint(round(disc_to_cont(0.05, 1), 6))",
+     "expected": "0.04879\n"
+    },
+    {
+     "name": "disc_to_cont(0.05, 12) ≈ 0.049896",
+     "code": "{{FUNC}}\nprint(round(disc_to_cont(0.05, 12), 6))",
+     "expected": "0.049896\n"
+    }
+   ]
+  },
+  {
+   "id": "discount-factors",
+   "title": "Discount Factors",
+   "chapterId": "yield-curves",
+   "content": "## Discount Factors\n\nA **discount factor** $d(t)$ is the present value of $1 received at time $t$. It is the building block for pricing all fixed-income instruments.\n\n### Discrete Compounding\n\n$$d(t) = \\frac{1}{(1+r)^t}$$\n\n### Continuous Compounding\n\n$$d(t) = e^{-rt}$$\n\n### Relationship to Spot Rates\n\nThe discount factor and spot rate are equivalent representations of the same information:\n- Given $d(t)$, the spot rate is: $s = d(t)^{-1/t} - 1$\n- Given $s$, the discount factor is: $d(t) = 1/(1+s)^t$\n\n### Applications\n\nAny fixed-income price can be written as:\n\n$$P = \\sum_t CF_t \\cdot d(t)$$\n\nDiscount factors provide a model-free way to price instruments once the yield curve is known.\n\n### Example\n\nAt 5% annual rate:\n- $d(1) = 1/1.05 \\approx 0.9524$\n- $d(5) = 1/1.05^5 \\approx 0.7835$\n- $d_{cont}(1) = e^{-0.05} \\approx 0.9512$",
+   "starterCode": "import math\n\ndef discount_factor(r, t):\n    # Discrete discount factor: 1/(1+r)^t\n    pass\n\ndef discount_factor_cont(r, t):\n    # Continuous discount factor: exp(-r*t)\n    pass",
+   "solution": "import math\n\ndef discount_factor(r, t):\n    return 1 / (1 + r) ** t\n\ndef discount_factor_cont(r, t):\n    return math.exp(-r * t)",
+   "tests": [
+    {
+     "name": "discount_factor(0.05, 1) ≈ 0.9524",
+     "code": "{{FUNC}}\nprint(round(discount_factor(0.05, 1), 4))",
+     "expected": "0.9524\n"
+    },
+    {
+     "name": "discount_factor(0.05, 5) ≈ 0.7835",
+     "code": "{{FUNC}}\nprint(round(discount_factor(0.05, 5), 4))",
+     "expected": "0.7835\n"
+    },
+    {
+     "name": "discount_factor_cont(0.05, 1) ≈ 0.9512",
+     "code": "{{FUNC}}\nprint(round(discount_factor_cont(0.05, 1), 4))",
+     "expected": "0.9512\n"
+    },
+    {
+     "name": "discount_factor_cont(0.05, 5) ≈ 0.7788",
+     "code": "{{FUNC}}\nprint(round(discount_factor_cont(0.05, 5), 4))",
+     "expected": "0.7788\n"
+    }
+   ]
+  },
+  {
+   "id": "vasicek-model",
+   "title": "Vasicek Interest Rate Model",
+   "chapterId": "yield-curves",
+   "content": "## Vasicek Interest Rate Model\n\nThe **Vasicek model** (1977) is the first equilibrium interest rate model. It describes how short rates evolve over time with mean reversion.\n\n### Stochastic Differential Equation\n\n$$dr = \\kappa(\\theta - r) \\, dt + \\sigma \\, dW$$\n\nWhere:\n- $r$ = current short rate\n- $\\kappa$ = mean reversion speed\n- $\\theta$ = long-run mean (equilibrium rate)\n- $\\sigma$ = volatility\n- $dW$ = Brownian motion increment ($\\sim \\mathcal{N}(0, dt)$)\n\n### Discrete-Time Approximation\n\nFor a small time step $\\Delta t$ with a standard normal draw $\\Delta W$:\n\n$$r_{t+\\Delta t} = r_t + \\kappa(\\theta - r_t)\\Delta t + \\sigma\\sqrt{\\Delta t} \\cdot \\Delta W$$\n\n### Analytical Zero-Coupon Bond Price\n\nThe Vasicek model has a closed-form bond price:\n\n$$P(0,T) = A(T) \\cdot e^{-B(T) \\cdot r_0}$$\n\n$$B(T) = \\frac{1 - e^{-\\kappa T}}{\\kappa}$$\n\n$$A(T) = \\exp\\left[\\left(\\theta - \\frac{\\sigma^2}{2\\kappa^2}\\right)(B(T) - T) - \\frac{\\sigma^2 B(T)^2}{4\\kappa}\\right]$$\n\nUse `math.exp()` and `math.sqrt()` for implementation.",
+   "starterCode": "import math\n\ndef vasicek_rate(r0, kappa, theta, sigma, dt, dW):\n    # One-step Vasicek rate update\n    # r0 + kappa*(theta-r0)*dt + sigma*sqrt(dt)*dW\n    pass\n\ndef vasicek_bond_price(r0, kappa, theta, sigma, T):\n    # Analytical zero-coupon bond price under Vasicek model\n    # B(T) = (1 - exp(-kappa*T)) / kappa\n    # A(T) = exp((theta - sigma^2/(2*kappa^2))*(B-T) - sigma^2*B^2/(4*kappa))\n    # P = A * exp(-B * r0)\n    pass",
+   "solution": "import math\n\ndef vasicek_rate(r0, kappa, theta, sigma, dt, dW):\n    return r0 + kappa * (theta - r0) * dt + sigma * math.sqrt(dt) * dW\n\ndef vasicek_bond_price(r0, kappa, theta, sigma, T):\n    B = (1 - math.exp(-kappa * T)) / kappa\n    A = math.exp((theta - sigma ** 2 / (2 * kappa ** 2)) * (B - T) - sigma ** 2 * B ** 2 / (4 * kappa))\n    return A * math.exp(-B * r0)",
+   "tests": [
+    {
+     "name": "vasicek_rate(0.05, 0.1, 0.05, 0.02, 1/252, 0.5) ≈ 0.05063",
+     "code": "{{FUNC}}\nprint(round(vasicek_rate(0.05, 0.1, 0.05, 0.02, 1/252, 0.5), 6))",
+     "expected": "0.05063\n"
+    },
+    {
+     "name": "vasicek_bond_price(0.05, 0.5, 0.05, 0.1, 1.0) ≈ 0.952338",
+     "code": "{{FUNC}}\nprint(round(vasicek_bond_price(0.05, 0.5, 0.05, 0.1, 1.0), 6))",
+     "expected": "0.952338\n"
+    },
+    {
+     "name": "vasicek_rate(0.03, 0.2, 0.06, 0.01, 1/252, -0.5) ≈ 0.029709",
+     "code": "{{FUNC}}\nprint(round(vasicek_rate(0.03, 0.2, 0.06, 0.01, 1/252, -0.5), 6))",
+     "expected": "0.029709\n"
+    },
+    {
+     "name": "vasicek_bond_price(0.03, 0.3, 0.06, 0.05, 2.0) ≈ 0.929876",
+     "code": "{{FUNC}}\nprint(round(vasicek_bond_price(0.03, 0.3, 0.06, 0.05, 2.0), 6))",
+     "expected": "0.929876\n"
+    }
+   ]
+  },
+  {
+   "id": "par-swap-rates",
+   "title": "Par Rates & Swap Rates",
+   "chapterId": "yield-curves",
+   "content": "## Par Rates & Swap Rates\n\n### Par Rate\n\nThe **par rate** for maturity $n$ is the coupon rate that makes a bond price exactly equal to its face value (price = 1):\n\n$$1 = p_n \\sum_{t=1}^{n} d(t) + d(n)$$\n\nSolving for $p_n$:\n\n$$p_n = \\frac{1 - d(n)}{\\sum_{t=1}^{n} d(t)}$$\n\nWhere $d(t) = \\frac{1}{(1 + s_t)^t}$ is the discount factor at time $t$.\n\n### Swap Rate\n\nAn **interest rate swap** exchanges fixed payments for floating rate payments. The **swap rate** is the fixed rate that makes the swap's NPV equal to zero.\n\nThe swap rate formula is identical to the par rate formula:\n\n$$\\text{Swap Rate} = \\frac{1 - d(n)}{\\sum_{t=1}^{n} d(t)}$$\n\n### Intuition\n\nBoth formulas have the same structure because a fixed-rate bond and a swap have the same cash flow structure at inception:\n- Numerator: $1 - d(n)$ = the net difference between the initial notional and the final discounted payment\n- Denominator: sum of discount factors = the annuity factor\n\nA rising yield curve means longer swap rates exceed shorter ones.",
+   "starterCode": "def par_rate(spot_rates):\n    # Compute the par rate given a list of spot rates [s1, s2, ..., sn]\n    # d(t) = 1/(1+s_t)^t\n    # par = (1 - d(n)) / sum(d(t))\n    pass\n\ndef swap_rate(spot_rates):\n    # Fixed rate making swap NPV = 0 (same formula as par rate)\n    pass",
+   "solution": "def par_rate(spot_rates):\n    n = len(spot_rates)\n    dfs = [1 / (1 + s) ** (i + 1) for i, s in enumerate(spot_rates)]\n    return (1 - dfs[-1]) / sum(dfs)\n\ndef swap_rate(spot_rates):\n    return par_rate(spot_rates)",
+   "tests": [
+    {
+     "name": "par_rate([0.03, 0.035, 0.04]) ≈ 0.0397",
+     "code": "{{FUNC}}\nprint(round(par_rate([0.03, 0.035, 0.04]), 4))",
+     "expected": "0.0397\n"
+    },
+    {
+     "name": "swap_rate([0.04, 0.045, 0.05, 0.055]) ≈ 0.0543",
+     "code": "{{FUNC}}\nprint(round(swap_rate([0.04, 0.045, 0.05, 0.055]), 4))",
+     "expected": "0.0543\n"
+    },
+    {
+     "name": "par_rate([0.05, 0.055, 0.06]) ≈ 0.0596",
+     "code": "{{FUNC}}\nprint(round(par_rate([0.05, 0.055, 0.06]), 4))",
+     "expected": "0.0596\n"
+    },
+    {
+     "name": "swap_rate([0.03, 0.04, 0.05]) ≈ 0.0493",
+     "code": "{{FUNC}}\nprint(round(swap_rate([0.03, 0.04, 0.05]), 4))",
+     "expected": "0.0493\n"
+    }
+   ]
+  }
+ ]
+}

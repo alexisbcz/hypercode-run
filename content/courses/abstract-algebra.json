@@ -1,0 +1,427 @@
+{
+ "id": "abstract-algebra",
+ "title": "Abstract Algebra in Python",
+ "description": "Learn abstract algebra from scratch — groups, rings, fields, homomorphisms, and symmetry. Implement algebraic structures in Python.",
+ "icon": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" class=\"shrink-0 text-muted-foreground/40 transition-all group-hover:text-foreground group-hover:translate-x-0.5\"><path d=\"M6 3.5L10.5 8L6 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+ "language": "python",
+ "runtimeLabel": "Pyodide",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "groups",
+   "title": "Group Theory"
+  },
+  {
+   "id": "homomorphisms",
+   "title": "Homomorphisms & Quotients"
+  },
+  {
+   "id": "rings",
+   "title": "Ring Theory"
+  },
+  {
+   "id": "fields",
+   "title": "Fields & Applications"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why Abstract Algebra?\n\nAbstract algebra studies the deep structure behind arithmetic, symmetry, and computation. It underpins modern cryptography, error-correcting codes, and theoretical computer science.\n\n- **Groups** — the simplest algebraic structure, capturing the essence of symmetry.\n- **Rings and fields** — generalize arithmetic from integers to polynomials and beyond.\n- **Homomorphisms** — structure-preserving maps that reveal hidden connections.\n- **Hands-on** — implement every concept in Python with immediate feedback.\n\n## What You Will Learn\n\n- Groups, subgroups, and group axioms\n- Cyclic groups and permutation groups\n- Rings, integral domains, and fields\n- Homomorphisms and isomorphisms\n- Quotient groups and the first isomorphism theorem\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## What's Next\n\nYou have completed the Abstract Algebra course. You can now reason about algebraic structures — groups, rings, and fields — and implement them in Python.\n\n## Go Deeper\n\n- **Galois theory** — the deep connection between field extensions and group theory.\n- **Cryptography** — RSA, elliptic curves, and lattice-based schemes all rely on abstract algebra.\n- **Category theory** — abstract algebra at a higher level of abstraction.\n- **Coding theory** — error-correcting codes built on finite fields.\n"
+ },
+ "lessons": [
+  {
+   "id": "sets-and-operations",
+   "title": "Sets & Binary Operations",
+   "chapterId": "groups",
+   "content": "## Sets & Binary Operations\n\nAbstract algebra studies **algebraic structures** — sets equipped with operations that satisfy certain axioms. Before we dive into groups, we need to understand binary operations and their properties.\n\n### Binary Operations\n\nA **binary operation** $*$ on a set $S$ is a function $*: S \\times S \\to S$. The operation is **closed** if for all $a, b \\in S$, we have $a * b \\in S$.\n\nFor example, addition on the integers $\\mathbb{Z}$ is a binary operation: for any two integers $a$ and $b$, $a + b$ is also an integer.\n\n### Modular Arithmetic as a Set\n\nThe set $\\mathbb{Z}_n = \\{0, 1, 2, \\ldots, n-1\\}$ with addition modulo $n$ is a fundamental example. We can represent this in Python:\n\n```python\ndef mod_add(a, b, n):\n    return (a + b) % n\n\ndef mod_mul(a, b, n):\n    return (a * b) % n\n```\n\n### Properties of Binary Operations\n\nA binary operation $*$ on $S$ may have these properties:\n\n- **Associative**: $(a * b) * c = a * (b * c)$ for all $a, b, c \\in S$\n- **Commutative**: $a * b = b * a$ for all $a, b \\in S$\n- **Identity element**: There exists $e \\in S$ such that $e * a = a * e = a$ for all $a$\n- **Inverse**: For each $a \\in S$, there exists $a^{-1} \\in S$ such that $a * a^{-1} = a^{-1} * a = e$\n\n### Cayley Table\n\nA **Cayley table** displays the results of a binary operation. For $\\mathbb{Z}_4$ under addition:\n\n| + | 0 | 1 | 2 | 3 |\n|---|---|---|---|---|\n| 0 | 0 | 1 | 2 | 3 |\n| 1 | 1 | 2 | 3 | 0 |\n| 2 | 2 | 3 | 0 | 1 |\n| 3 | 3 | 0 | 1 | 2 |\n\n### Your Task\n\nImplement `cayley_table(n)` that returns the Cayley table (as a list of lists) for addition modulo $n$, and `is_commutative(table)` that checks whether a Cayley table represents a commutative operation.",
+   "starterCode": "def cayley_table(n):\n    # Return an n x n list-of-lists for addition mod n\n    pass\n\ndef is_commutative(table):\n    # Check if table[i][j] == table[j][i] for all i, j\n    pass\n\ntable = cayley_table(4)\nfor row in table:\n    print(row)\nprint(is_commutative(table))\n",
+   "solution": "def cayley_table(n):\n    return [[(i + j) % n for j in range(n)] for i in range(n)]\n\ndef is_commutative(table):\n    n = len(table)\n    for i in range(n):\n        for j in range(n):\n            if table[i][j] != table[j][i]:\n                return False\n    return True\n\ntable = cayley_table(4)\nfor row in table:\n    print(row)\nprint(is_commutative(table))\n",
+   "tests": [
+    {
+     "name": "Cayley table for Z_4 and commutativity",
+     "expected": "[0, 1, 2, 3]\n[1, 2, 3, 0]\n[2, 3, 0, 1]\n[3, 0, 1, 2]\nTrue\n"
+    },
+    {
+     "name": "Cayley table for Z_3",
+     "code": "{{FUNC}}\ntable = cayley_table(3)\nfor row in table:\n    print(row)",
+     "expected": "[0, 1, 2]\n[1, 2, 0]\n[2, 0, 1]\n"
+    },
+    {
+     "name": "Non-commutative table detection",
+     "code": "{{FUNC}}\ntable = [[0, 1], [2, 0]]\nprint(is_commutative(table))",
+     "expected": "False\n"
+    }
+   ]
+  },
+  {
+   "id": "groups",
+   "title": "Groups",
+   "chapterId": "groups",
+   "content": "## Groups\n\nA **group** $(G, *)$ is a set $G$ with a binary operation $*$ satisfying four axioms:\n\n1. **Closure**: For all $a, b \\in G$, $a * b \\in G$\n2. **Associativity**: $(a * b) * c = a * (b * c)$\n3. **Identity**: There exists $e \\in G$ such that $e * a = a * e = a$ for all $a$\n4. **Inverse**: For each $a \\in G$, there exists $a^{-1}$ such that $a * a^{-1} = a^{-1} * a = e$\n\n### Example: $\\mathbb{Z}_n$ under Addition\n\nThe set $\\{0, 1, \\ldots, n-1\\}$ with addition modulo $n$ forms a group:\n- Identity: $0$\n- Inverse of $a$: $n - a$ (mod $n$)\n\n```python\ndef identity(n):\n    return 0\n\ndef inverse(a, n):\n    return (n - a) % n\n```\n\n### Verifying Group Axioms\n\nWe can check whether a given Cayley table satisfies the group axioms computationally:\n\n```python\ndef has_identity(table):\n    n = len(table)\n    for e in range(n):\n        if all(table[e][a] == a and table[a][e] == a for a in range(n)):\n            return e\n    return -1\n```\n\n### Order of a Group\n\nThe **order** of a group is the number of elements: $|G|$. The group $\\mathbb{Z}_n$ has order $n$.\n\n### Your Task\n\nImplement `verify_group(table)` that takes a Cayley table (list of lists using elements $\\{0, 1, \\ldots, n-1\\}$) and returns `True` if it defines a group. Check closure (all entries in range), associativity, identity, and inverses.",
+   "starterCode": "def verify_group(table):\n    n = len(table)\n    # Check closure: all entries in {0, ..., n-1}\n    # Find identity element\n    # Check associativity\n    # Check inverses\n    pass\n\n# Z_4 addition table (should be a group)\nz4 = [[(i + j) % 4 for j in range(4)] for i in range(4)]\nprint(verify_group(z4))\n\n# Not a group (no identity)\nbad = [[0, 0], [0, 0]]\nprint(verify_group(bad))\n",
+   "solution": "def verify_group(table):\n    n = len(table)\n    # Check closure\n    for i in range(n):\n        for j in range(n):\n            if table[i][j] < 0 or table[i][j] >= n:\n                return False\n    # Find identity\n    identity = -1\n    for e in range(n):\n        if all(table[e][a] == a and table[a][e] == a for a in range(n)):\n            identity = e\n            break\n    if identity == -1:\n        return False\n    # Check associativity\n    for a in range(n):\n        for b in range(n):\n            for c in range(n):\n                if table[table[a][b]][c] != table[a][table[b][c]]:\n                    return False\n    # Check inverses\n    for a in range(n):\n        found = False\n        for b in range(n):\n            if table[a][b] == identity and table[b][a] == identity:\n                found = True\n                break\n        if not found:\n            return False\n    return True\n\n# Z_4 addition table (should be a group)\nz4 = [[(i + j) % 4 for j in range(4)] for i in range(4)]\nprint(verify_group(z4))\n\n# Not a group (no identity)\nbad = [[0, 0], [0, 0]]\nprint(verify_group(bad))\n",
+   "tests": [
+    {
+     "name": "Z_4 is a group, bad table is not",
+     "expected": "True\nFalse\n"
+    },
+    {
+     "name": "Z_3 addition is a group",
+     "code": "{{FUNC}}\nz3 = [[(i + j) % 3 for j in range(3)] for i in range(3)]\nprint(verify_group(z3))",
+     "expected": "True\n"
+    },
+    {
+     "name": "Z_5 addition is a group",
+     "code": "{{FUNC}}\nz5 = [[(i + j) % 5 for j in range(5)] for i in range(5)]\nprint(verify_group(z5))",
+     "expected": "True\n"
+    },
+    {
+     "name": "Non-associative table is not a group",
+     "code": "{{FUNC}}\n# Identity is 0, but not associative\nt = [[0,1,2],[1,2,0],[2,0,1]]\nt[1][2] = 1\nprint(verify_group(t))",
+     "expected": "False\n"
+    }
+   ]
+  },
+  {
+   "id": "subgroups",
+   "title": "Subgroups",
+   "chapterId": "groups",
+   "content": "## Subgroups\n\nA **subgroup** $H$ of a group $(G, *)$ is a subset $H \\subseteq G$ that is itself a group under the same operation.\n\n### Subgroup Test\n\nA non-empty subset $H$ of $G$ is a subgroup if and only if for all $a, b \\in H$:\n$$a * b^{-1} \\in H$$\n\nThis single condition captures closure, identity, and inverses simultaneously.\n\n### Example: Subgroups of $\\mathbb{Z}_6$\n\nThe group $\\mathbb{Z}_6 = \\{0,1,2,3,4,5\\}$ under addition mod 6 has these subgroups:\n- $\\{0\\}$ — trivial subgroup\n- $\\{0, 3\\}$ — order 2\n- $\\{0, 2, 4\\}$ — order 3\n- $\\{0, 1, 2, 3, 4, 5\\}$ — the whole group\n\nNotice that the subgroup orders (1, 2, 3, 6) all divide $|G| = 6$. This is **Lagrange's theorem**, which we will prove later.\n\n### Finding Subgroups Computationally\n\nFor $\\mathbb{Z}_n$ under addition, a subset $H$ is a subgroup if:\n1. $0 \\in H$ (identity)\n2. For each $a \\in H$, $(n - a) \\% n \\in H$ (inverses)\n3. For each $a, b \\in H$, $(a + b) \\% n \\in H$ (closure)\n\n### Generated Subgroups\n\nThe subgroup **generated** by an element $a$, written $\\langle a \\rangle$, is the smallest subgroup containing $a$:\n\n$$\\langle a \\rangle = \\{e, a, a^2, a^3, \\ldots\\}$$\n\nIn $\\mathbb{Z}_n$, $\\langle a \\rangle = \\{0, a, 2a, 3a, \\ldots\\} \\pmod{n}$.\n\n### Your Task\n\nImplement `generated_subgroup(a, n)` that returns the sorted list of elements in $\\langle a \\rangle$ within $\\mathbb{Z}_n$, and `find_all_subgroups(n)` that returns all subgroups of $\\mathbb{Z}_n$ (each as a sorted list), sorted by size then lexicographically.",
+   "starterCode": "def generated_subgroup(a, n):\n    # Return sorted list of elements in <a> within Z_n\n    pass\n\ndef find_all_subgroups(n):\n    # Return all subgroups of Z_n, sorted by size then lex\n    pass\n\nprint(generated_subgroup(2, 6))\nprint(generated_subgroup(3, 6))\nsubs = find_all_subgroups(6)\nfor s in subs:\n    print(s)\n",
+   "solution": "def generated_subgroup(a, n):\n    subgroup = set()\n    x = 0\n    while True:\n        subgroup.add(x)\n        x = (x + a) % n\n        if x in subgroup:\n            break\n    return sorted(subgroup)\n\ndef find_all_subgroups(n):\n    seen = set()\n    result = []\n    for a in range(n):\n        sg = tuple(generated_subgroup(a, n))\n        if sg not in seen:\n            seen.add(sg)\n            result.append(list(sg))\n    result.sort(key=lambda s: (len(s), s))\n    return result\n\nprint(generated_subgroup(2, 6))\nprint(generated_subgroup(3, 6))\nsubs = find_all_subgroups(6)\nfor s in subs:\n    print(s)\n",
+   "tests": [
+    {
+     "name": "Generated subgroups of Z_6 and all subgroups",
+     "expected": "[0, 2, 4]\n[0, 3]\n[0]\n[0, 3]\n[0, 2, 4]\n[0, 1, 2, 3, 4, 5]\n"
+    },
+    {
+     "name": "Generated subgroup <1> in Z_5 is all of Z_5",
+     "code": "{{FUNC}}\nprint(generated_subgroup(1, 5))",
+     "expected": "[0, 1, 2, 3, 4]\n"
+    },
+    {
+     "name": "Subgroups of Z_4",
+     "code": "{{FUNC}}\nsubs = find_all_subgroups(4)\nfor s in subs:\n    print(s)",
+     "expected": "[0]\n[0, 2]\n[0, 1, 2, 3]\n"
+    }
+   ]
+  },
+  {
+   "id": "cyclic-groups",
+   "title": "Cyclic Groups",
+   "chapterId": "groups",
+   "content": "## Cyclic Groups\n\nA group $G$ is **cyclic** if there exists an element $g \\in G$ such that every element of $G$ can be written as a power of $g$:\n\n$$G = \\langle g \\rangle = \\{g^0, g^1, g^2, \\ldots\\}$$\n\nThe element $g$ is called a **generator** of $G$.\n\n### Order of an Element\n\nThe **order** of an element $a$ in a group $G$, written $\\text{ord}(a)$, is the smallest positive integer $k$ such that $a^k = e$ (identity).\n\nIn $\\mathbb{Z}_n$ under addition, the order of $a$ is:\n\n$$\\text{ord}(a) = \\frac{n}{\\gcd(a, n)}$$\n\n### Generators of $\\mathbb{Z}_n$\n\nAn element $a$ is a generator of $\\mathbb{Z}_n$ if and only if $\\gcd(a, n) = 1$. The number of generators equals $\\varphi(n)$ (Euler's totient function).\n\n```python\nfrom math import gcd\n\ndef order_in_Zn(a, n):\n    return n // gcd(a, n)\n\ndef generators_of_Zn(n):\n    return [a for a in range(n) if gcd(a, n) == 1]\n```\n\n### Fundamental Theorem of Cyclic Groups\n\nEvery subgroup of a cyclic group is cyclic. Furthermore, for each divisor $d$ of $n$, there is exactly one subgroup of $\\mathbb{Z}_n$ of order $d$.\n\n### Example: $\\mathbb{Z}_8$\n\n- Generators: $\\{1, 3, 5, 7\\}$ (elements coprime to 8)\n- Orders: $\\text{ord}(1) = 8$, $\\text{ord}(2) = 4$, $\\text{ord}(4) = 2$, $\\text{ord}(0) = 1$\n\n### Your Task\n\nImplement `element_order(a, n)` for the order of $a$ in $\\mathbb{Z}_n$, `is_cyclic_generator(a, n)` to check if $a$ generates $\\mathbb{Z}_n$, and `all_generators(n)` returning the sorted list of all generators.",
+   "starterCode": "def gcd(a, b):\n    while b:\n        a, b = b, a % b\n    return a\n\ndef element_order(a, n):\n    # Return the order of a in Z_n\n    pass\n\ndef is_cyclic_generator(a, n):\n    # Return True if a generates Z_n\n    pass\n\ndef all_generators(n):\n    # Return sorted list of all generators of Z_n\n    pass\n\nprint(element_order(2, 8))\nprint(element_order(3, 8))\nprint(all_generators(8))\nprint(all_generators(12))\n",
+   "solution": "def gcd(a, b):\n    while b:\n        a, b = b, a % b\n    return a\n\ndef element_order(a, n):\n    return n // gcd(a, n)\n\ndef is_cyclic_generator(a, n):\n    return gcd(a, n) == 1\n\ndef all_generators(n):\n    return [a for a in range(n) if is_cyclic_generator(a, n)]\n\nprint(element_order(2, 8))\nprint(element_order(3, 8))\nprint(all_generators(8))\nprint(all_generators(12))\n",
+   "tests": [
+    {
+     "name": "Orders and generators of Z_8 and Z_12",
+     "expected": "4\n8\n[1, 3, 5, 7]\n[1, 5, 7, 11]\n"
+    },
+    {
+     "name": "element_order(4, 12) = 3",
+     "code": "{{FUNC}}\nprint(element_order(4, 12))",
+     "expected": "3\n"
+    },
+    {
+     "name": "Generators of Z_7 (prime, so 1..6)",
+     "code": "{{FUNC}}\nprint(all_generators(7))",
+     "expected": "[1, 2, 3, 4, 5, 6]\n"
+    },
+    {
+     "name": "element_order(0, 5) = 1 (identity)",
+     "code": "{{FUNC}}\nprint(element_order(0, 5))",
+     "expected": "1\n"
+    }
+   ]
+  },
+  {
+   "id": "permutations",
+   "title": "Permutation Groups",
+   "chapterId": "groups",
+   "content": "## Permutation Groups\n\nA **permutation** of a set $\\{0, 1, \\ldots, n-1\\}$ is a bijection from the set to itself. The set of all permutations of $n$ elements forms the **symmetric group** $S_n$ under composition.\n\n### Representing Permutations\n\nWe represent a permutation $\\sigma$ as a list where $\\sigma[i]$ is the image of $i$:\n\n```python\n# sigma: 0->1, 1->2, 2->0\nsigma = [1, 2, 0]\n```\n\n### Composition\n\nThe composition $\\sigma \\circ \\tau$ applies $\\tau$ first, then $\\sigma$:\n\n```python\ndef compose(sigma, tau):\n    n = len(sigma)\n    return [sigma[tau[i]] for i in range(n)]\n```\n\n### Identity and Inverse\n\nThe **identity permutation** is $\\text{id} = [0, 1, 2, \\ldots, n-1]$.\n\nThe **inverse** $\\sigma^{-1}$ satisfies $\\sigma \\circ \\sigma^{-1} = \\text{id}$:\n\n```python\ndef inverse(sigma):\n    n = len(sigma)\n    inv = [0] * n\n    for i in range(n):\n        inv[sigma[i]] = i\n    return inv\n```\n\n### Order of a Permutation\n\nThe order of $\\sigma$ is the smallest $k > 0$ such that $\\sigma^k = \\text{id}$. It equals the **least common multiple** of the lengths of its disjoint cycles.\n\n### Cycle Notation\n\nA permutation can be decomposed into disjoint cycles. For example, $[1, 2, 0, 4, 3]$ decomposes as $(0\\ 1\\ 2)(3\\ 4)$.\n\n### Your Task\n\nImplement `compose(sigma, tau)`, `inverse(sigma)`, and `perm_order(sigma)` (the order of a permutation).",
+   "starterCode": "def compose(sigma, tau):\n    # Apply tau first, then sigma\n    pass\n\ndef inverse(sigma):\n    # Return the inverse permutation\n    pass\n\ndef perm_order(sigma):\n    # Return the order of the permutation\n    pass\n\nsigma = [1, 2, 0]\ntau = [0, 2, 1]\nprint(compose(sigma, tau))\nprint(inverse(sigma))\nprint(perm_order(sigma))\nprint(perm_order([1, 2, 0, 4, 3]))\n",
+   "solution": "def compose(sigma, tau):\n    n = len(sigma)\n    return [sigma[tau[i]] for i in range(n)]\n\ndef inverse(sigma):\n    n = len(sigma)\n    inv = [0] * n\n    for i in range(n):\n        inv[sigma[i]] = i\n    return inv\n\ndef perm_order(sigma):\n    n = len(sigma)\n    identity = list(range(n))\n    current = list(sigma)\n    k = 1\n    while current != identity:\n        current = compose(sigma, current)\n        k += 1\n    return k\n\nsigma = [1, 2, 0]\ntau = [0, 2, 1]\nprint(compose(sigma, tau))\nprint(inverse(sigma))\nprint(perm_order(sigma))\nprint(perm_order([1, 2, 0, 4, 3]))\n",
+   "tests": [
+    {
+     "name": "Compose, inverse, and order",
+     "expected": "[1, 0, 2]\n[2, 0, 1]\n3\n6\n"
+    },
+    {
+     "name": "Composing with identity",
+     "code": "{{FUNC}}\nsigma = [2, 0, 1]\nidentity = [0, 1, 2]\nprint(compose(sigma, identity))",
+     "expected": "[2, 0, 1]\n"
+    },
+    {
+     "name": "Inverse of inverse is original",
+     "code": "{{FUNC}}\nsigma = [2, 0, 1]\nprint(inverse(inverse(sigma)))",
+     "expected": "[2, 0, 1]\n"
+    },
+    {
+     "name": "Order of a transposition is 2",
+     "code": "{{FUNC}}\nprint(perm_order([1, 0, 2, 3]))",
+     "expected": "2\n"
+    }
+   ]
+  },
+  {
+   "id": "group-homomorphisms",
+   "title": "Group Homomorphisms",
+   "chapterId": "homomorphisms",
+   "content": "## Group Homomorphisms\n\nA **group homomorphism** is a function $\\phi: G \\to H$ between groups that preserves the group operation:\n\n$$\\phi(a *_G b) = \\phi(a) *_H \\phi(b)$$\n\n### Properties of Homomorphisms\n\nIf $\\phi: G \\to H$ is a homomorphism, then:\n- $\\phi(e_G) = e_H$ (identity maps to identity)\n- $\\phi(a^{-1}) = \\phi(a)^{-1}$ (inverses map to inverses)\n\n### Important Types\n\n- **Isomorphism**: bijective homomorphism (groups are \"the same\" structurally)\n- **Automorphism**: isomorphism from a group to itself\n- **Kernel**: $\\ker(\\phi) = \\{a \\in G : \\phi(a) = e_H\\}$ — always a subgroup of $G$\n\n### Example: $\\phi: \\mathbb{Z}_6 \\to \\mathbb{Z}_3$\n\nDefine $\\phi(a) = a \\bmod 3$. This is a homomorphism because:\n$$(a + b) \\bmod 3 = ((a \\bmod 3) + (b \\bmod 3)) \\bmod 3$$\n\nThe kernel is $\\ker(\\phi) = \\{0, 3\\}$ — elements that map to $0$ in $\\mathbb{Z}_3$.\n\n### Checking Homomorphism Computationally\n\nGiven groups $\\mathbb{Z}_m$ and $\\mathbb{Z}_n$ and a function $\\phi$, verify:\n\n```python\ndef is_homomorphism(phi, m, n):\n    for a in range(m):\n        for b in range(m):\n            if phi((a + b) % m) != (phi(a) + phi(b)) % n:\n                return False\n    return True\n```\n\n### Your Task\n\nImplement `is_homomorphism(phi, m, n)` that checks if function `phi` (a list where `phi[a]` gives $\\phi(a)$) is a homomorphism from $\\mathbb{Z}_m \\to \\mathbb{Z}_n$ under addition, and `kernel(phi, m)` that returns the sorted kernel of $\\phi$.",
+   "starterCode": "def is_homomorphism(phi, m, n):\n    # phi is a list: phi[a] = image of a\n    # Check phi((a+b) % m) == (phi[a] + phi[b]) % n for all a, b\n    pass\n\ndef kernel(phi, m):\n    # Return sorted list of elements mapping to 0\n    pass\n\n# phi: Z_6 -> Z_3, phi(a) = a % 3\nphi1 = [i % 3 for i in range(6)]\nprint(is_homomorphism(phi1, 6, 3))\nprint(kernel(phi1, 6))\n\n# Not a homomorphism\nphi2 = [0, 1, 0, 1, 0, 1]\nprint(is_homomorphism(phi2, 6, 3))\n",
+   "solution": "def is_homomorphism(phi, m, n):\n    for a in range(m):\n        for b in range(m):\n            if phi[(a + b) % m] != (phi[a] + phi[b]) % n:\n                return False\n    return True\n\ndef kernel(phi, m):\n    return sorted([a for a in range(m) if phi[a] == 0])\n\n# phi: Z_6 -> Z_3, phi(a) = a % 3\nphi1 = [i % 3 for i in range(6)]\nprint(is_homomorphism(phi1, 6, 3))\nprint(kernel(phi1, 6))\n\n# Not a homomorphism\nphi2 = [0, 1, 0, 1, 0, 1]\nprint(is_homomorphism(phi2, 6, 3))\n",
+   "tests": [
+    {
+     "name": "Z_6 -> Z_3 homomorphism and kernel",
+     "expected": "True\n[0, 3]\nFalse\n"
+    },
+    {
+     "name": "Identity map Z_4 -> Z_4 is a homomorphism",
+     "code": "{{FUNC}}\nphi = [0, 1, 2, 3]\nprint(is_homomorphism(phi, 4, 4))\nprint(kernel(phi, 4))",
+     "expected": "True\n[0]\n"
+    },
+    {
+     "name": "Zero map Z_5 -> Z_5 is a homomorphism",
+     "code": "{{FUNC}}\nphi = [0, 0, 0, 0, 0]\nprint(is_homomorphism(phi, 5, 5))\nprint(kernel(phi, 5))",
+     "expected": "True\n[0, 1, 2, 3, 4]\n"
+    }
+   ]
+  },
+  {
+   "id": "cosets-lagrange",
+   "title": "Cosets & Lagrange's Theorem",
+   "chapterId": "homomorphisms",
+   "content": "## Cosets & Lagrange's Theorem\n\n### Cosets\n\nLet $H$ be a subgroup of $G$. For any element $a \\in G$, the **left coset** of $H$ with respect to $a$ is:\n\n$$aH = \\{a * h : h \\in H\\}$$\n\nIn $\\mathbb{Z}_n$, where the operation is addition: $a + H = \\{(a + h) \\bmod n : h \\in H\\}$.\n\n### Example\n\nIn $\\mathbb{Z}_6$, let $H = \\{0, 3\\}$. The cosets are:\n- $0 + H = \\{0, 3\\}$\n- $1 + H = \\{1, 4\\}$\n- $2 + H = \\{2, 5\\}$\n\nNotice that every element of $\\mathbb{Z}_6$ belongs to exactly one coset, and all cosets have the same size.\n\n### Lagrange's Theorem\n\nIf $H$ is a subgroup of a finite group $G$, then $|H|$ divides $|G|$. Moreover:\n\n$$|G| = |H| \\cdot [G : H]$$\n\nwhere $[G : H]$ is the **index** of $H$ in $G$ (the number of distinct cosets).\n\n### Consequences\n\n- The order of any element divides $|G|$\n- A group of prime order $p$ is cyclic (its only subgroups are $\\{e\\}$ and $G$ itself)\n- $a^{|G|} = e$ for all $a \\in G$ (gives Fermat's little theorem as a special case)\n\n### Your Task\n\nImplement `left_cosets(subgroup, n)` that returns the list of all distinct left cosets of the given subgroup in $\\mathbb{Z}_n$ (each coset as a sorted list), sorted by smallest element. Also implement `verify_lagrange(n)` that checks Lagrange's theorem for all subgroups of $\\mathbb{Z}_n$.",
+   "starterCode": "def generated_subgroup(a, n):\n    subgroup = set()\n    x = 0\n    while True:\n        subgroup.add(x)\n        x = (x + a) % n\n        if x in subgroup:\n            break\n    return sorted(subgroup)\n\ndef left_cosets(subgroup, n):\n    # Return list of distinct cosets, each sorted, sorted by min element\n    pass\n\ndef verify_lagrange(n):\n    # Check |H| divides n for every subgroup H of Z_n\n    pass\n\ncosets = left_cosets([0, 3], 6)\nfor c in cosets:\n    print(c)\nprint(verify_lagrange(6))\nprint(verify_lagrange(12))\n",
+   "solution": "def generated_subgroup(a, n):\n    subgroup = set()\n    x = 0\n    while True:\n        subgroup.add(x)\n        x = (x + a) % n\n        if x in subgroup:\n            break\n    return sorted(subgroup)\n\ndef left_cosets(subgroup, n):\n    seen = set()\n    cosets = []\n    for a in range(n):\n        coset = tuple(sorted((a + h) % n for h in subgroup))\n        if coset not in seen:\n            seen.add(coset)\n            cosets.append(list(coset))\n    cosets.sort(key=lambda c: c[0])\n    return cosets\n\ndef verify_lagrange(n):\n    seen = set()\n    for a in range(n):\n        sg = tuple(generated_subgroup(a, n))\n        if sg not in seen:\n            seen.add(sg)\n            if n % len(sg) != 0:\n                return False\n    return True\n\ncosets = left_cosets([0, 3], 6)\nfor c in cosets:\n    print(c)\nprint(verify_lagrange(6))\nprint(verify_lagrange(12))\n",
+   "tests": [
+    {
+     "name": "Cosets of {0,3} in Z_6 and Lagrange verification",
+     "expected": "[0, 3]\n[1, 4]\n[2, 5]\nTrue\nTrue\n"
+    },
+    {
+     "name": "Cosets of {0,2,4} in Z_6",
+     "code": "{{FUNC}}\ncosets = left_cosets([0, 2, 4], 6)\nfor c in cosets:\n    print(c)",
+     "expected": "[0, 2, 4]\n[1, 3, 5]\n"
+    },
+    {
+     "name": "Lagrange holds for Z_15",
+     "code": "{{FUNC}}\nprint(verify_lagrange(15))",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "quotient-groups",
+   "title": "Quotient Groups",
+   "chapterId": "homomorphisms",
+   "content": "## Quotient Groups\n\n### Normal Subgroups\n\nA subgroup $N$ of $G$ is **normal** (written $N \\trianglelefteq G$) if $aNa^{-1} = N$ for all $a \\in G$. In an abelian group, every subgroup is normal.\n\nSince $\\mathbb{Z}_n$ is abelian, all subgroups of $\\mathbb{Z}_n$ are normal.\n\n### The Quotient Group\n\nIf $N \\trianglelefteq G$, the **quotient group** $G/N$ is the set of cosets of $N$ in $G$ with the operation:\n\n$$(aN)(bN) = (ab)N$$\n\nThis is well-defined precisely because $N$ is normal.\n\n### Example: $\\mathbb{Z}_6 / \\{0, 3\\}$\n\nThe cosets are $\\{0, 3\\}$, $\\{1, 4\\}$, $\\{2, 5\\}$. Labeling them $\\bar{0}, \\bar{1}, \\bar{2}$:\n\n| + | $\\bar{0}$ | $\\bar{1}$ | $\\bar{2}$ |\n|---|---|---|---|\n| $\\bar{0}$ | $\\bar{0}$ | $\\bar{1}$ | $\\bar{2}$ |\n| $\\bar{1}$ | $\\bar{1}$ | $\\bar{2}$ | $\\bar{0}$ |\n| $\\bar{2}$ | $\\bar{2}$ | $\\bar{0}$ | $\\bar{1}$ |\n\nThis is isomorphic to $\\mathbb{Z}_3$!\n\n### First Isomorphism Theorem\n\nIf $\\phi: G \\to H$ is a homomorphism, then:\n\n$$G / \\ker(\\phi) \\cong \\text{im}(\\phi)$$\n\nThis is one of the most important theorems in algebra.\n\n### Your Task\n\nImplement `quotient_cayley_table(n, subgroup)` that computes the Cayley table for $\\mathbb{Z}_n / H$ where $H$ is a subgroup. Represent each coset by its smallest element. Return the table as a list of lists.",
+   "starterCode": "def quotient_cayley_table(n, subgroup):\n    # 1. Find all distinct cosets, label by smallest element\n    # 2. Build Cayley table: adding representatives mod n,\n    #    then find which coset the result belongs to\n    pass\n\n# Z_6 / {0, 3} should give Z_3\ntable = quotient_cayley_table(6, [0, 3])\nfor row in table:\n    print(row)\n\n# Z_8 / {0, 4} should give Z_4-like structure\ntable2 = quotient_cayley_table(8, [0, 4])\nfor row in table2:\n    print(row)\n",
+   "solution": "def quotient_cayley_table(n, subgroup):\n    sub_set = set(subgroup)\n    # Find coset representatives (smallest element of each coset)\n    seen = set()\n    reps = []\n    for a in range(n):\n        coset = frozenset((a + h) % n for h in subgroup)\n        if coset not in seen:\n            seen.add(coset)\n            reps.append(min(coset))\n    # Map each element to its coset representative\n    elem_to_rep = {}\n    for rep in reps:\n        coset = set((rep + h) % n for h in subgroup)\n        for elem in coset:\n            elem_to_rep[elem] = rep\n    # Build Cayley table\n    rep_to_idx = {rep: i for i, rep in enumerate(reps)}\n    k = len(reps)\n    table = []\n    for i in range(k):\n        row = []\n        for j in range(k):\n            result = (reps[i] + reps[j]) % n\n            row.append(rep_to_idx[elem_to_rep[result]])\n        table.append(row)\n    return table\n\n# Z_6 / {0, 3} should give Z_3\ntable = quotient_cayley_table(6, [0, 3])\nfor row in table:\n    print(row)\n\n# Z_8 / {0, 4} should give Z_4-like structure\ntable2 = quotient_cayley_table(8, [0, 4])\nfor row in table2:\n    print(row)\n",
+   "tests": [
+    {
+     "name": "Z_6/{0,3} is Z_3, Z_8/{0,4} is Z_4",
+     "expected": "[0, 1, 2]\n[1, 2, 0]\n[2, 0, 1]\n[0, 1, 2, 3]\n[1, 2, 3, 0]\n[2, 3, 0, 1]\n[3, 0, 1, 2]\n"
+    },
+    {
+     "name": "Z_4/{0,2} is Z_2",
+     "code": "{{FUNC}}\ntable = quotient_cayley_table(4, [0, 2])\nfor row in table:\n    print(row)",
+     "expected": "[0, 1]\n[1, 0]\n"
+    },
+    {
+     "name": "Z_6/{0} is Z_6 itself",
+     "code": "{{FUNC}}\ntable = quotient_cayley_table(6, [0])\nprint(len(table))",
+     "expected": "6\n"
+    }
+   ]
+  },
+  {
+   "id": "rings",
+   "title": "Rings",
+   "chapterId": "rings",
+   "content": "## Rings\n\nA **ring** $(R, +, \\cdot)$ is a set $R$ with two binary operations satisfying:\n\n1. $(R, +)$ is an abelian group\n2. Multiplication is associative: $(a \\cdot b) \\cdot c = a \\cdot (b \\cdot c)$\n3. Distributive laws hold:\n   - $a \\cdot (b + c) = a \\cdot b + a \\cdot c$\n   - $(a + b) \\cdot c = a \\cdot c + b \\cdot c$\n\nIf multiplication is commutative, we call it a **commutative ring**. If there is a multiplicative identity $1$, we call it a **ring with unity**.\n\n### Example: $\\mathbb{Z}_n$\n\nThe integers modulo $n$ form a commutative ring with unity under addition and multiplication mod $n$.\n\n```python\ndef Zn_add(a, b, n):\n    return (a + b) % n\n\ndef Zn_mul(a, b, n):\n    return (a * b) % n\n```\n\n### Zero Divisors\n\nAn element $a \\neq 0$ is a **zero divisor** if there exists $b \\neq 0$ such that $a \\cdot b = 0$.\n\nIn $\\mathbb{Z}_6$: $2 \\cdot 3 = 0$, so both 2 and 3 are zero divisors.\n\nIn $\\mathbb{Z}_5$ (prime modulus): there are no zero divisors — this makes it an **integral domain**.\n\n### Units\n\nAn element $a$ is a **unit** (invertible) if there exists $b$ such that $a \\cdot b = 1 \\pmod{n}$. The units form a group under multiplication, denoted $\\mathbb{Z}_n^*$.\n\n### Your Task\n\nImplement `zero_divisors(n)` returning the sorted list of zero divisors in $\\mathbb{Z}_n$, and `units(n)` returning the sorted list of units (multiplicatively invertible elements).",
+   "starterCode": "def zero_divisors(n):\n    # Return sorted list of zero divisors in Z_n\n    pass\n\ndef units(n):\n    # Return sorted list of units in Z_n\n    pass\n\nprint(zero_divisors(6))\nprint(units(6))\nprint(zero_divisors(7))\nprint(units(7))\n",
+   "solution": "def zero_divisors(n):\n    zd = set()\n    for a in range(1, n):\n        for b in range(1, n):\n            if (a * b) % n == 0:\n                zd.add(a)\n    return sorted(zd)\n\ndef units(n):\n    result = []\n    for a in range(1, n):\n        for b in range(1, n):\n            if (a * b) % n == 1:\n                result.append(a)\n                break\n    return sorted(result)\n\nprint(zero_divisors(6))\nprint(units(6))\nprint(zero_divisors(7))\nprint(units(7))\n",
+   "tests": [
+    {
+     "name": "Zero divisors and units of Z_6 and Z_7",
+     "expected": "[2, 3, 4]\n[1, 5]\n[]\n[1, 2, 3, 4, 5, 6]\n"
+    },
+    {
+     "name": "Z_8 zero divisors",
+     "code": "{{FUNC}}\nprint(zero_divisors(8))",
+     "expected": "[2, 4, 6]\n"
+    },
+    {
+     "name": "Z_8 units",
+     "code": "{{FUNC}}\nprint(units(8))",
+     "expected": "[1, 3, 5, 7]\n"
+    },
+    {
+     "name": "Z_5 (prime) has no zero divisors",
+     "code": "{{FUNC}}\nprint(zero_divisors(5))\nprint(len(units(5)))",
+     "expected": "[]\n4\n"
+    }
+   ]
+  },
+  {
+   "id": "ideals",
+   "title": "Ideals",
+   "chapterId": "rings",
+   "content": "## Ideals\n\nAn **ideal** $I$ of a ring $R$ is a subset that is:\n1. A subgroup of $(R, +)$\n2. **Absorbing** under multiplication: for all $r \\in R$ and $a \\in I$, both $ra \\in I$ and $ar \\in I$\n\nIdeals are to rings what normal subgroups are to groups — they let us form quotient structures.\n\n### Ideals in $\\mathbb{Z}_n$\n\nIn $\\mathbb{Z}_n$, every ideal is **principal** — generated by a single element. The ideal generated by $a$ is:\n\n$$\\langle a \\rangle = \\{0, a, 2a, 3a, \\ldots\\} \\pmod{n}$$\n\nwhich equals $\\{ka \\bmod n : k = 0, 1, \\ldots\\}$.\n\n### Example: Ideals of $\\mathbb{Z}_6$\n\n- $\\langle 0 \\rangle = \\{0\\}$\n- $\\langle 1 \\rangle = \\{0, 1, 2, 3, 4, 5\\} = \\mathbb{Z}_6$\n- $\\langle 2 \\rangle = \\{0, 2, 4\\}$\n- $\\langle 3 \\rangle = \\{0, 3\\}$\n\nNote: $\\langle 4 \\rangle = \\{0, 4, 2\\} = \\langle 2 \\rangle$ and $\\langle 5 \\rangle = \\langle 1 \\rangle$.\n\n### Maximal and Prime Ideals\n\n- An ideal $I \\neq R$ is **maximal** if no ideal lies strictly between $I$ and $R$\n- An ideal $I$ is **prime** if $ab \\in I$ implies $a \\in I$ or $b \\in I$\n\nIn $\\mathbb{Z}_n$, $\\langle d \\rangle$ is a prime ideal if and only if $d$ is prime (or $d = 0$ when $n$ is prime).\n\n### Your Task\n\nImplement `principal_ideal(a, n)` returning the sorted elements of $\\langle a \\rangle$ in $\\mathbb{Z}_n$, `all_ideals(n)` returning all distinct ideals (sorted by size then lex), and `is_prime_ideal(ideal, n)` checking the prime ideal condition.",
+   "starterCode": "def principal_ideal(a, n):\n    # Return sorted elements of <a> in Z_n\n    pass\n\ndef all_ideals(n):\n    # Return all distinct ideals of Z_n\n    pass\n\ndef is_prime_ideal(ideal, n):\n    # Check if ideal is a prime ideal in Z_n\n    pass\n\nprint(principal_ideal(2, 6))\nprint(principal_ideal(3, 6))\nideals = all_ideals(6)\nfor i in ideals:\n    print(i, is_prime_ideal(i, 6))\n",
+   "solution": "def principal_ideal(a, n):\n    ideal = set()\n    for k in range(n):\n        ideal.add((k * a) % n)\n    return sorted(ideal)\n\ndef all_ideals(n):\n    seen = set()\n    result = []\n    for a in range(n):\n        ideal = tuple(principal_ideal(a, n))\n        if ideal not in seen:\n            seen.add(ideal)\n            result.append(list(ideal))\n    result.sort(key=lambda x: (len(x), x))\n    return result\n\ndef is_prime_ideal(ideal, n):\n    ideal_set = set(ideal)\n    if ideal_set == set(range(n)):\n        return False\n    for a in range(n):\n        for b in range(n):\n            if (a * b) % n in ideal_set:\n                if a not in ideal_set and b not in ideal_set:\n                    return False\n    return True\n\nprint(principal_ideal(2, 6))\nprint(principal_ideal(3, 6))\nideals = all_ideals(6)\nfor i in ideals:\n    print(i, is_prime_ideal(i, 6))\n",
+   "tests": [
+    {
+     "name": "Ideals of Z_6 with prime ideal check",
+     "expected": "[0, 2, 4]\n[0, 3]\n[0] False\n[0, 3] True\n[0, 2, 4] True\n[0, 1, 2, 3, 4, 5] False\n"
+    },
+    {
+     "name": "Principal ideal <3> in Z_9",
+     "code": "{{FUNC}}\nprint(principal_ideal(3, 9))",
+     "expected": "[0, 3, 6]\n"
+    },
+    {
+     "name": "Number of ideals of Z_12",
+     "code": "{{FUNC}}\nprint(len(all_ideals(12)))",
+     "expected": "6\n"
+    }
+   ]
+  },
+  {
+   "id": "polynomial-rings",
+   "title": "Polynomial Rings",
+   "chapterId": "rings",
+   "content": "## Polynomial Rings\n\nThe **polynomial ring** $R[x]$ over a ring $R$ consists of all polynomials with coefficients in $R$. We represent a polynomial as a list of coefficients: `[a0, a1, a2, ...]` represents $a_0 + a_1 x + a_2 x^2 + \\cdots$.\n\n### Polynomial Arithmetic mod $p$\n\nOver $\\mathbb{Z}_p$, all coefficient arithmetic is done modulo $p$:\n\n```python\ndef poly_add(f, g, p):\n    n = max(len(f), len(g))\n    result = [0] * n\n    for i in range(len(f)):\n        result[i] = (result[i] + f[i]) % p\n    for i in range(len(g)):\n        result[i] = (result[i] + g[i]) % p\n    # Strip trailing zeros\n    while len(result) > 1 and result[-1] == 0:\n        result.pop()\n    return result\n```\n\n### Polynomial Multiplication mod $p$\n\nStandard convolution with coefficients reduced mod $p$:\n\n$$\\left(\\sum_i a_i x^i\\right)\\left(\\sum_j b_j x^j\\right) = \\sum_k \\left(\\sum_{i+j=k} a_i b_j\\right) x^k$$\n\n### Polynomial Evaluation\n\nTo evaluate $f(a)$ in $\\mathbb{Z}_p$, use Horner's method:\n\n```python\ndef poly_eval(f, a, p):\n    result = 0\n    for coeff in reversed(f):\n        result = (result * a + coeff) % p\n    return result\n```\n\n### Your Task\n\nImplement `poly_add(f, g, p)`, `poly_mul(f, g, p)`, and `poly_eval(f, a, p)` for polynomials over $\\mathbb{Z}_p$. Strip trailing zeros from results.",
+   "starterCode": "def poly_add(f, g, p):\n    # Add polynomials f and g mod p\n    pass\n\ndef poly_mul(f, g, p):\n    # Multiply polynomials f and g mod p\n    pass\n\ndef poly_eval(f, a, p):\n    # Evaluate f(a) mod p using Horner's method\n    pass\n\n# (1 + 2x) + (3 + x) = 4 + 3x in Z_5[x]\nprint(poly_add([1, 2], [3, 1], 5))\n# (1 + x)(2 + x) = 2 + 3x + x^2 in Z_5[x]\nprint(poly_mul([1, 1], [2, 1], 5))\n# Evaluate x^2 + 1 at x=2 in Z_5: 4 + 1 = 5 = 0\nprint(poly_eval([1, 0, 1], 2, 5))\n",
+   "solution": "def poly_add(f, g, p):\n    n = max(len(f), len(g))\n    result = [0] * n\n    for i in range(len(f)):\n        result[i] = (result[i] + f[i]) % p\n    for i in range(len(g)):\n        result[i] = (result[i] + g[i]) % p\n    while len(result) > 1 and result[-1] == 0:\n        result.pop()\n    return result\n\ndef poly_mul(f, g, p):\n    if not f or not g:\n        return [0]\n    n = len(f) + len(g) - 1\n    result = [0] * n\n    for i in range(len(f)):\n        for j in range(len(g)):\n            result[i + j] = (result[i + j] + f[i] * g[j]) % p\n    while len(result) > 1 and result[-1] == 0:\n        result.pop()\n    return result\n\ndef poly_eval(f, a, p):\n    result = 0\n    for coeff in reversed(f):\n        result = (result * a + coeff) % p\n    return result\n\n# (1 + 2x) + (3 + x) = 4 + 3x in Z_5[x]\nprint(poly_add([1, 2], [3, 1], 5))\n# (1 + x)(2 + x) = 2 + 3x + x^2 in Z_5[x]\nprint(poly_mul([1, 1], [2, 1], 5))\n# Evaluate x^2 + 1 at x=2 in Z_5: 4 + 1 = 5 = 0\nprint(poly_eval([1, 0, 1], 2, 5))\n",
+   "tests": [
+    {
+     "name": "Poly add, mul, eval in Z_5[x]",
+     "expected": "[4, 3]\n[2, 3, 1]\n0\n"
+    },
+    {
+     "name": "(3 + 4x) * (2 + 3x) in Z_7[x]",
+     "code": "{{FUNC}}\nprint(poly_mul([3, 4], [2, 3], 7))",
+     "expected": "[6, 3, 5]\n"
+    },
+    {
+     "name": "Adding inverse polynomials gives zero",
+     "code": "{{FUNC}}\nf = [1, 2, 3]\ng = [4, 3, 2]\nprint(poly_add(f, g, 5))",
+     "expected": "[0]\n"
+    },
+    {
+     "name": "Eval 2x^3 + x + 3 at x=4 in Z_7",
+     "code": "{{FUNC}}\nprint(poly_eval([3, 1, 0, 2], 4, 7))",
+     "expected": "2\n"
+    }
+   ]
+  },
+  {
+   "id": "ring-homomorphisms",
+   "title": "Ring Homomorphisms",
+   "chapterId": "rings",
+   "content": "## Ring Homomorphisms\n\nA **ring homomorphism** $\\phi: R \\to S$ is a function that preserves both operations:\n\n$$\\phi(a + b) = \\phi(a) + \\phi(b)$$\n$$\\phi(a \\cdot b) = \\phi(a) \\cdot \\phi(b)$$\n\nIf $R$ and $S$ have unity, we also require $\\phi(1_R) = 1_S$.\n\n### The Natural Projection\n\nThe map $\\phi: \\mathbb{Z}_m \\to \\mathbb{Z}_n$ defined by $\\phi(a) = a \\bmod n$ is a ring homomorphism whenever $n$ divides $m$.\n\nFor example, $\\phi: \\mathbb{Z}_{12} \\to \\mathbb{Z}_4$ with $\\phi(a) = a \\bmod 4$:\n- $\\phi(7 + 8) = \\phi(3) = 3$ and $\\phi(7) + \\phi(8) = 3 + 0 = 3$ in $\\mathbb{Z}_4$ ✓\n- $\\phi(3 \\cdot 5) = \\phi(3) = 3$ and $\\phi(3) \\cdot \\phi(5) = 3 \\cdot 1 = 3$ in $\\mathbb{Z}_4$ ✓\n\n### Kernel of a Ring Homomorphism\n\n$$\\ker(\\phi) = \\{a \\in R : \\phi(a) = 0_S\\}$$\n\nThe kernel is always an ideal of $R$. For $\\phi: \\mathbb{Z}_{12} \\to \\mathbb{Z}_4$, the kernel is $\\{0, 4, 8\\}$.\n\n### Image\n\n$$\\text{im}(\\phi) = \\{\\phi(a) : a \\in R\\}$$\n\nThe image is a subring of $S$.\n\n### Your Task\n\nImplement `is_ring_hom(phi, m, n)` that checks if a function (given as a list) is a ring homomorphism from $\\mathbb{Z}_m \\to \\mathbb{Z}_n$, `ring_kernel(phi, m)` for the kernel, and `ring_image(phi, m)` for the image.",
+   "starterCode": "def is_ring_hom(phi, m, n):\n    # Check both addition and multiplication preservation\n    pass\n\ndef ring_kernel(phi, m):\n    # Elements mapping to 0\n    pass\n\ndef ring_image(phi, m):\n    # All distinct values in the image, sorted\n    pass\n\n# Z_12 -> Z_4: a mod 4\nphi = [i % 4 for i in range(12)]\nprint(is_ring_hom(phi, 12, 4))\nprint(ring_kernel(phi, 12))\nprint(ring_image(phi, 12))\n\n# Not a ring hom\nbad = [0] * 12\nprint(is_ring_hom(bad, 12, 4))\n",
+   "solution": "def is_ring_hom(phi, m, n):\n    for a in range(m):\n        for b in range(m):\n            # Check addition\n            if phi[(a + b) % m] != (phi[a] + phi[b]) % n:\n                return False\n            # Check multiplication\n            if phi[(a * b) % m] != (phi[a] * phi[b]) % n:\n                return False\n    return True\n\ndef ring_kernel(phi, m):\n    return sorted([a for a in range(m) if phi[a] == 0])\n\ndef ring_image(phi, m):\n    return sorted(set(phi[a] for a in range(m)))\n\n# Z_12 -> Z_4: a mod 4\nphi = [i % 4 for i in range(12)]\nprint(is_ring_hom(phi, 12, 4))\nprint(ring_kernel(phi, 12))\nprint(ring_image(phi, 12))\n\n# Not a ring hom (zero map doesn't preserve 1)\nbad = [0] * 12\nprint(is_ring_hom(bad, 12, 4))\n",
+   "tests": [
+    {
+     "name": "Z_12 -> Z_4 ring hom, kernel, image",
+     "expected": "True\n[0, 4, 8]\n[0, 1, 2, 3]\nTrue\n"
+    },
+    {
+     "name": "Z_6 -> Z_2 natural projection",
+     "code": "{{FUNC}}\nphi = [i % 2 for i in range(6)]\nprint(is_ring_hom(phi, 6, 2))\nprint(ring_kernel(phi, 6))",
+     "expected": "True\n[0, 2, 4]\n"
+    },
+    {
+     "name": "Z_6 -> Z_3 natural projection",
+     "code": "{{FUNC}}\nphi = [i % 3 for i in range(6)]\nprint(is_ring_hom(phi, 6, 3))\nprint(ring_image(phi, 6))",
+     "expected": "True\n[0, 1, 2]\n"
+    }
+   ]
+  },
+  {
+   "id": "fields",
+   "title": "Fields",
+   "chapterId": "fields",
+   "content": "## Fields\n\nA **field** $(F, +, \\cdot)$ is a commutative ring with unity where every nonzero element has a multiplicative inverse. Equivalently:\n\n1. $(F, +)$ is an abelian group with identity $0$\n2. $(F \\setminus \\{0\\}, \\cdot)$ is an abelian group with identity $1$\n3. Multiplication distributes over addition\n\n### $\\mathbb{Z}_p$ is a Field\n\nWhen $p$ is prime, $\\mathbb{Z}_p$ is a field. Every nonzero element $a$ has a multiplicative inverse, computable by:\n\n$$a^{-1} \\equiv a^{p-2} \\pmod{p}$$\n\nThis follows from **Fermat's little theorem**: $a^{p-1} \\equiv 1 \\pmod{p}$.\n\n```python\ndef mod_inverse(a, p):\n    # Using Fermat's little theorem\n    return pow(a, p - 2, p)\n```\n\n### Why Composites Don't Work\n\n$\\mathbb{Z}_6$ is **not** a field because $2 \\cdot 3 = 0$ — zero divisors exist. An element has a multiplicative inverse if and only if it is coprime to $n$.\n\n### Field Multiplication Table\n\nFor $\\mathbb{Z}_5$:\n\n| $\\cdot$ | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|\n| 1 | 1 | 2 | 3 | 4 |\n| 2 | 2 | 4 | 1 | 3 |\n| 3 | 3 | 1 | 4 | 2 |\n| 4 | 4 | 3 | 2 | 1 |\n\nEvery row is a permutation of $\\{1,2,3,4\\}$ — this is a hallmark of a field.\n\n### Your Task\n\nImplement `is_field(n)` that checks if $\\mathbb{Z}_n$ is a field, `mod_inverse(a, p)` computing $a^{-1}$ in $\\mathbb{Z}_p$, and `mul_table(p)` returning the multiplication table for the nonzero elements of $\\mathbb{Z}_p$.",
+   "starterCode": "def is_field(n):\n    # Z_n is a field iff n is prime\n    pass\n\ndef mod_inverse(a, p):\n    # Compute a^{-1} mod p using Fermat's little theorem\n    pass\n\ndef mul_table(p):\n    # Return multiplication table for {1, ..., p-1} in Z_p\n    pass\n\nprint(is_field(5))\nprint(is_field(6))\nprint(mod_inverse(3, 7))\ntable = mul_table(5)\nfor row in table:\n    print(row)\n",
+   "solution": "def is_field(n):\n    if n < 2:\n        return False\n    for i in range(2, n):\n        if i * i > n:\n            break\n        if n % i == 0:\n            return False\n    return True\n\ndef mod_inverse(a, p):\n    result = 1\n    base = a % p\n    exp = p - 2\n    while exp > 0:\n        if exp % 2 == 1:\n            result = (result * base) % p\n        exp //= 2\n        base = (base * base) % p\n    return result\n\ndef mul_table(p):\n    return [[(i * j) % p for j in range(1, p)] for i in range(1, p)]\n\nprint(is_field(5))\nprint(is_field(6))\nprint(mod_inverse(3, 7))\ntable = mul_table(5)\nfor row in table:\n    print(row)\n",
+   "tests": [
+    {
+     "name": "Field check, inverse, and mul table",
+     "expected": "True\nFalse\n5\n[1, 2, 3, 4]\n[2, 4, 1, 3]\n[3, 1, 4, 2]\n[4, 3, 2, 1]\n"
+    },
+    {
+     "name": "mod_inverse(2, 11) = 6",
+     "code": "{{FUNC}}\nprint(mod_inverse(2, 11))\nprint((2 * mod_inverse(2, 11)) % 11)",
+     "expected": "6\n1\n"
+    },
+    {
+     "name": "Primes are fields, composites are not",
+     "code": "{{FUNC}}\nfor n in [2, 3, 4, 7, 9, 11]:\n    print(n, is_field(n))",
+     "expected": "2 True\n3 True\n4 False\n7 True\n9 False\n11 True\n"
+    }
+   ]
+  },
+  {
+   "id": "finite-fields",
+   "title": "Finite Fields",
+   "chapterId": "fields",
+   "content": "## Finite Fields\n\nA **finite field** (or **Galois field**) $\\text{GF}(q)$ has exactly $q$ elements, where $q$ must be a prime power: $q = p^k$.\n\n### $\\text{GF}(p)$ — Prime Fields\n\nWhen $k = 1$, $\\text{GF}(p) = \\mathbb{Z}_p$. These are the simplest finite fields.\n\n### Multiplicative Group Structure\n\nThe nonzero elements of $\\text{GF}(p)$ form a **cyclic** group under multiplication. A **primitive root** (generator of this group) $g$ satisfies:\n\n$$\\{g^1, g^2, \\ldots, g^{p-1}\\} = \\{1, 2, \\ldots, p-1\\}$$\n\n### Finding Primitive Roots\n\nAn element $g$ is a primitive root mod $p$ if and only if $g^{(p-1)/q} \\not\\equiv 1 \\pmod{p}$ for every prime factor $q$ of $p - 1$.\n\n### Discrete Logarithm\n\nGiven a primitive root $g$, the **discrete logarithm** $\\log_g(a)$ is the unique $k$ such that $g^k \\equiv a \\pmod{p}$.\n\n```python\ndef discrete_log(g, a, p):\n    power = 1\n    for k in range(p - 1):\n        if power == a:\n            return k\n        power = (power * g) % p\n    return -1\n```\n\nThe difficulty of computing discrete logarithms in large fields is the basis of many cryptographic systems.\n\n### Your Task\n\nImplement `is_primitive_root(g, p)`, `find_primitive_roots(p)` returning all sorted primitive roots, and `discrete_log(g, a, p)`.",
+   "starterCode": "def is_primitive_root(g, p):\n    # Check if g generates all of {1, ..., p-1} under mult mod p\n    pass\n\ndef find_primitive_roots(p):\n    # Return sorted list of all primitive roots mod p\n    pass\n\ndef discrete_log(g, a, p):\n    # Find k such that g^k = a mod p, return -1 if not found\n    pass\n\nprint(is_primitive_root(2, 7))\nprint(is_primitive_root(3, 7))\nprint(find_primitive_roots(7))\nprint(discrete_log(3, 6, 7))\n",
+   "solution": "def is_primitive_root(g, p):\n    seen = set()\n    power = 1\n    for _ in range(p - 1):\n        power = (power * g) % p\n        seen.add(power)\n    return len(seen) == p - 1\n\ndef find_primitive_roots(p):\n    return sorted([g for g in range(1, p) if is_primitive_root(g, p)])\n\ndef discrete_log(g, a, p):\n    power = 1\n    for k in range(p - 1):\n        if power == a:\n            return k\n        power = (power * g) % p\n    return -1\n\nprint(is_primitive_root(2, 7))\nprint(is_primitive_root(3, 7))\nprint(find_primitive_roots(7))\nprint(discrete_log(3, 6, 7))\n",
+   "tests": [
+    {
+     "name": "Primitive roots of GF(7) and discrete log",
+     "expected": "False\nTrue\n[3, 5]\n3\n"
+    },
+    {
+     "name": "Primitive roots of GF(11)",
+     "code": "{{FUNC}}\nprint(find_primitive_roots(11))",
+     "expected": "[2, 6, 7, 8]\n"
+    },
+    {
+     "name": "Discrete log: 2^k = 8 mod 13",
+     "code": "{{FUNC}}\nprint(discrete_log(2, 8, 13))",
+     "expected": "3\n"
+    },
+    {
+     "name": "All elements reachable from primitive root",
+     "code": "{{FUNC}}\ng = 3\np = 7\nelems = sorted(pow(g, k, p) for k in range(p - 1))\nprint(elems)",
+     "expected": "[1, 2, 3, 4, 5, 6]\n"
+    }
+   ]
+  },
+  {
+   "id": "crypto-applications",
+   "title": "Applications to Cryptography",
+   "chapterId": "fields",
+   "content": "## Applications to Cryptography\n\nAbstract algebra underpins modern cryptography. Let's implement two foundational protocols using finite field arithmetic.\n\n### Diffie-Hellman Key Exchange\n\nTwo parties (Alice and Bob) agree on a public prime $p$ and primitive root $g$. Then:\n\n1. Alice picks secret $a$, computes $A = g^a \\bmod p$, sends $A$ to Bob\n2. Bob picks secret $b$, computes $B = g^b \\bmod p$, sends $B$ to Alice\n3. Both compute the shared secret: $s = B^a \\bmod p = A^b \\bmod p = g^{ab} \\bmod p$\n\nAn eavesdropper sees $g, p, A, B$ but computing $a$ from $A = g^a \\bmod p$ requires solving the discrete logarithm — believed to be hard for large primes.\n\n### ElGamal Encryption\n\nBuilt on top of Diffie-Hellman:\n\n**Key Generation**: Choose prime $p$, generator $g$, secret key $x$. Public key is $h = g^x \\bmod p$.\n\n**Encrypt** message $m$ (where $1 \\le m < p$):\n1. Pick random $k$\n2. $c_1 = g^k \\bmod p$\n3. $c_2 = (m \\cdot h^k) \\bmod p$\n4. Ciphertext is $(c_1, c_2)$\n\n**Decrypt**:\n$$m = c_2 \\cdot (c_1^x)^{-1} \\bmod p = c_2 \\cdot c_1^{p-1-x} \\bmod p$$\n\n### Modular Exponentiation\n\nBoth protocols rely on fast modular exponentiation:\n\n```python\ndef mod_pow(base, exp, mod):\n    result = 1\n    base = base % mod\n    while exp > 0:\n        if exp & 1:\n            result = (result * base) % mod\n        exp >>= 1\n        base = (base * base) % mod\n    return result\n```\n\n### Your Task\n\nImplement `diffie_hellman(g, p, a, b)` returning the shared secret, and `elgamal_encrypt(p, g, h, m, k)` / `elgamal_decrypt(p, x, c1, c2)` for ElGamal encryption.",
+   "starterCode": "def mod_pow(base, exp, mod):\n    result = 1\n    base = base % mod\n    while exp > 0:\n        if exp & 1:\n            result = (result * base) % mod\n        exp >>= 1\n        base = (base * base) % mod\n    return result\n\ndef diffie_hellman(g, p, a, b):\n    # Return (A, B, shared_secret)\n    pass\n\ndef elgamal_encrypt(p, g, h, m, k):\n    # Return (c1, c2)\n    pass\n\ndef elgamal_decrypt(p, x, c1, c2):\n    # Return decrypted message m\n    pass\n\n# DH with p=23, g=5, a=6, b=15\nA, B, secret = diffie_hellman(5, 23, 6, 15)\nprint(A, B, secret)\n\n# ElGamal: p=23, g=5, x=7, h=5^7 mod 23=17\nh = mod_pow(5, 7, 23)\nc1, c2 = elgamal_encrypt(23, 5, h, 10, 3)\nprint(c1, c2)\nm = elgamal_decrypt(23, 7, c1, c2)\nprint(m)\n",
+   "solution": "def mod_pow(base, exp, mod):\n    result = 1\n    base = base % mod\n    while exp > 0:\n        if exp & 1:\n            result = (result * base) % mod\n        exp >>= 1\n        base = (base * base) % mod\n    return result\n\ndef diffie_hellman(g, p, a, b):\n    A = mod_pow(g, a, p)\n    B = mod_pow(g, b, p)\n    secret = mod_pow(B, a, p)\n    return (A, B, secret)\n\ndef elgamal_encrypt(p, g, h, m, k):\n    c1 = mod_pow(g, k, p)\n    c2 = (m * mod_pow(h, k, p)) % p\n    return (c1, c2)\n\ndef elgamal_decrypt(p, x, c1, c2):\n    s_inv = mod_pow(c1, p - 1 - x, p)\n    return (c2 * s_inv) % p\n\n# DH with p=23, g=5, a=6, b=15\nA, B, secret = diffie_hellman(5, 23, 6, 15)\nprint(A, B, secret)\n\n# ElGamal: p=23, g=5, x=7, h=5^7 mod 23=17\nh = mod_pow(5, 7, 23)\nc1, c2 = elgamal_encrypt(23, 5, h, 10, 3)\nprint(c1, c2)\nm = elgamal_decrypt(23, 7, c1, c2)\nprint(m)\n",
+   "tests": [
+    {
+     "name": "Diffie-Hellman and ElGamal",
+     "expected": "8 19 2\n10 2\n10\n"
+    },
+    {
+     "name": "DH shared secret is symmetric",
+     "code": "{{FUNC}}\nA, B, s1 = diffie_hellman(5, 23, 6, 15)\ns2 = mod_pow(A, 15, 23)\nprint(s1 == s2)",
+     "expected": "True\n"
+    },
+    {
+     "name": "ElGamal decrypt recovers original message",
+     "code": "{{FUNC}}\np, g, x = 47, 5, 11\nh = mod_pow(g, x, p)\nfor m in [1, 15, 46]:\n    c1, c2 = elgamal_encrypt(p, g, h, m, 7)\n    print(elgamal_decrypt(p, x, c1, c2))",
+     "expected": "1\n15\n46\n"
+    }
+   ]
+  }
+ ]
+}

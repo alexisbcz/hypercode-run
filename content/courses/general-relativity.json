@@ -1,0 +1,487 @@
+{
+ "id": "general-relativity",
+ "title": "General Relativity in Python",
+ "description": "General Relativity in PythonLearn general relativity by implementing Einstein's equations in Python. Compute Schwarzschild radii, gravitational time dilation, redshift, Hawking temperature, black hole entropy, gravitational lensing, perihelion precession, and gravitational wave strain from scratch.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><path d=\"M4 8 Q10 10 16 16 Q22 22 28 24\"></path><path d=\"M4 16 Q10 16 16 16 Q22 16 28 16\" opacity=\"0.35\"></path><path d=\"M4 24 Q10 22 16 16 Q22 10 28 8\"></path><path d=\"M8 4 Q10 10 16 16 Q22 22 24 28\" opacity=\"0.35\"></path><path d=\"M16 4 Q16 10 16 16 Q16 22 16 28\" opacity=\"0.35\"></path><path d=\"M24 4 Q22 10 16 16 Q10 22 8 28\" opacity=\"0.35\"></path><circle cx=\"16\" cy=\"16\" r=\"3\" fill=\"currentColor\" fill-opacity=\"0.4\" stroke=\"none\"></circle></svg>",
+ "language": "python",
+ "runtimeLabel": "Python runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "schwarzschild",
+   "title": "Schwarzschild Geometry"
+  },
+  {
+   "id": "black-holes",
+   "title": "Black Holes"
+  },
+  {
+   "id": "gr-predictions",
+   "title": "GR Predictions"
+  },
+  {
+   "id": "gravitational-waves",
+   "title": "Gravitational Waves"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why General Relativity?\n\nIn 1915, Einstein replaced Newton's theory of gravity with a geometric one: mass and energy curve spacetime, and that curvature tells matter how to move. The results are stranger and richer than anything Newton imagined — black holes, gravitational waves, and a universe that expands.\n\nGeneral relativity has been confirmed to extraordinary precision: gravitational time dilation is corrected for in every GPS receiver you carry. The first gravitational wave detection in 2015 matched GR predictions to within measurement error. The black hole image from M87 matched GR within 10%.\n\n## How This Course Works\n\nYou will implement the equations of general relativity in pure Python. Each lesson introduces one concept — a formula from GR — explains the physics, and asks you to write the equation as a function. Two constants underpin almost everything: $G = 6.674 \\times 10^{-11}$ m³ kg⁻¹ s⁻² and $c = 299{,}792{,}458$ m/s. Both are defined inside each function.\n\n## What You Will Learn\n\nThis course contains **15 lessons** organized into **4 chapters**:\n\n1. **Schwarzschild Geometry** — The Schwarzschild radius, gravitational time dilation, gravitational redshift, relativistic escape velocity, and the photon sphere and ISCO.\n2. **Black Holes** — Hawking temperature and black hole entropy.\n3. **GR Predictions** — Gravitational lensing, the Shapiro delay, and perihelion precession — the three classic tests of GR (beyond light deflection).\n4. **Gravitational Waves** — Chirp mass, GW frequency and ISCO, strain amplitude, radiated power, and the Peters inspiral time.\n\nLet's start with the Schwarzschild radius.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## What's Next\n\nYou have implemented the core equations of general relativity. Here are natural next steps:\n\n- **Numerical Relativity** — Simulating binary black hole mergers requires solving the full Einstein field equations on a computer. Codes like Einstein Toolkit and GR-Hydro use this.\n- **Cosmology** — The Friedmann equations describe the expanding universe using GR. Dark energy, inflation, and the CMB all follow from Einstein's field equations applied to the universe as a whole.\n- **Quantum Gravity** — String theory and loop quantum gravity attempt to reconcile GR with quantum mechanics. No complete theory exists yet.\n- **LIGO/Virgo/KAGRA** — The gravitational-wave detectors measure strains you computed in this course. Their open data is publicly available for analysis.\n\n## Further Reading\n\n- **Gravitation** by Misner, Thorne & Wheeler — The definitive GR textbook, encyclopedic and rigorous.\n- **A First Course in General Relativity** by Schutz — The most accessible introduction, excellent for self-study.\n- **Spacetime and Geometry** by Carroll — Modern treatment with differential geometry, free lecture notes available.\n- [MIT OpenCourseWare 8.962](https://ocw.mit.edu/courses/8-962-general-relativity-spring-2020/) — Graduate GR course by Scott Hughes, full lecture notes and problem sets.\n"
+ },
+ "lessons": [
+  {
+   "id": "schwarzschild-radius",
+   "title": "Schwarzschild Radius",
+   "chapterId": "schwarzschild",
+   "content": "## Schwarzschild Radius\n\nIn 1916, Karl Schwarzschild found the first exact solution to Einstein's field equations — the geometry of spacetime surrounding a spherically symmetric, non-rotating mass $M$. The most famous prediction of this solution is the **Schwarzschild radius** $r_s$, the radius at which the escape velocity equals the speed of light:\n\n$$r_s = \\frac{2GM}{c^2}$$\n\nwhere $G = 6.674 \\times 10^{-11}$ m³ kg⁻¹ s⁻² is Newton's gravitational constant and $c = 299{,}792{,}458$ m/s.\n\nIf a mass $M$ is compressed inside a sphere of radius $r_s$, spacetime curves so severely that nothing — not even light — can escape. That boundary is the **event horizon** of a black hole.\n\n### Typical Values\n\n| Object | Mass (kg) | $r_s$ |\n|--------|-----------|-------|\n| Earth | $5.97 \\times 10^{24}$ | $\\approx 8.9$ mm |\n| Sun | $1.99 \\times 10^{30}$ | $\\approx 2.95$ km |\n| 1 kg | $1$ | $\\approx 1.5 \\times 10^{-27}$ m |\n\nThe Sun would need to be squeezed to a ball less than 3 km across to become a black hole. Earth's Schwarzschild radius is smaller than a penny.\n\n### Compactness\n\nA useful dimensionless measure is the **compactness** — the ratio of the Schwarzschild radius to the actual radius:\n\n$$\\mathcal{C} = \\frac{r_s}{R} = \\frac{2GM}{c^2 R}$$\n\nFor the Sun, $\\mathcal{C} \\approx 4.2 \\times 10^{-6}$ (very Newtonian). For a neutron star, $\\mathcal{C} \\sim 0.4$.\n\n### Your Task\n\nImplement three functions. All physical constants must be defined **inside** each function body.\n\n- `schwarzschild_radius(M)` — returns $r_s = 2GM/c^2$ in metres\n- `schwarzschild_mass(r_s)` — inverse: given $r_s$, returns $M = r_s c^2 / (2G)$\n- `compactness(M, R)` — returns $r_s / R = 2GM / (c^2 R)$",
+   "starterCode": "import math\n\ndef schwarzschild_radius(M):\n    G = 6.674e-11\n    c = 299792458.0\n    # TODO: return 2 * G * M / c**2\n    pass\n\ndef schwarzschild_mass(r_s):\n    G = 6.674e-11\n    c = 299792458.0\n    # TODO: return r_s * c**2 / (2 * G)\n    pass\n\ndef compactness(M, R):\n    G = 6.674e-11\n    c = 299792458.0\n    # TODO: return (2 * G * M / c**2) / R\n    pass\n\nprint(round(schwarzschild_radius(5.972e24), 4))\nprint(round(schwarzschild_radius(1.989e30), 0))\nprint('{:.4e}'.format(schwarzschild_mass(1.0)))\nprint(round(compactness(1.989e30, 6.96e8), 10))\n",
+   "solution": "import math\n\ndef schwarzschild_radius(M):\n    G = 6.674e-11\n    c = 299792458.0\n    return 2 * G * M / c**2\n\ndef schwarzschild_mass(r_s):\n    G = 6.674e-11\n    c = 299792458.0\n    return r_s * c**2 / (2 * G)\n\ndef compactness(M, R):\n    G = 6.674e-11\n    c = 299792458.0\n    return (2 * G * M / c**2) / R\n\nprint(round(schwarzschild_radius(5.972e24), 4))\nprint(round(schwarzschild_radius(1.989e30), 0))\nprint('{:.4e}'.format(schwarzschild_mass(1.0)))\nprint(round(compactness(1.989e30, 6.96e8), 10))\n",
+   "tests": [
+    {
+     "name": "schwarzschild_radius of Earth ≈ 0.0089 m",
+     "code": "{{FUNC}}\nprint(round(schwarzschild_radius(5.972e24), 4))",
+     "expected": "0.0089\n"
+    },
+    {
+     "name": "schwarzschild_radius of Sun ≈ 2954.0 m",
+     "code": "{{FUNC}}\nprint(round(schwarzschild_radius(1.989e30), 0))",
+     "expected": "2954.0\n"
+    },
+    {
+     "name": "schwarzschild_mass for r_s = 1.0 m ≈ 6.7333e+26 kg",
+     "code": "{{FUNC}}\nprint('{:.4e}'.format(schwarzschild_mass(1.0)))",
+     "expected": "6.7333e+26\n"
+    },
+    {
+     "name": "compactness of Sun at R = 6.96e8 m ≈ 4.2442e-06",
+     "code": "{{FUNC}}\nprint(round(compactness(1.989e30, 6.96e8), 10))",
+     "expected": "4.2442e-06\n"
+    }
+   ]
+  },
+  {
+   "id": "gravitational-time-dilation",
+   "title": "Gravitational Time Dilation",
+   "chapterId": "schwarzschild",
+   "content": "## Gravitational Time Dilation\n\nOne of the most striking predictions of General Relativity is that **gravity slows time**. A clock deep in a gravitational well ticks more slowly than a clock far away. This is not a measurement artifact — it is a real physical effect confirmed to extraordinary precision by atomic clocks, GPS satellites, and the Pound–Rebka experiment.\n\n### The Formula\n\nFor a clock at radius $r$ from a mass $M$ (outside the event horizon, $r > r_s$), compared to a clock at infinity, the **time dilation factor** is:\n\n$$\\frac{d\\tau}{dt_\\infty} = \\sqrt{1 - \\frac{r_s}{r}} = \\sqrt{1 - \\frac{2GM}{c^2 r}}$$\n\nEquivalently, one local second ($d\\tau = 1$) corresponds to a longer interval at infinity:\n\n$$dt_\\infty = \\frac{d\\tau}{\\sqrt{1 - r_s/r}} = \\frac{d\\tau}{\\sqrt{1 - 2GM/(c^2 r)}}$$\n\nThe factor $1/\\sqrt{1 - r_s/r} \\geq 1$ tells you how much the remote observer's time is stretched relative to the local clock.\n\n### GPS Satellites\n\nGPS satellites orbit at $r \\approx 26{,}560$ km. Because they are higher in Earth's gravitational field, their clocks run **faster** than clocks on the surface by about $45\\,\\mu$s per day due to gravitational dilation (partially offset by the special-relativistic slowdown from orbital speed). Without GR corrections, GPS would drift by kilometres per day.\n\n### Your Task\n\nImplement these functions with all constants defined **inside** each function:\n\n- `time_dilation_factor(M, r)` — returns $1/\\sqrt{1 - 2GM/(c^2 r)}$, the factor $> 1$ by which a remote observer sees the local clock run slow\n- `time_at_infinity(dt_local, M, r)` — returns the elapsed time at infinity for a local interval $dt_{\\text{local}}$\n- `gravitational_time_shift(dt_local, M, r)` — returns the extra time at infinity: $dt_\\infty - dt_{\\text{local}}$",
+   "starterCode": "import math\n\ndef time_dilation_factor(M, r):\n    G = 6.674e-11\n    c = 299792458.0\n    # TODO: return 1.0 / math.sqrt(1 - 2*G*M / (c**2 * r))\n    pass\n\ndef time_at_infinity(dt_local, M, r):\n    G = 6.674e-11\n    c = 299792458.0\n    # TODO: return dt_local / math.sqrt(1 - 2*G*M / (c**2 * r))\n    pass\n\ndef gravitational_time_shift(dt_local, M, r):\n    G = 6.674e-11\n    c = 299792458.0\n    # TODO: return dt_local * (1 / math.sqrt(1 - 2*G*M/(c**2 * r)) - 1)\n    pass\n\nM_earth = 5.972e24\nr_gps = 26560e3\nprint(round(time_dilation_factor(M_earth, r_gps), 10))\nprint(round(time_at_infinity(1.0, M_earth, r_gps), 10))\nprint(round(gravitational_time_shift(1.0, M_earth, r_gps), 12))\nprint(round(time_dilation_factor(M_earth, 6.371e6), 10))\n",
+   "solution": "import math\n\ndef time_dilation_factor(M, r):\n    G = 6.674e-11\n    c = 299792458.0\n    return 1.0 / math.sqrt(1 - 2 * G * M / (c**2 * r))\n\ndef time_at_infinity(dt_local, M, r):\n    G = 6.674e-11\n    c = 299792458.0\n    return dt_local / math.sqrt(1 - 2 * G * M / (c**2 * r))\n\ndef gravitational_time_shift(dt_local, M, r):\n    G = 6.674e-11\n    c = 299792458.0\n    return dt_local * (1.0 / math.sqrt(1 - 2 * G * M / (c**2 * r)) - 1)\n\nM_earth = 5.972e24\nr_gps = 26560e3\nprint(round(time_dilation_factor(M_earth, r_gps), 10))\nprint(round(time_at_infinity(1.0, M_earth, r_gps), 10))\nprint(round(gravitational_time_shift(1.0, M_earth, r_gps), 12))\nprint(round(time_dilation_factor(M_earth, 6.371e6), 10))\n",
+   "tests": [
+    {
+     "name": "time_dilation_factor at GPS orbit ≈ 1.0000000002",
+     "code": "{{FUNC}}\nprint(round(time_dilation_factor(5.972e24, 26560e3), 10))",
+     "expected": "1.0000000002\n"
+    },
+    {
+     "name": "time_at_infinity(1.0 s) at GPS orbit ≈ 1.0000000002 s",
+     "code": "{{FUNC}}\nprint(round(time_at_infinity(1.0, 5.972e24, 26560e3), 10))",
+     "expected": "1.0000000002\n"
+    },
+    {
+     "name": "gravitational_time_shift(1.0 s) at GPS orbit ≈ 1.67e-10 s",
+     "code": "{{FUNC}}\nprint(round(gravitational_time_shift(1.0, 5.972e24, 26560e3), 12))",
+     "expected": "1.67e-10\n"
+    },
+    {
+     "name": "time_dilation_factor at Earth surface ≈ 1.0000000007",
+     "code": "{{FUNC}}\nprint(round(time_dilation_factor(5.972e24, 6.371e6), 10))",
+     "expected": "1.0000000007\n"
+    }
+   ]
+  },
+  {
+   "id": "gravitational-redshift",
+   "title": "Gravitational Redshift",
+   "chapterId": "schwarzschild",
+   "content": "## Gravitational Redshift\n\nWhen light climbs out of a gravitational well, it loses energy. Since a photon's energy is $E = hf$, a lower energy means a lower frequency — the light is **redshifted**. This is gravitational redshift, first confirmed by Pound and Rebka in 1959 using the Mössbauer effect over just 22 metres in a Harvard building.\n\n### The Formula\n\nLight emitted at radius $r$ from mass $M$ and received far away (at infinity) has a **redshift parameter** $z$:\n\n$$1 + z = \\frac{\\lambda_{\\text{obs}}}{\\lambda_{\\text{emit}}} = \\frac{1}{\\sqrt{1 - r_s/r}} = \\frac{1}{\\sqrt{1 - 2GM/(c^2 r)}}$$\n\nSo:\n\n$$z = \\frac{1}{\\sqrt{1 - 2GM/(c^2 r)}} - 1$$\n\nThe observed wavelength and frequency are:\n\n$$\\lambda_{\\text{obs}} = \\frac{\\lambda_{\\text{emit}}}{\\sqrt{1 - r_s/r}}, \\qquad f_{\\text{obs}} = f_{\\text{emit}} \\cdot \\sqrt{1 - r_s/r}$$\n\n### Physical Examples\n\n| Source | $z$ |\n|--------|-----|\n| Sun (surface) | $\\approx 2.1 \\times 10^{-6}$ |\n| White dwarf | $\\sim 10^{-4}$ |\n| Neutron star | $\\sim 0.2 – 0.5$ |\n| Near event horizon | $\\to \\infty$ |\n\n### Your Task\n\nImplement these functions with all constants defined **inside** each function:\n\n- `redshift_factor(M, r)` — returns $z = 1/\\sqrt{1 - 2GM/(c^2 r)} - 1$\n- `wavelength_observed(lambda_emit, M, r)` — returns the redshifted wavelength\n- `frequency_observed(f_emit, M, r)` — returns the blueshifted (lowered) frequency",
+   "starterCode": "import math\n\ndef redshift_factor(M, r):\n    G = 6.674e-11\n    c = 299792458.0\n    # TODO: return 1.0 / math.sqrt(1 - 2*G*M / (c**2 * r)) - 1\n    pass\n\ndef wavelength_observed(lambda_emit, M, r):\n    G = 6.674e-11\n    c = 299792458.0\n    # TODO: return lambda_emit / math.sqrt(1 - 2*G*M / (c**2 * r))\n    pass\n\ndef frequency_observed(f_emit, M, r):\n    G = 6.674e-11\n    c = 299792458.0\n    # TODO: return f_emit * math.sqrt(1 - 2*G*M / (c**2 * r))\n    pass\n\nM_sun = 1.989e30\nr_sun = 6.96e8\nprint(round(redshift_factor(M_sun, r_sun), 8))\nprint(round(wavelength_observed(656.3e-9, M_sun, r_sun) * 1e9, 6))\nf_emit = 299792458.0 / 656.3e-9\nprint(round(frequency_observed(f_emit, M_sun, r_sun) / f_emit, 8))\nM_ns = 2 * 1.989e30\nprint(round(redshift_factor(M_ns, 10e3), 6))\n",
+   "solution": "import math\n\ndef redshift_factor(M, r):\n    G = 6.674e-11\n    c = 299792458.0\n    return 1.0 / math.sqrt(1 - 2 * G * M / (c**2 * r)) - 1\n\ndef wavelength_observed(lambda_emit, M, r):\n    G = 6.674e-11\n    c = 299792458.0\n    return lambda_emit / math.sqrt(1 - 2 * G * M / (c**2 * r))\n\ndef frequency_observed(f_emit, M, r):\n    G = 6.674e-11\n    c = 299792458.0\n    return f_emit * math.sqrt(1 - 2 * G * M / (c**2 * r))\n\nM_sun = 1.989e30\nr_sun = 6.96e8\nprint(round(redshift_factor(M_sun, r_sun), 8))\nprint(round(wavelength_observed(656.3e-9, M_sun, r_sun) * 1e9, 6))\nf_emit = 299792458.0 / 656.3e-9\nprint(round(frequency_observed(f_emit, M_sun, r_sun) / f_emit, 8))\nM_ns = 2 * 1.989e30\nprint(round(redshift_factor(M_ns, 10e3), 6))\n",
+   "tests": [
+    {
+     "name": "redshift_factor at solar surface ≈ 2.12e-06",
+     "code": "{{FUNC}}\nprint(round(redshift_factor(1.989e30, 6.96e8), 8))",
+     "expected": "2.12e-06\n"
+    },
+    {
+     "name": "wavelength_observed for H-alpha (656.3 nm) at solar surface ≈ 656.301393 nm",
+     "code": "{{FUNC}}\nprint(round(wavelength_observed(656.3e-9, 1.989e30, 6.96e8) * 1e9, 6))",
+     "expected": "656.301393\n"
+    },
+    {
+     "name": "frequency_observed / f_emit at solar surface ≈ 0.99999788",
+     "code": "{{FUNC}}\nc = 299792458.0\nf_emit = c / 656.3e-9\nprint(round(frequency_observed(f_emit, 1.989e30, 6.96e8) / f_emit, 8))",
+     "expected": "0.99999788\n"
+    },
+    {
+     "name": "redshift_factor at neutron star surface (2 solar masses, r=10 km) ≈ 0.563261",
+     "code": "{{FUNC}}\nprint(round(redshift_factor(2 * 1.989e30, 10e3), 6))",
+     "expected": "0.563261\n"
+    }
+   ]
+  },
+  {
+   "id": "escape-velocity",
+   "title": "Relativistic Escape Velocity",
+   "chapterId": "schwarzschild",
+   "content": "## Relativistic Escape Velocity\n\nIn Newtonian gravity, the escape velocity from radius $r$ is $v_{\\text{esc}} = \\sqrt{2GM/r}$. General Relativity modifies this slightly, but the deeper insight is that the Schwarzschild radius marks the point where even light — moving at $c$ — cannot escape.\n\n### The GR Escape Velocity\n\nFrom the Schwarzschild metric, the escape velocity from radius $r$ is:\n\n$$v_{\\text{esc}} = c \\sqrt{\\frac{r_s}{r}} = c \\sqrt{\\frac{2GM}{c^2 r}}$$\n\nAs a fraction of $c$:\n\n$$\\frac{v_{\\text{esc}}}{c} = \\sqrt{\\frac{2GM}{c^2 r}}$$\n\nAt $r = r_s$, this equals 1 — the escape velocity equals the speed of light, which is why nothing escapes from inside the event horizon.\n\n### Event Horizon Check\n\nA radius $r$ is inside (or at) the event horizon if $r \\leq r_s = 2GM/c^2$.\n\n### Physical Values\n\n| Object | Radius | $v_{\\text{esc}}$ |\n|--------|--------|------------------|\n| Earth | $6{,}371$ km | $\\approx 11.2$ km/s |\n| Sun | $696{,}000$ km | $\\approx 618$ km/s |\n| Neutron star (1.4 $M_\\odot$, 10 km) | $10$ km | $\\approx 64\\%$ of $c$ |\n| Black hole | $r_s$ | $= c$ |\n\n### Your Task\n\nImplement these functions with all constants defined **inside** each function:\n\n- `escape_velocity(M, r)` — returns $v_{\\text{esc}} = c\\sqrt{2GM/(c^2 r)}$ in m/s\n- `escape_velocity_fraction(M, r)` — returns $v_{\\text{esc}}/c = \\sqrt{2GM/(c^2 r)}$\n- `event_horizon_check(M, r)` — returns `True` if $r \\leq 2GM/c^2$, else `False`",
+   "starterCode": "import math\n\ndef escape_velocity(M, r):\n    G = 6.674e-11\n    c = 299792458.0\n    # TODO: return c * math.sqrt(2*G*M / (c**2 * r))\n    pass\n\ndef escape_velocity_fraction(M, r):\n    G = 6.674e-11\n    c = 299792458.0\n    # TODO: return math.sqrt(2*G*M / (c**2 * r))\n    pass\n\ndef event_horizon_check(M, r):\n    G = 6.674e-11\n    c = 299792458.0\n    # TODO: return r <= 2*G*M / c**2\n    pass\n\nM_earth = 5.972e24\nprint(round(escape_velocity(M_earth, 6.371e6), 2))\nprint(round(escape_velocity_fraction(M_earth, 6.371e6), 8))\nprint(round(escape_velocity(1.989e30, 6.96e8), 2))\nprint(round(escape_velocity_fraction(1.4 * 1.989e30, 10e3), 6))\n",
+   "solution": "import math\n\ndef escape_velocity(M, r):\n    G = 6.674e-11\n    c = 299792458.0\n    return c * math.sqrt(2 * G * M / (c**2 * r))\n\ndef escape_velocity_fraction(M, r):\n    G = 6.674e-11\n    c = 299792458.0\n    return math.sqrt(2 * G * M / (c**2 * r))\n\ndef event_horizon_check(M, r):\n    G = 6.674e-11\n    c = 299792458.0\n    return r <= 2 * G * M / c**2\n\nM_earth = 5.972e24\nprint(round(escape_velocity(M_earth, 6.371e6), 2))\nprint(round(escape_velocity_fraction(M_earth, 6.371e6), 8))\nprint(round(escape_velocity(1.989e30, 6.96e8), 2))\nprint(round(escape_velocity_fraction(1.4 * 1.989e30, 10e3), 6))\n",
+   "tests": [
+    {
+     "name": "escape_velocity from Earth surface ≈ 11185.73 m/s",
+     "code": "{{FUNC}}\nprint(round(escape_velocity(5.972e24, 6.371e6), 2))",
+     "expected": "11185.73\n"
+    },
+    {
+     "name": "escape_velocity_fraction from Earth surface ≈ 3.731e-05",
+     "code": "{{FUNC}}\nprint(round(escape_velocity_fraction(5.972e24, 6.371e6), 8))",
+     "expected": "3.731e-05\n"
+    },
+    {
+     "name": "escape_velocity from solar surface ≈ 617619.32 m/s",
+     "code": "{{FUNC}}\nprint(round(escape_velocity(1.989e30, 6.96e8), 2))",
+     "expected": "617619.32\n"
+    },
+    {
+     "name": "escape_velocity_fraction from neutron star (1.4 solar masses, r=10 km) ≈ 0.643086",
+     "code": "{{FUNC}}\nprint(round(escape_velocity_fraction(1.4 * 1.989e30, 10e3), 6))",
+     "expected": "0.643086\n"
+    }
+   ]
+  },
+  {
+   "id": "photon-sphere",
+   "title": "Photon Sphere and ISCO",
+   "chapterId": "schwarzschild",
+   "content": "## Photon Sphere and ISCO\n\nThe Schwarzschild geometry supports several special orbital radii beyond the event horizon. Two of the most important are the **photon sphere** and the **innermost stable circular orbit (ISCO)**.\n\n### Photon Sphere\n\nAt $r_{\\text{ph}} = \\tfrac{3}{2} r_s = 3GM/c^2$, photons can orbit the black hole in unstable circular orbits. This radius is called the **photon sphere**. Although these orbits are unstable (a tiny perturbation sends the photon spiralling in or escaping), the photon sphere determines the apparent size of a black hole's shadow.\n\n$$r_{\\text{ph}} = \\frac{3GM}{c^2} = \\frac{3}{2} r_s$$\n\n### Black Hole Shadow\n\nAn observer far away sees a dark disk (the shadow) whose apparent radius is larger than the photon sphere due to gravitational lensing:\n\n$$r_{\\text{shadow}} = 3\\sqrt{3}\\,\\frac{GM}{c^2}$$\n\nThis formula was used to predict the apparent size of M87* before the Event Horizon Telescope imaged it in 2019.\n\n### ISCO — Innermost Stable Circular Orbit\n\nFor massive particles, circular orbits are possible for $r > r_s$, but stable orbits only exist for:\n\n$$r_{\\text{ISCO}} = \\frac{6GM}{c^2} = 3 r_s$$\n\nInside the ISCO, any perturbation causes matter to spiral inward. This radius sets the inner edge of accretion disks around black holes.\n\n| Orbit | Radius |\n|-------|--------|\n| Event horizon | $r_s = 2GM/c^2$ |\n| Photon sphere | $r_{\\text{ph}} = 3GM/c^2$ |\n| ISCO | $r_{\\text{ISCO}} = 6GM/c^2$ |\n\n### Your Task\n\nImplement these functions with all constants defined **inside** each function:\n\n- `photon_sphere_radius(M)` — returns $r_{\\text{ph}} = 3GM/c^2$\n- `isco_radius(M)` — returns $r_{\\text{ISCO}} = 6GM/c^2$\n- `shadow_radius(M)` — returns $r_{\\text{shadow}} = 3\\sqrt{3}\\,GM/c^2$",
+   "starterCode": "import math\n\ndef photon_sphere_radius(M):\n    G = 6.674e-11\n    c = 299792458.0\n    # TODO: return 3 * G * M / c**2\n    pass\n\ndef isco_radius(M):\n    G = 6.674e-11\n    c = 299792458.0\n    # TODO: return 6 * G * M / c**2\n    pass\n\ndef shadow_radius(M):\n    G = 6.674e-11\n    c = 299792458.0\n    # TODO: return 3 * math.sqrt(3) * G * M / c**2\n    pass\n\nM_sun = 1.989e30\nprint(round(photon_sphere_radius(M_sun), 2))\nprint(round(isco_radius(M_sun), 2))\nprint(round(shadow_radius(M_sun), 2))\nM_M87 = 6.5e9 * 1.989e30\nprint(round(shadow_radius(M_M87), 0))\n",
+   "solution": "import math\n\ndef photon_sphere_radius(M):\n    G = 6.674e-11\n    c = 299792458.0\n    return 3 * G * M / c**2\n\ndef isco_radius(M):\n    G = 6.674e-11\n    c = 299792458.0\n    return 6 * G * M / c**2\n\ndef shadow_radius(M):\n    G = 6.674e-11\n    c = 299792458.0\n    return 3 * math.sqrt(3) * G * M / c**2\n\nM_sun = 1.989e30\nprint(round(photon_sphere_radius(M_sun), 2))\nprint(round(isco_radius(M_sun), 2))\nprint(round(shadow_radius(M_sun), 2))\nM_M87 = 6.5e9 * 1.989e30\nprint(round(shadow_radius(M_M87), 0))\n",
+   "tests": [
+    {
+     "name": "photon_sphere_radius of Sun ≈ 4430.99 m",
+     "code": "{{FUNC}}\nprint(round(photon_sphere_radius(1.989e30), 2))",
+     "expected": "4430.99\n"
+    },
+    {
+     "name": "isco_radius of Sun ≈ 8861.98 m",
+     "code": "{{FUNC}}\nprint(round(isco_radius(1.989e30), 2))",
+     "expected": "8861.98\n"
+    },
+    {
+     "name": "shadow_radius of Sun ≈ 7674.7 m",
+     "code": "{{FUNC}}\nprint(round(shadow_radius(1.989e30), 2))",
+     "expected": "7674.7\n"
+    },
+    {
+     "name": "shadow_radius of M87* (6.5e9 solar masses) ≈ 4.9885556148703e+13 m",
+     "code": "{{FUNC}}\nprint(round(shadow_radius(6.5e9 * 1.989e30), 0))",
+     "expected": "49885556148703.0\n"
+    }
+   ]
+  },
+  {
+   "id": "hawking-temperature",
+   "title": "Hawking Temperature",
+   "chapterId": "black-holes",
+   "content": "## Hawking Temperature\n\nIn 1974, Stephen Hawking showed that black holes are not entirely black — they emit thermal radiation due to quantum effects near the event horizon. This **Hawking radiation** has a characteristic temperature:\n\n$$T_H = \\frac{\\hbar c^3}{8\\pi G M k_B}$$\n\nwhere:\n- $\\hbar = 1.0546 \\times 10^{-34}$ J·s (reduced Planck constant)\n- $c = 2.998 \\times 10^8$ m/s (speed of light)\n- $G = 6.674 \\times 10^{-11}$ N·m²/kg² (gravitational constant)\n- $M$ = black hole mass in kg\n- $k_B = 1.381 \\times 10^{-23}$ J/K (Boltzmann constant)\n\nFor a solar-mass black hole, $T_H \\approx 6 \\times 10^{-8}$ K — far colder than the cosmic microwave background (2.7 K). Tiny black holes, however, are extremely hot and evaporate rapidly.\n\n### Peak Wavelength of Hawking Radiation\n\nThe peak wavelength of the emitted radiation (Wien's law) simplifies to:\n\n$$\\lambda_{\\text{peak}} = \\frac{hc}{k_B T_H} = \\frac{2\\pi\\hbar c}{k_B T_H}$$\n\nSubstituting $T_H$ and simplifying:\n\n$$\\lambda_{\\text{peak}} = \\frac{16\\pi^2 G M}{c^2}$$\n\nNotice this equals $8\\pi$ times the Schwarzschild radius — the radiation wavelength is comparable to the black hole size.\n\n### Hawking Luminosity\n\nTreating the black hole as a black body radiating from area $A = 4\\pi r_s^2$ (where $r_s = 2GM/c^2$), the Stefan–Boltzmann law gives:\n\n$$L = \\sigma A T_H^4$$\n\nwith $\\sigma = 5.67 \\times 10^{-8}$ W/m²/K⁴. Smaller black holes are hotter and far more luminous.\n\n### Your Task\n\nImplement three functions. All physical constants must be defined **inside** each function body.\n\n- `hawking_temperature(M)` — returns $T_H$ in Kelvin\n- `hawking_wavelength(M)` — returns peak wavelength using the simplified formula $16\\pi^2 GM/c^2$\n- `hawking_luminosity(M)` — returns luminosity $L$ using the Stefan–Boltzmann law",
+   "starterCode": "import math\n\ndef hawking_temperature(M):\n    hbar = 1.0546e-34\n    c = 299792458.0\n    G = 6.674e-11\n    k_B = 1.381e-23\n    # T_H = hbar * c^3 / (8 * pi * G * M * k_B)\n    pass\n\ndef hawking_wavelength(M):\n    G = 6.674e-11\n    c = 299792458.0\n    # Simplified: 16 * pi^2 * G * M / c^2\n    pass\n\ndef hawking_luminosity(M):\n    hbar = 1.0546e-34\n    c = 299792458.0\n    G = 6.674e-11\n    k_B = 1.381e-23\n    sigma = 5.67e-8\n    # r_s = 2*G*M/c^2, A = 4*pi*r_s^2, T = hawking_temperature\n    # L = sigma * A * T^4\n    pass\n\nprint(round(hawking_temperature(1.989e30), 15))\nprint(round(hawking_wavelength(1.989e30), 2))\n",
+   "solution": "import math\n\ndef hawking_temperature(M):\n    hbar = 1.0546e-34\n    c = 299792458.0\n    G = 6.674e-11\n    k_B = 1.381e-23\n    return hbar * c**3 / (8 * math.pi * G * M * k_B)\n\ndef hawking_wavelength(M):\n    G = 6.674e-11\n    c = 299792458.0\n    return 16 * math.pi**2 * G * M / c**2\n\ndef hawking_luminosity(M):\n    hbar = 1.0546e-34\n    c = 299792458.0\n    G = 6.674e-11\n    k_B = 1.381e-23\n    sigma = 5.67e-8\n    r_s = 2 * G * M / c**2\n    A = 4 * math.pi * r_s**2\n    T = hbar * c**3 / (8 * math.pi * G * M * k_B)\n    return sigma * A * T**4\n\nprint(round(hawking_temperature(1.989e30), 15))\nprint(round(hawking_wavelength(1.989e30), 2))\n",
+   "tests": [
+    {
+     "name": "hawking_temperature(solar mass) ≈ 6.17e-8 K",
+     "code": "{{FUNC}}\nprint(round(hawking_temperature(1.989e30), 15))",
+     "expected": "6.1673039e-08\n"
+    },
+    {
+     "name": "hawking_temperature(1e12 kg) ≈ 1.23e11 K (hot micro black hole)",
+     "code": "{{FUNC}}\nprint(round(hawking_temperature(1e12), 2))",
+     "expected": "122667675369.65\n"
+    },
+    {
+     "name": "hawking_wavelength(solar mass) ≈ 233238 m",
+     "code": "{{FUNC}}\nprint(round(hawking_wavelength(1.989e30), 2))",
+     "expected": "233238.0\n"
+    },
+    {
+     "name": "hawking_luminosity(1e12 kg) ≈ 3.56e8 W",
+     "code": "{{FUNC}}\nprint(round(hawking_luminosity(1e12), 2))",
+     "expected": "355846786.25\n"
+    }
+   ]
+  },
+  {
+   "id": "black-hole-entropy",
+   "title": "Black Hole Entropy",
+   "chapterId": "black-holes",
+   "content": "## Black Hole Entropy\n\nOne of the most profound results in theoretical physics is that black holes carry **entropy** proportional to their surface area — not their volume. This is the Bekenstein–Hawking entropy:\n\n$$S = \\frac{k_B A}{4 \\ell_P^2}$$\n\nwhere $A$ is the event horizon area and $\\ell_P$ is the **Planck length**:\n\n$$\\ell_P = \\sqrt{\\frac{\\hbar G}{c^3}} \\approx 1.616 \\times 10^{-35} \\text{ m}$$\n\nSubstituting $\\ell_P^2 = \\hbar G / c^3$, this becomes:\n\n$$S = \\frac{k_B c^3 A}{4 G \\hbar}$$\n\n### Event Horizon Area\n\nFor a Schwarzschild black hole, the event horizon (Schwarzschild radius) is:\n\n$$r_s = \\frac{2GM}{c^2}$$\n\nThe surface area of a sphere of radius $r_s$ is:\n\n$$A = 4\\pi r_s^2 = \\frac{16\\pi G^2 M^2}{c^4}$$\n\n### Entropy Formula\n\nSubstituting $A$ into the entropy formula:\n\n$$S = \\frac{k_B c^3}{4G\\hbar} \\cdot \\frac{16\\pi G^2 M^2}{c^4} = \\frac{4\\pi G M^2 k_B}{\\hbar c}$$\n\nA solar-mass black hole has entropy $\\approx 10^{54}$ J/K — astronomically larger than a normal star of the same mass ($\\sim 10^{34}$ J/K). This entropy-area relation hints at holography: all information inside may be encoded on the 2D surface.\n\n### Your Task\n\nImplement three functions. All physical constants must be defined **inside** each function body.\n\n- `planck_length()` — returns $\\ell_P = \\sqrt{\\hbar G / c^3}$ in meters\n- `event_horizon_area(M)` — returns $A = 4\\pi (2GM/c^2)^2$ in m²\n- `black_hole_entropy(M)` — returns $S = 4\\pi G M^2 k_B / (\\hbar c)$ in J/K",
+   "starterCode": "import math\n\ndef planck_length():\n    hbar = 1.0546e-34\n    G = 6.674e-11\n    c = 299792458.0\n    # l_P = sqrt(hbar * G / c^3)\n    pass\n\ndef event_horizon_area(M):\n    G = 6.674e-11\n    c = 299792458.0\n    # A = 4 * pi * (2*G*M/c^2)^2\n    pass\n\ndef black_hole_entropy(M):\n    hbar = 1.0546e-34\n    c = 299792458.0\n    G = 6.674e-11\n    k_B = 1.381e-23\n    # S = 4 * pi * G * M^2 * k_B / (hbar * c)\n    pass\n\nprint(round(planck_length(), 40))\nprint(round(event_horizon_area(1.989e30), 4))\n",
+   "solution": "import math\n\ndef planck_length():\n    hbar = 1.0546e-34\n    G = 6.674e-11\n    c = 299792458.0\n    return math.sqrt(hbar * G / c**3)\n\ndef event_horizon_area(M):\n    G = 6.674e-11\n    c = 299792458.0\n    return 4 * math.pi * (2 * G * M / c**2)**2\n\ndef black_hole_entropy(M):\n    hbar = 1.0546e-34\n    c = 299792458.0\n    G = 6.674e-11\n    k_B = 1.381e-23\n    return 4 * math.pi * G * M**2 * k_B / (hbar * c)\n\nprint(round(planck_length(), 40))\nprint(round(event_horizon_area(1.989e30), 4))\n",
+   "tests": [
+    {
+     "name": "planck_length() ≈ 1.616e-35 m",
+     "code": "{{FUNC}}\nprint(round(planck_length(), 40))",
+     "expected": "1.61624e-35\n"
+    },
+    {
+     "name": "event_horizon_area(solar mass) ≈ 1.097e8 m²",
+     "code": "{{FUNC}}\nprint(round(event_horizon_area(1.989e30), 4))",
+     "expected": "109655145.2558\n"
+    },
+    {
+     "name": "black_hole_entropy(solar mass) ≈ 1.45e54 J/K",
+     "code": "{{FUNC}}\nprint(round(black_hole_entropy(1.989e30), 4))",
+     "expected": "1.4492751353382122e+54\n"
+    },
+    {
+     "name": "black_hole_entropy(0.5 solar mass) ≈ 3.62e53 J/K (scales as M²)",
+     "code": "{{FUNC}}\nprint(round(black_hole_entropy(0.5 * 1.989e30), 4))",
+     "expected": "3.6231878383455305e+53\n"
+    }
+   ]
+  },
+  {
+   "id": "gravitational-lensing",
+   "title": "Gravitational Lensing",
+   "chapterId": "gr-predictions",
+   "content": "## Gravitational Lensing\n\nGeneral relativity predicts that mass curves spacetime, bending the path of light. When light from a distant source passes a massive object at impact parameter $b$, it is deflected by:\n\n$$\\alpha = \\frac{4GM}{c^2 b} = \\frac{2 r_s}{b} \\quad \\text{(radians)}$$\n\nThis is **twice** the Newtonian prediction. The factor of 2 arises because GR accounts for both the spatial and temporal curvature of spacetime.\n\n### The 1919 Eclipse Measurement\n\nIn 1919, Arthur Eddington's expedition measured starlight deflection during a solar eclipse. For light grazing the Sun's surface ($b = R_\\odot = 6.96 \\times 10^8$ m):\n\n$$\\alpha = \\frac{4GM_\\odot}{c^2 R_\\odot} \\approx 1.75 \\text{ arcseconds}$$\n\nThis matched GR's prediction and made Einstein world-famous. Newton's theory predicted only 0.875 arcseconds.\n\n### Einstein Ring\n\nWhen source, lens, and observer are perfectly aligned, light bends symmetrically to form a ring. The angular radius of the Einstein ring is:\n\n$$\\theta_E = \\sqrt{\\frac{4GM}{c^2} \\cdot \\frac{D_{LS}}{D_L D_S}}$$\n\nFor collinear geometry with $D_{LS} = D_S - D_L$, the physical ring radius projected at the lens plane is:\n\n$$r_E = D_L \\, \\theta_E = \\sqrt{\\frac{4GM \\, D_L (D_S - D_L)}{c^2 D_S}}$$\n\n### Your Task\n\nImplement three functions. All physical constants must be defined **inside** each function body.\n\n- `deflection_angle(M, b)` — returns deflection in radians\n- `deflection_angle_arcsec(M, b)` — converts radians to arcseconds (multiply by $180/\\pi \\times 3600$)\n- `einstein_ring_radius(M, D_L, D_S)` — returns physical Einstein ring radius in meters",
+   "starterCode": "import math\n\ndef deflection_angle(M, b):\n    G = 6.674e-11\n    c = 299792458.0\n    # alpha = 4*G*M / (c^2 * b)\n    pass\n\ndef deflection_angle_arcsec(M, b):\n    G = 6.674e-11\n    c = 299792458.0\n    # convert radians to arcseconds: * 180/pi * 3600\n    pass\n\ndef einstein_ring_radius(M, D_L, D_S):\n    G = 6.674e-11\n    c = 299792458.0\n    # r_E = sqrt(4*G*M * D_L * (D_S - D_L) / (c^2 * D_S))\n    pass\n\nM_sun = 1.989e30\nR_sun = 6.96e8\nprint(round(deflection_angle_arcsec(M_sun, R_sun), 4))\n",
+   "solution": "import math\n\ndef deflection_angle(M, b):\n    G = 6.674e-11\n    c = 299792458.0\n    return 4 * G * M / (c**2 * b)\n\ndef deflection_angle_arcsec(M, b):\n    G = 6.674e-11\n    c = 299792458.0\n    alpha = 4 * G * M / (c**2 * b)\n    return alpha * 180 / math.pi * 3600\n\ndef einstein_ring_radius(M, D_L, D_S):\n    G = 6.674e-11\n    c = 299792458.0\n    D_LS = D_S - D_L\n    return math.sqrt(4 * G * M * D_L * D_LS / (c**2 * D_S))\n\nM_sun = 1.989e30\nR_sun = 6.96e8\nprint(round(deflection_angle_arcsec(M_sun, R_sun), 4))\n",
+   "tests": [
+    {
+     "name": "deflection_angle(solar mass, solar radius) ≈ 8.49e-6 radians",
+     "code": "{{FUNC}}\nprint(round(deflection_angle(1.989e30, 6.96e8), 10))",
+     "expected": "8.4885e-06\n"
+    },
+    {
+     "name": "deflection_angle_arcsec(solar mass, solar radius) ≈ 1.75 arcsec (1919 result)",
+     "code": "{{FUNC}}\nprint(round(deflection_angle_arcsec(1.989e30, 6.96e8), 4))",
+     "expected": "1.7509\n"
+    },
+    {
+     "name": "deflection_angle_arcsec for Jupiter grazing ≈ 0.0163 arcsec",
+     "code": "{{FUNC}}\nprint(round(deflection_angle_arcsec(1.898e27, 7.15e7), 4))",
+     "expected": "0.0163\n"
+    },
+    {
+     "name": "einstein_ring_radius for galaxy at 1 Gpc, source at 2 Gpc",
+     "code": "{{FUNC}}\nprint(f'{einstein_ring_radius(1e41, 1e25, 2e25):.4e}')",
+     "expected": "3.8538e+19\n"
+    }
+   ]
+  },
+  {
+   "id": "shapiro-delay",
+   "title": "Shapiro Delay",
+   "chapterId": "gr-predictions",
+   "content": "## Shapiro Delay\n\nIn 1964, Irwin Shapiro predicted a fourth test of GR: radar signals passing close to a massive body should arrive slightly later than flat-space predictions, because time runs slower in a gravitational field. This is the **Shapiro time delay** (gravitational time delay).\n\nFor a signal travelling from distance $r_1$ to $r_2$ past a mass $M$ at closest approach $b$ (where $r_1, r_2 \\gg b$), the excess travel time is approximately:\n\n$$\\Delta t = \\frac{2GM}{c^3} \\ln\\!\\left(\\frac{4 r_1 r_2}{b^2}\\right)$$\n\n### Earth–Mars Radar Test\n\nShapiro and collaborators verified this prediction in 1968–1971 by bouncing radar pulses off Mars and Venus as they passed behind the Sun. For a signal from Earth to Mars grazing the Sun:\n\n| Parameter | Value |\n|-----------|-------|\n| $M$ (Sun) | $1.989 \\times 10^{30}$ kg |\n| $r_1$ (Earth–Sun) | $1.5 \\times 10^{11}$ m |\n| $r_2$ (Mars–Sun) | $2.3 \\times 10^{11}$ m |\n| $b$ (solar radius) | $6.96 \\times 10^8$ m |\n\nThis gives a one-way delay of about **124 microseconds**, confirmed to better than 0.1% precision.\n\n### Round-Trip and Microseconds\n\nFor a radar echo (round trip), the total delay is $2 \\Delta t$. It is convenient to express the delay in **microseconds** ($\\mu$s) since the delays are tiny fractions of a second.\n\n### Your Task\n\nImplement three functions. All physical constants must be defined **inside** each function body.\n\n- `shapiro_delay(M, r1, r2, b)` — one-way delay in seconds: $(2GM/c^3) \\ln(4 r_1 r_2 / b^2)$\n- `shapiro_delay_round_trip(M, r1, r2, b)` — round-trip delay in seconds: $2 \\times \\Delta t$\n- `shapiro_delay_us(M, r1, r2, b)` — one-way delay in microseconds: $\\Delta t \\times 10^6$",
+   "starterCode": "import math\n\ndef shapiro_delay(M, r1, r2, b):\n    G = 6.674e-11\n    c = 299792458.0\n    # (2*G*M/c^3) * ln(4*r1*r2/b^2)\n    pass\n\ndef shapiro_delay_round_trip(M, r1, r2, b):\n    G = 6.674e-11\n    c = 299792458.0\n    # 2 * shapiro_delay\n    pass\n\ndef shapiro_delay_us(M, r1, r2, b):\n    G = 6.674e-11\n    c = 299792458.0\n    # delay in microseconds: * 1e6\n    pass\n\nM_sun = 1.989e30\nprint(round(shapiro_delay_us(M_sun, 1.5e11, 2.3e11, 6.96e8), 2))\n",
+   "solution": "import math\n\ndef shapiro_delay(M, r1, r2, b):\n    G = 6.674e-11\n    c = 299792458.0\n    return (2 * G * M / c**3) * math.log(4 * r1 * r2 / b**2)\n\ndef shapiro_delay_round_trip(M, r1, r2, b):\n    G = 6.674e-11\n    c = 299792458.0\n    return 2 * (2 * G * M / c**3) * math.log(4 * r1 * r2 / b**2)\n\ndef shapiro_delay_us(M, r1, r2, b):\n    G = 6.674e-11\n    c = 299792458.0\n    return (2 * G * M / c**3) * math.log(4 * r1 * r2 / b**2) * 1e6\n\nM_sun = 1.989e30\nprint(round(shapiro_delay_us(M_sun, 1.5e11, 2.3e11, 6.96e8), 2))\n",
+   "tests": [
+    {
+     "name": "shapiro_delay (Earth to Mars, near Sun) ≈ 0.000124 s",
+     "code": "{{FUNC}}\nprint(round(shapiro_delay(1.989e30, 1.5e11, 2.3e11, 6.96e8), 6))",
+     "expected": "0.000124\n"
+    },
+    {
+     "name": "shapiro_delay_round_trip (Earth-Mars radar echo) ≈ 0.000248 s",
+     "code": "{{FUNC}}\nprint(round(shapiro_delay_round_trip(1.989e30, 1.5e11, 2.3e11, 6.96e8), 6))",
+     "expected": "0.000248\n"
+    },
+    {
+     "name": "shapiro_delay_us (Earth to Mars, near Sun) ≈ 123.76 μs",
+     "code": "{{FUNC}}\nprint(round(shapiro_delay_us(1.989e30, 1.5e11, 2.3e11, 6.96e8), 2))",
+     "expected": "123.76\n"
+    },
+    {
+     "name": "shapiro_delay_us near Jupiter ≈ 0.187826 μs",
+     "code": "{{FUNC}}\nprint(round(shapiro_delay_us(1.898e27, 7.78e11, 7.78e11, 7.15e7), 6))",
+     "expected": "0.187826\n"
+    }
+   ]
+  },
+  {
+   "id": "perihelion-precession",
+   "title": "Perihelion Precession",
+   "chapterId": "gr-predictions",
+   "content": "## Perihelion Precession\n\nA planet orbiting the Sun does not follow a perfectly closed ellipse — its orbit slowly rotates. Most of this **perihelion advance** is explained by the gravitational pull of other planets, but a small residual remained unexplained by Newtonian gravity for decades. For Mercury, 43 arcseconds per century were unaccounted for.\n\nGeneral relativity provides the explanation. The extra precession per orbit is:\n\n$$\\Delta\\phi = \\frac{6\\pi G M}{c^2 a (1 - e^2)} \\quad \\text{(radians per orbit)}$$\n\nwhere:\n- $M$ = mass of the central body (Sun)\n- $a$ = semi-major axis of the orbit\n- $e$ = orbital eccentricity\n\n### Mercury's Parameters\n\n| Parameter | Value |\n|-----------|-------|\n| Semi-major axis $a$ | $5.79 \\times 10^{10}$ m |\n| Eccentricity $e$ | $0.2056$ |\n| Orbital period | $87.97$ days |\n\nPlugging these values into the GR formula gives:\n\n$$\\Delta\\phi \\approx 5.02 \\times 10^{-7} \\text{ rad/orbit} \\approx 0.1036 \\text{ arcsec/orbit}$$\n\nMercury completes about $414.9$ orbits per century, giving:\n\n$$\\Delta\\phi_{\\text{century}} \\approx 43.0 \\text{ arcsec/century}$$\n\nThis was one of the earliest triumphs of GR, confirmed with the observed anomalous precession known since 1859.\n\n### Your Task\n\nImplement three functions. All physical constants must be defined **inside** each function body.\n\n- `precession_per_orbit(M, a, e)` — precession in radians per orbit\n- `precession_arcsec_per_orbit(M, a, e)` — convert to arcseconds: multiply by $(180/\\pi) \\times 3600$\n- `precession_arcsec_per_century(M, a, e, period_days)` — arcseconds per century: multiply by $(100 \\times 365.25 / \\text{period\\_days})$",
+   "starterCode": "import math\n\ndef precession_per_orbit(M, a, e):\n    G = 6.674e-11\n    c = 299792458.0\n    # 6 * pi * G * M / (c^2 * a * (1 - e^2))\n    pass\n\ndef precession_arcsec_per_orbit(M, a, e):\n    G = 6.674e-11\n    c = 299792458.0\n    # convert radians to arcseconds: * 180/pi * 3600\n    pass\n\ndef precession_arcsec_per_century(M, a, e, period_days):\n    G = 6.674e-11\n    c = 299792458.0\n    # arcsec/orbit * (100 * 365.25 / period_days)\n    pass\n\nM_sun = 1.989e30\n# Mercury: a=5.79e10 m, e=0.2056, T=87.97 days\nprint(round(precession_arcsec_per_century(M_sun, 5.79e10, 0.2056, 87.97), 2))\n",
+   "solution": "import math\n\ndef precession_per_orbit(M, a, e):\n    G = 6.674e-11\n    c = 299792458.0\n    return 6 * math.pi * G * M / (c**2 * a * (1 - e**2))\n\ndef precession_arcsec_per_orbit(M, a, e):\n    G = 6.674e-11\n    c = 299792458.0\n    rad = 6 * math.pi * G * M / (c**2 * a * (1 - e**2))\n    return rad * 180 / math.pi * 3600\n\ndef precession_arcsec_per_century(M, a, e, period_days):\n    G = 6.674e-11\n    c = 299792458.0\n    rad = 6 * math.pi * G * M / (c**2 * a * (1 - e**2))\n    arcsec = rad * 180 / math.pi * 3600\n    return arcsec * (100 * 365.25 / period_days)\n\nM_sun = 1.989e30\n# Mercury: a=5.79e10 m, e=0.2056, T=87.97 days\nprint(round(precession_arcsec_per_century(M_sun, 5.79e10, 0.2056, 87.97), 2))\n",
+   "tests": [
+    {
+     "name": "precession_per_orbit for Mercury ≈ 5.02e-7 rad",
+     "code": "{{FUNC}}\nprint(round(precession_per_orbit(1.989e30, 5.79e10, 0.2056), 12))",
+     "expected": "5.02065e-07\n"
+    },
+    {
+     "name": "precession_arcsec_per_orbit for Mercury ≈ 0.103558 arcsec",
+     "code": "{{FUNC}}\nprint(round(precession_arcsec_per_orbit(1.989e30, 5.79e10, 0.2056), 6))",
+     "expected": "0.103558\n"
+    },
+    {
+     "name": "precession_arcsec_per_century for Mercury ≈ 43 arcsec/century",
+     "code": "{{FUNC}}\nprint(round(precession_arcsec_per_century(1.989e30, 5.79e10, 0.2056, 87.97), 2))",
+     "expected": "43.0\n"
+    },
+    {
+     "name": "precession_arcsec_per_century for Earth ≈ 3.84 arcsec/century",
+     "code": "{{FUNC}}\nprint(round(precession_arcsec_per_century(1.989e30, 1.496e11, 0.0167, 365.25), 4))",
+     "expected": "3.8397\n"
+    }
+   ]
+  },
+  {
+   "id": "chirp-mass",
+   "title": "Chirp Mass",
+   "chapterId": "gravitational-waves",
+   "content": "## Chirp Mass\n\nWhen two compact objects spiral together and merge, they emit gravitational waves whose frequency sweeps upward — a **chirp**. The rate at which that frequency evolves is controlled by a single combination of the two masses called the **chirp mass**:\n\n$$\\mathcal{M}_c = \\frac{(m_1 m_2)^{3/5}}{(m_1 + m_2)^{1/5}}$$\n\nThis is the most precisely measured parameter in gravitational-wave observations. For GW150914 (the first detection, two ~30 solar-mass black holes) LIGO measured $\\mathcal{M}_c \\approx 28.3\\,M_\\odot$ to sub-percent precision, even though individual masses were uncertain by ~10%.\n\n### Why the Chirp Mass?\n\nThe power radiated in gravitational waves depends on the masses through $\\mathcal{M}_c$ at leading post-Newtonian order. Measuring the frequency sweep $\\dot{f}$ directly gives $\\mathcal{M}_c$ without needing to know $m_1$ and $m_2$ separately.\n\n### Related Mass Parameters\n\nTwo other combinations appear frequently:\n\n**Symmetric mass ratio** (measures how equal the masses are, maximum 0.25 for equal masses):\n$$\\eta = \\frac{m_1 m_2}{(m_1 + m_2)^2}$$\n\n**Mass ratio** (by convention $m_1 \\geq m_2$, so $q \\leq 1$):\n$$q = \\frac{m_2}{m_1}$$\n\n### Solar Mass\n\nOne solar mass: $M_\\odot = 1.989 \\times 10^{30}$ kg.\n\n### Your Task\n\nImplement three functions using the formulae above. All mass parameters must be in kg (or any consistent unit). No physical constants are needed — these are purely algebraic.",
+   "starterCode": "import math\n\ndef chirp_mass(m1, m2):\n    # TODO: return (m1*m2)^(3/5) / (m1+m2)^(1/5)\n    pass\n\ndef symmetric_mass_ratio(m1, m2):\n    # TODO: return m1*m2 / (m1+m2)^2\n    pass\n\ndef mass_ratio(m1, m2):\n    # TODO: return m2/m1  (convention: m1 >= m2, so q <= 1)\n    pass\n\nM_sun = 1.989e30\nprint(f\"{chirp_mass(30*M_sun, 30*M_sun):.4e}\")\nprint(round(symmetric_mass_ratio(30*M_sun, 30*M_sun), 4))\nprint(f\"{chirp_mass(36*M_sun, 29*M_sun):.4e}\")\nprint(round(mass_ratio(36*M_sun, 29*M_sun), 4))\n",
+   "solution": "import math\n\ndef chirp_mass(m1, m2):\n    return (m1*m2)**(3/5) / (m1+m2)**(1/5)\n\ndef symmetric_mass_ratio(m1, m2):\n    return m1*m2 / (m1+m2)**2\n\ndef mass_ratio(m1, m2):\n    return m2/m1\n\nM_sun = 1.989e30\nprint(f\"{chirp_mass(30*M_sun, 30*M_sun):.4e}\")\nprint(round(symmetric_mass_ratio(30*M_sun, 30*M_sun), 4))\nprint(f\"{chirp_mass(36*M_sun, 29*M_sun):.4e}\")\nprint(round(mass_ratio(36*M_sun, 29*M_sun), 4))\n",
+   "tests": [
+    {
+     "name": "chirp_mass of equal 30 solar-mass binary (GW150914-like)",
+     "code": "{{FUNC}}\nM_sun = 1.989e30\nprint(f\"{chirp_mass(30*M_sun, 30*M_sun):.4e}\")",
+     "expected": "5.1946e+31\n"
+    },
+    {
+     "name": "symmetric_mass_ratio = 0.25 for equal masses",
+     "code": "{{FUNC}}\nM_sun = 1.989e30\nprint(round(symmetric_mass_ratio(30*M_sun, 30*M_sun), 4))",
+     "expected": "0.25\n"
+    },
+    {
+     "name": "chirp_mass for asymmetric binary (36 + 29 solar masses)",
+     "code": "{{FUNC}}\nM_sun = 1.989e30\nprint(f\"{chirp_mass(36*M_sun, 29*M_sun):.4e}\")",
+     "expected": "5.5882e+31\n"
+    },
+    {
+     "name": "mass_ratio q = m2/m1 for 36+29 solar-mass binary",
+     "code": "{{FUNC}}\nM_sun = 1.989e30\nprint(round(mass_ratio(36*M_sun, 29*M_sun), 4))",
+     "expected": "0.8056\n"
+    }
+   ]
+  },
+  {
+   "id": "gw-frequency",
+   "title": "Gravitational Wave Frequency",
+   "chapterId": "gravitational-waves",
+   "content": "## Gravitational Wave Frequency\n\nGravitational waves from a compact binary are emitted at **twice the orbital frequency**:\n\n$$f_{\\rm GW} = 2 f_{\\rm orb}$$\n\nThe orbital frequency follows from **Kepler's third law** for a circular orbit of separation $r$:\n\n$$f_{\\rm orb} = \\frac{1}{2\\pi} \\sqrt{\\frac{G M_{\\rm tot}}{r^3}}$$\n\nCombining these:\n\n$$f_{\\rm GW} = \\frac{1}{\\pi} \\sqrt{\\frac{G(m_1+m_2)}{r^3}}$$\n\n### ISCO: Peak Frequency at Merger\n\nThe inspiral ends at the **Innermost Stable Circular Orbit (ISCO)**, located at $r_{\\rm ISCO} = 6GM_{\\rm tot}/c^2$ for a Schwarzschild (non-spinning) black hole. The GW frequency at ISCO is the highest frequency emitted before merger:\n\n$$f_{\\rm ISCO} = \\frac{c^3}{6^{3/2}\\,\\pi\\,G\\,M_{\\rm tot}}$$\n\nFor two 30 $M_\\odot$ black holes (like GW150914), $f_{\\rm ISCO} \\approx 73$ Hz — squarely in LIGO's sensitive band.\n\n### Inverting for Orbital Separation\n\nGiven $f_{\\rm GW}$, the corresponding orbital separation is:\n\n$$r = \\left(\\frac{G(m_1+m_2)}{(\\pi f_{\\rm GW})^2}\\right)^{1/3}$$\n\n### Constants (define inside each function)\n- $G = 6.674 \\times 10^{-11}$ m³ kg⁻¹ s⁻²\n- $c = 299792458$ m/s\n\n### Your Task\n\nImplement the three functions below. Use $M_\\odot = 1.989 \\times 10^{30}$ kg for tests.",
+   "starterCode": "import math\n\ndef gw_frequency(m1, m2, r):\n    G = 6.674e-11\n    # TODO: return (1/pi) * sqrt(G*(m1+m2)/r^3)\n    pass\n\ndef isco_frequency(m1, m2):\n    G = 6.674e-11\n    c = 299792458.0\n    # TODO: return c^3 / (6^(3/2) * pi * G * (m1+m2))\n    pass\n\ndef orbital_separation(m1, m2, f_gw):\n    G = 6.674e-11\n    # TODO: return (G*(m1+m2) / (pi*f_gw)^2)^(1/3)\n    pass\n\nM_sun = 1.989e30\nG = 6.674e-11\nc = 299792458.0\nr_isco = 6*G*(30*M_sun+30*M_sun)/c**2\nprint(round(isco_frequency(30*M_sun, 30*M_sun), 4))\nprint(round(gw_frequency(30*M_sun, 30*M_sun, r_isco), 4))\n",
+   "solution": "import math\n\ndef gw_frequency(m1, m2, r):\n    G = 6.674e-11\n    return (1/math.pi) * math.sqrt(G*(m1+m2)/r**3)\n\ndef isco_frequency(m1, m2):\n    G = 6.674e-11\n    c = 299792458.0\n    return c**3 / (6**(3/2) * math.pi * G * (m1+m2))\n\ndef orbital_separation(m1, m2, f_gw):\n    G = 6.674e-11\n    return (G*(m1+m2) / (math.pi*f_gw)**2)**(1/3)\n\nM_sun = 1.989e30\nG = 6.674e-11\nc = 299792458.0\nr_isco = 6*G*(30*M_sun+30*M_sun)/c**2\nprint(round(isco_frequency(30*M_sun, 30*M_sun), 4))\nprint(round(gw_frequency(30*M_sun, 30*M_sun, r_isco), 4))\n",
+   "tests": [
+    {
+     "name": "isco_frequency for two 30 solar-mass BHs ≈ 73.27 Hz",
+     "code": "{{FUNC}}\nM_sun = 1.989e30\nprint(round(isco_frequency(30*M_sun, 30*M_sun), 4))",
+     "expected": "73.2678\n"
+    },
+    {
+     "name": "gw_frequency at ISCO separation equals isco_frequency",
+     "code": "{{FUNC}}\nM_sun = 1.989e30\nG = 6.674e-11\nc = 299792458.0\nr_isco = 6*G*(30*M_sun+30*M_sun)/c**2\nprint(round(gw_frequency(30*M_sun, 30*M_sun, r_isco), 4))",
+     "expected": "73.2678\n"
+    },
+    {
+     "name": "orbital_separation at 100 Hz for 30+30 solar-mass binary",
+     "code": "{{FUNC}}\nM_sun = 1.989e30\nprint(f\"{orbital_separation(30*M_sun, 30*M_sun, 100):.4e}\")",
+     "expected": "4.3214e+05\n"
+    },
+    {
+     "name": "isco_frequency for two 1.4 solar-mass neutron stars ≈ 1570 Hz",
+     "code": "{{FUNC}}\nM_sun = 1.989e30\nprint(round(isco_frequency(1.4*M_sun, 1.4*M_sun), 2))",
+     "expected": "1570.02\n"
+    }
+   ]
+  },
+  {
+   "id": "gw-strain",
+   "title": "Gravitational Wave Strain",
+   "chapterId": "gravitational-waves",
+   "content": "## Gravitational Wave Strain\n\nThe gravitational wave **strain** $h$ is a dimensionless number that measures the fractional stretching of space. If a detector of length $L$ is stretched by $\\delta L$, then $h = 2\\delta L/L$. LIGO measures strains of order $10^{-21}$ — one part in a billion billion billion.\n\nFor a compact binary at luminosity distance $d$, with chirp mass $\\mathcal{M}_c$ and instantaneous GW frequency $f$, the strain amplitude from the leading-order **quadrupole formula** is:\n\n$$h = \\frac{4}{d} \\cdot \\frac{G\\mathcal{M}_c}{c^2} \\cdot \\left(\\frac{\\pi G \\mathcal{M}_c f}{c^3}\\right)^{2/3}$$\n\nThis grows during the inspiral as $f$ increases, reaching its peak at the ISCO frequency.\n\n### GW150914 Numbers\n\n| Parameter | Value |\n|-----------|-------|\n| $m_1 \\approx m_2$ | $\\sim 30\\,M_\\odot$ |\n| $d$ | $\\sim 410$ Mpc |\n| $f_{\\rm ISCO}$ | $\\sim 73$ Hz |\n| Peak strain | $\\sim 10^{-21}$ |\n\n### Distance Conversion\n\nOne megaparsec (Mpc): $1\\text{ Mpc} = 3.0857 \\times 10^{22}$ m.\n\n### Constants (define inside each function)\n- $G = 6.674 \\times 10^{-11}$ m³ kg⁻¹ s⁻²\n- $c = 299792458$ m/s\n\n### Your Task\n\nImplement the three functions below. The chirp mass and ISCO frequency formulae from previous lessons may be computed inline inside `gw_strain_at_isco`.",
+   "starterCode": "import math\n\ndef gw_strain(M_c, f, d):\n    G = 6.674e-11\n    c = 299792458.0\n    # TODO: return (4/d) * (G*M_c/c^2) * (pi*G*M_c*f/c^3)^(2/3)\n    pass\n\ndef gw_strain_at_isco(m1, m2, d):\n    G = 6.674e-11\n    c = 299792458.0\n    # TODO: compute M_c and f_isco inline, then return gw_strain formula\n    pass\n\ndef luminosity_distance_mpc_to_m(d_mpc):\n    # TODO: return d_mpc * 3.0857e22\n    pass\n\nM_sun = 1.989e30\nd410 = luminosity_distance_mpc_to_m(410)\nprint(f\"{luminosity_distance_mpc_to_m(1):.4e}\")\nprint(f\"{gw_strain_at_isco(30*M_sun, 30*M_sun, d410):.4e}\")\n",
+   "solution": "import math\n\ndef gw_strain(M_c, f, d):\n    G = 6.674e-11\n    c = 299792458.0\n    return (4/d) * (G*M_c/c**2) * (math.pi*G*M_c*f/c**3)**(2/3)\n\ndef gw_strain_at_isco(m1, m2, d):\n    G = 6.674e-11\n    c = 299792458.0\n    M_c = (m1*m2)**(3/5) / (m1+m2)**(1/5)\n    f = c**3 / (6**(3/2) * math.pi * G * (m1+m2))\n    return (4/d) * (G*M_c/c**2) * (math.pi*G*M_c*f/c**3)**(2/3)\n\ndef luminosity_distance_mpc_to_m(d_mpc):\n    return d_mpc * 3.0857e22\n\nM_sun = 1.989e30\nd410 = luminosity_distance_mpc_to_m(410)\nprint(f\"{luminosity_distance_mpc_to_m(1):.4e}\")\nprint(f\"{gw_strain_at_isco(30*M_sun, 30*M_sun, d410):.4e}\")\n",
+   "tests": [
+    {
+     "name": "luminosity_distance_mpc_to_m(1 Mpc) = 3.0857e+22 m",
+     "code": "{{FUNC}}\nprint(f\"{luminosity_distance_mpc_to_m(1):.4e}\")",
+     "expected": "3.0857e+22\n"
+    },
+    {
+     "name": "gw_strain_at_isco for GW150914-like binary at 410 Mpc ≈ 1.17e-21",
+     "code": "{{FUNC}}\nM_sun = 1.989e30\nd410 = luminosity_distance_mpc_to_m(410)\nprint(f\"{gw_strain_at_isco(30*M_sun, 30*M_sun, d410):.4e}\")",
+     "expected": "1.1675e-21\n"
+    },
+    {
+     "name": "gw_strain at 10 Hz early inspiral (GW150914-like, 410 Mpc)",
+     "code": "{{FUNC}}\nimport math\nM_sun = 1.989e30\nM_c = (30*M_sun*30*M_sun)**(3/5) / (60*M_sun)**(1/5)\nd410 = luminosity_distance_mpc_to_m(410)\nprint(f\"{gw_strain(M_c, 10, d410):.4e}\")",
+     "expected": "3.0948e-22\n"
+    },
+    {
+     "name": "gw_strain_at_isco at closer distance 100 Mpc is larger",
+     "code": "{{FUNC}}\nM_sun = 1.989e30\nd100 = luminosity_distance_mpc_to_m(100)\nprint(f\"{gw_strain_at_isco(30*M_sun, 30*M_sun, d100):.4e}\")",
+     "expected": "4.7866e-21\n"
+    }
+   ]
+  },
+  {
+   "id": "gw-power",
+   "title": "Gravitational Wave Power",
+   "chapterId": "gravitational-waves",
+   "content": "## Gravitational Wave Power\n\nEinstein's quadrupole formula gives the power (luminosity) radiated as gravitational waves by a compact binary in a circular orbit of separation $r$:\n\n$$P_{\\rm GW} = \\frac{32}{5} \\frac{G^4}{c^5} \\frac{(m_1 m_2)^2 (m_1+m_2)}{r^5}$$\n\nThe steep $r^{-5}$ dependence means power increases enormously as the binary shrinks. At merger, a stellar-mass binary briefly outshines the entire visible universe in gravitational-wave luminosity.\n\n### Orbital Decay Rate\n\nThis radiated energy must come from the orbital energy $E_{\\rm orb} = -Gm_1 m_2/(2r)$. Differentiating with respect to $r$ and setting $P_{\\rm GW} = -dE_{\\rm orb}/dt$:\n\n$$\\left|\\frac{dr}{dt}\\right| = \\frac{64}{5} \\frac{G^3}{c^5} \\frac{m_1 m_2 (m_1+m_2)}{r^3}$$\n\nThe orbit shrinks slowly at large $r$ and catastrophically fast near merger.\n\n### Earth–Sun as a Sanity Check\n\nFor the Earth–Sun system ($m_1 = 5.972 \\times 10^{24}$ kg, $m_2 = 1.989 \\times 10^{30}$ kg, $r = 1.496 \\times 10^{11}$ m), the GW power is only about 200 W — negligible compared to the Sun's $3.8 \\times 10^{26}$ W electromagnetic luminosity. The orbit decays by ~$10^{-20}$ m/s, imperceptible on human timescales.\n\n### Constants (define inside each function)\n- $G = 6.674 \\times 10^{-11}$ m³ kg⁻¹ s⁻²\n- $c = 299792458$ m/s\n\n### Your Task\n\nImplement the three functions below. Return the **positive magnitude** for power and decay rate (energy is being lost, separation is decreasing). Return the **negative value** for orbital energy (bound orbits have $E < 0$).",
+   "starterCode": "import math\n\ndef gw_power(m1, m2, r):\n    G = 6.674e-11\n    c = 299792458.0\n    # TODO: return (32/5) * G^4/c^5 * (m1*m2)^2*(m1+m2) / r^5\n    pass\n\ndef orbital_decay_rate(m1, m2, r):\n    G = 6.674e-11\n    c = 299792458.0\n    # TODO: return (64/5) * G^3/c^5 * m1*m2*(m1+m2) / r^3\n    pass\n\ndef orbital_energy(m1, m2, r):\n    G = 6.674e-11\n    # TODO: return -G*m1*m2/(2*r)\n    pass\n\nm_earth = 5.972e24\nm_sun = 1.989e30\nr_earth = 1.496e11\nprint(f\"{gw_power(m_earth, m_sun, r_earth):.4e}\")\nprint(f\"{orbital_decay_rate(m_earth, m_sun, r_earth):.4e}\")\nprint(f\"{orbital_energy(m_earth, m_sun, r_earth):.4e}\")\n",
+   "solution": "import math\n\ndef gw_power(m1, m2, r):\n    G = 6.674e-11\n    c = 299792458.0\n    return (32/5) * G**4/c**5 * (m1*m2)**2*(m1+m2) / r**5\n\ndef orbital_decay_rate(m1, m2, r):\n    G = 6.674e-11\n    c = 299792458.0\n    return (64/5) * G**3/c**5 * m1*m2*(m1+m2) / r**3\n\ndef orbital_energy(m1, m2, r):\n    G = 6.674e-11\n    return -G*m1*m2/(2*r)\n\nm_earth = 5.972e24\nm_sun = 1.989e30\nr_earth = 1.496e11\nprint(f\"{gw_power(m_earth, m_sun, r_earth):.4e}\")\nprint(f\"{orbital_decay_rate(m_earth, m_sun, r_earth):.4e}\")\nprint(f\"{orbital_energy(m_earth, m_sun, r_earth):.4e}\")\n",
+   "tests": [
+    {
+     "name": "gw_power emitted by Earth-Sun system ≈ 196 W",
+     "code": "{{FUNC}}\nm_earth = 5.972e24\nm_sun = 1.989e30\nr_earth = 1.496e11\nprint(f\"{gw_power(m_earth, m_sun, r_earth):.4e}\")",
+     "expected": "1.9639e+02\n"
+    },
+    {
+     "name": "orbital_decay_rate of Earth-Sun ≈ 1.1e-20 m/s (negligible)",
+     "code": "{{FUNC}}\nm_earth = 5.972e24\nm_sun = 1.989e30\nr_earth = 1.496e11\nprint(f\"{orbital_decay_rate(m_earth, m_sun, r_earth):.4e}\")",
+     "expected": "1.1088e-20\n"
+    },
+    {
+     "name": "orbital_energy of Earth-Sun orbit (negative = bound)",
+     "code": "{{FUNC}}\nm_earth = 5.972e24\nm_sun = 1.989e30\nr_earth = 1.496e11\nprint(f\"{orbital_energy(m_earth, m_sun, r_earth):.4e}\")",
+     "expected": "-2.6496e+33\n"
+    },
+    {
+     "name": "gw_power for neutron star binary at 300,000 km separation",
+     "code": "{{FUNC}}\nM_sun = 1.989e30\nm_ns = 1.4*M_sun\nprint(f\"{gw_power(m_ns, m_ns, 3e8):.4e}\")",
+     "expected": "7.2254e+27\n"
+    }
+   ]
+  },
+  {
+   "id": "inspiral-time",
+   "title": "Binary Inspiral Time",
+   "chapterId": "gravitational-waves",
+   "content": "## Binary Inspiral Time\n\nHow long does it take two compact objects to spiral together from an initial separation $r_0$? Integrating the orbital decay rate $|dr/dt| = (64/5) G^3 m_1 m_2 (m_1+m_2)/(c^5 r^3)$ from $r_0$ to $0$ gives the **Peters formula** for a circular orbit:\n\n$$T_{\\rm merge} = \\frac{5\\,c^5}{256\\,G^3} \\cdot \\frac{r_0^4}{m_1 m_2 (m_1+m_2)}$$\n\nThis $r_0^4$ dependence is dramatic: halving the initial separation cuts the merger time by 16.\n\n### Separation as a Function of Time\n\nRunning the integral in reverse, the separation remaining at time $t$ before merger is:\n\n$$r(t) = \\left(r_0^4 - \\frac{256}{5} \\frac{G^3 m_1 m_2 (m_1+m_2)}{c^5}\\,t\\right)^{1/4}$$\n\nAt $t=0$ this gives $r_0$; at $t = T_{\\rm merge}$ the bracket vanishes and $r = 0$.\n\n### Physical Timescales\n\n| System | $r_0$ | $T_{\\rm merge}$ |\n|--------|--------|-----------------|\n| Earth–Sun | $1.496 \\times 10^{11}$ m | $\\sim 10^{23}$ years |\n| NS binary at 0.01 AU | $1.496 \\times 10^{9}$ m | $\\sim 5.8 \\times 10^{8}$ years |\n| 30+30 $M_\\odot$ BH at $10^8$ m | $10^8$ m | $\\sim 1.2$ years |\n\n### Constants (define inside each function)\n- $G = 6.674 \\times 10^{-11}$ m³ kg⁻¹ s⁻²\n- $c = 299792458$ m/s\n\n### Your Task\n\nImplement the three functions below.",
+   "starterCode": "import math\n\ndef inspiral_time(m1, m2, r0):\n    G = 6.674e-11\n    c = 299792458.0\n    # TODO: return 5*c^5/(256*G^3) * r0^4 / (m1*m2*(m1+m2))\n    pass\n\ndef inspiral_time_years(m1, m2, r0):\n    G = 6.674e-11\n    c = 299792458.0\n    # TODO: compute inspiral_time inline, then divide by seconds per year\n    # 1 year = 365.25 * 24 * 3600 seconds\n    pass\n\ndef separation_at_time(m1, m2, r0, t):\n    G = 6.674e-11\n    c = 299792458.0\n    # TODO: return (r0^4 - (256/5)*G^3*m1*m2*(m1+m2)/c^5 * t)^(1/4)\n    pass\n\nM_sun = 1.989e30\nm_earth = 5.972e24\nm_sun = 1.989e30\nprint(f\"{inspiral_time_years(m_earth, m_sun, 1.496e11):.4e}\")\n",
+   "solution": "import math\n\ndef inspiral_time(m1, m2, r0):\n    G = 6.674e-11\n    c = 299792458.0\n    return 5*c**5 * r0**4 / (256 * G**3 * m1*m2*(m1+m2))\n\ndef inspiral_time_years(m1, m2, r0):\n    G = 6.674e-11\n    c = 299792458.0\n    t = 5*c**5 * r0**4 / (256 * G**3 * m1*m2*(m1+m2))\n    return t / (365.25 * 24 * 3600)\n\ndef separation_at_time(m1, m2, r0, t):\n    G = 6.674e-11\n    c = 299792458.0\n    return (r0**4 - (256/5) * G**3*m1*m2*(m1+m2)/c**5 * t)**(1/4)\n\nM_sun = 1.989e30\nm_earth = 5.972e24\nm_sun = 1.989e30\nprint(f\"{inspiral_time_years(m_earth, m_sun, 1.496e11):.4e}\")\n",
+   "tests": [
+    {
+     "name": "inspiral_time_years for Earth-Sun: astronomically long (~1e23 years)",
+     "code": "{{FUNC}}\nm_earth = 5.972e24\nm_sun = 1.989e30\nprint(f\"{inspiral_time_years(m_earth, m_sun, 1.496e11):.4e}\")",
+     "expected": "1.0688e+23\n"
+    },
+    {
+     "name": "inspiral_time in seconds for NS binary at 0.01 AU",
+     "code": "{{FUNC}}\nM_sun = 1.989e30\nm_ns = 1.4*M_sun\nr0 = 0.01 * 1.496e11\nprint(f\"{inspiral_time(m_ns, m_ns, r0):.4e}\")",
+     "expected": "1.8454e+16\n"
+    },
+    {
+     "name": "inspiral_time_years for 30+30 solar-mass BH binary at 1e8 m",
+     "code": "{{FUNC}}\nM_sun = 1.989e30\nm_bh = 30*M_sun\nprint(f\"{inspiral_time_years(m_bh, m_bh, 1e8):.4e}\")",
+     "expected": "1.1865e+00\n"
+    },
+    {
+     "name": "separation_at_time at T/2 equals r0 / 2^(1/4)",
+     "code": "{{FUNC}}\nM_sun = 1.989e30\nm_bh = 30*M_sun\nr0 = 1e8\nT = inspiral_time(m_bh, m_bh, r0)\nprint(f\"{separation_at_time(m_bh, m_bh, r0, T/2):.4e}\")",
+     "expected": "8.4090e+07\n"
+    }
+   ]
+  }
+ ]
+}

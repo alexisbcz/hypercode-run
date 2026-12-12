@@ -1,0 +1,487 @@
+{
+ "id": "electromagnetism",
+ "title": "Electromagnetism in Python",
+ "description": "Electromagnetism in PythonLearn electromagnetism by implementing the equations in Python. Compute Coulomb forces, electric fields, circuit resistance, magnetic fields, Lorentz forces, Faraday induction, RC time constants, LC resonance, and skin depth from scratch.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><path d=\"M4 16 C4 8 12 8 16 16 C20 24 28 24 28 16\"></path><path d=\"M4 16 C4 24 12 24 16 16 C20 8 28 8 28 16\" opacity=\"0.4\"></path><circle cx=\"4\" cy=\"16\" r=\"1.5\" fill=\"currentColor\" stroke=\"none\"></circle><circle cx=\"28\" cy=\"16\" r=\"1.5\" fill=\"currentColor\" stroke=\"none\"></circle></svg>",
+ "language": "python",
+ "runtimeLabel": "Pyodide",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "electric-fields",
+   "title": "Electric Fields & Forces"
+  },
+  {
+   "id": "dc-circuits",
+   "title": "DC Circuits"
+  },
+  {
+   "id": "magnetism",
+   "title": "Magnetism"
+  },
+  {
+   "id": "em-induction",
+   "title": "Electromagnetic Induction"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Electromagnetism in Python?\n\nElectromagnetism governs everything from the force between charges to the operation of motors, radio waves, and computer chips. Python's clean syntax and `math` module make it ideal for computing field strengths, circuit values, and wave phenomena without getting bogged down in pointer arithmetic.\n\n- **Electric Fields & Forces** — Coulomb's law, electric field strength, electric potential — the inverse-square-law structure of electrostatics\n- **DC Circuits** — Ohm's law, series and parallel resistance, electrical power — the foundation of every circuit\n- **Magnetism** — Magnetic field of a wire, Lorentz force, magnetic flux, solenoid inductance — current creates fields\n- **Electromagnetic Induction** — Faraday's law, RC time constants, LC resonance, and skin depth — changing fields create currents\n\n## Physics Meets Engineering\n\nEvery lesson implements a formula used in real engineering: circuit simulators, antenna design, motor control, and signal-integrity analysis all rest on these same equations. By writing them yourself you build both intuition and numerical literacy.\n\n## Prerequisites\n\nBasic Python (functions, `math`, `print`). The Python course on this platform is good preparation. No prior physics knowledge required — every concept is introduced from first principles.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## Congratulations\n\nYou have completed all 15 lessons of Electromagnetism in Python. You can now compute Coulomb forces, electric field strengths, electric potentials, Ohm's-law currents, series and parallel resistances, electrical power, the magnetic field of a wire, Lorentz forces, magnetic flux, solenoid inductance, Faraday induction EMFs, RC time constants, LC resonant frequencies, and skin depths — all in Python.\n\n## What's Next\n\n- **Classical Mechanics in C** — The companion physics course: kinematics, Newton's laws, energy, oscillations, and gravitation\n- **Waves & Acoustics** — Standing waves, Doppler effect, Sabine reverberation — acoustic physics you can hear\n- **Differential Equations in Python** — Model RC charging curves, LC oscillations, and driven harmonic oscillators with Euler's method and RK4\n\n## References\n\n- [Griffiths — Introduction to Electrodynamics](https://www.cambridge.org/highereducation/books/introduction-to-electrodynamics/3AB220820CDA8E33B8F8E7E76E3C0E9F) — the standard undergraduate text\n- [Hayt & Buck — Engineering Electromagnetics](https://www.mheducation.com/highered/product/engineering-electromagnetics-hayt-buck/M9780078028151.html) — engineering-focused coverage\n- [Falstad circuit simulator](https://www.falstad.com/circuit/) — visualise circuits and fields interactively\n"
+ },
+ "lessons": [
+  {
+   "id": "coulombs-law",
+   "title": "Coulomb's Law",
+   "chapterId": "electric-fields",
+   "content": "## Coulomb's Law\n\nEvery charged particle exerts a force on every other. Charles-Augustin de Coulomb measured this in 1785:\n\n$$F = \frac{k q_1 q_2}{r^2}$$\n\n- **k** = $8.99 \times 10^9 \text{ N·m}^2/\text{C}^2$ — Coulomb's constant\n- **q₁, q₂** — charges in Coulombs (positive or negative)\n- **r** — distance between charges (m)\n- **F** — force in Newtons (positive = repulsive, negative = attractive)\n\n### The Inverse-Square Law\n\nCoulomb's law has the same $r^2$ dependence as Newton's gravity — both are long-range forces that never reach zero. The crucial difference: gravity is always attractive, while electric force can attract or repel.\n\n### Examples (q₁ = q₂ = 1 μC)\n\n| r (m) | F (N) |\n|-------|-------|\n| 1 | **0.008990** |\n| 2 | **0.002247** |\n| 3 | **0.000999** |\n\n### Your Task\n\nImplement `coulomb_force(q1, q2, r)` returning the force in Newtons ($k = 8.99 \times 10^9$).",
+   "starterCode": "import math\n\nK = 8.99e9\n\ndef coulomb_force(q1, q2, r):\n    # F = K * q1 * q2 / r^2\n    return 0\n\nprint(f\"{coulomb_force(1e-6, 1e-6, 1):.6f}\")    # 0.008990\nprint(f\"{coulomb_force(2e-6, 1e-6, 1):.6f}\")    # 0.017980\nprint(f\"{coulomb_force(1e-6, 1e-6, 2):.6f}\")    # 0.002247\nprint(f\"{coulomb_force(1e-6, 1e-6, 3):.6f}\")    # 0.000999\n",
+   "solution": "import math\n\nK = 8.99e9\n\ndef coulomb_force(q1, q2, r):\n    return K * q1 * q2 / (r * r)\n\nprint(f\"{coulomb_force(1e-6, 1e-6, 1):.6f}\")    # 0.008990\nprint(f\"{coulomb_force(2e-6, 1e-6, 1):.6f}\")    # 0.017980\nprint(f\"{coulomb_force(1e-6, 1e-6, 2):.6f}\")    # 0.002247\nprint(f\"{coulomb_force(1e-6, 1e-6, 3):.6f}\")    # 0.000999\n",
+   "tests": [
+    {
+     "name": "q₁=q₂=1 μC, r=1 m → 0.008990 N",
+     "code": "{{FUNC}}\nprint(f\"{coulomb_force(1e-6, 1e-6, 1):.6f}\")",
+     "expected": "0.008990\n"
+    },
+    {
+     "name": "q₁=2 μC, q₂=1 μC, r=1 m → 0.017980 N",
+     "code": "{{FUNC}}\nprint(f\"{coulomb_force(2e-6, 1e-6, 1):.6f}\")",
+     "expected": "0.017980\n"
+    },
+    {
+     "name": "q₁=q₂=1 μC, r=2 m → 0.002247 N (¼ force)",
+     "code": "{{FUNC}}\nprint(f\"{coulomb_force(1e-6, 1e-6, 2):.6f}\")",
+     "expected": "0.002247\n"
+    },
+    {
+     "name": "q₁=q₂=1 μC, r=3 m → 0.000999 N",
+     "code": "{{FUNC}}\nprint(f\"{coulomb_force(1e-6, 1e-6, 3):.6f}\")",
+     "expected": "0.000999\n"
+    }
+   ]
+  },
+  {
+   "id": "electric-field",
+   "title": "Electric Field",
+   "chapterId": "electric-fields",
+   "content": "## Electric Field\n\nThe **electric field** at a point in space describes the force per unit charge that would act on a positive test charge placed there:\n\n$$E = \frac{kq}{r^2}$$\n\n- **E** — electric field strength (N/C = V/m)\n- **k** = $8.99 \times 10^9 \text{ N·m}^2/\text{C}^2$\n- **q** — source charge (C)\n- **r** — distance from the charge (m)\n\n### Field vs Force\n\n| Quantity | Formula | Units |\n|----------|---------|-------|\n| Force | $F = \frac{kq_1 q_2}{r^2}$ | N |\n| Field | $E = \frac{kq}{r^2}$ | N/C |\n| Relation | $F = qE$ | — |\n\nThe field is a property of the source charge alone. Any other charge $q_0$ placed in the field experiences $F = q_0 E$.\n\n### Examples (q = 1 μC)\n\n| r (m) | E (N/C) |\n|-------|---------|\n| 1 | **8990.0000** |\n| 2 | **2247.5000** |\n| 3 | **998.8889** |\n\n### Your Task\n\nImplement `electric_field(q, r)` returning E in N/C ($k = 8.99 \times 10^9$).",
+   "starterCode": "K = 8.99e9\n\ndef electric_field(q, r):\n    # E = K * q / r^2\n    return 0\n\nprint(f\"{electric_field(1e-6, 1):.4f}\")    # 8990.0000\nprint(f\"{electric_field(1e-6, 2):.4f}\")    # 2247.5000\nprint(f\"{electric_field(2e-6, 1):.4f}\")    # 17980.0000\nprint(f\"{electric_field(1e-6, 3):.4f}\")    # 998.8889\n",
+   "solution": "K = 8.99e9\n\ndef electric_field(q, r):\n    return K * q / (r * r)\n\nprint(f\"{electric_field(1e-6, 1):.4f}\")    # 8990.0000\nprint(f\"{electric_field(1e-6, 2):.4f}\")    # 2247.5000\nprint(f\"{electric_field(2e-6, 1):.4f}\")    # 17980.0000\nprint(f\"{electric_field(1e-6, 3):.4f}\")    # 998.8889\n",
+   "tests": [
+    {
+     "name": "q=1 μC, r=1 m → 8990.0000 N/C",
+     "code": "{{FUNC}}\nprint(f\"{electric_field(1e-6, 1):.4f}\")",
+     "expected": "8990.0000\n"
+    },
+    {
+     "name": "q=1 μC, r=2 m → 2247.5000 N/C",
+     "code": "{{FUNC}}\nprint(f\"{electric_field(1e-6, 2):.4f}\")",
+     "expected": "2247.5000\n"
+    },
+    {
+     "name": "q=2 μC, r=1 m → 17980.0000 N/C",
+     "code": "{{FUNC}}\nprint(f\"{electric_field(2e-6, 1):.4f}\")",
+     "expected": "17980.0000\n"
+    },
+    {
+     "name": "q=1 μC, r=3 m → 998.8889 N/C",
+     "code": "{{FUNC}}\nprint(f\"{electric_field(1e-6, 3):.4f}\")",
+     "expected": "998.8889\n"
+    }
+   ]
+  },
+  {
+   "id": "electric-potential",
+   "title": "Electric Potential",
+   "chapterId": "electric-fields",
+   "content": "## Electric Potential\n\n**Electric potential** V is the potential energy per unit charge at a point in space. For a point charge:\n\n$$V = \frac{kq}{r}$$\n\n- **V** — electric potential (volts, J/C)\n- **k** = $8.99 \times 10^9 \text{ N·m}^2/\text{C}^2$\n- **q** — source charge (C)\n- **r** — distance from charge (m)\n\n### Field vs Potential\n\n| Quantity | Falls off as | Units |\n|----------|-------------|-------|\n| Electric field E | $1/r^2$ | N/C = V/m |\n| Electric potential V | $1/r$ | V (volts) |\n\nThe field is the (negative) gradient of the potential: $E = -dV/dr$.\n\n### Potential Energy of Two Charges\n\nThe energy stored in a pair of charges is:\n\n$$U = \frac{k q_1 q_2}{r}$$\n\nPositive for like charges (repulsive — you must do work to push them together), negative for opposite charges (attractive — they release energy as they approach).\n\n### Examples (q = 1 μC)\n\n| r (m) | V (volts) |\n|-------|----------|\n| 1 | **8990.0000** |\n| 2 | **4495.0000** |\n| 0.1 | **89900.0000** |\n\n### Your Task\n\nImplement `electric_potential(q, r)` returning V in volts.",
+   "starterCode": "K = 8.99e9\n\ndef electric_potential(q, r):\n    # V = K * q / r\n    return 0\n\nprint(f\"{electric_potential(1e-6, 1):.4f}\")     # 8990.0000\nprint(f\"{electric_potential(1e-6, 2):.4f}\")     # 4495.0000\nprint(f\"{electric_potential(2e-6, 1):.4f}\")     # 17980.0000\nprint(f\"{electric_potential(1e-6, 0.1):.4f}\")   # 89900.0000\n",
+   "solution": "K = 8.99e9\n\ndef electric_potential(q, r):\n    return K * q / r\n\nprint(f\"{electric_potential(1e-6, 1):.4f}\")     # 8990.0000\nprint(f\"{electric_potential(1e-6, 2):.4f}\")     # 4495.0000\nprint(f\"{electric_potential(2e-6, 1):.4f}\")     # 17980.0000\nprint(f\"{electric_potential(1e-6, 0.1):.4f}\")   # 89900.0000\n",
+   "tests": [
+    {
+     "name": "q=1 μC, r=1 m → 8990.0000 V",
+     "code": "{{FUNC}}\nprint(f\"{electric_potential(1e-6, 1):.4f}\")",
+     "expected": "8990.0000\n"
+    },
+    {
+     "name": "q=1 μC, r=2 m → 4495.0000 V (half distance = double potential)",
+     "code": "{{FUNC}}\nprint(f\"{electric_potential(1e-6, 2):.4f}\")",
+     "expected": "4495.0000\n"
+    },
+    {
+     "name": "q=2 μC, r=1 m → 17980.0000 V",
+     "code": "{{FUNC}}\nprint(f\"{electric_potential(2e-6, 1):.4f}\")",
+     "expected": "17980.0000\n"
+    },
+    {
+     "name": "q=1 μC, r=0.1 m → 89900.0000 V",
+     "code": "{{FUNC}}\nprint(f\"{electric_potential(1e-6, 0.1):.4f}\")",
+     "expected": "89900.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "ohms-law",
+   "title": "Ohm's Law",
+   "chapterId": "dc-circuits",
+   "content": "## Ohm's Law\n\nThe most fundamental relationship in circuit analysis: **voltage, current, and resistance are proportional**.\n\n$$V = IR qquad I = \frac{V}{R} qquad R = \frac{V}{I}$$\n\n- **V** — voltage (volts, V)\n- **I** — current (amperes, A)\n- **R** — resistance (ohms, Ω)\n\n### Intuition\n\nThink of current as water flow, voltage as pressure, and resistance as pipe narrowness. Doubling the pressure doubles the flow; doubling the pipe narrowness halves it.\n\n### Ohm's Law Triangle\n\n$$V = IR$$\n\nCover the quantity you want to find; the remaining two show how to compute it.\n\n### Examples\n\n| V (V) | R (Ω) | I (A) |\n|-------|-------|-------|\n| 12 | 4 | **3.0000** |\n| 5 | 100 | **0.0500** |\n| 230 | 46 | **5.0000** |\n| 9 | 1000 | **0.0090** |\n\n### Your Task\n\nImplement `ohms_current(V, R)` returning current in amperes.",
+   "starterCode": "def ohms_current(V, R):\n    # I = V / R\n    return 0\n\nprint(f\"{ohms_current(12, 4):.4f}\")      # 3.0000\nprint(f\"{ohms_current(5, 100):.4f}\")     # 0.0500\nprint(f\"{ohms_current(230, 46):.4f}\")    # 5.0000\nprint(f\"{ohms_current(9, 1000):.4f}\")    # 0.0090\n",
+   "solution": "def ohms_current(V, R):\n    return V / R\n\nprint(f\"{ohms_current(12, 4):.4f}\")      # 3.0000\nprint(f\"{ohms_current(5, 100):.4f}\")     # 0.0500\nprint(f\"{ohms_current(230, 46):.4f}\")    # 5.0000\nprint(f\"{ohms_current(9, 1000):.4f}\")    # 0.0090\n",
+   "tests": [
+    {
+     "name": "V=12 V, R=4 Ω → I=3.0000 A",
+     "code": "{{FUNC}}\nprint(f\"{ohms_current(12, 4):.4f}\")",
+     "expected": "3.0000\n"
+    },
+    {
+     "name": "V=5 V, R=100 Ω → I=0.0500 A",
+     "code": "{{FUNC}}\nprint(f\"{ohms_current(5, 100):.4f}\")",
+     "expected": "0.0500\n"
+    },
+    {
+     "name": "V=230 V, R=46 Ω → I=5.0000 A",
+     "code": "{{FUNC}}\nprint(f\"{ohms_current(230, 46):.4f}\")",
+     "expected": "5.0000\n"
+    },
+    {
+     "name": "V=9 V, R=1000 Ω → I=0.0090 A",
+     "code": "{{FUNC}}\nprint(f\"{ohms_current(9, 1000):.4f}\")",
+     "expected": "0.0090\n"
+    }
+   ]
+  },
+  {
+   "id": "series-resistance",
+   "title": "Series Resistance",
+   "chapterId": "dc-circuits",
+   "content": "## Resistors in Series\n\nWhen resistors are connected end-to-end (in series), the same current flows through all of them. The total resistance is simply their sum:\n\n$$R_\text{total} = R_1 + R_2 + R_3 + cdots$$\n\n### Why?\n\nEach resistor impedes the current. Placing two resistors in series is like adding a second narrow section to a pipe — the total obstruction doubles.\n\n### Voltage Divider\n\nThe voltage across each resistor is proportional to its resistance:\n\n$$V_n = V_\text{total} cdot \frac{R_n}{R_\text{total}}$$\n\nThis **voltage divider** principle is used everywhere — from sensor circuits to audio volume controls.\n\n### Examples\n\n| Resistors (Ω) | R_total (Ω) |\n|---------------|-------------|\n| 10, 20, 30 | **60.0000** |\n| 100, 200 | **300.0000** |\n| 1, 1, 1, 1 | **4.0000** |\n| 47, 33, 10 | **90.0000** |\n\n### Your Task\n\nImplement `series_resistance(resistances)` taking a list of resistances and returning their total.",
+   "starterCode": "def series_resistance(resistances):\n    # R_total = sum of all resistances\n    return 0\n\nprint(f\"{series_resistance([10, 20, 30]):.4f}\")    # 60.0000\nprint(f\"{series_resistance([100, 200]):.4f}\")      # 300.0000\nprint(f\"{series_resistance([1, 1, 1, 1]):.4f}\")    # 4.0000\nprint(f\"{series_resistance([47, 33, 10]):.4f}\")    # 90.0000\n",
+   "solution": "def series_resistance(resistances):\n    return sum(resistances)\n\nprint(f\"{series_resistance([10, 20, 30]):.4f}\")    # 60.0000\nprint(f\"{series_resistance([100, 200]):.4f}\")      # 300.0000\nprint(f\"{series_resistance([1, 1, 1, 1]):.4f}\")    # 4.0000\nprint(f\"{series_resistance([47, 33, 10]):.4f}\")    # 90.0000\n",
+   "tests": [
+    {
+     "name": "[10, 20, 30] Ω → 60.0000 Ω",
+     "code": "{{FUNC}}\nprint(f\"{series_resistance([10, 20, 30]):.4f}\")",
+     "expected": "60.0000\n"
+    },
+    {
+     "name": "[100, 200] Ω → 300.0000 Ω",
+     "code": "{{FUNC}}\nprint(f\"{series_resistance([100, 200]):.4f}\")",
+     "expected": "300.0000\n"
+    },
+    {
+     "name": "[1, 1, 1, 1] Ω → 4.0000 Ω",
+     "code": "{{FUNC}}\nprint(f\"{series_resistance([1, 1, 1, 1]):.4f}\")",
+     "expected": "4.0000\n"
+    },
+    {
+     "name": "[47, 33, 10] Ω → 90.0000 Ω",
+     "code": "{{FUNC}}\nprint(f\"{series_resistance([47, 33, 10]):.4f}\")",
+     "expected": "90.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "parallel-resistance",
+   "title": "Parallel Resistance",
+   "chapterId": "dc-circuits",
+   "content": "## Resistors in Parallel\n\nWhen resistors are connected side-by-side (in parallel), they share the same voltage. The total resistance is always **less** than the smallest individual resistor:\n\n$$\frac{1}{R_\text{total}} = \frac{1}{R_1} + \frac{1}{R_2} + \frac{1}{R_3} + cdots$$\n\n### Why?\n\nEach parallel path gives current another route through the circuit. Adding a parallel resistor is like opening another lane on a highway — total throughput increases, so effective resistance decreases.\n\n### For Two Resistors\n\nA useful shorthand: **product over sum**\n\n$$R_\text{total} = \frac{R_1 R_2}{R_1 + R_2}$$\n\n### Examples\n\n| Resistors (Ω) | R_total (Ω) |\n|---------------|-------------|\n| 10, 10 | **5.0000** |\n| 4, 6 | **2.4000** |\n| 100, 100, 100 | **33.3333** |\n| 1000, 1000 | **500.0000** |\n\n### Your Task\n\nImplement `parallel_resistance(resistances)` taking a list and returning the combined parallel resistance.",
+   "starterCode": "def parallel_resistance(resistances):\n    # 1/R = sum(1/r for r in resistances)\n    return 0\n\nprint(f\"{parallel_resistance([10, 10]):.4f}\")          # 5.0000\nprint(f\"{parallel_resistance([4, 6]):.4f}\")            # 2.4000\nprint(f\"{parallel_resistance([100, 100, 100]):.4f}\")   # 33.3333\nprint(f\"{parallel_resistance([1000, 1000]):.4f}\")      # 500.0000\n",
+   "solution": "def parallel_resistance(resistances):\n    return 1 / sum(1 / r for r in resistances)\n\nprint(f\"{parallel_resistance([10, 10]):.4f}\")          # 5.0000\nprint(f\"{parallel_resistance([4, 6]):.4f}\")            # 2.4000\nprint(f\"{parallel_resistance([100, 100, 100]):.4f}\")   # 33.3333\nprint(f\"{parallel_resistance([1000, 1000]):.4f}\")      # 500.0000\n",
+   "tests": [
+    {
+     "name": "[10, 10] Ω → 5.0000 Ω",
+     "code": "{{FUNC}}\nprint(f\"{parallel_resistance([10, 10]):.4f}\")",
+     "expected": "5.0000\n"
+    },
+    {
+     "name": "[4, 6] Ω → 2.4000 Ω",
+     "code": "{{FUNC}}\nprint(f\"{parallel_resistance([4, 6]):.4f}\")",
+     "expected": "2.4000\n"
+    },
+    {
+     "name": "[100, 100, 100] Ω → 33.3333 Ω",
+     "code": "{{FUNC}}\nprint(f\"{parallel_resistance([100, 100, 100]):.4f}\")",
+     "expected": "33.3333\n"
+    },
+    {
+     "name": "[1000, 1000] Ω → 500.0000 Ω",
+     "code": "{{FUNC}}\nprint(f\"{parallel_resistance([1000, 1000]):.4f}\")",
+     "expected": "500.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "electric-power",
+   "title": "Electric Power",
+   "chapterId": "dc-circuits",
+   "content": "## Electrical Power\n\nPower is the rate of energy transfer. For an electrical component:\n\n$$P = VI$$\n\nCombined with Ohm's law ($V = IR$), three equivalent forms emerge:\n\n$$P = VI = I^2 R = \frac{V^2}{R}$$\n\n- **P** — power (watts, W)\n- **V** — voltage (V)\n- **I** — current (A)\n- **R** — resistance (Ω)\n\n### The Power Triangle\n\n| Known | Want P |\n|-------|--------|\n| V, I | $VI$ |\n| I, R | $I^2 R$ |\n| V, R | $V^2 / R$ |\n\n### Examples\n\n| V (V) | I (A) | P (W) |\n|-------|-------|-------|\n| 12 | 2 | **24.0000** |\n| 230 | 10 | **2300.0000** |\n| 5 | 0.5 | **2.5000** |\n| 9 | 0.1 | **0.9000** |\n\n### Your Task\n\nImplement `electric_power(V, I)` returning power in watts.",
+   "starterCode": "def electric_power(V, I):\n    # P = V * I\n    return 0\n\nprint(f\"{electric_power(12, 2):.4f}\")      # 24.0000\nprint(f\"{electric_power(230, 10):.4f}\")    # 2300.0000\nprint(f\"{electric_power(5, 0.5):.4f}\")    # 2.5000\nprint(f\"{electric_power(9, 0.1):.4f}\")    # 0.9000\n",
+   "solution": "def electric_power(V, I):\n    return V * I\n\nprint(f\"{electric_power(12, 2):.4f}\")      # 24.0000\nprint(f\"{electric_power(230, 10):.4f}\")    # 2300.0000\nprint(f\"{electric_power(5, 0.5):.4f}\")    # 2.5000\nprint(f\"{electric_power(9, 0.1):.4f}\")    # 0.9000\n",
+   "tests": [
+    {
+     "name": "V=12 V, I=2 A → P=24.0000 W",
+     "code": "{{FUNC}}\nprint(f\"{electric_power(12, 2):.4f}\")",
+     "expected": "24.0000\n"
+    },
+    {
+     "name": "V=230 V, I=10 A → P=2300.0000 W",
+     "code": "{{FUNC}}\nprint(f\"{electric_power(230, 10):.4f}\")",
+     "expected": "2300.0000\n"
+    },
+    {
+     "name": "V=5 V, I=0.5 A → P=2.5000 W",
+     "code": "{{FUNC}}\nprint(f\"{electric_power(5, 0.5):.4f}\")",
+     "expected": "2.5000\n"
+    },
+    {
+     "name": "V=9 V, I=0.1 A → P=0.9000 W",
+     "code": "{{FUNC}}\nprint(f\"{electric_power(9, 0.1):.4f}\")",
+     "expected": "0.9000\n"
+    }
+   ]
+  },
+  {
+   "id": "wire-magnetic-field",
+   "title": "Magnetic Field of a Wire",
+   "chapterId": "magnetism",
+   "content": "## Long Straight Wire\n\nA current-carrying wire creates a magnetic field that wraps around it in concentric circles. The field strength at distance r from an infinite straight wire:\n\n$$B = \frac{mu_0 I}{2pi r}$$\n\n- **B** — magnetic field (tesla, T)\n- $mu_0 = 4pi \times 10^{-7}$ T·m/A — permeability of free space\n- **I** — current (amperes)\n- **r** — perpendicular distance from wire (m)\n\n### The Direction\n\nUse the **right-hand rule**: point your thumb in the direction of current flow; your fingers curl in the direction of the magnetic field.\n\n### Simplification\n\nSince $mu_0 / (2pi) = 2 \times 10^{-7}$ T·m/A exactly, the formula simplifies to:\n\n$$B = \frac{2 \times 10^{-7} cdot I}{r}$$\n\n### Examples\n\n| I (A) | r (m) | B (T) |\n|-------|-------|-------|\n| 1 | 1 | **2.00e-07** |\n| 10 | 1 | **2.00e-06** |\n| 1 | 0.1 | **2.00e-06** |\n| 100 | 0.5 | **4.00e-05** |\n\n### Your Task\n\nImplement `wire_magnetic_field(I, r)` returning B in tesla ($mu_0 = 4pi \times 10^{-7}$).",
+   "starterCode": "import math\n\nMU0 = 4 * math.pi * 1e-7\n\ndef wire_magnetic_field(I, r):\n    # B = MU0 * I / (2 * pi * r)\n    return 0\n\nprint(f\"{wire_magnetic_field(1, 1):.2e}\")       # 2.00e-07\nprint(f\"{wire_magnetic_field(10, 1):.2e}\")      # 2.00e-06\nprint(f\"{wire_magnetic_field(1, 0.1):.2e}\")     # 2.00e-06\nprint(f\"{wire_magnetic_field(100, 0.5):.2e}\")   # 4.00e-05\n",
+   "solution": "import math\n\nMU0 = 4 * math.pi * 1e-7\n\ndef wire_magnetic_field(I, r):\n    return MU0 * I / (2 * math.pi * r)\n\nprint(f\"{wire_magnetic_field(1, 1):.2e}\")       # 2.00e-07\nprint(f\"{wire_magnetic_field(10, 1):.2e}\")      # 2.00e-06\nprint(f\"{wire_magnetic_field(1, 0.1):.2e}\")     # 2.00e-06\nprint(f\"{wire_magnetic_field(100, 0.5):.2e}\")   # 4.00e-05\n",
+   "tests": [
+    {
+     "name": "I=1 A, r=1 m → 2.00e-07 T",
+     "code": "{{FUNC}}\nprint(f\"{wire_magnetic_field(1, 1):.2e}\")",
+     "expected": "2.00e-07\n"
+    },
+    {
+     "name": "I=10 A, r=1 m → 2.00e-06 T",
+     "code": "{{FUNC}}\nprint(f\"{wire_magnetic_field(10, 1):.2e}\")",
+     "expected": "2.00e-06\n"
+    },
+    {
+     "name": "I=1 A, r=0.1 m → 2.00e-06 T",
+     "code": "{{FUNC}}\nprint(f\"{wire_magnetic_field(1, 0.1):.2e}\")",
+     "expected": "2.00e-06\n"
+    },
+    {
+     "name": "I=100 A, r=0.5 m → 4.00e-05 T",
+     "code": "{{FUNC}}\nprint(f\"{wire_magnetic_field(100, 0.5):.2e}\")",
+     "expected": "4.00e-05\n"
+    }
+   ]
+  },
+  {
+   "id": "lorentz-force",
+   "title": "Lorentz Force",
+   "chapterId": "magnetism",
+   "content": "## The Lorentz Force\n\nA charged particle moving through a magnetic field experiences a force perpendicular to both its velocity and the field:\n\n$$F = qvB quad (\text{when } v perp B)$$\n\n- **F** — magnetic force (N)\n- **q** — charge (C)\n- **v** — speed (m/s)\n- **B** — magnetic field strength (T)\n\n### Direction\n\nThe force direction follows the **right-hand rule** (or left-hand for negative charges): fingers point along v, curl toward B, thumb points along F.\n\n### Full Vector Form\n\n$$\u000bec{F} = q(\u000bec{v} \times \u000bec{B})$$\n\nThe cross product means the force is always perpendicular to velocity — a magnetic field does no work on a charge. Instead it deflects moving charges into circular orbits, which is how cyclotrons and mass spectrometers work.\n\n### Circular Motion in a Field\n\nFor circular orbit of radius r:\n\n$$r = \frac{mv}{qB}$$\n\n### Examples (v ⊥ B)\n\n| q (C) | v (m/s) | B (T) | F (N) |\n|-------|---------|-------|-------|\n| 1×10⁻⁶ | 1000 | 1 | **0.0010** |\n| 1×10⁻³ | 100 | 0.5 | **0.0500** |\n| 1 | 1 | 1 | **1.0000** |\n| 2×10⁻⁶ | 2000 | 0.1 | **0.0004** |\n\n### Your Task\n\nImplement `lorentz_force(q, v, B)` returning the force magnitude (assuming $v perp B$).",
+   "starterCode": "def lorentz_force(q, v, B):\n    # F = q * v * B  (when v perpendicular to B)\n    return 0\n\nprint(f\"{lorentz_force(1e-6, 1000, 1):.4f}\")    # 0.0010\nprint(f\"{lorentz_force(1e-3, 100, 0.5):.4f}\")   # 0.0500\nprint(f\"{lorentz_force(1, 1, 1):.4f}\")          # 1.0000\nprint(f\"{lorentz_force(2e-6, 2000, 0.1):.4f}\")  # 0.0004\n",
+   "solution": "def lorentz_force(q, v, B):\n    return q * v * B\n\nprint(f\"{lorentz_force(1e-6, 1000, 1):.4f}\")    # 0.0010\nprint(f\"{lorentz_force(1e-3, 100, 0.5):.4f}\")   # 0.0500\nprint(f\"{lorentz_force(1, 1, 1):.4f}\")          # 1.0000\nprint(f\"{lorentz_force(2e-6, 2000, 0.1):.4f}\")  # 0.0004\n",
+   "tests": [
+    {
+     "name": "q=1 μC, v=1000 m/s, B=1 T → 0.0010 N",
+     "code": "{{FUNC}}\nprint(f\"{lorentz_force(1e-6, 1000, 1):.4f}\")",
+     "expected": "0.0010\n"
+    },
+    {
+     "name": "q=1 mC, v=100 m/s, B=0.5 T → 0.0500 N",
+     "code": "{{FUNC}}\nprint(f\"{lorentz_force(1e-3, 100, 0.5):.4f}\")",
+     "expected": "0.0500\n"
+    },
+    {
+     "name": "q=1 C, v=1 m/s, B=1 T → 1.0000 N",
+     "code": "{{FUNC}}\nprint(f\"{lorentz_force(1, 1, 1):.4f}\")",
+     "expected": "1.0000\n"
+    },
+    {
+     "name": "q=2 μC, v=2000 m/s, B=0.1 T → 0.0004 N",
+     "code": "{{FUNC}}\nprint(f\"{lorentz_force(2e-6, 2000, 0.1):.4f}\")",
+     "expected": "0.0004\n"
+    }
+   ]
+  },
+  {
+   "id": "magnetic-flux",
+   "title": "Magnetic Flux",
+   "chapterId": "magnetism",
+   "content": "## Magnetic Flux\n\n**Magnetic flux** $Phi$ quantifies how much of a magnetic field passes through a surface:\n\n$$Phi = BAcos\theta$$\n\n- $Phi$ — magnetic flux (weber, Wb = V·s)\n- **B** — magnetic field strength (T)\n- **A** — area of the surface (m²)\n- $\theta$ — angle between B and the surface normal\n\n### The Cosine Factor\n\n| $\theta$ | $cos\theta$ | Flux |\n|---|--------|------|\n| 0° | 1 | maximum — field perpendicular to surface |\n| 45° | $sqrt{2}/2$ | intermediate |\n| 90° | 0 | zero — field parallel to surface |\n\n### Why It Matters\n\nFlux is the key quantity in **Faraday's law of induction**: a changing flux induces an EMF. It is also conserved — magnetic field lines that enter a closed surface must exit it (Gauss's law for magnetism: $\nabla cdot \u000bec{B} = 0$).\n\n### Examples\n\n| B (T) | A (m²) | θ | Φ (Wb) |\n|-------|--------|---|--------|\n| 1 | 1 | 0° | **1.0000** |\n| 1 | 1 | 90° | **0.0000** |\n| 2 | 0.5 | 60° | **0.5000** |\n| 0.1 | 2 | 45° | **0.1414** |\n\n### Your Task\n\nImplement `magnetic_flux(B, A, theta_deg)` returning $Phi$ in webers.",
+   "starterCode": "import math\n\ndef magnetic_flux(B, A, theta_deg):\n    # Phi = B * A * cos(theta_rad)\n    return 0\n\nprint(f\"{magnetic_flux(1, 1, 0):.4f}\")      # 1.0000\nprint(f\"{magnetic_flux(1, 1, 90):.4f}\")     # 0.0000\nprint(f\"{magnetic_flux(2, 0.5, 60):.4f}\")   # 0.5000\nprint(f\"{magnetic_flux(0.1, 2, 45):.4f}\")   # 0.1414\n",
+   "solution": "import math\n\ndef magnetic_flux(B, A, theta_deg):\n    theta = theta_deg * math.pi / 180\n    return B * A * math.cos(theta)\n\nprint(f\"{magnetic_flux(1, 1, 0):.4f}\")      # 1.0000\nprint(f\"{magnetic_flux(1, 1, 90):.4f}\")     # 0.0000\nprint(f\"{magnetic_flux(2, 0.5, 60):.4f}\")   # 0.5000\nprint(f\"{magnetic_flux(0.1, 2, 45):.4f}\")   # 0.1414\n",
+   "tests": [
+    {
+     "name": "B=1 T, A=1 m², θ=0° → Φ=1.0000 Wb",
+     "code": "{{FUNC}}\nprint(f\"{magnetic_flux(1, 1, 0):.4f}\")",
+     "expected": "1.0000\n"
+    },
+    {
+     "name": "B=1 T, A=1 m², θ=90° → Φ=0.0000 Wb",
+     "code": "{{FUNC}}\nprint(f\"{magnetic_flux(1, 1, 90):.4f}\")",
+     "expected": "0.0000\n"
+    },
+    {
+     "name": "B=2 T, A=0.5 m², θ=60° → Φ=0.5000 Wb",
+     "code": "{{FUNC}}\nprint(f\"{magnetic_flux(2, 0.5, 60):.4f}\")",
+     "expected": "0.5000\n"
+    },
+    {
+     "name": "B=0.1 T, A=2 m², θ=45° → Φ=0.1414 Wb",
+     "code": "{{FUNC}}\nprint(f\"{magnetic_flux(0.1, 2, 45):.4f}\")",
+     "expected": "0.1414\n"
+    }
+   ]
+  },
+  {
+   "id": "solenoid-inductance",
+   "title": "Solenoid Inductance",
+   "chapterId": "magnetism",
+   "content": "## Inductance of a Solenoid\n\nA **solenoid** is a coil of N turns wound over length l. When current flows, it creates a nearly uniform magnetic field inside. Its inductance is:\n\n$$L = \frac{mu_0 N^2 A}{l}$$\n\n- **L** — inductance (henrys, H)\n- $mu_0 = 4pi \times 10^{-7}$ H/m — permeability of free space\n- **N** — total number of turns\n- **A** — cross-sectional area (m²)\n- **l** — length of the solenoid (m)\n\n### Why N²?\n\nEach turn contributes to the field, and the total flux linkage is $N \times$ (flux per turn). Since flux per turn is also proportional to N (more turns = stronger field), inductance grows as $N^2$.\n\n### Applications\n\nSolenoids are the basis of inductors in filters and oscillators, electromagnets, transformers, and electric motors. Inductance opposes changes in current — a solenoid stores energy in its magnetic field.\n\n### Examples\n\n| N | A (m²) | l (m) | L (H) |\n|---|--------|-------|-------|\n| 1000 | 1×10⁻⁴ | 0.1 | **1.26e-03** |\n| 100 | 1×10⁻⁴ | 0.1 | **1.26e-05** |\n| 500 | 2×10⁻⁴ | 0.2 | **3.14e-04** |\n| 200 | 5×10⁻⁴ | 0.5 | **5.03e-05** |\n\n### Your Task\n\nImplement `solenoid_inductance(N, A, l)` returning inductance in henrys.",
+   "starterCode": "import math\n\nMU0 = 4 * math.pi * 1e-7\n\ndef solenoid_inductance(N, A, l):\n    # L = MU0 * N^2 * A / l\n    return 0\n\nprint(f\"{solenoid_inductance(1000, 1e-4, 0.1):.2e}\")   # 1.26e-03\nprint(f\"{solenoid_inductance(100, 1e-4, 0.1):.2e}\")    # 1.26e-05\nprint(f\"{solenoid_inductance(500, 2e-4, 0.2):.2e}\")    # 3.14e-04\nprint(f\"{solenoid_inductance(200, 5e-4, 0.5):.2e}\")    # 5.03e-05\n",
+   "solution": "import math\n\nMU0 = 4 * math.pi * 1e-7\n\ndef solenoid_inductance(N, A, l):\n    return MU0 * N * N * A / l\n\nprint(f\"{solenoid_inductance(1000, 1e-4, 0.1):.2e}\")   # 1.26e-03\nprint(f\"{solenoid_inductance(100, 1e-4, 0.1):.2e}\")    # 1.26e-05\nprint(f\"{solenoid_inductance(500, 2e-4, 0.2):.2e}\")    # 3.14e-04\nprint(f\"{solenoid_inductance(200, 5e-4, 0.5):.2e}\")    # 5.03e-05\n",
+   "tests": [
+    {
+     "name": "N=1000, A=1e-4, l=0.1 → 1.26e-03 H",
+     "code": "{{FUNC}}\nprint(f\"{solenoid_inductance(1000, 1e-4, 0.1):.2e}\")",
+     "expected": "1.26e-03\n"
+    },
+    {
+     "name": "N=100, A=1e-4, l=0.1 → 1.26e-05 H",
+     "code": "{{FUNC}}\nprint(f\"{solenoid_inductance(100, 1e-4, 0.1):.2e}\")",
+     "expected": "1.26e-05\n"
+    },
+    {
+     "name": "N=500, A=2e-4, l=0.2 → 3.14e-04 H",
+     "code": "{{FUNC}}\nprint(f\"{solenoid_inductance(500, 2e-4, 0.2):.2e}\")",
+     "expected": "3.14e-04\n"
+    },
+    {
+     "name": "N=200, A=5e-4, l=0.5 → 5.03e-05 H",
+     "code": "{{FUNC}}\nprint(f\"{solenoid_inductance(200, 5e-4, 0.5):.2e}\")",
+     "expected": "5.03e-05\n"
+    }
+   ]
+  },
+  {
+   "id": "faradays-law",
+   "title": "Faraday's Law",
+   "chapterId": "em-induction",
+   "content": "## Faraday's Law of Induction\n\nA **changing magnetic flux** through a coil induces an electromotive force (EMF). Michael Faraday discovered this in 1831:\n\n$$mathcal{E} = N \frac{DeltaPhi}{Delta t}$$\n\n- **N** — number of turns in the coil\n- $DeltaPhi$ — change in magnetic flux (Wb)\n- $Delta t$ — time over which the flux changes (s)\n- $mathcal{E}$ — induced voltage (volts)\n\n### Lenz's Law\n\nThe induced EMF always opposes the change that caused it (the negative sign in the full equation, $mathcal{E} = -N \frac{dPhi}{dt}$). This is why braking electromagnets resist motion, and transformers have opposing primary and secondary currents.\n\n### Applications\n\nFaraday's law is the operating principle of:\n- **Generators** — rotating coil changes flux $\to$ AC electricity\n- **Transformers** — changing primary flux induces secondary EMF\n- **Induction cooktops** — changing field induces currents in the pot\n\n### Examples\n\n| N | ΔΦ (Wb) | Δt (s) | EMF (V) |\n|---|---------|--------|---------|\n| 1 | 0.1 | 1 | **0.1000** |\n| 100 | 0.5 | 0.1 | **500.0000** |\n| 50 | 0.02 | 0.01 | **100.0000** |\n| 200 | 1 | 2 | **100.0000** |\n\n### Your Task\n\nImplement `induced_emf(N, delta_phi, delta_t)` returning the magnitude of the induced EMF.",
+   "starterCode": "def induced_emf(N, delta_phi, delta_t):\n    # EMF = N * delta_phi / delta_t\n    return 0\n\nprint(f\"{induced_emf(1, 0.1, 1):.4f}\")          # 0.1000\nprint(f\"{induced_emf(100, 0.5, 0.1):.4f}\")      # 500.0000\nprint(f\"{induced_emf(50, 0.02, 0.01):.4f}\")     # 100.0000\nprint(f\"{induced_emf(200, 1, 2):.4f}\")          # 100.0000\n",
+   "solution": "def induced_emf(N, delta_phi, delta_t):\n    return N * delta_phi / delta_t\n\nprint(f\"{induced_emf(1, 0.1, 1):.4f}\")          # 0.1000\nprint(f\"{induced_emf(100, 0.5, 0.1):.4f}\")      # 500.0000\nprint(f\"{induced_emf(50, 0.02, 0.01):.4f}\")     # 100.0000\nprint(f\"{induced_emf(200, 1, 2):.4f}\")          # 100.0000\n",
+   "tests": [
+    {
+     "name": "N=1, ΔΦ=0.1 Wb, Δt=1 s → EMF=0.1000 V",
+     "code": "{{FUNC}}\nprint(f\"{induced_emf(1, 0.1, 1):.4f}\")",
+     "expected": "0.1000\n"
+    },
+    {
+     "name": "N=100, ΔΦ=0.5 Wb, Δt=0.1 s → EMF=500.0000 V",
+     "code": "{{FUNC}}\nprint(f\"{induced_emf(100, 0.5, 0.1):.4f}\")",
+     "expected": "500.0000\n"
+    },
+    {
+     "name": "N=50, ΔΦ=0.02 Wb, Δt=0.01 s → EMF=100.0000 V",
+     "code": "{{FUNC}}\nprint(f\"{induced_emf(50, 0.02, 0.01):.4f}\")",
+     "expected": "100.0000\n"
+    },
+    {
+     "name": "N=200, ΔΦ=1 Wb, Δt=2 s → EMF=100.0000 V",
+     "code": "{{FUNC}}\nprint(f\"{induced_emf(200, 1, 2):.4f}\")",
+     "expected": "100.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "rc-time-constant",
+   "title": "RC Time Constant",
+   "chapterId": "em-induction",
+   "content": "## RC Circuits\n\nA resistor and capacitor in series form an **RC circuit**. When charged or discharged, the voltage decays exponentially with time constant:\n\n$$\tau = RC$$\n\n- $\tau$ (tau) — time constant (seconds)\n- **R** — resistance (Ω)\n- **C** — capacitance (farads, F)\n\n### What τ Means\n\nAfter one time constant $\tau$, the voltage has decayed to **1/e ≈ 36.8%** of its initial value. After $5\tau$ it is essentially zero (0.7%).\n\n| Time | Voltage remaining |\n|------|------------------|\n| 0 | 100% |\n| $\tau$ | 36.8% |\n| $2\tau$ | 13.5% |\n| $5\tau$ | 0.7% (fully discharged) |\n\n### Charging and Discharging\n\n$$\text{Discharging: } V(t) = V_0 e^{-t/\tau}$$\n\n$$\text{Charging: } V(t) = V_0 left(1 - e^{-t/\tau}\right)$$\n\n### Applications\n\nRC time constants set the frequency response of filters and timing circuits — camera flashes, audio tone controls, oscillator timing, and signal debouncing.\n\n### Examples\n\n| R (Ω) | C (F) | τ (s) |\n|-------|-------|-------|\n| 1000 | 1×10⁻³ | **1.0000** |\n| 10000 | 100×10⁻⁶ | **1.0000** |\n| 1000 | 1×10⁻⁶ | **0.0010** |\n| 470 | 100×10⁻⁶ | **0.0470** |\n\n### Your Task\n\nImplement `rc_time_constant(R, C)` returning $\tau$ in seconds.",
+   "starterCode": "def rc_time_constant(R, C):\n    # tau = R * C\n    return 0\n\nprint(f\"{rc_time_constant(1000, 1e-3):.4f}\")      # 1.0000\nprint(f\"{rc_time_constant(10000, 100e-6):.4f}\")   # 1.0000\nprint(f\"{rc_time_constant(1000, 1e-6):.4f}\")      # 0.0010\nprint(f\"{rc_time_constant(470, 100e-6):.4f}\")     # 0.0470\n",
+   "solution": "def rc_time_constant(R, C):\n    return R * C\n\nprint(f\"{rc_time_constant(1000, 1e-3):.4f}\")      # 1.0000\nprint(f\"{rc_time_constant(10000, 100e-6):.4f}\")   # 1.0000\nprint(f\"{rc_time_constant(1000, 1e-6):.4f}\")      # 0.0010\nprint(f\"{rc_time_constant(470, 100e-6):.4f}\")     # 0.0470\n",
+   "tests": [
+    {
+     "name": "R=1000 Ω, C=1 mF → τ=1.0000 s",
+     "code": "{{FUNC}}\nprint(f\"{rc_time_constant(1000, 1e-3):.4f}\")",
+     "expected": "1.0000\n"
+    },
+    {
+     "name": "R=10000 Ω, C=100 μF → τ=1.0000 s",
+     "code": "{{FUNC}}\nprint(f\"{rc_time_constant(10000, 100e-6):.4f}\")",
+     "expected": "1.0000\n"
+    },
+    {
+     "name": "R=1000 Ω, C=1 μF → τ=0.0010 s",
+     "code": "{{FUNC}}\nprint(f\"{rc_time_constant(1000, 1e-6):.4f}\")",
+     "expected": "0.0010\n"
+    },
+    {
+     "name": "R=470 Ω, C=100 μF → τ=0.0470 s",
+     "code": "{{FUNC}}\nprint(f\"{rc_time_constant(470, 100e-6):.4f}\")",
+     "expected": "0.0470\n"
+    }
+   ]
+  },
+  {
+   "id": "lc-resonance",
+   "title": "LC Resonant Frequency",
+   "chapterId": "em-induction",
+   "content": "## LC Oscillator\n\nAn inductor (L) and capacitor (C) in series or parallel exchange energy back and forth at a natural resonant frequency:\n\n$$f = \frac{1}{2pisqrt{LC}}$$\n\n- **f** — resonant frequency (Hz)\n- **L** — inductance (H)\n- **C** — capacitance (F)\n\n### The Energy Seesaw\n\nThe capacitor stores energy in its electric field ($E = \frac{1}{2}CV^2$); the inductor stores energy in its magnetic field ($E = \frac{1}{2}LI^2$). At resonance they alternate — like a pendulum swapping kinetic and potential energy — at frequency f.\n\n### Relation to the Pendulum\n\n| LC Circuit | Pendulum |\n|-----------|---------|\n| Charge q | Displacement x |\n| Inductance L | Mass m |\n| 1/C | Spring constant k |\n| $f = \frac{1}{2pisqrt{LC}}$ | $f = \frac{1}{2pi}sqrt{\frac{k}{m}}$ |\n\n### Radio Tuning\n\nTuning a radio dial changes C in an LC circuit, selecting the resonant frequency that matches the desired station.\n\n### Examples\n\n| L (H) | C (F) | f (Hz) |\n|-------|-------|--------|\n| 1×10⁻³ | 1×10⁻⁶ | **5032.92** |\n| 1×10⁻² | 1×10⁻⁴ | **159.15** |\n| 0.1 | 1×10⁻³ | **15.92** |\n| 1×10⁻³ | 1×10⁻⁷ | **15915.49** |\n\n### Your Task\n\nImplement `lc_resonance(L, C)` returning the resonant frequency in Hz.",
+   "starterCode": "import math\n\ndef lc_resonance(L, C):\n    # f = 1 / (2 * pi * sqrt(L * C))\n    return 0\n\nprint(f\"{lc_resonance(1e-3, 1e-6):.2f}\")    # 5032.92\nprint(f\"{lc_resonance(1e-2, 1e-4):.2f}\")    # 159.15\nprint(f\"{lc_resonance(0.1, 1e-3):.2f}\")     # 15.92\nprint(f\"{lc_resonance(1e-3, 1e-7):.2f}\")    # 15915.49\n",
+   "solution": "import math\n\ndef lc_resonance(L, C):\n    return 1 / (2 * math.pi * math.sqrt(L * C))\n\nprint(f\"{lc_resonance(1e-3, 1e-6):.2f}\")    # 5032.92\nprint(f\"{lc_resonance(1e-2, 1e-4):.2f}\")    # 159.15\nprint(f\"{lc_resonance(0.1, 1e-3):.2f}\")     # 15.92\nprint(f\"{lc_resonance(1e-3, 1e-7):.2f}\")    # 15915.49\n",
+   "tests": [
+    {
+     "name": "L=1 mH, C=1 μF → f=5032.92 Hz",
+     "code": "{{FUNC}}\nprint(f\"{lc_resonance(1e-3, 1e-6):.2f}\")",
+     "expected": "5032.92\n"
+    },
+    {
+     "name": "L=10 mH, C=100 μF → f=159.15 Hz",
+     "code": "{{FUNC}}\nprint(f\"{lc_resonance(1e-2, 1e-4):.2f}\")",
+     "expected": "159.15\n"
+    },
+    {
+     "name": "L=0.1 H, C=1 mF → f=15.92 Hz",
+     "code": "{{FUNC}}\nprint(f\"{lc_resonance(0.1, 1e-3):.2f}\")",
+     "expected": "15.92\n"
+    },
+    {
+     "name": "L=1 mH, C=100 nF → f=15915.49 Hz",
+     "code": "{{FUNC}}\nprint(f\"{lc_resonance(1e-3, 1e-7):.2f}\")",
+     "expected": "15915.49\n"
+    }
+   ]
+  },
+  {
+   "id": "skin-depth",
+   "title": "Skin Depth",
+   "chapterId": "em-induction",
+   "content": "## The Skin Effect\n\nAt high frequencies, alternating current doesn't flow uniformly through a conductor — it concentrates near the surface. The **skin depth** $delta$ is the depth at which the current density falls to $1/e approx 37%$ of its surface value:\n\n$$delta = sqrt{\frac{2\rho}{omegamu}} = sqrt{\frac{\rho}{pi f mu}}$$\n\n- $delta$ — skin depth (m)\n- $\rho$ — resistivity of the conductor (Ω·m)\n- **f** — frequency (Hz)\n- $mu = mu_0 mu_r$ — magnetic permeability (H/m)\n\nFor non-magnetic materials $mu approx mu_0 = 4pi \times 10^{-7}$ H/m.\n\n### Practical Consequences\n\n| Material | f | δ |\n|----------|---|---|\n| Copper ($\rho = 1.68\times10^{-8}$) at 50 Hz | ~9 mm |\n| Copper at 1 MHz | ~66 μm |\n| Copper at 1 GHz | ~2 μm |\n\nAt RF frequencies, only a thin surface layer carries current. High-frequency cables are plated with silver (lower resistivity) to reduce loss.\n\n### Examples (copper, $\rho = 1.68\times10^{-8}$ Ω·m, $mu = mu_0$)\n\n| f (Hz) | δ (m) |\n|--------|-------|\n| 50 | **9.33e-03** |\n| 1000 | **2.09e-03** |\n| 1×10⁶ | **6.61e-05** |\n| 1×10⁹ | **2.09e-06** |\n\n### Your Task\n\nImplement `skin_depth(rho, f, mu)` returning $delta$ in metres.",
+   "starterCode": "import math\n\nMU0 = 4 * math.pi * 1e-7\n\ndef skin_depth(rho, f, mu):\n    # delta = sqrt(rho / (pi * f * mu))\n    return 0\n\nrho_cu = 1.72e-8   # copper resistivity\n\nprint(f\"{skin_depth(rho_cu, 50, MU0):.2e}\")      # 9.33e-03\nprint(f\"{skin_depth(rho_cu, 1000, MU0):.2e}\")    # 2.09e-03\nprint(f\"{skin_depth(rho_cu, 1e6, MU0):.2e}\")     # 6.60e-05\nprint(f\"{skin_depth(rho_cu, 1e9, MU0):.2e}\")     # 2.09e-06\n",
+   "solution": "import math\n\nMU0 = 4 * math.pi * 1e-7\n\ndef skin_depth(rho, f, mu):\n    return math.sqrt(rho / (math.pi * f * mu))\n\nrho_cu = 1.72e-8   # copper resistivity\n\nprint(f\"{skin_depth(rho_cu, 50, MU0):.2e}\")      # 9.33e-03\nprint(f\"{skin_depth(rho_cu, 1000, MU0):.2e}\")    # 2.09e-03\nprint(f\"{skin_depth(rho_cu, 1e6, MU0):.2e}\")     # 6.60e-05\nprint(f\"{skin_depth(rho_cu, 1e9, MU0):.2e}\")     # 2.09e-06\n",
+   "tests": [
+    {
+     "name": "copper at 50 Hz → δ ≈ 9.23e-03 m",
+     "code": "{{FUNC}}\nimport math\nMU0 = 4 * math.pi * 1e-7\nprint(f\"{skin_depth(1.68e-8, 50, MU0):.2e}\")",
+     "expected": "9.23e-03\n"
+    },
+    {
+     "name": "copper at 1000 Hz → δ ≈ 2.06e-03 m",
+     "code": "{{FUNC}}\nimport math\nMU0 = 4 * math.pi * 1e-7\nprint(f\"{skin_depth(1.68e-8, 1000, MU0):.2e}\")",
+     "expected": "2.06e-03\n"
+    },
+    {
+     "name": "copper at 1 MHz → δ ≈ 6.52e-05 m",
+     "code": "{{FUNC}}\nimport math\nMU0 = 4 * math.pi * 1e-7\nprint(f\"{skin_depth(1.68e-8, 1e6, MU0):.2e}\")",
+     "expected": "6.52e-05\n"
+    },
+    {
+     "name": "copper at 1 GHz → δ ≈ 2.06e-06 m",
+     "code": "{{FUNC}}\nimport math\nMU0 = 4 * math.pi * 1e-7\nprint(f\"{skin_depth(1.68e-8, 1e9, MU0):.2e}\")",
+     "expected": "2.06e-06\n"
+    }
+   ]
+  }
+ ]
+}

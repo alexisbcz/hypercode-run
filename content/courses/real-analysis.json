@@ -1,0 +1,447 @@
+{
+ "id": "real-analysis",
+ "title": "Real Analysis in Python",
+ "description": "Learn real analysis from scratch — sequences, limits, continuity, differentiation, and integration. Implement and visualize every concept in Python.",
+ "icon": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" class=\"shrink-0 text-muted-foreground/40 transition-all group-hover:text-foreground group-hover:translate-x-0.5\"><path d=\"M6 3.5L10.5 8L6 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+ "language": "python",
+ "runtimeLabel": "Pyodide",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "sequences",
+   "title": "Sequences & Limits"
+  },
+  {
+   "id": "series",
+   "title": "Series"
+  },
+  {
+   "id": "continuity",
+   "title": "Continuity & Differentiability"
+  },
+  {
+   "id": "integration",
+   "title": "Integration"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why Real Analysis?\n\nReal analysis is the rigorous foundation of calculus. It replaces intuition with precise definitions and proofs, giving you a deep understanding of limits, continuity, and convergence.\n\n- **Epsilon-delta** — master the precise language of limits and continuity.\n- **Sequences and series** — understand convergence, divergence, and the tools to tell them apart.\n- **Differentiation and integration** — the Riemann integral and the fundamental theorem, done right.\n- **Hands-on** — implement numerical approximations and verify theoretical results in Python.\n\n## What You Will Learn\n\n- Sequences, limits, and the completeness of the real numbers\n- Series convergence tests\n- Continuity and the intermediate value theorem\n- Differentiation and the mean value theorem\n- Riemann integration and the fundamental theorem of calculus\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## What's Next\n\nYou have completed the Real Analysis course. You now have a rigorous understanding of the foundations of calculus — limits, continuity, differentiation, and integration.\n\n## Go Deeper\n\n- **Measure theory** — generalize integration with Lebesgue measure and the dominated convergence theorem.\n- **Functional analysis** — Banach spaces, Hilbert spaces, and operator theory.\n- **Complex analysis** — extend real analysis to the complex plane with stunning results.\n- **Topology** — generalize continuity and convergence to abstract spaces.\n"
+ },
+ "lessons": [
+  {
+   "id": "sequences",
+   "title": "Sequences",
+   "chapterId": "sequences",
+   "content": "## Sequences\n\nA **sequence** is an ordered list of numbers indexed by the natural numbers. In real analysis, we write a sequence as \\((a_n)_{n=1}^{\\infty}\\) or simply \\((a_n)\\).\n\n### Defining Sequences\n\nA sequence is defined by a rule that assigns a real number to each natural number \\(n\\):\n\n```python\ndef a(n):\n    return 1 / n  # The sequence 1, 1/2, 1/3, 1/4, ...\n```\n\n### Common Sequences\n\n| Sequence | Formula | First terms |\n|----------|---------|-------------|\n| Harmonic | \\(1/n\\) | 1, 1/2, 1/3, 1/4, ... |\n| Geometric | \\(r^n\\) | r, r², r³, ... |\n| Alternating | \\((-1)^n / n\\) | -1, 1/2, -1/3, ... |\n\n### Computing Terms\n\nWe can compute and examine any finite number of terms:\n\n```python\nterms = [1/n for n in range(1, 11)]\nprint(terms)\n```\n\n### Bounded Sequences\n\nA sequence is **bounded above** if there exists \\(M\\) such that \\(a_n \\le M\\) for all \\(n\\). It is **bounded below** if there exists \\(m\\) such that \\(a_n \\ge m\\) for all \\(n\\).\n\n### Your Task\n\nImplement `compute_sequence(f, n)` that takes a function `f` defining a sequence and an integer `n`, and returns a list of the first `n` terms: `[f(1), f(2), ..., f(n)]`.\n\nAlso implement `is_bounded(f, n, lower, upper)` that checks whether all of the first `n` terms satisfy `lower <= f(k) <= upper`.",
+   "starterCode": "def compute_sequence(f, n):\n    # Return [f(1), f(2), ..., f(n)]\n    pass\n\ndef is_bounded(f, n, lower, upper):\n    # Return True if lower <= f(k) <= upper for k = 1..n\n    pass\n\nharmonic = lambda n: 1 / n\ngeometric = lambda n: (1/2) ** n\n\nprint([round(x, 4) for x in compute_sequence(harmonic, 5)])\nprint([round(x, 4) for x in compute_sequence(geometric, 5)])\nprint(is_bounded(harmonic, 100, 0, 1))\n",
+   "solution": "def compute_sequence(f, n):\n    return [f(k) for k in range(1, n + 1)]\n\ndef is_bounded(f, n, lower, upper):\n    return all(lower <= f(k) <= upper for k in range(1, n + 1))\n\nharmonic = lambda n: 1 / n\ngeometric = lambda n: (1/2) ** n\n\nprint([round(x, 4) for x in compute_sequence(harmonic, 5)])\nprint([round(x, 4) for x in compute_sequence(geometric, 5)])\nprint(is_bounded(harmonic, 100, 0, 1))\n",
+   "tests": [
+    {
+     "name": "harmonic sequence first 5 terms",
+     "code": "{{FUNC}}\nharmonic = lambda n: 1 / n\nprint([round(x, 4) for x in compute_sequence(harmonic, 5)])",
+     "expected": "[1.0, 0.5, 0.3333, 0.25, 0.2]\n"
+    },
+    {
+     "name": "geometric sequence first 5 terms",
+     "code": "{{FUNC}}\ngeometric = lambda n: (1/2) ** n\nprint([round(x, 4) for x in compute_sequence(geometric, 5)])",
+     "expected": "[0.5, 0.25, 0.125, 0.0625, 0.0312]\n"
+    },
+    {
+     "name": "harmonic sequence is bounded in [0, 1]",
+     "code": "{{FUNC}}\nharmonic = lambda n: 1 / n\nprint(is_bounded(harmonic, 100, 0, 1))",
+     "expected": "True\n"
+    },
+    {
+     "name": "identity sequence is not bounded in [0, 5]",
+     "code": "{{FUNC}}\nidentity = lambda n: n\nprint(is_bounded(identity, 100, 0, 5))",
+     "expected": "False\n"
+    }
+   ]
+  },
+  {
+   "id": "epsilon-n-limits",
+   "title": "Epsilon-N Definition of Limits",
+   "chapterId": "sequences",
+   "content": "## The Epsilon-N Definition of Limits\n\nThe formal definition of a sequence limit is the cornerstone of real analysis.\n\n### Definition\n\nWe say \\(\\lim_{n \\to \\infty} a_n = L\\) if for every \\(\\varepsilon > 0\\), there exists a natural number \\(N\\) such that for all \\(n > N\\):\n\n$$|a_n - L| < \\varepsilon$$\n\n### Intuition\n\nNo matter how small a tolerance \\(\\varepsilon\\) you choose, eventually the sequence gets and stays within that tolerance of \\(L\\).\n\n### Finding N for a Given Epsilon\n\nFor \\(a_n = 1/n\\) with limit \\(L = 0\\):\n- We need \\(|1/n - 0| < \\varepsilon\\)\n- This means \\(1/n < \\varepsilon\\), so \\(n > 1/\\varepsilon\\)\n- Therefore \\(N = \\lceil 1/\\varepsilon \\rceil\\)\n\n```python\nimport math\ndef find_N(epsilon):\n    return math.ceil(1 / epsilon)\n```\n\n### Verifying Convergence Numerically\n\nWe can check that all terms beyond \\(N\\) stay within \\(\\varepsilon\\) of \\(L\\):\n\n```python\ndef verify_limit(f, L, epsilon, N, check_terms=100):\n    return all(abs(f(n) - L) < epsilon for n in range(N + 1, N + 1 + check_terms))\n```\n\n### Your Task\n\nImplement `find_N(f, L, epsilon)` that finds the smallest \\(N\\) such that \\(|f(n) - L| < \\varepsilon\\) for all \\(n > N\\) (check up to \\(N + 200\\) to be confident).\n\nAlso implement `verify_limit(f, L, epsilon, N)` that returns `True` if \\(|f(n) - L| < \\varepsilon\\) for all \\(n\\) from \\(N+1\\) to \\(N+200\\).",
+   "starterCode": "def find_N(f, L, epsilon):\n    # Find smallest N such that |f(n) - L| < epsilon for n > N\n    # Check up to N + 200 to be confident\n    pass\n\ndef verify_limit(f, L, epsilon, N):\n    # Return True if |f(n) - L| < epsilon for n = N+1 to N+200\n    pass\n\nharmonic = lambda n: 1 / n\nprint(find_N(harmonic, 0, 0.1))\nprint(find_N(harmonic, 0, 0.01))\nprint(verify_limit(harmonic, 0, 0.1, 10))\n",
+   "solution": "def find_N(f, L, epsilon):\n    N = 1\n    while True:\n        if all(abs(f(n) - L) < epsilon for n in range(N + 1, N + 201)):\n            return N\n        N += 1\n\ndef verify_limit(f, L, epsilon, N):\n    return all(abs(f(n) - L) < epsilon for n in range(N + 1, N + 201))\n\nharmonic = lambda n: 1 / n\nprint(find_N(harmonic, 0, 0.1))\nprint(find_N(harmonic, 0, 0.01))\nprint(verify_limit(harmonic, 0, 0.1, 10))\n",
+   "tests": [
+    {
+     "name": "find_N for 1/n with epsilon=0.1",
+     "code": "{{FUNC}}\nharmonic = lambda n: 1 / n\nprint(find_N(harmonic, 0, 0.1))",
+     "expected": "10\n"
+    },
+    {
+     "name": "find_N for 1/n with epsilon=0.01",
+     "code": "{{FUNC}}\nharmonic = lambda n: 1 / n\nprint(find_N(harmonic, 0, 0.01))",
+     "expected": "100\n"
+    },
+    {
+     "name": "verify_limit succeeds for 1/n beyond N=10",
+     "code": "{{FUNC}}\nharmonic = lambda n: 1 / n\nprint(verify_limit(harmonic, 0, 0.1, 10))",
+     "expected": "True\n"
+    },
+    {
+     "name": "verify_limit fails for 1/n with too small N",
+     "code": "{{FUNC}}\nharmonic = lambda n: 1 / n\nprint(verify_limit(harmonic, 0, 0.1, 5))",
+     "expected": "False\n"
+    }
+   ]
+  },
+  {
+   "id": "monotone-convergence",
+   "title": "Monotone Convergence",
+   "chapterId": "sequences",
+   "content": "## Monotone Convergence Theorem\n\nThe **Monotone Convergence Theorem** is a fundamental result: every bounded monotone sequence converges.\n\n### Monotone Sequences\n\nA sequence \\((a_n)\\) is:\n- **Monotonically increasing** if \\(a_{n+1} \\ge a_n\\) for all \\(n\\)\n- **Monotonically decreasing** if \\(a_{n+1} \\le a_n\\) for all \\(n\\)\n- **Strictly increasing/decreasing** if the inequalities are strict\n\n### The Theorem\n\nIf \\((a_n)\\) is increasing and bounded above, then \\(\\lim_{n \\to \\infty} a_n = \\sup\\{a_n\\}\\).\n\nIf \\((a_n)\\) is decreasing and bounded below, then \\(\\lim_{n \\to \\infty} a_n = \\inf\\{a_n\\}\\).\n\n### Example: \\(a_n = 1 - 1/n\\)\n\nThis sequence is increasing (each term is larger) and bounded above by 1. By the theorem, it converges to \\(\\sup\\{1 - 1/n\\} = 1\\).\n\n### Numerical Detection\n\nWe can check monotonicity by comparing consecutive terms:\n\n```python\ndef is_increasing(f, n):\n    return all(f(k+1) >= f(k) for k in range(1, n))\n```\n\n### Your Task\n\nImplement:\n1. `is_monotone_increasing(f, n)` -- checks if \\(f(k+1) \\ge f(k)\\) for \\(k = 1, \\ldots, n-1\\)\n2. `is_monotone_decreasing(f, n)` -- checks if \\(f(k+1) \\le f(k)\\) for \\(k = 1, \\ldots, n-1\\)\n3. `estimate_limit(f, n)` -- returns \\(f(n)\\) as an estimate of the limit using a large \\(n\\)",
+   "starterCode": "def is_monotone_increasing(f, n):\n    # Check f(k+1) >= f(k) for k = 1 to n-1\n    pass\n\ndef is_monotone_decreasing(f, n):\n    # Check f(k+1) <= f(k) for k = 1 to n-1\n    pass\n\ndef estimate_limit(f, n):\n    # Return f(n) as an approximation of the limit\n    pass\n\na = lambda n: 1 - 1/n\nb = lambda n: 1/n\n\nprint(is_monotone_increasing(a, 100))\nprint(is_monotone_decreasing(b, 100))\nprint(round(estimate_limit(a, 10000), 4))\n",
+   "solution": "def is_monotone_increasing(f, n):\n    return all(f(k + 1) >= f(k) for k in range(1, n))\n\ndef is_monotone_decreasing(f, n):\n    return all(f(k + 1) <= f(k) for k in range(1, n))\n\ndef estimate_limit(f, n):\n    return f(n)\n\na = lambda n: 1 - 1/n\nb = lambda n: 1/n\n\nprint(is_monotone_increasing(a, 100))\nprint(is_monotone_decreasing(b, 100))\nprint(round(estimate_limit(a, 10000), 4))\n",
+   "tests": [
+    {
+     "name": "1 - 1/n is monotone increasing",
+     "code": "{{FUNC}}\na = lambda n: 1 - 1/n\nprint(is_monotone_increasing(a, 100))",
+     "expected": "True\n"
+    },
+    {
+     "name": "1/n is monotone decreasing",
+     "code": "{{FUNC}}\nb = lambda n: 1/n\nprint(is_monotone_decreasing(b, 100))",
+     "expected": "True\n"
+    },
+    {
+     "name": "1/n is not monotone increasing",
+     "code": "{{FUNC}}\nb = lambda n: 1/n\nprint(is_monotone_increasing(b, 100))",
+     "expected": "False\n"
+    },
+    {
+     "name": "estimate_limit of 1 - 1/n approaches 1",
+     "code": "{{FUNC}}\na = lambda n: 1 - 1/n\nprint(round(estimate_limit(a, 10000), 4))",
+     "expected": "0.9999\n"
+    }
+   ]
+  },
+  {
+   "id": "cauchy-sequences",
+   "title": "Cauchy Sequences",
+   "chapterId": "sequences",
+   "content": "## Cauchy Sequences\n\nA Cauchy sequence is one where the terms get arbitrarily close to **each other**, without needing to know the limit in advance.\n\n### Definition\n\nA sequence \\((a_n)\\) is **Cauchy** if for every \\(\\varepsilon > 0\\), there exists \\(N\\) such that for all \\(m, n > N\\):\n\n$$|a_m - a_n| < \\varepsilon$$\n\n### Key Theorem\n\nIn \\(\\mathbb{R}\\), a sequence is Cauchy **if and only if** it converges. This is the **completeness** of the real numbers.\n\n### Why Cauchy Matters\n\nThe Cauchy criterion lets us prove convergence without knowing the limit. This is crucial when the limit is hard to compute directly.\n\n### Example\n\nFor \\(a_n = 1/n\\), given \\(\\varepsilon > 0\\) and \\(m, n > N = \\lceil 2/\\varepsilon \\rceil\\):\n\n$$|1/m - 1/n| \\le 1/m + 1/n < \\varepsilon$$\n\n### Numerical Check\n\nWe can check the Cauchy condition for a finite range:\n\n```python\ndef is_cauchy(f, epsilon, N, check=50):\n    for m in range(N+1, N+1+check):\n        for n in range(N+1, N+1+check):\n            if abs(f(m) - f(n)) >= epsilon:\n                return False\n    return True\n```\n\n### Your Task\n\nImplement `is_cauchy(f, epsilon, N)` that checks whether \\(|f(m) - f(n)| < \\varepsilon\\) for all \\(m, n\\) in the range \\([N+1, N+50]\\).\n\nAlso implement `find_cauchy_N(f, epsilon)` that finds the smallest \\(N\\) (starting from 1) such that `is_cauchy(f, epsilon, N)` returns True.",
+   "starterCode": "def is_cauchy(f, epsilon, N):\n    # Check |f(m) - f(n)| < epsilon for all m, n in [N+1, N+50]\n    pass\n\ndef find_cauchy_N(f, epsilon):\n    # Find smallest N where is_cauchy returns True\n    pass\n\nharmonic = lambda n: 1 / n\nprint(is_cauchy(harmonic, 0.1, 20))\nprint(is_cauchy(harmonic, 0.1, 5))\nprint(find_cauchy_N(harmonic, 0.1))\n",
+   "solution": "def is_cauchy(f, epsilon, N):\n    for m in range(N + 1, N + 51):\n        for n in range(N + 1, N + 51):\n            if abs(f(m) - f(n)) >= epsilon:\n                return False\n    return True\n\ndef find_cauchy_N(f, epsilon):\n    N = 1\n    while not is_cauchy(f, epsilon, N):\n        N += 1\n    return N\n\nharmonic = lambda n: 1 / n\nprint(is_cauchy(harmonic, 0.1, 20))\nprint(is_cauchy(harmonic, 0.1, 5))\nprint(find_cauchy_N(harmonic, 0.1))\n",
+   "tests": [
+    {
+     "name": "1/n is Cauchy with epsilon=0.1 beyond N=20",
+     "code": "{{FUNC}}\nharmonic = lambda n: 1 / n\nprint(is_cauchy(harmonic, 0.1, 20))",
+     "expected": "True\n"
+    },
+    {
+     "name": "1/n is not Cauchy with epsilon=0.1 at N=5",
+     "code": "{{FUNC}}\nharmonic = lambda n: 1 / n\nprint(is_cauchy(harmonic, 0.1, 5))",
+     "expected": "False\n"
+    },
+    {
+     "name": "find_cauchy_N for 1/n with epsilon=0.05",
+     "code": "{{FUNC}}\nharmonic = lambda n: 1 / n\nprint(find_cauchy_N(harmonic, 0.05))",
+     "expected": "15\n"
+    }
+   ]
+  },
+  {
+   "id": "infinite-series",
+   "title": "Infinite Series",
+   "chapterId": "series",
+   "content": "## Infinite Series\n\nAn **infinite series** is the sum of the terms of a sequence:\n\n$$\\sum_{n=1}^{\\infty} a_n = a_1 + a_2 + a_3 + \\cdots$$\n\n### Partial Sums\n\nThe \\(N\\)-th **partial sum** is:\n\n$$S_N = \\sum_{n=1}^{N} a_n$$\n\nA series **converges** if the sequence of partial sums \\((S_N)\\) converges. The limit is the sum of the series.\n\n### Geometric Series\n\nThe geometric series \\(\\sum_{n=0}^{\\infty} r^n\\) converges to \\(\\frac{1}{1-r}\\) when \\(|r| < 1\\).\n\nFor example, \\(\\sum_{n=0}^{\\infty} (1/2)^n = 2\\).\n\n### Harmonic Series\n\nThe harmonic series \\(\\sum_{n=1}^{\\infty} 1/n\\) **diverges** -- the partial sums grow without bound, even though the terms go to zero.\n\n### The Divergence Test\n\nIf \\(\\lim_{n \\to \\infty} a_n \\ne 0\\), then \\(\\sum a_n\\) diverges. (The converse is false -- the harmonic series is a counterexample.)\n\n### Your Task\n\nImplement:\n1. `partial_sum(f, N)` -- computes \\(\\sum_{n=1}^{N} f(n)\\)\n2. `partial_sums(f, N)` -- returns a list \\([S_1, S_2, \\ldots, S_N]\\)",
+   "starterCode": "def partial_sum(f, N):\n    # Compute sum of f(1) + f(2) + ... + f(N)\n    pass\n\ndef partial_sums(f, N):\n    # Return list [S_1, S_2, ..., S_N] where S_k = sum of f(1)..f(k)\n    pass\n\ngeometric = lambda n: (1/2) ** n\nharmonic = lambda n: 1 / n\n\nprint(round(partial_sum(geometric, 20), 4))\nprint([round(s, 4) for s in partial_sums(harmonic, 5)])\nprint(round(partial_sum(lambda n: 1/n**2, 10000), 4))\n",
+   "solution": "def partial_sum(f, N):\n    return sum(f(n) for n in range(1, N + 1))\n\ndef partial_sums(f, N):\n    result = []\n    s = 0\n    for n in range(1, N + 1):\n        s += f(n)\n        result.append(s)\n    return result\n\ngeometric = lambda n: (1/2) ** n\nharmonic = lambda n: 1 / n\n\nprint(round(partial_sum(geometric, 20), 4))\nprint([round(s, 4) for s in partial_sums(harmonic, 5)])\nprint(round(partial_sum(lambda n: 1/n**2, 10000), 4))\n",
+   "tests": [
+    {
+     "name": "geometric series partial sum approaches 1",
+     "code": "{{FUNC}}\ngeometric = lambda n: (1/2) ** n\nprint(round(partial_sum(geometric, 20), 4))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "harmonic partial sums list",
+     "code": "{{FUNC}}\nharmonic = lambda n: 1 / n\nprint([round(s, 4) for s in partial_sums(harmonic, 5)])",
+     "expected": "[1.0, 1.5, 1.8333, 2.0833, 2.2833]\n"
+    },
+    {
+     "name": "Basel problem approximation (pi^2/6)",
+     "code": "{{FUNC}}\nprint(round(partial_sum(lambda n: 1/n**2, 10000), 4))",
+     "expected": "1.6448\n"
+    }
+   ]
+  },
+  {
+   "id": "convergence-tests",
+   "title": "Convergence Tests",
+   "chapterId": "series",
+   "content": "## Convergence Tests\n\nSeveral tests help determine whether a series converges without computing the sum.\n\n### Ratio Test\n\nFor \\(\\sum a_n\\) with \\(a_n > 0\\), compute:\n\n$$L = \\lim_{n \\to \\infty} \\frac{a_{n+1}}{a_n}$$\n\n- If \\(L < 1\\), the series **converges**\n- If \\(L > 1\\), the series **diverges**\n- If \\(L = 1\\), the test is **inconclusive**\n\n### Root Test\n\nCompute:\n\n$$L = \\lim_{n \\to \\infty} \\sqrt[n]{|a_n|}$$\n\nSame conclusion rules as the ratio test.\n\n### Comparison Test\n\nIf \\(0 \\le a_n \\le b_n\\) for all \\(n\\) and \\(\\sum b_n\\) converges, then \\(\\sum a_n\\) converges.\n\n### Numerical Approximation\n\nWe approximate the limit in the ratio/root test using large \\(n\\):\n\n```python\ndef ratio_test(f, n=1000):\n    return f(n + 1) / f(n)\n```\n\n### Your Task\n\nImplement:\n1. `ratio_test(f, n)` -- returns \\(f(n+1) / f(n)\\) as an approximation of the ratio test limit\n2. `root_test(f, n)` -- returns \\(|f(n)|^{1/n}\\) as an approximation of the root test limit\n3. `convergence_verdict(L)` -- returns `\"converges\"` if \\(L < 1\\), `\"diverges\"` if \\(L > 1\\), `\"inconclusive\"` if \\(L = 1\\)",
+   "starterCode": "def ratio_test(f, n):\n    # Return f(n+1) / f(n)\n    pass\n\ndef root_test(f, n):\n    # Return abs(f(n)) ** (1/n)\n    pass\n\ndef convergence_verdict(L):\n    # Return \"converges\", \"diverges\", or \"inconclusive\"\n    pass\n\nfactorial_inv = lambda n: 1\nfor i in range(1, 1001):\n    pass  # Build 1/n! iteratively below\n\n# Test with 1/2^n (converges)\ngeo = lambda n: (1/2) ** n\nprint(round(ratio_test(geo, 500), 4))\nprint(convergence_verdict(ratio_test(geo, 500)))\n\n# Test with 1/n (diverges: ratio -> 1, inconclusive)\nharm = lambda n: 1 / n\nprint(round(root_test(harm, 500), 4))\n",
+   "solution": "def ratio_test(f, n):\n    return f(n + 1) / f(n)\n\ndef root_test(f, n):\n    return abs(f(n)) ** (1 / n)\n\ndef convergence_verdict(L):\n    if L < 1:\n        return \"converges\"\n    elif L > 1:\n        return \"diverges\"\n    else:\n        return \"inconclusive\"\n\n# Test with 1/2^n (converges)\ngeo = lambda n: (1/2) ** n\nprint(round(ratio_test(geo, 500), 4))\nprint(convergence_verdict(ratio_test(geo, 500)))\n\n# Test with 1/n (diverges: ratio -> 1, inconclusive)\nharm = lambda n: 1 / n\nprint(round(root_test(harm, 500), 4))\n",
+   "tests": [
+    {
+     "name": "ratio test for geometric series 1/2^n",
+     "code": "{{FUNC}}\ngeo = lambda n: (1/2) ** n\nprint(round(ratio_test(geo, 500), 4))",
+     "expected": "0.5\n"
+    },
+    {
+     "name": "convergence verdict for L=0.5",
+     "code": "{{FUNC}}\nprint(convergence_verdict(0.5))",
+     "expected": "converges\n"
+    },
+    {
+     "name": "convergence verdict for L=1.5",
+     "code": "{{FUNC}}\nprint(convergence_verdict(1.5))",
+     "expected": "diverges\n"
+    },
+    {
+     "name": "root test for 1/n approaches 1",
+     "code": "{{FUNC}}\nharm = lambda n: 1 / n\nprint(round(root_test(harm, 500), 4))",
+     "expected": "0.9876\n"
+    }
+   ]
+  },
+  {
+   "id": "power-series",
+   "title": "Power Series",
+   "chapterId": "series",
+   "content": "## Power Series\n\nA **power series** centered at \\(a\\) is:\n\n$$\\sum_{n=0}^{\\infty} c_n (x - a)^n$$\n\nwhere \\(c_n\\) are the coefficients.\n\n### Radius of Convergence\n\nEvery power series has a **radius of convergence** \\(R\\) such that:\n- The series converges absolutely for \\(|x - a| < R\\)\n- The series diverges for \\(|x - a| > R\\)\n\nThe radius can be found using the ratio test:\n\n$$R = \\lim_{n \\to \\infty} \\left| \\frac{c_n}{c_{n+1}} \\right|$$\n\n### Common Power Series\n\n| Function | Power series | Radius |\n|----------|-------------|--------|\n| \\(e^x\\) | \\(\\sum x^n / n!\\) | \\(\\infty\\) |\n| \\(1/(1-x)\\) | \\(\\sum x^n\\) | 1 |\n| \\(\\ln(1+x)\\) | \\(\\sum (-1)^{n+1} x^n / n\\) | 1 |\n\n### Evaluating a Power Series\n\nTo evaluate at a point \\(x\\), compute the partial sum:\n\n```python\ndef eval_power_series(coeffs, x, N):\n    return sum(c * x**n for n, c in enumerate(coeffs[:N+1]))\n```\n\n### Your Task\n\nImplement:\n1. `eval_power_series(coeff_func, x, N)` -- given a function `coeff_func(n)` returning the \\(n\\)-th coefficient, evaluate \\(\\sum_{n=0}^{N} c_n \\cdot x^n\\)\n2. `estimate_radius(coeff_func, n)` -- estimate the radius of convergence as \\(|c_n / c_{n+1}|\\)",
+   "starterCode": "def eval_power_series(coeff_func, x, N):\n    # Compute sum of coeff_func(n) * x^n for n = 0 to N\n    pass\n\ndef estimate_radius(coeff_func, n):\n    # Return |coeff_func(n) / coeff_func(n+1)|\n    pass\n\nimport math\n\n# e^x coefficients: 1/n!\nexp_coeff = lambda n: 1 / math.factorial(n)\n\n# Evaluate e^1 using 15 terms\nprint(round(eval_power_series(exp_coeff, 1, 15), 4))\n\n# Geometric series: all coefficients = 1, evaluate at x=0.5\ngeo_coeff = lambda n: 1\nprint(round(eval_power_series(geo_coeff, 0.5, 20), 4))\n\n# Radius of geometric series\nprint(round(estimate_radius(geo_coeff, 100), 4))\n",
+   "solution": "def eval_power_series(coeff_func, x, N):\n    return sum(coeff_func(n) * x ** n for n in range(N + 1))\n\ndef estimate_radius(coeff_func, n):\n    return abs(coeff_func(n) / coeff_func(n + 1))\n\nimport math\n\n# e^x coefficients: 1/n!\nexp_coeff = lambda n: 1 / math.factorial(n)\n\n# Evaluate e^1 using 15 terms\nprint(round(eval_power_series(exp_coeff, 1, 15), 4))\n\n# Geometric series: all coefficients = 1, evaluate at x=0.5\ngeo_coeff = lambda n: 1\nprint(round(eval_power_series(geo_coeff, 0.5, 20), 4))\n\n# Radius of geometric series\nprint(round(estimate_radius(geo_coeff, 100), 4))\n",
+   "tests": [
+    {
+     "name": "e^1 approximation with 15 terms",
+     "code": "{{FUNC}}\nimport math\nexp_coeff = lambda n: 1 / math.factorial(n)\nprint(round(eval_power_series(exp_coeff, 1, 15), 4))",
+     "expected": "2.7183\n"
+    },
+    {
+     "name": "geometric series at x=0.5 approaches 2",
+     "code": "{{FUNC}}\ngeo_coeff = lambda n: 1\nprint(round(eval_power_series(geo_coeff, 0.5, 20), 4))",
+     "expected": "2.0\n"
+    },
+    {
+     "name": "radius of geometric series is 1",
+     "code": "{{FUNC}}\ngeo_coeff = lambda n: 1\nprint(round(estimate_radius(geo_coeff, 100), 4))",
+     "expected": "1.0\n"
+    }
+   ]
+  },
+  {
+   "id": "taylor-series",
+   "title": "Taylor Series",
+   "chapterId": "series",
+   "content": "## Taylor Series\n\nThe **Taylor series** of a function \\(f\\) centered at \\(a\\) is:\n\n$$f(x) = \\sum_{n=0}^{\\infty} \\frac{f^{(n)}(a)}{n!} (x - a)^n$$\n\nWhen \\(a = 0\\), this is called a **Maclaurin series**.\n\n### Key Taylor Series\n\n| Function | Maclaurin series |\n|----------|-----------------|\n| \\(e^x\\) | \\(\\sum_{n=0}^{\\infty} \\frac{x^n}{n!}\\) |\n| \\(\\sin(x)\\) | \\(\\sum_{n=0}^{\\infty} \\frac{(-1)^n x^{2n+1}}{(2n+1)!}\\) |\n| \\(\\cos(x)\\) | \\(\\sum_{n=0}^{\\infty} \\frac{(-1)^n x^{2n}}{(2n)!}\\) |\n\n### Approximation Error\n\nThe Taylor polynomial of degree \\(N\\) provides an approximation. The error decreases as \\(N\\) increases (within the radius of convergence).\n\n### Numerical Taylor Approximation\n\nWe can compute Taylor polynomials term by term:\n\n```python\nimport math\n\ndef taylor_exp(x, N):\n    return sum(x**n / math.factorial(n) for n in range(N + 1))\n```\n\n### Your Task\n\nImplement:\n1. `taylor_sin(x, N)` -- compute the degree-\\(N\\) Taylor approximation of \\(\\sin(x)\\) using terms up to index \\(N\\): \\(\\sum_{n=0}^{N} \\frac{(-1)^n x^{2n+1}}{(2n+1)!}\\)\n2. `taylor_cos(x, N)` -- compute \\(\\sum_{n=0}^{N} \\frac{(-1)^n x^{2n}}{(2n)!}\\)\n3. `taylor_exp(x, N)` -- compute \\(\\sum_{n=0}^{N} \\frac{x^n}{n!}\\)",
+   "starterCode": "import math\n\ndef taylor_sin(x, N):\n    # sum of (-1)^n * x^(2n+1) / (2n+1)! for n = 0 to N\n    pass\n\ndef taylor_cos(x, N):\n    # sum of (-1)^n * x^(2n) / (2n)! for n = 0 to N\n    pass\n\ndef taylor_exp(x, N):\n    # sum of x^n / n! for n = 0 to N\n    pass\n\nprint(round(taylor_sin(math.pi / 2, 10), 4))\nprint(round(taylor_cos(0, 10), 4))\nprint(round(taylor_exp(1, 15), 4))\n",
+   "solution": "import math\n\ndef taylor_sin(x, N):\n    return sum((-1)**n * x**(2*n+1) / math.factorial(2*n+1) for n in range(N + 1))\n\ndef taylor_cos(x, N):\n    return sum((-1)**n * x**(2*n) / math.factorial(2*n) for n in range(N + 1))\n\ndef taylor_exp(x, N):\n    return sum(x**n / math.factorial(n) for n in range(N + 1))\n\nprint(round(taylor_sin(math.pi / 2, 10), 4))\nprint(round(taylor_cos(0, 10), 4))\nprint(round(taylor_exp(1, 15), 4))\n",
+   "tests": [
+    {
+     "name": "sin(pi/2) approximation equals 1",
+     "code": "{{FUNC}}\nimport math\nprint(round(taylor_sin(math.pi / 2, 10), 4))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "cos(0) equals 1",
+     "code": "{{FUNC}}\nimport math\nprint(round(taylor_cos(0, 10), 4))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "exp(1) approximation equals e",
+     "code": "{{FUNC}}\nimport math\nprint(round(taylor_exp(1, 15), 4))",
+     "expected": "2.7183\n"
+    },
+    {
+     "name": "sin(pi) is approximately 0",
+     "code": "{{FUNC}}\nimport math\nprint(round(taylor_sin(math.pi, 12), 4))",
+     "expected": "0.0\n"
+    }
+   ]
+  },
+  {
+   "id": "epsilon-delta-continuity",
+   "title": "Epsilon-Delta Continuity",
+   "chapterId": "continuity",
+   "content": "## Epsilon-Delta Definition of Continuity\n\nContinuity is the second fundamental concept in real analysis, defined similarly to limits.\n\n### Definition\n\nA function \\(f\\) is **continuous at** \\(c\\) if for every \\(\\varepsilon > 0\\), there exists \\(\\delta > 0\\) such that:\n\n$$|x - c| < \\delta \\implies |f(x) - f(c)| < \\varepsilon$$\n\n### Intuition\n\nSmall changes in the input produce small changes in the output. The function has no \"jumps\" at \\(c\\).\n\n### Finding Delta\n\nFor \\(f(x) = 2x\\) at \\(c = 3\\) with \\(\\varepsilon = 0.1\\):\n- We need \\(|2x - 6| < 0.1\\), which means \\(2|x - 3| < 0.1\\)\n- So \\(|x - 3| < 0.05\\), meaning \\(\\delta = 0.05 = \\varepsilon / 2\\)\n\n### Numerical Verification\n\nWe can check continuity by sampling points in a \\(\\delta\\)-neighborhood:\n\n```python\ndef check_continuity(f, c, epsilon, delta, samples=100):\n    import random\n    for _ in range(samples):\n        x = c + (2 * random.random() - 1) * delta\n        if abs(f(x) - f(c)) >= epsilon:\n            return False\n    return True\n```\n\n### Your Task\n\nImplement:\n1. `check_continuity(f, c, epsilon, delta, num_points)` -- checks if \\(|f(x) - f(c)| < \\varepsilon\\) for `num_points` evenly spaced points in \\((c - \\delta, c + \\delta)\\)\n2. `find_delta(f, c, epsilon)` -- finds the largest \\(\\delta\\) from the list \\([1, 0.5, 0.1, 0.05, 0.01, 0.005, 0.001]\\) such that continuity holds (using 200 sample points)",
+   "starterCode": "def check_continuity(f, c, epsilon, delta, num_points):\n    # Check |f(x) - f(c)| < epsilon for num_points evenly spaced\n    # points in (c - delta, c + delta)\n    pass\n\ndef find_delta(f, c, epsilon):\n    # Find largest delta from candidates that satisfies continuity\n    pass\n\nlinear = lambda x: 2 * x\nquadratic = lambda x: x ** 2\n\nprint(check_continuity(linear, 3, 0.1, 0.05, 200))\nprint(check_continuity(linear, 3, 0.1, 0.1, 200))\nprint(find_delta(quadratic, 2, 0.1))\n",
+   "solution": "def check_continuity(f, c, epsilon, delta, num_points):\n    for i in range(num_points):\n        x = c - delta + (2 * delta) * (i + 1) / (num_points + 1)\n        if abs(f(x) - f(c)) >= epsilon:\n            return False\n    return True\n\ndef find_delta(f, c, epsilon):\n    candidates = [1, 0.5, 0.1, 0.05, 0.01, 0.005, 0.001]\n    for d in candidates:\n        if check_continuity(f, c, epsilon, d, 200):\n            return d\n    return 0\n\nlinear = lambda x: 2 * x\nquadratic = lambda x: x ** 2\n\nprint(check_continuity(linear, 3, 0.1, 0.05, 200))\nprint(check_continuity(linear, 3, 0.1, 0.1, 200))\nprint(find_delta(quadratic, 2, 0.1))\n",
+   "tests": [
+    {
+     "name": "linear function is continuous with tight delta",
+     "code": "{{FUNC}}\nlinear = lambda x: 2 * x\nprint(check_continuity(linear, 3, 0.1, 0.05, 200))",
+     "expected": "True\n"
+    },
+    {
+     "name": "linear function fails with too-large delta",
+     "code": "{{FUNC}}\nlinear = lambda x: 2 * x\nprint(check_continuity(linear, 3, 0.1, 0.1, 200))",
+     "expected": "False\n"
+    },
+    {
+     "name": "find_delta for x^2 at x=2 with epsilon=0.1",
+     "code": "{{FUNC}}\nquadratic = lambda x: x ** 2\nprint(find_delta(quadratic, 2, 0.1))",
+     "expected": "0.01\n"
+    }
+   ]
+  },
+  {
+   "id": "intermediate-value-theorem",
+   "title": "Intermediate Value Theorem",
+   "chapterId": "continuity",
+   "content": "## Intermediate Value Theorem (IVT)\n\nThe IVT is one of the most powerful results about continuous functions.\n\n### Statement\n\nIf \\(f\\) is continuous on \\([a, b]\\) and \\(y\\) is any value between \\(f(a)\\) and \\(f(b)\\), then there exists some \\(c \\in (a, b)\\) such that \\(f(c) = y\\).\n\n### Consequence: Root Finding\n\nIf \\(f(a)\\) and \\(f(b)\\) have opposite signs, then \\(f\\) has a root in \\((a, b)\\). This is the basis of the **bisection method**.\n\n### The Bisection Method\n\n1. Start with \\([a, b]\\) where \\(f(a)\\) and \\(f(b)\\) have opposite signs\n2. Compute the midpoint \\(m = (a + b) / 2\\)\n3. If \\(f(a) \\cdot f(m) < 0\\), the root is in \\([a, m]\\); otherwise in \\([m, b]\\)\n4. Repeat until the interval is small enough\n\nEach step halves the interval, so after \\(n\\) steps the error is at most \\((b - a) / 2^n\\).\n\n### Example: Finding \\(\\sqrt{2}\\)\n\n\\(\\sqrt{2}\\) is a root of \\(f(x) = x^2 - 2\\). Since \\(f(1) = -1 < 0\\) and \\(f(2) = 2 > 0\\), the IVT guarantees a root in \\((1, 2)\\).\n\n### Your Task\n\nImplement:\n1. `has_root(f, a, b)` -- returns `True` if \\(f(a)\\) and \\(f(b)\\) have opposite signs\n2. `bisection(f, a, b, tol)` -- finds a root of \\(f\\) in \\([a, b]\\) using bisection, stopping when \\(b - a < \\text{tol}\\). Returns the midpoint.",
+   "starterCode": "def has_root(f, a, b):\n    # Return True if f(a) and f(b) have opposite signs\n    pass\n\ndef bisection(f, a, b, tol):\n    # Find root using bisection method\n    # Stop when b - a < tol, return the midpoint\n    pass\n\nf = lambda x: x ** 2 - 2  # root is sqrt(2)\nprint(has_root(f, 1, 2))\nprint(round(bisection(f, 1, 2, 1e-8), 4))\n\ng = lambda x: x ** 3 - x - 1\nprint(round(bisection(g, 1, 2, 1e-8), 4))\n",
+   "solution": "def has_root(f, a, b):\n    return f(a) * f(b) < 0\n\ndef bisection(f, a, b, tol):\n    while b - a >= tol:\n        m = (a + b) / 2\n        if f(a) * f(m) < 0:\n            b = m\n        else:\n            a = m\n    return (a + b) / 2\n\nf = lambda x: x ** 2 - 2  # root is sqrt(2)\nprint(has_root(f, 1, 2))\nprint(round(bisection(f, 1, 2, 1e-8), 4))\n\ng = lambda x: x ** 3 - x - 1\nprint(round(bisection(g, 1, 2, 1e-8), 4))\n",
+   "tests": [
+    {
+     "name": "x^2 - 2 has a root in [1, 2]",
+     "code": "{{FUNC}}\nf = lambda x: x ** 2 - 2\nprint(has_root(f, 1, 2))",
+     "expected": "True\n"
+    },
+    {
+     "name": "bisection finds sqrt(2)",
+     "code": "{{FUNC}}\nf = lambda x: x ** 2 - 2\nprint(round(bisection(f, 1, 2, 1e-8), 4))",
+     "expected": "1.4142\n"
+    },
+    {
+     "name": "bisection finds root of x^3 - x - 1",
+     "code": "{{FUNC}}\ng = lambda x: x ** 3 - x - 1\nprint(round(bisection(g, 1, 2, 1e-8), 4))",
+     "expected": "1.3247\n"
+    },
+    {
+     "name": "no root when signs agree",
+     "code": "{{FUNC}}\nf = lambda x: x ** 2 + 1\nprint(has_root(f, 0, 5))",
+     "expected": "False\n"
+    }
+   ]
+  },
+  {
+   "id": "differentiability",
+   "title": "Differentiability",
+   "chapterId": "continuity",
+   "content": "## Differentiability\n\nThe derivative formalizes the idea of instantaneous rate of change.\n\n### Definition\n\nA function \\(f\\) is **differentiable** at \\(c\\) if the following limit exists:\n\n$$f'(c) = \\lim_{h \\to 0} \\frac{f(c + h) - f(c)}{h}$$\n\n### Key Facts\n\n- If \\(f\\) is differentiable at \\(c\\), then \\(f\\) is continuous at \\(c\\)\n- The converse is **false**: \\(f(x) = |x|\\) is continuous at 0 but not differentiable there\n\n### Numerical Differentiation\n\nWe can approximate the derivative using a small \\(h\\):\n\n```python\ndef derivative(f, x, h=1e-8):\n    return (f(x + h) - f(x)) / h\n```\n\nA better approximation uses the **central difference**:\n\n$$f'(x) \\approx \\frac{f(x + h) - f(x - h)}{2h}$$\n\nThis is more accurate because it cancels the second-order error term.\n\n### Higher Derivatives\n\nThe second derivative can be approximated by:\n\n$$f''(x) \\approx \\frac{f(x + h) - 2f(x) + f(x - h)}{h^2}$$\n\n### Your Task\n\nImplement:\n1. `derivative(f, x, h)` -- central difference approximation: \\((f(x+h) - f(x-h)) / (2h)\\)\n2. `second_derivative(f, x, h)` -- second derivative approximation: \\((f(x+h) - 2f(x) + f(x-h)) / h^2\\)\n3. `is_differentiable(f, x, h)` -- checks if left and right derivatives are approximately equal (within 0.01 of each other)",
+   "starterCode": "def derivative(f, x, h=1e-6):\n    # Central difference: (f(x+h) - f(x-h)) / (2h)\n    pass\n\ndef second_derivative(f, x, h=1e-4):\n    # (f(x+h) - 2*f(x) + f(x-h)) / h^2\n    pass\n\ndef is_differentiable(f, x, h=1e-6):\n    # Check if left and right derivatives agree within 0.01\n    pass\n\nimport math\nprint(round(derivative(math.sin, 0), 4))\nprint(round(derivative(lambda x: x**3, 2), 4))\nprint(round(second_derivative(math.sin, 0), 4))\nprint(is_differentiable(abs, 0))\n",
+   "solution": "def derivative(f, x, h=1e-6):\n    return (f(x + h) - f(x - h)) / (2 * h)\n\ndef second_derivative(f, x, h=1e-4):\n    return (f(x + h) - 2 * f(x) + f(x - h)) / h ** 2\n\ndef is_differentiable(f, x, h=1e-6):\n    left = (f(x) - f(x - h)) / h\n    right = (f(x + h) - f(x)) / h\n    return abs(left - right) < 0.01\n\nimport math\nprint(round(derivative(math.sin, 0), 4))\nprint(round(derivative(lambda x: x**3, 2), 4))\nprint(round(second_derivative(math.sin, 0), 4))\nprint(is_differentiable(abs, 0))\n",
+   "tests": [
+    {
+     "name": "derivative of sin at 0 is cos(0) = 1",
+     "code": "{{FUNC}}\nimport math\nprint(round(derivative(math.sin, 0), 4))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "derivative of x^3 at 2 is 12",
+     "code": "{{FUNC}}\nprint(round(derivative(lambda x: x**3, 2), 4))",
+     "expected": "12.0\n"
+    },
+    {
+     "name": "second derivative of sin at 0 is -sin(0) = 0",
+     "code": "{{FUNC}}\nimport math\nprint(round(second_derivative(math.sin, 0), 4))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "|x| is not differentiable at 0",
+     "code": "{{FUNC}}\nprint(is_differentiable(abs, 0))",
+     "expected": "False\n"
+    }
+   ]
+  },
+  {
+   "id": "mean-value-theorem",
+   "title": "Mean Value Theorem",
+   "chapterId": "continuity",
+   "content": "## Mean Value Theorem (MVT)\n\nThe MVT connects the derivative of a function to its average rate of change.\n\n### Statement\n\nIf \\(f\\) is continuous on \\([a, b]\\) and differentiable on \\((a, b)\\), then there exists \\(c \\in (a, b)\\) such that:\n\n$$f'(c) = \\frac{f(b) - f(a)}{b - a}$$\n\n### Interpretation\n\nThere is at least one point where the instantaneous rate of change equals the average rate of change over the interval.\n\n### Applications\n\n- If \\(f'(x) = 0\\) for all \\(x\\) in an interval, then \\(f\\) is constant\n- If \\(f'(x) > 0\\) for all \\(x\\), then \\(f\\) is strictly increasing\n- **Rolle's Theorem** (special case): if \\(f(a) = f(b)\\), then \\(f'(c) = 0\\) for some \\(c \\in (a, b)\\)\n\n### Finding the MVT Point Numerically\n\nWe can search for the point \\(c\\) where the derivative equals the average slope:\n\n```python\ndef find_mvt_point(f, a, b, n=10000, h=1e-7):\n    avg_slope = (f(b) - f(a)) / (b - a)\n    best_c = a\n    best_diff = float('inf')\n    for i in range(1, n):\n        c = a + (b - a) * i / n\n        deriv = (f(c + h) - f(c - h)) / (2 * h)\n        diff = abs(deriv - avg_slope)\n        if diff < best_diff:\n            best_diff = diff\n            best_c = c\n    return best_c\n```\n\n### Your Task\n\nImplement:\n1. `average_slope(f, a, b)` -- returns \\((f(b) - f(a)) / (b - a)\\)\n2. `find_mvt_point(f, a, b, n)` -- searches \\(n\\) evenly spaced interior points for the one where the numerical derivative is closest to the average slope. Uses central difference with \\(h = 10^{-7}\\).",
+   "starterCode": "def average_slope(f, a, b):\n    # Return (f(b) - f(a)) / (b - a)\n    pass\n\ndef find_mvt_point(f, a, b, n=10000):\n    # Search n evenly spaced points in (a, b) for the MVT point\n    # Use central difference with h=1e-7\n    pass\n\nimport math\n\n# x^2 on [0, 2]: average slope = 2, f'(c) = 2c = 2 => c = 1\nprint(round(average_slope(lambda x: x**2, 0, 2), 4))\nprint(round(find_mvt_point(lambda x: x**2, 0, 2), 4))\n\n# sin(x) on [0, pi]: average slope = 0, cos(c) = 0 => c = pi/2\nprint(round(find_mvt_point(math.sin, 0, math.pi), 4))\n",
+   "solution": "def average_slope(f, a, b):\n    return (f(b) - f(a)) / (b - a)\n\ndef find_mvt_point(f, a, b, n=10000):\n    avg = average_slope(f, a, b)\n    h = 1e-7\n    best_c = a\n    best_diff = float('inf')\n    for i in range(1, n):\n        c = a + (b - a) * i / n\n        deriv = (f(c + h) - f(c - h)) / (2 * h)\n        diff = abs(deriv - avg)\n        if diff < best_diff:\n            best_diff = diff\n            best_c = c\n    return best_c\n\nimport math\n\n# x^2 on [0, 2]: average slope = 2, f'(c) = 2c = 2 => c = 1\nprint(round(average_slope(lambda x: x**2, 0, 2), 4))\nprint(round(find_mvt_point(lambda x: x**2, 0, 2), 4))\n\n# sin(x) on [0, pi]: average slope = 0, cos(c) = 0 => c = pi/2\nprint(round(find_mvt_point(math.sin, 0, math.pi), 4))\n",
+   "tests": [
+    {
+     "name": "average slope of x^2 on [0, 2] is 2",
+     "code": "{{FUNC}}\nprint(round(average_slope(lambda x: x**2, 0, 2), 4))",
+     "expected": "2.0\n"
+    },
+    {
+     "name": "MVT point for x^2 on [0, 2] is c=1",
+     "code": "{{FUNC}}\nprint(round(find_mvt_point(lambda x: x**2, 0, 2), 4))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "MVT point for sin on [0, pi] is pi/2",
+     "code": "{{FUNC}}\nimport math\nprint(round(find_mvt_point(math.sin, 0, math.pi), 4))",
+     "expected": "1.5708\n"
+    }
+   ]
+  },
+  {
+   "id": "riemann-sums",
+   "title": "Riemann Sums",
+   "chapterId": "integration",
+   "content": "## Riemann Sums\n\nIntegration in real analysis is built on Riemann sums -- approximations of the area under a curve using rectangles.\n\n### Definition\n\nA **Riemann sum** for \\(f\\) on \\([a, b]\\) with \\(n\\) subintervals is:\n\n$$S_n = \\sum_{i=1}^{n} f(x_i^*) \\cdot \\Delta x$$\n\nwhere \\(\\Delta x = (b - a) / n\\) and \\(x_i^*\\) is a sample point in the \\(i\\)-th subinterval.\n\n### Types of Riemann Sums\n\n| Type | Sample point |\n|------|-------------|\n| Left | \\(x_i^* = a + (i-1) \\Delta x\\) |\n| Right | \\(x_i^* = a + i \\Delta x\\) |\n| Midpoint | \\(x_i^* = a + (i - 0.5) \\Delta x\\) |\n\n### Convergence\n\nAs \\(n \\to \\infty\\), all three types converge to the same value: the **Riemann integral** \\(\\int_a^b f(x)\\,dx\\).\n\n### Example\n\nFor \\(f(x) = x^2\\) on \\([0, 1]\\), the exact integral is \\(1/3\\). The left Riemann sum with \\(n = 1000\\) gives approximately \\(0.3332\\).\n\n### Your Task\n\nImplement:\n1. `left_riemann(f, a, b, n)` -- left Riemann sum\n2. `right_riemann(f, a, b, n)` -- right Riemann sum\n3. `midpoint_riemann(f, a, b, n)` -- midpoint Riemann sum",
+   "starterCode": "def left_riemann(f, a, b, n):\n    # Sum f(a + (i-1)*dx) * dx for i = 1 to n\n    pass\n\ndef right_riemann(f, a, b, n):\n    # Sum f(a + i*dx) * dx for i = 1 to n\n    pass\n\ndef midpoint_riemann(f, a, b, n):\n    # Sum f(a + (i-0.5)*dx) * dx for i = 1 to n\n    pass\n\n# Integral of x^2 from 0 to 1 = 1/3\nf = lambda x: x ** 2\nprint(round(left_riemann(f, 0, 1, 10000), 4))\nprint(round(right_riemann(f, 0, 1, 10000), 4))\nprint(round(midpoint_riemann(f, 0, 1, 10000), 4))\n",
+   "solution": "def left_riemann(f, a, b, n):\n    dx = (b - a) / n\n    return sum(f(a + (i - 1) * dx) * dx for i in range(1, n + 1))\n\ndef right_riemann(f, a, b, n):\n    dx = (b - a) / n\n    return sum(f(a + i * dx) * dx for i in range(1, n + 1))\n\ndef midpoint_riemann(f, a, b, n):\n    dx = (b - a) / n\n    return sum(f(a + (i - 0.5) * dx) * dx for i in range(1, n + 1))\n\n# Integral of x^2 from 0 to 1 = 1/3\nf = lambda x: x ** 2\nprint(round(left_riemann(f, 0, 1, 10000), 4))\nprint(round(right_riemann(f, 0, 1, 10000), 4))\nprint(round(midpoint_riemann(f, 0, 1, 10000), 4))\n",
+   "tests": [
+    {
+     "name": "left Riemann sum of x^2 on [0,1]",
+     "code": "{{FUNC}}\nf = lambda x: x ** 2\nprint(round(left_riemann(f, 0, 1, 10000), 4))",
+     "expected": "0.3333\n"
+    },
+    {
+     "name": "right Riemann sum of x^2 on [0,1]",
+     "code": "{{FUNC}}\nf = lambda x: x ** 2\nprint(round(right_riemann(f, 0, 1, 10000), 4))",
+     "expected": "0.3334\n"
+    },
+    {
+     "name": "midpoint Riemann sum of x^2 on [0,1]",
+     "code": "{{FUNC}}\nf = lambda x: x ** 2\nprint(round(midpoint_riemann(f, 0, 1, 10000), 4))",
+     "expected": "0.3333\n"
+    }
+   ]
+  },
+  {
+   "id": "fundamental-theorem",
+   "title": "Fundamental Theorem of Calculus",
+   "chapterId": "integration",
+   "content": "## Fundamental Theorem of Calculus\n\nThe FTC connects differentiation and integration -- the two central operations of calculus.\n\n### Part 1\n\nIf \\(f\\) is continuous on \\([a, b]\\) and \\(F(x) = \\int_a^x f(t)\\,dt\\), then \\(F\\) is differentiable and \\(F'(x) = f(x)\\).\n\n### Part 2\n\nIf \\(f\\) is continuous on \\([a, b]\\) and \\(F\\) is any antiderivative of \\(f\\), then:\n\n$$\\int_a^b f(x)\\,dx = F(b) - F(a)$$\n\n### Numerical Verification\n\nWe can verify the FTC numerically:\n1. Compute \\(F(x) = \\int_a^x f(t)\\,dt\\) using numerical integration\n2. Compute \\(F'(x)\\) using numerical differentiation\n3. Check that \\(F'(x) \\approx f(x)\\)\n\n### Simpson's Rule\n\nFor more accurate numerical integration, use **Simpson's rule**:\n\n$$\\int_a^b f(x)\\,dx \\approx \\frac{\\Delta x}{3} \\left[f(x_0) + 4f(x_1) + 2f(x_2) + 4f(x_3) + \\cdots + f(x_n)\\right]$$\n\nwhere \\(n\\) must be even.\n\n### Your Task\n\nImplement:\n1. `integrate(f, a, b, n)` -- Simpson's rule with \\(n\\) subintervals (\\(n\\) must be even)\n2. `antiderivative_at(f, a, x, n)` -- computes \\(F(x) = \\int_a^x f(t)\\,dt\\) using Simpson's rule\n3. `verify_ftc(f, a, x, h, n)` -- checks that the numerical derivative of \\(F(x)\\) approximately equals \\(f(x)\\) (within 0.001). Uses \\(F'(x) \\approx (F(x+h) - F(x-h)) / (2h)\\).",
+   "starterCode": "def integrate(f, a, b, n=1000):\n    # Simpson's rule: n must be even\n    pass\n\ndef antiderivative_at(f, a, x, n=1000):\n    # Compute integral from a to x\n    pass\n\ndef verify_ftc(f, a, x, h=1e-5, n=1000):\n    # Check that d/dx [integral from a to x of f(t)dt] ≈ f(x)\n    pass\n\nimport math\n\n# Integral of x^2 from 0 to 1 = 1/3\nprint(round(integrate(lambda x: x**2, 0, 1), 6))\n\n# Integral of sin from 0 to pi = 2\nprint(round(integrate(math.sin, 0, math.pi), 6))\n\n# Verify FTC: d/dx integral(sin, 0, x) = sin(x) at x = 1\nprint(verify_ftc(math.sin, 0, 1))\n",
+   "solution": "def integrate(f, a, b, n=1000):\n    if n % 2 != 0:\n        n += 1\n    dx = (b - a) / n\n    s = f(a) + f(b)\n    for i in range(1, n):\n        x = a + i * dx\n        if i % 2 == 0:\n            s += 2 * f(x)\n        else:\n            s += 4 * f(x)\n    return s * dx / 3\n\ndef antiderivative_at(f, a, x, n=1000):\n    return integrate(f, a, x, n)\n\ndef verify_ftc(f, a, x, h=1e-5, n=1000):\n    F_plus = antiderivative_at(f, a, x + h, n)\n    F_minus = antiderivative_at(f, a, x - h, n)\n    numerical_deriv = (F_plus - F_minus) / (2 * h)\n    return abs(numerical_deriv - f(x)) < 0.001\n\nimport math\n\n# Integral of x^2 from 0 to 1 = 1/3\nprint(round(integrate(lambda x: x**2, 0, 1), 6))\n\n# Integral of sin from 0 to pi = 2\nprint(round(integrate(math.sin, 0, math.pi), 6))\n\n# Verify FTC: d/dx integral(sin, 0, x) = sin(x) at x = 1\nprint(verify_ftc(math.sin, 0, 1))\n",
+   "tests": [
+    {
+     "name": "integral of x^2 from 0 to 1 is 1/3",
+     "code": "{{FUNC}}\nprint(round(integrate(lambda x: x**2, 0, 1), 6))",
+     "expected": "0.333333\n"
+    },
+    {
+     "name": "integral of sin from 0 to pi is 2",
+     "code": "{{FUNC}}\nimport math\nprint(round(integrate(math.sin, 0, math.pi), 6))",
+     "expected": "2.0\n"
+    },
+    {
+     "name": "FTC verified for sin at x=1",
+     "code": "{{FUNC}}\nimport math\nprint(verify_ftc(math.sin, 0, 1))",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "improper-integrals",
+   "title": "Improper Integrals",
+   "chapterId": "integration",
+   "content": "## Improper Integrals\n\nAn **improper integral** has either an infinite limit of integration or an integrand that is unbounded.\n\n### Type 1: Infinite Limits\n\n$$\\int_a^{\\infty} f(x)\\,dx = \\lim_{t \\to \\infty} \\int_a^t f(x)\\,dx$$\n\nThe integral **converges** if this limit exists and is finite.\n\n### Type 2: Unbounded Integrands\n\nIf \\(f\\) is unbounded at \\(a\\):\n\n$$\\int_a^b f(x)\\,dx = \\lim_{\\varepsilon \\to 0^+} \\int_{a + \\varepsilon}^b f(x)\\,dx$$\n\n### Key Examples\n\n| Integral | Converges? | Value |\n|----------|-----------|-------|\n| \\(\\int_1^{\\infty} 1/x^2\\,dx\\) | Yes | 1 |\n| \\(\\int_1^{\\infty} 1/x\\,dx\\) | No | \\(\\infty\\) |\n| \\(\\int_1^{\\infty} e^{-x}\\,dx\\) | Yes | \\(1/e\\) |\n\n### The p-Test\n\n\\(\\int_1^{\\infty} 1/x^p\\,dx\\) converges if and only if \\(p > 1\\).\n\n### Numerical Approximation\n\nWe approximate \\(\\int_a^{\\infty} f(x)\\,dx\\) by computing \\(\\int_a^T f(x)\\,dx\\) for increasingly large \\(T\\) and checking for convergence.\n\n### Your Task\n\nImplement:\n1. `improper_integral(f, a, T, n)` -- approximates \\(\\int_a^T f(x)\\,dx\\) using Simpson's rule with \\(n\\) subintervals\n2. `test_convergence(f, a, T_values)` -- computes the integral for each \\(T\\) in `T_values` and returns the list of values\n3. `p_test(p, T, n)` -- evaluates \\(\\int_1^T 1/x^p\\,dx\\) to numerically check the p-test",
+   "starterCode": "def improper_integral(f, a, T, n=2000):\n    # Simpson's rule for integral from a to T\n    pass\n\ndef test_convergence(f, a, T_values, n=2000):\n    # Return list of integral values for each T\n    pass\n\ndef p_test(p, T=1000, n=10000):\n    # Evaluate integral of 1/x^p from 1 to T\n    pass\n\nimport math\n\n# integral of 1/x^2 from 1 to infinity = 1\nprint([round(v, 2) for v in test_convergence(lambda x: 1/x**2, 1, [10, 100, 1000])])\n\n# integral of e^(-x) from 0 to infinity = 1\nprint([round(v, 2) for v in test_convergence(lambda x: math.exp(-x), 0, [5, 10, 20])])\n\n# p-test: p=2 converges, p=0.5 diverges\nprint(round(p_test(2), 4))\nprint(round(p_test(0.5), 4))\n",
+   "solution": "def improper_integral(f, a, T, n=2000):\n    if n % 2 != 0:\n        n += 1\n    dx = (T - a) / n\n    s = f(a) + f(T)\n    for i in range(1, n):\n        x = a + i * dx\n        if i % 2 == 0:\n            s += 2 * f(x)\n        else:\n            s += 4 * f(x)\n    return s * dx / 3\n\ndef test_convergence(f, a, T_values, n=2000):\n    return [improper_integral(f, a, T, n) for T in T_values]\n\ndef p_test(p, T=1000, n=10000):\n    return improper_integral(lambda x: 1 / x ** p, 1, T, n)\n\nimport math\n\n# integral of 1/x^2 from 1 to infinity = 1\nprint([round(v, 2) for v in test_convergence(lambda x: 1/x**2, 1, [10, 100, 1000])])\n\n# integral of e^(-x) from 0 to infinity = 1\nprint([round(v, 2) for v in test_convergence(lambda x: math.exp(-x), 0, [5, 10, 20])])\n\n# p-test: p=2 converges, p=0.5 diverges\nprint(round(p_test(2), 4))\nprint(round(p_test(0.5), 4))\n",
+   "tests": [
+    {
+     "name": "1/x^2 integral converges to 1",
+     "code": "{{FUNC}}\nprint([round(v, 2) for v in test_convergence(lambda x: 1/x**2, 1, [10, 100, 1000])])",
+     "expected": "[0.9, 0.99, 1.0]\n"
+    },
+    {
+     "name": "e^(-x) integral converges to 1",
+     "code": "{{FUNC}}\nimport math\nprint([round(v, 2) for v in test_convergence(lambda x: math.exp(-x), 0, [5, 10, 20])])",
+     "expected": "[0.99, 1.0, 1.0]\n"
+    },
+    {
+     "name": "p-test with p=2 converges near 1",
+     "code": "{{FUNC}}\nprint(round(p_test(2), 4))",
+     "expected": "0.999\n"
+    }
+   ]
+  }
+ ]
+}

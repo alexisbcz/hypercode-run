@@ -1,0 +1,443 @@
+{
+ "id": "trees",
+ "title": "Trees in C",
+ "description": "Learn tree data structures by implementing them in C. Build binary trees, master inorder/preorder/postorder traversals, and implement a Binary Search Tree from scratch.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><circle cx=\"16\" cy=\"5\" r=\"3\" fill=\"currentColor\" stroke=\"none\"></circle><circle cx=\"9\" cy=\"15\" r=\"3\" fill=\"currentColor\" stroke=\"none\"></circle><circle cx=\"23\" cy=\"15\" r=\"3\" fill=\"currentColor\" stroke=\"none\"></circle><circle cx=\"5\" cy=\"25\" r=\"2.5\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.7\"></circle><circle cx=\"13\" cy=\"25\" r=\"2.5\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.7\"></circle><circle cx=\"23\" cy=\"25\" r=\"2.5\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.7\"></circle><line x1=\"16\" y1=\"8\" x2=\"9\" y2=\"12\"></line><line x1=\"16\" y1=\"8\" x2=\"23\" y2=\"12\"></line><line x1=\"9\" y1=\"18\" x2=\"5\" y2=\"22.5\"></line><line x1=\"9\" y1=\"18\" x2=\"13\" y2=\"22.5\"></line><line x1=\"23\" y1=\"18\" x2=\"23\" y2=\"22.5\"></line></svg>",
+ "language": "c",
+ "runtimeLabel": "TCC compiler",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "binary-trees",
+   "title": "Binary Trees"
+  },
+  {
+   "id": "tree-properties",
+   "title": "Tree Properties"
+  },
+  {
+   "id": "bst",
+   "title": "Binary Search Tree"
+  },
+  {
+   "id": "bst-operations",
+   "title": "BST Operations"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Trees?\n\nTrees are the most important data structure beyond arrays and linked lists. They appear everywhere in software:\n\n- **File systems** — directories are trees. Every `ls` you run traverses one.\n- **The DOM** — every webpage is a tree of HTML elements.\n- **Compilers** — source code is parsed into an Abstract Syntax Tree (AST) before execution.\n- **Databases** — B-trees power the indexes that make SQL queries fast.\n- **Git** — the commit graph is a tree (actually a DAG). Every `git log` traverses it.\n- **DNS** — the domain name system is a tree. `com` → `example` → `www`.\n\nUnderstanding trees is the gateway to understanding how real systems work at depth.\n\n## Why C?\n\nImplementing trees in C forces you to understand them at the lowest level:\n\n- There is no garbage collector. You call `malloc` to create a node, and you own that memory.\n- There is no tree library. You write the struct, the insert, the traversal — everything.\n- The pointer manipulation is explicit. `root->left = new_node(val)` is not hidden behind an object system.\n\nWhen you implement a BST in C, you understand what Python's `dict` and Java's `TreeMap` are doing under the hood.\n\n## What You Will Learn\n\nThis course contains **12 lessons** organized into **4 chapters**:\n\n1. **Binary Trees** — Define the Node struct, create nodes with malloc, and implement all three classic traversals: inorder, preorder, and postorder.\n2. **Tree Properties** — Recursive algorithms to count nodes, measure height, and count leaves.\n3. **Binary Search Tree** — Insert values, search for values, and find min/max using the BST property.\n4. **BST Operations** — Validate that a tree is a correct BST using the min-max technique.\n\nEach lesson explains the concept, walks through the algorithm, and gives you a function to implement and test.\n\nLet's build trees.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## Congratulations\n\nYou have implemented 12 tree algorithms in C: node creation, all three traversals, node count, height, leaf count, sum, BST insert, BST search, min/max, and BST validation.\n\nThat is real data structures knowledge — the kind that comes up in every technical interview and underpins every database and compiler ever written.\n\n## What to Explore Next\n\nYou have covered the fundamentals. Here is where to go deeper:\n\n- **BST Delete** — The hardest BST operation. When deleting a node with two children, replace it with its inorder successor (the smallest node in its right subtree).\n- **Balanced BSTs (AVL Trees)** — A BST stays O(log n) only if it's balanced. AVL trees self-balance on insert and delete using rotations.\n- **Red-Black Trees** — The self-balancing BST used by Linux's process scheduler, Java's `TreeMap`, and C++'s `std::map`.\n- **B-Trees** — N-ary trees optimized for disk access. The structure behind every database index.\n- **Tries** — Trees for string prefixes. Used in autocomplete, spell checkers, and IP routing tables.\n- **Heaps** — A tree with a different invariant (parent ≤ children). The structure behind priority queues.\n\n## Build Something\n\n- **A sorted set** — use a BST to build a dynamic sorted container with insert, search, delete, and iteration.\n- **An expression evaluator** — parse arithmetic expressions into a tree and evaluate them recursively.\n- **A file system simulator** — implement a tree of directories and files with path traversal.\n- **A spell checker** — build a trie from a dictionary and check words character by character.\n\n## References\n\n- *Introduction to Algorithms* (CLRS) by Cormen, Leiserson, Rivest, and Stein — Chapter 12 covers BSTs; Chapters 13-14 cover Red-Black Trees and augmented data structures.\n- *The Algorithm Design Manual* by Steven Skiena — practical discussion of tree variants and when to use each.\n- [Visualgo - BST](https://visualgo.net/en/bst) — animated visualization of BST insert, delete, and search.\n- [CS50x Data Structures](https://cs50.harvard.edu/x/) — Harvard's free course covers trees with excellent C examples.\n"
+ },
+ "lessons": [
+  {
+   "id": "tree-node",
+   "title": "The Node",
+   "chapterId": "binary-trees",
+   "content": "## Binary Trees\n\nA **binary tree** is a data structure where each node has at most two children — a left child and a right child. Trees model hierarchical data: file systems, HTML documents, organization charts, and more.\n\n```\n        4\n       / \\\n      2   6\n     / \\ / \\\n    1  3 5  7\n```\n\n### The Node Struct\n\nEvery node holds a value and two child pointers:\n\n```c\nstruct Node {\n    int val;\n    struct Node *left;\n    struct Node *right;\n};\n```\n\n### Creating Nodes\n\nAllocate each node with `malloc`. Set `left` and `right` to `NULL` — a `NULL` pointer means no child:\n\n```c\nstruct Node *new_node(int val) {\n    struct Node *n = (struct Node *)malloc(sizeof(struct Node));\n    n->val = val;\n    n->left = NULL;\n    n->right = NULL;\n    return n;\n}\n```\n\n### Building a Tree\n\nLink nodes together by assigning children:\n\n```c\nstruct Node *root = new_node(4);\nroot->left = new_node(2);\nroot->right = new_node(6);\nroot->left->left = new_node(1);\n```\n\n### Your Task\n\nImplement `struct Node *new_node(int val)` that allocates a node with the given value and `NULL` children. Create a root node with value `10` and print its value.",
+   "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *left;\n\tstruct Node *right;\n};\n\nstruct Node *new_node(int val) {\n\t// Allocate a Node, set val, left = NULL, right = NULL\n\treturn NULL;\n}\n\nint main() {\n\tstruct Node *root = new_node(10);\n\tprintf(\"%d\\n\", root->val);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *left;\n\tstruct Node *right;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->left = NULL;\n\tn->right = NULL;\n\treturn n;\n}\n\nint main() {\n\tstruct Node *root = new_node(10);\n\tprintf(\"%d\\n\", root->val);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "new_node(10) prints 10",
+     "expected": "10\n"
+    },
+    {
+     "name": "new_node(42)",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *n = new_node(42);\n\tprintf(\"%d\\n\", n->val);\n\treturn 0;\n}",
+     "expected": "42\n"
+    },
+    {
+     "name": "children are NULL",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *n = new_node(7);\n\tprintf(\"%d\\n\", n->val);\n\tprintf(\"%d\\n\", n->left == NULL ? 1 : 0);\n\tprintf(\"%d\\n\", n->right == NULL ? 1 : 0);\n\treturn 0;\n}",
+     "expected": "7\n1\n1\n"
+    },
+    {
+     "name": "multiple nodes",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *root = new_node(1);\n\troot->left = new_node(2);\n\troot->right = new_node(3);\n\tprintf(\"%d\\n\", root->val);\n\tprintf(\"%d\\n\", root->left->val);\n\tprintf(\"%d\\n\", root->right->val);\n\treturn 0;\n}",
+     "expected": "1\n2\n3\n"
+    }
+   ]
+  },
+  {
+   "id": "inorder",
+   "title": "Inorder Traversal",
+   "chapterId": "binary-trees",
+   "content": "## Inorder Traversal\n\n**Tree traversal** means visiting every node in a defined order. There are three classic traversal orders — inorder, preorder, and postorder — each with different uses.\n\n**Inorder**: left subtree → current node → right subtree\n\n```\n        4\n       / \\\n      2   6\n     / \\ / \\\n    1  3 5  7\n```\n\nInorder visits: **1 2 3 4 5 6 7**\n\nFor a Binary Search Tree, inorder traversal always yields values in **sorted ascending order**.\n\n### Implementation\n\nInorder traversal is naturally recursive:\n\n```c\nvoid inorder(struct Node *root) {\n    if (root == NULL) return;\n    inorder(root->left);\n    printf(\"%d\\n\", root->val);\n    inorder(root->right);\n}\n```\n\nThe base case (`root == NULL`) handles empty subtrees — when a node has no left or right child, those recursive calls return immediately.\n\n### Your Task\n\nImplement `void inorder(struct Node *root)` that prints each node's value on its own line, visiting left subtree, then root, then right subtree.",
+   "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *left;\n\tstruct Node *right;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->left = NULL;\n\tn->right = NULL;\n\treturn n;\n}\n\nvoid inorder(struct Node *root) {\n\t// Visit left, print root->val, visit right\n}\n\nint main() {\n\tstruct Node *root = new_node(4);\n\troot->left = new_node(2);\n\troot->right = new_node(6);\n\troot->left->left = new_node(1);\n\troot->left->right = new_node(3);\n\troot->right->left = new_node(5);\n\troot->right->right = new_node(7);\n\tinorder(root);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *left;\n\tstruct Node *right;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->left = NULL;\n\tn->right = NULL;\n\treturn n;\n}\n\nvoid inorder(struct Node *root) {\n\tif (root == NULL) return;\n\tinorder(root->left);\n\tprintf(\"%d\\n\", root->val);\n\tinorder(root->right);\n}\n\nint main() {\n\tstruct Node *root = new_node(4);\n\troot->left = new_node(2);\n\troot->right = new_node(6);\n\troot->left->left = new_node(1);\n\troot->left->right = new_node(3);\n\troot->right->left = new_node(5);\n\troot->right->right = new_node(7);\n\tinorder(root);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "inorder of 7-node tree",
+     "expected": "1\n2\n3\n4\n5\n6\n7\n"
+    },
+    {
+     "name": "single node",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *root = new_node(5);\n\tinorder(root);\n\treturn 0;\n}",
+     "expected": "5\n"
+    },
+    {
+     "name": "left-only subtree",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *root = new_node(2);\n\troot->left = new_node(1);\n\tinorder(root);\n\treturn 0;\n}",
+     "expected": "1\n2\n"
+    },
+    {
+     "name": "right-only subtree",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *root = new_node(5);\n\troot->right = new_node(7);\n\tinorder(root);\n\treturn 0;\n}",
+     "expected": "5\n7\n"
+    }
+   ]
+  },
+  {
+   "id": "preorder",
+   "title": "Preorder Traversal",
+   "chapterId": "binary-trees",
+   "content": "## Preorder Traversal\n\n**Preorder**: current node → left subtree → right subtree\n\n```\n        4\n       / \\\n      2   6\n     / \\ / \\\n    1  3 5  7\n```\n\nPreorder visits: **4 2 1 3 6 5 7**\n\nNotice: the root comes **first**. Preorder is useful for copying a tree — if you insert nodes into a new tree in preorder, you get the same structure. It is also used in expression trees where operators precede their operands.\n\n### Implementation\n\n```c\nvoid preorder(struct Node *root) {\n    if (root == NULL) return;\n    printf(\"%d\\n\", root->val);   // visit root first\n    preorder(root->left);\n    preorder(root->right);\n}\n```\n\nCompare with inorder: the only difference is where the `printf` line appears — before or after the recursive calls.\n\n### Your Task\n\nImplement `void preorder(struct Node *root)` that prints each node's value, visiting the current node first, then left, then right.",
+   "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *left;\n\tstruct Node *right;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->left = NULL;\n\tn->right = NULL;\n\treturn n;\n}\n\nvoid preorder(struct Node *root) {\n\t// Print root->val, then visit left, then right\n}\n\nint main() {\n\tstruct Node *root = new_node(4);\n\troot->left = new_node(2);\n\troot->right = new_node(6);\n\troot->left->left = new_node(1);\n\troot->left->right = new_node(3);\n\troot->right->left = new_node(5);\n\troot->right->right = new_node(7);\n\tpreorder(root);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *left;\n\tstruct Node *right;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->left = NULL;\n\tn->right = NULL;\n\treturn n;\n}\n\nvoid preorder(struct Node *root) {\n\tif (root == NULL) return;\n\tprintf(\"%d\\n\", root->val);\n\tpreorder(root->left);\n\tpreorder(root->right);\n}\n\nint main() {\n\tstruct Node *root = new_node(4);\n\troot->left = new_node(2);\n\troot->right = new_node(6);\n\troot->left->left = new_node(1);\n\troot->left->right = new_node(3);\n\troot->right->left = new_node(5);\n\troot->right->right = new_node(7);\n\tpreorder(root);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "preorder of 7-node tree",
+     "expected": "4\n2\n1\n3\n6\n5\n7\n"
+    },
+    {
+     "name": "single node",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *root = new_node(9);\n\tpreorder(root);\n\treturn 0;\n}",
+     "expected": "9\n"
+    },
+    {
+     "name": "left-only chain",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *root = new_node(1);\n\troot->left = new_node(2);\n\troot->left->left = new_node(3);\n\tpreorder(root);\n\treturn 0;\n}",
+     "expected": "1\n2\n3\n"
+    },
+    {
+     "name": "root with two children",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *root = new_node(10);\n\troot->left = new_node(5);\n\troot->right = new_node(15);\n\tpreorder(root);\n\treturn 0;\n}",
+     "expected": "10\n5\n15\n"
+    }
+   ]
+  },
+  {
+   "id": "postorder",
+   "title": "Postorder Traversal",
+   "chapterId": "binary-trees",
+   "content": "## Postorder Traversal\n\n**Postorder**: left subtree → right subtree → current node\n\n```\n        4\n       / \\\n      2   6\n     / \\ / \\\n    1  3 5  7\n```\n\nPostorder visits: **1 3 2 5 7 6 4**\n\nThe root comes **last**. Postorder is used when you need to process children before their parent — for example, freeing a tree (you free children before the parent), evaluating expression trees (compute operands before the operator), or deleting a directory (delete files before the folder).\n\n### Implementation\n\n```c\nvoid postorder(struct Node *root) {\n    if (root == NULL) return;\n    postorder(root->left);\n    postorder(root->right);\n    printf(\"%d\\n\", root->val);  // visit root last\n}\n```\n\n### Summary of the Three Traversals\n\n| Traversal | Order | Use |\n|-----------|-------|-----|\n| Inorder | left → root → right | sorted output from BST |\n| Preorder | root → left → right | copy a tree |\n| Postorder | left → right → root | free/delete a tree |\n\n### Your Task\n\nImplement `void postorder(struct Node *root)` that prints each node's value, visiting left then right subtrees before the current node.",
+   "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *left;\n\tstruct Node *right;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->left = NULL;\n\tn->right = NULL;\n\treturn n;\n}\n\nvoid postorder(struct Node *root) {\n\t// Visit left, visit right, then print root->val\n}\n\nint main() {\n\tstruct Node *root = new_node(4);\n\troot->left = new_node(2);\n\troot->right = new_node(6);\n\troot->left->left = new_node(1);\n\troot->left->right = new_node(3);\n\troot->right->left = new_node(5);\n\troot->right->right = new_node(7);\n\tpostorder(root);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *left;\n\tstruct Node *right;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->left = NULL;\n\tn->right = NULL;\n\treturn n;\n}\n\nvoid postorder(struct Node *root) {\n\tif (root == NULL) return;\n\tpostorder(root->left);\n\tpostorder(root->right);\n\tprintf(\"%d\\n\", root->val);\n}\n\nint main() {\n\tstruct Node *root = new_node(4);\n\troot->left = new_node(2);\n\troot->right = new_node(6);\n\troot->left->left = new_node(1);\n\troot->left->right = new_node(3);\n\troot->right->left = new_node(5);\n\troot->right->right = new_node(7);\n\tpostorder(root);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "postorder of 7-node tree",
+     "expected": "1\n3\n2\n5\n7\n6\n4\n"
+    },
+    {
+     "name": "single node",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *root = new_node(8);\n\tpostorder(root);\n\treturn 0;\n}",
+     "expected": "8\n"
+    },
+    {
+     "name": "root with two children",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *root = new_node(10);\n\troot->left = new_node(5);\n\troot->right = new_node(15);\n\tpostorder(root);\n\treturn 0;\n}",
+     "expected": "5\n15\n10\n"
+    },
+    {
+     "name": "right-only chain",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *root = new_node(1);\n\troot->right = new_node(2);\n\troot->right->right = new_node(3);\n\tpostorder(root);\n\treturn 0;\n}",
+     "expected": "3\n2\n1\n"
+    }
+   ]
+  },
+  {
+   "id": "tree-sum",
+   "title": "Sum of Values",
+   "chapterId": "binary-trees",
+   "content": "## Sum of All Node Values\n\nTo compute the sum of all values in a tree, use the same recursive pattern as traversal:\n\n```c\nint tree_sum(struct Node *root) {\n    if (root == NULL) return 0;\n    return root->val + tree_sum(root->left) + tree_sum(root->right);\n}\n```\n\nFor the tree below, sum = 1 + 2 + 3 + 4 + 5 + 6 + 7 = **28**:\n\n```\n        4\n       / \\\n      2   6\n     / \\ / \\\n    1  3 5  7\n```\n\n### How It Works\n\n1. Base case: empty tree (`NULL`) contributes 0.\n2. Recursive case: this node's value + sum of left subtree + sum of right subtree.\n\nThe order of addition does not matter (addition is associative), so any traversal order works.\n\n### Your Task\n\nImplement `int tree_sum(struct Node *root)` that returns the sum of all node values.",
+   "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *left;\n\tstruct Node *right;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->left = NULL;\n\tn->right = NULL;\n\treturn n;\n}\n\nint tree_sum(struct Node *root) {\n\t// Return sum of all node values\n\treturn 0;\n}\n\nint main() {\n\tstruct Node *root = new_node(4);\n\troot->left = new_node(2);\n\troot->right = new_node(6);\n\troot->left->left = new_node(1);\n\troot->left->right = new_node(3);\n\troot->right->left = new_node(5);\n\troot->right->right = new_node(7);\n\tprintf(\"%d\\n\", tree_sum(root));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *left;\n\tstruct Node *right;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->left = NULL;\n\tn->right = NULL;\n\treturn n;\n}\n\nint tree_sum(struct Node *root) {\n\tif (root == NULL) return 0;\n\treturn root->val + tree_sum(root->left) + tree_sum(root->right);\n}\n\nint main() {\n\tstruct Node *root = new_node(4);\n\troot->left = new_node(2);\n\troot->right = new_node(6);\n\troot->left->left = new_node(1);\n\troot->left->right = new_node(3);\n\troot->right->left = new_node(5);\n\troot->right->right = new_node(7);\n\tprintf(\"%d\\n\", tree_sum(root));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "sum of 7-node tree is 28",
+     "expected": "28\n"
+    },
+    {
+     "name": "empty tree",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%d\\n\", tree_sum(NULL));\n\treturn 0;\n}",
+     "expected": "0\n"
+    },
+    {
+     "name": "single node",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *root = new_node(5);\n\tprintf(\"%d\\n\", tree_sum(root));\n\treturn 0;\n}",
+     "expected": "5\n"
+    },
+    {
+     "name": "unbalanced tree",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *root = new_node(10);\n\troot->left = new_node(3);\n\troot->right = new_node(8);\n\tprintf(\"%d\\n\", tree_sum(root));\n\treturn 0;\n}",
+     "expected": "21\n"
+    }
+   ]
+  },
+  {
+   "id": "count-nodes",
+   "title": "Count Nodes",
+   "chapterId": "tree-properties",
+   "content": "## Counting Nodes\n\nTo count how many nodes are in a tree, use the same recursive pattern:\n\n```c\nint count_nodes(struct Node *root) {\n    if (root == NULL) return 0;\n    return 1 + count_nodes(root->left) + count_nodes(root->right);\n}\n```\n\nFor the 7-node tree: 1 + count(left subtree of 3 nodes) + count(right subtree of 3 nodes) = 1 + 3 + 3 = **7**.\n\n### Why This Works\n\nEach recursive call counts a subtree. The base case returns 0 for empty subtrees. Each non-null node contributes exactly 1 to the total.\n\nThis is essentially the same structure as `tree_sum` — instead of summing values, you sum 1 per node.\n\n### Your Task\n\nImplement `int count_nodes(struct Node *root)` that returns the total number of nodes in the tree.",
+   "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *left;\n\tstruct Node *right;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->left = NULL;\n\tn->right = NULL;\n\treturn n;\n}\n\nint count_nodes(struct Node *root) {\n\t// Return total number of nodes\n\treturn 0;\n}\n\nint main() {\n\tstruct Node *root = new_node(4);\n\troot->left = new_node(2);\n\troot->right = new_node(6);\n\troot->left->left = new_node(1);\n\troot->left->right = new_node(3);\n\troot->right->left = new_node(5);\n\troot->right->right = new_node(7);\n\tprintf(\"%d\\n\", count_nodes(root));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *left;\n\tstruct Node *right;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->left = NULL;\n\tn->right = NULL;\n\treturn n;\n}\n\nint count_nodes(struct Node *root) {\n\tif (root == NULL) return 0;\n\treturn 1 + count_nodes(root->left) + count_nodes(root->right);\n}\n\nint main() {\n\tstruct Node *root = new_node(4);\n\troot->left = new_node(2);\n\troot->right = new_node(6);\n\troot->left->left = new_node(1);\n\troot->left->right = new_node(3);\n\troot->right->left = new_node(5);\n\troot->right->right = new_node(7);\n\tprintf(\"%d\\n\", count_nodes(root));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "7-node tree has 7 nodes",
+     "expected": "7\n"
+    },
+    {
+     "name": "empty tree",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%d\\n\", count_nodes(NULL));\n\treturn 0;\n}",
+     "expected": "0\n"
+    },
+    {
+     "name": "single node",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *root = new_node(1);\n\tprintf(\"%d\\n\", count_nodes(root));\n\treturn 0;\n}",
+     "expected": "1\n"
+    },
+    {
+     "name": "three-node tree",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *root = new_node(1);\n\troot->left = new_node(2);\n\troot->right = new_node(3);\n\tprintf(\"%d\\n\", count_nodes(root));\n\treturn 0;\n}",
+     "expected": "3\n"
+    }
+   ]
+  },
+  {
+   "id": "height",
+   "title": "Tree Height",
+   "chapterId": "tree-properties",
+   "content": "## Tree Height\n\nThe **height** of a tree is the number of nodes on the longest path from root to a leaf.\n\n```\n        4         ← height 3\n       / \\\n      2   6       ← height 2\n     / \\ / \\\n    1  3 5  7    ← height 1 (leaves)\n```\n\nHeight of an empty tree is 0. Height of a single node is 1.\n\n### Implementation\n\nAt each node, compute the height of both subtrees and take the larger one:\n\n```c\nint height(struct Node *root) {\n    if (root == NULL) return 0;\n    int lh = height(root->left);\n    int rh = height(root->right);\n    return 1 + (lh > rh ? lh : rh);\n}\n```\n\nThe ternary `(lh > rh ? lh : rh)` gives the maximum of the two heights. Adding 1 counts the current node.\n\n### Example\n\nFor the 7-node tree: `height(4)` = 1 + max(`height(2)`, `height(6)`).\n- `height(2)` = 1 + max(`height(1)`, `height(3)`) = 1 + max(1, 1) = 2\n- `height(6)` = 1 + max(`height(5)`, `height(7)`) = 1 + max(1, 1) = 2\n\nSo `height(4)` = 1 + max(2, 2) = **3**.\n\n### Your Task\n\nImplement `int height(struct Node *root)` that returns the height of the tree.",
+   "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *left;\n\tstruct Node *right;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->left = NULL;\n\tn->right = NULL;\n\treturn n;\n}\n\nint height(struct Node *root) {\n\t// Return height of the tree (0 for NULL, 1 for leaf)\n\treturn 0;\n}\n\nint main() {\n\tstruct Node *root = new_node(4);\n\troot->left = new_node(2);\n\troot->right = new_node(6);\n\troot->left->left = new_node(1);\n\troot->left->right = new_node(3);\n\troot->right->left = new_node(5);\n\troot->right->right = new_node(7);\n\tprintf(\"%d\\n\", height(root));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *left;\n\tstruct Node *right;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->left = NULL;\n\tn->right = NULL;\n\treturn n;\n}\n\nint height(struct Node *root) {\n\tif (root == NULL) return 0;\n\tint lh = height(root->left);\n\tint rh = height(root->right);\n\treturn 1 + (lh > rh ? lh : rh);\n}\n\nint main() {\n\tstruct Node *root = new_node(4);\n\troot->left = new_node(2);\n\troot->right = new_node(6);\n\troot->left->left = new_node(1);\n\troot->left->right = new_node(3);\n\troot->right->left = new_node(5);\n\troot->right->right = new_node(7);\n\tprintf(\"%d\\n\", height(root));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "balanced 7-node tree has height 3",
+     "expected": "3\n"
+    },
+    {
+     "name": "empty tree has height 0",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%d\\n\", height(NULL));\n\treturn 0;\n}",
+     "expected": "0\n"
+    },
+    {
+     "name": "single node has height 1",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *root = new_node(1);\n\tprintf(\"%d\\n\", height(root));\n\treturn 0;\n}",
+     "expected": "1\n"
+    },
+    {
+     "name": "left-skewed chain of 4",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *root = new_node(1);\n\troot->left = new_node(2);\n\troot->left->left = new_node(3);\n\troot->left->left->left = new_node(4);\n\tprintf(\"%d\\n\", height(root));\n\treturn 0;\n}",
+     "expected": "4\n"
+    }
+   ]
+  },
+  {
+   "id": "count-leaves",
+   "title": "Count Leaves",
+   "chapterId": "tree-properties",
+   "content": "## Counting Leaf Nodes\n\nA **leaf node** is a node with no children — both `left` and `right` are `NULL`.\n\n```\n        4\n       / \\\n      2   6\n     / \\ / \\\n    1  3 5  7   ← these 4 are leaves\n```\n\n### Implementation\n\n```c\nint count_leaves(struct Node *root) {\n    if (root == NULL) return 0;\n    if (root->left == NULL && root->right == NULL) return 1;\n    return count_leaves(root->left) + count_leaves(root->right);\n}\n```\n\nThree cases:\n1. **NULL** — empty subtree, contributes 0 leaves.\n2. **Leaf** — no children, contributes 1.\n3. **Internal node** — has at least one child, leaves are in the subtrees.\n\n### Your Task\n\nImplement `int count_leaves(struct Node *root)` that returns the number of leaf nodes in the tree.",
+   "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *left;\n\tstruct Node *right;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->left = NULL;\n\tn->right = NULL;\n\treturn n;\n}\n\nint count_leaves(struct Node *root) {\n\t// Return number of nodes with no children\n\treturn 0;\n}\n\nint main() {\n\tstruct Node *root = new_node(4);\n\troot->left = new_node(2);\n\troot->right = new_node(6);\n\troot->left->left = new_node(1);\n\troot->left->right = new_node(3);\n\troot->right->left = new_node(5);\n\troot->right->right = new_node(7);\n\tprintf(\"%d\\n\", count_leaves(root));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *left;\n\tstruct Node *right;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->left = NULL;\n\tn->right = NULL;\n\treturn n;\n}\n\nint count_leaves(struct Node *root) {\n\tif (root == NULL) return 0;\n\tif (root->left == NULL && root->right == NULL) return 1;\n\treturn count_leaves(root->left) + count_leaves(root->right);\n}\n\nint main() {\n\tstruct Node *root = new_node(4);\n\troot->left = new_node(2);\n\troot->right = new_node(6);\n\troot->left->left = new_node(1);\n\troot->left->right = new_node(3);\n\troot->right->left = new_node(5);\n\troot->right->right = new_node(7);\n\tprintf(\"%d\\n\", count_leaves(root));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "7-node tree has 4 leaves",
+     "expected": "4\n"
+    },
+    {
+     "name": "single node is a leaf",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *root = new_node(1);\n\tprintf(\"%d\\n\", count_leaves(root));\n\treturn 0;\n}",
+     "expected": "1\n"
+    },
+    {
+     "name": "empty tree has 0 leaves",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%d\\n\", count_leaves(NULL));\n\treturn 0;\n}",
+     "expected": "0\n"
+    },
+    {
+     "name": "root with one child",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *root = new_node(1);\n\troot->left = new_node(2);\n\tprintf(\"%d\\n\", count_leaves(root));\n\treturn 0;\n}",
+     "expected": "1\n"
+    }
+   ]
+  },
+  {
+   "id": "bst-insert",
+   "title": "BST Insert",
+   "chapterId": "bst",
+   "content": "## Binary Search Tree\n\nA **Binary Search Tree (BST)** is a binary tree with one rule:\n- Every node's value is **greater** than all values in its left subtree.\n- Every node's value is **less** than all values in its right subtree.\n\n```\n        5\n       / \\\n      3   7\n     / \\ / \\\n    1  4 6  8\n```\n\nThis property makes search, insert, and delete operations efficient — each step cuts the remaining search space in half.\n\n### Inserting a Value\n\nTo insert a value, walk down the tree following BST rules until you find an empty spot:\n\n```c\nstruct Node *bst_insert(struct Node *root, int val) {\n    if (root == NULL) return new_node(val);\n    if (val < root->val)\n        root->left = bst_insert(root->left, val);\n    else if (val > root->val)\n        root->right = bst_insert(root->right, val);\n    return root;\n}\n```\n\nDuplicates are ignored (neither left nor right branch taken).\n\n### Verifying with Inorder\n\nAfter inserting into a BST, an inorder traversal always yields sorted output:\n\nInsert 5, 3, 7, 1, 4 → inorder gives 1, 3, 4, 5, 7.\n\n### Your Task\n\nImplement `struct Node *bst_insert(struct Node *root, int val)` that inserts `val` into the BST rooted at `root` and returns the (possibly new) root.",
+   "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *left;\n\tstruct Node *right;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->left = NULL;\n\tn->right = NULL;\n\treturn n;\n}\n\nvoid inorder(struct Node *root) {\n\tif (root == NULL) return;\n\tinorder(root->left);\n\tprintf(\"%d\\n\", root->val);\n\tinorder(root->right);\n}\n\nstruct Node *bst_insert(struct Node *root, int val) {\n\t// Insert val into the BST, return root\n\treturn root;\n}\n\nint main() {\n\tstruct Node *root = NULL;\n\troot = bst_insert(root, 5);\n\troot = bst_insert(root, 3);\n\troot = bst_insert(root, 7);\n\troot = bst_insert(root, 1);\n\troot = bst_insert(root, 4);\n\tinorder(root);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *left;\n\tstruct Node *right;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->left = NULL;\n\tn->right = NULL;\n\treturn n;\n}\n\nvoid inorder(struct Node *root) {\n\tif (root == NULL) return;\n\tinorder(root->left);\n\tprintf(\"%d\\n\", root->val);\n\tinorder(root->right);\n}\n\nstruct Node *bst_insert(struct Node *root, int val) {\n\tif (root == NULL) return new_node(val);\n\tif (val < root->val)\n\t\troot->left = bst_insert(root->left, val);\n\telse if (val > root->val)\n\t\troot->right = bst_insert(root->right, val);\n\treturn root;\n}\n\nint main() {\n\tstruct Node *root = NULL;\n\troot = bst_insert(root, 5);\n\troot = bst_insert(root, 3);\n\troot = bst_insert(root, 7);\n\troot = bst_insert(root, 1);\n\troot = bst_insert(root, 4);\n\tinorder(root);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "insert 5,3,7,1,4 → sorted inorder",
+     "expected": "1\n3\n4\n5\n7\n"
+    },
+    {
+     "name": "single insert",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *root = NULL;\n\troot = bst_insert(root, 10);\n\tinorder(root);\n\treturn 0;\n}",
+     "expected": "10\n"
+    },
+    {
+     "name": "insert in reverse order",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *root = NULL;\n\troot = bst_insert(root, 5);\n\troot = bst_insert(root, 4);\n\troot = bst_insert(root, 3);\n\troot = bst_insert(root, 2);\n\troot = bst_insert(root, 1);\n\tinorder(root);\n\treturn 0;\n}",
+     "expected": "1\n2\n3\n4\n5\n"
+    },
+    {
+     "name": "duplicates ignored",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *root = NULL;\n\troot = bst_insert(root, 3);\n\troot = bst_insert(root, 3);\n\troot = bst_insert(root, 3);\n\tinorder(root);\n\treturn 0;\n}",
+     "expected": "3\n"
+    }
+   ]
+  },
+  {
+   "id": "bst-search",
+   "title": "BST Search",
+   "chapterId": "bst",
+   "content": "## Searching a BST\n\nThe BST property makes search efficient. At each node, you only need to check one subtree:\n\n```\n        5\n       / \\\n      3   7\n     / \\ / \\\n    1  4 6  8\n```\n\nTo search for **6**: start at 5. 6 > 5, go right to 7. 6 < 7, go left to 6. Found!\n\nTo search for **9**: 9 > 5, right. 9 > 7, right. 9 > 8, right → NULL. Not found.\n\nEach step eliminates half the tree (on average). This is O(log n) for balanced trees.\n\n### Implementation\n\n```c\nint bst_search(struct Node *root, int val) {\n    if (root == NULL) return 0;\n    if (val == root->val) return 1;\n    if (val < root->val) return bst_search(root->left, val);\n    return bst_search(root->right, val);\n}\n```\n\nReturns 1 if found, 0 if not.\n\n### Your Task\n\nImplement `int bst_search(struct Node *root, int val)` that returns 1 if `val` is in the BST, 0 otherwise.",
+   "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *left;\n\tstruct Node *right;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->left = NULL;\n\tn->right = NULL;\n\treturn n;\n}\n\nstruct Node *bst_insert(struct Node *root, int val) {\n\tif (root == NULL) return new_node(val);\n\tif (val < root->val)\n\t\troot->left = bst_insert(root->left, val);\n\telse if (val > root->val)\n\t\troot->right = bst_insert(root->right, val);\n\treturn root;\n}\n\nint bst_search(struct Node *root, int val) {\n\t// Return 1 if val is in the BST, 0 otherwise\n\treturn 0;\n}\n\nint main() {\n\tstruct Node *root = NULL;\n\troot = bst_insert(root, 5);\n\troot = bst_insert(root, 3);\n\troot = bst_insert(root, 7);\n\troot = bst_insert(root, 1);\n\troot = bst_insert(root, 4);\n\tprintf(\"%d\\n\", bst_search(root, 3));\n\tprintf(\"%d\\n\", bst_search(root, 6));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *left;\n\tstruct Node *right;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->left = NULL;\n\tn->right = NULL;\n\treturn n;\n}\n\nstruct Node *bst_insert(struct Node *root, int val) {\n\tif (root == NULL) return new_node(val);\n\tif (val < root->val)\n\t\troot->left = bst_insert(root->left, val);\n\telse if (val > root->val)\n\t\troot->right = bst_insert(root->right, val);\n\treturn root;\n}\n\nint bst_search(struct Node *root, int val) {\n\tif (root == NULL) return 0;\n\tif (val == root->val) return 1;\n\tif (val < root->val) return bst_search(root->left, val);\n\treturn bst_search(root->right, val);\n}\n\nint main() {\n\tstruct Node *root = NULL;\n\troot = bst_insert(root, 5);\n\troot = bst_insert(root, 3);\n\troot = bst_insert(root, 7);\n\troot = bst_insert(root, 1);\n\troot = bst_insert(root, 4);\n\tprintf(\"%d\\n\", bst_search(root, 3));\n\tprintf(\"%d\\n\", bst_search(root, 6));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "search 3 (found) and 6 (not found)",
+     "expected": "1\n0\n"
+    },
+    {
+     "name": "search root value",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *root = NULL;\n\troot = bst_insert(root, 10);\n\troot = bst_insert(root, 5);\n\troot = bst_insert(root, 15);\n\tprintf(\"%d\\n\", bst_search(root, 10));\n\treturn 0;\n}",
+     "expected": "1\n"
+    },
+    {
+     "name": "search in empty tree",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%d\\n\", bst_search(NULL, 5));\n\treturn 0;\n}",
+     "expected": "0\n"
+    },
+    {
+     "name": "search all inserted values",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *root = NULL;\n\troot = bst_insert(root, 8);\n\troot = bst_insert(root, 4);\n\troot = bst_insert(root, 12);\n\tprintf(\"%d\\n\", bst_search(root, 4));\n\tprintf(\"%d\\n\", bst_search(root, 8));\n\tprintf(\"%d\\n\", bst_search(root, 12));\n\tprintf(\"%d\\n\", bst_search(root, 7));\n\treturn 0;\n}",
+     "expected": "1\n1\n1\n0\n"
+    }
+   ]
+  },
+  {
+   "id": "bst-min-max",
+   "title": "Min and Max",
+   "chapterId": "bst",
+   "content": "## Finding Min and Max in a BST\n\nThe BST property tells you exactly where the minimum and maximum values live:\n\n- **Minimum**: always in the **leftmost** node — keep going left until there's no left child.\n- **Maximum**: always in the **rightmost** node — keep going right until there's no right child.\n\n```\n        5\n       / \\\n      3   7\n     / \\ / \\\n    1  4 6  8\n```\n\nMin = 1 (leftmost), Max = 8 (rightmost).\n\n### Implementation\n\n```c\nint bst_min(struct Node *root) {\n    if (root->left == NULL) return root->val;\n    return bst_min(root->left);\n}\n\nint bst_max(struct Node *root) {\n    if (root->right == NULL) return root->val;\n    return bst_max(root->right);\n}\n```\n\nNo comparison needed — the BST structure guarantees the position of the extremes.\n\n### Your Task\n\nImplement `int bst_min(struct Node *root)` and `int bst_max(struct Node *root)`. Assume the tree is non-empty.",
+   "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *left;\n\tstruct Node *right;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->left = NULL;\n\tn->right = NULL;\n\treturn n;\n}\n\nstruct Node *bst_insert(struct Node *root, int val) {\n\tif (root == NULL) return new_node(val);\n\tif (val < root->val)\n\t\troot->left = bst_insert(root->left, val);\n\telse if (val > root->val)\n\t\troot->right = bst_insert(root->right, val);\n\treturn root;\n}\n\nint bst_min(struct Node *root) {\n\t// Return minimum value in BST\n\treturn 0;\n}\n\nint bst_max(struct Node *root) {\n\t// Return maximum value in BST\n\treturn 0;\n}\n\nint main() {\n\tstruct Node *root = NULL;\n\troot = bst_insert(root, 5);\n\troot = bst_insert(root, 3);\n\troot = bst_insert(root, 7);\n\troot = bst_insert(root, 1);\n\troot = bst_insert(root, 8);\n\tprintf(\"%d\\n\", bst_min(root));\n\tprintf(\"%d\\n\", bst_max(root));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *left;\n\tstruct Node *right;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->left = NULL;\n\tn->right = NULL;\n\treturn n;\n}\n\nstruct Node *bst_insert(struct Node *root, int val) {\n\tif (root == NULL) return new_node(val);\n\tif (val < root->val)\n\t\troot->left = bst_insert(root->left, val);\n\telse if (val > root->val)\n\t\troot->right = bst_insert(root->right, val);\n\treturn root;\n}\n\nint bst_min(struct Node *root) {\n\tif (root->left == NULL) return root->val;\n\treturn bst_min(root->left);\n}\n\nint bst_max(struct Node *root) {\n\tif (root->right == NULL) return root->val;\n\treturn bst_max(root->right);\n}\n\nint main() {\n\tstruct Node *root = NULL;\n\troot = bst_insert(root, 5);\n\troot = bst_insert(root, 3);\n\troot = bst_insert(root, 7);\n\troot = bst_insert(root, 1);\n\troot = bst_insert(root, 8);\n\tprintf(\"%d\\n\", bst_min(root));\n\tprintf(\"%d\\n\", bst_max(root));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "min=1 and max=8",
+     "expected": "1\n8\n"
+    },
+    {
+     "name": "single node is both min and max",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *root = NULL;\n\troot = bst_insert(root, 42);\n\tprintf(\"%d\\n\", bst_min(root));\n\tprintf(\"%d\\n\", bst_max(root));\n\treturn 0;\n}",
+     "expected": "42\n42\n"
+    },
+    {
+     "name": "ascending inserts",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *root = NULL;\n\troot = bst_insert(root, 10);\n\troot = bst_insert(root, 20);\n\troot = bst_insert(root, 30);\n\tprintf(\"%d\\n\", bst_min(root));\n\tprintf(\"%d\\n\", bst_max(root));\n\treturn 0;\n}",
+     "expected": "10\n30\n"
+    },
+    {
+     "name": "min of left-heavy BST",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *root = NULL;\n\troot = bst_insert(root, 50);\n\troot = bst_insert(root, 30);\n\troot = bst_insert(root, 10);\n\troot = bst_insert(root, 60);\n\tprintf(\"%d\\n\", bst_min(root));\n\treturn 0;\n}",
+     "expected": "10\n"
+    }
+   ]
+  },
+  {
+   "id": "is-bst",
+   "title": "Validate BST",
+   "chapterId": "bst-operations",
+   "content": "## Validating a BST\n\nGiven an arbitrary binary tree, how do you check if it satisfies the BST property?\n\nA naive approach — checking that each node's left child is smaller and right child is larger — fails for this tree:\n\n```\n        5\n       / \\\n      1   7\n       \\\n        6    ← 6 > 5, but it's in the left subtree!\n```\n\nEach node must be greater than **everything** in its left subtree and less than **everything** in its right subtree.\n\n### The Min-Max Trick\n\nPass a valid range `[min, max]` down the tree. Each node's value must fall strictly within this range:\n\n```c\nint is_bst(struct Node *root, int min, int max) {\n    if (root == NULL) return 1;\n    if (root->val <= min || root->val >= max) return 0;\n    return is_bst(root->left, min, root->val)\n        && is_bst(root->right, root->val, max);\n}\n```\n\nCall with `is_bst(root, -1000000, 1000000)`.\n\nGoing left narrows the upper bound to `root->val`. Going right narrows the lower bound. This propagates the full BST constraint down every path.\n\n### Your Task\n\nImplement `int is_bst(struct Node *root, int min, int max)` that returns 1 if the subtree is a valid BST with all values in the range (min, max) exclusive, 0 otherwise.",
+   "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *left;\n\tstruct Node *right;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->left = NULL;\n\tn->right = NULL;\n\treturn n;\n}\n\nint is_bst(struct Node *root, int min, int max) {\n\t// Return 1 if valid BST with values in (min, max), else 0\n\treturn 0;\n}\n\nint main() {\n\t// Valid BST\n\tstruct Node *valid = new_node(5);\n\tvalid->left = new_node(3);\n\tvalid->right = new_node(7);\n\tvalid->left->left = new_node(1);\n\tvalid->left->right = new_node(4);\n\tprintf(\"%d\\n\", is_bst(valid, -1000000, 1000000));\n\n\t// Invalid: 6 is in left subtree of 5\n\tstruct Node *invalid = new_node(5);\n\tinvalid->left = new_node(1);\n\tinvalid->left->right = new_node(6);\n\tprintf(\"%d\\n\", is_bst(invalid, -1000000, 1000000));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *left;\n\tstruct Node *right;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->left = NULL;\n\tn->right = NULL;\n\treturn n;\n}\n\nint is_bst(struct Node *root, int min, int max) {\n\tif (root == NULL) return 1;\n\tif (root->val <= min || root->val >= max) return 0;\n\treturn is_bst(root->left, min, root->val)\n\t\t&& is_bst(root->right, root->val, max);\n}\n\nint main() {\n\t// Valid BST\n\tstruct Node *valid = new_node(5);\n\tvalid->left = new_node(3);\n\tvalid->right = new_node(7);\n\tvalid->left->left = new_node(1);\n\tvalid->left->right = new_node(4);\n\tprintf(\"%d\\n\", is_bst(valid, -1000000, 1000000));\n\n\t// Invalid: 6 is in left subtree of 5\n\tstruct Node *invalid = new_node(5);\n\tinvalid->left = new_node(1);\n\tinvalid->left->right = new_node(6);\n\tprintf(\"%d\\n\", is_bst(invalid, -1000000, 1000000));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "valid BST returns 1, invalid returns 0",
+     "expected": "1\n0\n"
+    },
+    {
+     "name": "empty tree is valid BST",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%d\\n\", is_bst(NULL, -1000000, 1000000));\n\treturn 0;\n}",
+     "expected": "1\n"
+    },
+    {
+     "name": "single node is valid BST",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *root = new_node(10);\n\tprintf(\"%d\\n\", is_bst(root, -1000000, 1000000));\n\treturn 0;\n}",
+     "expected": "1\n"
+    },
+    {
+     "name": "right child smaller than root is invalid",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *root = new_node(10);\n\troot->right = new_node(5);\n\tprintf(\"%d\\n\", is_bst(root, -1000000, 1000000));\n\treturn 0;\n}",
+     "expected": "0\n"
+    }
+   ]
+  },
+  {
+   "id": "bst-deletion",
+   "title": "BST Deletion",
+   "chapterId": "bst-operations",
+   "content": "## Deleting from a BST\n\nDeletion is the trickiest BST operation. There are three cases:\n\n### Case 1: Leaf Node (no children)\n\nSimply remove the node by returning NULL to the parent.\n\n```\nDelete 4:       5            5\n               / \\    →     / \\\n              3   7        3   7\n             / \\          /\n            1   4        1\n```\n\n### Case 2: One Child\n\nReplace the node with its only child.\n\n```\nDelete 3:       5            5\n               / \\    →     / \\\n              3   7        1   7\n             /\n            1\n```\n\n### Case 3: Two Children\n\nFind the **in-order successor** (smallest node in the right subtree), copy its value into the node being deleted, then recursively delete the successor.\n\n```\nDelete 5:       5            6\n               / \\    →     / \\\n              3   7        3   7\n             / \\ /        / \\   \\\n            1  4 6       1   4   8\n                  \\\n                   8\n```\n\nThe in-order successor of 5 is 6 (leftmost node in right subtree).\n\n### Finding the Minimum\n\nA helper to find the minimum value in a subtree (used to locate the in-order successor):\n\n```c\nint bst_min(struct Node *root) {\n    while (root->left != NULL)\n        root = root->left;\n    return root->val;\n}\n```\n\n### Your Task\n\nImplement `struct Node *bst_delete(struct Node *root, int val)` that deletes `val` from the BST and returns the new root.",
+   "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *left;\n\tstruct Node *right;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->left = NULL;\n\tn->right = NULL;\n\treturn n;\n}\n\nstruct Node *bst_insert(struct Node *root, int val) {\n\tif (root == NULL) return new_node(val);\n\tif (val < root->val)\n\t\troot->left = bst_insert(root->left, val);\n\telse if (val > root->val)\n\t\troot->right = bst_insert(root->right, val);\n\treturn root;\n}\n\nvoid inorder(struct Node *root) {\n\tif (root == NULL) return;\n\tinorder(root->left);\n\tprintf(\"%d\\n\", root->val);\n\tinorder(root->right);\n}\n\nint bst_min(struct Node *root) {\n\twhile (root->left != NULL)\n\t\troot = root->left;\n\treturn root->val;\n}\n\nstruct Node *bst_delete(struct Node *root, int val) {\n\t// Delete val from the BST, return root\n\treturn root;\n}\n\nint main() {\n\tstruct Node *root = NULL;\n\troot = bst_insert(root, 5);\n\troot = bst_insert(root, 3);\n\troot = bst_insert(root, 7);\n\troot = bst_insert(root, 1);\n\troot = bst_insert(root, 4);\n\troot = bst_delete(root, 3);\n\tinorder(root);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tstruct Node *left;\n\tstruct Node *right;\n};\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->left = NULL;\n\tn->right = NULL;\n\treturn n;\n}\n\nstruct Node *bst_insert(struct Node *root, int val) {\n\tif (root == NULL) return new_node(val);\n\tif (val < root->val)\n\t\troot->left = bst_insert(root->left, val);\n\telse if (val > root->val)\n\t\troot->right = bst_insert(root->right, val);\n\treturn root;\n}\n\nvoid inorder(struct Node *root) {\n\tif (root == NULL) return;\n\tinorder(root->left);\n\tprintf(\"%d\\n\", root->val);\n\tinorder(root->right);\n}\n\nint bst_min(struct Node *root) {\n\twhile (root->left != NULL)\n\t\troot = root->left;\n\treturn root->val;\n}\n\nstruct Node *bst_delete(struct Node *root, int val) {\n\tif (root == NULL) return NULL;\n\tif (val < root->val) {\n\t\troot->left = bst_delete(root->left, val);\n\t} else if (val > root->val) {\n\t\troot->right = bst_delete(root->right, val);\n\t} else {\n\t\tif (root->left == NULL) {\n\t\t\tstruct Node *tmp = root->right;\n\t\t\treturn tmp;\n\t\t} else if (root->right == NULL) {\n\t\t\tstruct Node *tmp = root->left;\n\t\t\treturn tmp;\n\t\t}\n\t\tint succ = bst_min(root->right);\n\t\troot->val = succ;\n\t\troot->right = bst_delete(root->right, succ);\n\t}\n\treturn root;\n}\n\nint main() {\n\tstruct Node *root = NULL;\n\troot = bst_insert(root, 5);\n\troot = bst_insert(root, 3);\n\troot = bst_insert(root, 7);\n\troot = bst_insert(root, 1);\n\troot = bst_insert(root, 4);\n\troot = bst_delete(root, 3);\n\tinorder(root);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "delete node with two children",
+     "expected": "1\n4\n5\n7\n"
+    },
+    {
+     "name": "delete leaf node",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *root = NULL;\n\troot = bst_insert(root, 5);\n\troot = bst_insert(root, 3);\n\troot = bst_insert(root, 7);\n\troot = bst_delete(root, 3);\n\tinorder(root);\n\treturn 0;\n}",
+     "expected": "5\n7\n"
+    },
+    {
+     "name": "delete node with one child",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *root = NULL;\n\troot = bst_insert(root, 5);\n\troot = bst_insert(root, 3);\n\troot = bst_insert(root, 7);\n\troot = bst_insert(root, 1);\n\troot = bst_delete(root, 3);\n\tinorder(root);\n\treturn 0;\n}",
+     "expected": "1\n5\n7\n"
+    },
+    {
+     "name": "delete root node",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *root = NULL;\n\troot = bst_insert(root, 5);\n\troot = bst_insert(root, 3);\n\troot = bst_insert(root, 7);\n\troot = bst_insert(root, 6);\n\troot = bst_insert(root, 8);\n\troot = bst_delete(root, 5);\n\tinorder(root);\n\treturn 0;\n}",
+     "expected": "3\n6\n7\n8\n"
+    }
+   ]
+  },
+  {
+   "id": "avl-tree",
+   "title": "AVL Tree",
+   "chapterId": "bst-operations",
+   "content": "## AVL Tree\n\nAn **AVL tree** is a self-balancing Binary Search Tree. After every insertion or deletion, the tree automatically rebalances itself so that the **balance factor** of every node stays within **-1, 0, or 1**.\n\n### Balance Factor\n\nThe balance factor of a node is the height of its left subtree minus the height of its right subtree:\n\n```\nbalance(node) = height(left) - height(right)\n```\n\nIf `balance > 1`, the tree is **left-heavy**. If `balance < -1`, it is **right-heavy**. Either case requires a rotation.\n\n### Right Rotation (Left-Heavy)\n\nWhen a node is left-heavy and the left child is left-heavy or balanced, perform a **right rotation**:\n\n```\n      30               20\n     /        →       /  \\\n    20               10   30\n   /\n  10\n```\n\n```c\nstruct Node *right_rotate(struct Node *y) {\n    struct Node *x = y->left;\n    struct Node *t = x->right;\n    x->right = y;\n    y->left = t;\n    y->height = 1 + max(get_height(y->left), get_height(y->right));\n    x->height = 1 + max(get_height(x->left), get_height(x->right));\n    return x;\n}\n```\n\n### Left Rotation (Right-Heavy)\n\nWhen a node is right-heavy and the right child is right-heavy or balanced, perform a **left rotation**:\n\n```\n  10                   20\n    \\        →        /  \\\n     20             10   30\n      \\\n       30\n```\n\n### Left-Right and Right-Left Cases\n\nIf the imbalance is a zig-zag (e.g., left child is right-heavy), first rotate the child, then rotate the node. These are the **Left-Right** and **Right-Left** double rotation cases.\n\n### Insert with Rebalancing\n\nAfter a standard BST insert, walk back up and fix any imbalanced node:\n\n1. Update the node's height.\n2. Compute the balance factor.\n3. Apply the appropriate rotation if `|balance| > 1`.\n\n### Your Task\n\nImplement `struct Node *avl_insert(struct Node *root, int val)` that inserts `val` into an AVL tree and returns the new root, keeping the tree balanced after every insertion. Helper functions `get_height`, `max`, `get_balance`, `right_rotate`, and `left_rotate` are provided in the starter code.",
+   "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tint height;\n\tstruct Node *left;\n\tstruct Node *right;\n};\n\nint max(int a, int b) {\n\tif (a > b) return a;\n\treturn b;\n}\n\nint get_height(struct Node *n) {\n\tif (n == NULL) return 0;\n\treturn n->height;\n}\n\nint get_balance(struct Node *n) {\n\tif (n == NULL) return 0;\n\treturn get_height(n->left) - get_height(n->right);\n}\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->height = 1;\n\tn->left = NULL;\n\tn->right = NULL;\n\treturn n;\n}\n\nstruct Node *right_rotate(struct Node *y) {\n\tstruct Node *x = y->left;\n\tstruct Node *t = x->right;\n\tx->right = y;\n\ty->left = t;\n\ty->height = 1 + max(get_height(y->left), get_height(y->right));\n\tx->height = 1 + max(get_height(x->left), get_height(x->right));\n\treturn x;\n}\n\nstruct Node *left_rotate(struct Node *x) {\n\tstruct Node *y = x->right;\n\tstruct Node *t = y->left;\n\ty->left = x;\n\tx->right = t;\n\tx->height = 1 + max(get_height(x->left), get_height(x->right));\n\ty->height = 1 + max(get_height(y->left), get_height(y->right));\n\treturn y;\n}\n\nvoid inorder(struct Node *root) {\n\tif (root == NULL) return;\n\tinorder(root->left);\n\tprintf(\"%d\\n\", root->val);\n\tinorder(root->right);\n}\n\nstruct Node *avl_insert(struct Node *root, int val) {\n\t// Insert val into the AVL tree, return root\n\treturn root;\n}\n\nint main() {\n\tstruct Node *root = NULL;\n\troot = avl_insert(root, 30);\n\troot = avl_insert(root, 20);\n\troot = avl_insert(root, 10);\n\tprintf(\"%d\\n\", root->val);\n\tinorder(root);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n\tint val;\n\tint height;\n\tstruct Node *left;\n\tstruct Node *right;\n};\n\nint max(int a, int b) {\n\tif (a > b) return a;\n\treturn b;\n}\n\nint get_height(struct Node *n) {\n\tif (n == NULL) return 0;\n\treturn n->height;\n}\n\nint get_balance(struct Node *n) {\n\tif (n == NULL) return 0;\n\treturn get_height(n->left) - get_height(n->right);\n}\n\nstruct Node *new_node(int val) {\n\tstruct Node *n = (struct Node *)malloc(sizeof(struct Node));\n\tn->val = val;\n\tn->height = 1;\n\tn->left = NULL;\n\tn->right = NULL;\n\treturn n;\n}\n\nstruct Node *right_rotate(struct Node *y) {\n\tstruct Node *x = y->left;\n\tstruct Node *t = x->right;\n\tx->right = y;\n\ty->left = t;\n\ty->height = 1 + max(get_height(y->left), get_height(y->right));\n\tx->height = 1 + max(get_height(x->left), get_height(x->right));\n\treturn x;\n}\n\nstruct Node *left_rotate(struct Node *x) {\n\tstruct Node *y = x->right;\n\tstruct Node *t = y->left;\n\ty->left = x;\n\tx->right = t;\n\tx->height = 1 + max(get_height(x->left), get_height(x->right));\n\ty->height = 1 + max(get_height(y->left), get_height(y->right));\n\treturn y;\n}\n\nvoid inorder(struct Node *root) {\n\tif (root == NULL) return;\n\tinorder(root->left);\n\tprintf(\"%d\\n\", root->val);\n\tinorder(root->right);\n}\n\nstruct Node *avl_insert(struct Node *root, int val) {\n\tif (root == NULL) return new_node(val);\n\tif (val < root->val)\n\t\troot->left = avl_insert(root->left, val);\n\telse if (val > root->val)\n\t\troot->right = avl_insert(root->right, val);\n\telse\n\t\treturn root;\n\troot->height = 1 + max(get_height(root->left), get_height(root->right));\n\tint balance = get_balance(root);\n\tif (balance > 1 && val < root->left->val)\n\t\treturn right_rotate(root);\n\tif (balance < -1 && val > root->right->val)\n\t\treturn left_rotate(root);\n\tif (balance > 1 && val > root->left->val) {\n\t\troot->left = left_rotate(root->left);\n\t\treturn right_rotate(root);\n\t}\n\tif (balance < -1 && val < root->right->val) {\n\t\troot->right = right_rotate(root->right);\n\t\treturn left_rotate(root);\n\t}\n\treturn root;\n}\n\nint main() {\n\tstruct Node *root = NULL;\n\troot = avl_insert(root, 30);\n\troot = avl_insert(root, 20);\n\troot = avl_insert(root, 10);\n\tprintf(\"%d\\n\", root->val);\n\tinorder(root);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "right rotation on left-left insert",
+     "expected": "20\n10\n20\n30\n"
+    },
+    {
+     "name": "left rotation on right-right insert",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *root = NULL;\n\troot = avl_insert(root, 10);\n\troot = avl_insert(root, 20);\n\troot = avl_insert(root, 30);\n\tprintf(\"%d\\n\", root->val);\n\tinorder(root);\n\treturn 0;\n}",
+     "expected": "20\n10\n20\n30\n"
+    },
+    {
+     "name": "left-right double rotation",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *root = NULL;\n\troot = avl_insert(root, 30);\n\troot = avl_insert(root, 10);\n\troot = avl_insert(root, 20);\n\tprintf(\"%d\\n\", root->val);\n\tinorder(root);\n\treturn 0;\n}",
+     "expected": "20\n10\n20\n30\n"
+    },
+    {
+     "name": "balanced after multiple inserts",
+     "code": "#include <stdio.h>\n#include <stdlib.h>\n{{FUNC}}\nint main() {\n\tstruct Node *root = NULL;\n\troot = avl_insert(root, 10);\n\troot = avl_insert(root, 20);\n\troot = avl_insert(root, 30);\n\troot = avl_insert(root, 40);\n\troot = avl_insert(root, 50);\n\tprintf(\"%d\\n\", root->val);\n\tprintf(\"%d\\n\", get_height(root));\n\tinorder(root);\n\treturn 0;\n}",
+     "expected": "20\n3\n10\n20\n30\n40\n50\n"
+    }
+   ]
+  }
+ ]
+}

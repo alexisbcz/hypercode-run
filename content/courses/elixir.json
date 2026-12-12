@@ -1,0 +1,425 @@
+{
+ "id": "elixir",
+ "title": "Elixir",
+ "description": "Learn Elixir from scratch — pattern matching, functions, modules, pipes, and functional collections. Runs in your browser via a JS transpiler.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><defs><linearGradient id=\"elixirGrad\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#9B59B6\"></stop><stop offset=\"100%\" stop-color=\"#6E4AFF\"></stop></linearGradient></defs><ellipse cx=\"16\" cy=\"17\" rx=\"10\" ry=\"13\" fill=\"url(#elixirGrad)\"></ellipse><ellipse cx=\"16\" cy=\"9\" rx=\"6\" ry=\"8\" fill=\"#B07FFF\" opacity=\"0.7\"></ellipse></svg>",
+ "language": "elixir",
+ "runtimeLabel": "JS Transpiler",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "foundations",
+   "title": "Foundations"
+  },
+  {
+   "id": "control-flow",
+   "title": "Control Flow"
+  },
+  {
+   "id": "functions",
+   "title": "Functions"
+  },
+  {
+   "id": "collections",
+   "title": "Collections"
+  },
+  {
+   "id": "functional",
+   "title": "Functional Patterns"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why Elixir?\n\nElixir is a dynamic, functional language built on the Erlang VM (BEAM). It was designed for building scalable, fault-tolerant, distributed systems — and it does so with a syntax that feels clean and expressive.\n\n- **Functional** — immutable data, first-class functions, and pattern matching everywhere.\n- **Concurrent** — lightweight processes (not OS threads) communicate via message passing, making concurrency straightforward.\n- **Fault-tolerant** — the \"let it crash\" philosophy and OTP supervisors enable self-healing systems.\n- **Extensible** — macros let you extend the language itself; Phoenix, Ecto, and Nerves are built on this power.\n\n## The Story\n\nElixir was created by José Valim in 2011. Valim was a core contributor to Ruby on Rails who wanted the developer experience of Ruby with the performance and fault-tolerance of Erlang. The result was Elixir: a language that feels approachable but runs on a battle-tested runtime powering systems like WhatsApp (2 million connections per server) and Ericsson's telecommunications infrastructure.\n\nElixir 1.0 was released in 2014. Today it powers Discord, PagerDuty, Bleacher Report, and many other high-traffic applications.\n\n## What You Will Learn\n\nThis course has **15 lessons** organized into **5 chapters**:\n\n1. **Foundations** — Hello World, variables, atoms, strings, and numbers.\n2. **Control Flow** — Pattern matching with `=`, `case` expressions, `if`, and `cond`.\n3. **Functions** — Anonymous functions, `fn` syntax, capture `&`, modules, `def`, and the pipe operator `|>`.\n4. **Collections** — Lists, `hd`/`tl`, `++`, the `Enum` module, tuples, and maps.\n5. **Functional Patterns** — Recursion and multi-head function clauses.\n\nAll code runs entirely in your browser via a JavaScript transpiler — no installation required.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## What's Next\n\nYou now know the core of Elixir. Here are the natural next steps:\n\n- **OTP** — GenServer, Supervisor, and Application behaviours for building concurrent, fault-tolerant systems.\n- **Phoenix** — the web framework for Elixir. Real-time channels via WebSockets make it ideal for live, interactive apps.\n- **Ecto** — the database wrapper and query DSL. Works with PostgreSQL, MySQL, and SQLite.\n- **LiveView** — Phoenix LiveView lets you build rich, real-time UIs without writing JavaScript.\n- **Nerves** — build and deploy embedded software on devices like Raspberry Pi using Elixir.\n\n## Resources\n\n- [Elixir Official Documentation](https://elixir-lang.org/docs.html) — the official language guide and API reference.\n- [Elixir School](https://elixirschool.com/) — free, community-maintained lessons covering all of Elixir.\n- [Programming Elixir](https://pragprog.com/titles/elixir16/programming-elixir-1-6/) by Dave Thomas — the classic book on Elixir by the Pragmatic Programmer.\n- [The Phoenix Framework](https://www.phoenixframework.org/) — build production-ready web apps and APIs.\n- [Exercism Elixir Track](https://exercism.org/tracks/elixir) — practice problems with mentoring.\n"
+ },
+ "lessons": [
+  {
+   "id": "hello-world",
+   "title": "Hello, World!",
+   "chapterId": "foundations",
+   "content": "## Your First Elixir Program\n\nElixir uses `IO.puts` to print output with a newline.\n\n```elixir\nIO.puts(\"Hello, World!\")\n```\n\n- `IO` is the built-in input/output module\n- `puts` stands for \"put string\" — it prints and adds a newline\n- Strings are enclosed in double quotes\n\n## Your Turn\n\nPrint `Hello, Elixir!` to the output.\n",
+   "starterCode": "IO.puts(\"Hello, Elixir!\")\n",
+   "solution": "IO.puts(\"Hello, Elixir!\")\n",
+   "tests": [
+    {
+     "name": "prints \"Hello, Elixir!\"",
+     "expected": "Hello, Elixir!\n"
+    },
+    {
+     "name": "prints multiple lines",
+     "code": "IO.puts(\"Hello, Elixir!\")\nIO.puts(\"Welcome to functional programming!\")\n",
+     "expected": "Hello, Elixir!\nWelcome to functional programming!\n"
+    },
+    {
+     "name": "prints an empty string",
+     "code": "IO.puts(\"\")\n",
+     "expected": "\n"
+    }
+   ]
+  },
+  {
+   "id": "variables",
+   "title": "Variables & Atoms",
+   "chapterId": "foundations",
+   "content": "## Variables\n\nIn Elixir, you bind values to names using `=`. Variables start with a lowercase letter.\n\n```elixir\nname = \"Alice\"\nage = 30\nactive = true\nIO.puts(name)\nIO.puts(age)\nIO.puts(active)\n```\n\n## Atoms\n\nAtoms are constants whose value is their own name. They start with a colon.\n\n```elixir\nstatus = :ok\nIO.puts(status)\n```\n\nAtoms like `:ok`, `:error`, and `:not_found` are used extensively in Elixir for tagging results.\n\n## Your Turn\n\nCreate variables:\n- `name` = `\"Alice\"`\n- `age` = `30`\n- `active` = `true`\n- `status` = `:ok`\n\nPrint each one with `IO.puts`.\n",
+   "starterCode": "name = \"Alice\"\nage = 30\nactive = true\nstatus = :ok\nIO.puts(name)\nIO.puts(age)\nIO.puts(active)\nIO.puts(status)\n",
+   "solution": "name = \"Alice\"\nage = 30\nactive = true\nstatus = :ok\nIO.puts(name)\nIO.puts(age)\nIO.puts(active)\nIO.puts(status)\n",
+   "tests": [
+    {
+     "name": "prints name, age, active, status",
+     "expected": "Alice\n30\ntrue\nok\n"
+    },
+    {
+     "name": "numeric and string variables",
+     "code": "count = 42\nlabel = \"items\"\nIO.puts(count)\nIO.puts(label)\n",
+     "expected": "42\nitems\n"
+    },
+    {
+     "name": "boolean false and atom",
+     "code": "flag = false\nIO.puts(flag)\ncolor = :blue\nIO.puts(color)\n",
+     "expected": "false\nblue\n"
+    }
+   ]
+  },
+  {
+   "id": "strings",
+   "title": "Strings",
+   "chapterId": "foundations",
+   "content": "## String Interpolation\n\nUse `#{expr}` inside double-quoted strings to embed expressions.\n\n```elixir\nlang = \"Elixir\"\nIO.puts(\"Hello, #{lang}!\")\n```\n\n## String Functions\n\nThe `String` module provides common operations:\n\n```elixir\nIO.puts(String.length(\"hello\"))    # 5\nIO.puts(String.upcase(\"hello\"))    # HELLO\nIO.puts(String.reverse(\"hello\"))   # olleh\n```\n\n## Your Turn\n\nGiven `lang = \"Elixir\"`:\n1. Print `\"Hello, Elixir!\"` using interpolation\n2. Print the length of `\"Elixir\"` (6)\n3. Print `\"ELIXIR\"` using `String.upcase`\n4. Print `\"rixilE\"` using `String.reverse`\n",
+   "starterCode": "lang = \"Elixir\"\nIO.puts(\"Hello, #{lang}!\")\nIO.puts(String.length(lang))\nIO.puts(String.upcase(lang))\nIO.puts(String.reverse(lang))\n",
+   "solution": "lang = \"Elixir\"\nIO.puts(\"Hello, #{lang}!\")\nIO.puts(String.length(lang))\nIO.puts(String.upcase(lang))\nIO.puts(String.reverse(lang))\n",
+   "tests": [
+    {
+     "name": "string interpolation and operations",
+     "expected": "Hello, Elixir!\n6\nELIXIR\nrixilE\n"
+    },
+    {
+     "name": "interpolation with arithmetic",
+     "code": "age = 25\nIO.puts(\"I am #{age + 5} years old\")\n",
+     "expected": "I am 30 years old\n"
+    },
+    {
+     "name": "String.downcase and String.contains?",
+     "code": "IO.puts(String.downcase(\"HELLO\"))\nIO.puts(String.length(\"\"))\nIO.puts(String.reverse(\"abcba\"))\n",
+     "expected": "hello\n0\nabcba\n"
+    }
+   ]
+  },
+  {
+   "id": "numbers",
+   "title": "Numbers",
+   "chapterId": "foundations",
+   "content": "## Arithmetic\n\nElixir supports standard arithmetic operators:\n\n```elixir\nIO.puts(10 + 3)   # 13\nIO.puts(10 - 3)   # 7\nIO.puts(10 * 3)   # 30\n```\n\n## Integer Division and Remainder\n\nUse `div/2` for integer division and `rem/2` for remainder:\n\n```elixir\nIO.puts(div(10, 3))   # 3\nIO.puts(rem(10, 3))   # 1\n```\n\n## Floats\n\nUse `Float.round/2` to round to a given number of decimal places:\n\n```elixir\nIO.puts(Float.round(3.14159, 2))   # 3.14\n```\n\n## Your Turn\n\nPrint:\n1. `10 + 3` = 13\n2. `10 - 3` = 7\n3. `10 * 3` = 30\n4. `div(10, 3)` = 3\n5. `rem(10, 3)` = 1\n6. `Float.round(3.14159, 2)` = 3.14\n",
+   "starterCode": "IO.puts(10 + 3)\nIO.puts(10 - 3)\nIO.puts(10 * 3)\nIO.puts(div(10, 3))\nIO.puts(rem(10, 3))\nIO.puts(Float.round(3.14159, 2))\n",
+   "solution": "IO.puts(10 + 3)\nIO.puts(10 - 3)\nIO.puts(10 * 3)\nIO.puts(div(10, 3))\nIO.puts(rem(10, 3))\nIO.puts(Float.round(3.14159, 2))\n",
+   "tests": [
+    {
+     "name": "arithmetic, div, rem, float round",
+     "expected": "13\n7\n30\n3\n1\n3.14\n"
+    },
+    {
+     "name": "negative numbers and zero division edge",
+     "code": "IO.puts(div(7, 2))\nIO.puts(rem(7, 2))\nIO.puts(-5 + 3)\nIO.puts(abs(-10))\n",
+     "expected": "3\n1\n-2\n10\n"
+    },
+    {
+     "name": "float rounding to different precision",
+     "code": "IO.puts(Float.round(2.71828, 3))\nIO.puts(Float.round(9.999, 1))\nIO.puts(0 * 100)\n",
+     "expected": "2.718\n10\n0\n"
+    }
+   ]
+  },
+  {
+   "id": "pattern-matching",
+   "title": "Pattern Matching",
+   "chapterId": "control-flow",
+   "content": "## The Match Operator\n\nIn Elixir, `=` is the **match operator**, not just assignment. It binds variables on the left to values on the right.\n\n```elixir\nx = 10\nIO.puts(x)   # 10\n```\n\n## Tuple Destructuring\n\nYou can match tuples to extract values:\n\n```elixir\n{a, b} = {10, 20}\nIO.puts(a)   # 10\nIO.puts(b)   # 20\n```\n\n## List Destructuring\n\nMatch list head and tail with `[head | tail]`:\n\n```elixir\n[first | rest] = [1, 2, 3, 4]\nIO.puts(first)          # 1\nIO.puts(length(rest))   # 3\n```\n\n## Your Turn\n\n1. Match `{a, b} = {10, 20}` and print both values\n2. Match `[first | rest] = [1, 2, 3, 4]` and print `first` and `length(rest)`\n",
+   "starterCode": "{a, b} = {10, 20}\nIO.puts(a)\nIO.puts(b)\n[first | rest] = [1, 2, 3, 4]\nIO.puts(first)\nIO.puts(length(rest))\n",
+   "solution": "{a, b} = {10, 20}\nIO.puts(a)\nIO.puts(b)\n[first | rest] = [1, 2, 3, 4]\nIO.puts(first)\nIO.puts(length(rest))\n",
+   "tests": [
+    {
+     "name": "tuple and list destructuring",
+     "expected": "10\n20\n1\n3\n"
+    },
+    {
+     "name": "three-element tuple destructuring",
+     "code": "{a, b, c} = {100, 200, 300}\nIO.puts(a)\nIO.puts(b)\nIO.puts(c)\n",
+     "expected": "100\n200\n300\n"
+    },
+    {
+     "name": "list head/tail with two elements",
+     "code": "[h | t] = [42, 99]\nIO.puts(h)\nIO.puts(length(t))\nIO.puts(hd(t))\n",
+     "expected": "42\n1\n99\n"
+    }
+   ]
+  },
+  {
+   "id": "case",
+   "title": "Case Expressions",
+   "chapterId": "control-flow",
+   "content": "## case\n\nThe `case` expression matches a value against a series of patterns:\n\n```elixir\nn = 2\nresult = case n do\n  1 -> \"one\"\n  2 -> \"two\"\n  _ -> \"other\"\nend\nIO.puts(result)   # two\n```\n\nThe `_` wildcard matches anything.\n\n## Matching Atoms\n\n`case` works great with atom results:\n\n```elixir\nday = :saturday\nresult = case day do\n  :monday -> \"weekday\"\n  :tuesday -> \"weekday\"\n  :saturday -> \"weekend\"\n  :sunday -> \"weekend\"\n  _ -> \"weekday\"\nend\nIO.puts(result)   # weekend\n```\n\n## Your Turn\n\n1. Match `n = 2` in a case, print `\"two\"`\n2. Match `day = :saturday` in a case, print `\"weekend\"`\n",
+   "starterCode": "n = 2\nresult = case n do\n  1 -> \"one\"\n  2 -> \"two\"\n  _ -> \"other\"\nend\nIO.puts(result)\n\nday = :saturday\nlabel = case day do\n  :saturday -> \"weekend\"\n  :sunday -> \"weekend\"\n  _ -> \"weekday\"\nend\nIO.puts(label)\n",
+   "solution": "n = 2\nresult = case n do\n  1 -> \"one\"\n  2 -> \"two\"\n  _ -> \"other\"\nend\nIO.puts(result)\n\nday = :saturday\nlabel = case day do\n  :saturday -> \"weekend\"\n  :sunday -> \"weekend\"\n  _ -> \"weekday\"\nend\nIO.puts(label)\n",
+   "tests": [
+    {
+     "name": "case matching integers and atoms",
+     "expected": "two\nweekend\n"
+    },
+    {
+     "name": "case with wildcard fallthrough",
+     "code": "n = 99\nresult = case n do\n  1 -> \"one\"\n  2 -> \"two\"\n  _ -> \"other\"\nend\nIO.puts(result)\n",
+     "expected": "other\n"
+    },
+    {
+     "name": "case matching first clause",
+     "code": "day = :sunday\nlabel = case day do\n  :saturday -> \"weekend\"\n  :sunday -> \"weekend\"\n  _ -> \"weekday\"\nend\nIO.puts(label)\n\nday2 = :monday\nlabel2 = case day2 do\n  :saturday -> \"weekend\"\n  :sunday -> \"weekend\"\n  _ -> \"weekday\"\nend\nIO.puts(label2)\n",
+     "expected": "weekend\nweekday\n"
+    }
+   ]
+  },
+  {
+   "id": "conditionals",
+   "title": "Conditionals",
+   "chapterId": "control-flow",
+   "content": "## if/else\n\nElixir's `if` is an expression that returns a value:\n\n```elixir\nx = 15\nlabel = if x > 10 do\n  \"big\"\nelse\n  \"small\"\nend\nIO.puts(label)   # big\n```\n\n## cond\n\n`cond` checks multiple conditions in order, like a chain of if/else if:\n\n```elixir\nscore = 82\ngrade = cond do\n  score >= 90 -> \"A\"\n  score >= 80 -> \"B\"\n  score >= 70 -> \"C\"\n  true -> \"F\"\nend\nIO.puts(grade)   # B\n```\n\nThe final `true ->` is the catch-all clause.\n\n## Your Turn\n\n1. If `x = 15`, use `if` to print `\"big\"` (x > 10) or `\"small\"`\n2. If `score = 82`, use `cond` to print the letter grade (`\"B\"`)\n",
+   "starterCode": "x = 15\nlabel = if x > 10 do\n  \"big\"\nelse\n  \"small\"\nend\nIO.puts(label)\n\nscore = 82\ngrade = cond do\n  score >= 90 -> \"A\"\n  score >= 80 -> \"B\"\n  score >= 70 -> \"C\"\n  true -> \"F\"\nend\nIO.puts(grade)\n",
+   "solution": "x = 15\nlabel = if x > 10 do\n  \"big\"\nelse\n  \"small\"\nend\nIO.puts(label)\n\nscore = 82\ngrade = cond do\n  score >= 90 -> \"A\"\n  score >= 80 -> \"B\"\n  score >= 70 -> \"C\"\n  true -> \"F\"\nend\nIO.puts(grade)\n",
+   "tests": [
+    {
+     "name": "if/else and cond",
+     "expected": "big\nB\n"
+    },
+    {
+     "name": "if/else takes else branch",
+     "code": "x = 5\nlabel = if x > 10 do\n  \"big\"\nelse\n  \"small\"\nend\nIO.puts(label)\n",
+     "expected": "small\n"
+    },
+    {
+     "name": "cond with boundary scores",
+     "code": "score = 90\ngrade = cond do\n  score >= 90 -> \"A\"\n  score >= 80 -> \"B\"\n  score >= 70 -> \"C\"\n  true -> \"F\"\nend\nIO.puts(grade)\n\nscore2 = 50\ngrade2 = cond do\n  score2 >= 90 -> \"A\"\n  score2 >= 80 -> \"B\"\n  score2 >= 70 -> \"C\"\n  true -> \"F\"\nend\nIO.puts(grade2)\n",
+     "expected": "A\nF\n"
+    }
+   ]
+  },
+  {
+   "id": "anonymous",
+   "title": "Anonymous Functions",
+   "chapterId": "functions",
+   "content": "## fn...end\n\nAnonymous functions are created with `fn` and called with a dot:\n\n```elixir\ndouble = fn x -> x * 2 end\nIO.puts(double.(5))   # 10\n```\n\nThe dot `.` is required when calling anonymous functions in Elixir.\n\n## Capture Syntax &\n\nThe `&` shorthand lets you write compact anonymous functions:\n\n```elixir\nadd = &(&1 + &2)\nIO.puts(add.(3, 4))   # 7\n```\n\n`&1`, `&2` refer to the first and second arguments.\n\n## Your Turn\n\n1. Create `double = fn x -> x * 2 end` and print `double.(5)` → 10\n2. Create `add = &(&1 + &2)` and print `add.(3, 4)` → 7\n3. Create `square = &(&1 * &1)` and print `square.(6)` → 36\n",
+   "starterCode": "double = fn x -> x * 2 end\nIO.puts(double.(5))\n\nadd = &(&1 + &2)\nIO.puts(add.(3, 4))\n\nsquare = &(&1 * &1)\nIO.puts(square.(6))\n",
+   "solution": "double = fn x -> x * 2 end\nIO.puts(double.(5))\n\nadd = &(&1 + &2)\nIO.puts(add.(3, 4))\n\nsquare = &(&1 * &1)\nIO.puts(square.(6))\n",
+   "tests": [
+    {
+     "name": "fn and & capture",
+     "expected": "10\n7\n36\n"
+    },
+    {
+     "name": "anonymous function with zero",
+     "code": "double = fn x -> x * 2 end\nIO.puts(double.(0))\nIO.puts(double.(-3))\n",
+     "expected": "0\n-6\n"
+    },
+    {
+     "name": "capture syntax with subtraction",
+     "code": "subtract = &(&1 - &2)\nIO.puts(subtract.(10, 3))\nIO.puts(subtract.(5, 5))\n",
+     "expected": "7\n0\n"
+    }
+   ]
+  },
+  {
+   "id": "modules",
+   "title": "Modules & Functions",
+   "chapterId": "functions",
+   "content": "## defmodule\n\nElixir code is organized into modules. Use `defmodule` to define one:\n\n```elixir\ndefmodule Math do\n  def square(x) do\n    x * x\n  end\nend\n\nIO.puts(Math.square(4))   # 16\n```\n\n## Named Functions\n\n`def` defines a public function inside a module. You call it with `Module.function()`.\n\nShort functions can use the inline `do:` syntax:\n\n```elixir\ndefmodule Math do\n  def cube(x), do: x * x * x\nend\n\nIO.puts(Math.cube(3))   # 27\n```\n\n## Your Turn\n\nDefine a `Math` module with:\n1. `square(x)` — returns x squared\n2. `cube(x)` — returns x cubed\n\nPrint `Math.square(4)` → 16 and `Math.cube(3)` → 27\n",
+   "starterCode": "defmodule Math do\n  def square(x) do\n    x * x\n  end\n\n  def cube(x), do: x * x * x\nend\n\nIO.puts(Math.square(4))\nIO.puts(Math.cube(3))\n",
+   "solution": "defmodule Math do\n  def square(x) do\n    x * x\n  end\n\n  def cube(x), do: x * x * x\nend\n\nIO.puts(Math.square(4))\nIO.puts(Math.cube(3))\n",
+   "tests": [
+    {
+     "name": "defmodule with square and cube",
+     "expected": "16\n27\n"
+    },
+    {
+     "name": "square of zero and one",
+     "code": "{{FUNC}}\nIO.puts(Math.square(0))\nIO.puts(Math.square(1))\n",
+     "expected": "0\n1\n"
+    },
+    {
+     "name": "cube of negative number",
+     "code": "{{FUNC}}\nIO.puts(Math.cube(2))\nIO.puts(Math.cube(10))\n",
+     "expected": "8\n1000\n"
+    }
+   ]
+  },
+  {
+   "id": "pipe",
+   "title": "Pipe Operator",
+   "chapterId": "functions",
+   "content": "## |>\n\nThe pipe operator `|>` passes the result of one expression as the first argument to the next. It makes data transformation pipelines readable:\n\nWithout pipe:\n```elixir\nString.upcase(String.reverse(\"hello world\"))\n```\n\nWith pipe:\n```elixir\n\"hello world\"\n|> String.reverse()\n|> String.upcase()\n```\n\nBoth produce `\"DLROW OLLEH\"`.\n\n## Your Turn\n\nUse the pipe operator to:\n1. Start with `\"hello world\"`\n2. Reverse it with `String.reverse`\n3. Uppercase it with `String.upcase`\n4. Print the result with `IO.puts`\n",
+   "starterCode": "\"hello world\"\n|> String.reverse()\n|> String.upcase()\n|> IO.puts()\n",
+   "solution": "\"hello world\"\n|> String.reverse()\n|> String.upcase()\n|> IO.puts()\n",
+   "tests": [
+    {
+     "name": "pipe through reverse and upcase",
+     "expected": "DLROW OLLEH\n"
+    },
+    {
+     "name": "pipe with String.length",
+     "code": "result = \"elixir\" |> String.upcase()\nIO.puts(result)\n",
+     "expected": "ELIXIR\n"
+    },
+    {
+     "name": "pipe through trim and downcase",
+     "code": "\"  HELLO  \"\n|> String.trim()\n|> String.downcase()\n|> IO.puts()\n",
+     "expected": "hello\n"
+    }
+   ]
+  },
+  {
+   "id": "lists",
+   "title": "Lists",
+   "chapterId": "collections",
+   "content": "## Lists\n\nLists are ordered collections in Elixir:\n\n```elixir\nnums = [1, 2, 3, 4]\nIO.puts(length(nums))   # 4\n```\n\n## hd and tl\n\n`hd` returns the head (first element), `tl` returns the tail (rest):\n\n```elixir\nIO.puts(hd([1, 2, 3]))   # 1\nIO.puts(length(tl([1, 2, 3])))   # 2\n```\n\n## Concatenation with ++\n\n```elixir\na = [1, 2, 3]\nb = [4, 5, 6, 7]\nIO.puts(Enum.sum(a ++ b))   # 28\n```\n\n## Your Turn\n\nGiven `nums = [1, 2, 3, 4, 5]`:\n1. Print `length(nums)` → 5\n2. Print `hd(nums)` → 1\n3. Print `length(tl(nums))` → 4\n4. Print `Enum.sum(nums ++ [6, 7])` → 28\n",
+   "starterCode": "nums = [1, 2, 3, 4, 5]\nIO.puts(length(nums))\nIO.puts(hd(nums))\nIO.puts(length(tl(nums)))\nextended = nums ++ [6, 7]\nIO.puts(Enum.sum(extended))\n",
+   "solution": "nums = [1, 2, 3, 4, 5]\nIO.puts(length(nums))\nIO.puts(hd(nums))\nIO.puts(length(tl(nums)))\nextended = nums ++ [6, 7]\nIO.puts(Enum.sum(extended))\n",
+   "tests": [
+    {
+     "name": "length, head, tail, and concatenation with sum",
+     "expected": "5\n1\n4\n28\n"
+    },
+    {
+     "name": "single-element list head and tail",
+     "code": "one = [42]\nIO.puts(hd(one))\nIO.puts(length(tl(one)))\n",
+     "expected": "42\n0\n"
+    },
+    {
+     "name": "concatenating empty list",
+     "code": "a = [1, 2, 3]\nb = a ++ []\nIO.puts(length(b))\nIO.puts(Enum.sum(b))\n",
+     "expected": "3\n6\n"
+    }
+   ]
+  },
+  {
+   "id": "enum",
+   "title": "Enum",
+   "chapterId": "collections",
+   "content": "## Enum\n\nThe `Enum` module provides functions for working with collections:\n\n## map\n\n`Enum.map` applies a function to each element:\n\n```elixir\ndoubled = Enum.map([1, 2, 3, 4, 5], fn x -> x * 2 end)\nIO.puts(Enum.join(doubled, \", \"))   # 2, 4, 6, 8, 10\n```\n\n## filter\n\n`Enum.filter` keeps elements matching a condition:\n\n```elixir\nevens = Enum.filter([1, 2, 3, 4, 5], fn x -> rem(x, 2) == 0 end)\nIO.puts(Enum.join(evens, \", \"))   # 2, 4\n```\n\n## reduce\n\n`Enum.reduce` folds a list into a single value:\n\n```elixir\ntotal = Enum.reduce([1, 2, 3, 4, 5], 0, fn x, acc -> acc + x end)\nIO.puts(total)   # 15\n```\n\n## Your Turn\n\nGiven `nums = [1, 2, 3, 4, 5]`:\n1. Map to doubles → `\"2, 4, 6, 8, 10\"`\n2. Filter evens → `\"2, 4\"`\n3. Reduce to sum → `15`\n",
+   "starterCode": "nums = [1, 2, 3, 4, 5]\ndoubled = Enum.map(nums, fn x -> x * 2 end)\nIO.puts(Enum.join(doubled, \", \"))\n\nevens = Enum.filter(nums, fn x -> rem(x, 2) == 0 end)\nIO.puts(Enum.join(evens, \", \"))\n\ntotal = Enum.reduce(nums, 0, fn x, acc -> acc + x end)\nIO.puts(total)\n",
+   "solution": "nums = [1, 2, 3, 4, 5]\ndoubled = Enum.map(nums, fn x -> x * 2 end)\nIO.puts(Enum.join(doubled, \", \"))\n\nevens = Enum.filter(nums, fn x -> rem(x, 2) == 0 end)\nIO.puts(Enum.join(evens, \", \"))\n\ntotal = Enum.reduce(nums, 0, fn x, acc -> acc + x end)\nIO.puts(total)\n",
+   "tests": [
+    {
+     "name": "Enum.map, filter, reduce, join",
+     "expected": "2, 4, 6, 8, 10\n2, 4\n15\n"
+    },
+    {
+     "name": "Enum.sort and Enum.reverse",
+     "code": "sorted = Enum.sort([5, 3, 1, 4, 2])\nIO.puts(Enum.join(sorted, \", \"))\nrev = Enum.reverse([1, 2, 3])\nIO.puts(Enum.join(rev, \", \"))\n",
+     "expected": "1, 2, 3, 4, 5\n3, 2, 1\n"
+    },
+    {
+     "name": "Enum.min, Enum.max, Enum.count",
+     "code": "nums = [10, 20, 30, 40, 50]\nIO.puts(Enum.min(nums))\nIO.puts(Enum.max(nums))\nIO.puts(Enum.count(nums))\n",
+     "expected": "10\n50\n5\n"
+    }
+   ]
+  },
+  {
+   "id": "tuples-maps",
+   "title": "Tuples & Maps",
+   "chapterId": "collections",
+   "content": "## Tuples\n\nTuples are fixed-size ordered collections, created with `{}`:\n\n```elixir\npoint = {3, 4}\nIO.puts(point)   # (3, 4)\n```\n\nDestructure them with pattern matching:\n\n```elixir\n{x, y} = {3, 4}\nIO.puts(x)   # 3\n```\n\n## Maps\n\nMaps store key-value pairs with `%{}`:\n\n```elixir\nperson = %{name: \"Alice\", age: 30}\nIO.puts(person.name)   # Alice\nIO.puts(person.age)    # 30\n```\n\n## Your Turn\n\n1. Create `point = {3, 4}` and print it → `(3, 4)`\n2. Create `person = %{name: \"Alice\", age: 30}`\n3. Print `person.name` → `Alice`\n4. Print `person.age` → `30`\n",
+   "starterCode": "point = {3, 4}\nIO.puts(point)\n\nperson = %{name: \"Alice\", age: 30}\nIO.puts(person.name)\nIO.puts(person.age)\n",
+   "solution": "point = {3, 4}\nIO.puts(point)\n\nperson = %{name: \"Alice\", age: 30}\nIO.puts(person.name)\nIO.puts(person.age)\n",
+   "tests": [
+    {
+     "name": "prints tuple and accesses map fields",
+     "expected": "(3, 4)\nAlice\n30\n"
+    },
+    {
+     "name": "map with updated value",
+     "code": "person = %{name: \"Alice\", age: 30}\nupdated = Map.put(person, :age, 31)\nIO.puts(updated.name)\nIO.puts(updated.age)\n",
+     "expected": "Alice\n31\n"
+    },
+    {
+     "name": "tuple destructuring into variables",
+     "code": "{status, value} = {:ok, 42}\nIO.puts(status)\nIO.puts(value)\n",
+     "expected": "ok\n42\n"
+    }
+   ]
+  },
+  {
+   "id": "recursion",
+   "title": "Recursion",
+   "chapterId": "functional",
+   "content": "## Recursion\n\nElixir uses recursion instead of traditional loops. A recursive function calls itself with a smaller problem.\n\n```elixir\ndefmodule Math do\n  def factorial(0), do: 1\n  def factorial(n), do: n * factorial(n - 1)\nend\n\nIO.puts(Math.factorial(5))   # 120\n```\n\nThe first clause matches `0` (base case), the second matches any other value.\n\n## Sum of a List\n\n```elixir\ndefmodule MyList do\n  def sum([]), do: 0\n  def sum([head | tail]), do: head + sum(tail)\nend\n\nIO.puts(MyList.sum([1, 2, 3, 4, 5]))   # 15\n```\n\n## Your Turn\n\nImplement:\n1. `Math.factorial(5)` → 120\n2. `MyList.sum([1, 2, 3, 4, 5])` → 15\n",
+   "starterCode": "defmodule Math do\n  def factorial(0), do: 1\n  def factorial(n), do: n * factorial(n - 1)\nend\n\ndefmodule MyList do\n  def sum([]), do: 0\n  def sum([head | tail]), do: head + sum(tail)\nend\n\nIO.puts(Math.factorial(5))\nIO.puts(MyList.sum([1, 2, 3, 4, 5]))\n",
+   "solution": "defmodule Math do\n  def factorial(0), do: 1\n  def factorial(n), do: n * factorial(n - 1)\nend\n\ndefmodule MyList do\n  def sum([]), do: 0\n  def sum([head | tail]), do: head + sum(tail)\nend\n\nIO.puts(Math.factorial(5))\nIO.puts(MyList.sum([1, 2, 3, 4, 5]))\n",
+   "tests": [
+    {
+     "name": "factorial and recursive sum",
+     "expected": "120\n15\n"
+    },
+    {
+     "name": "factorial of 0 and 1 (base cases)",
+     "code": "{{FUNC}}\nIO.puts(Math.factorial(0))\nIO.puts(Math.factorial(1))\nIO.puts(Math.factorial(3))\n",
+     "expected": "1\n1\n6\n"
+    },
+    {
+     "name": "sum of empty and single-element list",
+     "code": "{{FUNC}}\nIO.puts(MyList.sum([]))\nIO.puts(MyList.sum([100]))\nIO.puts(MyList.sum([10, 20, 30]))\n",
+     "expected": "0\n100\n60\n"
+    }
+   ]
+  },
+  {
+   "id": "multihead",
+   "title": "Multi-Head Functions",
+   "chapterId": "functional",
+   "content": "## Pattern Matching in Function Heads\n\nElixir allows multiple clauses for the same function, each matching different patterns:\n\n```elixir\ndefmodule Handler do\n  def handle({:ok, value}), do: \"Success: #{value}\"\n  def handle({:error, reason}), do: \"Error: #{reason}\"\n  def handle(_), do: \"Unknown\"\nend\n```\n\nElixir tries each clause top to bottom until one matches.\n\n## Using It\n\n```elixir\nIO.puts(Handler.handle({:ok, 42}))          # Success: 42\nIO.puts(Handler.handle({:error, \"not found\"}))  # Error: not found\nIO.puts(Handler.handle(:something_else))    # Unknown\n```\n\nThis pattern is fundamental to Elixir — it replaces if/else chains with declarative matching.\n\n## Your Turn\n\nImplement the `Handler` module above and print all three results.\n",
+   "starterCode": "defmodule Handler do\n  def handle({:ok, value}), do: \"Success: #{value}\"\n  def handle({:error, reason}), do: \"Error: #{reason}\"\n  def handle(_), do: \"Unknown\"\nend\n\nIO.puts(Handler.handle({:ok, 42}))\nIO.puts(Handler.handle({:error, \"not found\"}))\nIO.puts(Handler.handle(:something_else))\n",
+   "solution": "defmodule Handler do\n  def handle({:ok, value}), do: \"Success: #{value}\"\n  def handle({:error, reason}), do: \"Error: #{reason}\"\n  def handle(_), do: \"Unknown\"\nend\n\nIO.puts(Handler.handle({:ok, 42}))\nIO.puts(Handler.handle({:error, \"not found\"}))\nIO.puts(Handler.handle(:something_else))\n",
+   "tests": [
+    {
+     "name": "multi-head function pattern matching",
+     "expected": "Success: 42\nError: not found\nUnknown\n"
+    },
+    {
+     "name": "handle ok with string value",
+     "code": "{{FUNC}}\nIO.puts(Handler.handle({:ok, \"hello\"}))\nIO.puts(Handler.handle({:ok, 0}))\n",
+     "expected": "Success: hello\nSuccess: 0\n"
+    },
+    {
+     "name": "handle error with different reasons",
+     "code": "{{FUNC}}\nIO.puts(Handler.handle({:error, \"timeout\"}))\nIO.puts(Handler.handle({:error, 404}))\nIO.puts(Handler.handle(:unknown))\n",
+     "expected": "Error: timeout\nError: 404\nUnknown\n"
+    }
+   ]
+  },
+  {
+   "id": "comprehensions",
+   "title": "Comprehensions & Streams",
+   "chapterId": "functional",
+   "content": "## Comprehensions\n\nElixir's `for` comprehension lets you transform and filter collections concisely:\n\n```elixir\n# Basic comprehension — doubles each element\ndoubled = for x <- [1, 2, 3, 4], do: x * 2\nIO.inspect(doubled)   # [2, 4, 6, 8]\n```\n\n### Generators and Filters\n\nA comprehension can have multiple **generators** (the `x <- list` part) and **filters** (boolean expressions):\n\n```elixir\n# Filter: only even numbers\nevens = for x <- 1..10, rem(x, 2) == 0, do: x\nIO.inspect(evens)   # [2, 4, 6, 8, 10]\n```\n\nMultiple generators produce a cartesian product:\n\n```elixir\npairs = for x <- [1, 2], y <- [:a, :b], do: {x, y}\n# [{1, :a}, {1, :b}, {2, :a}, {2, :b}]\n```\n\n## Streams\n\nWhile `Enum` functions are **eager** (they process the entire collection immediately), the `Stream` module provides **lazy** evaluation — elements are computed only when needed:\n\n```elixir\nresult = [1, 2, 3, 4, 5]\n  |> Stream.map(fn x -> x * 2 end)\n  |> Stream.filter(fn x -> x > 4 end)\n  |> Enum.to_list()\nIO.inspect(result)   # [6, 8, 10]\n```\n\nStreams are useful when working with large or infinite data — they avoid creating intermediate lists.\n\n```elixir\n# Stream.take pulls only what's needed\nfirst_five = Stream.iterate(1, fn x -> x + 1 end) |> Enum.take(5)\nIO.inspect(first_five)   # [1, 2, 3, 4, 5]\n```\n\n## Your Turn\n\n1. Use a `for` comprehension to square only the odd numbers from `[1, 2, 3, 4, 5]`\n2. Use `Stream.map` and `Stream.filter` with `Enum.to_list` to triple numbers and keep those > 6\n3. Use `Stream.iterate` with `Enum.take` to get the first 5 powers of 2 starting from 1\n",
+   "starterCode": "# 1. Comprehension: square odd numbers from [1, 2, 3, 4, 5]\nodds_squared = for x <- [1, 2, 3, 4, 5], rem(x, 2) == 1, do: x * x\nIO.inspect(odds_squared)\n\n# 2. Stream pipeline: triple, then keep > 6\nresult = [1, 2, 3, 4, 5]\n  |> Stream.map(fn x -> x * 3 end)\n  |> Stream.filter(fn x -> x > 6 end)\n  |> Enum.to_list()\nIO.inspect(result)\n\n# 3. Stream.iterate: first 5 powers of 2\npowers = Stream.iterate(1, fn x -> x * 2 end) |> Enum.take(5)\nIO.inspect(powers)\n",
+   "solution": "# 1. Comprehension: square odd numbers from [1, 2, 3, 4, 5]\nodds_squared = for x <- [1, 2, 3, 4, 5], rem(x, 2) == 1, do: x * x\nIO.inspect(odds_squared)\n\n# 2. Stream pipeline: triple, then keep > 6\nresult = [1, 2, 3, 4, 5]\n  |> Stream.map(fn x -> x * 3 end)\n  |> Stream.filter(fn x -> x > 6 end)\n  |> Enum.to_list()\nIO.inspect(result)\n\n# 3. Stream.iterate: first 5 powers of 2\npowers = Stream.iterate(1, fn x -> x * 2 end) |> Enum.take(5)\nIO.inspect(powers)\n",
+   "tests": [
+    {
+     "name": "for comprehension with filter",
+     "expected": "[1, 9, 25]\n[9, 12, 15]\n[1, 2, 4, 8, 16]\n"
+    },
+    {
+     "name": "for comprehension with multiple generators",
+     "code": "pairs = for x <- [1, 2], y <- [10, 20], do: x + y\nIO.inspect(pairs)\n",
+     "expected": "[11, 21, 12, 22]\n"
+    },
+    {
+     "name": "Stream.map and Enum.take from infinite stream",
+     "code": "squares = Stream.iterate(1, fn x -> x + 1 end)\n  |> Stream.map(fn x -> x * x end)\n  |> Enum.take(4)\nIO.inspect(squares)\n",
+     "expected": "[1, 4, 9, 16]\n"
+    }
+   ]
+  }
+ ]
+}

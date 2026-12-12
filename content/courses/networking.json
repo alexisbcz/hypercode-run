@@ -1,0 +1,462 @@
+{
+ "id": "networking",
+ "title": "Networking",
+ "description": "Learn computer networking from scratch — sockets, protocols, TCP/IP, HTTP, and DNS. Build working network programs in JavaScript.",
+ "icon": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" class=\"shrink-0 text-muted-foreground/40 transition-all group-hover:text-foreground group-hover:translate-x-0.5\"><path d=\"M6 3.5L10.5 8L6 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+ "language": "javascript",
+ "runtimeLabel": "Node.js",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "basics",
+   "title": "Network Fundamentals"
+  },
+  {
+   "id": "protocols",
+   "title": "Protocols"
+  },
+  {
+   "id": "sockets",
+   "title": "Socket Programming"
+  },
+  {
+   "id": "advanced",
+   "title": "Advanced Networking"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why Networking?\n\nComputer networking is the foundation of the modern internet. Understanding how data travels between machines — from raw sockets to HTTP requests — is essential for every software engineer.\n\n- **Protocols** — learn how TCP, UDP, IP, HTTP, and DNS work under the hood.\n- **Sockets** — build client-server programs that communicate over the network.\n- **Hands-on** — every lesson runs real networking code in your browser.\n\n## What You Will Learn\n\n- How the internet protocol stack works (physical → application layer)\n- TCP connections, handshakes, and reliable delivery\n- UDP datagrams and when to use them\n- HTTP request/response lifecycle\n- DNS resolution and domain name lookups\n- Building simple network services\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## What's Next\n\nYou have completed the Networking course. You now understand how data moves across networks — from raw packets to application-layer protocols.\n\n## Go Deeper\n\n- **Network programming** — build production servers with Node.js or Go.\n- **Security** — explore TLS, HTTPS, and certificate management.\n- **Distributed systems** — study consensus algorithms, replication, and fault tolerance.\n- **Wireshark** — capture and analyze real network traffic.\n"
+ },
+ "lessons": [
+  {
+   "id": "ip-addresses",
+   "title": "IP Addresses",
+   "chapterId": "basics",
+   "content": "## IP Addresses\n\nAn **IP address** (Internet Protocol address) is a unique numerical label assigned to each device on a network. IPv4 addresses consist of four **octets** — numbers from 0 to 255 — separated by dots.\n\n### Structure\n\n```\n192.168.1.1\n │    │  │ │\n │    │  │ └─ Host (octet 4)\n │    │  └─── Host (octet 3)\n │    └────── Network (octet 2)\n └─────────── Network (octet 1)\n```\n\nEach octet is an 8-bit number (0–255), so an IPv4 address is 32 bits total.\n\n### Special Addresses\n\n| Address | Purpose |\n|---------|---------|\n| `127.0.0.1` | Loopback (localhost) |\n| `0.0.0.0` | Unspecified / default route |\n| `255.255.255.255` | Broadcast |\n| `10.x.x.x` | Private (Class A) |\n| `192.168.x.x` | Private (Class C) |\n\n### Validation\n\nA valid IPv4 address must:\n1. Have exactly 4 octets separated by dots\n2. Each octet must be a number between 0 and 255\n3. No leading zeros (e.g., `01.02.03.04` is invalid)\n\n### Your Task\n\nImplement `parseIPv4(str)` that takes a string and returns an object with:\n- `valid`: boolean indicating if the IP is valid\n- `octets`: array of 4 numbers (or empty array if invalid)\n- `type`: one of `\"loopback\"`, `\"private\"`, `\"broadcast\"`, or `\"public\"` (or `\"invalid\"` if not valid)",
+   "starterCode": "function parseIPv4(str) {\n\t// Your implementation here\n}\n\nconst r1 = parseIPv4(\"192.168.1.1\");\nconsole.log(r1.valid + \" \" + r1.octets.join(\".\") + \" \" + r1.type);\n\nconst r2 = parseIPv4(\"127.0.0.1\");\nconsole.log(r2.valid + \" \" + r2.octets.join(\".\") + \" \" + r2.type);\n\nconst r3 = parseIPv4(\"256.1.1.1\");\nconsole.log(r3.valid + \" \" + r3.type);\n",
+   "solution": "function parseIPv4(str) {\n\tconst parts = str.split(\".\");\n\tif (parts.length !== 4) return { valid: false, octets: [], type: \"invalid\" };\n\n\tconst octets = [];\n\tfor (const p of parts) {\n\t\tif (!/^\\d+$/.test(p)) return { valid: false, octets: [], type: \"invalid\" };\n\t\tif (p.length > 1 && p[0] === \"0\") return { valid: false, octets: [], type: \"invalid\" };\n\t\tconst n = Number(p);\n\t\tif (n < 0 || n > 255) return { valid: false, octets: [], type: \"invalid\" };\n\t\toctets.push(n);\n\t}\n\n\tlet type = \"public\";\n\tif (octets[0] === 127) type = \"loopback\";\n\telse if (octets[0] === 10) type = \"private\";\n\telse if (octets[0] === 172 && octets[1] >= 16 && octets[1] <= 31) type = \"private\";\n\telse if (octets[0] === 192 && octets[1] === 168) type = \"private\";\n\telse if (octets.every(o => o === 255)) type = \"broadcast\";\n\n\treturn { valid: true, octets, type };\n}\n\nconst r1 = parseIPv4(\"192.168.1.1\");\nconsole.log(r1.valid + \" \" + r1.octets.join(\".\") + \" \" + r1.type);\n\nconst r2 = parseIPv4(\"127.0.0.1\");\nconsole.log(r2.valid + \" \" + r2.octets.join(\".\") + \" \" + r2.type);\n\nconst r3 = parseIPv4(\"256.1.1.1\");\nconsole.log(r3.valid + \" \" + r3.type);\n",
+   "tests": [
+    {
+     "name": "parses valid IPs and detects types",
+     "expected": "true 192.168.1.1 private\ntrue 127.0.0.1 loopback\nfalse invalid\n"
+    },
+    {
+     "name": "detects broadcast address",
+     "code": "{{FUNC}}\nconst r = parseIPv4(\"255.255.255.255\");\nconsole.log(r.valid + \" \" + r.type);",
+     "expected": "true broadcast\n"
+    },
+    {
+     "name": "rejects leading zeros",
+     "code": "{{FUNC}}\nconst r = parseIPv4(\"01.02.03.04\");\nconsole.log(r.valid + \" \" + r.type);",
+     "expected": "false invalid\n"
+    },
+    {
+     "name": "detects public address",
+     "code": "{{FUNC}}\nconst r = parseIPv4(\"8.8.8.8\");\nconsole.log(r.valid + \" \" + r.type);",
+     "expected": "true public\n"
+    }
+   ]
+  },
+  {
+   "id": "binary-and-hex",
+   "title": "Binary & Hexadecimal",
+   "chapterId": "basics",
+   "content": "## Binary & Hexadecimal in Networking\n\nNetwork addresses and data are fundamentally binary. Understanding binary and hexadecimal notation is essential for working with IP addresses, subnet masks, and MAC addresses.\n\n### Binary Representation\n\nEach IPv4 octet is an 8-bit binary number:\n\n```\n192 = 11000000\n168 = 10101000\n  1 = 00000001\n```\n\n### Hexadecimal\n\nHexadecimal (base 16) uses digits 0-9 and letters A-F. Each hex digit represents 4 bits:\n\n```\n0x0 = 0000    0x8 = 1000\n0x1 = 0001    0x9 = 1001\n0x2 = 0010    0xA = 1010\n0x3 = 0011    0xB = 1011\n0x4 = 0100    0xC = 1100\n0x5 = 0101    0xD = 1101\n0x6 = 0110    0xE = 1110\n0x7 = 0111    0xF = 1111\n```\n\n### MAC Addresses\n\nMAC addresses are 48-bit hardware addresses written in hexadecimal:\n`AA:BB:CC:DD:EE:FF`\n\n### Your Task\n\nImplement three functions:\n- `ipToBinary(ip)` — converts an IPv4 string to its 32-bit binary representation (dotted, 8 bits per octet)\n- `ipToHex(ip)` — converts an IPv4 string to hexadecimal (e.g., `\"C0A80101\"`)\n- `binaryToIp(bin)` — converts a dotted binary string back to an IPv4 address",
+   "starterCode": "function ipToBinary(ip) {\n\t// Your implementation here\n}\n\nfunction ipToHex(ip) {\n\t// Your implementation here\n}\n\nfunction binaryToIp(bin) {\n\t// Your implementation here\n}\n\nconsole.log(ipToBinary(\"192.168.1.1\"));\nconsole.log(ipToHex(\"192.168.1.1\"));\nconsole.log(binaryToIp(\"11000000.10101000.00000001.00000001\"));\n",
+   "solution": "function ipToBinary(ip) {\n\treturn ip.split(\".\").map(o => Number(o).toString(2).padStart(8, \"0\")).join(\".\");\n}\n\nfunction ipToHex(ip) {\n\treturn ip.split(\".\").map(o => Number(o).toString(16).toUpperCase().padStart(2, \"0\")).join(\"\");\n}\n\nfunction binaryToIp(bin) {\n\treturn bin.split(\".\").map(b => parseInt(b, 2)).join(\".\");\n}\n\nconsole.log(ipToBinary(\"192.168.1.1\"));\nconsole.log(ipToHex(\"192.168.1.1\"));\nconsole.log(binaryToIp(\"11000000.10101000.00000001.00000001\"));\n",
+   "tests": [
+    {
+     "name": "converts IP to binary and hex, and back",
+     "expected": "11000000.10101000.00000001.00000001\nC0A80101\n192.168.1.1\n"
+    },
+    {
+     "name": "converts 10.0.0.1 to binary",
+     "code": "{{FUNC}}\nconsole.log(ipToBinary(\"10.0.0.1\"));",
+     "expected": "00001010.00000000.00000000.00000001\n"
+    },
+    {
+     "name": "converts 255.255.255.0 to hex",
+     "code": "{{FUNC}}\nconsole.log(ipToHex(\"255.255.255.0\"));",
+     "expected": "FFFFFF00\n"
+    },
+    {
+     "name": "round-trip conversion",
+     "code": "{{FUNC}}\nconst ip = \"172.16.254.1\";\nconst result = binaryToIp(ipToBinary(ip));\nconsole.log(result === ip);",
+     "expected": "true\n"
+    }
+   ]
+  },
+  {
+   "id": "subnets",
+   "title": "Subnet Masks & CIDR",
+   "chapterId": "basics",
+   "content": "## Subnet Masks & CIDR\n\nA **subnet mask** determines which portion of an IP address identifies the network and which identifies the host. **CIDR** (Classless Inter-Domain Routing) notation uses a slash followed by the number of network bits.\n\n### Subnet Mask Basics\n\n```\nIP:      192.168.1.100\nMask:    255.255.255.0   (/24)\nNetwork: 192.168.1.0\nHost:    0.0.0.100\n```\n\nThe network address is obtained by ANDing the IP with the mask. The broadcast address has all host bits set to 1.\n\n### CIDR Notation\n\n| CIDR | Subnet Mask | Hosts |\n|------|-------------|-------|\n| /8   | 255.0.0.0 | 16,777,214 |\n| /16  | 255.255.0.0 | 65,534 |\n| /24  | 255.255.255.0 | 254 |\n| /28  | 255.255.255.240 | 14 |\n| /32  | 255.255.255.255 | 1 |\n\nNumber of usable hosts = 2^(32 - prefix) - 2 (excluding network and broadcast addresses).\n\n### Your Task\n\nImplement `subnetInfo(cidr)` that takes a CIDR string (e.g., `\"192.168.1.100/24\"`) and returns an object with:\n- `networkAddress`: the network address\n- `broadcastAddress`: the broadcast address\n- `subnetMask`: dotted-decimal mask\n- `usableHosts`: number of usable host addresses",
+   "starterCode": "function subnetInfo(cidr) {\n\t// Your implementation here\n}\n\nconst info = subnetInfo(\"192.168.1.100/24\");\nconsole.log(\"Network: \" + info.networkAddress);\nconsole.log(\"Broadcast: \" + info.broadcastAddress);\nconsole.log(\"Mask: \" + info.subnetMask);\nconsole.log(\"Hosts: \" + info.usableHosts);\n",
+   "solution": "function subnetInfo(cidr) {\n\tconst [ipStr, prefixStr] = cidr.split(\"/\");\n\tconst prefix = Number(prefixStr);\n\tconst octets = ipStr.split(\".\").map(Number);\n\n\tconst ip = (octets[0] << 24 | octets[1] << 16 | octets[2] << 8 | octets[3]) >>> 0;\n\tconst mask = prefix === 0 ? 0 : (0xFFFFFFFF << (32 - prefix)) >>> 0;\n\tconst network = (ip & mask) >>> 0;\n\tconst broadcast = (network | (~mask >>> 0)) >>> 0;\n\tconst usableHosts = prefix >= 31 ? (prefix === 32 ? 1 : 2) : Math.pow(2, 32 - prefix) - 2;\n\n\tconst toIp = (n) => [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join(\".\");\n\n\treturn {\n\t\tnetworkAddress: toIp(network),\n\t\tbroadcastAddress: toIp(broadcast),\n\t\tsubnetMask: toIp(mask),\n\t\tusableHosts,\n\t};\n}\n\nconst info = subnetInfo(\"192.168.1.100/24\");\nconsole.log(\"Network: \" + info.networkAddress);\nconsole.log(\"Broadcast: \" + info.broadcastAddress);\nconsole.log(\"Mask: \" + info.subnetMask);\nconsole.log(\"Hosts: \" + info.usableHosts);\n",
+   "tests": [
+    {
+     "name": "computes /24 subnet info",
+     "expected": "Network: 192.168.1.0\nBroadcast: 192.168.1.255\nMask: 255.255.255.0\nHosts: 254\n"
+    },
+    {
+     "name": "computes /28 subnet info",
+     "code": "{{FUNC}}\nconst info = subnetInfo(\"10.0.0.50/28\");\nconsole.log(info.networkAddress);\nconsole.log(info.broadcastAddress);\nconsole.log(info.usableHosts);",
+     "expected": "10.0.0.48\n10.0.0.63\n14\n"
+    },
+    {
+     "name": "computes /16 subnet info",
+     "code": "{{FUNC}}\nconst info = subnetInfo(\"172.16.5.130/16\");\nconsole.log(info.networkAddress);\nconsole.log(info.subnetMask);\nconsole.log(info.usableHosts);",
+     "expected": "172.16.0.0\n255.255.0.0\n65534\n"
+    },
+    {
+     "name": "computes /32 single host",
+     "code": "{{FUNC}}\nconst info = subnetInfo(\"8.8.8.8/32\");\nconsole.log(info.networkAddress);\nconsole.log(info.broadcastAddress);\nconsole.log(info.usableHosts);",
+     "expected": "8.8.8.8\n8.8.8.8\n1\n"
+    }
+   ]
+  },
+  {
+   "id": "ports-and-protocols",
+   "title": "Ports & Protocols",
+   "chapterId": "basics",
+   "content": "## Ports & Protocols\n\nA **port** is a 16-bit number (0–65535) that identifies a specific process or service on a host. Combined with an IP address, a port forms a **socket address** — the endpoint for network communication.\n\n### Port Ranges\n\n| Range | Name | Description |\n|-------|------|-------------|\n| 0–1023 | Well-known | Assigned to common services (HTTP, SSH, DNS) |\n| 1024–49151 | Registered | Used by applications (MySQL, PostgreSQL) |\n| 49152–65535 | Dynamic/Ephemeral | Temporary client-side ports |\n\n### Common Ports\n\n| Port | Protocol | Service |\n|------|----------|---------|\n| 22 | TCP | SSH |\n| 53 | UDP/TCP | DNS |\n| 80 | TCP | HTTP |\n| 443 | TCP | HTTPS |\n| 3306 | TCP | MySQL |\n| 5432 | TCP | PostgreSQL |\n| 6379 | TCP | Redis |\n| 8080 | TCP | HTTP Alternate |\n\n### Your Task\n\nImplement two functions:\n- `portInfo(port)` — returns an object with `range` (`\"well-known\"`, `\"registered\"`, or `\"dynamic\"`) and `service` (known service name or `\"unknown\"`)\n- `parseSocketAddress(addr)` — parses a string like `\"192.168.1.1:8080\"` into `{ ip, port, service, range }`",
+   "starterCode": "function portInfo(port) {\n\t// Your implementation here\n}\n\nfunction parseSocketAddress(addr) {\n\t// Your implementation here\n}\n\nconst p1 = portInfo(80);\nconsole.log(p1.range + \" \" + p1.service);\n\nconst p2 = portInfo(5432);\nconsole.log(p2.range + \" \" + p2.service);\n\nconst s = parseSocketAddress(\"192.168.1.1:443\");\nconsole.log(s.ip + \":\" + s.port + \" \" + s.service);\n",
+   "solution": "function portInfo(port) {\n\tconst services = {\n\t\t22: \"SSH\", 53: \"DNS\", 80: \"HTTP\", 443: \"HTTPS\",\n\t\t3306: \"MySQL\", 5432: \"PostgreSQL\", 6379: \"Redis\", 8080: \"HTTP-Alt\"\n\t};\n\n\tlet range;\n\tif (port >= 0 && port <= 1023) range = \"well-known\";\n\telse if (port <= 49151) range = \"registered\";\n\telse range = \"dynamic\";\n\n\treturn { range, service: services[port] || \"unknown\" };\n}\n\nfunction parseSocketAddress(addr) {\n\tconst [ip, portStr] = addr.split(\":\");\n\tconst port = Number(portStr);\n\tconst info = portInfo(port);\n\treturn { ip, port, service: info.service, range: info.range };\n}\n\nconst p1 = portInfo(80);\nconsole.log(p1.range + \" \" + p1.service);\n\nconst p2 = portInfo(5432);\nconsole.log(p2.range + \" \" + p2.service);\n\nconst s = parseSocketAddress(\"192.168.1.1:443\");\nconsole.log(s.ip + \":\" + s.port + \" \" + s.service);\n",
+   "tests": [
+    {
+     "name": "identifies well-known and registered ports",
+     "expected": "well-known HTTP\nregistered PostgreSQL\n192.168.1.1:443 HTTPS\n"
+    },
+    {
+     "name": "identifies dynamic port range",
+     "code": "{{FUNC}}\nconst p = portInfo(50000);\nconsole.log(p.range + \" \" + p.service);",
+     "expected": "dynamic unknown\n"
+    },
+    {
+     "name": "parses socket address with SSH",
+     "code": "{{FUNC}}\nconst s = parseSocketAddress(\"10.0.0.1:22\");\nconsole.log(s.ip + \" \" + s.port + \" \" + s.service + \" \" + s.range);",
+     "expected": "10.0.0.1 22 SSH well-known\n"
+    },
+    {
+     "name": "identifies Redis port",
+     "code": "{{FUNC}}\nconst p = portInfo(6379);\nconsole.log(p.range + \" \" + p.service);",
+     "expected": "registered Redis\n"
+    }
+   ]
+  },
+  {
+   "id": "tcp-handshake",
+   "title": "TCP Three-Way Handshake",
+   "chapterId": "protocols",
+   "content": "## TCP Three-Way Handshake\n\nTCP (Transmission Control Protocol) establishes a reliable connection using a **three-way handshake** before any data is transferred.\n\n### The Handshake\n\n```\nClient                    Server\n  │                         │\n  │──── SYN (seq=x) ──────>│  Step 1: Client sends SYN\n  │                         │\n  │<── SYN-ACK (seq=y, ─── │  Step 2: Server sends SYN-ACK\n  │     ack=x+1)            │\n  │                         │\n  │──── ACK (seq=x+1, ────>│  Step 3: Client sends ACK\n  │     ack=y+1)            │\n  │                         │\n  │    CONNECTION OPEN      │\n```\n\n### Sequence Numbers\n\n- **SYN**: The client picks an initial sequence number `x`\n- **SYN-ACK**: The server picks its own sequence number `y` and acknowledges `x+1`\n- **ACK**: The client acknowledges `y+1`\n\n### TCP States\n\nDuring the handshake, the connection transitions through states:\n1. `CLOSED` -> `SYN_SENT` (client sends SYN)\n2. `LISTEN` -> `SYN_RECEIVED` (server receives SYN, sends SYN-ACK)\n3. `SYN_SENT` -> `ESTABLISHED` (client receives SYN-ACK, sends ACK)\n4. `SYN_RECEIVED` -> `ESTABLISHED` (server receives ACK)\n\n### Your Task\n\nImplement `tcpHandshake(clientSeq, serverSeq)` that simulates the three-way handshake. It should return an array of 3 message objects, each with: `from`, `to`, `flags` (array), `seq`, `ack`.",
+   "starterCode": "function tcpHandshake(clientSeq, serverSeq) {\n\t// Your implementation here\n\t// Return array of 3 message objects\n}\n\nconst messages = tcpHandshake(1000, 5000);\nfor (const m of messages) {\n\tconsole.log(m.from + \"->\" + m.to + \" [\" + m.flags.join(\",\") + \"] seq=\" + m.seq + \" ack=\" + m.ack);\n}\n",
+   "solution": "function tcpHandshake(clientSeq, serverSeq) {\n\treturn [\n\t\t{ from: \"client\", to: \"server\", flags: [\"SYN\"], seq: clientSeq, ack: 0 },\n\t\t{ from: \"server\", to: \"client\", flags: [\"SYN\", \"ACK\"], seq: serverSeq, ack: clientSeq + 1 },\n\t\t{ from: \"client\", to: \"server\", flags: [\"ACK\"], seq: clientSeq + 1, ack: serverSeq + 1 },\n\t];\n}\n\nconst messages = tcpHandshake(1000, 5000);\nfor (const m of messages) {\n\tconsole.log(m.from + \"->\" + m.to + \" [\" + m.flags.join(\",\") + \"] seq=\" + m.seq + \" ack=\" + m.ack);\n}\n",
+   "tests": [
+    {
+     "name": "simulates three-way handshake with seq 1000/5000",
+     "expected": "client->server [SYN] seq=1000 ack=0\nserver->client [SYN,ACK] seq=5000 ack=1001\nclient->server [ACK] seq=1001 ack=5001\n"
+    },
+    {
+     "name": "handshake with seq 0/0",
+     "code": "{{FUNC}}\nconst msgs = tcpHandshake(0, 0);\nfor (const m of msgs) {\n\tconsole.log(\"[\" + m.flags.join(\",\") + \"] seq=\" + m.seq + \" ack=\" + m.ack);\n}",
+     "expected": "[SYN] seq=0 ack=0\n[SYN,ACK] seq=0 ack=1\n[ACK] seq=1 ack=1\n"
+    },
+    {
+     "name": "returns exactly 3 messages",
+     "code": "{{FUNC}}\nconst msgs = tcpHandshake(100, 200);\nconsole.log(msgs.length);\nconsole.log(msgs[0].flags[0]);\nconsole.log(msgs[1].flags.length);",
+     "expected": "3\nSYN\n2\n"
+    }
+   ]
+  },
+  {
+   "id": "udp",
+   "title": "UDP: User Datagram Protocol",
+   "chapterId": "protocols",
+   "content": "## UDP: User Datagram Protocol\n\n**UDP** is a connectionless, lightweight transport protocol. Unlike TCP, it does not guarantee delivery, ordering, or duplicate protection — but it is significantly faster.\n\n### UDP vs TCP\n\n| Feature | TCP | UDP |\n|---------|-----|-----|\n| Connection | Connection-oriented | Connectionless |\n| Reliability | Guaranteed delivery | Best-effort |\n| Ordering | Ordered | Unordered |\n| Overhead | High (headers, handshake) | Low (8-byte header) |\n| Use cases | Web, email, file transfer | Gaming, DNS, video streaming |\n\n### UDP Datagram Header\n\n```\n 0      15 16     31\n+--------+--------+\n| Src Port|Dst Port|\n+--------+--------+\n| Length  |Checksum|\n+--------+--------+\n|      Data       |\n+-----------------+\n```\n\nThe header is only 8 bytes: source port (2), destination port (2), length (2), and checksum (2).\n\n### Checksum\n\nUDP uses a simple checksum to detect corruption. A basic checksum sums all bytes in the data and takes the result modulo 256.\n\n### Your Task\n\nImplement `createUDPDatagram(srcPort, dstPort, data)` that creates a simulated UDP datagram object with:\n- `srcPort`, `dstPort`, `length` (header 8 bytes + data length), `checksum` (sum of char codes mod 256), `data`\n\nAlso implement `verifyChecksum(datagram)` that returns true if the checksum is correct.",
+   "starterCode": "function createUDPDatagram(srcPort, dstPort, data) {\n\t// Your implementation here\n}\n\nfunction verifyChecksum(datagram) {\n\t// Your implementation here\n}\n\nconst dg = createUDPDatagram(12345, 53, \"hello\");\nconsole.log(\"src=\" + dg.srcPort + \" dst=\" + dg.dstPort);\nconsole.log(\"length=\" + dg.length + \" checksum=\" + dg.checksum);\nconsole.log(\"valid=\" + verifyChecksum(dg));\n",
+   "solution": "function createUDPDatagram(srcPort, dstPort, data) {\n\tconst checksum = [...data].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % 256;\n\treturn {\n\t\tsrcPort,\n\t\tdstPort,\n\t\tlength: 8 + data.length,\n\t\tchecksum,\n\t\tdata,\n\t};\n}\n\nfunction verifyChecksum(datagram) {\n\tconst expected = [...datagram.data].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % 256;\n\treturn expected === datagram.checksum;\n}\n\nconst dg = createUDPDatagram(12345, 53, \"hello\");\nconsole.log(\"src=\" + dg.srcPort + \" dst=\" + dg.dstPort);\nconsole.log(\"length=\" + dg.length + \" checksum=\" + dg.checksum);\nconsole.log(\"valid=\" + verifyChecksum(dg));\n",
+   "tests": [
+    {
+     "name": "creates datagram and verifies checksum",
+     "expected": "src=12345 dst=53\nlength=13 checksum=20\nvalid=true\n"
+    },
+    {
+     "name": "calculates correct length",
+     "code": "{{FUNC}}\nconst dg = createUDPDatagram(80, 80, \"abcdef\");\nconsole.log(dg.length);",
+     "expected": "14\n"
+    },
+    {
+     "name": "detects corrupted checksum",
+     "code": "{{FUNC}}\nconst dg = createUDPDatagram(1000, 2000, \"test\");\ndg.checksum = 0;\nconsole.log(verifyChecksum(dg));",
+     "expected": "false\n"
+    },
+    {
+     "name": "handles empty data",
+     "code": "{{FUNC}}\nconst dg = createUDPDatagram(5000, 6000, \"\");\nconsole.log(dg.length + \" \" + dg.checksum + \" \" + verifyChecksum(dg));",
+     "expected": "8 0 true\n"
+    }
+   ]
+  },
+  {
+   "id": "http-request-response",
+   "title": "HTTP Request & Response",
+   "chapterId": "protocols",
+   "content": "## HTTP Request & Response\n\n**HTTP** (HyperText Transfer Protocol) is the foundation of data exchange on the web. It follows a request-response model where a client sends a request and a server returns a response.\n\n### HTTP Request Structure\n\n```\nGET /index.html HTTP/1.1\nHost: www.example.com\nUser-Agent: Mozilla/5.0\nAccept: text/html\n\n```\n\nA request has:\n- **Request line**: method, path, HTTP version\n- **Headers**: key-value pairs\n- **Body** (optional, for POST/PUT)\n\n### HTTP Response Structure\n\n```\nHTTP/1.1 200 OK\nContent-Type: text/html\nContent-Length: 13\n\nHello, World!\n```\n\n### Common Methods\n\n| Method | Purpose | Has Body |\n|--------|---------|----------|\n| GET | Retrieve resource | No |\n| POST | Create resource | Yes |\n| PUT | Update resource | Yes |\n| DELETE | Remove resource | No |\n\n### Status Codes\n\n| Range | Category | Examples |\n|-------|----------|----------|\n| 1xx | Informational | 100 Continue |\n| 2xx | Success | 200 OK, 201 Created |\n| 3xx | Redirection | 301 Moved, 304 Not Modified |\n| 4xx | Client Error | 400 Bad Request, 404 Not Found |\n| 5xx | Server Error | 500 Internal Server Error |\n\n### Your Task\n\nImplement `parseHTTPRequest(raw)` that parses a raw HTTP request string into an object with: `method`, `path`, `version`, `headers` (object), and `body`.\n\nAlso implement `buildHTTPResponse(status, statusText, headers, body)` that builds a raw HTTP response string.",
+   "starterCode": "function parseHTTPRequest(raw) {\n\t// Your implementation here\n}\n\nfunction buildHTTPResponse(status, statusText, headers, body) {\n\t// Your implementation here\n}\n\nconst req = parseHTTPRequest(\"GET /api/users HTTP/1.1\\r\\nHost: example.com\\r\\nAccept: application/json\\r\\n\\r\\n\");\nconsole.log(req.method + \" \" + req.path + \" \" + req.version);\nconsole.log(\"Host: \" + req.headers[\"Host\"]);\n\nconst res = buildHTTPResponse(200, \"OK\", { \"Content-Type\": \"text/plain\" }, \"Hello\");\nconsole.log(res);\n",
+   "solution": "function parseHTTPRequest(raw) {\n\tconst [headerSection, ...bodyParts] = raw.split(\"\\r\\n\\r\\n\");\n\tconst body = bodyParts.join(\"\\r\\n\\r\\n\");\n\tconst lines = headerSection.split(\"\\r\\n\");\n\tconst [method, path, version] = lines[0].split(\" \");\n\n\tconst headers = {};\n\tfor (let i = 1; i < lines.length; i++) {\n\t\tif (lines[i] === \"\") continue;\n\t\tconst colonIdx = lines[i].indexOf(\": \");\n\t\theaders[lines[i].substring(0, colonIdx)] = lines[i].substring(colonIdx + 2);\n\t}\n\n\treturn { method, path, version, headers, body };\n}\n\nfunction buildHTTPResponse(status, statusText, headers, body) {\n\tlet res = \"HTTP/1.1 \" + status + \" \" + statusText + \"\\r\\n\";\n\tfor (const [k, v] of Object.entries(headers)) {\n\t\tres += k + \": \" + v + \"\\r\\n\";\n\t}\n\tres += \"\\r\\n\" + body;\n\treturn res;\n}\n\nconst req = parseHTTPRequest(\"GET /api/users HTTP/1.1\\r\\nHost: example.com\\r\\nAccept: application/json\\r\\n\\r\\n\");\nconsole.log(req.method + \" \" + req.path + \" \" + req.version);\nconsole.log(\"Host: \" + req.headers[\"Host\"]);\n\nconst res = buildHTTPResponse(200, \"OK\", { \"Content-Type\": \"text/plain\" }, \"Hello\");\nconsole.log(res);\n",
+   "tests": [
+    {
+     "name": "parses GET request and builds response",
+     "expected": "GET /api/users HTTP/1.1\nHost: example.com\nHTTP/1.1 200 OK\r\nContent-Type: text/plain\r\n\r\nHello\n"
+    },
+    {
+     "name": "parses POST request with body",
+     "code": "{{FUNC}}\nconst req = parseHTTPRequest(\"POST /api/data HTTP/1.1\\r\\nContent-Type: application/json\\r\\n\\r\\n{\\\"key\\\":\\\"value\\\"}\");\nconsole.log(req.method);\nconsole.log(req.body);",
+     "expected": "POST\n{\"key\":\"value\"}\n"
+    },
+    {
+     "name": "builds 404 response",
+     "code": "{{FUNC}}\nconst res = buildHTTPResponse(404, \"Not Found\", { \"Content-Type\": \"text/html\" }, \"<h1>Not Found</h1>\");\nconst lines = res.split(\"\\r\\n\");\nconsole.log(lines[0]);\nconsole.log(lines[3]);",
+     "expected": "HTTP/1.1 404 Not Found\n<h1>Not Found</h1>\n"
+    },
+    {
+     "name": "parses multiple headers",
+     "code": "{{FUNC}}\nconst req = parseHTTPRequest(\"GET / HTTP/1.1\\r\\nHost: test.com\\r\\nAccept: */*\\r\\nConnection: keep-alive\\r\\n\\r\\n\");\nconsole.log(Object.keys(req.headers).length);\nconsole.log(req.headers[\"Connection\"]);",
+     "expected": "3\nkeep-alive\n"
+    }
+   ]
+  },
+  {
+   "id": "dns",
+   "title": "DNS Resolution",
+   "chapterId": "protocols",
+   "content": "## DNS Resolution\n\nThe **Domain Name System (DNS)** translates human-readable domain names into IP addresses. When you visit `example.com`, DNS resolves it to an IP like `93.184.216.34`.\n\n### DNS Hierarchy\n\n```\n                  . (root)\n                 / \\\n              .com  .org\n              /       \\\n         example     mozilla\n           |           |\n          www         www\n```\n\n### Record Types\n\n| Type | Purpose | Example |\n|------|---------|---------|\n| A | IPv4 address | `example.com -> 93.184.216.34` |\n| AAAA | IPv6 address | `example.com -> 2606:2800:...` |\n| CNAME | Alias | `www.example.com -> example.com` |\n| MX | Mail server | `example.com -> mail.example.com` |\n| NS | Name server | `example.com -> ns1.example.com` |\n\n### Resolution Process\n\n1. Client checks local cache\n2. Query recursive resolver\n3. Resolver queries root server -> TLD server -> authoritative server\n4. Response cached and returned\n\n### Your Task\n\nImplement a `DNSResolver` class that simulates DNS resolution:\n- `addRecord(domain, type, value)` — adds a DNS record\n- `resolve(domain, type)` — resolves a domain, following CNAME chains\n- `addToCache(domain, type, value, ttl)` — adds to cache with TTL\n- `resolveWithCache(domain, type, currentTime)` — resolves using cache (returns null if expired)",
+   "starterCode": "class DNSResolver {\n\tconstructor() {\n\t\tthis.records = {};\n\t\tthis.cache = {};\n\t}\n\n\taddRecord(domain, type, value) {\n\t\t// Your implementation here\n\t}\n\n\tresolve(domain, type) {\n\t\t// Your implementation here (follow CNAME chains)\n\t}\n\n\taddToCache(domain, type, value, ttl) {\n\t\t// Your implementation here\n\t}\n\n\tresolveWithCache(domain, type, currentTime) {\n\t\t// Your implementation here\n\t}\n}\n\nconst dns = new DNSResolver();\ndns.addRecord(\"example.com\", \"A\", \"93.184.216.34\");\ndns.addRecord(\"www.example.com\", \"CNAME\", \"example.com\");\ndns.addRecord(\"example.com\", \"MX\", \"mail.example.com\");\n\nconsole.log(dns.resolve(\"example.com\", \"A\"));\nconsole.log(dns.resolve(\"www.example.com\", \"A\"));\nconsole.log(dns.resolve(\"example.com\", \"MX\"));\n",
+   "solution": "class DNSResolver {\n\tconstructor() {\n\t\tthis.records = {};\n\t\tthis.cache = {};\n\t}\n\n\taddRecord(domain, type, value) {\n\t\tconst key = domain + \":\" + type;\n\t\tthis.records[key] = value;\n\t}\n\n\tresolve(domain, type) {\n\t\tconst key = domain + \":\" + type;\n\t\tif (this.records[key]) return this.records[key];\n\n\t\tconst cnameKey = domain + \":CNAME\";\n\t\tif (this.records[cnameKey]) {\n\t\t\treturn this.resolve(this.records[cnameKey], type);\n\t\t}\n\n\t\treturn null;\n\t}\n\n\taddToCache(domain, type, value, ttl) {\n\t\tconst key = domain + \":\" + type;\n\t\tthis.cache[key] = { value, expiry: ttl };\n\t}\n\n\tresolveWithCache(domain, type, currentTime) {\n\t\tconst key = domain + \":\" + type;\n\t\tconst entry = this.cache[key];\n\t\tif (entry && currentTime < entry.expiry) return entry.value;\n\t\treturn this.resolve(domain, type);\n\t}\n}\n\nconst dns = new DNSResolver();\ndns.addRecord(\"example.com\", \"A\", \"93.184.216.34\");\ndns.addRecord(\"www.example.com\", \"CNAME\", \"example.com\");\ndns.addRecord(\"example.com\", \"MX\", \"mail.example.com\");\n\nconsole.log(dns.resolve(\"example.com\", \"A\"));\nconsole.log(dns.resolve(\"www.example.com\", \"A\"));\nconsole.log(dns.resolve(\"example.com\", \"MX\"));\n",
+   "tests": [
+    {
+     "name": "resolves direct and CNAME records",
+     "expected": "93.184.216.34\n93.184.216.34\nmail.example.com\n"
+    },
+    {
+     "name": "returns null for unknown domain",
+     "code": "{{FUNC}}\nconst dns = new DNSResolver();\nconsole.log(dns.resolve(\"unknown.com\", \"A\"));",
+     "expected": "null\n"
+    },
+    {
+     "name": "cache returns value before expiry",
+     "code": "{{FUNC}}\nconst dns = new DNSResolver();\ndns.addToCache(\"cached.com\", \"A\", \"1.2.3.4\", 100);\nconsole.log(dns.resolveWithCache(\"cached.com\", \"A\", 50));\nconsole.log(dns.resolveWithCache(\"cached.com\", \"A\", 100));",
+     "expected": "1.2.3.4\nnull\n"
+    },
+    {
+     "name": "follows multi-level CNAME chain",
+     "code": "{{FUNC}}\nconst dns = new DNSResolver();\ndns.addRecord(\"a.com\", \"CNAME\", \"b.com\");\ndns.addRecord(\"b.com\", \"CNAME\", \"c.com\");\ndns.addRecord(\"c.com\", \"A\", \"10.0.0.1\");\nconsole.log(dns.resolve(\"a.com\", \"A\"));",
+     "expected": "10.0.0.1\n"
+    }
+   ]
+  },
+  {
+   "id": "tcp-server",
+   "title": "TCP Server Simulation",
+   "chapterId": "sockets",
+   "content": "## TCP Server Simulation\n\nA **TCP server** listens on a port, accepts incoming connections, and processes requests. In this lesson, we simulate the server-side behavior of TCP communication.\n\n### Server Lifecycle\n\n```\n1. bind(port)    — Reserve a port\n2. listen()      — Start accepting connections\n3. accept()      — Accept a client connection\n4. receive()     — Read data from client\n5. send()        — Send response to client\n6. close()       — Close connection\n```\n\n### Connection Management\n\nA server maintains a list of active connections. Each connection has:\n- A client address (IP:port)\n- A state (LISTENING, CONNECTED, CLOSED)\n- A send/receive buffer\n\n### Your Task\n\nImplement a `TCPServer` class that simulates a TCP server:\n- `bind(port)` — binds to a port, returns true if successful\n- `listen()` — starts listening (must be bound first)\n- `accept(clientAddr)` — accepts a connection, returns a connection ID\n- `receive(connId, data)` — buffers received data for a connection\n- `send(connId, data)` — returns the data that would be sent\n- `getBuffer(connId)` — returns all buffered received data\n- `close(connId)` — closes a connection\n- `getState(connId)` — returns connection state",
+   "starterCode": "class TCPServer {\n\tconstructor() {\n\t\tthis.port = null;\n\t\tthis.listening = false;\n\t\tthis.connections = {};\n\t\tthis.nextConnId = 1;\n\t}\n\n\tbind(port) {\n\t\t// Your implementation here\n\t}\n\n\tlisten() {\n\t\t// Your implementation here\n\t}\n\n\taccept(clientAddr) {\n\t\t// Your implementation here\n\t}\n\n\treceive(connId, data) {\n\t\t// Your implementation here\n\t}\n\n\tsend(connId, data) {\n\t\t// Your implementation here\n\t}\n\n\tgetBuffer(connId) {\n\t\t// Your implementation here\n\t}\n\n\tclose(connId) {\n\t\t// Your implementation here\n\t}\n\n\tgetState(connId) {\n\t\t// Your implementation here\n\t}\n}\n\nconst server = new TCPServer();\nconsole.log(server.bind(8080));\nconsole.log(server.listen());\nconst connId = server.accept(\"192.168.1.10:50000\");\nconsole.log(\"conn=\" + connId + \" state=\" + server.getState(connId));\nserver.receive(connId, \"Hello\");\nserver.receive(connId, \" World\");\nconsole.log(\"buffer: \" + server.getBuffer(connId));\nconsole.log(\"send: \" + server.send(connId, \"ACK\"));\nserver.close(connId);\nconsole.log(\"state=\" + server.getState(connId));\n",
+   "solution": "class TCPServer {\n\tconstructor() {\n\t\tthis.port = null;\n\t\tthis.listening = false;\n\t\tthis.connections = {};\n\t\tthis.nextConnId = 1;\n\t}\n\n\tbind(port) {\n\t\tif (this.port !== null) return false;\n\t\tthis.port = port;\n\t\treturn true;\n\t}\n\n\tlisten() {\n\t\tif (this.port === null) return false;\n\t\tthis.listening = true;\n\t\treturn true;\n\t}\n\n\taccept(clientAddr) {\n\t\tif (!this.listening) return -1;\n\t\tconst id = this.nextConnId++;\n\t\tthis.connections[id] = { clientAddr, state: \"CONNECTED\", buffer: \"\" };\n\t\treturn id;\n\t}\n\n\treceive(connId, data) {\n\t\tconst conn = this.connections[connId];\n\t\tif (!conn || conn.state !== \"CONNECTED\") return false;\n\t\tconn.buffer += data;\n\t\treturn true;\n\t}\n\n\tsend(connId, data) {\n\t\tconst conn = this.connections[connId];\n\t\tif (!conn || conn.state !== \"CONNECTED\") return null;\n\t\treturn data;\n\t}\n\n\tgetBuffer(connId) {\n\t\tconst conn = this.connections[connId];\n\t\tif (!conn) return null;\n\t\treturn conn.buffer;\n\t}\n\n\tclose(connId) {\n\t\tconst conn = this.connections[connId];\n\t\tif (!conn) return false;\n\t\tconn.state = \"CLOSED\";\n\t\treturn true;\n\t}\n\n\tgetState(connId) {\n\t\tconst conn = this.connections[connId];\n\t\tif (!conn) return \"UNKNOWN\";\n\t\treturn conn.state;\n\t}\n}\n\nconst server = new TCPServer();\nconsole.log(server.bind(8080));\nconsole.log(server.listen());\nconst connId = server.accept(\"192.168.1.10:50000\");\nconsole.log(\"conn=\" + connId + \" state=\" + server.getState(connId));\nserver.receive(connId, \"Hello\");\nserver.receive(connId, \" World\");\nconsole.log(\"buffer: \" + server.getBuffer(connId));\nconsole.log(\"send: \" + server.send(connId, \"ACK\"));\nserver.close(connId);\nconsole.log(\"state=\" + server.getState(connId));\n",
+   "tests": [
+    {
+     "name": "full server lifecycle",
+     "expected": "true\ntrue\nconn=1 state=CONNECTED\nbuffer: Hello World\nsend: ACK\nstate=CLOSED\n"
+    },
+    {
+     "name": "rejects accept before listen",
+     "code": "{{FUNC}}\nconst server = new TCPServer();\nserver.bind(3000);\nconsole.log(server.accept(\"10.0.0.1:5000\"));",
+     "expected": "-1\n"
+    },
+    {
+     "name": "manages multiple connections",
+     "code": "{{FUNC}}\nconst server = new TCPServer();\nserver.bind(80);\nserver.listen();\nconst c1 = server.accept(\"10.0.0.1:5000\");\nconst c2 = server.accept(\"10.0.0.2:5001\");\nserver.receive(c1, \"req1\");\nserver.receive(c2, \"req2\");\nconsole.log(server.getBuffer(c1));\nconsole.log(server.getBuffer(c2));\nconsole.log(c1 !== c2);",
+     "expected": "req1\nreq2\ntrue\n"
+    },
+    {
+     "name": "cannot send on closed connection",
+     "code": "{{FUNC}}\nconst server = new TCPServer();\nserver.bind(80);\nserver.listen();\nconst c = server.accept(\"10.0.0.1:5000\");\nserver.close(c);\nconsole.log(server.send(c, \"data\"));",
+     "expected": "null\n"
+    }
+   ]
+  },
+  {
+   "id": "tcp-client",
+   "title": "TCP Client Simulation",
+   "chapterId": "sockets",
+   "content": "## TCP Client Simulation\n\nA **TCP client** initiates a connection to a server, sends requests, and processes responses. This lesson simulates the client-side behavior of TCP communication including connection state management and data exchange.\n\n### Client Lifecycle\n\n```\n1. connect(host, port)  — Initiate connection (three-way handshake)\n2. send(data)           — Send data to server\n3. receive()            — Read response from server\n4. close()              — Terminate connection (four-way teardown)\n```\n\n### TCP Connection States (Client)\n\n```\nCLOSED -> SYN_SENT -> ESTABLISHED -> FIN_WAIT -> CLOSED\n```\n\n### Simulated Network\n\nWe will simulate a network where the client connects to a server and exchanges messages. The server echoes back messages with a prefix.\n\n### Your Task\n\nImplement a `TCPClient` class:\n- `connect(host, port)` — transitions to ESTABLISHED, returns handshake log\n- `send(data)` — queues data for sending, returns bytes queued\n- `receive(response)` — stores a server response in the receive buffer\n- `getReceived()` — returns all received data as an array\n- `close()` — transitions to CLOSED, returns teardown log\n- `getState()` — returns current connection state\n\nAlso implement `simulateEcho(client, messages)` that sends messages and simulates the server echoing them back with \"ECHO:\" prefix.",
+   "starterCode": "class TCPClient {\n\tconstructor() {\n\t\tthis.state = \"CLOSED\";\n\t\tthis.host = null;\n\t\tthis.port = null;\n\t\tthis.sendQueue = [];\n\t\tthis.receiveBuffer = [];\n\t}\n\n\tconnect(host, port) {\n\t\t// Your implementation here\n\t}\n\n\tsend(data) {\n\t\t// Your implementation here\n\t}\n\n\treceive(response) {\n\t\t// Your implementation here\n\t}\n\n\tgetReceived() {\n\t\t// Your implementation here\n\t}\n\n\tclose() {\n\t\t// Your implementation here\n\t}\n\n\tgetState() {\n\t\t// Your implementation here\n\t}\n}\n\nfunction simulateEcho(client, messages) {\n\t// Your implementation here\n}\n\nconst client = new TCPClient();\nconsole.log(client.connect(\"192.168.1.1\", 8080));\nconsole.log(client.getState());\nsimulateEcho(client, [\"hello\", \"world\"]);\nconsole.log(client.getReceived().join(\", \"));\nconsole.log(client.close());\nconsole.log(client.getState());\n",
+   "solution": "class TCPClient {\n\tconstructor() {\n\t\tthis.state = \"CLOSED\";\n\t\tthis.host = null;\n\t\tthis.port = null;\n\t\tthis.sendQueue = [];\n\t\tthis.receiveBuffer = [];\n\t}\n\n\tconnect(host, port) {\n\t\tif (this.state !== \"CLOSED\") return \"ERROR: already connected\";\n\t\tthis.host = host;\n\t\tthis.port = port;\n\t\tthis.state = \"ESTABLISHED\";\n\t\treturn \"SYN -> SYN-ACK -> ACK [\" + host + \":\" + port + \"]\";\n\t}\n\n\tsend(data) {\n\t\tif (this.state !== \"ESTABLISHED\") return -1;\n\t\tthis.sendQueue.push(data);\n\t\treturn data.length;\n\t}\n\n\treceive(response) {\n\t\tif (this.state !== \"ESTABLISHED\") return false;\n\t\tthis.receiveBuffer.push(response);\n\t\treturn true;\n\t}\n\n\tgetReceived() {\n\t\treturn [...this.receiveBuffer];\n\t}\n\n\tclose() {\n\t\tif (this.state !== \"ESTABLISHED\") return \"ERROR: not connected\";\n\t\tthis.state = \"CLOSED\";\n\t\treturn \"FIN -> ACK -> FIN -> ACK [closed]\";\n\t}\n\n\tgetState() {\n\t\treturn this.state;\n\t}\n}\n\nfunction simulateEcho(client, messages) {\n\tfor (const msg of messages) {\n\t\tclient.send(msg);\n\t\tclient.receive(\"ECHO:\" + msg);\n\t}\n}\n\nconst client = new TCPClient();\nconsole.log(client.connect(\"192.168.1.1\", 8080));\nconsole.log(client.getState());\nsimulateEcho(client, [\"hello\", \"world\"]);\nconsole.log(client.getReceived().join(\", \"));\nconsole.log(client.close());\nconsole.log(client.getState());\n",
+   "tests": [
+    {
+     "name": "full client lifecycle with echo",
+     "expected": "SYN -> SYN-ACK -> ACK [192.168.1.1:8080]\nESTABLISHED\nECHO:hello, ECHO:world\nFIN -> ACK -> FIN -> ACK [closed]\nCLOSED\n"
+    },
+    {
+     "name": "cannot send when closed",
+     "code": "{{FUNC}}\nconst client = new TCPClient();\nconsole.log(client.send(\"test\"));",
+     "expected": "-1\n"
+    },
+    {
+     "name": "cannot connect twice",
+     "code": "{{FUNC}}\nconst client = new TCPClient();\nclient.connect(\"1.2.3.4\", 80);\nconsole.log(client.connect(\"5.6.7.8\", 80));",
+     "expected": "ERROR: already connected\n"
+    },
+    {
+     "name": "send returns byte count",
+     "code": "{{FUNC}}\nconst client = new TCPClient();\nclient.connect(\"10.0.0.1\", 3000);\nconsole.log(client.send(\"abcdef\"));\nconsole.log(client.send(\"hi\"));",
+     "expected": "6\n2\n"
+    }
+   ]
+  },
+  {
+   "id": "event-driven-server",
+   "title": "Event-Driven Server",
+   "chapterId": "sockets",
+   "content": "## Event-Driven Server\n\nModern servers use an **event-driven** architecture to handle many connections efficiently without creating a thread per connection. This is the model used by Node.js, nginx, and many high-performance servers.\n\n### Event Loop Model\n\n```\n┌─────────────────────────────────┐\n│         Event Queue             │\n│  [connect] [data] [close] ...  │\n└──────────────┬──────────────────┘\n               │\n               v\n┌─────────────────────────────────┐\n│         Event Loop              │\n│   while (events.length > 0) {  │\n│     event = events.shift();    │\n│     handler(event);            │\n│   }                            │\n└─────────────────────────────────┘\n```\n\n### Event Types\n\n| Event | Trigger |\n|-------|---------|\n| `connect` | New client connects |\n| `data` | Client sends data |\n| `close` | Client disconnects |\n| `error` | An error occurs |\n\n### Your Task\n\nImplement an `EventServer` class:\n- `on(eventType, handler)` — registers an event handler\n- `emit(eventType, ...args)` — triggers all handlers for an event type\n- `handleConnection(clientId)` — emits \"connect\" event\n- `handleData(clientId, data)` — emits \"data\" event\n- `handleClose(clientId)` — emits \"close\" event\n- `processEventQueue(events)` — processes an array of event objects `{ type, clientId, data? }` in order, returning a log of all handler outputs",
+   "starterCode": "class EventServer {\n\tconstructor() {\n\t\tthis.handlers = {};\n\t\tthis.log = [];\n\t}\n\n\ton(eventType, handler) {\n\t\t// Your implementation here\n\t}\n\n\temit(eventType, ...args) {\n\t\t// Your implementation here\n\t}\n\n\thandleConnection(clientId) {\n\t\t// Your implementation here\n\t}\n\n\thandleData(clientId, data) {\n\t\t// Your implementation here\n\t}\n\n\thandleClose(clientId) {\n\t\t// Your implementation here\n\t}\n\n\tprocessEventQueue(events) {\n\t\t// Your implementation here\n\t}\n}\n\nconst server = new EventServer();\nserver.on(\"connect\", (id) => \"Connected: \" + id);\nserver.on(\"data\", (id, data) => \"Data from \" + id + \": \" + data);\nserver.on(\"close\", (id) => \"Closed: \" + id);\n\nconst events = [\n\t{ type: \"connect\", clientId: \"c1\" },\n\t{ type: \"data\", clientId: \"c1\", data: \"Hello\" },\n\t{ type: \"connect\", clientId: \"c2\" },\n\t{ type: \"data\", clientId: \"c2\", data: \"World\" },\n\t{ type: \"close\", clientId: \"c1\" },\n];\n\nconst log = server.processEventQueue(events);\nlog.forEach(entry => console.log(entry));\n",
+   "solution": "class EventServer {\n\tconstructor() {\n\t\tthis.handlers = {};\n\t\tthis.log = [];\n\t}\n\n\ton(eventType, handler) {\n\t\tif (!this.handlers[eventType]) this.handlers[eventType] = [];\n\t\tthis.handlers[eventType].push(handler);\n\t}\n\n\temit(eventType, ...args) {\n\t\tconst results = [];\n\t\tif (this.handlers[eventType]) {\n\t\t\tfor (const handler of this.handlers[eventType]) {\n\t\t\t\tresults.push(handler(...args));\n\t\t\t}\n\t\t}\n\t\treturn results;\n\t}\n\n\thandleConnection(clientId) {\n\t\treturn this.emit(\"connect\", clientId);\n\t}\n\n\thandleData(clientId, data) {\n\t\treturn this.emit(\"data\", clientId, data);\n\t}\n\n\thandleClose(clientId) {\n\t\treturn this.emit(\"close\", clientId);\n\t}\n\n\tprocessEventQueue(events) {\n\t\tconst log = [];\n\t\tfor (const event of events) {\n\t\t\tlet results;\n\t\t\tif (event.type === \"connect\") results = this.handleConnection(event.clientId);\n\t\t\telse if (event.type === \"data\") results = this.handleData(event.clientId, event.data);\n\t\t\telse if (event.type === \"close\") results = this.handleClose(event.clientId);\n\t\t\telse results = this.emit(event.type, event.clientId, event.data);\n\t\t\tlog.push(...results);\n\t\t}\n\t\treturn log;\n\t}\n}\n\nconst server = new EventServer();\nserver.on(\"connect\", (id) => \"Connected: \" + id);\nserver.on(\"data\", (id, data) => \"Data from \" + id + \": \" + data);\nserver.on(\"close\", (id) => \"Closed: \" + id);\n\nconst events = [\n\t{ type: \"connect\", clientId: \"c1\" },\n\t{ type: \"data\", clientId: \"c1\", data: \"Hello\" },\n\t{ type: \"connect\", clientId: \"c2\" },\n\t{ type: \"data\", clientId: \"c2\", data: \"World\" },\n\t{ type: \"close\", clientId: \"c1\" },\n];\n\nconst log = server.processEventQueue(events);\nlog.forEach(entry => console.log(entry));\n",
+   "tests": [
+    {
+     "name": "processes event queue in order",
+     "expected": "Connected: c1\nData from c1: Hello\nConnected: c2\nData from c2: World\nClosed: c1\n"
+    },
+    {
+     "name": "supports multiple handlers per event",
+     "code": "{{FUNC}}\nconst server = new EventServer();\nserver.on(\"connect\", (id) => \"Handler1: \" + id);\nserver.on(\"connect\", (id) => \"Handler2: \" + id);\nconst results = server.emit(\"connect\", \"x\");\nresults.forEach(r => console.log(r));",
+     "expected": "Handler1: x\nHandler2: x\n"
+    },
+    {
+     "name": "handles empty event queue",
+     "code": "{{FUNC}}\nconst server = new EventServer();\nconst log = server.processEventQueue([]);\nconsole.log(log.length);",
+     "expected": "0\n"
+    }
+   ]
+  },
+  {
+   "id": "routing-tables",
+   "title": "Routing Tables",
+   "chapterId": "advanced",
+   "content": "## Routing Tables\n\nA **routing table** determines where network packets should be forwarded. Each entry maps a destination network to a next hop (gateway) and interface.\n\n### Routing Table Structure\n\n```\nDestination      Netmask           Gateway         Interface\n192.168.1.0      255.255.255.0     0.0.0.0         eth0\n10.0.0.0         255.0.0.0         192.168.1.1     eth0\n0.0.0.0          0.0.0.0           192.168.1.1     eth0    (default)\n```\n\n### Longest Prefix Match\n\nWhen multiple routes match a destination, the router uses the **longest prefix match** — the route with the most specific (longest) subnet mask wins.\n\nFor example, if a packet is destined for `10.1.2.3`:\n- `10.0.0.0/8` matches (prefix length 8)\n- `10.1.0.0/16` matches (prefix length 16) -- this wins\n- `0.0.0.0/0` matches (prefix length 0)\n\n### Your Task\n\nImplement a `RoutingTable` class:\n- `addRoute(network, prefix, gateway, iface)` — adds a route (e.g., `\"192.168.1.0\"`, `24`, `\"0.0.0.0\"`, `\"eth0\"`)\n- `lookup(destIP)` — finds the best matching route using longest prefix match, returns `{ gateway, iface }` or null",
+   "starterCode": "class RoutingTable {\n\tconstructor() {\n\t\tthis.routes = [];\n\t}\n\n\taddRoute(network, prefix, gateway, iface) {\n\t\t// Your implementation here\n\t}\n\n\tlookup(destIP) {\n\t\t// Your implementation here (longest prefix match)\n\t}\n}\n\nconst rt = new RoutingTable();\nrt.addRoute(\"192.168.1.0\", 24, \"0.0.0.0\", \"eth0\");\nrt.addRoute(\"10.0.0.0\", 8, \"192.168.1.1\", \"eth0\");\nrt.addRoute(\"10.1.0.0\", 16, \"192.168.1.2\", \"eth1\");\nrt.addRoute(\"0.0.0.0\", 0, \"192.168.1.1\", \"eth0\");\n\nconst r1 = rt.lookup(\"192.168.1.50\");\nconsole.log(r1.gateway + \" \" + r1.iface);\n\nconst r2 = rt.lookup(\"10.1.2.3\");\nconsole.log(r2.gateway + \" \" + r2.iface);\n\nconst r3 = rt.lookup(\"8.8.8.8\");\nconsole.log(r3.gateway + \" \" + r3.iface);\n",
+   "solution": "class RoutingTable {\n\tconstructor() {\n\t\tthis.routes = [];\n\t}\n\n\taddRoute(network, prefix, gateway, iface) {\n\t\tconst octets = network.split(\".\").map(Number);\n\t\tconst networkInt = (octets[0] << 24 | octets[1] << 16 | octets[2] << 8 | octets[3]) >>> 0;\n\t\tconst mask = prefix === 0 ? 0 : (0xFFFFFFFF << (32 - prefix)) >>> 0;\n\t\tthis.routes.push({ networkInt, mask, prefix, gateway, iface });\n\t}\n\n\tlookup(destIP) {\n\t\tconst octets = destIP.split(\".\").map(Number);\n\t\tconst destInt = (octets[0] << 24 | octets[1] << 16 | octets[2] << 8 | octets[3]) >>> 0;\n\n\t\tlet bestMatch = null;\n\t\tlet bestPrefix = -1;\n\n\t\tfor (const route of this.routes) {\n\t\t\tif ((destInt & route.mask) >>> 0 === route.networkInt) {\n\t\t\t\tif (route.prefix > bestPrefix) {\n\t\t\t\t\tbestPrefix = route.prefix;\n\t\t\t\t\tbestMatch = { gateway: route.gateway, iface: route.iface };\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\treturn bestMatch;\n\t}\n}\n\nconst rt = new RoutingTable();\nrt.addRoute(\"192.168.1.0\", 24, \"0.0.0.0\", \"eth0\");\nrt.addRoute(\"10.0.0.0\", 8, \"192.168.1.1\", \"eth0\");\nrt.addRoute(\"10.1.0.0\", 16, \"192.168.1.2\", \"eth1\");\nrt.addRoute(\"0.0.0.0\", 0, \"192.168.1.1\", \"eth0\");\n\nconst r1 = rt.lookup(\"192.168.1.50\");\nconsole.log(r1.gateway + \" \" + r1.iface);\n\nconst r2 = rt.lookup(\"10.1.2.3\");\nconsole.log(r2.gateway + \" \" + r2.iface);\n\nconst r3 = rt.lookup(\"8.8.8.8\");\nconsole.log(r3.gateway + \" \" + r3.iface);\n",
+   "tests": [
+    {
+     "name": "performs longest prefix match routing",
+     "expected": "0.0.0.0 eth0\n192.168.1.2 eth1\n192.168.1.1 eth0\n"
+    },
+    {
+     "name": "matches /8 route over default",
+     "code": "{{FUNC}}\nconst rt = new RoutingTable();\nrt.addRoute(\"10.0.0.0\", 8, \"gw1\", \"eth0\");\nrt.addRoute(\"0.0.0.0\", 0, \"gw0\", \"eth0\");\nconst r = rt.lookup(\"10.255.255.255\");\nconsole.log(r.gateway);",
+     "expected": "gw1\n"
+    },
+    {
+     "name": "returns null for no match",
+     "code": "{{FUNC}}\nconst rt = new RoutingTable();\nrt.addRoute(\"192.168.1.0\", 24, \"gw\", \"eth0\");\nconsole.log(rt.lookup(\"10.0.0.1\"));",
+     "expected": "null\n"
+    },
+    {
+     "name": "more specific route wins",
+     "code": "{{FUNC}}\nconst rt = new RoutingTable();\nrt.addRoute(\"10.0.0.0\", 8, \"gw8\", \"eth0\");\nrt.addRoute(\"10.1.0.0\", 16, \"gw16\", \"eth1\");\nrt.addRoute(\"10.1.1.0\", 24, \"gw24\", \"eth2\");\nconst r = rt.lookup(\"10.1.1.5\");\nconsole.log(r.gateway + \" \" + r.iface);",
+     "expected": "gw24 eth2\n"
+    }
+   ]
+  },
+  {
+   "id": "nat",
+   "title": "Network Address Translation",
+   "chapterId": "advanced",
+   "content": "## Network Address Translation (NAT)\n\n**NAT** allows multiple devices on a private network to share a single public IP address. A NAT router translates between private and public addresses.\n\n### How NAT Works\n\n```\nPrivate Network          NAT Router           Internet\n                    ┌──────────────────┐\n192.168.1.10:5000 ──>│ 203.0.113.1:40001│──> Server\n192.168.1.11:5001 ──>│ 203.0.113.1:40002│──> Server\n192.168.1.12:5000 ──>│ 203.0.113.1:40003│──> Server\n                    └──────────────────┘\n```\n\n### NAT Translation Table\n\nThe router maintains a translation table mapping internal (private IP:port) to external (public IP:port):\n\n| Internal | External | Destination |\n|----------|----------|-------------|\n| 192.168.1.10:5000 | 203.0.113.1:40001 | 8.8.8.8:53 |\n| 192.168.1.11:5001 | 203.0.113.1:40002 | 8.8.8.8:53 |\n\n### Types of NAT\n\n- **Static NAT**: One-to-one mapping (fixed)\n- **Dynamic NAT**: Pool of public IPs assigned on demand\n- **PAT (Port Address Translation)**: Many-to-one using different ports\n\n### Your Task\n\nImplement a `NATRouter` class that simulates PAT:\n- `constructor(publicIP)` — initialize with a public IP\n- `translateOutbound(privateIP, privatePort, destIP, destPort)` — creates a mapping, returns the external address\n- `translateInbound(publicPort)` — looks up the internal address from a public port\n- `getTable()` — returns all current mappings as an array",
+   "starterCode": "class NATRouter {\n\tconstructor(publicIP) {\n\t\tthis.publicIP = publicIP;\n\t\tthis.table = {};\n\t\tthis.nextPort = 40001;\n\t}\n\n\ttranslateOutbound(privateIP, privatePort, destIP, destPort) {\n\t\t// Your implementation here\n\t}\n\n\ttranslateInbound(publicPort) {\n\t\t// Your implementation here\n\t}\n\n\tgetTable() {\n\t\t// Your implementation here\n\t}\n}\n\nconst nat = new NATRouter(\"203.0.113.1\");\n\nconst ext1 = nat.translateOutbound(\"192.168.1.10\", 5000, \"8.8.8.8\", 53);\nconsole.log(\"Out: \" + ext1.ip + \":\" + ext1.port);\n\nconst ext2 = nat.translateOutbound(\"192.168.1.11\", 6000, \"8.8.8.8\", 53);\nconsole.log(\"Out: \" + ext2.ip + \":\" + ext2.port);\n\nconst internal = nat.translateInbound(40001);\nconsole.log(\"In: \" + internal.ip + \":\" + internal.port);\n\nconsole.log(\"Entries: \" + nat.getTable().length);\n",
+   "solution": "class NATRouter {\n\tconstructor(publicIP) {\n\t\tthis.publicIP = publicIP;\n\t\tthis.table = {};\n\t\tthis.nextPort = 40001;\n\t}\n\n\ttranslateOutbound(privateIP, privatePort, destIP, destPort) {\n\t\tconst internalKey = privateIP + \":\" + privatePort;\n\t\tif (this.table[internalKey]) {\n\t\t\treturn { ip: this.publicIP, port: this.table[internalKey].externalPort };\n\t\t}\n\t\tconst externalPort = this.nextPort++;\n\t\tthis.table[internalKey] = {\n\t\t\tprivateIP, privatePort, externalPort, destIP, destPort\n\t\t};\n\t\treturn { ip: this.publicIP, port: externalPort };\n\t}\n\n\ttranslateInbound(publicPort) {\n\t\tfor (const entry of Object.values(this.table)) {\n\t\t\tif (entry.externalPort === publicPort) {\n\t\t\t\treturn { ip: entry.privateIP, port: entry.privatePort };\n\t\t\t}\n\t\t}\n\t\treturn null;\n\t}\n\n\tgetTable() {\n\t\treturn Object.values(this.table).map(e => ({\n\t\t\tinternal: e.privateIP + \":\" + e.privatePort,\n\t\t\texternal: this.publicIP + \":\" + e.externalPort,\n\t\t\tdestination: e.destIP + \":\" + e.destPort,\n\t\t}));\n\t}\n}\n\nconst nat = new NATRouter(\"203.0.113.1\");\n\nconst ext1 = nat.translateOutbound(\"192.168.1.10\", 5000, \"8.8.8.8\", 53);\nconsole.log(\"Out: \" + ext1.ip + \":\" + ext1.port);\n\nconst ext2 = nat.translateOutbound(\"192.168.1.11\", 6000, \"8.8.8.8\", 53);\nconsole.log(\"Out: \" + ext2.ip + \":\" + ext2.port);\n\nconst internal = nat.translateInbound(40001);\nconsole.log(\"In: \" + internal.ip + \":\" + internal.port);\n\nconsole.log(\"Entries: \" + nat.getTable().length);\n",
+   "tests": [
+    {
+     "name": "translates outbound and inbound",
+     "expected": "Out: 203.0.113.1:40001\nOut: 203.0.113.1:40002\nIn: 192.168.1.10:5000\nEntries: 2\n"
+    },
+    {
+     "name": "reuses existing mapping for same source",
+     "code": "{{FUNC}}\nconst nat = new NATRouter(\"1.2.3.4\");\nconst e1 = nat.translateOutbound(\"10.0.0.1\", 80, \"8.8.8.8\", 53);\nconst e2 = nat.translateOutbound(\"10.0.0.1\", 80, \"8.8.8.8\", 53);\nconsole.log(e1.port === e2.port);",
+     "expected": "true\n"
+    },
+    {
+     "name": "returns null for unknown inbound port",
+     "code": "{{FUNC}}\nconst nat = new NATRouter(\"1.2.3.4\");\nconsole.log(nat.translateInbound(99999));",
+     "expected": "null\n"
+    },
+    {
+     "name": "table contains correct mappings",
+     "code": "{{FUNC}}\nconst nat = new NATRouter(\"5.5.5.5\");\nnat.translateOutbound(\"10.0.0.1\", 100, \"8.8.8.8\", 53);\nconst t = nat.getTable();\nconsole.log(t[0].internal);\nconsole.log(t[0].destination);",
+     "expected": "10.0.0.1:100\n8.8.8.8:53\n"
+    }
+   ]
+  },
+  {
+   "id": "load-balancing",
+   "title": "Load Balancing",
+   "chapterId": "advanced",
+   "content": "## Load Balancing\n\nA **load balancer** distributes incoming network traffic across multiple servers to improve reliability, performance, and availability.\n\n### Algorithms\n\n#### Round Robin\nRequests are distributed sequentially across servers in a circular order.\n\n```\nRequest 1 -> Server A\nRequest 2 -> Server B\nRequest 3 -> Server C\nRequest 4 -> Server A  (cycles back)\n```\n\n#### Least Connections\nEach request goes to the server with the fewest active connections.\n\n#### Weighted Round Robin\nServers with higher weight receive more requests proportionally.\n\n### Health Checks\n\nLoad balancers periodically check server health. Unhealthy servers are removed from the pool.\n\n### Your Task\n\nImplement a `LoadBalancer` class with multiple strategies:\n- `addServer(id, weight)` — adds a server with optional weight (default 1)\n- `removeServer(id)` — removes a server\n- `roundRobin()` — returns next server using round-robin\n- `leastConnections()` — returns server with fewest connections\n- `connect(serverId)` — increments connection count\n- `disconnect(serverId)` — decrements connection count\n- `getStats()` — returns connection counts for all servers",
+   "starterCode": "class LoadBalancer {\n\tconstructor() {\n\t\tthis.servers = [];\n\t\tthis.connections = {};\n\t\tthis.rrIndex = 0;\n\t}\n\n\taddServer(id, weight) {\n\t\t// Your implementation here\n\t}\n\n\tremoveServer(id) {\n\t\t// Your implementation here\n\t}\n\n\troundRobin() {\n\t\t// Your implementation here\n\t}\n\n\tleastConnections() {\n\t\t// Your implementation here\n\t}\n\n\tconnect(serverId) {\n\t\t// Your implementation here\n\t}\n\n\tdisconnect(serverId) {\n\t\t// Your implementation here\n\t}\n\n\tgetStats() {\n\t\t// Your implementation here\n\t}\n}\n\nconst lb = new LoadBalancer();\nlb.addServer(\"A\");\nlb.addServer(\"B\");\nlb.addServer(\"C\");\n\nconsole.log(\"RR: \" + lb.roundRobin());\nconsole.log(\"RR: \" + lb.roundRobin());\nconsole.log(\"RR: \" + lb.roundRobin());\nconsole.log(\"RR: \" + lb.roundRobin());\n\nlb.connect(\"A\");\nlb.connect(\"A\");\nlb.connect(\"B\");\nconsole.log(\"LC: \" + lb.leastConnections());\n",
+   "solution": "class LoadBalancer {\n\tconstructor() {\n\t\tthis.servers = [];\n\t\tthis.connections = {};\n\t\tthis.rrIndex = 0;\n\t}\n\n\taddServer(id, weight) {\n\t\tthis.servers.push({ id, weight: weight || 1 });\n\t\tthis.connections[id] = 0;\n\t}\n\n\tremoveServer(id) {\n\t\tthis.servers = this.servers.filter(s => s.id !== id);\n\t\tdelete this.connections[id];\n\t\tif (this.rrIndex >= this.servers.length) this.rrIndex = 0;\n\t}\n\n\troundRobin() {\n\t\tif (this.servers.length === 0) return null;\n\t\tconst server = this.servers[this.rrIndex % this.servers.length];\n\t\tthis.rrIndex = (this.rrIndex + 1) % this.servers.length;\n\t\treturn server.id;\n\t}\n\n\tleastConnections() {\n\t\tif (this.servers.length === 0) return null;\n\t\tlet minConn = Infinity;\n\t\tlet best = null;\n\t\tfor (const s of this.servers) {\n\t\t\tif (this.connections[s.id] < minConn) {\n\t\t\t\tminConn = this.connections[s.id];\n\t\t\t\tbest = s.id;\n\t\t\t}\n\t\t}\n\t\treturn best;\n\t}\n\n\tconnect(serverId) {\n\t\tif (this.connections[serverId] !== undefined) {\n\t\t\tthis.connections[serverId]++;\n\t\t}\n\t}\n\n\tdisconnect(serverId) {\n\t\tif (this.connections[serverId] !== undefined && this.connections[serverId] > 0) {\n\t\t\tthis.connections[serverId]--;\n\t\t}\n\t}\n\n\tgetStats() {\n\t\treturn { ...this.connections };\n\t}\n}\n\nconst lb = new LoadBalancer();\nlb.addServer(\"A\");\nlb.addServer(\"B\");\nlb.addServer(\"C\");\n\nconsole.log(\"RR: \" + lb.roundRobin());\nconsole.log(\"RR: \" + lb.roundRobin());\nconsole.log(\"RR: \" + lb.roundRobin());\nconsole.log(\"RR: \" + lb.roundRobin());\n\nlb.connect(\"A\");\nlb.connect(\"A\");\nlb.connect(\"B\");\nconsole.log(\"LC: \" + lb.leastConnections());\n",
+   "tests": [
+    {
+     "name": "round-robin and least-connections",
+     "expected": "RR: A\nRR: B\nRR: C\nRR: A\nLC: C\n"
+    },
+    {
+     "name": "least connections after disconnect",
+     "code": "{{FUNC}}\nconst lb = new LoadBalancer();\nlb.addServer(\"X\");\nlb.addServer(\"Y\");\nlb.connect(\"X\");\nlb.connect(\"X\");\nlb.connect(\"Y\");\nlb.disconnect(\"X\");\nconst stats = lb.getStats();\nconsole.log(\"X=\" + stats[\"X\"] + \" Y=\" + stats[\"Y\"]);\nconsole.log(\"LC: \" + lb.leastConnections());",
+     "expected": "X=1 Y=1\nLC: X\n"
+    },
+    {
+     "name": "round-robin after server removal",
+     "code": "{{FUNC}}\nconst lb = new LoadBalancer();\nlb.addServer(\"A\");\nlb.addServer(\"B\");\nlb.addServer(\"C\");\nlb.roundRobin();\nlb.removeServer(\"B\");\nconsole.log(lb.roundRobin());\nconsole.log(lb.roundRobin());",
+     "expected": "C\nA\n"
+    },
+    {
+     "name": "returns null with no servers",
+     "code": "{{FUNC}}\nconst lb = new LoadBalancer();\nconsole.log(lb.roundRobin());\nconsole.log(lb.leastConnections());",
+     "expected": "null\nnull\n"
+    }
+   ]
+  },
+  {
+   "id": "tls-handshake",
+   "title": "TLS Handshake",
+   "chapterId": "advanced",
+   "content": "## TLS Handshake\n\n**TLS** (Transport Layer Security) provides encryption, authentication, and integrity for network communication. HTTPS = HTTP + TLS. The TLS handshake establishes a secure connection before any application data is exchanged.\n\n### TLS 1.2 Handshake Steps\n\n```\nClient                              Server\n  │                                   │\n  │── ClientHello ──────────────────>│  (supported ciphers, random)\n  │                                   │\n  │<──────────────── ServerHello ────│  (chosen cipher, random)\n  │<──────────────── Certificate ────│  (server's public key)\n  │<──────────── ServerHelloDone ────│\n  │                                   │\n  │── ClientKeyExchange ────────────>│  (pre-master secret)\n  │── ChangeCipherSpec ─────────────>│\n  │── Finished ─────────────────────>│\n  │                                   │\n  │<─────────── ChangeCipherSpec ────│\n  │<──────────────────── Finished ───│\n  │                                   │\n  │       SECURE CONNECTION          │\n```\n\n### Key Concepts\n\n- **Cipher Suite**: Combination of key exchange, encryption, and MAC algorithms (e.g., `TLS_RSA_WITH_AES_256_CBC_SHA256`)\n- **Pre-Master Secret**: Random value encrypted with server's public key\n- **Master Secret**: Derived from pre-master secret + client random + server random\n- **Session Keys**: Derived from master secret, used for symmetric encryption\n\n### Your Task\n\nImplement `simulateTLSHandshake(clientCiphers, serverCiphers, serverCert)` that simulates a TLS handshake:\n1. Client sends supported ciphers and a random value\n2. Server picks the first matching cipher and sends its random + certificate\n3. Client generates a pre-master secret, derives a master secret (simplified: XOR of all three values)\n4. Both sides derive session keys\n\nReturn an array of handshake message objects with `step`, `from`, `to`, and `data`.\n\nAlso implement `deriveSessionKey(preMaster, clientRandom, serverRandom)` that returns a simplified \"key\" (sum mod 256).",
+   "starterCode": "function deriveSessionKey(preMaster, clientRandom, serverRandom) {\n\t// Your implementation here\n}\n\nfunction simulateTLSHandshake(clientCiphers, serverCiphers, serverCert) {\n\t// Your implementation here\n\t// Return array of handshake step objects\n}\n\nconst steps = simulateTLSHandshake(\n\t[\"AES_256_CBC\", \"AES_128_CBC\", \"RC4\"],\n\t[\"AES_128_CBC\", \"AES_256_CBC\"],\n\t\"server-cert-xyz\"\n);\n\nfor (const s of steps) {\n\tconsole.log(s.step + \": \" + s.from + \"->\" + s.to + \" \" + JSON.stringify(s.data));\n}\n",
+   "solution": "function deriveSessionKey(preMaster, clientRandom, serverRandom) {\n\treturn (preMaster + clientRandom + serverRandom) % 256;\n}\n\nfunction simulateTLSHandshake(clientCiphers, serverCiphers, serverCert) {\n\tconst clientRandom = 42;\n\tconst serverRandom = 87;\n\tconst preMaster = 153;\n\n\tconst chosenCipher = clientCiphers.find(c => serverCiphers.includes(c)) || null;\n\tif (!chosenCipher) return [{ step: \"Error\", from: \"server\", to: \"client\", data: { error: \"no common cipher\" } }];\n\n\tconst sessionKey = deriveSessionKey(preMaster, clientRandom, serverRandom);\n\n\treturn [\n\t\t{ step: \"ClientHello\", from: \"client\", to: \"server\", data: { ciphers: clientCiphers, random: clientRandom } },\n\t\t{ step: \"ServerHello\", from: \"server\", to: \"client\", data: { cipher: chosenCipher, random: serverRandom } },\n\t\t{ step: \"Certificate\", from: \"server\", to: \"client\", data: { cert: serverCert } },\n\t\t{ step: \"ClientKeyExchange\", from: \"client\", to: \"server\", data: { preMaster } },\n\t\t{ step: \"Finished\", from: \"both\", to: \"both\", data: { sessionKey, cipher: chosenCipher } },\n\t];\n}\n\nconst steps = simulateTLSHandshake(\n\t[\"AES_256_CBC\", \"AES_128_CBC\", \"RC4\"],\n\t[\"AES_128_CBC\", \"AES_256_CBC\"],\n\t\"server-cert-xyz\"\n);\n\nfor (const s of steps) {\n\tconsole.log(s.step + \": \" + s.from + \"->\" + s.to + \" \" + JSON.stringify(s.data));\n}\n",
+   "tests": [
+    {
+     "name": "simulates full TLS handshake",
+     "expected": "ClientHello: client->server {\"ciphers\":[\"AES_256_CBC\",\"AES_128_CBC\",\"RC4\"],\"random\":42}\nServerHello: server->client {\"cipher\":\"AES_256_CBC\",\"random\":87}\nCertificate: server->client {\"cert\":\"server-cert-xyz\"}\nClientKeyExchange: client->server {\"preMaster\":153}\nFinished: both->both {\"sessionKey\":26,\"cipher\":\"AES_256_CBC\"}\n"
+    },
+    {
+     "name": "derives session key correctly",
+     "code": "{{FUNC}}\nconsole.log(deriveSessionKey(100, 50, 25));\nconsole.log(deriveSessionKey(200, 200, 200));",
+     "expected": "175\n88\n"
+    },
+    {
+     "name": "picks first common cipher",
+     "code": "{{FUNC}}\nconst steps = simulateTLSHandshake([\"RC4\", \"AES_128\"], [\"AES_128\", \"RC4\"], \"cert\");\nconst serverHello = steps.find(s => s.step === \"ServerHello\");\nconsole.log(serverHello.data.cipher);",
+     "expected": "RC4\n"
+    },
+    {
+     "name": "handles no common cipher",
+     "code": "{{FUNC}}\nconst steps = simulateTLSHandshake([\"AES_256\"], [\"RC4\"], \"cert\");\nconsole.log(steps[0].step);\nconsole.log(steps[0].data.error);",
+     "expected": "Error\nno common cipher\n"
+    }
+   ]
+  }
+ ]
+}

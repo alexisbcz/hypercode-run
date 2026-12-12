@@ -1,0 +1,487 @@
+{
+ "id": "particle-physics",
+ "title": "Particle Physics in Python",
+ "description": "Particle Physics in PythonLearn particle physics by implementing the equations in Python. Compute invariant masses, center-of-mass energies, decay widths, branching ratios, Rutherford cross sections, Breit-Wigner resonances, the Weinberg angle, running couplings, and the Higgs mechanism from scratch.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><line x1=\"4\" y1=\"12\" x2=\"16\" y2=\"16\"></line><line x1=\"4\" y1=\"20\" x2=\"16\" y2=\"16\"></line><line x1=\"16\" y1=\"16\" x2=\"28\" y2=\"9\"></line><line x1=\"16\" y1=\"16\" x2=\"28\" y2=\"23\"></line><path d=\"M16 16 Q20 11 25 16\" stroke-dasharray=\"2,2\"></path><circle cx=\"16\" cy=\"16\" r=\"2\" fill=\"currentColor\" stroke=\"none\"></circle></svg>",
+ "language": "python",
+ "runtimeLabel": "Python runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "kinematics",
+   "title": "Relativistic Kinematics"
+  },
+  {
+   "id": "decays",
+   "title": "Particle Decays"
+  },
+  {
+   "id": "scattering",
+   "title": "Scattering"
+  },
+  {
+   "id": "standard-model",
+   "title": "Standard Model"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Particle Physics?\n\nParticle physics is the study of the most fundamental constituents of matter and the forces that govern them. It is the deepest layer of physical reality we have access to — quarks, leptons, and the bosons that mediate the electromagnetic, weak, and strong forces, all unified in the Standard Model.\n\nEvery collision at the LHC, every neutrino that passes through the Earth, every decay of a muon is governed by the equations you will implement in this course. Particle physics gave us the Higgs boson, quantum electrodynamics (the most precisely tested theory in science), and the prediction that there are exactly three families of matter particles.\n\nThis course implements the core equations of particle physics in pure Python. No libraries — just the mathematics of special relativity, quantum field theory, and experimental particle physics expressed as functions. Each lesson introduces one formula, explains the physics, and asks you to write it as code.\n\nYou will implement:\n- **Relativistic kinematics** — invariant mass, center-of-mass energy, threshold energies\n- **Particle decays** — decay widths, branching ratios, lab frame decay lengths\n- **Scattering** — Rutherford cross sections, Breit-Wigner resonances, the fine structure constant\n- **Standard Model** — the Weinberg angle, running couplings, the Higgs mechanism\n\nLet's start with natural units.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## What's Next\n\nYou have implemented the foundational equations of particle physics. Here are natural next steps:\n\n- **Quantum Field Theory** — The deeper mathematical framework behind the Standard Model. Feynman diagrams, propagators, and renormalization explain why couplings run with energy.\n- **Nuclear Physics** — The strong force that binds quarks into protons and neutrons also holds nuclei together as a residual interaction. The courses complement each other.\n- **Cosmology** — The Big Bang nucleosynthesis, the matter-antimatter asymmetry, and dark matter searches all connect directly to particle physics.\n\n## Further Reading\n\n- **Introduction to Elementary Particles** by Griffiths — The standard undergraduate text, clear and approachable.\n- **Modern Particle Physics** by Thomson — Comprehensive coverage through the Higgs discovery, with detailed worked examples.\n- **The Particle Odyssey** by Close, Marten & Sutton — A visual history of particle physics.\n- [PDG Review of Particle Physics](https://pdg.lbl.gov/) — The authoritative reference for all particle masses, lifetimes, and branching ratios.\n"
+ },
+ "lessons": [
+  {
+   "id": "natural-units",
+   "title": "Natural Units",
+   "chapterId": "kinematics",
+   "content": "## Natural Units\n\nParticle physicists use a system of **natural units** where the speed of light $c$ and the reduced Planck constant $\\hbar$ are both set to 1. This eliminates factors of $c$ and $\\hbar$ from every equation and keeps numbers at a human scale.\n\n### Key Conversion Constants\n\nThe bridge between natural units and SI is the product $\\hbar c$:\n\n$$\\hbar c = 197.3269804 \\text{ MeV·fm}$$\n\nwhere 1 fm (femtometre) $= 10^{-15}$ m is the typical scale of a nucleus.\n\n### Energy\n\nThe electron-volt (eV) and its multiples are the natural currency of particle physics:\n\n$$1 \\text{ MeV} = 10^6 \\text{ eV} = 1.602 \\times 10^{-13} \\text{ J}$$\n$$1 \\text{ GeV} = 10^3 \\text{ MeV} = 1.602 \\times 10^{-10} \\text{ J}$$\n\n### Mass\n\nUsing $E = mc^2$, mass is quoted in GeV/$c^2$. To convert to kg:\n\n$$m_{\\text{kg}} = m_{\\text{GeV}} \\cdot \\frac{1.602 \\times 10^{-10}}{c^2}$$\n\nThe proton has mass $m_p \\approx 0.938272$ GeV/$c^2 \\approx 1.673 \\times 10^{-27}$ kg.\n\n### Your Task\n\nImplement three unit-conversion helpers. All physical constants must be defined **inside** each function body.\n\n- `MeV_to_joules(E_MeV)` — converts MeV to Joules using $1\\text{ MeV} = 1.602 \\times 10^{-13}$ J\n- `GeV_to_kg(m_GeV)` — converts GeV/$c^2$ to kg using $c = 299792458$ m/s\n- `hbar_c_MeV_fm()` — returns the constant $\\hbar c = 197.3269804$ MeV·fm",
+   "starterCode": "import math\n\ndef MeV_to_joules(E_MeV):\n    # 1 MeV = 1.602e-13 J\n    pass\n\ndef GeV_to_kg(m_GeV):\n    # 1 GeV = 1.602e-10 J, c = 299792458.0 m/s\n    pass\n\ndef hbar_c_MeV_fm():\n    # return hbar*c in MeV·fm (no parameters)\n    pass\n\nprint(MeV_to_joules(1.0))\nprint(MeV_to_joules(938.272))\nprint(round(GeV_to_kg(0.938272), 31))\nprint(hbar_c_MeV_fm())\n",
+   "solution": "import math\n\ndef MeV_to_joules(E_MeV):\n    MeV_to_J = 1.602e-13\n    return E_MeV * MeV_to_J\n\ndef GeV_to_kg(m_GeV):\n    GeV_to_J = 1.602e-10\n    c = 299792458.0\n    return m_GeV * GeV_to_J / (c**2)\n\ndef hbar_c_MeV_fm():\n    return 197.3269804\n\nprint(MeV_to_joules(1.0))\nprint(MeV_to_joules(938.272))\nprint(round(GeV_to_kg(0.938272), 31))\nprint(hbar_c_MeV_fm())\n",
+   "tests": [
+    {
+     "name": "MeV_to_joules(1.0) = 1.602e-13 J",
+     "code": "{{FUNC}}\nprint(MeV_to_joules(1.0))",
+     "expected": "1.602e-13\n"
+    },
+    {
+     "name": "MeV_to_joules(938.272) — proton rest energy in Joules",
+     "code": "{{FUNC}}\nprint(MeV_to_joules(938.272))",
+     "expected": "1.503111744e-10\n"
+    },
+    {
+     "name": "GeV_to_kg(0.938272) — proton mass ≈ 1.6724e-27 kg",
+     "code": "{{FUNC}}\nprint(round(GeV_to_kg(0.938272), 31))",
+     "expected": "1.6724e-27\n"
+    },
+    {
+     "name": "hbar_c_MeV_fm() = 197.3269804 MeV·fm",
+     "code": "{{FUNC}}\nprint(hbar_c_MeV_fm())",
+     "expected": "197.3269804\n"
+    }
+   ]
+  },
+  {
+   "id": "invariant-mass",
+   "title": "Invariant Mass",
+   "chapterId": "kinematics",
+   "content": "## Invariant Mass\n\nOne of the most powerful concepts in special relativity is the **invariant mass** (or rest mass energy) of a particle or system. Unlike energy and momentum individually, the combination\n\n$$M^2 = E^2 - |\\mathbf{p}|^2 c^2$$\n\nis the same in every inertial frame. In natural units ($c = 1$) this becomes simply:\n\n$$M^2 = E^2 - |\\mathbf{p}|^2$$\n\n### Energy–Momentum Relation\n\nFor a single particle of rest mass $m$ with 3-momentum $p$:\n\n$$E = \\sqrt{p^2 + m^2}$$\n\nThis replaces the non-relativistic $E = p^2 / 2m$.\n\n### Lorentz Factor from Energy\n\nThe Lorentz factor can be recovered from a particle's total energy and rest mass:\n\n$$\\gamma = \\frac{E}{mc^2} = \\frac{E}{m} \\quad (\\text{natural units})$$\n\n### Reconstructing Resonances\n\nDetectors measure the 4-momenta of decay products. The invariant mass of the system reveals the parent particle's rest mass — this is how the Higgs boson was discovered in 2012.\n\n### Your Task\n\nImplement the following functions (all quantities in GeV, natural units, $c = 1$):\n\n- `invariant_mass(E_GeV, px_GeV, py_GeV, pz_GeV)` — returns $M = \\sqrt{\\max(0,\\, E^2 - p_x^2 - p_y^2 - p_z^2)}$\n- `particle_energy(m_GeV, p_GeV)` — returns $E = \\sqrt{m^2 + p^2}$\n- `lorentz_gamma_from_E(E_GeV, m_GeV)` — returns $\\gamma = E/m$",
+   "starterCode": "import math\n\ndef invariant_mass(E_GeV, px_GeV, py_GeV, pz_GeV):\n    # M = sqrt(max(0, E^2 - px^2 - py^2 - pz^2))\n    pass\n\ndef particle_energy(m_GeV, p_GeV):\n    # E = sqrt(m^2 + p^2)\n    pass\n\ndef lorentz_gamma_from_E(E_GeV, m_GeV):\n    # gamma = E / m\n    pass\n\nprint(invariant_mass(1.0, 0.0, 0.0, 0.0))\nprint(round(particle_energy(0.938272, 1.0), 6))\nprint(round(lorentz_gamma_from_E(10.0, 0.938272), 6))\n",
+   "solution": "import math\n\ndef invariant_mass(E_GeV, px_GeV, py_GeV, pz_GeV):\n    return math.sqrt(max(0, E_GeV**2 - px_GeV**2 - py_GeV**2 - pz_GeV**2))\n\ndef particle_energy(m_GeV, p_GeV):\n    return math.sqrt(m_GeV**2 + p_GeV**2)\n\ndef lorentz_gamma_from_E(E_GeV, m_GeV):\n    return E_GeV / m_GeV\n\nprint(invariant_mass(1.0, 0.0, 0.0, 0.0))\nprint(round(particle_energy(0.938272, 1.0), 6))\nprint(round(lorentz_gamma_from_E(10.0, 0.938272), 6))\n",
+   "tests": [
+    {
+     "name": "invariant_mass(1.0, 0, 0, 0) = 1.0 GeV (particle at rest)",
+     "code": "{{FUNC}}\nprint(invariant_mass(1.0, 0.0, 0.0, 0.0))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "particle_energy(0.938272, 1.0) — proton with 1 GeV/c momentum",
+     "code": "{{FUNC}}\nprint(round(particle_energy(0.938272, 1.0), 6))",
+     "expected": "1.37126\n"
+    },
+    {
+     "name": "lorentz_gamma_from_E(10.0, 0.938272) — 10 GeV proton Lorentz factor",
+     "code": "{{FUNC}}\nprint(round(lorentz_gamma_from_E(10.0, 0.938272), 6))",
+     "expected": "10.65789\n"
+    },
+    {
+     "name": "invariant_mass of moving pion (E=0.2 GeV) recovers pion rest mass 0.135 GeV",
+     "code": "{{FUNC}}\nimport math\np_pi = math.sqrt(0.2**2 - 0.135**2)\nprint(round(invariant_mass(0.2, 0.0, 0.0, p_pi), 4))",
+     "expected": "0.135\n"
+    }
+   ]
+  },
+  {
+   "id": "cm-energy",
+   "title": "Center-of-Mass Energy",
+   "chapterId": "kinematics",
+   "content": "## Center-of-Mass Energy\n\nThe **center-of-mass energy** $\\sqrt{s}$ is the total available energy in the CM frame — the maximum energy that can go into creating new particles. The Mandelstam variable $s$ is:\n\n$$s = (p_1 + p_2)^2 = (E_1 + E_2)^2 - |\\mathbf{p}_1 + \\mathbf{p}_2|^2$$\n\n### Collider Mode (head-on, equal beams)\n\nWhen two equal-energy beams collide head-on, the momenta cancel:\n\n$$\\sqrt{s} = 2 E_{\\text{beam}}$$\n\nThe LHC at 6.5 TeV per beam delivers $\\sqrt{s} = 13$ TeV. This is why colliders are so powerful compared to fixed-target experiments.\n\n### Fixed-Target Mode\n\nWith a beam hitting a stationary target (natural units, $c = 1$):\n\n$$s = m_{\\text{beam}}^2 + m_{\\text{target}}^2 + 2 E_{\\text{beam}}\\, m_{\\text{target}}$$\n\nThe $\\sqrt{s}$ only grows as $\\sqrt{E_{\\text{beam}}}$, far slower than the linear growth of the collider case.\n\n### Threshold Energy\n\nThe minimum beam kinetic energy $T_{\\text{thresh}}$ to produce a set of final-state particles with total mass $M_{\\text{prod}}$ is found by setting $s = M_{\\text{prod}}^2$ at threshold:\n\n$$T_{\\text{thresh}} = \\frac{M_{\\text{prod}}^2 - m_{\\text{beam}}^2 - m_{\\text{target}}^2}{2\\, m_{\\text{target}}} - m_{\\text{beam}}$$\n\n### Your Task\n\nImplement (all masses and energies in GeV, natural units):\n\n- `collider_cm_energy(E_beam_GeV)` — returns $\\sqrt{s} = 2 E_{\\text{beam}}$\n- `fixed_target_cm_energy(E_beam_GeV, m_beam_GeV, m_target_GeV)` — returns $\\sqrt{s}$\n- `threshold_kinetic_energy(m_beam_GeV, m_target_GeV, m_products_total_GeV)` — returns minimum kinetic energy $T_{\\text{thresh}}$",
+   "starterCode": "import math\n\ndef collider_cm_energy(E_beam_GeV):\n    # sqrt(s) = 2 * E_beam\n    pass\n\ndef fixed_target_cm_energy(E_beam_GeV, m_beam_GeV, m_target_GeV):\n    # s = m_beam^2 + m_target^2 + 2*E_beam*m_target\n    pass\n\ndef threshold_kinetic_energy(m_beam_GeV, m_target_GeV, m_products_total_GeV):\n    # T_thresh = (M_prod^2 - m_beam^2 - m_target^2) / (2*m_target) - m_beam\n    pass\n\nprint(collider_cm_energy(6500))\nm_p = 0.938272\nprint(round(fixed_target_cm_energy(1000, m_p, m_p), 4))\nprint(round(threshold_kinetic_energy(m_p, m_p, 2*m_p + 0.135), 4))\nprint(round(fixed_target_cm_energy(450, m_p, m_p), 4))\n",
+   "solution": "import math\n\ndef collider_cm_energy(E_beam_GeV):\n    return 2 * E_beam_GeV\n\ndef fixed_target_cm_energy(E_beam_GeV, m_beam_GeV, m_target_GeV):\n    s = m_beam_GeV**2 + m_target_GeV**2 + 2*E_beam_GeV*m_target_GeV\n    return math.sqrt(s)\n\ndef threshold_kinetic_energy(m_beam_GeV, m_target_GeV, m_products_total_GeV):\n    E_thresh = (m_products_total_GeV**2 - m_beam_GeV**2 - m_target_GeV**2) / (2*m_target_GeV)\n    return E_thresh - m_beam_GeV\n\nprint(collider_cm_energy(6500))\nm_p = 0.938272\nprint(round(fixed_target_cm_energy(1000, m_p, m_p), 4))\nprint(round(threshold_kinetic_energy(m_p, m_p, 2*m_p + 0.135), 4))\nprint(round(fixed_target_cm_energy(450, m_p, m_p), 4))\n",
+   "tests": [
+    {
+     "name": "LHC collider_cm_energy(6500) = 13000.0 GeV (13 TeV)",
+     "code": "{{FUNC}}\nprint(collider_cm_energy(6500))",
+     "expected": "13000\n"
+    },
+    {
+     "name": "fixed_target_cm_energy: 1000 GeV proton on stationary proton",
+     "code": "{{FUNC}}\nm_p = 0.938272\nprint(round(fixed_target_cm_energy(1000, m_p, m_p), 4))",
+     "expected": "43.3394\n"
+    },
+    {
+     "name": "threshold_kinetic_energy for p+p → p+p+π⁰ production",
+     "code": "{{FUNC}}\nm_p = 0.938272\nprint(round(threshold_kinetic_energy(m_p, m_p, 2*m_p + 0.135), 4))",
+     "expected": "0.2797\n"
+    },
+    {
+     "name": "fixed_target_cm_energy: LHC injection at 450 GeV, proton on proton",
+     "code": "{{FUNC}}\nm_p = 0.938272\nprint(round(fixed_target_cm_energy(450, m_p, m_p), 4))",
+     "expected": "29.0896\n"
+    }
+   ]
+  },
+  {
+   "id": "decay-width",
+   "title": "Decay Width and Lifetime",
+   "chapterId": "decays",
+   "content": "## Decay Width and Lifetime\n\nUnstable particles decay with a characteristic **mean lifetime** $\\tau$. Quantum field theory predicts the **decay width** $\\Gamma$, which is the total transition rate summed over all decay modes. They are related by:\n\n$$\\tau = \\frac{\\hbar}{\\Gamma}$$\n\nwhere $\\hbar = 6.582119569 \\times 10^{-25}$ GeV·s.\n\nA broader resonance ($\\Gamma$ large) lives for a shorter time. The Z boson has $\\Gamma_Z = 2.4952$ GeV and lives only $\\sim 3 \\times 10^{-25}$ s, while the muon has $\\Gamma_\\mu \\sim 3 \\times 10^{-19}$ GeV and lives $2.2\\,\\mu$s.\n\n### Exponential Decay\n\nThe number of particles surviving at time $t$:\n\n$$N(t) = N_0\\, e^{-t/\\tau}$$\n\n### Lab Decay Length\n\nA relativistic particle with Lorentz factor $\\gamma$ and velocity $\\beta c$ travels a mean distance before decaying:\n\n$$L_{\\text{lab}} = \\gamma \\beta c \\tau$$\n\nThis is why high-energy pions travel farther before decaying — time dilation extends their laboratory lifetime by $\\gamma$.\n\n### Your Task\n\nImplement (using $\\hbar = 6.582119569 \\times 10^{-25}$ GeV·s and $c = 2.998 \\times 10^8$ m/s, defined inside each function):\n\n- `lifetime_from_width(Gamma_GeV)` — returns $\\tau = \\hbar / \\Gamma$ in seconds\n- `width_from_lifetime(tau_s)` — returns $\\Gamma = \\hbar / \\tau$ in GeV\n- `lab_decay_length(tau_s, gamma, beta)` — returns $L = \\gamma \\beta c \\tau$ in metres",
+   "starterCode": "import math\n\ndef lifetime_from_width(Gamma_GeV):\n    hbar = 6.582119569e-25  # GeV·s\n    # tau = hbar / Gamma\n    pass\n\ndef width_from_lifetime(tau_s):\n    hbar = 6.582119569e-25  # GeV·s\n    # Gamma = hbar / tau\n    pass\n\ndef lab_decay_length(tau_s, gamma, beta):\n    c = 2.998e8  # m/s\n    # L = gamma * beta * c * tau\n    pass\n\nprint(f\"{lifetime_from_width(2.4952):.4e}\")\nprint(f\"{width_from_lifetime(2.197e-6):.4e}\")\nprint(round(lab_decay_length(2.6e-8, 10, 1.0), 2))\nprint(f\"{lifetime_from_width(4.07e-3):.4e}\")\n",
+   "solution": "import math\n\ndef lifetime_from_width(Gamma_GeV):\n    hbar = 6.582119569e-25\n    return hbar / Gamma_GeV\n\ndef width_from_lifetime(tau_s):\n    hbar = 6.582119569e-25\n    return hbar / tau_s\n\ndef lab_decay_length(tau_s, gamma, beta):\n    c = 2.998e8\n    return gamma * beta * c * tau_s\n\nprint(f\"{lifetime_from_width(2.4952):.4e}\")\nprint(f\"{width_from_lifetime(2.197e-6):.4e}\")\nprint(round(lab_decay_length(2.6e-8, 10, 1.0), 2))\nprint(f\"{lifetime_from_width(4.07e-3):.4e}\")\n",
+   "tests": [
+    {
+     "name": "lifetime_from_width(2.4952) — Z boson lifetime ≈ 2.6379e-25 s",
+     "code": "{{FUNC}}\nprint(f\"{lifetime_from_width(2.4952):.4e}\")",
+     "expected": "2.6379e-25\n"
+    },
+    {
+     "name": "width_from_lifetime(2.197e-6) — muon decay width ≈ 2.9960e-19 GeV",
+     "code": "{{FUNC}}\nprint(f\"{width_from_lifetime(2.197e-6):.4e}\")",
+     "expected": "2.9960e-19\n"
+    },
+    {
+     "name": "lab_decay_length(2.6e-8, 10, 1.0) — pion with γ=10 travels ≈ 77.95 m",
+     "code": "{{FUNC}}\nprint(round(lab_decay_length(2.6e-8, 10, 1.0), 2))",
+     "expected": "77.95\n"
+    },
+    {
+     "name": "lifetime_from_width(4.07e-3) — Higgs boson lifetime ≈ 1.6172e-22 s",
+     "code": "{{FUNC}}\nprint(f\"{lifetime_from_width(4.07e-3):.4e}\")",
+     "expected": "1.6172e-22\n"
+    }
+   ]
+  },
+  {
+   "id": "two-body-decay",
+   "title": "Two-Body Decay Kinematics",
+   "chapterId": "decays",
+   "content": "## Two-Body Decay Kinematics\n\nWhen a particle $A$ of mass $M$ decays at rest into two daughters $B$ and $C$, conservation of 4-momentum uniquely fixes the kinematics. Working in natural units ($c = 1$, all quantities in GeV):\n\n### Momentum of the Daughters\n\nBoth daughters recoil back-to-back with equal and opposite momenta of magnitude $p^*$:\n\n$$p^* = \\frac{\\sqrt{\\bigl[M^2 - (m_B + m_C)^2\\bigr]\\bigl[M^2 - (m_B - m_C)^2\\bigr]}}{2M}$$\n\nThis is real only when $M \\geq m_B + m_C$ (energy conservation requires the parent to be heavier than the sum of daughters).\n\n### Energies of the Daughters\n\n$$E_B^* = \\frac{M^2 + m_B^2 - m_C^2}{2M}, \\qquad E_C^* = \\frac{M^2 + m_C^2 - m_B^2}{2M}$$\n\nNote that $E_B^* + E_C^* = M$ (total energy equals parent rest mass) and $E_B^{*2} - p^{*2} = m_B^2$ as required.\n\n### Example: $\\pi^0 \\to \\gamma\\gamma$\n\nWith $M = 0.135$ GeV and $m_B = m_C = 0$ (massless photons):\n\n$$p^* = E_B^* = E_C^* = \\frac{M}{2} = 0.0675 \\text{ GeV}$$\n\n### Your Task\n\nImplement (all masses and energies in GeV, natural units):\n\n- `decay_momentum(M_GeV, mB_GeV, mC_GeV)` — returns $p^*$\n- `decay_energy_B(M_GeV, mB_GeV, mC_GeV)` — returns $E_B^*$\n- `decay_energy_C(M_GeV, mB_GeV, mC_GeV)` — returns $E_C^*$",
+   "starterCode": "import math\n\ndef decay_momentum(M_GeV, mB_GeV, mC_GeV):\n    # p* = sqrt(max(0, (M^2-(mB+mC)^2)*(M^2-(mB-mC)^2))) / (2*M)\n    pass\n\ndef decay_energy_B(M_GeV, mB_GeV, mC_GeV):\n    # EB* = (M^2 + mB^2 - mC^2) / (2*M)\n    pass\n\ndef decay_energy_C(M_GeV, mB_GeV, mC_GeV):\n    # EC* = (M^2 + mC^2 - mB^2) / (2*M)\n    pass\n\nprint(round(decay_momentum(0.135, 0.0, 0.0), 4))\nprint(round(decay_momentum(91.1876, 0.000511, 0.000511), 4))\nprint(round(decay_energy_B(80.377, 0.000511, 0.0), 4))\nprint(round(decay_momentum(0.497611, 0.13957, 0.13957), 6))\n",
+   "solution": "import math\n\ndef decay_momentum(M_GeV, mB_GeV, mC_GeV):\n    factor = (M_GeV**2 - (mB_GeV + mC_GeV)**2) * (M_GeV**2 - (mB_GeV - mC_GeV)**2)\n    return math.sqrt(max(0, factor)) / (2*M_GeV)\n\ndef decay_energy_B(M_GeV, mB_GeV, mC_GeV):\n    return (M_GeV**2 + mB_GeV**2 - mC_GeV**2) / (2*M_GeV)\n\ndef decay_energy_C(M_GeV, mB_GeV, mC_GeV):\n    return (M_GeV**2 + mC_GeV**2 - mB_GeV**2) / (2*M_GeV)\n\nprint(round(decay_momentum(0.135, 0.0, 0.0), 4))\nprint(round(decay_momentum(91.1876, 0.000511, 0.000511), 4))\nprint(round(decay_energy_B(80.377, 0.000511, 0.0), 4))\nprint(round(decay_momentum(0.497611, 0.13957, 0.13957), 6))\n",
+   "tests": [
+    {
+     "name": "π⁰ → γγ: decay_momentum(0.135, 0, 0) = 0.0675 GeV (half pion mass)",
+     "code": "{{FUNC}}\nprint(round(decay_momentum(0.135, 0.0, 0.0), 4))",
+     "expected": "0.0675\n"
+    },
+    {
+     "name": "Z → e⁺e⁻: decay_momentum(91.1876, 0.000511, 0.000511) ≈ 45.5938 GeV",
+     "code": "{{FUNC}}\nprint(round(decay_momentum(91.1876, 0.000511, 0.000511), 4))",
+     "expected": "45.5938\n"
+    },
+    {
+     "name": "W → eνe: decay_energy_B(80.377, 0.000511, 0.0) ≈ 40.1885 GeV",
+     "code": "{{FUNC}}\nprint(round(decay_energy_B(80.377, 0.000511, 0.0), 4))",
+     "expected": "40.1885\n"
+    },
+    {
+     "name": "K⁰ → π⁺π⁻: decay_momentum(0.497611, 0.13957, 0.13957) ≈ 0.205972 GeV",
+     "code": "{{FUNC}}\nprint(round(decay_momentum(0.497611, 0.13957, 0.13957), 6))",
+     "expected": "0.205972\n"
+    }
+   ]
+  },
+  {
+   "id": "lab-frame-boost",
+   "title": "Lab Frame Decay Length",
+   "chapterId": "decays",
+   "content": "## Lab Frame Decay Length\n\nA particle produced in a collider is not at rest — it flies through the detector at high speed. This means its proper lifetime $\\tau_0$ is dilated in the lab frame by the Lorentz factor $\\gamma$.\n\n### Kinematics in Natural Units\n\nIn high-energy physics we work in natural units where $c = 1$. For a particle with energy $E$ and mass $m$:\n\n$$\\gamma = \\frac{E}{m}$$\n\n$$\\beta = \\frac{p}{E} = \\sqrt{1 - \\frac{m^2}{E^2}}$$\n\nThe **lab-frame lifetime** is stretched by time dilation:\n\n$$\\tau_{\\text{lab}} = \\gamma \\, \\tau_0 = \\frac{E}{m} \\, \\tau_0$$\n\n### Mean Decay Length\n\nThe average distance a particle travels before decaying is:\n\n$$L = \\gamma \\beta c \\tau_0 = \\frac{p}{m} \\cdot c \\cdot \\tau_0$$\n\nIn SI-friendly mixed units, with energy/mass in GeV and $c = 2.998 \\times 10^8$ m/s:\n\n$$L ;[\\text{m}] = \\frac{E_{\\text{GeV}}}{m_{\\text{GeV}}} \\cdot \\sqrt{1 - \\left(\\frac{m}{E}\\right)^2} \\cdot c \\cdot \\tau_0$$\n\n### Example: Muons\n\nA muon has mass $m_\\mu = 0.10566$ GeV and proper lifetime $\\tau_\\mu = 2.197 \\times 10^{-6}$ s. At $E = 1$ GeV, $\\gamma \\approx 9.46$, and the mean decay length is over **6 km** — explaining why cosmic-ray muons survive from the upper atmosphere to sea level.\n\n### Your Task\n\nImplement three functions. All constants must be defined **inside** each function body.\n- `lorentz_factor(E_GeV, m_GeV)` — returns $E/m$\n- `beta(E_GeV, m_GeV)` — returns $\\sqrt{1-(m/E)^2}$\n- `mean_decay_length(E_GeV, m_GeV, tau_s)` — returns $L$ in metres",
+   "starterCode": "import math\n\ndef lorentz_factor(E_GeV, m_GeV):\n    # TODO: return E / m\n    pass\n\ndef beta(E_GeV, m_GeV):\n    # TODO: return sqrt(1 - (m/E)^2)\n    pass\n\ndef mean_decay_length(E_GeV, m_GeV, tau_s):\n    c = 2.998e8  # m/s\n    # TODO: return gamma * beta * c * tau_s\n    pass\n",
+   "solution": "import math\n\ndef lorentz_factor(E_GeV, m_GeV):\n    return E_GeV / m_GeV\n\ndef beta(E_GeV, m_GeV):\n    return math.sqrt(1 - (m_GeV / E_GeV) ** 2)\n\ndef mean_decay_length(E_GeV, m_GeV, tau_s):\n    c = 2.998e8  # m/s\n    gamma = E_GeV / m_GeV\n    b = math.sqrt(1 - (m_GeV / E_GeV) ** 2)\n    return gamma * b * c * tau_s\n",
+   "tests": [
+    {
+     "name": "lorentz_factor(1.0, 0.10566) ≈ 9.4643 (muon at 1 GeV)",
+     "code": "{{FUNC}}\nprint(round(lorentz_factor(1.0, 0.10566), 4))",
+     "expected": "9.4643\n"
+    },
+    {
+     "name": "beta(1.0, 0.10566) ≈ 0.994402 (muon nearly at c)",
+     "code": "{{FUNC}}\nprint(round(beta(1.0, 0.10566), 6))",
+     "expected": "0.994402\n"
+    },
+    {
+     "name": "mean_decay_length muon at 1 GeV ≈ 6198.8797 m (~6 km)",
+     "code": "{{FUNC}}\nprint(round(mean_decay_length(1.0, 0.10566, 2.197e-6), 4))",
+     "expected": "6198.8797\n"
+    },
+    {
+     "name": "mean_decay_length pion at 10 GeV ≈ 558.43 m",
+     "code": "{{FUNC}}\nprint(round(mean_decay_length(10.0, 0.13957, 2.6e-8), 2))",
+     "expected": "558.43\n"
+    }
+   ]
+  },
+  {
+   "id": "branching-ratio",
+   "title": "Branching Ratios and Partial Widths",
+   "chapterId": "decays",
+   "content": "## Branching Ratios and Partial Widths\n\nAn unstable particle can decay via multiple channels. Each channel $i$ has a **partial width** $\\Gamma_i$ — the rate of decay into that mode. The **total decay width** is:\n\n$$\\Gamma_{\\text{total}} = \\sum_i \\Gamma_i$$\n\nThe mean lifetime is $\\tau = \\hbar / \\Gamma_{\\text{total}}$. Each decay mode's probability is its **branching ratio**:\n\n$$\\text{BR}_i = \\frac{\\Gamma_i}{\\Gamma_{\\text{total}}}$$\n\n### The Z Boson\n\nThe $Z$ boson ($M_Z \\approx 91.2$ GeV, $\\Gamma_Z \\approx 2.4952$ GeV) decays to:\n\n| Mode | Partial Width | Branching Ratio |\n|------|--------------|----------------|\n| $Z \\to e^+e^-$ | 83.91 MeV | 3.363% |\n| $Z \\to \\mu^+\\mu^-$ | 83.99 MeV | 3.366% |\n| $Z \\to \\tau^+\\tau^-$ | 84.08 MeV | 3.370% |\n| $Z \\to$ hadrons | 1740.8 MeV | 69.82% |\n| $Z \\to \\nu\\bar{\\nu}$ (×3) | 501.55 MeV | 20.00% |\n\n### Counting Neutrino Generations\n\nThe invisible width $\\Gamma_{\\text{inv}} = \\Gamma_Z - \\Gamma_{\\text{visible}}$ is carried by neutrinos. Since we know $\\Gamma(Z \\to \\nu_e \\bar{\\nu}_e) \\approx 167.17$ MeV from the Standard Model, the number of light neutrino generations is:\n\n$$N_\\nu = \\frac{\\Gamma_{\\text{inv}}}{\\Gamma(Z \\to \\nu\\bar{\\nu})} \\approx 3$$\n\nThis LEP measurement proved there are exactly three neutrino families.\n\n### Your Task\n\nImplement three functions. All constants must be defined **inside** each function body.\n- `branching_ratio(partial_width_GeV, total_width_GeV)`\n- `partial_width(total_width_GeV, branching_ratio)`\n- `number_of_neutrino_generations(Gamma_inv_GeV, Gamma_Z_to_nunu_GeV)` — returns an integer",
+   "starterCode": "def branching_ratio(partial_width_GeV, total_width_GeV):\n    # TODO: return partial / total\n    pass\n\ndef partial_width(total_width_GeV, branching_ratio):\n    # TODO: return total * BR\n    pass\n\ndef number_of_neutrino_generations(Gamma_inv_GeV, Gamma_Z_to_nunu_GeV):\n    # TODO: return round(invisible / per-neutrino)\n    pass\n",
+   "solution": "def branching_ratio(partial_width_GeV, total_width_GeV):\n    return partial_width_GeV / total_width_GeV\n\ndef partial_width(total_width_GeV, branching_ratio):\n    return total_width_GeV * branching_ratio\n\ndef number_of_neutrino_generations(Gamma_inv_GeV, Gamma_Z_to_nunu_GeV):\n    return round(Gamma_inv_GeV / Gamma_Z_to_nunu_GeV)\n",
+   "tests": [
+    {
+     "name": "branching_ratio(Z→ee): 0.08391 / 2.4952 ≈ 0.033629",
+     "code": "{{FUNC}}\nprint(round(branching_ratio(0.08391, 2.4952), 6))",
+     "expected": "0.033629\n"
+    },
+    {
+     "name": "partial_width(Z, 0.6982) hadronic ≈ 1.7421 GeV",
+     "code": "{{FUNC}}\nprint(round(partial_width(2.4952, 0.6982), 4))",
+     "expected": "1.7421\n"
+    },
+    {
+     "name": "number_of_neutrino_generations = 3 (from LEP data)",
+     "code": "{{FUNC}}\nprint(number_of_neutrino_generations(0.50155, 0.16717))",
+     "expected": "3\n"
+    },
+    {
+     "name": "branching_ratio(W→eν): 0.2267 / 2.085 ≈ 0.108729",
+     "code": "{{FUNC}}\nprint(round(branching_ratio(0.2267, 2.085), 6))",
+     "expected": "0.108729\n"
+    }
+   ]
+  },
+  {
+   "id": "fine-structure",
+   "title": "Fine Structure Constant and QED",
+   "chapterId": "scattering",
+   "content": "## Fine Structure Constant and QED\n\nThe **fine structure constant** $\\alpha$ is the dimensionless coupling constant of quantum electrodynamics (QED). It sets the strength of all electromagnetic interactions:\n\n$$\\alpha = \\frac{e^2}{4\\pi\\varepsilon_0 \\hbar c} \\approx \\frac{1}{137.036} \\approx 7.297 \\times 10^{-3}$$\n\nIts smallness ($\\alpha \\ll 1$) is why perturbation theory works so well in QED — higher-order Feynman diagrams are suppressed by additional powers of $\\alpha$.\n\n### Running Coupling\n\nIn quantum field theory, coupling constants **run** with the energy scale $Q$. At one loop in QED:\n\n$$\\alpha(Q^2) \\approx \\frac{\\alpha(0)}{1 - \\dfrac{\\alpha(0)}{3\\pi} \\ln\\!\\left(\\dfrac{Q^2}{m_e^2}\\right)}$$\n\nwhere $m_e = 0.000511$ GeV is the electron mass. The coupling **increases** at higher energies because virtual electron-positron pairs screen the bare charge less effectively at short distances.\n\nAt the $Z$ pole ($Q = M_Z \\approx 91.2$ GeV):\n\n$$\\alpha(M_Z^2) \\approx \\frac{1}{128.9} \\approx 0.00776$$\n\ncompared to $\\alpha(0) \\approx 1/137.036$ at zero energy.\n\n### Cross Section Scaling\n\nQED amplitudes are proportional to $\\alpha$, so cross sections scale as $\\alpha^2$. The ratio of cross sections at two different energies is:\n\n$$\\frac{\\sigma(Q_1)}{\\sigma(Q_2)} = \\left(\\frac{\\alpha(Q_1)}{\\alpha(Q_2)}\\right)^2$$\n\n### Your Task\n\nImplement three functions. All constants must be defined **inside** each function body.\n- `alpha_QED()` — returns $\\alpha$ at $Q = 0$\n- `alpha_running(Q_GeV)` — one-loop running coupling\n- `qed_cross_section_ratio(Q1_GeV, Q2_GeV)` — ratio $(\\alpha(Q_1)/\\alpha(Q_2))^2$",
+   "starterCode": "import math\n\ndef alpha_QED():\n    # TODO: return 1 / 137.035999084\n    pass\n\ndef alpha_running(Q_GeV):\n    a0 = 1 / 137.035999084\n    me = 0.000511  # GeV\n    # TODO: one-loop: a0 / (1 - (a0/(3*pi)) * log(Q^2/me^2))\n    pass\n\ndef qed_cross_section_ratio(Q1_GeV, Q2_GeV):\n    # TODO: (alpha_running(Q1) / alpha_running(Q2))**2\n    pass\n",
+   "solution": "import math\n\ndef alpha_QED():\n    return 1 / 137.035999084\n\ndef alpha_running(Q_GeV):\n    a0 = 1 / 137.035999084\n    me = 0.000511  # GeV\n    return a0 / (1 - (a0 / (3 * math.pi)) * math.log(Q_GeV ** 2 / me ** 2))\n\ndef qed_cross_section_ratio(Q1_GeV, Q2_GeV):\n    a0 = 1 / 137.035999084\n    me = 0.000511\n    def a(Q):\n        return a0 / (1 - (a0 / (3 * math.pi)) * math.log(Q ** 2 / me ** 2))\n    return (a(Q1_GeV) / a(Q2_GeV)) ** 2\n",
+   "tests": [
+    {
+     "name": "alpha_QED() ≈ 0.00729735 (1/137.036)",
+     "code": "{{FUNC}}\nprint(round(alpha_QED(), 8))",
+     "expected": "0.00729735\n"
+    },
+    {
+     "name": "alpha_running(91.1876) ≈ 0.007437 (1/134.5 at Z pole)",
+     "code": "{{FUNC}}\nprint(round(alpha_running(91.1876), 6))",
+     "expected": "0.007437\n"
+    },
+    {
+     "name": "alpha_running(0.001) ≈ 0.00730495 (near low-energy value)",
+     "code": "{{FUNC}}\nprint(round(alpha_running(0.001), 8))",
+     "expected": "0.00730495\n"
+    },
+    {
+     "name": "1/alpha_running(91.1876) ≈ 134.47",
+     "code": "{{FUNC}}\nprint(round(1 / alpha_running(91.1876), 2))",
+     "expected": "134.47\n"
+    }
+   ]
+  },
+  {
+   "id": "rutherford-scattering",
+   "title": "Rutherford Scattering",
+   "chapterId": "scattering",
+   "content": "## Rutherford Scattering\n\nIn 1911, Ernest Rutherford directed alpha particles at a thin gold foil and found that some scattered at very large angles — impossible if the atom were a diffuse \"plum pudding.\" He deduced that the atom has a tiny, dense, positively charged **nucleus**.\n\n### Coulomb Differential Cross Section\n\nFor a particle of charge $Z_1 e$ scattering off a nucleus of charge $Z_2 e$ via the Coulomb force, the differential cross section is:\n\n$$\\frac{d\\sigma}{d\\Omega} = \\left(\\frac{Z_1 Z_2 \\alpha \\hbar c}{4 E_{\\text{kin}}}\\right)^2 \\frac{1}{\\sin^4(\\theta/2)}$$\n\nThe combination $\\alpha \\hbar c = 1.44 \\times 10^{-3}$ GeV·fm is the Coulomb strength parameter. With energies in GeV, the result is in **fm²/sr**.\n\nKey features:\n- Diverges as $\\theta \\to 0$ (forward scattering, long-range Coulomb force)\n- Falls steeply with increasing angle ($\\sin^{-4}$)\n- Scales as $Z_1^2 Z_2^2$ — heavy nuclei scatter much more strongly\n\n### Distance of Closest Approach\n\nFor a **head-on** collision, all kinetic energy converts to Coulomb potential energy at the turning point:\n\n$$E_{\\text{kin}} = \\frac{Z_1 Z_2 e^2}{4\\pi\\varepsilon_0 r_{\\text{min}}} \\quad \\Rightarrow \\quad r_{\\text{min}} = \\frac{Z_1 Z_2 \\alpha \\hbar c}{E_{\\text{kin}}}$$\n\nFor 5 MeV alpha particles on gold: $r_{\\text{min}} \\approx 45.5$ fm — safely outside the nuclear radius (~7 fm), confirming pure Coulomb scattering.\n\n### Your Task\n\nImplement two functions. All constants must be defined **inside** each function body.\n- `rutherford_dsigma_dOmega(Z1, Z2, E_kin_GeV, theta_rad)` — result in fm²/sr\n- `closest_approach_fm(Z1, Z2, E_kin_GeV)` — result in fm",
+   "starterCode": "import math\n\ndef rutherford_dsigma_dOmega(Z1, Z2, E_kin_GeV, theta_rad):\n    alpha_hbarc = 1.44e-3  # GeV·fm\n    # TODO: (Z1*Z2*alpha_hbarc)^2 / (4*E_kin^2) / sin^4(theta/2)\n    pass\n\ndef closest_approach_fm(Z1, Z2, E_kin_GeV):\n    alpha_hbarc = 1.44e-3  # GeV·fm\n    # TODO: Z1*Z2*alpha_hbarc / E_kin_GeV\n    pass\n",
+   "solution": "import math\n\ndef rutherford_dsigma_dOmega(Z1, Z2, E_kin_GeV, theta_rad):\n    alpha_hbarc = 1.44e-3  # GeV·fm (= alpha * hbar * c)\n    return (Z1 * Z2 * alpha_hbarc) ** 2 / (4 * E_kin_GeV ** 2) * 1 / math.sin(theta_rad / 2) ** 4\n\ndef closest_approach_fm(Z1, Z2, E_kin_GeV):\n    alpha_hbarc = 1.44e-3  # GeV·fm\n    return Z1 * Z2 * alpha_hbarc / E_kin_GeV\n",
+   "tests": [
+    {
+     "name": "rutherford_dsigma_dOmega(alpha on Au, 90°) ≈ 2070.61 fm²/sr",
+     "code": "{{FUNC}}\nimport math\nprint(round(rutherford_dsigma_dOmega(2, 79, 0.005, math.pi / 2), 2))",
+     "expected": "2070.61\n"
+    },
+    {
+     "name": "rutherford_dsigma_dOmega(p+p, 30°) ≈ 115.5261 fm²/sr",
+     "code": "{{FUNC}}\nimport math\nprint(round(rutherford_dsigma_dOmega(1, 1, 0.001, math.pi / 6), 4))",
+     "expected": "115.5261\n"
+    },
+    {
+     "name": "closest_approach_fm(alpha on Au, 5 MeV) ≈ 45.5 fm",
+     "code": "{{FUNC}}\nprint(round(closest_approach_fm(2, 79, 0.005), 2))",
+     "expected": "45.5\n"
+    },
+    {
+     "name": "closest_approach_fm(p+p, 1 MeV) = 1.44 fm",
+     "code": "{{FUNC}}\nprint(round(closest_approach_fm(1, 1, 0.001), 4))",
+     "expected": "1.44\n"
+    }
+   ]
+  },
+  {
+   "id": "breit-wigner",
+   "title": "Breit-Wigner Resonance",
+   "chapterId": "scattering",
+   "content": "## Breit-Wigner Resonance\n\nWhen the centre-of-mass energy $\\sqrt{s}$ passes through a particle's rest mass $M$, the cross section peaks sharply. This **resonance** is described by the non-relativistic Breit-Wigner formula:\n\n$$\\sigma(E) = \\frac{\\sigma_{\\text{peak}}}{1 + \\left(\\dfrac{2(E - M)}{\\Gamma}\\right)^2}$$\n\nwhere $\\Gamma$ is the **total decay width** (inverse lifetime). The shape is a Lorentzian centred at $E = M$ with full width at half maximum equal to $\\Gamma$.\n\n### Peak Cross Section for Z Production\n\nFor $e^+e^- \\to Z \\to$ hadrons, the peak cross section is:\n\n$$\\sigma_{\\text{peak}} = \\frac{12\\pi}{M_Z^2} \\cdot \\frac{\\Gamma_{ee} \\Gamma_{\\text{had}}}{\\Gamma_Z^2}$$\n\nIn natural units this has dimensions of GeV$^{-2}$. Using the conversion $1 \\text{ GeV}^{-2} = 3.894 \\times 10^5 \\text{ nb}$:\n\n$$\\sigma_{\\text{peak}} \\approx 41.4 \\text{ nb}$$\n\nThis enormous cross section (compared to typical QED backgrounds $\\sim 1$ nb) made the $Z$ lineshape measurement at LEP exquisitely precise.\n\n### Parameters used (PDG values)\n\n| Parameter | Value |\n|-----------|-------|\n| $M_Z$ | 91.1876 GeV |\n| $\\Gamma_Z$ | 2.4952 GeV |\n| $\\Gamma_{ee}$ | 0.08391 GeV |\n| $\\Gamma_{\\text{had}}$ | 1.7408 GeV |\n\n### Measuring $\\Gamma$ from the Lineshape\n\nThe half-maximum points of the resonance occur at $E = M \\pm \\Gamma/2$. The full width $\\Gamma = E_2 - E_1$ can be read directly from the energy scan.\n\n### Your Task\n\nImplement three functions. All constants must be defined **inside** each function body.\n- `breit_wigner(E_GeV, M_GeV, Gamma_GeV)` — normalised Breit-Wigner (peak = 1)\n- `z_peak_cross_section_nb()` — peak cross section for $e^+e^- \\to Z \\to$ hadrons in nb\n- `width_from_peak_shape(E1_GeV, E2_GeV, M_GeV)` — extract $\\Gamma$ from half-max energies",
+   "starterCode": "import math\n\ndef breit_wigner(E_GeV, M_GeV, Gamma_GeV):\n    # TODO: 1 / (1 + (2*(E-M)/Gamma)^2)\n    pass\n\ndef z_peak_cross_section_nb():\n    M_Z = 91.1876\n    Gamma_Z = 2.4952\n    Gamma_ee = 0.08391\n    Gamma_had = 1.7408\n    # TODO: 12*pi/M_Z^2 * Gamma_ee*Gamma_had/Gamma_Z^2, then convert to nb\n    pass\n\ndef width_from_peak_shape(E1_GeV, E2_GeV, M_GeV):\n    # TODO: return E2 - E1\n    pass\n",
+   "solution": "import math\n\ndef breit_wigner(E_GeV, M_GeV, Gamma_GeV):\n    return 1.0 / (1 + (2 * (E_GeV - M_GeV) / Gamma_GeV) ** 2)\n\ndef z_peak_cross_section_nb():\n    M_Z = 91.1876\n    Gamma_Z = 2.4952\n    Gamma_ee = 0.08391\n    Gamma_had = 1.7408\n    conv = 3.894e5  # 1 GeV^-2 = 3.894e5 nb\n    sigma_GeV2 = 12 * math.pi / M_Z ** 2 * Gamma_ee * Gamma_had / Gamma_Z ** 2\n    return sigma_GeV2 * conv\n\ndef width_from_peak_shape(E1_GeV, E2_GeV, M_GeV):\n    return E2_GeV - E1_GeV\n",
+   "tests": [
+    {
+     "name": "breit_wigner at peak = 1.0",
+     "code": "{{FUNC}}\nprint(breit_wigner(91.1876, 91.1876, 2.4952))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "breit_wigner at half-maximum point = 0.5",
+     "code": "{{FUNC}}\nprint(round(breit_wigner(91.1876 + 2.4952 / 2, 91.1876, 2.4952), 4))",
+     "expected": "0.5\n"
+    },
+    {
+     "name": "z_peak_cross_section_nb() ≈ 41.42 nb",
+     "code": "{{FUNC}}\nprint(round(z_peak_cross_section_nb(), 2))",
+     "expected": "41.42\n"
+    },
+    {
+     "name": "breit_wigner(91.0, 91.1876, 2.4952) ≈ 0.977889",
+     "code": "{{FUNC}}\nprint(round(breit_wigner(91.0, 91.1876, 2.4952), 6))",
+     "expected": "0.977889\n"
+    }
+   ]
+  },
+  {
+   "id": "weinberg-angle",
+   "title": "Weinberg Angle and Electroweak Unification",
+   "chapterId": "standard-model",
+   "content": "## Weinberg Angle and Electroweak Unification\n\nThe **electroweak theory** unifies electromagnetism and the weak nuclear force into a single framework. The key parameter that links the two interactions is the **Weinberg angle** (also called the **weak mixing angle**) $\\theta_W$.\n\n### The Weinberg Angle\n\nThe measured value at the Z boson mass scale is:\n\n$$\\sin^2\\theta_W \\approx 0.23122 \\quad (Q = m_Z)$$\n\nThis angle \"mixes\" the $SU(2)_L$ and $U(1)_Y$ gauge bosons to produce the photon and the Z boson. It relates the electromagnetic coupling $e$, the weak coupling $g$, and the hypercharge coupling $g'$:\n\n$$g \\sin\\theta_W = g' \\cos\\theta_W = e$$\n\n### W and Z Boson Masses\n\nAt tree level, the electroweak theory predicts a precise relationship between the W and Z boson masses:\n\n$$m_W = m_Z \\cos\\theta_W = m_Z \\sqrt{1 - \\sin^2\\theta_W}$$\n\nWith $m_Z = 91.1876$ GeV and $\\sin^2\\theta_W = 0.23122$:\n\n$$m_W = 91.1876 \\times \\sqrt{1 - 0.23122} \\approx 79.95 \\text{ GeV}$$\n\nThe measured value is $m_W \\approx 80.377$ GeV — deviations are explained by radiative corrections.\n\n### Tree-Level W Mass from the Fermi Constant\n\nThe **Fermi constant** $G_F = 1.1663788 \\times 10^{-5}$ GeV$^{-2}$ governs the strength of weak decays (like muon decay). At tree level, the W mass satisfies:\n\n$$m_W^2 \\sin^2\\theta_W = \\frac{\\pi \\alpha}{\\sqrt{2} \\, G_F}$$\n\n$$m_W = \\frac{1}{\\sin\\theta_W} \\sqrt{\\frac{\\pi \\alpha}{\\sqrt{2} \\, G_F}}$$\n\nwhere $\\alpha \\approx 1/137.036$ is the fine-structure constant. This gives a slightly different value than the $m_Z \\cos\\theta_W$ relation because loop corrections enter differently.\n\n### Your Task\n\nImplement three functions:\n- `w_mass_from_z(m_Z_GeV, sin2_theta_W)` — W mass from the Z mass using $m_W = m_Z\\sqrt{1-\\sin^2\\theta_W}$\n- `weinberg_angle_deg()` — the Weinberg angle in degrees from $\\sin^2\\theta_W = 0.23122$\n- `w_mass_from_fermi(alpha, G_F_GeV2)` — tree-level W mass from the Fermi constant\n\nAll physics constants must be defined **inside** each function body.",
+   "starterCode": "import math\n\ndef w_mass_from_z(m_Z_GeV, sin2_theta_W):\n    # m_W = m_Z * cos(theta_W) = m_Z * sqrt(1 - sin2_theta_W)\n    pass\n\ndef weinberg_angle_deg():\n    # sin2_theta_W = 0.23122\n    # return theta_W in degrees\n    pass\n\ndef w_mass_from_fermi(alpha, G_F_GeV2):\n    # Tree-level: m_W = sqrt(pi*alpha / (sqrt(2)*G_F)) / sqrt(sin2_theta_W)\n    # sin2_theta_W = 0.23122\n    pass\n",
+   "solution": "import math\n\ndef w_mass_from_z(m_Z_GeV, sin2_theta_W):\n    return m_Z_GeV * math.sqrt(1 - sin2_theta_W)\n\ndef weinberg_angle_deg():\n    sin2_theta_W = 0.23122\n    return math.degrees(math.asin(math.sqrt(sin2_theta_W)))\n\ndef w_mass_from_fermi(alpha, G_F_GeV2):\n    sin2_theta_W = 0.23122\n    return math.sqrt(math.pi * alpha / (math.sqrt(2) * G_F_GeV2)) / math.sqrt(sin2_theta_W)\n",
+   "tests": [
+    {
+     "name": "w_mass_from_z(91.1876, 0.23122) ≈ 79.9534 GeV",
+     "code": "{{FUNC}}\nprint(round(w_mass_from_z(91.1876, 0.23122), 4))",
+     "expected": "79.9534\n"
+    },
+    {
+     "name": "weinberg_angle_deg() ≈ 28.7412°",
+     "code": "{{FUNC}}\nprint(round(weinberg_angle_deg(), 4))",
+     "expected": "28.7412\n"
+    },
+    {
+     "name": "w_mass_from_fermi(1/137.036, 1.1663788e-5) ≈ 77.5296 GeV (tree level)",
+     "code": "{{FUNC}}\nprint(round(w_mass_from_fermi(1/137.036, 1.1663788e-5), 4))",
+     "expected": "77.5296\n"
+    },
+    {
+     "name": "sin²θ_W self-consistency: 1 - (m_W/m_Z)² = 0.23122",
+     "code": "{{FUNC}}\nval = 1 - (w_mass_from_z(91.1876, 0.23122) / 91.1876) ** 2\nprint(round(val, 5))",
+     "expected": "0.23122\n"
+    }
+   ]
+  },
+  {
+   "id": "running-coupling",
+   "title": "Running Coupling Constants",
+   "chapterId": "standard-model",
+   "content": "## Running Coupling Constants\n\nOne of the most profound results of Quantum Field Theory is that coupling constants are not truly constant — they **run** with the energy scale $Q$ at which they are probed. This running arises from quantum corrections (loop diagrams) that dress the bare interaction vertex.\n\n### QED: α Increases with Energy\n\nIn Quantum Electrodynamics the fine-structure constant $\\alpha$ grows logarithmically with energy due to vacuum polarisation (electron–positron virtual pairs screen the bare charge):\n\n$$\\alpha(Q) = \\frac{\\alpha_0}{1 - \\dfrac{\\alpha_0}{3\\pi} \\ln\\!\\left(\\dfrac{Q^2}{m_e^2}\\right)}$$\n\nwhere $\\alpha_0 = 1/137.036$ is the low-energy value and $m_e = 5.11 \\times 10^{-4}$ GeV. At the Z mass, $\\alpha(m_Z) \\approx 1/134$.\n\n### QCD: αs Decreases with Energy (Asymptotic Freedom)\n\nThe strong coupling constant $\\alpha_s$ does the opposite: it **decreases** at high energy. This is **asymptotic freedom**, discovered by Gross, Politzer, and Wilczek (Nobel Prize 2004). At one loop:\n\n$$\\alpha_s(Q) = \\frac{12\\pi}{(33 - 2n_f) \\ln(Q^2 / \\Lambda_{\\text{QCD}}^2)}$$\n\nwhere $n_f$ is the number of active quark flavours (typically 5 above the bottom threshold), and $\\Lambda_{\\text{QCD}} \\approx 0.217$ GeV is the QCD scale where the coupling diverges. The coefficient $\\beta_0 = 11 - 2n_f/3 = (33 - 2n_f)/6$ governs the running speed.\n\n| Scale $Q$ | $\\alpha_s$ |\n|-----------|-----------|\n| 1 GeV | $\\approx 0.5$ (non-perturbative) |\n| $m_Z = 91$ GeV | $0.1179$ (measured) |\n| 1 TeV | $\\approx 0.09$ |\n\n### Your Task\n\nImplement:\n- `alpha_QED_running(Q_GeV)` — running QED coupling at scale $Q$\n- `alpha_s_running(Q_GeV, n_f=5, Lambda_QCD=0.217)` — one-loop QCD running coupling\n- `coupling_ratio_QCD_QED(Q_GeV)` — ratio $\\alpha_s / \\alpha$ at scale $Q$ (implement both inline)\n\nAll constants must be defined **inside** each function body.",
+   "starterCode": "import math\n\ndef alpha_QED_running(Q_GeV):\n    # a0 = 1/137.035999084, me = 5.11e-4 GeV\n    # return a0 / (1 - (a0/(3*pi)) * ln(Q^2/me^2))\n    pass\n\ndef alpha_s_running(Q_GeV, n_f=5, Lambda_QCD=0.217):\n    # return 12*pi / ((33 - 2*n_f) * ln(Q^2/Lambda^2))\n    pass\n\ndef coupling_ratio_QCD_QED(Q_GeV):\n    # Compute both alpha_s and alpha_QED inline, return ratio\n    pass\n",
+   "solution": "import math\n\ndef alpha_QED_running(Q_GeV):\n    a0 = 1/137.035999084\n    me = 5.11e-4\n    return a0 / (1 - (a0/(3*math.pi))*math.log(Q_GeV**2/me**2))\n\ndef alpha_s_running(Q_GeV, n_f=5, Lambda_QCD=0.217):\n    return 12*math.pi / ((33 - 2*n_f)*math.log(Q_GeV**2/Lambda_QCD**2))\n\ndef coupling_ratio_QCD_QED(Q_GeV):\n    a0 = 1/137.035999084\n    me = 5.11e-4\n    alpha_qed = a0 / (1 - (a0/(3*math.pi))*math.log(Q_GeV**2/me**2))\n    n_f = 5\n    Lambda_QCD = 0.217\n    alpha_s = 12*math.pi / ((33 - 2*n_f)*math.log(Q_GeV**2/Lambda_QCD**2))\n    return alpha_s / alpha_qed\n",
+   "tests": [
+    {
+     "name": "alpha_QED_running(91.1876) ≈ 0.007437 (α grows at high energy)",
+     "code": "{{FUNC}}\nprint(round(alpha_QED_running(91.1876), 6))",
+     "expected": "0.007437\n"
+    },
+    {
+     "name": "alpha_s_running(91.1876) ≈ 0.1357 (one-loop QCD at Z mass)",
+     "code": "{{FUNC}}\nprint(round(alpha_s_running(91.1876), 4))",
+     "expected": "0.1357\n"
+    },
+    {
+     "name": "alpha_s_running(1000.0) < alpha_s_running(91.1876) (asymptotic freedom)",
+     "code": "{{FUNC}}\nprint(round(alpha_s_running(1000.0), 4))",
+     "expected": "0.0972\n"
+    },
+    {
+     "name": "alpha_s_running(1.0) ≈ 0.5364 (strong coupling at 1 GeV)",
+     "code": "{{FUNC}}\nprint(round(alpha_s_running(1.0), 4))",
+     "expected": "0.5364\n"
+    }
+   ]
+  },
+  {
+   "id": "higgs-mechanism",
+   "title": "Higgs Mechanism",
+   "chapterId": "standard-model",
+   "content": "## The Higgs Mechanism\n\nThe **Higgs mechanism** is the process by which the W and Z bosons — and all fundamental fermions — acquire mass without violating the gauge symmetries of the Standard Model. The discovery of the Higgs boson at CERN in 2012 (Nobel Prize 2013) confirmed this picture.\n\n### Spontaneous Symmetry Breaking and the VEV\n\nThe Higgs field $\\phi$ acquires a non-zero **vacuum expectation value (VEV)** $v$ at the minimum of its potential:\n\n$$V(\\phi) = -\\mu^2|\\phi|^2 + \\lambda|\\phi|^4$$\n\nThe VEV is fixed by the Fermi constant $G_F$:\n\n$$v = \\frac{1}{\\sqrt{\\sqrt{2}\\, G_F}} \\approx 246.22 \\text{ GeV}$$\n\nwhere $G_F = 1.1663788 \\times 10^{-5}$ GeV$^{-2}$.\n\n### Gauge Boson Masses\n\nExpanding around the VEV gives mass terms for the W and Z bosons. The W boson trilinear coupling to the Higgs is:\n\n$$g_{HWW} = \\frac{2 m_W^2}{v}$$\n\nSimilarly for the Z: $g_{HZZ} = 2m_Z^2/v$.\n\n### Yukawa Couplings and Fermion Masses\n\nFermions couple to the Higgs field through **Yukawa interactions**:\n\n$$\\mathcal{L}_Y = -y_f \\bar{\\psi}_f \\phi \\psi_f$$\n\nAfter symmetry breaking, the fermion mass is $m_f = y_f v / \\sqrt{2}$, so:\n\n$$y_f = \\frac{\\sqrt{2}\\, m_f}{v}$$\n\nThe **top quark** ($m_t \\approx 173$ GeV) has $y_t \\approx 1$ — it is nearly as strongly coupled to the Higgs as theoretically natural. The **electron** ($m_e \\approx 0.511$ MeV) has $y_e \\approx 3 \\times 10^{-6}$, an unexplained hierarchy.\n\n### Your Task\n\nImplement:\n- `higgs_vev()` — the Higgs VEV in GeV from $G_F$\n- `yukawa_coupling(m_fermion_GeV)` — Yukawa coupling $y_f = \\sqrt{2}\\,m_f/v$ (compute $v$ inline)\n- `higgs_to_WW_coupling(m_W_GeV)` — trilinear Higgs–WW coupling $2m_W^2/v$ (compute $v$ inline)\n\nAll constants must be defined **inside** each function body.",
+   "starterCode": "import math\n\ndef higgs_vev():\n    # G_F = 1.1663788e-5 GeV^-2\n    # v = 1 / sqrt(sqrt(2) * G_F)\n    pass\n\ndef yukawa_coupling(m_fermion_GeV):\n    # y_f = sqrt(2) * m_f / v\n    # compute v inline using G_F = 1.1663788e-5\n    pass\n\ndef higgs_to_WW_coupling(m_W_GeV):\n    # g_HWW = 2 * m_W^2 / v\n    # compute v inline using G_F = 1.1663788e-5\n    pass\n",
+   "solution": "import math\n\ndef higgs_vev():\n    G_F = 1.1663788e-5\n    return 1 / math.sqrt(math.sqrt(2) * G_F)\n\ndef yukawa_coupling(m_fermion_GeV):\n    G_F = 1.1663788e-5\n    v = 1 / math.sqrt(math.sqrt(2) * G_F)\n    return math.sqrt(2) * m_fermion_GeV / v\n\ndef higgs_to_WW_coupling(m_W_GeV):\n    G_F = 1.1663788e-5\n    v = 1 / math.sqrt(math.sqrt(2) * G_F)\n    return 2 * m_W_GeV ** 2 / v\n",
+   "tests": [
+    {
+     "name": "higgs_vev() ≈ 246.22 GeV",
+     "code": "{{FUNC}}\nprint(round(higgs_vev(), 2))",
+     "expected": "246.22\n"
+    },
+    {
+     "name": "yukawa_coupling(173.076) ≈ 0.994098 (top quark, near unity)",
+     "code": "{{FUNC}}\nprint(round(yukawa_coupling(173.076), 6))",
+     "expected": "0.994098\n"
+    },
+    {
+     "name": "yukawa_coupling(0.000511) ≈ 2.94e-06 (electron, tiny Yukawa)",
+     "code": "{{FUNC}}\nprint(round(yukawa_coupling(0.000511), 8))",
+     "expected": "2.94e-06\n"
+    },
+    {
+     "name": "higgs_to_WW_coupling(80.377) ≈ 52.4772 GeV (trilinear HWW coupling)",
+     "code": "{{FUNC}}\nprint(round(higgs_to_WW_coupling(80.377), 4))",
+     "expected": "52.4772\n"
+    }
+   ]
+  },
+  {
+   "id": "cross-section-units",
+   "title": "Cross Section Units and Luminosity",
+   "chapterId": "scattering",
+   "content": "## Cross Section Units and Luminosity\n\nIn particle physics experiments the interaction probability between two particles is quantified by the **cross section** $\\sigma$ — a measure of the effective area for a given process.\n\n### The Barn and its Submultiples\n\nThe natural unit for cross sections is the **barn**:\n\n$$1 \\text{ b} = 10^{-28} \\text{ m}^2 = 10^{-24} \\text{ cm}^2$$\n\nModern collider physics works with much smaller cross sections:\n\n| Unit | Value |\n|------|-------|\n| 1 mb (millibarn) | $10^{-3}$ b |\n| 1 μb (microbarn) | $10^{-6}$ b |\n| 1 nb (nanobarn) | $10^{-9}$ b |\n| 1 pb (picobarn) | $10^{-12}$ b |\n| 1 fb (femtobarn) | $10^{-15}$ b |\n\n### Conversion from Natural Units\n\nIn natural units (where $\\hbar = c = 1$), cross sections are computed in GeV$^{-2}$. The conversion to physical units uses:\n\n$$1 \\text{ GeV}^{-2} = 0.3894 \\text{ mb} = 3.894 \\times 10^8 \\text{ pb}$$\n\n### Luminosity and Event Rates\n\nThe **instantaneous luminosity** $\\mathcal{L}$ [cm$^{-2}$s$^{-1}$] relates the event rate $R$ to the cross section:\n\n$$R = \\mathcal{L} \\cdot \\sigma$$\n\nThe **integrated luminosity** $\\mathcal{L}_{\\text{int}}$ [fb$^{-1}$] gives the total number of events:\n\n$$N_{\\text{events}} = \\mathcal{L}_{\\text{int}} \\cdot \\sigma$$\n\nAt the LHC, Run 2 (2015–2018) delivered about **140 fb$^{-1}$** of integrated luminosity at 13 TeV. Key benchmark cross sections:\n\n- $pp \\to H$ (Higgs production via gluon fusion): $\\sigma \\approx 55$ pb at 13 TeV\n- $pp \\to Z$: $\\sigma \\approx 60$ nb $= 60{,}000$ pb\n\n### Your Task\n\nImplement:\n- `GeV2_to_pb(sigma_GeV2)` — convert cross section from GeV$^{-2}$ to pb\n- `events_expected(sigma_pb, luminosity_fb_inv)` — number of events (1 fb$^{-1}$ = 1000 pb$^{-1}$)\n- `luminosity_from_rate(event_rate_per_s, sigma_cm2)` — instantaneous luminosity in cm$^{-2}$s$^{-1}$\n\nAll constants must be defined **inside** each function body.",
+   "starterCode": "import math\n\ndef GeV2_to_pb(sigma_GeV2):\n    # 1 GeV^-2 = 3.894e8 pb\n    pass\n\ndef events_expected(sigma_pb, luminosity_fb_inv):\n    # N = sigma[pb] * L[fb^-1] * 1000  (since 1 fb^-1 = 1000 pb^-1)\n    pass\n\ndef luminosity_from_rate(event_rate_per_s, sigma_cm2):\n    # L = R / sigma\n    pass\n",
+   "solution": "import math\n\ndef GeV2_to_pb(sigma_GeV2):\n    return sigma_GeV2 * 3.894e8\n\ndef events_expected(sigma_pb, luminosity_fb_inv):\n    return sigma_pb * luminosity_fb_inv * 1e3\n\ndef luminosity_from_rate(event_rate_per_s, sigma_cm2):\n    return event_rate_per_s / sigma_cm2\n",
+   "tests": [
+    {
+     "name": "GeV2_to_pb(1.0) = 3.894e8 pb",
+     "code": "{{FUNC}}\nprint(GeV2_to_pb(1.0))",
+     "expected": "389400000.0\n"
+    },
+    {
+     "name": "events_expected(55.0, 140.0) = 7.7M Higgs events at LHC Run 2",
+     "code": "{{FUNC}}\nprint(round(events_expected(55.0, 140.0), 0))",
+     "expected": "7700000.0\n"
+    },
+    {
+     "name": "events_expected(60000.0, 140.0) = 8.4B Z events at LHC Run 2",
+     "code": "{{FUNC}}\nprint(round(events_expected(60000.0, 140.0), 0))",
+     "expected": "8400000000.0\n"
+    },
+    {
+     "name": "luminosity_from_rate(100.0, 1e-36) = 1e+38 cm⁻²s⁻¹",
+     "code": "{{FUNC}}\nprint(luminosity_from_rate(100.0, 1e-36))",
+     "expected": "1e+38\n"
+    }
+   ]
+  },
+  {
+   "id": "particle-lifetimes",
+   "title": "Particle Lifetimes and the Standard Model",
+   "chapterId": "decays",
+   "content": "## Particle Lifetimes and the Standard Model\n\nParticle lifetimes in the Standard Model span more than **40 orders of magnitude** — from the proton's stability over cosmic timescales to the fleeting existence of the W boson. Understanding what sets these lifetimes reveals deep connections between symmetries, coupling strengths, and phase space.\n\n### The Width–Lifetime Relation\n\nEvery unstable particle has a **decay width** $\\Gamma$ (in energy units) related to its lifetime $\\tau$ by:\n\n$$\\Gamma \\cdot \\tau = \\hbar = 6.582119569 \\times 10^{-25} \\text{ GeV·s}$$\n\nA broad resonance ($\\Gamma$ large) decays quickly ($\\tau$ small). The **natural linewidth** of any state is just $\\Gamma = \\hbar/\\tau$.\n\n### Lifetime Hierarchy\n\n| Particle | Lifetime $\\tau$ | Dominant decay |\n|----------|----------------|---------------|\n| Proton | $> 10^{34}$ yr | Stable (baryon number) |\n| Neutron | 878.4 s | $\\beta$ decay ($n \\to p e^- \\bar\\nu_e$) |\n| Muon $\\mu^\\pm$ | $2.197 \\times 10^{-6}$ s | Weak |\n| Pion $\\pi^\\pm$ | $2.603 \\times 10^{-8}$ s | Weak ($\\pi^+ \\to \\mu^+\\nu_\\mu$) |\n| Pion $\\pi^0$ | $8.52 \\times 10^{-17}$ s | EM ($\\pi^0 \\to \\gamma\\gamma$) |\n| B meson | $1.638 \\times 10^{-12}$ s | Weak (CKM mixing) |\n| W boson | $\\Gamma = 2.085$ GeV | $W \\to \\ell\\nu, q\\bar{q}'$ |\n| Higgs boson | $\\Gamma = 4.07 \\times 10^{-3}$ GeV | $H \\to b\\bar{b}, WW^*, ZZ^*, \\ldots$ |\n\n### Relativistic Decay Length\n\nA particle produced with momentum $p$ and mass $m$ travels (on average) a distance before decaying:\n\n$$L = \\frac{p}{m}\\, c\\, \\tau = \\beta\\gamma c\\tau$$\n\nThis is crucial for detector design. A charged pion with $p = 100$ GeV travels **kilometers** before decaying — it easily reaches the muon detectors. A B meson with $p \\sim 50$ GeV travels only **~mm**, requiring precision vertex detectors (silicon pixels) close to the interaction point.\n\n### Your Task\n\nImplement:\n- `natural_width(tau_s)` — decay width $\\Gamma = \\hbar/\\tau$ in GeV\n- `decay_length_at_LHC(mass_GeV, tau_s, momentum_GeV)` — relativistic decay length in metres\n- `compare_widths(Gamma1_GeV, Gamma2_GeV)` — ratio of two decay widths\n\nAll constants must be defined **inside** each function body.",
+   "starterCode": "import math\n\ndef natural_width(tau_s):\n    # hbar = 6.582119569e-25 GeV*s\n    # return hbar / tau_s  [GeV]\n    pass\n\ndef decay_length_at_LHC(mass_GeV, tau_s, momentum_GeV):\n    # L = (p/m) * c * tau  [m]\n    # c = 2.998e8 m/s\n    pass\n\ndef compare_widths(Gamma1_GeV, Gamma2_GeV):\n    # return ratio Gamma1 / Gamma2\n    pass\n",
+   "solution": "import math\n\ndef natural_width(tau_s):\n    hbar = 6.582119569e-25\n    return hbar / tau_s\n\ndef decay_length_at_LHC(mass_GeV, tau_s, momentum_GeV):\n    c = 2.998e8\n    return (momentum_GeV / mass_GeV) * c * tau_s\n\ndef compare_widths(Gamma1_GeV, Gamma2_GeV):\n    return Gamma1_GeV / Gamma2_GeV\n",
+   "tests": [
+    {
+     "name": "natural_width(2.197e-6) ≈ 2.9960e-19 GeV (muon natural linewidth)",
+     "code": "{{FUNC}}\nprint(f\"{natural_width(2.197e-6):.4e}\")",
+     "expected": "2.9960e-19\n"
+    },
+    {
+     "name": "natural_width(8.52e-17) ≈ 7.73e-09 GeV (π⁰ width, EM decay)",
+     "code": "{{FUNC}}\nprint(f\"{natural_width(8.52e-17):.2e}\")",
+     "expected": "7.73e-09\n"
+    },
+    {
+     "name": "decay_length_at_LHC(0.13957, 2.603e-8, 100.0) ≈ 5591.3 m (π± at 100 GeV)",
+     "code": "{{FUNC}}\nprint(round(decay_length_at_LHC(0.13957, 2.603e-8, 100.0), 1))",
+     "expected": "5591.3\n"
+    },
+    {
+     "name": "compare_widths(2.4952, 4.07e-3) ≈ 613.07 (Z width / Higgs width)",
+     "code": "{{FUNC}}\nprint(round(compare_widths(2.4952, 4.07e-3), 2))",
+     "expected": "613.07\n"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,790 @@
+{
+ "id": "rust",
+ "title": "Rust",
+ "description": "RustMaster Rust from scratch. Implement ownership, borrowing, structs, enums, traits, generics, closures, iterators, and collections — the systems language that guarantees memory safety without a garbage collector.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"#CE422B\"><path d=\"M16 3C9 3 3 9 3 16s6 13 13 13 13-6 13-13S23 3 16 3zm0 24C10.5 27 6 22.5 6 17S10.5 7 16 7s10 4.5 10 10-4.5 10-10 10z\"></path><circle cx=\"16\" cy=\"17\" r=\"3.5\"></circle><rect x=\"14.5\" y=\"0\" width=\"3\" height=\"5\" rx=\"1.5\"></rect><rect x=\"14.5\" y=\"27\" width=\"3\" height=\"5\" rx=\"1.5\"></rect><rect x=\"0\" y=\"14.5\" width=\"5\" height=\"3\" rx=\"1.5\"></rect><rect x=\"27\" y=\"14.5\" width=\"5\" height=\"3\" rx=\"1.5\"></rect><rect x=\"4.5\" y=\"3\" width=\"3\" height=\"5\" rx=\"1.5\" transform=\"rotate(45 6 5.5)\"></rect><rect x=\"24.5\" y=\"3\" width=\"3\" height=\"5\" rx=\"1.5\" transform=\"rotate(-45 26 5.5)\"></rect><rect x=\"4.5\" y=\"24\" width=\"3\" height=\"5\" rx=\"1.5\" transform=\"rotate(-45 6 26.5)\"></rect><rect x=\"24.5\" y=\"24\" width=\"3\" height=\"5\" rx=\"1.5\" transform=\"rotate(45 26 26.5)\"></rect></svg>",
+ "language": "rust",
+ "runtimeLabel": "Rust (Miri)",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "basics",
+   "title": "The Basics"
+  },
+  {
+   "id": "ownership",
+   "title": "Ownership & Memory"
+  },
+  {
+   "id": "structs-enums",
+   "title": "Structs, Enums & Patterns"
+  },
+  {
+   "id": "traits-generics",
+   "title": "Traits & Generics"
+  },
+  {
+   "id": "collections",
+   "title": "Collections"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why Rust?\n\nRust is a systems programming language designed for performance, reliability, and productivity. It gives you control over low-level details like memory layout and allocation — without the segfaults, buffer overflows, and data races that make C and C++ so error-prone.\n\nThe key insight behind Rust is its **ownership system**: a set of compile-time rules that guarantee memory safety without needing a garbage collector. No runtime pauses. No dangling pointers. No use-after-free. These bugs are caught at compile time, not at 3 AM in production.\n\n- **Memory safety without GC** — The borrow checker enforces ownership rules at compile time, eliminating entire classes of bugs.\n- **Zero-cost abstractions** — High-level features like iterators, closures, and generics compile down to the same machine code as hand-written C.\n- **Fearless concurrency** — The ownership system prevents data races at compile time, making parallel code safe to write.\n- **Expressive type system** — Algebraic data types, traits, generics, and pattern matching let you model your domain precisely.\n\n## The Story\n\nRust was created by Graydon Hoare at Mozilla in 2006. Mozilla adopted the language in 2009 and released Rust 1.0 in May 2015 with a stability guarantee: code written for Rust 1.0 would compile correctly on every future Rust release.\n\nThe Rust compiler is now maintained by the Rust Foundation, formed in 2021, with founding members including AWS, Google, Microsoft, Huawei, and Mozilla. Rust has been the most loved programming language in the Stack Overflow Developer Survey for nine consecutive years.\n\nIn 2022, Rust became the second language (after C and assembly) approved for Linux kernel development — a milestone that reflects the language's production readiness.\n\n## What You Will Learn\n\nThis course contains **20 lessons** organized into **5 chapters**:\n\n1. **The Basics** — Hello World, variables and mutability, data types, functions, and control flow.\n2. **Ownership & Memory** — Rust's ownership model, references and borrowing, string types, and slices.\n3. **Structs, Enums & Patterns** — Defining custom types, implementing methods, Option, Result, and pattern matching.\n4. **Traits & Generics** — Defining shared behavior with traits, writing generic code, closures, and iterators.\n5. **Collections** — Vec, HashMap, and idiomatic collection manipulation.\n\nEach lesson explains the concept, shows examples, and gives you an exercise to implement.\n\nLet's get started."
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## Congratulations\n\nYou have completed the Rust course. You now understand Rust's core features: ownership, borrowing, structs, enums, traits, generics, closures, iterators, and collections.\n\nThat is a real foundation. Rust has a steep initial learning curve, and you have climbed it.\n\n## What to Explore Next\n\n### Lifetimes\n\nLifetimes are explicit annotations that tell the compiler how long references are valid. They appear in function signatures when the compiler cannot infer the relationship:\n\n```rust\nfn longest<'a>(x: &'a str, y: &'a str) -> &'a str {\n    if x.len() > y.len() { x } else { y }\n}\n```\n\n### Smart Pointers\n\n- `Box<T>` — heap allocation; used for recursive types and large values\n- `Rc<T>` / `Arc<T>` — reference-counted shared ownership (single-threaded / thread-safe)\n- `Cell<T>` / `RefCell<T>` — interior mutability\n\n### Concurrency\n\nRust's ownership system makes concurrent programming safe:\n\n- `std::thread::spawn` — spawn OS threads\n- `std::sync::{Mutex, RwLock}` — shared-state concurrency\n- `std::sync::mpsc` — message-passing channels\n- **Tokio** / **async-std** — async runtimes for I/O-bound work\n\n### The Ecosystem\n\n- **Cargo** — Rust's build tool and package manager. Add dependencies to `Cargo.toml`.\n- **crates.io** — The Rust package registry.\n- **serde** — Serialization/deserialization framework.\n- **tokio** — Async runtime for building reliable network applications.\n- **axum** / **actix-web** — Web frameworks built on tokio.\n- **rayon** — Data parallelism library.\n\n## Resources\n\n- [The Rust Book](https://doc.rust-lang.org/book/) — The official guide. Free online. Covers everything in this course and more.\n- [Rust by Example](https://doc.rust-lang.org/rust-by-example/) — Learn Rust through annotated examples.\n- [Rustlings](https://github.com/rust-lang/rustlings) — Small exercises for getting used to the compiler.\n- [The Rustonomicon](https://doc.rust-lang.org/nomicon/) — The dark arts of unsafe Rust.\n- [crates.io](https://crates.io) — Browse the Rust package ecosystem.\n- *Programming Rust* by Blandy, Orendorff & Tindall (O'Reilly) — The most comprehensive Rust book."
+ },
+ "lessons": [
+  {
+   "id": "hello-world",
+   "title": "Hello, World!",
+   "chapterId": "basics",
+   "content": "## Your First Rust Program\n\nEvery Rust program starts with a `main` function — the entry point where execution begins:\n\n```rust\nfn main() {\n    println!(\"Hello, World!\");\n}\n```\n\n### The `println!` Macro\n\nNotice the `!` after `println`. That exclamation mark means `println!` is a **macro**, not a regular function. Macros in Rust are special — they are expanded at compile time and can take a variable number of arguments.\n\n`println!` prints a line of text followed by a newline character. It supports format strings:\n\n```rust\nprintln!(\"Hello, {}!\", \"World\");  // Hello, World!\nprintln!(\"1 + 1 = {}\", 2);        // 1 + 1 = 2\n```\n\n### Comments\n\nSingle-line comments start with `//`:\n\n```rust\n// This is a comment\nfn main() {\n    println!(\"Hello!\"); // inline comment\n}\n```\n\n### Compilation Model\n\nRust is a compiled language. Before a Rust program can run, it must be compiled by `rustc` (the Rust compiler) into a native binary. Here in Hypercode, compilation happens automatically via Miri — a Rust interpreter that runs your code directly.\n\n### Your Task\n\nPrint `Hello, World!` followed by `Welcome to Rust!` on separate lines.",
+   "starterCode": "fn main() {\n    // Print \"Hello, World!\" and \"Welcome to Rust!\"\n}\n",
+   "solution": "fn main() {\n    println!(\"Hello, World!\");\n    println!(\"Welcome to Rust!\");\n}\n",
+   "tests": [
+    {
+     "name": "prints Hello, World! and Welcome to Rust!",
+     "expected": "Hello, World!\nWelcome to Rust!\n"
+    }
+   ]
+  },
+  {
+   "id": "variables",
+   "title": "Variables and Mutability",
+   "chapterId": "basics",
+   "content": "## Variables in Rust\n\nIn Rust, variables are declared with `let` and are **immutable by default** — once bound to a value, they cannot be changed:\n\n```rust\nlet x = 5;\n// x = 6; // ERROR: cannot assign twice to immutable variable\n```\n\nTo make a variable mutable, add `mut`:\n\n```rust\nlet mut count = 0;\ncount += 1; // OK\n```\n\n### Type Inference\n\nRust infers types from context — you don't always need to annotate them:\n\n```rust\nlet x = 42;       // i32\nlet y = 3.14;     // f64\nlet name = \"Rust\"; // &str\n```\n\nBut you can be explicit:\n\n```rust\nlet x: i32 = 42;\nlet y: f64 = 3.14;\n```\n\n### Shadowing\n\nRust lets you declare a new variable with the same name, **shadowing** the previous one. Shadowing is different from mutation — it creates a brand new variable:\n\n```rust\nlet x = 5;\nlet x = x + 1;   // shadows the previous x\nlet x = x * 2;   // shadows again\nprintln!(\"{}\", x); // 12\n```\n\nShadowing allows changing the type, which `mut` does not:\n\n```rust\nlet spaces = \"   \";      // &str\nlet spaces = spaces.len(); // usize — OK with shadowing\n```\n\n### Constants\n\nConstants are always immutable and must have a type annotation. They can be defined in any scope:\n\n```rust\nconst MAX_POINTS: u32 = 100_000;\n```\n\n### Your Task\n\nImplement two functions:\n\n1. `shadowing(x: i32) -> i32` — shadows the parameter: first add 1, then multiply by 2, return the result.\n2. `celsius_to_fahrenheit(c: f64) -> f64` — converts Celsius to Fahrenheit using the formula `c * 9.0 / 5.0 + 32.0`.",
+   "starterCode": "fn shadowing(x: i32) -> i32 {\n    // Shadow x: first add 1, then multiply by 2\n    todo!()\n}\n\nfn celsius_to_fahrenheit(c: f64) -> f64 {\n    // c * 9.0 / 5.0 + 32.0\n    todo!()\n}\n\nfn main() {\n    println!(\"{}\", shadowing(5));\n    println!(\"{:.1}\", celsius_to_fahrenheit(0.0));\n}\n",
+   "solution": "fn shadowing(x: i32) -> i32 {\n    let x = x + 1;\n    let x = x * 2;\n    x\n}\n\nfn celsius_to_fahrenheit(c: f64) -> f64 {\n    c * 9.0 / 5.0 + 32.0\n}\n\nfn main() {\n    println!(\"{}\", shadowing(5));\n    println!(\"{:.1}\", celsius_to_fahrenheit(0.0));\n}\n",
+   "tests": [
+    {
+     "name": "shadowing(5) returns 12",
+     "expected": "12\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", shadowing(5));\n}"
+    },
+    {
+     "name": "shadowing(0) returns 2",
+     "expected": "2\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", shadowing(0));\n}"
+    },
+    {
+     "name": "celsius_to_fahrenheit(0.0) returns 32.0",
+     "expected": "32.0\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{:.1}\", celsius_to_fahrenheit(0.0));\n}"
+    },
+    {
+     "name": "celsius_to_fahrenheit(100.0) returns 212.0",
+     "expected": "212.0\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{:.1}\", celsius_to_fahrenheit(100.0));\n}"
+    }
+   ]
+  },
+  {
+   "id": "data-types",
+   "title": "Data Types",
+   "chapterId": "basics",
+   "content": "## Scalar Types\n\nRust has four primary scalar types:\n\n### Integers\n\n| Signed | Unsigned | Size |\n|--------|----------|------|\n| `i8` | `u8` | 8-bit |\n| `i32` | `u32` | 32-bit (default) |\n| `i64` | `u64` | 64-bit |\n| `isize` | `usize` | pointer-sized |\n\n### Floating Point\n\n`f64` (64-bit, default) and `f32` (32-bit). Rust's math methods live on the types:\n\n```rust\nlet x: f64 = 2.0;\nlet y = x.sqrt();  // 1.4142...\nlet z = x.powi(3); // 8.0 (integer power)\n```\n\n### Boolean and Char\n\n```rust\nlet t: bool = true;\nlet c: char = 'z'; // Unicode scalar value\n```\n\n### Type Casting\n\nUse `as` to cast between numeric types:\n\n```rust\nlet x: i32 = 42;\nlet y = x as f64; // 42.0\nlet z = 3.9f64 as i32; // 3 (truncates)\n```\n\n## Compound Types\n\n### Tuples\n\nFixed-length heterogeneous collections. Access with `.0`, `.1`, etc.:\n\n```rust\nlet t = (500, 6.4, true);\nlet (x, y, z) = t; // destructuring\nprintln!(\"{}\", t.0); // 500\n```\n\n### Arrays\n\nFixed-length, same type. Stack-allocated:\n\n```rust\nlet a = [1, 2, 3, 4, 5];\nlet b: [i32; 3] = [0; 3]; // [0, 0, 0]\nprintln!(\"{}\", a[0]); // 1\n```\n\n### Your Task\n\nImplement these functions:\n\n1. `is_even(n: i32) -> bool` — returns true if `n` is even.\n2. `absolute_value(x: i32) -> i32` — returns the absolute value without using `abs()`.\n3. `hypotenuse(a: f64, b: f64) -> f64` — returns the hypotenuse of a right triangle.\n4. `swap<T: Copy>(t: (T, T)) -> (T, T)` — swaps the two elements of a tuple.",
+   "starterCode": "fn is_even(n: i32) -> bool {\n    todo!()\n}\n\nfn absolute_value(x: i32) -> i32 {\n    todo!()\n}\n\nfn hypotenuse(a: f64, b: f64) -> f64 {\n    todo!()\n}\n\nfn swap<T: Copy>(t: (T, T)) -> (T, T) {\n    todo!()\n}\n\nfn main() {\n    println!(\"{}\", is_even(4));\n    println!(\"{}\", absolute_value(-7));\n    println!(\"{:.4}\", hypotenuse(3.0, 4.0));\n    let t = swap((1i32, 2i32));\n    println!(\"{} {}\", t.0, t.1);\n}\n",
+   "solution": "fn is_even(n: i32) -> bool {\n    n % 2 == 0\n}\n\nfn absolute_value(x: i32) -> i32 {\n    if x < 0 { -x } else { x }\n}\n\nfn hypotenuse(a: f64, b: f64) -> f64 {\n    (a * a + b * b).sqrt()\n}\n\nfn swap<T: Copy>(t: (T, T)) -> (T, T) {\n    (t.1, t.0)\n}\n\nfn main() {\n    println!(\"{}\", is_even(4));\n    println!(\"{}\", absolute_value(-7));\n    println!(\"{:.4}\", hypotenuse(3.0, 4.0));\n    let t = swap((1i32, 2i32));\n    println!(\"{} {}\", t.0, t.1);\n}\n",
+   "tests": [
+    {
+     "name": "is_even(4) returns true",
+     "expected": "true\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", is_even(4));\n}"
+    },
+    {
+     "name": "is_even(7) returns false",
+     "expected": "false\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", is_even(7));\n}"
+    },
+    {
+     "name": "absolute_value(-7) returns 7",
+     "expected": "7\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", absolute_value(-7));\n}"
+    },
+    {
+     "name": "hypotenuse(3.0, 4.0) returns 5.0000",
+     "expected": "5.0000\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{:.4}\", hypotenuse(3.0, 4.0));\n}"
+    },
+    {
+     "name": "swap((1, 2)) returns (2, 1)",
+     "expected": "2 1\n",
+     "code": "{{FUNC}}\nfn main() {\n    let t = swap((1i32, 2i32));\n    println!(\"{} {}\", t.0, t.1);\n}"
+    }
+   ]
+  },
+  {
+   "id": "functions",
+   "title": "Functions",
+   "chapterId": "basics",
+   "content": "## Functions in Rust\n\nFunctions are declared with `fn`, followed by the name, parameters, and an optional return type:\n\n```rust\nfn add(x: i32, y: i32) -> i32 {\n    x + y\n}\n```\n\n### Expressions vs Statements\n\nRust is an **expression-based** language. The last expression in a function body is implicitly returned — no `return` keyword needed:\n\n```rust\nfn double(x: i32) -> i32 {\n    x * 2  // no semicolon — this is the return value\n}\n```\n\nAdding a semicolon turns an expression into a statement (which returns `()`):\n\n```rust\nfn oops(x: i32) -> i32 {\n    x * 2; // ERROR: expected i32, found ()\n}\n```\n\n### Early Return\n\nUse `return` to return early:\n\n```rust\nfn first_positive(v: &[i32]) -> Option<i32> {\n    for &x in v {\n        if x > 0 {\n            return Some(x); // early return\n        }\n    }\n    None // implicit return at the end\n}\n```\n\n### Recursion\n\nFunctions can call themselves:\n\n```rust\nfn factorial(n: u64) -> u64 {\n    if n <= 1 { 1 } else { n * factorial(n - 1) }\n}\n```\n\n### Your Task\n\nImplement three functions:\n\n1. `max_of_three(a: i32, b: i32, c: i32) -> i32` — returns the largest of three integers.\n2. `factorial(n: u64) -> u64` — returns n! (factorial). Note: 0! = 1.\n3. `is_prime(n: u32) -> bool` — returns true if n is a prime number.",
+   "starterCode": "fn max_of_three(a: i32, b: i32, c: i32) -> i32 {\n    todo!()\n}\n\nfn factorial(n: u64) -> u64 {\n    todo!()\n}\n\nfn is_prime(n: u32) -> bool {\n    todo!()\n}\n\nfn main() {\n    println!(\"{}\", max_of_three(3, 7, 5));\n    println!(\"{}\", factorial(6));\n    println!(\"{}\", is_prime(17));\n    println!(\"{}\", is_prime(4));\n}\n",
+   "solution": "fn max_of_three(a: i32, b: i32, c: i32) -> i32 {\n    if a >= b && a >= c { a }\n    else if b >= c { b }\n    else { c }\n}\n\nfn factorial(n: u64) -> u64 {\n    if n <= 1 { 1 } else { n * factorial(n - 1) }\n}\n\nfn is_prime(n: u32) -> bool {\n    if n < 2 { return false; }\n    if n == 2 { return true; }\n    if n % 2 == 0 { return false; }\n    let mut i = 3u32;\n    while i * i <= n {\n        if n % i == 0 { return false; }\n        i += 2;\n    }\n    true\n}\n\nfn main() {\n    println!(\"{}\", max_of_three(3, 7, 5));\n    println!(\"{}\", factorial(6));\n    println!(\"{}\", is_prime(17));\n    println!(\"{}\", is_prime(4));\n}\n",
+   "tests": [
+    {
+     "name": "max_of_three(3, 7, 5) returns 7",
+     "expected": "7\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", max_of_three(3, 7, 5));\n}"
+    },
+    {
+     "name": "max_of_three(10, 10, 5) returns 10",
+     "expected": "10\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", max_of_three(10, 10, 5));\n}"
+    },
+    {
+     "name": "factorial(6) returns 720",
+     "expected": "720\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", factorial(6));\n}"
+    },
+    {
+     "name": "factorial(0) returns 1",
+     "expected": "1\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", factorial(0));\n}"
+    },
+    {
+     "name": "is_prime(17) returns true",
+     "expected": "true\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", is_prime(17));\n}"
+    },
+    {
+     "name": "is_prime(4) returns false",
+     "expected": "false\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", is_prime(4));\n}"
+    }
+   ]
+  },
+  {
+   "id": "control-flow",
+   "title": "Control Flow",
+   "chapterId": "basics",
+   "content": "## Control Flow in Rust\n\n### if/else as an Expression\n\nUnlike most languages, `if`/`else` in Rust is an **expression** — it returns a value:\n\n```rust\nlet number = 7;\nlet description = if number > 5 { \"big\" } else { \"small\" };\nprintln!(\"{}\", description); // big\n```\n\n### loop\n\n`loop` runs forever until you `break`:\n\n```rust\nlet mut counter = 0;\nlet result = loop {\n    counter += 1;\n    if counter == 10 {\n        break counter * 2; // break can return a value\n    }\n};\n```\n\n### while\n\n```rust\nlet mut n = 1;\nwhile n < 100 {\n    n *= 2;\n}\n```\n\n### for with ranges\n\n```rust\nfor i in 0..5 {       // 0, 1, 2, 3, 4 (exclusive end)\n    print!(\"{} \", i);\n}\nfor i in 0..=5 {      // 0, 1, 2, 3, 4, 5 (inclusive end)\n    print!(\"{} \", i);\n}\n```\n\n### match\n\n`match` is Rust's powerful pattern matching construct. Like `if`, it's an expression:\n\n```rust\nlet x = 3;\nlet msg = match x {\n    1 => \"one\",\n    2 | 3 => \"two or three\",\n    4..=10 => \"four to ten\",\n    _ => \"something else\",\n};\n```\n\n### Your Task\n\nImplement three functions:\n\n1. `fizzbuzz(n: u32) -> String` — returns \"FizzBuzz\" if divisible by both 3 and 5, \"Fizz\" if by 3, \"Buzz\" if by 5, otherwise the number as a string. Use `match`.\n2. `sum_range(start: u32, end: u32) -> u32` — returns the sum of all integers from `start` to `end` inclusive.\n3. `collatz_steps(n: u64) -> u32` — counts how many steps to reach 1 in the Collatz sequence: if n is even, divide by 2; if odd, multiply by 3 and add 1.",
+   "starterCode": "fn fizzbuzz(n: u32) -> String {\n    todo!()\n}\n\nfn sum_range(start: u32, end: u32) -> u32 {\n    todo!()\n}\n\nfn collatz_steps(n: u64) -> u32 {\n    todo!()\n}\n\nfn main() {\n    println!(\"{}\", fizzbuzz(15));\n    println!(\"{}\", sum_range(1, 10));\n    println!(\"{}\", collatz_steps(6));\n}\n",
+   "solution": "fn fizzbuzz(n: u32) -> String {\n    match (n % 3, n % 5) {\n        (0, 0) => \"FizzBuzz\".to_string(),\n        (0, _) => \"Fizz\".to_string(),\n        (_, 0) => \"Buzz\".to_string(),\n        _ => n.to_string(),\n    }\n}\n\nfn sum_range(start: u32, end: u32) -> u32 {\n    (start..=end).sum()\n}\n\nfn collatz_steps(mut n: u64) -> u32 {\n    let mut steps = 0;\n    while n != 1 {\n        n = if n % 2 == 0 { n / 2 } else { 3 * n + 1 };\n        steps += 1;\n    }\n    steps\n}\n\nfn main() {\n    println!(\"{}\", fizzbuzz(15));\n    println!(\"{}\", sum_range(1, 10));\n    println!(\"{}\", collatz_steps(6));\n}\n",
+   "tests": [
+    {
+     "name": "fizzbuzz(15) returns FizzBuzz",
+     "expected": "FizzBuzz\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", fizzbuzz(15));\n}"
+    },
+    {
+     "name": "fizzbuzz(9) returns Fizz",
+     "expected": "Fizz\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", fizzbuzz(9));\n}"
+    },
+    {
+     "name": "fizzbuzz(10) returns Buzz",
+     "expected": "Buzz\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", fizzbuzz(10));\n}"
+    },
+    {
+     "name": "fizzbuzz(7) returns 7",
+     "expected": "7\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", fizzbuzz(7));\n}"
+    },
+    {
+     "name": "sum_range(1, 10) returns 55",
+     "expected": "55\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", sum_range(1, 10));\n}"
+    },
+    {
+     "name": "collatz_steps(6) returns 8",
+     "expected": "8\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", collatz_steps(6));\n}"
+    }
+   ]
+  },
+  {
+   "id": "ownership",
+   "title": "Ownership",
+   "chapterId": "ownership",
+   "content": "## Ownership\n\nOwnership is Rust's most distinctive feature. It enables memory safety without a garbage collector.\n\n### The Three Rules\n\n1. Each value in Rust has an **owner**.\n2. There can only be **one owner** at a time.\n3. When the owner goes out of scope, the value is **dropped** (memory freed).\n\n### Move Semantics\n\nWhen you assign a heap-allocated value to another variable, ownership **moves**:\n\n```rust\nlet s1 = String::from(\"hello\");\nlet s2 = s1; // s1 is MOVED into s2\n// println!(\"{}\", s1); // ERROR: s1 was moved\nprintln!(\"{}\", s2); // OK\n```\n\n### Copy Types\n\nTypes that live entirely on the stack implement the `Copy` trait and are copied instead of moved:\n\n```rust\nlet x = 5;\nlet y = x; // x is COPIED, not moved\nprintln!(\"{}\", x); // OK — x still valid\n```\n\nIntegers, floats, booleans, and chars are `Copy`. `String` is not.\n\n### Clone\n\nTo explicitly copy heap data, use `.clone()`:\n\n```rust\nlet s1 = String::from(\"hello\");\nlet s2 = s1.clone(); // deep copy\nprintln!(\"{} {}\", s1, s2); // both valid\n```\n\n### Ownership and Functions\n\nPassing a value to a function moves or copies it, just like assignment:\n\n```rust\nfn take_ownership(s: String) {\n    println!(\"{}\", s);\n} // s is dropped here\n\nfn makes_copy(x: i32) {\n    println!(\"{}\", x);\n} // x is copied, original still valid\n```\n\n### Your Task\n\nImplement three functions:\n\n1. `make_greeting(name: &str) -> String` — returns a greeting like \"Hello, Alice!\" using `format!`.\n2. `string_length(s: String) -> (String, usize)` — takes ownership of a string, returns it together with its length.\n3. `repeat_string(s: &str, n: usize) -> String` — returns the string repeated n times.",
+   "starterCode": "fn make_greeting(name: &str) -> String {\n    todo!()\n}\n\nfn string_length(s: String) -> (String, usize) {\n    todo!()\n}\n\nfn repeat_string(s: &str, n: usize) -> String {\n    todo!()\n}\n\nfn main() {\n    println!(\"{}\", make_greeting(\"Rust\"));\n    let (s, len) = string_length(String::from(\"world\"));\n    println!(\"{} {}\", s, len);\n    println!(\"{}\", repeat_string(\"ab\", 3));\n}\n",
+   "solution": "fn make_greeting(name: &str) -> String {\n    format!(\"Hello, {}!\", name)\n}\n\nfn string_length(s: String) -> (String, usize) {\n    let len = s.len();\n    (s, len)\n}\n\nfn repeat_string(s: &str, n: usize) -> String {\n    s.repeat(n)\n}\n\nfn main() {\n    println!(\"{}\", make_greeting(\"Rust\"));\n    let (s, len) = string_length(String::from(\"world\"));\n    println!(\"{} {}\", s, len);\n    println!(\"{}\", repeat_string(\"ab\", 3));\n}\n",
+   "tests": [
+    {
+     "name": "make_greeting(\"Rust\") returns Hello, Rust!",
+     "expected": "Hello, Rust!\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", make_greeting(\"Rust\"));\n}"
+    },
+    {
+     "name": "make_greeting(\"World\") returns Hello, World!",
+     "expected": "Hello, World!\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", make_greeting(\"World\"));\n}"
+    },
+    {
+     "name": "string_length returns string and its length",
+     "expected": "hello 5\n",
+     "code": "{{FUNC}}\nfn main() {\n    let (s, len) = string_length(String::from(\"hello\"));\n    println!(\"{} {}\", s, len);\n}"
+    },
+    {
+     "name": "repeat_string(\"ab\", 3) returns ababab",
+     "expected": "ababab\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", repeat_string(\"ab\", 3));\n}"
+    }
+   ]
+  },
+  {
+   "id": "references",
+   "title": "References and Borrowing",
+   "chapterId": "ownership",
+   "content": "## References and Borrowing\n\nInstead of transferring ownership, you can **borrow** a value by taking a reference to it.\n\n### Immutable References\n\n`&T` is a reference to T. You can have as many immutable references as you like:\n\n```rust\nfn calculate_length(s: &String) -> usize {\n    s.len()\n} // s is a reference — nothing is dropped here\n\nlet s = String::from(\"hello\");\nlet len = calculate_length(&s); // borrow s\nprintln!(\"{} has {} letters\", s, len); // s still valid\n```\n\n### Mutable References\n\n`&mut T` allows modifying the borrowed value, but with a restriction: **you can have at most one mutable reference to a value in a given scope**:\n\n```rust\nfn change(s: &mut String) {\n    s.push_str(\", world\");\n}\nlet mut s = String::from(\"hello\");\nchange(&mut s);\n```\n\n### The Borrowing Rules\n\n1. At any given time, you can have **either** one mutable reference **or** any number of immutable references — never both.\n2. References must always be valid (no dangling pointers).\n\nThese rules prevent data races at **compile time** — not at runtime.\n\n### Slices as References\n\n`&[T]` is an immutable slice — a reference to a contiguous sequence of T:\n\n```rust\nfn first_element(slice: &[i32]) -> i32 {\n    slice[0]\n}\n```\n\n### Your Task\n\nImplement four functions using references (no ownership transfer):\n\n1. `sum_slice(numbers: &[i32]) -> i32` — sum all elements.\n2. `largest_in_slice(numbers: &[i32]) -> i32` — return the largest element.\n3. `double_all(numbers: &mut Vec<i32>)` — double every element in-place.\n4. `count_positive(numbers: &[i32]) -> usize` — count elements greater than zero.",
+   "starterCode": "fn sum_slice(numbers: &[i32]) -> i32 {\n    todo!()\n}\n\nfn largest_in_slice(numbers: &[i32]) -> i32 {\n    todo!()\n}\n\nfn double_all(numbers: &mut Vec<i32>) {\n    todo!()\n}\n\nfn count_positive(numbers: &[i32]) -> usize {\n    todo!()\n}\n\nfn main() {\n    let v = vec![1, 2, 3, 4, 5];\n    println!(\"{}\", sum_slice(&v));\n    println!(\"{}\", largest_in_slice(&v));\n    let mut v2 = vec![1, 2, 3];\n    double_all(&mut v2);\n    println!(\"{:?}\", v2);\n    println!(\"{}\", count_positive(&[-1, 2, -3, 4]));\n}\n",
+   "solution": "fn sum_slice(numbers: &[i32]) -> i32 {\n    numbers.iter().sum()\n}\n\nfn largest_in_slice(numbers: &[i32]) -> i32 {\n    *numbers.iter().max().unwrap()\n}\n\nfn double_all(numbers: &mut Vec<i32>) {\n    for n in numbers.iter_mut() {\n        *n *= 2;\n    }\n}\n\nfn count_positive(numbers: &[i32]) -> usize {\n    numbers.iter().filter(|&&x| x > 0).count()\n}\n\nfn main() {\n    let v = vec![1, 2, 3, 4, 5];\n    println!(\"{}\", sum_slice(&v));\n    println!(\"{}\", largest_in_slice(&v));\n    let mut v2 = vec![1, 2, 3];\n    double_all(&mut v2);\n    println!(\"{:?}\", v2);\n    println!(\"{}\", count_positive(&[-1, 2, -3, 4]));\n}\n",
+   "tests": [
+    {
+     "name": "sum_slice(&[1,2,3,4,5]) returns 15",
+     "expected": "15\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", sum_slice(&[1, 2, 3, 4, 5]));\n}"
+    },
+    {
+     "name": "largest_in_slice(&[3,1,4,1,5,9]) returns 9",
+     "expected": "9\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", largest_in_slice(&[3, 1, 4, 1, 5, 9]));\n}"
+    },
+    {
+     "name": "double_all doubles every element",
+     "expected": "[2, 4, 6]\n",
+     "code": "{{FUNC}}\nfn main() {\n    let mut v = vec![1, 2, 3];\n    double_all(&mut v);\n    println!(\"{:?}\", v);\n}"
+    },
+    {
+     "name": "count_positive(&[-1,2,-3,4]) returns 2",
+     "expected": "2\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", count_positive(&[-1, 2, -3, 4]));\n}"
+    }
+   ]
+  },
+  {
+   "id": "string-types",
+   "title": "String Types",
+   "chapterId": "ownership",
+   "content": "## String Types in Rust\n\nRust has two main string types:\n\n### `String` — Owned, heap-allocated\n\n`String` is a growable, heap-allocated UTF-8 string. You own it, and it is dropped when it goes out of scope:\n\n```rust\nlet mut s = String::from(\"hello\");\ns.push_str(\", world\"); // mutate in place\ns.push('!');\nprintln!(\"{}\", s); // hello, world!\n```\n\n### `&str` — Borrowed string slice\n\n`&str` is a reference to a sequence of UTF-8 bytes. String literals like `\"hello\"` are `&str`:\n\n```rust\nlet s: &str = \"hello\"; // string literal — stored in binary\n```\n\n### Converting Between Them\n\n```rust\nlet owned: String = \"hello\".to_string();\nlet owned2: String = String::from(\"hello\");\nlet borrowed: &str = &owned; // auto-deref\n```\n\n### Useful String Methods\n\n```rust\nlet s = \"Hello, World!\";\ns.len()               // 13 (bytes, not chars)\ns.contains(\"World\")   // true\ns.to_lowercase()      // \"hello, world!\"\ns.trim()              // strips whitespace\ns.split(\", \")         // iterator of parts\ns.chars()             // iterator of chars\n```\n\n### format!\n\nBuild strings dynamically with `format!` — just like `println!` but returns a `String`:\n\n```rust\nlet name = \"Alice\";\nlet greeting = format!(\"Hello, {}!\", name);\n```\n\n### Your Task\n\n1. `is_palindrome(s: &str) -> bool` — returns true if the string reads the same forward and backward.\n2. `count_vowels(s: &str) -> usize` — counts vowels (a, e, i, o, u, case-insensitive).\n3. `title_case(s: &str) -> String` — capitalizes the first letter of each word.",
+   "starterCode": "fn is_palindrome(s: &str) -> bool {\n    todo!()\n}\n\nfn count_vowels(s: &str) -> usize {\n    todo!()\n}\n\nfn title_case(s: &str) -> String {\n    todo!()\n}\n\nfn main() {\n    println!(\"{}\", is_palindrome(\"racecar\"));\n    println!(\"{}\", count_vowels(\"Hello World\"));\n    println!(\"{}\", title_case(\"hello world\"));\n}\n",
+   "solution": "fn is_palindrome(s: &str) -> bool {\n    let chars: Vec<char> = s.chars().collect();\n    let n = chars.len();\n    (0..n / 2).all(|i| chars[i] == chars[n - 1 - i])\n}\n\nfn count_vowels(s: &str) -> usize {\n    s.chars().filter(|c| \"aeiouAEIOU\".contains(*c)).count()\n}\n\nfn title_case(s: &str) -> String {\n    s.split_whitespace()\n        .map(|word| {\n            let mut chars = word.chars();\n            match chars.next() {\n                None => String::new(),\n                Some(first) => first.to_uppercase().to_string() + chars.as_str(),\n            }\n        })\n        .collect::<Vec<_>>()\n        .join(\" \")\n}\n\nfn main() {\n    println!(\"{}\", is_palindrome(\"racecar\"));\n    println!(\"{}\", count_vowels(\"Hello World\"));\n    println!(\"{}\", title_case(\"hello world\"));\n}\n",
+   "tests": [
+    {
+     "name": "is_palindrome(\"racecar\") returns true",
+     "expected": "true\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", is_palindrome(\"racecar\"));\n}"
+    },
+    {
+     "name": "is_palindrome(\"hello\") returns false",
+     "expected": "false\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", is_palindrome(\"hello\"));\n}"
+    },
+    {
+     "name": "count_vowels(\"Hello World\") returns 3",
+     "expected": "3\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", count_vowels(\"Hello World\"));\n}"
+    },
+    {
+     "name": "title_case(\"hello world\") returns Hello World",
+     "expected": "Hello World\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", title_case(\"hello world\"));\n}"
+    },
+    {
+     "name": "title_case(\"rust is great\") returns Rust Is Great",
+     "expected": "Rust Is Great\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", title_case(\"rust is great\"));\n}"
+    }
+   ]
+  },
+  {
+   "id": "slices",
+   "title": "Slices",
+   "chapterId": "ownership",
+   "content": "## Slices\n\nA **slice** is a reference to a contiguous sequence of elements in a collection. Slices do not have ownership.\n\n### Slice Syntax\n\n```rust\nlet a = [1, 2, 3, 4, 5];\nlet slice = &a[1..3]; // [2, 3] — indices 1 and 2\nlet all   = &a[..];   // [1, 2, 3, 4, 5]\nlet first3 = &a[..3]; // [1, 2, 3]\nlet last2  = &a[3..]; // [4, 5]\n```\n\n### Slice Type\n\nThe type of a slice of `i32` values is `&[i32]`. Functions that accept slices work with both arrays and vectors:\n\n```rust\nfn sum(numbers: &[i32]) -> i32 {\n    numbers.iter().sum()\n}\n\nlet arr = [1, 2, 3];\nlet vec = vec![1, 2, 3];\nsum(&arr); // works\nsum(&vec); // also works\n```\n\n### String Slices\n\nString slices (`&str`) are references into a `String` or string literal:\n\n```rust\nlet s = String::from(\"hello world\");\nlet hello = &s[0..5]; // \"hello\"\nlet world = &s[6..11]; // \"world\"\n```\n\n### Common Slice Methods\n\n```rust\nslice.len()        // number of elements\nslice.is_empty()   // true if len() == 0\nslice.contains(&x) // true if x is in slice\nslice.iter()       // iterator over &T\nslice.windows(n)   // overlapping windows of size n\nslice.chunks(n)    // non-overlapping chunks of size n\n```\n\n### Your Task\n\n1. `rotate_left(v: &[i32], k: usize) -> Vec<i32>` — rotate the slice left by k positions (elements wrap around).\n2. `max_subarray_sum(arr: &[i32]) -> i32` — find the contiguous subarray with the largest sum (Kadane's algorithm).\n3. `contains_duplicate(v: &[i32]) -> bool` — return true if any value appears more than once.",
+   "starterCode": "fn rotate_left(v: &[i32], k: usize) -> Vec<i32> {\n    todo!()\n}\n\nfn max_subarray_sum(arr: &[i32]) -> i32 {\n    todo!()\n}\n\nfn contains_duplicate(v: &[i32]) -> bool {\n    todo!()\n}\n\nfn main() {\n    println!(\"{:?}\", rotate_left(&[1, 2, 3, 4, 5], 2));\n    println!(\"{}\", max_subarray_sum(&[-2, 1, -3, 4, -1, 2, 1, -5, 4]));\n    println!(\"{}\", contains_duplicate(&[1, 2, 3, 1]));\n}\n",
+   "solution": "fn rotate_left(v: &[i32], k: usize) -> Vec<i32> {\n    if v.is_empty() { return vec![]; }\n    let k = k % v.len();\n    [&v[k..], &v[..k]].concat()\n}\n\nfn max_subarray_sum(arr: &[i32]) -> i32 {\n    let mut max_sum = arr[0];\n    let mut current = arr[0];\n    for &x in &arr[1..] {\n        current = x.max(current + x);\n        max_sum = max_sum.max(current);\n    }\n    max_sum\n}\n\nfn contains_duplicate(v: &[i32]) -> bool {\n    let mut seen = std::collections::HashSet::new();\n    v.iter().any(|&x| !seen.insert(x))\n}\n\nfn main() {\n    println!(\"{:?}\", rotate_left(&[1, 2, 3, 4, 5], 2));\n    println!(\"{}\", max_subarray_sum(&[-2, 1, -3, 4, -1, 2, 1, -5, 4]));\n    println!(\"{}\", contains_duplicate(&[1, 2, 3, 1]));\n}\n",
+   "tests": [
+    {
+     "name": "rotate_left(&[1,2,3,4,5], 2) returns [3,4,5,1,2]",
+     "expected": "[3, 4, 5, 1, 2]\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{:?}\", rotate_left(&[1, 2, 3, 4, 5], 2));\n}"
+    },
+    {
+     "name": "rotate_left(&[1,2,3], 0) returns [1,2,3]",
+     "expected": "[1, 2, 3]\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{:?}\", rotate_left(&[1, 2, 3], 0));\n}"
+    },
+    {
+     "name": "max_subarray_sum of [-2,1,-3,4,-1,2,1,-5,4] returns 6",
+     "expected": "6\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", max_subarray_sum(&[-2, 1, -3, 4, -1, 2, 1, -5, 4]));\n}"
+    },
+    {
+     "name": "contains_duplicate(&[1,2,3,1]) returns true",
+     "expected": "true\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", contains_duplicate(&[1, 2, 3, 1]));\n}"
+    },
+    {
+     "name": "contains_duplicate(&[1,2,3]) returns false",
+     "expected": "false\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", contains_duplicate(&[1, 2, 3]));\n}"
+    }
+   ]
+  },
+  {
+   "id": "structs",
+   "title": "Structs",
+   "chapterId": "structs-enums",
+   "content": "## Structs\n\nStructs let you group related data together under a named type.\n\n### Defining a Struct\n\n```rust\nstruct Point {\n    x: f64,\n    y: f64,\n}\n```\n\n### Creating Instances\n\n```rust\nlet p = Point { x: 1.0, y: 2.0 };\nprintln!(\"{}\", p.x); // 1\n```\n\nUse **struct update syntax** to create a new instance based on another:\n\n```rust\nlet p2 = Point { x: 3.0, ..p }; // y copied from p\n```\n\n### impl Blocks\n\nMethods and associated functions live in `impl` blocks:\n\n```rust\nimpl Point {\n    // Associated function (no &self) — called as Point::new(...)\n    fn new(x: f64, y: f64) -> Self {\n        Point { x, y }\n    }\n\n    // Method — takes &self\n    fn distance_to_origin(&self) -> f64 {\n        (self.x * self.x + self.y * self.y).sqrt()\n    }\n\n    // Mutable method — takes &mut self\n    fn translate(&mut self, dx: f64, dy: f64) {\n        self.x += dx;\n        self.y += dy;\n    }\n}\n```\n\n### Tuple Structs\n\n```rust\nstruct Color(u8, u8, u8);\nlet black = Color(0, 0, 0);\nprintln!(\"{}\", black.0); // 0\n```\n\n### Your Task\n\nImplement a `Rectangle` struct with `width` and `height` fields and these methods:\n\n- `new(width: f64, height: f64) -> Self`\n- `area(&self) -> f64`\n- `perimeter(&self) -> f64`\n- `is_square(&self) -> bool`\n- `scale(&self, factor: f64) -> Rectangle` — returns a new scaled rectangle",
+   "starterCode": "struct Rectangle {\n    width: f64,\n    height: f64,\n}\n\nimpl Rectangle {\n    fn new(width: f64, height: f64) -> Self {\n        todo!()\n    }\n\n    fn area(&self) -> f64 {\n        todo!()\n    }\n\n    fn perimeter(&self) -> f64 {\n        todo!()\n    }\n\n    fn is_square(&self) -> bool {\n        todo!()\n    }\n\n    fn scale(&self, factor: f64) -> Rectangle {\n        todo!()\n    }\n}\n\nfn main() {\n    let r = Rectangle::new(3.0, 4.0);\n    println!(\"{}\", r.area());\n    println!(\"{}\", r.perimeter());\n    println!(\"{}\", Rectangle::new(5.0, 5.0).is_square());\n    println!(\"{}\", r.scale(2.0).area());\n}\n",
+   "solution": "struct Rectangle {\n    width: f64,\n    height: f64,\n}\n\nimpl Rectangle {\n    fn new(width: f64, height: f64) -> Self {\n        Rectangle { width, height }\n    }\n\n    fn area(&self) -> f64 {\n        self.width * self.height\n    }\n\n    fn perimeter(&self) -> f64 {\n        2.0 * (self.width + self.height)\n    }\n\n    fn is_square(&self) -> bool {\n        (self.width - self.height).abs() < 1e-10\n    }\n\n    fn scale(&self, factor: f64) -> Rectangle {\n        Rectangle::new(self.width * factor, self.height * factor)\n    }\n}\n\nfn main() {\n    let r = Rectangle::new(3.0, 4.0);\n    println!(\"{}\", r.area());\n    println!(\"{}\", r.perimeter());\n    println!(\"{}\", Rectangle::new(5.0, 5.0).is_square());\n    println!(\"{}\", r.scale(2.0).area());\n}\n",
+   "tests": [
+    {
+     "name": "area of 3x4 rectangle is 12",
+     "expected": "12\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", Rectangle::new(3.0, 4.0).area());\n}"
+    },
+    {
+     "name": "perimeter of 3x4 rectangle is 14",
+     "expected": "14\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", Rectangle::new(3.0, 4.0).perimeter());\n}"
+    },
+    {
+     "name": "5x5 rectangle is a square",
+     "expected": "true\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", Rectangle::new(5.0, 5.0).is_square());\n}"
+    },
+    {
+     "name": "3x4 rectangle is not a square",
+     "expected": "false\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", Rectangle::new(3.0, 4.0).is_square());\n}"
+    },
+    {
+     "name": "scale(2.0) area of 3x4 is 48",
+     "expected": "48\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", Rectangle::new(3.0, 4.0).scale(2.0).area());\n}"
+    }
+   ]
+  },
+  {
+   "id": "enums",
+   "title": "Enums",
+   "chapterId": "structs-enums",
+   "content": "## Enums\n\nEnums let a type have one of several variants. Rust enums are much more powerful than in most languages — each variant can carry data.\n\n### Basic Enum\n\n```rust\nenum Direction {\n    North,\n    South,\n    East,\n    West,\n}\nlet dir = Direction::North;\n```\n\n### Enums with Data\n\nVariants can hold different types and amounts of data:\n\n```rust\nenum Message {\n    Quit,                      // unit variant\n    Move { x: i32, y: i32 },  // struct variant\n    Write(String),             // tuple variant\n    Color(u8, u8, u8),        // tuple variant with multiple fields\n}\n```\n\n### impl for Enums\n\n```rust\nimpl Direction {\n    fn is_vertical(&self) -> bool {\n        matches!(self, Direction::North | Direction::South)\n    }\n}\n```\n\n### match on Enums\n\nThe compiler enforces that all variants are handled:\n\n```rust\nlet msg = Message::Write(String::from(\"hello\"));\nmatch msg {\n    Message::Quit => println!(\"quit\"),\n    Message::Move { x, y } => println!(\"move to {},{}\", x, y),\n    Message::Write(text) => println!(\"write: {}\", text),\n    Message::Color(r, g, b) => println!(\"color: {},{},{}\", r, g, b),\n}\n```\n\n### Your Task\n\n1. Implement a `Direction` enum with `North`, `South`, `East`, `West` variants and methods:\n   - `opposite(&self) -> Direction`\n   - `to_str(&self) -> &str`\n\n2. Implement a `Shape` enum with `Circle(f64)`, `Rectangle(f64, f64)`, and `Triangle(f64, f64, f64)` variants and:\n   - `area(&self) -> f64` — use Heron's formula for triangles: `s = (a+b+c)/2`, `area = sqrt(s*(s-a)*(s-b)*(s-c))`",
+   "starterCode": "enum Direction {\n    North,\n    South,\n    East,\n    West,\n}\n\nimpl Direction {\n    fn opposite(&self) -> Direction {\n        todo!()\n    }\n\n    fn to_str(&self) -> &str {\n        todo!()\n    }\n}\n\nenum Shape {\n    Circle(f64),\n    Rectangle(f64, f64),\n    Triangle(f64, f64, f64),\n}\n\nimpl Shape {\n    fn area(&self) -> f64 {\n        todo!()\n    }\n}\n\nfn main() {\n    println!(\"{}\", Direction::North.opposite().to_str());\n    println!(\"{:.4}\", Shape::Circle(1.0).area());\n    println!(\"{}\", Shape::Rectangle(3.0, 4.0).area());\n    println!(\"{:.4}\", Shape::Triangle(3.0, 4.0, 5.0).area());\n}\n",
+   "solution": "enum Direction {\n    North,\n    South,\n    East,\n    West,\n}\n\nimpl Direction {\n    fn opposite(&self) -> Direction {\n        match self {\n            Direction::North => Direction::South,\n            Direction::South => Direction::North,\n            Direction::East => Direction::West,\n            Direction::West => Direction::East,\n        }\n    }\n\n    fn to_str(&self) -> &str {\n        match self {\n            Direction::North => \"North\",\n            Direction::South => \"South\",\n            Direction::East => \"East\",\n            Direction::West => \"West\",\n        }\n    }\n}\n\nenum Shape {\n    Circle(f64),\n    Rectangle(f64, f64),\n    Triangle(f64, f64, f64),\n}\n\nimpl Shape {\n    fn area(&self) -> f64 {\n        match self {\n            Shape::Circle(r) => std::f64::consts::PI * r * r,\n            Shape::Rectangle(w, h) => w * h,\n            Shape::Triangle(a, b, c) => {\n                let s = (a + b + c) / 2.0;\n                (s * (s - a) * (s - b) * (s - c)).sqrt()\n            }\n        }\n    }\n}\n\nfn main() {\n    println!(\"{}\", Direction::North.opposite().to_str());\n    println!(\"{:.4}\", Shape::Circle(1.0).area());\n    println!(\"{}\", Shape::Rectangle(3.0, 4.0).area());\n    println!(\"{:.4}\", Shape::Triangle(3.0, 4.0, 5.0).area());\n}\n",
+   "tests": [
+    {
+     "name": "Direction::North.opposite() is South",
+     "expected": "South\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", Direction::North.opposite().to_str());\n}"
+    },
+    {
+     "name": "Direction::East.opposite() is West",
+     "expected": "West\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", Direction::East.opposite().to_str());\n}"
+    },
+    {
+     "name": "Circle(1.0) area is 3.1416",
+     "expected": "3.1416\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{:.4}\", Shape::Circle(1.0).area());\n}"
+    },
+    {
+     "name": "Rectangle(3.0, 4.0) area is 12",
+     "expected": "12\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", Shape::Rectangle(3.0, 4.0).area());\n}"
+    },
+    {
+     "name": "Triangle(3.0, 4.0, 5.0) area is 6.0000",
+     "expected": "6.0000\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{:.4}\", Shape::Triangle(3.0, 4.0, 5.0).area());\n}"
+    }
+   ]
+  },
+  {
+   "id": "option",
+   "title": "The Option Type",
+   "chapterId": "structs-enums",
+   "content": "## Option<T>\n\nRust has no `null`. Instead, the absence of a value is represented with `Option<T>`:\n\n```rust\nenum Option<T> {\n    Some(T),\n    None,\n}\n```\n\nThis is part of the standard library and is always in scope.\n\n### Creating Options\n\n```rust\nlet some_number: Option<i32> = Some(5);\nlet absent: Option<i32> = None;\n```\n\n### Using Options\n\n```rust\n// match — exhaustive handling\nmatch some_number {\n    Some(n) => println!(\"Got {}\", n),\n    None => println!(\"Nothing\"),\n}\n\n// unwrap — panics if None\nlet n = some_number.unwrap();\n\n// unwrap_or — provide a default\nlet n = some_number.unwrap_or(0);\n\n// map — transform the value if Some\nlet doubled = some_number.map(|n| n * 2); // Some(10)\n\n// if let — concise pattern match for one variant\nif let Some(n) = some_number {\n    println!(\"Got {}\", n);\n}\n```\n\n### The ? Operator\n\nIn functions that return `Option`, use `?` to propagate `None` automatically:\n\n```rust\nfn first_even_doubled(v: &[i32]) -> Option<i32> {\n    let first_even = v.iter().find(|&&x| x % 2 == 0)?; // returns None if not found\n    Some(first_even * 2)\n}\n```\n\n### Your Task\n\nImplement four functions:\n\n1. `safe_divide(a: f64, b: f64) -> Option<f64>` — returns None if b is 0.\n2. `first_even(numbers: &[i32]) -> Option<i32>` — returns the first even number.\n3. `safe_sqrt(x: f64) -> Option<f64>` — returns None for negative inputs.\n4. `double_first(v: &[i32]) -> Option<i32>` — returns double the first element, or None if empty.",
+   "starterCode": "fn safe_divide(a: f64, b: f64) -> Option<f64> {\n    todo!()\n}\n\nfn first_even(numbers: &[i32]) -> Option<i32> {\n    todo!()\n}\n\nfn safe_sqrt(x: f64) -> Option<f64> {\n    todo!()\n}\n\nfn double_first(v: &[i32]) -> Option<i32> {\n    todo!()\n}\n\nfn main() {\n    println!(\"{}\", safe_divide(10.0, 2.0).unwrap());\n    println!(\"{}\", safe_divide(1.0, 0.0).is_none());\n    println!(\"{:?}\", first_even(&[1, 3, 4, 6]));\n    println!(\"{}\", safe_sqrt(4.0).unwrap());\n    println!(\"{:?}\", double_first(&[5, 3, 1]));\n}\n",
+   "solution": "fn safe_divide(a: f64, b: f64) -> Option<f64> {\n    if b == 0.0 { None } else { Some(a / b) }\n}\n\nfn first_even(numbers: &[i32]) -> Option<i32> {\n    numbers.iter().copied().find(|&n| n % 2 == 0)\n}\n\nfn safe_sqrt(x: f64) -> Option<f64> {\n    if x >= 0.0 { Some(x.sqrt()) } else { None }\n}\n\nfn double_first(v: &[i32]) -> Option<i32> {\n    v.first().map(|&x| x * 2)\n}\n\nfn main() {\n    println!(\"{}\", safe_divide(10.0, 2.0).unwrap());\n    println!(\"{}\", safe_divide(1.0, 0.0).is_none());\n    println!(\"{:?}\", first_even(&[1, 3, 4, 6]));\n    println!(\"{}\", safe_sqrt(4.0).unwrap());\n    println!(\"{:?}\", double_first(&[5, 3, 1]));\n}\n",
+   "tests": [
+    {
+     "name": "safe_divide(10.0, 2.0) returns Some(5)",
+     "expected": "5\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", safe_divide(10.0, 2.0).unwrap());\n}"
+    },
+    {
+     "name": "safe_divide(1.0, 0.0) is None",
+     "expected": "true\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", safe_divide(1.0, 0.0).is_none());\n}"
+    },
+    {
+     "name": "first_even(&[1,3,4,6]) returns Some(4)",
+     "expected": "Some(4)\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{:?}\", first_even(&[1, 3, 4, 6]));\n}"
+    },
+    {
+     "name": "first_even(&[1,3,5]) returns None",
+     "expected": "None\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{:?}\", first_even(&[1, 3, 5]));\n}"
+    },
+    {
+     "name": "safe_sqrt(4.0) returns 2",
+     "expected": "2\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", safe_sqrt(4.0).unwrap());\n}"
+    },
+    {
+     "name": "double_first(&[5,3,1]) returns Some(10)",
+     "expected": "Some(10)\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{:?}\", double_first(&[5, 3, 1]));\n}"
+    }
+   ]
+  },
+  {
+   "id": "result",
+   "title": "The Result Type",
+   "chapterId": "structs-enums",
+   "content": "## Result<T, E>\n\n`Result` is used for recoverable errors. It is Rust's primary error handling mechanism:\n\n```rust\nenum Result<T, E> {\n    Ok(T),\n    Err(E),\n}\n```\n\n### Using Result\n\n```rust\nfn parse_number(s: &str) -> Result<i32, String> {\n    s.parse::<i32>().map_err(|e| e.to_string())\n}\n\nmatch parse_number(\"42\") {\n    Ok(n) => println!(\"Got {}\", n),\n    Err(e) => println!(\"Error: {}\", e),\n}\n```\n\n### Key Methods\n\n```rust\nresult.unwrap()          // panics on Err\nresult.unwrap_or(0)      // default on Err\nresult.is_ok()           // true if Ok\nresult.is_err()          // true if Err\nresult.map(|v| v * 2)    // transform Ok value\nresult.map_err(|e| ...)  // transform Err value\n```\n\n### The ? Operator\n\nIn functions returning `Result`, `?` propagates errors automatically:\n\n```rust\nfn read_and_parse(s: &str) -> Result<i32, String> {\n    let n: i32 = s.parse().map_err(|e: std::num::ParseIntError| e.to_string())?;\n    Ok(n * 2)\n}\n```\n\n### Custom Error Types\n\nDefine your own error enums for structured errors:\n\n```rust\n#[derive(Debug)]\nenum AppError {\n    ParseError(String),\n    DivisionByZero,\n}\n```\n\n### Your Task\n\n1. `checked_divide(a: f64, b: f64) -> Result<f64, MathError>` — returns `Err(MathError::DivisionByZero)` if b is 0.\n2. `checked_sqrt(x: f64) -> Result<f64, MathError>` — returns `Err(MathError::NegativeSqrt)` for negative x.\n3. `parse_positive(s: &str) -> Result<u32, String>` — parses a non-negative integer.",
+   "starterCode": "#[derive(Debug)]\nenum MathError {\n    DivisionByZero,\n    NegativeSqrt,\n}\n\nfn checked_divide(a: f64, b: f64) -> Result<f64, MathError> {\n    todo!()\n}\n\nfn checked_sqrt(x: f64) -> Result<f64, MathError> {\n    todo!()\n}\n\nfn parse_positive(s: &str) -> Result<u32, String> {\n    todo!()\n}\n\nfn main() {\n    println!(\"{}\", checked_divide(10.0, 2.0).unwrap());\n    println!(\"{}\", checked_divide(1.0, 0.0).is_err());\n    println!(\"{:.4}\", checked_sqrt(2.0).unwrap());\n    println!(\"{}\", parse_positive(\"42\").unwrap());\n    println!(\"{}\", parse_positive(\"abc\").is_err());\n}\n",
+   "solution": "#[derive(Debug)]\nenum MathError {\n    DivisionByZero,\n    NegativeSqrt,\n}\n\nfn checked_divide(a: f64, b: f64) -> Result<f64, MathError> {\n    if b == 0.0 { Err(MathError::DivisionByZero) } else { Ok(a / b) }\n}\n\nfn checked_sqrt(x: f64) -> Result<f64, MathError> {\n    if x < 0.0 { Err(MathError::NegativeSqrt) } else { Ok(x.sqrt()) }\n}\n\nfn parse_positive(s: &str) -> Result<u32, String> {\n    s.trim().parse::<u32>().map_err(|e| e.to_string())\n}\n\nfn main() {\n    println!(\"{}\", checked_divide(10.0, 2.0).unwrap());\n    println!(\"{}\", checked_divide(1.0, 0.0).is_err());\n    println!(\"{:.4}\", checked_sqrt(2.0).unwrap());\n    println!(\"{}\", parse_positive(\"42\").unwrap());\n    println!(\"{}\", parse_positive(\"abc\").is_err());\n}\n",
+   "tests": [
+    {
+     "name": "checked_divide(10.0, 2.0) returns 5",
+     "expected": "5\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", checked_divide(10.0, 2.0).unwrap());\n}"
+    },
+    {
+     "name": "checked_divide(1.0, 0.0) is Err",
+     "expected": "true\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", checked_divide(1.0, 0.0).is_err());\n}"
+    },
+    {
+     "name": "checked_sqrt(2.0) returns 1.4142",
+     "expected": "1.4142\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{:.4}\", checked_sqrt(2.0).unwrap());\n}"
+    },
+    {
+     "name": "checked_sqrt(9.0) returns 3",
+     "expected": "3\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", checked_sqrt(9.0).unwrap());\n}"
+    },
+    {
+     "name": "parse_positive(\"42\") returns 42",
+     "expected": "42\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", parse_positive(\"42\").unwrap());\n}"
+    },
+    {
+     "name": "parse_positive(\"abc\") is Err",
+     "expected": "true\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", parse_positive(\"abc\").is_err());\n}"
+    }
+   ]
+  },
+  {
+   "id": "pattern-matching",
+   "title": "Pattern Matching",
+   "chapterId": "structs-enums",
+   "content": "## Pattern Matching\n\n`match` is one of Rust's most powerful features. It compares a value against a series of patterns and executes the first that matches.\n\n### Range Patterns\n\n```rust\nmatch n {\n    1..=5 => \"one to five\",\n    6..=10 => \"six to ten\",\n    _ => \"other\",\n}\n```\n\n### Guard Clauses\n\nAdd `if` conditions to match arms:\n\n```rust\nmatch pair {\n    (x, y) if x == y => \"equal\",\n    (x, y) if x > y => \"first larger\",\n    _ => \"second larger\",\n}\n```\n\n### Destructuring\n\nMatch can destructure tuples, structs, enums, and slices:\n\n```rust\n// Destructure a tuple\nlet (a, b) = (1, 2);\n\n// Destructure in match\nmatch point {\n    Point { x: 0, y } => println!(\"On y-axis at {}\", y),\n    Point { x, y: 0 } => println!(\"On x-axis at {}\", x),\n    Point { x, y } => println!(\"At ({}, {})\", x, y),\n}\n\n// Slice patterns\nmatch slice {\n    [] => \"empty\",\n    [x] => \"one element\",\n    [first, .., last] => \"many elements\",\n}\n```\n\n### if let\n\nFor matching a single pattern, `if let` is more concise:\n\n```rust\nif let Some(n) = maybe_number {\n    println!(\"Got {}\", n);\n}\n```\n\n### while let\n\n```rust\nwhile let Some(top) = stack.pop() {\n    println!(\"{}\", top);\n}\n```\n\n### Your Task\n\n1. `classify(n: i32) -> &'static str` — \"negative\", \"zero\", \"small\" (1-100), or \"large\".\n2. `describe_pair(pair: (i32, i32)) -> String` — \"origin\", \"x:N\", \"y:N\", \"diag:N\", or \"(x,y)\".\n3. `head_tail(v: &[i32]) -> String` — \"empty\", \"single:N\", or \"head:N tail:N\".",
+   "starterCode": "fn classify(n: i32) -> &'static str {\n    todo!()\n}\n\nfn describe_pair(pair: (i32, i32)) -> String {\n    todo!()\n}\n\nfn head_tail(v: &[i32]) -> String {\n    todo!()\n}\n\nfn main() {\n    println!(\"{}\", classify(-5));\n    println!(\"{}\", classify(0));\n    println!(\"{}\", describe_pair((3, 3)));\n    println!(\"{}\", head_tail(&[1, 2, 3, 4, 5]));\n}\n",
+   "solution": "fn classify(n: i32) -> &'static str {\n    match n {\n        i32::MIN..=-1 => \"negative\",\n        0 => \"zero\",\n        1..=100 => \"small\",\n        _ => \"large\",\n    }\n}\n\nfn describe_pair(pair: (i32, i32)) -> String {\n    match pair {\n        (0, 0) => \"origin\".to_string(),\n        (x, 0) => format!(\"x:{}\", x),\n        (0, y) => format!(\"y:{}\", y),\n        (x, y) if x == y => format!(\"diag:{}\", x),\n        (x, y) => format!(\"({},{})\", x, y),\n    }\n}\n\nfn head_tail(v: &[i32]) -> String {\n    match v {\n        [] => \"empty\".to_string(),\n        [x] => format!(\"single:{}\", x),\n        [head, .., tail] => format!(\"head:{} tail:{}\", head, tail),\n    }\n}\n\nfn main() {\n    println!(\"{}\", classify(-5));\n    println!(\"{}\", classify(0));\n    println!(\"{}\", describe_pair((3, 3)));\n    println!(\"{}\", head_tail(&[1, 2, 3, 4, 5]));\n}\n",
+   "tests": [
+    {
+     "name": "classify(-5) returns negative",
+     "expected": "negative\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", classify(-5));\n}"
+    },
+    {
+     "name": "classify(0) returns zero",
+     "expected": "zero\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", classify(0));\n}"
+    },
+    {
+     "name": "classify(50) returns small",
+     "expected": "small\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", classify(50));\n}"
+    },
+    {
+     "name": "classify(200) returns large",
+     "expected": "large\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", classify(200));\n}"
+    },
+    {
+     "name": "describe_pair((0,0)) returns origin",
+     "expected": "origin\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", describe_pair((0, 0)));\n}"
+    },
+    {
+     "name": "describe_pair((3,3)) returns diag:3",
+     "expected": "diag:3\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", describe_pair((3, 3)));\n}"
+    },
+    {
+     "name": "describe_pair((2,5)) returns (2,5)",
+     "expected": "(2,5)\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", describe_pair((2, 5)));\n}"
+    },
+    {
+     "name": "head_tail(&[1,2,3,4,5]) returns head:1 tail:5",
+     "expected": "head:1 tail:5\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", head_tail(&[1, 2, 3, 4, 5]));\n}"
+    },
+    {
+     "name": "head_tail(&[]) returns empty",
+     "expected": "empty\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", head_tail(&[]));\n}"
+    }
+   ]
+  },
+  {
+   "id": "traits",
+   "title": "Traits",
+   "chapterId": "traits-generics",
+   "content": "## Traits\n\nTraits define shared behavior. They are similar to interfaces in other languages.\n\n### Defining a Trait\n\n```rust\ntrait Summary {\n    fn summarize(&self) -> String;\n\n    // Default implementation\n    fn author(&self) -> String {\n        String::from(\"(anonymous)\")\n    }\n}\n```\n\n### Implementing a Trait\n\n```rust\nstruct Article {\n    title: String,\n    content: String,\n}\n\nimpl Summary for Article {\n    fn summarize(&self) -> String {\n        format!(\"{}: {}\", self.title, &self.content[..50])\n    }\n}\n```\n\n### Trait Bounds\n\nRequire that a type implements a trait:\n\n```rust\nfn notify(item: &impl Summary) {\n    println!(\"Breaking news! {}\", item.summarize());\n}\n\n// Equivalent with where clause:\nfn notify<T: Summary>(item: &T) {\n    println!(\"Breaking news! {}\", item.summarize());\n}\n```\n\n### Multiple Trait Bounds\n\n```rust\nfn print_and_summarize(item: &(impl Summary + std::fmt::Display)) {\n    println!(\"{} — {}\", item, item.summarize());\n}\n```\n\n### impl Trait in Return Position\n\n```rust\nfn make_summary() -> impl Summary {\n    Article { title: String::from(\"...\"), content: String::from(\"...\") }\n}\n```\n\n### Common Standard Traits\n\n- `Display` — for `{}` formatting\n- `Debug` — for `{:?}` formatting (can `#[derive(Debug)]`)\n- `Clone` — for `.clone()`\n- `PartialOrd` / `Ord` — for comparison\n- `Iterator` — for `.next()` iteration\n\n### Your Task\n\nDefine an `Area` trait with:\n- `area(&self) -> f64`\n- `larger_than(&self, other: &impl Area) -> bool` (default implementation comparing areas)\n\nImplement `Area` for `Circle { radius: f64 }` and `Square { side: f64 }`.\n\nAlso write `print_area(shape: &impl Area) -> f64` that returns the area.",
+   "starterCode": "trait Area {\n    fn area(&self) -> f64;\n    fn larger_than(&self, other: &impl Area) -> bool {\n        self.area() > other.area()\n    }\n}\n\nstruct Circle {\n    radius: f64,\n}\n\nstruct Square {\n    side: f64,\n}\n\nimpl Area for Circle {\n    fn area(&self) -> f64 {\n        todo!()\n    }\n}\n\nimpl Area for Square {\n    fn area(&self) -> f64 {\n        todo!()\n    }\n}\n\nfn print_area(shape: &impl Area) -> f64 {\n    shape.area()\n}\n\nfn main() {\n    let c = Circle { radius: 1.0 };\n    let s = Square { side: 2.0 };\n    println!(\"{:.4}\", c.area());\n    println!(\"{}\", s.area());\n    println!(\"{}\", s.larger_than(&c));\n    println!(\"{:.4}\", print_area(&Circle { radius: 3.0 }));\n}\n",
+   "solution": "trait Area {\n    fn area(&self) -> f64;\n    fn larger_than(&self, other: &impl Area) -> bool {\n        self.area() > other.area()\n    }\n}\n\nstruct Circle {\n    radius: f64,\n}\n\nstruct Square {\n    side: f64,\n}\n\nimpl Area for Circle {\n    fn area(&self) -> f64 {\n        std::f64::consts::PI * self.radius * self.radius\n    }\n}\n\nimpl Area for Square {\n    fn area(&self) -> f64 {\n        self.side * self.side\n    }\n}\n\nfn print_area(shape: &impl Area) -> f64 {\n    shape.area()\n}\n\nfn main() {\n    let c = Circle { radius: 1.0 };\n    let s = Square { side: 2.0 };\n    println!(\"{:.4}\", c.area());\n    println!(\"{}\", s.area());\n    println!(\"{}\", s.larger_than(&c));\n    println!(\"{:.4}\", print_area(&Circle { radius: 3.0 }));\n}\n",
+   "tests": [
+    {
+     "name": "Circle(1.0) area is 3.1416",
+     "expected": "3.1416\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{:.4}\", Circle { radius: 1.0 }.area());\n}"
+    },
+    {
+     "name": "Square(2.0) area is 4",
+     "expected": "4\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", Square { side: 2.0 }.area());\n}"
+    },
+    {
+     "name": "Square(2.0) is larger than Circle(1.0)",
+     "expected": "true\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", Square { side: 2.0 }.larger_than(&Circle { radius: 1.0 }));\n}"
+    },
+    {
+     "name": "print_area of Circle(3.0) is 28.2743",
+     "expected": "28.2743\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{:.4}\", print_area(&Circle { radius: 3.0 }));\n}"
+    }
+   ]
+  },
+  {
+   "id": "generics",
+   "title": "Generics",
+   "chapterId": "traits-generics",
+   "content": "## Generics\n\nGenerics let you write code that works for many types without duplication.\n\n### Generic Functions\n\n```rust\nfn largest<T: PartialOrd>(list: &[T]) -> &T {\n    let mut largest = &list[0];\n    for item in list {\n        if item > largest {\n            largest = item;\n        }\n    }\n    largest\n}\n```\n\nThe `<T: PartialOrd>` syntax means \"T must implement PartialOrd\" — required for the `>` comparison.\n\n### Generic Structs\n\n```rust\nstruct Pair<T> {\n    first: T,\n    second: T,\n}\n\nimpl<T: std::fmt::Display + PartialOrd> Pair<T> {\n    fn cmp_display(&self) {\n        if self.first >= self.second {\n            println!(\"Largest: {}\", self.first);\n        } else {\n            println!(\"Largest: {}\", self.second);\n        }\n    }\n}\n```\n\n### Monomorphization\n\nRust **monomorphizes** generic code at compile time — it creates a specialized version for each concrete type used. This means generics have **zero runtime cost** compared to writing type-specific code.\n\n### Multiple Type Parameters\n\n```rust\nstruct Pair<T, U> {\n    first: T,\n    second: U,\n}\n```\n\n### Your Task\n\n1. `largest<T: PartialOrd>(list: &[T]) -> &T` — returns a reference to the largest element.\n2. Implement a generic `Stack<T>` with:\n   - `new() -> Self`\n   - `push(&mut self, item: T)`\n   - `pop(&mut self) -> Option<T>`\n   - `peek(&self) -> Option<&T>`\n   - `is_empty(&self) -> bool`\n   - `size(&self) -> usize`",
+   "starterCode": "fn largest<T: PartialOrd>(list: &[T]) -> &T {\n    todo!()\n}\n\nstruct Stack<T> {\n    elements: Vec<T>,\n}\n\nimpl<T> Stack<T> {\n    fn new() -> Self {\n        todo!()\n    }\n    fn push(&mut self, item: T) {\n        todo!()\n    }\n    fn pop(&mut self) -> Option<T> {\n        todo!()\n    }\n    fn peek(&self) -> Option<&T> {\n        todo!()\n    }\n    fn is_empty(&self) -> bool {\n        todo!()\n    }\n    fn size(&self) -> usize {\n        todo!()\n    }\n}\n\nfn main() {\n    println!(\"{}\", largest(&[34, 50, 25, 100, 65]));\n    let mut s: Stack<i32> = Stack::new();\n    s.push(1); s.push(2); s.push(3);\n    println!(\"{}\", s.peek().unwrap());\n    println!(\"{}\", s.pop().unwrap());\n    println!(\"{}\", s.size());\n}\n",
+   "solution": "fn largest<T: PartialOrd>(list: &[T]) -> &T {\n    let mut largest = &list[0];\n    for item in list {\n        if item > largest {\n            largest = item;\n        }\n    }\n    largest\n}\n\nstruct Stack<T> {\n    elements: Vec<T>,\n}\n\nimpl<T> Stack<T> {\n    fn new() -> Self {\n        Stack { elements: Vec::new() }\n    }\n    fn push(&mut self, item: T) {\n        self.elements.push(item);\n    }\n    fn pop(&mut self) -> Option<T> {\n        self.elements.pop()\n    }\n    fn peek(&self) -> Option<&T> {\n        self.elements.last()\n    }\n    fn is_empty(&self) -> bool {\n        self.elements.is_empty()\n    }\n    fn size(&self) -> usize {\n        self.elements.len()\n    }\n}\n\nfn main() {\n    println!(\"{}\", largest(&[34, 50, 25, 100, 65]));\n    let mut s: Stack<i32> = Stack::new();\n    s.push(1); s.push(2); s.push(3);\n    println!(\"{}\", s.peek().unwrap());\n    println!(\"{}\", s.pop().unwrap());\n    println!(\"{}\", s.size());\n}\n",
+   "tests": [
+    {
+     "name": "largest(&[34,50,25,100,65]) returns 100",
+     "expected": "100\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", largest(&[34, 50, 25, 100, 65]));\n}"
+    },
+    {
+     "name": "Stack peek after push 1,2,3 returns 3",
+     "expected": "3\n",
+     "code": "{{FUNC}}\nfn main() {\n    let mut s: Stack<i32> = Stack::new();\n    s.push(1); s.push(2); s.push(3);\n    println!(\"{}\", s.peek().unwrap());\n}"
+    },
+    {
+     "name": "Stack pop returns 3",
+     "expected": "3\n",
+     "code": "{{FUNC}}\nfn main() {\n    let mut s: Stack<i32> = Stack::new();\n    s.push(1); s.push(2); s.push(3);\n    println!(\"{}\", s.pop().unwrap());\n}"
+    },
+    {
+     "name": "Stack size after two pushes is 2",
+     "expected": "2\n",
+     "code": "{{FUNC}}\nfn main() {\n    let mut s: Stack<i32> = Stack::new();\n    s.push(1); s.push(2);\n    println!(\"{}\", s.size());\n}"
+    },
+    {
+     "name": "Empty stack is_empty returns true",
+     "expected": "true\n",
+     "code": "{{FUNC}}\nfn main() {\n    let s: Stack<i32> = Stack::new();\n    println!(\"{}\", s.is_empty());\n}"
+    }
+   ]
+  },
+  {
+   "id": "closures",
+   "title": "Closures",
+   "chapterId": "traits-generics",
+   "content": "## Closures\n\nClosures are anonymous functions that can capture values from their surrounding scope.\n\n### Syntax\n\n```rust\nlet add = |x, y| x + y;          // type inferred\nlet square = |x: i32| x * x;     // explicit type\nlet always_one = || 1;            // no parameters\n```\n\n### Capture Semantics\n\nRust closures capture variables from their environment in three ways, and the compiler picks the least restrictive mode that works:\n\n**1. Borrow immutably (`Fn`)** — the closure only reads the captured value:\n\n```rust\nlet name = String::from(\"Alice\");\nlet greet = || println!(\"Hello, {}\", name); // borrows &name\ngreet();\ngreet(); // can call multiple times\nprintln!(\"{}\", name); // name still usable\n```\n\n**2. Borrow mutably (`FnMut`)** — the closure modifies the captured value:\n\n```rust\nlet mut count = 0;\nlet mut inc = || { count += 1; count };\ninc(); // count is now 1\ninc(); // count is now 2\n```\n\n**3. Move / consume (`FnOnce`)** — the closure takes ownership:\n\n```rust\nlet name = String::from(\"Alice\");\nlet consume = || { drop(name); }; // moves name into closure\nconsume(); // name is dropped\n// consume(); ← ERROR: cannot call FnOnce twice\n```\n\n### The `move` Keyword\n\n`move` forces the closure to take ownership of all captured variables, even if it only reads them. This is essential when the closure outlives the scope it was created in:\n\n```rust\nfn make_greeter(name: String) -> impl Fn() -> String {\n    move || format!(\"Hello, {}!\", name) // must move: name would be dropped otherwise\n}\n```\n\n### Closure Trait Hierarchy\n\nEvery closure implements `FnOnce`. If it doesn't consume captures, it also implements `FnMut`. If it doesn't mutate captures, it also implements `Fn`:\n\n```\nFn ⊂ FnMut ⊂ FnOnce\n```\n\nA function accepting `impl FnOnce` can take any closure. A function requiring `impl Fn` only accepts closures that borrow immutably.\n\n### Higher-Order Functions\n\nFunctions that accept closures use trait bounds:\n\n```rust\nfn apply<F: Fn(i32) -> i32>(f: F, x: i32) -> i32 {\n    f(x)\n}\napply(|x| x * 2, 5); // 10\n```\n\n### Returning Closures\n\n```rust\nfn make_adder(n: i32) -> impl Fn(i32) -> i32 {\n    move |x| x + n\n}\nlet add5 = make_adder(5);\nadd5(3); // 8\n```\n\n### Your Task\n\n1. `apply<F: Fn(i32) -> i32>(f: F, x: i32) -> i32` — applies f to x.\n2. `apply_n_times<F: Fn(i32) -> i32>(f: F, x: i32, n: u32) -> i32` — applies f to x n times.\n3. `make_adder(n: i32) -> impl Fn(i32) -> i32` — returns a closure that adds n.\n4. `make_multiplier(n: i32) -> impl Fn(i32) -> i32` — returns a closure that multiplies by n.\n5. `make_counter() -> impl FnMut() -> i32` — returns a closure that returns an incrementing count (1, 2, 3, ...) each time it is called. This exercises `FnMut` capture semantics.\n6. `consume_and_length(s: String) -> impl FnOnce() -> usize` — returns a closure that moves `s` into itself and returns its length. This exercises `FnOnce` / `move` capture semantics.",
+   "starterCode": "fn apply<F: Fn(i32) -> i32>(f: F, x: i32) -> i32 {\n    todo!()\n}\n\nfn apply_n_times<F: Fn(i32) -> i32>(f: F, x: i32, n: u32) -> i32 {\n    todo!()\n}\n\nfn make_adder(n: i32) -> impl Fn(i32) -> i32 {\n    todo!()\n}\n\nfn make_multiplier(n: i32) -> impl Fn(i32) -> i32 {\n    todo!()\n}\n\nfn make_counter() -> impl FnMut() -> i32 {\n    todo!()\n}\n\nfn consume_and_length(s: String) -> impl FnOnce() -> usize {\n    todo!()\n}\n\nfn main() {\n    println!(\"{}\", apply(|x| x * x, 5));\n    println!(\"{}\", apply_n_times(|x| x + 3, 10, 3));\n    let add7 = make_adder(7);\n    println!(\"{}\", add7(10));\n    let triple = make_multiplier(3);\n    println!(\"{}\", triple(6));\n    let mut counter = make_counter();\n    println!(\"{} {}\", counter(), counter());\n    let get_len = consume_and_length(String::from(\"Rust\"));\n    println!(\"{}\", get_len());\n}\n",
+   "solution": "fn apply<F: Fn(i32) -> i32>(f: F, x: i32) -> i32 {\n    f(x)\n}\n\nfn apply_n_times<F: Fn(i32) -> i32>(f: F, x: i32, n: u32) -> i32 {\n    let mut result = x;\n    for _ in 0..n {\n        result = f(result);\n    }\n    result\n}\n\nfn make_adder(n: i32) -> impl Fn(i32) -> i32 {\n    move |x| x + n\n}\n\nfn make_multiplier(n: i32) -> impl Fn(i32) -> i32 {\n    move |x| x * n\n}\n\nfn make_counter() -> impl FnMut() -> i32 {\n    let mut count = 0;\n    move || { count += 1; count }\n}\n\nfn consume_and_length(s: String) -> impl FnOnce() -> usize {\n    move || s.len()\n}\n\nfn main() {\n    println!(\"{}\", apply(|x| x * x, 5));\n    println!(\"{}\", apply_n_times(|x| x + 3, 10, 3));\n    let add7 = make_adder(7);\n    println!(\"{}\", add7(10));\n    let triple = make_multiplier(3);\n    println!(\"{}\", triple(6));\n    let mut counter = make_counter();\n    println!(\"{} {}\", counter(), counter());\n    let get_len = consume_and_length(String::from(\"Rust\"));\n    println!(\"{}\", get_len());\n}\n",
+   "tests": [
+    {
+     "name": "apply(|x| x*x, 5) returns 25",
+     "expected": "25\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", apply(|x| x * x, 5));\n}"
+    },
+    {
+     "name": "apply_n_times(|x| x+3, 10, 3) returns 19",
+     "expected": "19\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", apply_n_times(|x| x + 3, 10, 3));\n}"
+    },
+    {
+     "name": "make_adder(7)(10) returns 17",
+     "expected": "17\n",
+     "code": "{{FUNC}}\nfn main() {\n    let add7 = make_adder(7);\n    println!(\"{}\", add7(10));\n}"
+    },
+    {
+     "name": "make_multiplier(3)(6) returns 18",
+     "expected": "18\n",
+     "code": "{{FUNC}}\nfn main() {\n    let triple = make_multiplier(3);\n    println!(\"{}\", triple(6));\n}"
+    },
+    {
+     "name": "apply_n_times doubles 1 four times gives 16",
+     "expected": "16\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", apply_n_times(|x| x * 2, 1, 4));\n}"
+    },
+    {
+     "name": "make_counter returns 1 then 2 then 3 (FnMut capture)",
+     "expected": "1 2 3\n",
+     "code": "{{FUNC}}\nfn main() {\n    let mut c = make_counter();\n    println!(\"{} {} {}\", c(), c(), c());\n}"
+    },
+    {
+     "name": "two independent counters track separately",
+     "expected": "1 1 2\n",
+     "code": "{{FUNC}}\nfn main() {\n    let mut c1 = make_counter();\n    let mut c2 = make_counter();\n    println!(\"{} {} {}\", c1(), c2(), c1());\n}"
+    },
+    {
+     "name": "consume_and_length returns length of moved string (FnOnce)",
+     "expected": "4\n",
+     "code": "{{FUNC}}\nfn main() {\n    let f = consume_and_length(String::from(\"Rust\"));\n    println!(\"{}\", f());\n}"
+    },
+    {
+     "name": "consume_and_length with empty string returns 0",
+     "expected": "0\n",
+     "code": "{{FUNC}}\nfn main() {\n    let f = consume_and_length(String::new());\n    println!(\"{}\", f());\n}"
+    }
+   ]
+  },
+  {
+   "id": "iterators",
+   "title": "Iterators",
+   "chapterId": "traits-generics",
+   "content": "## Iterators\n\nIterators are Rust's primary tool for processing sequences of values. They are lazy — they produce values on demand.\n\n### The Iterator Trait\n\n```rust\ntrait Iterator {\n    type Item;\n    fn next(&mut self) -> Option<Self::Item>;\n    // ... many provided methods\n}\n```\n\n### Creating Iterators\n\n```rust\nlet v = vec![1, 2, 3];\nv.iter()       // borrows — yields &T\nv.iter_mut()   // mutable borrow — yields &mut T\nv.into_iter()  // consumes — yields T\n(1..=5)        // range — yields integers\n```\n\n### Adapter Methods (lazy)\n\n```rust\niter.map(|x| x * 2)           // transform each element\niter.filter(|x| x % 2 == 0)   // keep elements matching predicate\niter.enumerate()               // (index, value) pairs\niter.zip(other)                // pair elements from two iterators\niter.flat_map(|x| some_iter)   // map then flatten\niter.take(n)                   // first n elements\niter.skip(n)                   // skip first n elements\niter.chain(other)              // concatenate two iterators\niter.scan(init, f)             // running state\n```\n\n### Consumer Methods (eager)\n\n```rust\niter.collect::<Vec<_>>()       // collect into a collection\niter.sum::<i32>()              // sum all elements\niter.count()                   // count elements\niter.max()                     // maximum Option<T>\niter.min()                     // minimum Option<T>\niter.any(|x| x > 0)           // true if any matches\niter.all(|x| x > 0)           // true if all match\niter.find(|x| x > 0)          // first matching element\niter.fold(init, |acc, x| ...) // reduce with accumulator\n```\n\n### `scan()` vs `fold()`\n\nBoth carry state through an iteration, but they serve different purposes:\n\n**`fold()`** consumes the entire iterator and returns a single final value:\n\n```rust\nlet total = vec![1, 2, 3].iter().fold(0, |acc, &x| acc + x);\n// total = 6\n```\n\n**`scan()`** is like `fold()` but it is lazy and yields each intermediate state, producing a new iterator:\n\n```rust\nlet running: Vec<i32> = vec![1, 2, 3].iter()\n    .scan(0, |acc, &x| { *acc += x; Some(*acc) })\n    .collect();\n// running = [1, 3, 6]\n```\n\nKey differences:\n- `fold()` returns one value. `scan()` returns an iterator of intermediate values.\n- `fold()` is eager (consumes the iterator). `scan()` is lazy (produces an adapter).\n- `scan()` can stop early by returning `None`.\n\n### Your Task\n\n1. `sum_of_squares(n: u32) -> u32` — sum of squares from 1 to n.\n2. `filter_evens(v: &[i32]) -> Vec<i32>` — keep only even numbers.\n3. `running_sum(v: &[i32]) -> Vec<i32>` — running cumulative sum (use `scan()`).\n4. `flat_zip(a: &[i32], b: &[i32]) -> Vec<i32>` — interleave two slices: [a0,b0,a1,b1,...].\n5. `product_with_fold(v: &[i32]) -> i32` — compute the product of all elements using `fold()`.\n6. `running_max(v: &[i32]) -> Vec<i32>` — running maximum using `scan()`: for each position, the max of all elements up to and including that position.",
+   "starterCode": "fn sum_of_squares(n: u32) -> u32 {\n    todo!()\n}\n\nfn filter_evens(v: &[i32]) -> Vec<i32> {\n    todo!()\n}\n\nfn running_sum(v: &[i32]) -> Vec<i32> {\n    todo!()\n}\n\nfn flat_zip(a: &[i32], b: &[i32]) -> Vec<i32> {\n    todo!()\n}\n\nfn product_with_fold(v: &[i32]) -> i32 {\n    todo!()\n}\n\nfn running_max(v: &[i32]) -> Vec<i32> {\n    todo!()\n}\n\nfn main() {\n    println!(\"{}\", sum_of_squares(5));\n    println!(\"{:?}\", filter_evens(&[1, 2, 3, 4, 5, 6]));\n    println!(\"{:?}\", running_sum(&[1, 2, 3, 4]));\n    println!(\"{:?}\", flat_zip(&[1, 3], &[2, 4]));\n    println!(\"{}\", product_with_fold(&[2, 3, 4]));\n    println!(\"{:?}\", running_max(&[3, 1, 4, 1, 5]));\n}\n",
+   "solution": "fn sum_of_squares(n: u32) -> u32 {\n    (1..=n).map(|x| x * x).sum()\n}\n\nfn filter_evens(v: &[i32]) -> Vec<i32> {\n    v.iter().copied().filter(|&x| x % 2 == 0).collect()\n}\n\nfn running_sum(v: &[i32]) -> Vec<i32> {\n    v.iter().scan(0, |acc, &x| { *acc += x; Some(*acc) }).collect()\n}\n\nfn flat_zip(a: &[i32], b: &[i32]) -> Vec<i32> {\n    a.iter().zip(b.iter()).flat_map(|(&x, &y)| [x, y]).collect()\n}\n\nfn product_with_fold(v: &[i32]) -> i32 {\n    v.iter().fold(1, |acc, &x| acc * x)\n}\n\nfn running_max(v: &[i32]) -> Vec<i32> {\n    v.iter().scan(i32::MIN, |max, &x| { *max = (*max).max(x); Some(*max) }).collect()\n}\n\nfn main() {\n    println!(\"{}\", sum_of_squares(5));\n    println!(\"{:?}\", filter_evens(&[1, 2, 3, 4, 5, 6]));\n    println!(\"{:?}\", running_sum(&[1, 2, 3, 4]));\n    println!(\"{:?}\", flat_zip(&[1, 3], &[2, 4]));\n    println!(\"{}\", product_with_fold(&[2, 3, 4]));\n    println!(\"{:?}\", running_max(&[3, 1, 4, 1, 5]));\n}\n",
+   "tests": [
+    {
+     "name": "sum_of_squares(5) returns 55",
+     "expected": "55\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", sum_of_squares(5));\n}"
+    },
+    {
+     "name": "sum_of_squares(3) returns 14",
+     "expected": "14\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", sum_of_squares(3));\n}"
+    },
+    {
+     "name": "filter_evens returns [2,4,6]",
+     "expected": "[2, 4, 6]\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{:?}\", filter_evens(&[1, 2, 3, 4, 5, 6]));\n}"
+    },
+    {
+     "name": "running_sum returns [1,3,6,10]",
+     "expected": "[1, 3, 6, 10]\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{:?}\", running_sum(&[1, 2, 3, 4]));\n}"
+    },
+    {
+     "name": "flat_zip([1,3],[2,4]) returns [1,2,3,4]",
+     "expected": "[1, 2, 3, 4]\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{:?}\", flat_zip(&[1, 3], &[2, 4]));\n}"
+    },
+    {
+     "name": "product_with_fold([2,3,4]) returns 24",
+     "expected": "24\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", product_with_fold(&[2, 3, 4]));\n}"
+    },
+    {
+     "name": "product_with_fold on empty slice returns 1 (identity)",
+     "expected": "1\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", product_with_fold(&[]));\n}"
+    },
+    {
+     "name": "running_max([3,1,4,1,5]) returns [3,3,4,4,5]",
+     "expected": "[3, 3, 4, 4, 5]\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{:?}\", running_max(&[3, 1, 4, 1, 5]));\n}"
+    },
+    {
+     "name": "running_max on descending [5,3,1] returns [5,5,5]",
+     "expected": "[5, 5, 5]\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{:?}\", running_max(&[5, 3, 1]));\n}"
+    }
+   ]
+  },
+  {
+   "id": "vectors",
+   "title": "Vectors",
+   "chapterId": "collections",
+   "content": "## Vectors\n\n`Vec<T>` is Rust's growable array. It stores elements contiguously on the heap.\n\n### Creating Vectors\n\n```rust\nlet empty: Vec<i32> = Vec::new();\nlet v = vec![1, 2, 3, 4, 5];   // macro shorthand\nlet zeros = vec![0; 10];         // ten zeros\n```\n\n### Modifying Vectors\n\n```rust\nlet mut v = Vec::new();\nv.push(1);\nv.push(2);\nv.pop();     // removes last — returns Option<T>\nv.insert(0, 99); // insert at index\nv.remove(0);     // remove at index\nv.sort();        // sort in place\nv.dedup();       // remove consecutive duplicates (sort first)\nv.retain(|&x| x > 0); // keep elements matching predicate\nv.extend([4, 5, 6]);   // append elements\n```\n\n### Accessing Elements\n\n```rust\nv[0]         // panics if out of bounds\nv.get(0)     // returns Option<&T> — safe\nv.first()    // Option<&T>\nv.last()     // Option<&T>\n```\n\n### Iteration\n\n```rust\nfor x in &v { println!(\"{}\", x); }\nfor x in &mut v { *x *= 2; }\nfor x in v { /* consumes v */ }\n```\n\n### Partition and Drain\n\n```rust\nlet (evens, odds): (Vec<i32>, Vec<i32>) = v.into_iter().partition(|&x| x % 2 == 0);\n```\n\n### Your Task\n\n1. `remove_duplicates(v: Vec<i32>) -> Vec<i32>` — returns sorted vec with duplicates removed.\n2. `flatten(vecs: Vec<Vec<i32>>) -> Vec<i32>` — flattens a vec of vecs.\n3. `two_pass_max(v: &[i32]) -> Option<i32>` — returns the maximum element.\n4. `partition_evens_odds(v: Vec<i32>) -> (Vec<i32>, Vec<i32>)` — splits into (evens, odds).",
+   "starterCode": "fn remove_duplicates(mut v: Vec<i32>) -> Vec<i32> {\n    todo!()\n}\n\nfn flatten(vecs: Vec<Vec<i32>>) -> Vec<i32> {\n    todo!()\n}\n\nfn two_pass_max(v: &[i32]) -> Option<i32> {\n    todo!()\n}\n\nfn partition_evens_odds(v: Vec<i32>) -> (Vec<i32>, Vec<i32>) {\n    todo!()\n}\n\nfn main() {\n    println!(\"{:?}\", remove_duplicates(vec![3, 1, 4, 1, 5, 9, 2, 6, 5]));\n    println!(\"{:?}\", flatten(vec![vec![1, 2], vec![3, 4], vec![5]]));\n    println!(\"{:?}\", two_pass_max(&[3, 1, 4, 1, 5, 9]));\n    let (evens, odds) = partition_evens_odds(vec![1, 2, 3, 4, 5, 6]);\n    println!(\"{:?}\", evens);\n    println!(\"{:?}\", odds);\n}\n",
+   "solution": "fn remove_duplicates(mut v: Vec<i32>) -> Vec<i32> {\n    v.sort();\n    v.dedup();\n    v\n}\n\nfn flatten(vecs: Vec<Vec<i32>>) -> Vec<i32> {\n    vecs.into_iter().flatten().collect()\n}\n\nfn two_pass_max(v: &[i32]) -> Option<i32> {\n    v.iter().copied().max()\n}\n\nfn partition_evens_odds(v: Vec<i32>) -> (Vec<i32>, Vec<i32>) {\n    v.into_iter().partition(|&x| x % 2 == 0)\n}\n\nfn main() {\n    println!(\"{:?}\", remove_duplicates(vec![3, 1, 4, 1, 5, 9, 2, 6, 5]));\n    println!(\"{:?}\", flatten(vec![vec![1, 2], vec![3, 4], vec![5]]));\n    println!(\"{:?}\", two_pass_max(&[3, 1, 4, 1, 5, 9]));\n    let (evens, odds) = partition_evens_odds(vec![1, 2, 3, 4, 5, 6]);\n    println!(\"{:?}\", evens);\n    println!(\"{:?}\", odds);\n}\n",
+   "tests": [
+    {
+     "name": "remove_duplicates returns [1,2,3,4,5,6,9]",
+     "expected": "[1, 2, 3, 4, 5, 6, 9]\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{:?}\", remove_duplicates(vec![3, 1, 4, 1, 5, 9, 2, 6, 5]));\n}"
+    },
+    {
+     "name": "remove_duplicates([1,1,1]) returns [1]",
+     "expected": "[1]\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{:?}\", remove_duplicates(vec![1, 1, 1]));\n}"
+    },
+    {
+     "name": "flatten([[1,2],[3,4],[5]]) returns [1,2,3,4,5]",
+     "expected": "[1, 2, 3, 4, 5]\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{:?}\", flatten(vec![vec![1, 2], vec![3, 4], vec![5]]));\n}"
+    },
+    {
+     "name": "two_pass_max(&[3,1,4,1,5,9]) returns Some(9)",
+     "expected": "Some(9)\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{:?}\", two_pass_max(&[3, 1, 4, 1, 5, 9]));\n}"
+    },
+    {
+     "name": "partition evens of [1,2,3,4,5,6] returns [2,4,6]",
+     "expected": "[2, 4, 6]\n",
+     "code": "{{FUNC}}\nfn main() {\n    let (evens, _odds) = partition_evens_odds(vec![1, 2, 3, 4, 5, 6]);\n    println!(\"{:?}\", evens);\n}"
+    },
+    {
+     "name": "partition odds of [1,2,3,4,5,6] returns [1,3,5]",
+     "expected": "[1, 3, 5]\n",
+     "code": "{{FUNC}}\nfn main() {\n    let (_evens, odds) = partition_evens_odds(vec![1, 2, 3, 4, 5, 6]);\n    println!(\"{:?}\", odds);\n}"
+    }
+   ]
+  },
+  {
+   "id": "hashmaps",
+   "title": "HashMaps",
+   "chapterId": "collections",
+   "content": "## HashMap<K, V>\n\n`HashMap` stores key-value pairs with O(1) average-case lookup.\n\n### Creating a HashMap\n\n```rust\nuse std::collections::HashMap;\n\nlet mut scores: HashMap<String, i32> = HashMap::new();\n```\n\n### Inserting and Accessing\n\n```rust\nscores.insert(String::from(\"Alice\"), 10);\nscores.insert(String::from(\"Bob\"), 20);\n\n// Access — panics if key missing\nprintln!(\"{}\", scores[\"Alice\"]);\n\n// Safe access\nif let Some(score) = scores.get(\"Alice\") {\n    println!(\"{}\", score);\n}\n```\n\n### Entry API\n\n```rust\n// Insert if not present\nscores.entry(String::from(\"Alice\")).or_insert(50);\n\n// Modify existing or insert new\nlet count = map.entry(word).or_insert(0);\n*count += 1;\n```\n\n### Iterating\n\n```rust\nfor (key, value) in &scores {\n    println!(\"{}: {}\", key, value);\n}\n```\n\nNote: HashMap iteration order is **non-deterministic**. Do not rely on order.\n\n### Other Methods\n\n```rust\nscores.contains_key(\"Alice\")   // true\nscores.remove(\"Bob\")           // removes, returns Option<V>\nscores.len()                   // number of entries\n```\n\n### Your Task\n\n1. `word_count(text: &str) -> HashMap<&str, usize>` — count occurrences of each word.\n2. `two_sum(nums: &[i32], target: i32) -> Option<(usize, usize)>` — find two indices that sum to target.\n3. `most_frequent(v: &[i32]) -> i32` — returns the most frequently occurring element.",
+   "starterCode": "use std::collections::HashMap;\n\nfn word_count(text: &str) -> HashMap<&str, usize> {\n    todo!()\n}\n\nfn two_sum(nums: &[i32], target: i32) -> Option<(usize, usize)> {\n    todo!()\n}\n\nfn most_frequent(v: &[i32]) -> i32 {\n    todo!()\n}\n\nfn main() {\n    let wc = word_count(\"the cat sat on the mat\");\n    println!(\"{}\", wc[\"the\"]);\n    println!(\"{}\", wc[\"cat\"]);\n    println!(\"{:?}\", two_sum(&[2, 7, 11, 15], 9));\n    println!(\"{}\", most_frequent(&[1, 2, 2, 3, 2]));\n}\n",
+   "solution": "use std::collections::HashMap;\n\nfn word_count(text: &str) -> HashMap<&str, usize> {\n    let mut map: HashMap<&str, usize> = HashMap::new();\n    for word in text.split_whitespace() {\n        *map.entry(word).or_insert(0) += 1;\n    }\n    map\n}\n\nfn two_sum(nums: &[i32], target: i32) -> Option<(usize, usize)> {\n    let mut seen: HashMap<i32, usize> = HashMap::new();\n    for (i, &num) in nums.iter().enumerate() {\n        let complement = target - num;\n        if let Some(&j) = seen.get(&complement) {\n            return Some((j, i));\n        }\n        seen.insert(num, i);\n    }\n    None\n}\n\nfn most_frequent(v: &[i32]) -> i32 {\n    let mut counts: HashMap<i32, usize> = HashMap::new();\n    for &x in v {\n        *counts.entry(x).or_insert(0) += 1;\n    }\n    *counts.iter().max_by_key(|(_, &v)| v).unwrap().0\n}\n\nfn main() {\n    let wc = word_count(\"the cat sat on the mat\");\n    println!(\"{}\", wc[\"the\"]);\n    println!(\"{}\", wc[\"cat\"]);\n    println!(\"{:?}\", two_sum(&[2, 7, 11, 15], 9));\n    println!(\"{}\", most_frequent(&[1, 2, 2, 3, 2]));\n}\n",
+   "tests": [
+    {
+     "name": "word_count: \"the\" appears 2 times",
+     "expected": "2\n",
+     "code": "{{FUNC}}\nfn main() {\n    let wc = word_count(\"the cat sat on the mat\");\n    println!(\"{}\", wc[\"the\"]);\n}"
+    },
+    {
+     "name": "word_count: \"cat\" appears 1 time",
+     "expected": "1\n",
+     "code": "{{FUNC}}\nfn main() {\n    let wc = word_count(\"the cat sat on the mat\");\n    println!(\"{}\", wc[\"cat\"]);\n}"
+    },
+    {
+     "name": "two_sum(&[2,7,11,15], 9) returns Some((0, 1))",
+     "expected": "Some((0, 1))\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{:?}\", two_sum(&[2, 7, 11, 15], 9));\n}"
+    },
+    {
+     "name": "two_sum(&[3,2,4], 6) returns Some((1, 2))",
+     "expected": "Some((1, 2))\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{:?}\", two_sum(&[3, 2, 4], 6));\n}"
+    },
+    {
+     "name": "most_frequent(&[1,2,2,3,2]) returns 2",
+     "expected": "2\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", most_frequent(&[1, 2, 2, 3, 2]));\n}"
+    },
+    {
+     "name": "most_frequent(&[5,5,3,3,5]) returns 5",
+     "expected": "5\n",
+     "code": "{{FUNC}}\nfn main() {\n    println!(\"{}\", most_frequent(&[5, 5, 3, 3, 5]));\n}"
+    }
+   ]
+  }
+ ]
+}

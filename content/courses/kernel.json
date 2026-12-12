@@ -1,0 +1,621 @@
+{
+ "id": "kernel",
+ "title": "kernel",
+ "description": "Learn why Linux Internals is worth learning and what this interactive course covers.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><circle cx=\"16\" cy=\"16\" r=\"3\"></circle><circle cx=\"16\" cy=\"16\" r=\"7\"></circle><circle cx=\"16\" cy=\"16\" r=\"12\"></circle></svg>",
+ "language": "c",
+ "runtimeLabel": "TCC compiler",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "processes",
+   "title": "Processes"
+  },
+  {
+   "id": "memory",
+   "title": "Memory"
+  },
+  {
+   "id": "filesystem",
+   "title": "File System"
+  },
+  {
+   "id": "ipc",
+   "title": "IPC"
+  },
+  {
+   "id": "syscalls",
+   "title": "System Calls"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## How Linux Works Under the Hood\n\nYou have used Linux commands. You have written C programs. Now go one level deeper: **how does the Linux kernel itself work?**\n\nThis course teaches Linux internals through C simulations. Every lesson implements a real kernel data structure or algorithm — not toy code, but the actual patterns from `kernel/sched.c`, `mm/slab.c`, `fs/inode.c`, and `kernel/signal.c`.\n\nSince we run in the browser, we simulate rather than invoke real syscalls. But the data structures, algorithms, and logic are faithful to the real kernel.\n\n## What the Kernel Does\n\nThe Linux kernel is the software layer between your programs and the hardware. Its four main jobs:\n\n- **Process management** — create, schedule, and terminate processes\n- **Memory management** — map virtual addresses to physical RAM, handle page faults\n- **File system** — abstract disks into files and directories\n- **IPC and signals** — let processes communicate and coordinate\n\nEach chapter of this course covers one of these subsystems.\n\n## What You Will Learn\n\nThis course contains **15 lessons** organized into **5 chapters**:\n\n1. **Processes** — The Process Control Block (`task_struct`), state transitions, `fork()`, and round-robin scheduling.\n2. **Memory** — Virtual address layout, page table walks, and the slab allocator.\n3. **File System** — Inodes, file descriptor tables, and the File Allocation Table (FAT).\n4. **IPC** — Ring buffers (the kernel pipe implementation), semaphores, and signal dispatch.\n5. **System Calls** — The syscall dispatch table and `sys_write`.\n\nEach lesson explains the concept, shows where it lives in the real kernel source, and gives you a C function to implement and test.\n\nLet's read the kernel.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## Congratulations\n\nYou have implemented the core data structures of a real operating system:\n\n- **Processes**: PCB, state machine, fork, round-robin scheduler\n- **Memory**: virtual address parsing, page tables, slab allocator\n- **File System**: inodes, file descriptor tables, FAT chains\n- **IPC**: ring buffers, semaphores, signal dispatch tables\n- **Syscalls**: syscall table, sys_write\n\nThese are not abstractions — they are the actual patterns used in `linux/sched.h`, `mm/slab.c`, `fs/inode.h`, and `kernel/signal.c`.\n\n## Go Deeper\n\n- **Read the kernel source** — [elixir.bootlin.com](https://elixir.bootlin.com/linux/latest/source) lets you browse the Linux source online with cross-references. Start with `include/linux/sched.h` (task_struct) and `mm/slab.c`.\n- **Write a kernel module** — A kernel module is a C file you compile and load into a running kernel. The classic first module: a character device that returns \"hello\" when read.\n- **Explore xv6** — MIT's teaching operating system, written in C for RISC-V. It implements everything you learned here in ~8,000 lines: [github.com/mit-pdos/xv6-riscv](https://github.com/mit-pdos/xv6-riscv).\n- **Read Operating Systems: Three Easy Pieces** — Free online OS textbook covering virtualization, concurrency, and persistence in depth: [ostep.org](https://ostep.org).\n- **Try the Linux kernel labs** — [linux-kernel-labs.github.io](https://linux-kernel-labs.github.io) has hands-on exercises for kernel development.\n\n## References\n\n- *Linux Kernel Development* by Robert Love — The best single-volume guide to the kernel internals.\n- *Understanding the Linux Kernel* by Bovet & Cesati — Deep dive into kernel mechanisms.\n- [The Linux Kernel documentation](https://www.kernel.org/doc/html/latest/) — Official docs, including subsystem-specific guides.\n"
+ },
+ "lessons": [
+  {
+   "id": "pcb",
+   "title": "Process Control Block",
+   "chapterId": "processes",
+   "content": "## The Process Control Block\n\nEvery process in Linux is represented by a **Process Control Block** (PCB) — a struct that holds everything the kernel needs to know about a process. In the Linux source, this is called `task_struct` and lives in `include/linux/sched.h`.\n\nA minimal PCB contains:\n\n```c\n#define NEW     0\n#define READY   1\n#define RUNNING 2\n#define WAITING 3\n#define ZOMBIE  4\n\ntypedef struct {\n    int  pid;\n    int  state;\n    char name[32];\n    int  priority;\n} PCB;\n```\n\n- **pid** — process ID, unique identifier assigned by the kernel\n- **state** — current lifecycle state of the process\n- **name** — human-readable name (in Linux: `comm`, 16 bytes max)\n- **priority** — scheduling priority (0 = highest in Linux's real-time range)\n\n### Your Implementation\n\nWrite `void print_pcb(PCB *p)` that prints each field on its own line:\n\n```\nPID:      1\nName:     init\nState:    RUNNING\nPriority: 0\n```\n\nUse a helper `const char *state_name(int s)` that maps the state integer to its string.\n\n### Your Task\n\nImplement `print_pcb` that prints the PCB fields in the format shown above.",
+   "starterCode": "#include <stdio.h>\n\n#define NEW     0\n#define READY   1\n#define RUNNING 2\n#define WAITING 3\n#define ZOMBIE  4\n\ntypedef struct {\n\tint  pid;\n\tint  state;\n\tchar name[32];\n\tint  priority;\n} PCB;\n\nconst char *state_name(int s) {\n\t// Return the string for each state\n\treturn \"UNKNOWN\";\n}\n\nvoid print_pcb(PCB *p) {\n\t// Print pid, name, state, priority\n}\n\nint main() {\n\tPCB p = {1, RUNNING, \"init\", 0};\n\tprint_pcb(&p);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\n#define NEW     0\n#define READY   1\n#define RUNNING 2\n#define WAITING 3\n#define ZOMBIE  4\n\ntypedef struct {\n\tint  pid;\n\tint  state;\n\tchar name[32];\n\tint  priority;\n} PCB;\n\nconst char *state_name(int s) {\n\tif (s == NEW)     return \"NEW\";\n\tif (s == READY)   return \"READY\";\n\tif (s == RUNNING) return \"RUNNING\";\n\tif (s == WAITING) return \"WAITING\";\n\tif (s == ZOMBIE)  return \"ZOMBIE\";\n\treturn \"UNKNOWN\";\n}\n\nvoid print_pcb(PCB *p) {\n\tprintf(\"PID:      %d\\n\", p->pid);\n\tprintf(\"Name:     %s\\n\", p->name);\n\tprintf(\"State:    %s\\n\", state_name(p->state));\n\tprintf(\"Priority: %d\\n\", p->priority);\n}\n\nint main() {\n\tPCB p = {1, RUNNING, \"init\", 0};\n\tprint_pcb(&p);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "prints init process",
+     "expected": "PID:      1\nName:     init\nState:    RUNNING\nPriority: 0\n"
+    },
+    {
+     "name": "prints bash process in READY state",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tPCB p = {42, READY, \"bash\", 20};\n\tprint_pcb(&p);\n\treturn 0;\n}",
+     "expected": "PID:      42\nName:     bash\nState:    READY\nPriority: 20\n"
+    },
+    {
+     "name": "prints WAITING state",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tPCB p = {7, WAITING, \"sleep\", 19};\n\tprint_pcb(&p);\n\treturn 0;\n}",
+     "expected": "PID:      7\nName:     sleep\nState:    WAITING\nPriority: 19\n"
+    },
+    {
+     "name": "prints ZOMBIE state",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tPCB p = {99, ZOMBIE, \"defunct\", 0};\n\tprint_pcb(&p);\n\treturn 0;\n}",
+     "expected": "PID:      99\nName:     defunct\nState:    ZOMBIE\nPriority: 0\n"
+    },
+    {
+     "name": "prints NEW state (pid 0, priority 0)",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tPCB p = {0, NEW, \"idle\", 0};\n\tprint_pcb(&p);\n\treturn 0;\n}",
+     "expected": "PID:      0\nName:     idle\nState:    NEW\nPriority: 0\n"
+    }
+   ]
+  },
+  {
+   "id": "process-states",
+   "title": "Process State Machine",
+   "chapterId": "processes",
+   "content": "## Process States\n\nA Linux process moves through a well-defined set of states during its lifetime. There are exactly **5 states** and **5 valid transitions**:\n\n```\n          SCHEDULE\nNEW ──────────────► READY ◄──── WAKE ────┐\n                      │                   │\n                 SCHEDULE                  │\n                      │                   │\n                      ▼                   │\n                  RUNNING ──── WAIT ──► WAITING\n                      │\n                     EXIT\n                      │\n                      ▼\n                   ZOMBIE\n```\n\n### The 5 Valid Transitions\n\n| # | From | Event | To | When |\n|---|------|-------|----|------|\n| 1 | NEW | SCHEDULE | READY | Process created, admitted to ready queue |\n| 2 | READY | SCHEDULE | RUNNING | Scheduler dispatches the process to CPU |\n| 3 | RUNNING | WAIT | WAITING | Process blocks on I/O, lock, or sleep |\n| 4 | WAITING | WAKE | READY | I/O completes or lock is released |\n| 5 | RUNNING | EXIT | ZOMBIE | Process calls `exit()` or returns from main |\n\n**ZOMBIE** is a terminal state — no event can move a process out of it. The process stays in ZOMBIE until its parent calls `wait()` to collect its exit status.\n\nAny event that doesn't match one of the 5 transitions above is **invalid** and the state remains unchanged. For example, a READY process receiving WAIT is a no-op — only a RUNNING process can block.\n\n### Events\n\n```c\n#define SCHEDULE 0   // Scheduler picks a process\n#define WAIT     1   // Process blocks (I/O, lock)\n#define WAKE     2   // Blocked process is unblocked\n#define EXIT     3   // Process terminates\n```\n\n### Your Task\n\nImplement `transition(state, event)` that returns the new state, and `trace(start, events[], n)` that prints each state name after applying each event in sequence.",
+   "starterCode": "#include <stdio.h>\n\n#define NEW      0\n#define READY    1\n#define RUNNING  2\n#define WAITING  3\n#define ZOMBIE   4\n\n#define SCHEDULE 0\n#define WAIT     1\n#define WAKE     2\n#define EXIT     3\n\nconst char *state_name(int s) {\n\tif (s == NEW)     return \"NEW\";\n\tif (s == READY)   return \"READY\";\n\tif (s == RUNNING) return \"RUNNING\";\n\tif (s == WAITING) return \"WAITING\";\n\tif (s == ZOMBIE)  return \"ZOMBIE\";\n\treturn \"UNKNOWN\";\n}\n\nint transition(int state, int event) {\n\t// Return new state based on state + event\n\treturn state;\n}\n\nvoid trace(int start, int events[], int n) {\n\tint s = start;\n\tfor (int i = 0; i < n; i++) {\n\t\ts = transition(s, events[i]);\n\t\tprintf(\"%s\\n\", state_name(s));\n\t}\n}\n\nint main() {\n\tint events[] = {SCHEDULE, SCHEDULE, WAIT, WAKE, SCHEDULE, EXIT};\n\ttrace(NEW, events, 6);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\n#define NEW      0\n#define READY    1\n#define RUNNING  2\n#define WAITING  3\n#define ZOMBIE   4\n\n#define SCHEDULE 0\n#define WAIT     1\n#define WAKE     2\n#define EXIT     3\n\nconst char *state_name(int s) {\n\tif (s == NEW)     return \"NEW\";\n\tif (s == READY)   return \"READY\";\n\tif (s == RUNNING) return \"RUNNING\";\n\tif (s == WAITING) return \"WAITING\";\n\tif (s == ZOMBIE)  return \"ZOMBIE\";\n\treturn \"UNKNOWN\";\n}\n\nint transition(int state, int event) {\n\tif (state == NEW     && event == SCHEDULE) return READY;\n\tif (state == READY   && event == SCHEDULE) return RUNNING;\n\tif (state == RUNNING && event == WAIT)     return WAITING;\n\tif (state == RUNNING && event == EXIT)     return ZOMBIE;\n\tif (state == WAITING && event == WAKE)     return READY;\n\treturn state;\n}\n\nvoid trace(int start, int events[], int n) {\n\tint s = start;\n\tfor (int i = 0; i < n; i++) {\n\t\ts = transition(s, events[i]);\n\t\tprintf(\"%s\\n\", state_name(s));\n\t}\n}\n\nint main() {\n\tint events[] = {SCHEDULE, SCHEDULE, WAIT, WAKE, SCHEDULE, EXIT};\n\ttrace(NEW, events, 6);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "full lifecycle trace",
+     "expected": "READY\nRUNNING\nWAITING\nREADY\nRUNNING\nZOMBIE\n"
+    },
+    {
+     "name": "transition 1: NEW -> READY on SCHEDULE",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tint events[] = {SCHEDULE};\n\ttrace(NEW, events, 1);\n\treturn 0;\n}",
+     "expected": "READY\n"
+    },
+    {
+     "name": "transition 2: READY -> RUNNING on SCHEDULE",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tint events[] = {SCHEDULE};\n\ttrace(READY, events, 1);\n\treturn 0;\n}",
+     "expected": "RUNNING\n"
+    },
+    {
+     "name": "transition 3: RUNNING -> WAITING on WAIT",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tint events[] = {WAIT};\n\ttrace(RUNNING, events, 1);\n\treturn 0;\n}",
+     "expected": "WAITING\n"
+    },
+    {
+     "name": "transition 4: WAITING -> READY on WAKE",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tint events[] = {WAKE};\n\ttrace(WAITING, events, 1);\n\treturn 0;\n}",
+     "expected": "READY\n"
+    },
+    {
+     "name": "transition 5: RUNNING -> ZOMBIE on EXIT",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tint events[] = {EXIT};\n\ttrace(RUNNING, events, 1);\n\treturn 0;\n}",
+     "expected": "ZOMBIE\n"
+    },
+    {
+     "name": "ZOMBIE is terminal — all events ignored",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tint events[] = {SCHEDULE, WAIT, WAKE, EXIT};\n\ttrace(ZOMBIE, events, 4);\n\treturn 0;\n}",
+     "expected": "ZOMBIE\nZOMBIE\nZOMBIE\nZOMBIE\n"
+    },
+    {
+     "name": "NEW ignores invalid events before SCHEDULE",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tint events[] = {WAIT, EXIT, WAKE, SCHEDULE};\n\ttrace(NEW, events, 4);\n\treturn 0;\n}",
+     "expected": "NEW\nNEW\nNEW\nREADY\n"
+    },
+    {
+     "name": "READY ignores WAIT, WAKE, EXIT",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tint events[] = {WAIT, WAKE, EXIT};\n\ttrace(READY, events, 3);\n\treturn 0;\n}",
+     "expected": "READY\nREADY\nREADY\n"
+    },
+    {
+     "name": "RUNNING ignores SCHEDULE and WAKE",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tint events[] = {SCHEDULE, WAKE};\n\ttrace(RUNNING, events, 2);\n\treturn 0;\n}",
+     "expected": "RUNNING\nRUNNING\n"
+    },
+    {
+     "name": "WAITING ignores SCHEDULE, WAIT, EXIT",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tint events[] = {SCHEDULE, WAIT, EXIT};\n\ttrace(WAITING, events, 3);\n\treturn 0;\n}",
+     "expected": "WAITING\nWAITING\nWAITING\n"
+    },
+    {
+     "name": "repeated wait/wake cycles return to RUNNING",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tint events[] = {WAIT, WAKE, SCHEDULE, WAIT, WAKE, SCHEDULE, EXIT};\n\ttrace(RUNNING, events, 7);\n\treturn 0;\n}",
+     "expected": "WAITING\nREADY\nRUNNING\nWAITING\nREADY\nRUNNING\nZOMBIE\n"
+    }
+   ]
+  },
+  {
+   "id": "fork",
+   "title": "fork()",
+   "chapterId": "processes",
+   "content": "## The fork() System Call\n\n`fork()` creates a new process by duplicating the calling process. The child is an almost exact copy of the parent — same memory, same open files, same code. Only a few things differ:\n\n- The child gets a **new PID**\n- The child's **parent PID** (ppid) is set to the parent's PID\n- The child starts in **READY** state (not RUNNING)\n- The child's CPU time counters are reset to 0\n\nIn the kernel, `fork()` calls `copy_process()`, which allocates a new `task_struct` and copies the parent's fields one by one.\n\n### Your Implementation\n\nWrite `void my_fork(PCB *parent, PCB *child, int new_pid)` that initializes `child` as a copy of `parent` with the new PID and READY state.\n\n```c\nvoid my_fork(PCB *parent, PCB *child, int new_pid) {\n    child->pid      = new_pid;\n    child->state    = READY;\n    child->priority = parent->priority;\n    // copy name\n    char *s = parent->name, *d = child->name;\n    while (*s) *d++ = *s++;\n    *d = '\\0';\n}\n```\n\nAfter forking, print both parent and child with `print_pcb`.\n\n### Your Task\n\nImplement `my_fork` that copies the parent PCB into the child, assigning the new PID and setting state to READY.",
+   "starterCode": "#include <stdio.h>\n\n#define NEW     0\n#define READY   1\n#define RUNNING 2\n#define WAITING 3\n#define ZOMBIE  4\n\ntypedef struct {\n\tint  pid;\n\tint  state;\n\tchar name[32];\n\tint  priority;\n} PCB;\n\nconst char *state_name(int s) {\n\tif (s == NEW)     return \"NEW\";\n\tif (s == READY)   return \"READY\";\n\tif (s == RUNNING) return \"RUNNING\";\n\tif (s == WAITING) return \"WAITING\";\n\tif (s == ZOMBIE)  return \"ZOMBIE\";\n\treturn \"UNKNOWN\";\n}\n\nvoid print_pcb(PCB *p) {\n\tprintf(\"PID:      %d\\n\", p->pid);\n\tprintf(\"Name:     %s\\n\", p->name);\n\tprintf(\"State:    %s\\n\", state_name(p->state));\n\tprintf(\"Priority: %d\\n\", p->priority);\n}\n\nvoid my_fork(PCB *parent, PCB *child, int new_pid) {\n\t// Copy parent into child, set new_pid, set state to READY\n}\n\nint main() {\n\tPCB parent = {1, RUNNING, \"bash\", 20};\n\tPCB child;\n\tmy_fork(&parent, &child, 2);\n\tprintf(\"parent:\\n\"); print_pcb(&parent);\n\tprintf(\"child:\\n\");  print_pcb(&child);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\n#define NEW     0\n#define READY   1\n#define RUNNING 2\n#define WAITING 3\n#define ZOMBIE  4\n\ntypedef struct {\n\tint  pid;\n\tint  state;\n\tchar name[32];\n\tint  priority;\n} PCB;\n\nconst char *state_name(int s) {\n\tif (s == NEW)     return \"NEW\";\n\tif (s == READY)   return \"READY\";\n\tif (s == RUNNING) return \"RUNNING\";\n\tif (s == WAITING) return \"WAITING\";\n\tif (s == ZOMBIE)  return \"ZOMBIE\";\n\treturn \"UNKNOWN\";\n}\n\nvoid print_pcb(PCB *p) {\n\tprintf(\"PID:      %d\\n\", p->pid);\n\tprintf(\"Name:     %s\\n\", p->name);\n\tprintf(\"State:    %s\\n\", state_name(p->state));\n\tprintf(\"Priority: %d\\n\", p->priority);\n}\n\nvoid my_fork(PCB *parent, PCB *child, int new_pid) {\n\tchild->pid = new_pid;\n\tchild->state = READY;\n\tchild->priority = parent->priority;\n\tchar *s = parent->name, *d = child->name;\n\twhile (*s) *d++ = *s++;\n\t*d = '\\0';\n}\n\nint main() {\n\tPCB parent = {1, RUNNING, \"bash\", 20};\n\tPCB child;\n\tmy_fork(&parent, &child, 2);\n\tprintf(\"parent:\\n\"); print_pcb(&parent);\n\tprintf(\"child:\\n\");  print_pcb(&child);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "child gets new pid and READY state",
+     "expected": "parent:\nPID:      1\nName:     bash\nState:    RUNNING\nPriority: 20\nchild:\nPID:      2\nName:     bash\nState:    READY\nPriority: 20\n"
+    },
+    {
+     "name": "parent is unchanged after fork",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tPCB parent = {5, RUNNING, \"vim\", 10};\n\tPCB child;\n\tmy_fork(&parent, &child, 6);\n\tprintf(\"%d\\n\", parent.pid);\n\tprintf(\"%s\\n\", state_name(parent.state));\n\treturn 0;\n}",
+     "expected": "5\nRUNNING\n"
+    },
+    {
+     "name": "child inherits priority",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tPCB parent = {10, RUNNING, \"gcc\", 5};\n\tPCB child;\n\tmy_fork(&parent, &child, 11);\n\tprintf(\"%d\\n\", child.priority);\n\tprintf(\"%s\\n\", child.name);\n\treturn 0;\n}",
+     "expected": "5\ngcc\n"
+    },
+    {
+     "name": "child state is always READY",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tPCB parent = {3, WAITING, \"sleep\", 19};\n\tPCB child;\n\tmy_fork(&parent, &child, 4);\n\tprintf(\"%s\\n\", state_name(child.state));\n\treturn 0;\n}",
+     "expected": "READY\n"
+    },
+    {
+     "name": "child copies name correctly for short name",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tPCB parent = {1, RUNNING, \"x\", 0};\n\tPCB child;\n\tmy_fork(&parent, &child, 100);\n\tprintf(\"PID:      %d\\n\", child.pid);\n\tprintf(\"Name:     %s\\n\", child.name);\n\treturn 0;\n}",
+     "expected": "PID:      100\nName:     x\n"
+    }
+   ]
+  },
+  {
+   "id": "scheduler",
+   "title": "Round-Robin Scheduler",
+   "chapterId": "processes",
+   "content": "## The Linux Scheduler\n\nThe Linux kernel scheduler decides which READY process gets to run next. The original scheduler (pre-2.6) used a simple **round-robin** approach: give each process one time slice, then move to the next.\n\nModern Linux uses CFS (Completely Fair Scheduler), but round-robin is still used for real-time processes and is the foundation all schedulers build on.\n\n### Round-Robin Algorithm\n\n```\n[P1, P2, P3] all READY\ntick 0: run P1 → advance to P2\ntick 1: run P2 → advance to P3\ntick 2: run P3 → advance to P1\ntick 3: run P1 → ...\n```\n\nKey rules:\n- Only schedule READY processes (skip WAITING or ZOMBIE)\n- If no process is ready, print \"idle\"\n- Maintain a cursor that advances after each scheduled process\n\n### Your Implementation\n\nWrite `void schedule(PCB procs[], int n, int ticks)` that simulates `ticks` time slices:\n\n```c\nvoid schedule(PCB procs[], int n, int ticks) {\n    int cur = 0;\n    for (int t = 0; t < ticks; t++) {\n        int found = 0;\n        for (int i = 0; i < n; i++) {\n            if (procs[cur].state == READY) {\n                printf(\"tick %d: %s\\n\", t, procs[cur].name);\n                cur = (cur + 1) % n;\n                found = 1;\n                break;\n            }\n            cur = (cur + 1) % n;\n        }\n        if (!found) printf(\"tick %d: idle\\n\", t);\n    }\n}\n```\n\n### Your Task\n\nImplement `schedule` that simulates round-robin scheduling over the given process array.",
+   "starterCode": "#include <stdio.h>\n\n#define READY   1\n#define RUNNING 2\n#define WAITING 3\n\ntypedef struct {\n\tint  pid;\n\tint  state;\n\tchar name[32];\n\tint  priority;\n} PCB;\n\nvoid schedule(PCB procs[], int n, int ticks) {\n\t// Round-robin: print \"tick N: name\" or \"tick N: idle\"\n}\n\nint main() {\n\tPCB procs[3] = {\n\t\t{1, READY, \"init\",  0},\n\t\t{2, READY, \"bash\",  20},\n\t\t{3, READY, \"nginx\", 10},\n\t};\n\tschedule(procs, 3, 6);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\n#define READY   1\n#define RUNNING 2\n#define WAITING 3\n\ntypedef struct {\n\tint  pid;\n\tint  state;\n\tchar name[32];\n\tint  priority;\n} PCB;\n\nvoid schedule(PCB procs[], int n, int ticks) {\n\tint cur = 0;\n\tfor (int t = 0; t < ticks; t++) {\n\t\tint found = 0;\n\t\tfor (int i = 0; i < n; i++) {\n\t\t\tif (procs[cur].state == READY) {\n\t\t\t\tprintf(\"tick %d: %s\\n\", t, procs[cur].name);\n\t\t\t\tcur = (cur + 1) % n;\n\t\t\t\tfound = 1;\n\t\t\t\tbreak;\n\t\t\t}\n\t\t\tcur = (cur + 1) % n;\n\t\t}\n\t\tif (!found) printf(\"tick %d: idle\\n\", t);\n\t}\n}\n\nint main() {\n\tPCB procs[3] = {\n\t\t{1, READY, \"init\",  0},\n\t\t{2, READY, \"bash\",  20},\n\t\t{3, READY, \"nginx\", 10},\n\t};\n\tschedule(procs, 3, 6);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "3 ready processes cycle round-robin",
+     "expected": "tick 0: init\ntick 1: bash\ntick 2: nginx\ntick 3: init\ntick 4: bash\ntick 5: nginx\n"
+    },
+    {
+     "name": "waiting process is skipped",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tPCB procs[3] = {\n\t\t{1, READY,   \"init\", 0},\n\t\t{2, WAITING, \"bash\", 0},\n\t\t{3, READY,   \"vim\",  0},\n\t};\n\tschedule(procs, 3, 4);\n\treturn 0;\n}",
+     "expected": "tick 0: init\ntick 1: vim\ntick 2: init\ntick 3: vim\n"
+    },
+    {
+     "name": "all waiting prints idle",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tPCB procs[2] = {\n\t\t{1, WAITING, \"a\", 0},\n\t\t{2, WAITING, \"b\", 0},\n\t};\n\tschedule(procs, 2, 3);\n\treturn 0;\n}",
+     "expected": "tick 0: idle\ntick 1: idle\ntick 2: idle\n"
+    },
+    {
+     "name": "single process runs every tick",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tPCB procs[1] = {{1, READY, \"solo\", 0}};\n\tschedule(procs, 1, 3);\n\treturn 0;\n}",
+     "expected": "tick 0: solo\ntick 1: solo\ntick 2: solo\n"
+    },
+    {
+     "name": "only last process is READY",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tPCB procs[3] = {\n\t\t{1, WAITING, \"a\", 0},\n\t\t{2, WAITING, \"b\", 0},\n\t\t{3, READY,   \"c\", 0},\n\t};\n\tschedule(procs, 3, 2);\n\treturn 0;\n}",
+     "expected": "tick 0: c\ntick 1: c\n"
+    }
+   ]
+  },
+  {
+   "id": "virtual-address",
+   "title": "Virtual Address Layout",
+   "chapterId": "memory",
+   "content": "## Virtual Addresses\n\nEvery process in Linux sees its own **virtual address space** — a flat 64-bit range from 0 to 2^64. The kernel maps these virtual addresses to physical RAM using the MMU (Memory Management Unit).\n\nA virtual address is split into two fields:\n\n```\n63        12 11       0\n┌──────────┬──────────┐\n│   VPN    │  Offset  │\n│ (52 bits)│ (12 bits)│\n└──────────┴──────────┘\n```\n\n- **Offset** — position within the page (low `page_bits` bits)\n- **VPN** (Virtual Page Number) — which page (high bits)\n\nWith 4KB pages (`page_bits = 12`), each page holds 4096 bytes. The offset selects a byte within that page; the VPN selects which page.\n\n### Extracting the Fields\n\n```c\nunsigned long offset = vaddr & ((1UL << page_bits) - 1);\nunsigned long vpn    = vaddr >> page_bits;\n```\n\nFor `vaddr = 0x5ABC` with `page_bits = 12`:\n- mask = `(1 << 12) - 1` = `0xFFF`\n- offset = `0x5ABC & 0xFFF` = `0xABC`\n- vpn = `0x5ABC >> 12` = `0x5`\n\n### Your Task\n\nImplement `void parse_vaddr(unsigned long vaddr, int page_bits)` that prints the VPN and offset in hexadecimal.",
+   "starterCode": "#include <stdio.h>\n\nvoid parse_vaddr(unsigned long vaddr, int page_bits) {\n\t// Print VPN and offset in hex\n}\n\nint main() {\n\tparse_vaddr(0x5ABC, 12);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\nvoid parse_vaddr(unsigned long vaddr, int page_bits) {\n\tunsigned long offset = vaddr & ((1UL << page_bits) - 1);\n\tunsigned long vpn    = vaddr >> page_bits;\n\tprintf(\"VPN:    0x%x\\n\", vpn);\n\tprintf(\"Offset: 0x%x\\n\", offset);\n}\n\nint main() {\n\tparse_vaddr(0x5ABC, 12);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "parses 0x5ABC with 4KB pages",
+     "expected": "VPN:    0x5\nOffset: 0xabc\n"
+    },
+    {
+     "name": "page-aligned address has zero offset",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tparse_vaddr(0x10000, 12);\n\treturn 0;\n}",
+     "expected": "VPN:    0x10\nOffset: 0x0\n"
+    },
+    {
+     "name": "offset within first page",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tparse_vaddr(0x1234, 12);\n\treturn 0;\n}",
+     "expected": "VPN:    0x1\nOffset: 0x234\n"
+    },
+    {
+     "name": "2KB pages (page_bits=11)",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tparse_vaddr(0xABCD, 11);\n\treturn 0;\n}",
+     "expected": "VPN:    0x15\nOffset: 0x3cd\n"
+    },
+    {
+     "name": "address zero has VPN 0 and offset 0",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tparse_vaddr(0x0, 12);\n\treturn 0;\n}",
+     "expected": "VPN:    0x0\nOffset: 0x0\n"
+    }
+   ]
+  },
+  {
+   "id": "page-table",
+   "title": "Page Table",
+   "chapterId": "memory",
+   "content": "## The Page Table\n\nThe **page table** is the kernel's map from virtual page numbers to physical frame numbers. For each VPN that is mapped, the page table entry (PTE) stores the **physical frame number** (PFN). The full physical address is:\n\n```\nphysical = (PFN << page_bits) | offset\n```\n\nA PTE of 0 means the page is not mapped — accessing it triggers a **page fault**, and the kernel either loads the page from disk or kills the process with SIGSEGV.\n\n### Single-Level Page Table\n\n```c\n// pt[vpn] = PFN (0 if not mapped)\nunsigned long pt[4] = {0, 5, 0, 7};\n// VPN 1 → physical frame 5\n// VPN 3 → physical frame 7\n// VPN 0, 2 → not mapped (page fault)\n```\n\n### Your Implementation\n\nWrite `void translate(unsigned long pt[], int n, unsigned long vaddr)` that prints the physical address, or `\"page fault\"` if the page is not mapped.\n\n```c\nvoid translate(unsigned long pt[], int n, unsigned long vaddr) {\n    int page_bits = 12;\n    unsigned long vpn    = vaddr >> page_bits;\n    unsigned long offset = vaddr & 0xFFF;\n\n    if (vpn >= n || pt[vpn] == 0) {\n        printf(\"page fault\\n\");\n        return;\n    }\n    printf(\"0x%x\\n\", (pt[vpn] << page_bits) | offset);\n}\n```\n\n### Your Task\n\nImplement `translate` that performs a single-level page table lookup using 4KB pages.",
+   "starterCode": "#include <stdio.h>\n\nvoid translate(unsigned long pt[], int n, unsigned long vaddr) {\n\t// Look up vaddr in pt[]; print physical address or \"page fault\"\n}\n\nint main() {\n\tunsigned long pt[4] = {0, 5, 0, 7};\n\ttranslate(pt, 4, 0x1234);\n\ttranslate(pt, 4, 0x0ABC);\n\ttranslate(pt, 4, 0x3001);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\nvoid translate(unsigned long pt[], int n, unsigned long vaddr) {\n\tint page_bits = 12;\n\tunsigned long vpn    = vaddr >> page_bits;\n\tunsigned long offset = vaddr & 0xFFF;\n\n\tif (vpn >= n || pt[vpn] == 0) {\n\t\tprintf(\"page fault\\n\");\n\t\treturn;\n\t}\n\tprintf(\"0x%x\\n\", (pt[vpn] << page_bits) | offset);\n}\n\nint main() {\n\tunsigned long pt[4] = {0, 5, 0, 7};\n\ttranslate(pt, 4, 0x1234);\n\ttranslate(pt, 4, 0x0ABC);\n\ttranslate(pt, 4, 0x3001);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "valid, fault, valid translations",
+     "expected": "0x5234\npage fault\n0x7001\n"
+    },
+    {
+     "name": "out-of-bounds VPN triggers page fault",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tunsigned long pt[2] = {0, 3};\n\ttranslate(pt, 2, 0x5000);\n\treturn 0;\n}",
+     "expected": "page fault\n"
+    },
+    {
+     "name": "page-aligned virtual address",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tunsigned long pt[3] = {0, 0, 9};\n\ttranslate(pt, 3, 0x2000);\n\treturn 0;\n}",
+     "expected": "0x9000\n"
+    },
+    {
+     "name": "offset preserved in physical address",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tunsigned long pt[2] = {0, 1};\n\ttranslate(pt, 2, 0x1FFF);\n\treturn 0;\n}",
+     "expected": "0x1fff\n"
+    },
+    {
+     "name": "VPN 0 unmapped triggers page fault",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tunsigned long pt[3] = {0, 2, 4};\n\ttranslate(pt, 3, 0x0010);\n\treturn 0;\n}",
+     "expected": "page fault\n"
+    }
+   ]
+  },
+  {
+   "id": "slab",
+   "title": "Slab Allocator",
+   "chapterId": "memory",
+   "content": "## The Slab Allocator\n\nThe Linux kernel allocates many short-lived, fixed-size objects — inodes, dentries, task_structs, file descriptors. Calling a general-purpose allocator for each one would be slow and cause fragmentation.\n\nThe **slab allocator** (introduced by Jeff Bonwick, used in Linux since 1996) solves this with pre-allocated pools of identically-sized objects. Each slab holds N objects and a **bitmap** marking which slots are free:\n\n```\nslot:   0  1  2  3  4  5  6  7\nused:   0  0  0  0  0  0  0  0   (0 = free, 1 = used)\n```\n\nAllocating finds the first 0 bit and sets it to 1. Freeing clears the bit.\n\n### Bitmap Operations\n\n```c\n// Check if bit i is free\nint bit_free(int bitmap, int i)   { return !(bitmap & (1 << i)); }\n\n// Set bit i (mark used)\nvoid bit_set(int *bitmap, int i)  { *bitmap |= (1 << i); }\n\n// Clear bit i (mark free)\nvoid bit_clr(int *bitmap, int i)  { *bitmap &= ~(1 << i); }\n```\n\n### Your Implementation\n\nWrite `int slab_alloc(int *bitmap, int n)` that finds the first free slot (returns its index, or -1 if full), and `void slab_free(int *bitmap, int idx)` that frees a slot.\n\n```c\nint slab_alloc(int *bitmap, int n) {\n    for (int i = 0; i < n; i++)\n        if (!(*bitmap & (1 << i))) { *bitmap |= (1 << i); return i; }\n    return -1;\n}\n\nvoid slab_free(int *bitmap, int idx) {\n    *bitmap &= ~(1 << idx);\n}\n```\n\n### Your Task\n\nImplement `slab_alloc` and `slab_free`. Use an `int` as a 32-bit bitmap (supports up to 32 slots).",
+   "starterCode": "#include <stdio.h>\n\nint slab_alloc(int *bitmap, int n) {\n\t// Find first free slot, mark it used, return its index (-1 if full)\n\treturn -1;\n}\n\nvoid slab_free(int *bitmap, int idx) {\n\t// Free the slot at idx\n}\n\nint main() {\n\tint bm = 0;\n\tint a = slab_alloc(&bm, 8);\n\tint b = slab_alloc(&bm, 8);\n\tint c = slab_alloc(&bm, 8);\n\tprintf(\"%d %d %d\\n\", a, b, c);\n\tslab_free(&bm, b);\n\tint d = slab_alloc(&bm, 8);\n\tprintf(\"%d\\n\", d);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\nint slab_alloc(int *bitmap, int n) {\n\tfor (int i = 0; i < n; i++)\n\t\tif (!(*bitmap & (1 << i))) { *bitmap |= (1 << i); return i; }\n\treturn -1;\n}\n\nvoid slab_free(int *bitmap, int idx) {\n\t*bitmap &= ~(1 << idx);\n}\n\nint main() {\n\tint bm = 0;\n\tint a = slab_alloc(&bm, 8);\n\tint b = slab_alloc(&bm, 8);\n\tint c = slab_alloc(&bm, 8);\n\tprintf(\"%d %d %d\\n\", a, b, c);\n\tslab_free(&bm, b);\n\tint d = slab_alloc(&bm, 8);\n\tprintf(\"%d\\n\", d);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "allocates sequentially, freed slot is reused",
+     "expected": "0 1 2\n1\n"
+    },
+    {
+     "name": "returns -1 when slab is full",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tint bm = 0;\n\tfor (int i = 0; i < 4; i++) slab_alloc(&bm, 4);\n\tint r = slab_alloc(&bm, 4);\n\tprintf(\"%d\\n\", r);\n\treturn 0;\n}",
+     "expected": "-1\n"
+    },
+    {
+     "name": "free then alloc reuses the slot",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tint bm = 0;\n\tslab_alloc(&bm, 8);\n\tslab_alloc(&bm, 8);\n\tslab_free(&bm, 0);\n\tprintf(\"%d\\n\", slab_alloc(&bm, 8));\n\treturn 0;\n}",
+     "expected": "0\n"
+    },
+    {
+     "name": "alloc from empty slab returns 0",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tint bm = 0;\n\tprintf(\"%d\\n\", slab_alloc(&bm, 8));\n\treturn 0;\n}",
+     "expected": "0\n"
+    },
+    {
+     "name": "free middle slot and alloc reuses it before later slots",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tint bm = 0;\n\tslab_alloc(&bm, 8);\n\tslab_alloc(&bm, 8);\n\tslab_alloc(&bm, 8);\n\tslab_free(&bm, 1);\n\tslab_free(&bm, 2);\n\tprintf(\"%d\\n\", slab_alloc(&bm, 8));\n\tprintf(\"%d\\n\", slab_alloc(&bm, 8));\n\treturn 0;\n}",
+     "expected": "1\n2\n"
+    }
+   ]
+  },
+  {
+   "id": "inode",
+   "title": "Inode",
+   "chapterId": "filesystem",
+   "content": "## The Inode\n\nEvery file and directory in a Linux filesystem is represented by an **inode** (index node). The inode stores file metadata but **not the filename** — names live in directory entries, which point to inodes by number.\n\n```c\ntypedef struct {\n    int   ino;       // inode number (unique within filesystem)\n    int   mode;      // permissions: 0644 = rw-r--r--\n    int   nlink;     // number of hard links\n    int   uid;       // owner user ID\n    int   gid;       // owner group ID\n    int   size;      // file size in bytes\n    int   blocks;    // number of 512-byte blocks allocated\n} Inode;\n```\n\nThis mirrors the `stat` struct you get from `stat(2)` and the output of `ls -li`.\n\n### Printing an Inode\n\n`stat` output looks like this:\n\n```\ninode:  42\nmode:   644\nlinks:  1\nuid:    1000\ngid:    1000\nsize:   1024\nblocks: 8\n```\n\n### Your Task\n\nImplement `void print_inode(Inode *ino)` that prints each field in the format above.",
+   "starterCode": "#include <stdio.h>\n\ntypedef struct {\n\tint ino;\n\tint mode;\n\tint nlink;\n\tint uid;\n\tint gid;\n\tint size;\n\tint blocks;\n} Inode;\n\nvoid print_inode(Inode *n) {\n\t// Print each field: \"inode:  N\\n\" etc.\n}\n\nint main() {\n\tInode n = {42, 644, 1, 1000, 1000, 1024, 8};\n\tprint_inode(&n);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ntypedef struct {\n\tint ino;\n\tint mode;\n\tint nlink;\n\tint uid;\n\tint gid;\n\tint size;\n\tint blocks;\n} Inode;\n\nvoid print_inode(Inode *n) {\n\tprintf(\"inode:  %d\\n\", n->ino);\n\tprintf(\"mode:   %d\\n\", n->mode);\n\tprintf(\"links:  %d\\n\", n->nlink);\n\tprintf(\"uid:    %d\\n\", n->uid);\n\tprintf(\"gid:    %d\\n\", n->gid);\n\tprintf(\"size:   %d\\n\", n->size);\n\tprintf(\"blocks: %d\\n\", n->blocks);\n}\n\nint main() {\n\tInode n = {42, 644, 1, 1000, 1000, 1024, 8};\n\tprint_inode(&n);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "prints inode fields",
+     "expected": "inode:  42\nmode:   644\nlinks:  1\nuid:    1000\ngid:    1000\nsize:   1024\nblocks: 8\n"
+    },
+    {
+     "name": "directory inode with multiple links",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tInode n = {1, 755, 3, 0, 0, 4096, 8};\n\tprint_inode(&n);\n\treturn 0;\n}",
+     "expected": "inode:  1\nmode:   755\nlinks:  3\nuid:    0\ngid:    0\nsize:   4096\nblocks: 8\n"
+    },
+    {
+     "name": "empty file has size 0",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tInode n = {7, 600, 1, 500, 500, 0, 0};\n\tprint_inode(&n);\n\treturn 0;\n}",
+     "expected": "inode:  7\nmode:   600\nlinks:  1\nuid:    500\ngid:    500\nsize:   0\nblocks: 0\n"
+    },
+    {
+     "name": "root inode",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tInode n = {2, 755, 20, 0, 0, 4096, 8};\n\tprint_inode(&n);\n\treturn 0;\n}",
+     "expected": "inode:  2\nmode:   755\nlinks:  20\nuid:    0\ngid:    0\nsize:   4096\nblocks: 8\n"
+    },
+    {
+     "name": "large inode number and size",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tInode n = {999999, 644, 1, 0, 0, 65536, 128};\n\tprint_inode(&n);\n\treturn 0;\n}",
+     "expected": "inode:  999999\nmode:   644\nlinks:  1\nuid:    0\ngid:    0\nsize:   65536\nblocks: 128\n"
+    }
+   ]
+  },
+  {
+   "id": "fd-table",
+   "title": "File Descriptor Table",
+   "chapterId": "filesystem",
+   "content": "## File Descriptor Table\n\nEvery process has a **file descriptor table** — an array where each index is a file descriptor (fd) and each slot points to an open file. FDs 0, 1, and 2 are pre-assigned:\n\n| fd | name   | meaning        |\n|----|--------|----------------|\n| 0  | stdin  | standard input |\n| 1  | stdout | standard output |\n| 2  | stderr | standard error |\n\nWhen you call `open()`, the kernel scans the table for the **lowest free slot** starting at 3 and returns that fd. `close()` marks the slot free again.\n\n### dup and dup2\n\nTwo important system calls duplicate file descriptors:\n\n- **`dup(oldfd)`** — duplicates `oldfd` into the **lowest available** fd. Both fds now refer to the same file.\n- **`dup2(oldfd, newfd)`** — duplicates `oldfd` into exactly `newfd`. If `newfd` is already open, it is silently closed first. If `oldfd == newfd`, return `newfd` without doing anything.\n\nThis is how shells implement I/O redirection:\n```\n// Redirect stdout to a file:\nint fd = open(\"out.txt\", ...);\ndup2(fd, 1);    // fd 1 (stdout) now points to \"out.txt\"\nclose(fd);      // original fd no longer needed\n```\n\n### Your Task\n\nImplement `my_open`, `my_close`, `my_getname`, `my_dup`, and `my_dup2` for a 16-entry file descriptor table (fds 0–15, with 0/1/2 pre-reserved).",
+   "starterCode": "#include <stdio.h>\n\ntypedef struct {\n\tchar name[32];\n\tint  open;\n} FDEntry;\n\nvoid copy_name(FDEntry *entry, const char *name) {\n\tchar *d = entry->name;\n\twhile (*name) *d++ = *name++;\n\t*d = '\\0';\n}\n\nint my_open(FDEntry table[], const char *name) {\n\t// Find lowest free fd >= 3, mark open, copy name, return fd\n\treturn -1;\n}\n\nvoid my_close(FDEntry table[], int fd) {\n\t// Mark fd as closed\n}\n\nconst char *my_getname(FDEntry table[], int fd) {\n\t// Return the filename for fd, or NULL if not open\n\treturn 0;\n}\n\nint my_dup(FDEntry table[], int oldfd) {\n\t// Duplicate oldfd into lowest available fd\n\t// Return new fd, or -1 on error\n\treturn -1;\n}\n\nint my_dup2(FDEntry table[], int oldfd, int newfd) {\n\t// Duplicate oldfd into exactly newfd\n\t// If oldfd == newfd, return newfd\n\t// If newfd is open, close it first\n\t// Return newfd on success, -1 on error\n\treturn -1;\n}\n\nint main() {\n\tFDEntry table[16] = {};\n\ttable[0].open = table[1].open = table[2].open = 1;\n\tint a = my_open(table, \"/etc/passwd\");\n\tint b = my_open(table, \"/etc/hosts\");\n\tprintf(\"%d %d\\n\", a, b);\n\tmy_close(table, a);\n\tint c = my_open(table, \"/etc/resolv.conf\");\n\tprintf(\"%d\\n\", c);\n\tprintf(\"%s\\n\", my_getname(table, b));\n\tint d = my_dup(table, b);\n\tprintf(\"%d %s\\n\", d, my_getname(table, d));\n\tint e = my_dup2(table, c, 5);\n\tprintf(\"%d %s\\n\", e, my_getname(table, e));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ntypedef struct {\n\tchar name[32];\n\tint  open;\n} FDEntry;\n\nvoid copy_name(FDEntry *entry, const char *name) {\n\tchar *d = entry->name;\n\twhile (*name) *d++ = *name++;\n\t*d = '\\0';\n}\n\nint my_open(FDEntry table[], const char *name) {\n\tfor (int fd = 3; fd < 16; fd++) {\n\t\tif (!table[fd].open) {\n\t\t\ttable[fd].open = 1;\n\t\t\tcopy_name(&table[fd], name);\n\t\t\treturn fd;\n\t\t}\n\t}\n\treturn -1;\n}\n\nvoid my_close(FDEntry table[], int fd) {\n\tif (fd >= 0 && fd < 16) table[fd].open = 0;\n}\n\nconst char *my_getname(FDEntry table[], int fd) {\n\tif (fd >= 0 && fd < 16 && table[fd].open) return table[fd].name;\n\treturn 0;\n}\n\nint my_dup(FDEntry table[], int oldfd) {\n\tif (oldfd < 0 || oldfd >= 16 || !table[oldfd].open) return -1;\n\tfor (int fd = 0; fd < 16; fd++) {\n\t\tif (!table[fd].open) {\n\t\t\ttable[fd].open = 1;\n\t\t\tcopy_name(&table[fd], table[oldfd].name);\n\t\t\treturn fd;\n\t\t}\n\t}\n\treturn -1;\n}\n\nint my_dup2(FDEntry table[], int oldfd, int newfd) {\n\tif (oldfd < 0 || oldfd >= 16 || !table[oldfd].open) return -1;\n\tif (newfd < 0 || newfd >= 16) return -1;\n\tif (oldfd == newfd) return newfd;\n\tif (table[newfd].open) table[newfd].open = 0;\n\ttable[newfd].open = 1;\n\tcopy_name(&table[newfd], table[oldfd].name);\n\treturn newfd;\n}\n\nint main() {\n\tFDEntry table[16] = {};\n\ttable[0].open = table[1].open = table[2].open = 1;\n\tint a = my_open(table, \"/etc/passwd\");\n\tint b = my_open(table, \"/etc/hosts\");\n\tprintf(\"%d %d\\n\", a, b);\n\tmy_close(table, a);\n\tint c = my_open(table, \"/etc/resolv.conf\");\n\tprintf(\"%d\\n\", c);\n\tprintf(\"%s\\n\", my_getname(table, b));\n\tint d = my_dup(table, b);\n\tprintf(\"%d %s\\n\", d, my_getname(table, d));\n\tint e = my_dup2(table, c, 5);\n\tprintf(\"%d %s\\n\", e, my_getname(table, e));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "open, close, reopen, dup, dup2",
+     "expected": "3 4\n3\n/etc/hosts\n5 /etc/hosts\n5 /etc/resolv.conf\n"
+    },
+    {
+     "name": "getname returns NULL for closed fd",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tFDEntry table[16] = {};\n\ttable[0].open = table[1].open = table[2].open = 1;\n\tint fd = my_open(table, \"test.txt\");\n\tmy_close(table, fd);\n\tprintf(\"%d\\n\", my_getname(table, fd) == 0);\n\treturn 0;\n}",
+     "expected": "1\n"
+    },
+    {
+     "name": "table full returns -1",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tFDEntry table[16] = {};\n\tfor (int i = 0; i < 16; i++) table[i].open = 1;\n\tint r = my_open(table, \"x\");\n\tprintf(\"%d\\n\", r);\n\treturn 0;\n}",
+     "expected": "-1\n"
+    },
+    {
+     "name": "sequential opens get sequential fds",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tFDEntry table[16] = {};\n\ttable[0].open = table[1].open = table[2].open = 1;\n\tfor (int i = 0; i < 4; i++) printf(\"%d\\n\", my_open(table, \"f\"));\n\treturn 0;\n}",
+     "expected": "3\n4\n5\n6\n"
+    },
+    {
+     "name": "close and reopen reuses lowest available fd",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tFDEntry table[16] = {};\n\ttable[0].open = table[1].open = table[2].open = 1;\n\tmy_open(table, \"a\");\n\tmy_open(table, \"b\");\n\tmy_open(table, \"c\");\n\tmy_close(table, 4);\n\tmy_close(table, 3);\n\tprintf(\"%d\\n\", my_open(table, \"d\"));\n\treturn 0;\n}",
+     "expected": "3\n"
+    },
+    {
+     "name": "dup uses lowest available fd",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tFDEntry table[16] = {};\n\ttable[0].open = table[1].open = table[2].open = 1;\n\tint a = my_open(table, \"log.txt\");\n\tint b = my_dup(table, a);\n\tprintf(\"%d %d\\n\", a, b);\n\tprintf(\"%s\\n\", my_getname(table, b));\n\treturn 0;\n}",
+     "expected": "3 4\nlog.txt\n"
+    },
+    {
+     "name": "dup fills lowest gap",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tFDEntry table[16] = {};\n\tfor (int i = 0; i < 6; i++) table[i].open = 1;\n\tmy_close(table, 2);\n\tint fd = my_dup(table, 3);\n\tprintf(\"%d\\n\", fd);\n\treturn 0;\n}",
+     "expected": "2\n"
+    },
+    {
+     "name": "dup of invalid fd returns -1",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tFDEntry table[16] = {};\n\tprintf(\"%d\\n\", my_dup(table, 5));\n\treturn 0;\n}",
+     "expected": "-1\n"
+    },
+    {
+     "name": "dup2 targets exact fd",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tFDEntry table[16] = {};\n\ttable[0].open = table[1].open = table[2].open = 1;\n\tint a = my_open(table, \"out.txt\");\n\tint r = my_dup2(table, a, 1);\n\tprintf(\"%d\\n\", r);\n\treturn 0;\n}",
+     "expected": "1\n"
+    },
+    {
+     "name": "dup2 closes existing fd at target",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tFDEntry table[16] = {};\n\ttable[0].open = table[1].open = table[2].open = 1;\n\tint a = my_open(table, \"file_a\");\n\tint b = my_open(table, \"file_b\");\n\tmy_dup2(table, a, b);\n\tprintf(\"%s\\n\", my_getname(table, b));\n\treturn 0;\n}",
+     "expected": "file_a\n"
+    },
+    {
+     "name": "dup2 with oldfd == newfd is no-op",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tFDEntry table[16] = {};\n\ttable[0].open = table[1].open = table[2].open = 1;\n\tint a = my_open(table, \"same.txt\");\n\tint r = my_dup2(table, a, a);\n\tprintf(\"%d %s\\n\", r, my_getname(table, r));\n\treturn 0;\n}",
+     "expected": "3 same.txt\n"
+    },
+    {
+     "name": "dup2 with invalid oldfd returns -1",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tFDEntry table[16] = {};\n\tprintf(\"%d\\n\", my_dup2(table, 10, 3));\n\treturn 0;\n}",
+     "expected": "-1\n"
+    }
+   ]
+  },
+  {
+   "id": "fat",
+   "title": "File Allocation Table",
+   "chapterId": "filesystem",
+   "content": "## The File Allocation Table\n\n**FAT** (File Allocation Table) is a simple filesystem used on USB drives and SD cards. It stores a linked list of disk blocks for each file.\n\nThe FAT is an array indexed by **block number**. Each entry is either:\n- the **next block** in the file's chain\n- **-1** (end of file — `EOF`)\n- **0** (free block)\n\n```\nblock:  0  1  2  3  4  5  6  7\nfat:   -1  3  0  5  0  7  0 -1\n             ↑\n         block 1 → 3 → 5 → 7 → EOF\n```\n\nTo read a file starting at block 1: follow the chain 1 → 3 → 5 → 7 → EOF.\n\n### Your Implementation\n\nWrite `void fat_chain(int fat[], int start)` that follows the chain from `start` and prints each block number until EOF (`-1`):\n\n```c\nvoid fat_chain(int fat[], int start) {\n    int cur = start;\n    while (cur != -1) {\n        printf(\"%d\\n\", cur);\n        cur = fat[cur];\n    }\n}\n```\n\n### Your Task\n\nImplement `fat_chain` that traverses the FAT linked list from `start` and prints each block number.",
+   "starterCode": "#include <stdio.h>\n\nvoid fat_chain(int fat[], int start) {\n\t// Follow the chain from start, printing each block until -1\n}\n\nint main() {\n\tint fat[8] = {-1, 3, 0, 5, 0, 7, 0, -1};\n\tfat_chain(fat, 1);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\nvoid fat_chain(int fat[], int start) {\n\tint cur = start;\n\twhile (cur != -1) {\n\t\tprintf(\"%d\\n\", cur);\n\t\tcur = fat[cur];\n\t}\n}\n\nint main() {\n\tint fat[8] = {-1, 3, 0, 5, 0, 7, 0, -1};\n\tfat_chain(fat, 1);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "follows chain 1→3→5→7",
+     "expected": "1\n3\n5\n7\n"
+    },
+    {
+     "name": "single-block file",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tint fat[4] = {-1, -1, 0, 0};\n\tfat_chain(fat, 1);\n\treturn 0;\n}",
+     "expected": "1\n"
+    },
+    {
+     "name": "two-block chain",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tint fat[4] = {0, 2, -1, 0};\n\tfat_chain(fat, 1);\n\treturn 0;\n}",
+     "expected": "1\n2\n"
+    },
+    {
+     "name": "chain starting at block 0",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tint fat[5] = {4, 0, 0, 0, -1};\n\tfat_chain(fat, 0);\n\treturn 0;\n}",
+     "expected": "0\n4\n"
+    },
+    {
+     "name": "long chain traversal",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tint fat[6] = {1, 2, 3, 4, 5, -1};\n\tfat_chain(fat, 0);\n\treturn 0;\n}",
+     "expected": "0\n1\n2\n3\n4\n5\n"
+    }
+   ]
+  },
+  {
+   "id": "ring-buffer",
+   "title": "Ring Buffer",
+   "chapterId": "ipc",
+   "content": "## The Ring Buffer\n\nA **ring buffer** (circular buffer) is the data structure at the heart of Linux pipes. It is a fixed-size array where write and read positions wrap around:\n\n```\nbuf:  [ h | e | l | l | o |   |   |   ]\n       ↑                   ↑\n      head              tail\n      (read here)      (write here)\n```\n\n- **write**: store byte at `tail`, advance `tail = (tail + 1) % size`\n- **read**: load byte from `head`, advance `head = (head + 1) % size`\n- **full**: `count == size`\n- **empty**: `count == 0`\n\n### Your Implementation\n\n```c\n#define RB_SIZE 8\n\ntypedef struct {\n    char buf[RB_SIZE];\n    int  head, tail, count;\n} RingBuf;\n\nint rb_write(RingBuf *rb, char c) {\n    if (rb->count == RB_SIZE) return 0;\n    rb->buf[rb->tail] = c;\n    rb->tail = (rb->tail + 1) % RB_SIZE;\n    rb->count++;\n    return 1;\n}\n\nint rb_read(RingBuf *rb, char *c) {\n    if (rb->count == 0) return 0;\n    *c = rb->buf[rb->head];\n    rb->head = (rb->head + 1) % RB_SIZE;\n    rb->count--;\n    return 1;\n}\n```\n\n### Your Task\n\nImplement `rb_write` and `rb_read`. Also write `rb_drain` that reads and prints all remaining bytes.",
+   "starterCode": "#include <stdio.h>\n\n#define RB_SIZE 8\n\ntypedef struct {\n\tchar buf[RB_SIZE];\n\tint  head, tail, count;\n} RingBuf;\n\nint rb_write(RingBuf *rb, char c) {\n\t// Write c if space available; return 1 on success, 0 if full\n\treturn 0;\n}\n\nint rb_read(RingBuf *rb, char *c) {\n\t// Read one byte into *c; return 1 on success, 0 if empty\n\treturn 0;\n}\n\nvoid rb_drain(RingBuf *rb) {\n\tchar c;\n\twhile (rb_read(rb, &c)) putchar(c);\n}\n\nint main() {\n\tRingBuf rb = {};\n\tconst char *msg = \"hello\";\n\tfor (int i = 0; msg[i]; i++) rb_write(&rb, msg[i]);\n\trb_drain(&rb);\n\tputchar('\\n');\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\n#define RB_SIZE 8\n\ntypedef struct {\n\tchar buf[RB_SIZE];\n\tint  head, tail, count;\n} RingBuf;\n\nint rb_write(RingBuf *rb, char c) {\n\tif (rb->count == RB_SIZE) return 0;\n\trb->buf[rb->tail] = c;\n\trb->tail = (rb->tail + 1) % RB_SIZE;\n\trb->count++;\n\treturn 1;\n}\n\nint rb_read(RingBuf *rb, char *c) {\n\tif (rb->count == 0) return 0;\n\t*c = rb->buf[rb->head];\n\trb->head = (rb->head + 1) % RB_SIZE;\n\trb->count--;\n\treturn 1;\n}\n\nvoid rb_drain(RingBuf *rb) {\n\tchar c;\n\twhile (rb_read(rb, &c)) putchar(c);\n}\n\nint main() {\n\tRingBuf rb = {};\n\tconst char *msg = \"hello\";\n\tfor (int i = 0; msg[i]; i++) rb_write(&rb, msg[i]);\n\trb_drain(&rb);\n\tputchar('\\n');\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "write then drain",
+     "expected": "hello\n"
+    },
+    {
+     "name": "write returns 0 when full",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tRingBuf rb = {};\n\tint ok = 1;\n\tfor (int i = 0; i < RB_SIZE; i++) ok = rb_write(&rb, 'x');\n\tprintf(\"%d\\n\", ok);\n\tprintf(\"%d\\n\", rb_write(&rb, 'y'));\n\treturn 0;\n}",
+     "expected": "1\n0\n"
+    },
+    {
+     "name": "interleaved write and read",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tRingBuf rb = {};\n\trb_write(&rb, 'a');\n\trb_write(&rb, 'b');\n\trb_write(&rb, 'c');\n\tchar c;\n\trb_read(&rb, &c); putchar(c);\n\trb_write(&rb, 'd');\n\trb_drain(&rb);\n\tputchar('\\n');\n\treturn 0;\n}",
+     "expected": "abcd\n"
+    },
+    {
+     "name": "read from empty returns 0",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tRingBuf rb = {};\n\tchar c;\n\tprintf(\"%d\\n\", rb_read(&rb, &c));\n\treturn 0;\n}",
+     "expected": "0\n"
+    },
+    {
+     "name": "wrap-around: fill, drain, refill",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tRingBuf rb = {};\n\tfor (int i = 0; i < RB_SIZE; i++) rb_write(&rb, 'A');\n\tchar c;\n\tfor (int i = 0; i < RB_SIZE; i++) rb_read(&rb, &c);\n\tfor (int i = 0; i < 3; i++) rb_write(&rb, 'B' + i);\n\trb_drain(&rb);\n\tputchar('\\n');\n\treturn 0;\n}",
+     "expected": "BCD\n"
+    }
+   ]
+  },
+  {
+   "id": "semaphore",
+   "title": "Semaphore",
+   "chapterId": "ipc",
+   "content": "## The Semaphore\n\nA **semaphore** is a synchronization primitive used throughout the Linux kernel — for protecting shared resources, signalling between processes, and limiting concurrency.\n\nA counting semaphore has an integer value:\n\n- **`sem_down`** (also called `P` or `wait`): decrement the value. If it was already 0, the caller **blocks** — it waits until another process calls `sem_up`.\n- **`sem_up`** (also called `V` or `signal`): increment the value. If any processes are blocked, wake one of them.\n\n```c\ntypedef struct { int value; } Semaphore;\n\n// Returns 1 if acquired, 0 if would block\nint sem_down(Semaphore *s) {\n    if (s->value > 0) { s->value--; return 1; }\n    return 0;\n}\n\nvoid sem_up(Semaphore *s) { s->value++; }\n```\n\nSince we cannot actually block in our simulation, `sem_down` returns 1 if it acquired the semaphore, or 0 if it would have blocked.\n\n### Binary vs Counting Semaphores\n\n- **Binary** (value: 0 or 1) — acts like a mutex: only one holder at a time\n- **Counting** (value: N) — allows up to N concurrent holders\n\nLinux uses both: `mutex_lock`/`mutex_unlock` for mutual exclusion, `down`/`up` in the VFS for I/O synchronization.\n\n### Your Task\n\nImplement `sem_down` (returns 1 if acquired, 0 if blocked) and `sem_up`.",
+   "starterCode": "#include <stdio.h>\n\ntypedef struct {\n\tint value;\n} Semaphore;\n\nint sem_down(Semaphore *s) {\n\t// Decrement if > 0 and return 1; return 0 if would block\n\treturn 0;\n}\n\nvoid sem_up(Semaphore *s) {\n\t// Increment\n}\n\nint main() {\n\tSemaphore s = {2};\n\tprintf(\"%d\\n\", sem_down(&s));\n\tprintf(\"%d\\n\", sem_down(&s));\n\tprintf(\"%d\\n\", sem_down(&s));\n\tsem_up(&s);\n\tprintf(\"%d\\n\", sem_down(&s));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ntypedef struct {\n\tint value;\n} Semaphore;\n\nint sem_down(Semaphore *s) {\n\tif (s->value > 0) { s->value--; return 1; }\n\treturn 0;\n}\n\nvoid sem_up(Semaphore *s) {\n\ts->value++;\n}\n\nint main() {\n\tSemaphore s = {2};\n\tprintf(\"%d\\n\", sem_down(&s));\n\tprintf(\"%d\\n\", sem_down(&s));\n\tprintf(\"%d\\n\", sem_down(&s));\n\tsem_up(&s);\n\tprintf(\"%d\\n\", sem_down(&s));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "count-2 semaphore: two acquires succeed, third blocks, up then acquire",
+     "expected": "1\n1\n0\n1\n"
+    },
+    {
+     "name": "binary semaphore (value 1)",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tSemaphore s = {1};\n\tprintf(\"%d\\n\", sem_down(&s));\n\tprintf(\"%d\\n\", sem_down(&s));\n\tsem_up(&s);\n\tprintf(\"%d\\n\", sem_down(&s));\n\treturn 0;\n}",
+     "expected": "1\n0\n1\n"
+    },
+    {
+     "name": "sem_up releases blocked waiter",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tSemaphore s = {0};\n\tprintf(\"%d\\n\", sem_down(&s));\n\tsem_up(&s);\n\tprintf(\"%d\\n\", sem_down(&s));\n\treturn 0;\n}",
+     "expected": "0\n1\n"
+    },
+    {
+     "name": "value never goes negative",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tSemaphore s = {1};\n\tsem_down(&s);\n\tsem_down(&s);\n\tsem_down(&s);\n\tprintf(\"%d\\n\", s.value);\n\treturn 0;\n}",
+     "expected": "0\n"
+    },
+    {
+     "name": "multiple ups before down accumulates value",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tSemaphore s = {0};\n\tsem_up(&s);\n\tsem_up(&s);\n\tsem_up(&s);\n\tprintf(\"%d\\n\", sem_down(&s));\n\tprintf(\"%d\\n\", sem_down(&s));\n\tprintf(\"%d\\n\", sem_down(&s));\n\tprintf(\"%d\\n\", sem_down(&s));\n\treturn 0;\n}",
+     "expected": "1\n1\n1\n0\n"
+    }
+   ]
+  },
+  {
+   "id": "signal-table",
+   "title": "Signal Table",
+   "chapterId": "ipc",
+   "content": "## Signals\n\nSignals are the simplest form of IPC in Linux — asynchronous notifications sent to a process. Common signals:\n\n| Number | Name    | Default action |\n|--------|---------|----------------|\n| 2      | SIGINT  | Terminate (Ctrl+C) |\n| 9      | SIGKILL | Terminate (cannot catch) |\n| 11     | SIGSEGV | Terminate + core dump |\n| 15     | SIGTERM | Graceful terminate |\n\nEach process has a **signal table** — an array of function pointers indexed by signal number. When a signal is delivered, the kernel looks up the handler and calls it.\n\n```c\ntypedef void (*handler_t)(int);\n#define NSIG 32\n\nvoid my_sigaction(handler_t table[], int sig, handler_t h) {\n    if (sig >= 0 && sig < NSIG) table[sig] = h;\n}\n\nvoid my_raise(handler_t table[], int sig) {\n    if (sig >= 0 && sig < NSIG && table[sig])\n        table[sig](sig);\n}\n```\n\n### SIG_DFL and SIG_IGN\n\nTwo special handler values:\n- **SIG_DFL** (0) — default action (usually terminate)\n- **SIG_IGN** — ignore the signal\n\nIn our simulation, a NULL handler means SIG_DFL (no-op).\n\n### Your Task\n\nImplement `my_sigaction` that registers a handler, and `my_raise` that delivers a signal by calling its handler.",
+   "starterCode": "#include <stdio.h>\n\ntypedef void (*handler_t)(int);\n#define NSIG 32\n#define SIGINT  2\n#define SIGTERM 15\n\nvoid my_sigaction(handler_t table[], int sig, handler_t h) {\n\t// Register handler h for signal sig\n}\n\nvoid my_raise(handler_t table[], int sig) {\n\t// Deliver signal sig: call its handler if registered\n}\n\nvoid on_sigterm(int sig) { printf(\"caught SIGTERM\\n\"); }\nvoid on_sigint(int sig)  { printf(\"caught SIGINT\\n\"); }\n\nint main() {\n\thandler_t table[NSIG] = {};\n\tmy_sigaction(table, SIGTERM, on_sigterm);\n\tmy_sigaction(table, SIGINT,  on_sigint);\n\tmy_raise(table, SIGTERM);\n\tmy_raise(table, SIGINT);\n\tmy_raise(table, 9);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ntypedef void (*handler_t)(int);\n#define NSIG 32\n#define SIGINT  2\n#define SIGTERM 15\n\nvoid my_sigaction(handler_t table[], int sig, handler_t h) {\n\tif (sig >= 0 && sig < NSIG) table[sig] = h;\n}\n\nvoid my_raise(handler_t table[], int sig) {\n\tif (sig >= 0 && sig < NSIG && table[sig])\n\t\ttable[sig](sig);\n}\n\nvoid on_sigterm(int sig) { printf(\"caught SIGTERM\\n\"); }\nvoid on_sigint(int sig)  { printf(\"caught SIGINT\\n\"); }\n\nint main() {\n\thandler_t table[NSIG] = {};\n\tmy_sigaction(table, SIGTERM, on_sigterm);\n\tmy_sigaction(table, SIGINT,  on_sigint);\n\tmy_raise(table, SIGTERM);\n\tmy_raise(table, SIGINT);\n\tmy_raise(table, 9);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "SIGTERM and SIGINT handled, SIGKILL (no handler) ignored",
+     "expected": "caught SIGTERM\ncaught SIGINT\n"
+    },
+    {
+     "name": "handler replaced by new sigaction",
+     "code": "#include <stdio.h>\n{{FUNC}}\nvoid handler_a(int sig) { printf(\"A\\n\"); }\nvoid handler_b(int sig) { printf(\"B\\n\"); }\nint main() {\n\thandler_t table[NSIG] = {};\n\tmy_sigaction(table, SIGTERM, handler_a);\n\tmy_raise(table, SIGTERM);\n\tmy_sigaction(table, SIGTERM, handler_b);\n\tmy_raise(table, SIGTERM);\n\treturn 0;\n}",
+     "expected": "A\nB\n"
+    },
+    {
+     "name": "signal number passed to handler",
+     "code": "#include <stdio.h>\n{{FUNC}}\nvoid show_sig(int sig) { printf(\"signal %d\\n\", sig); }\nint main() {\n\thandler_t table[NSIG] = {};\n\tmy_sigaction(table, SIGTERM, show_sig);\n\tmy_raise(table, SIGTERM);\n\treturn 0;\n}",
+     "expected": "signal 15\n"
+    },
+    {
+     "name": "out-of-range signal does nothing",
+     "code": "#include <stdio.h>\n{{FUNC}}\nvoid boom(int sig) { printf(\"boom\\n\"); }\nint main() {\n\thandler_t table[NSIG] = {};\n\tmy_sigaction(table, 100, boom);\n\tmy_raise(table, 100);\n\tprintf(\"ok\\n\");\n\treturn 0;\n}",
+     "expected": "ok\n"
+    },
+    {
+     "name": "raise unregistered signal in range does nothing",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\thandler_t table[NSIG] = {};\n\tmy_raise(table, SIGINT);\n\tmy_raise(table, SIGTERM);\n\tprintf(\"safe\\n\");\n\treturn 0;\n}",
+     "expected": "safe\n"
+    }
+   ]
+  },
+  {
+   "id": "syscall-table",
+   "title": "Syscall Table",
+   "chapterId": "syscalls",
+   "content": "## The System Call Table\n\nWhen a user program calls `read()` or `write()`, it triggers a software interrupt that transfers control to the kernel. The kernel looks up the syscall number in the **syscall table** — a global array of function pointers — and dispatches to the right handler.\n\n```c\n// From arch/x86/entry/syscalls/syscall_64.tbl (abbreviated)\n// 0  read\n// 1  write\n// 2  open\n// 3  close\n// ...\n```\n\nOn x86-64, the syscall number is in `rax` and the kernel uses it as an index into `sys_call_table[]`.\n\n### Your Implementation\n\n```c\ntypedef void (*syscall_fn)(void);\n#define NR_SYSCALLS 16\n\nvoid register_syscall(syscall_fn table[], int nr, syscall_fn fn) {\n    if (nr >= 0 && nr < NR_SYSCALLS) table[nr] = fn;\n}\n\nvoid do_syscall(syscall_fn table[], int nr) {\n    if (nr >= 0 && nr < NR_SYSCALLS && table[nr])\n        table[nr]();\n    else\n        printf(\"unknown syscall %d\\n\", nr);\n}\n```\n\n### Your Task\n\nImplement `register_syscall` and `do_syscall` for a 16-entry syscall table.",
+   "starterCode": "#include <stdio.h>\n\ntypedef void (*syscall_fn)(void);\n#define NR_SYSCALLS 16\n\nvoid register_syscall(syscall_fn table[], int nr, syscall_fn fn) {\n\t// Register fn at table[nr]\n}\n\nvoid do_syscall(syscall_fn table[], int nr) {\n\t// Dispatch to table[nr], or print \"unknown syscall N\"\n}\n\nvoid sys_read(void)  { printf(\"sys_read\\n\"); }\nvoid sys_write(void) { printf(\"sys_write\\n\"); }\nvoid sys_open(void)  { printf(\"sys_open\\n\"); }\n\nint main() {\n\tsyscall_fn table[NR_SYSCALLS] = {};\n\tregister_syscall(table, 0, sys_read);\n\tregister_syscall(table, 1, sys_write);\n\tregister_syscall(table, 2, sys_open);\n\tdo_syscall(table, 1);\n\tdo_syscall(table, 0);\n\tdo_syscall(table, 9);\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\ntypedef void (*syscall_fn)(void);\n#define NR_SYSCALLS 16\n\nvoid register_syscall(syscall_fn table[], int nr, syscall_fn fn) {\n\tif (nr >= 0 && nr < NR_SYSCALLS) table[nr] = fn;\n}\n\nvoid do_syscall(syscall_fn table[], int nr) {\n\tif (nr >= 0 && nr < NR_SYSCALLS && table[nr])\n\t\ttable[nr]();\n\telse\n\t\tprintf(\"unknown syscall %d\\n\", nr);\n}\n\nvoid sys_read(void)  { printf(\"sys_read\\n\"); }\nvoid sys_write(void) { printf(\"sys_write\\n\"); }\nvoid sys_open(void)  { printf(\"sys_open\\n\"); }\n\nint main() {\n\tsyscall_fn table[NR_SYSCALLS] = {};\n\tregister_syscall(table, 0, sys_read);\n\tregister_syscall(table, 1, sys_write);\n\tregister_syscall(table, 2, sys_open);\n\tdo_syscall(table, 1);\n\tdo_syscall(table, 0);\n\tdo_syscall(table, 9);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "dispatches registered syscalls, unknown prints error",
+     "expected": "sys_write\nsys_read\nunknown syscall 9\n"
+    },
+    {
+     "name": "out-of-range number prints unknown",
+     "code": "#include <stdio.h>\n{{FUNC}}\nvoid noop(void) {}\nint main() {\n\tsyscall_fn table[NR_SYSCALLS] = {};\n\tdo_syscall(table, 100);\n\treturn 0;\n}",
+     "expected": "unknown syscall 100\n"
+    },
+    {
+     "name": "unregistered slot prints unknown",
+     "code": "#include <stdio.h>\n{{FUNC}}\nvoid noop(void) {}\nint main() {\n\tsyscall_fn table[NR_SYSCALLS] = {};\n\tdo_syscall(table, 5);\n\treturn 0;\n}",
+     "expected": "unknown syscall 5\n"
+    },
+    {
+     "name": "registered syscall is dispatched",
+     "code": "#include <stdio.h>\n{{FUNC}}\nvoid my_handler(void) { printf(\"hello from syscall\\n\"); }\nint main() {\n\tsyscall_fn table[NR_SYSCALLS] = {};\n\tregister_syscall(table, 3, my_handler);\n\tdo_syscall(table, 3);\n\treturn 0;\n}",
+     "expected": "hello from syscall\n"
+    },
+    {
+     "name": "overwriting a syscall entry replaces handler",
+     "code": "#include <stdio.h>\n{{FUNC}}\nvoid old_fn(void) { printf(\"old\\n\"); }\nvoid new_fn(void) { printf(\"new\\n\"); }\nint main() {\n\tsyscall_fn table[NR_SYSCALLS] = {};\n\tregister_syscall(table, 0, old_fn);\n\tdo_syscall(table, 0);\n\tregister_syscall(table, 0, new_fn);\n\tdo_syscall(table, 0);\n\treturn 0;\n}",
+     "expected": "old\nnew\n"
+    }
+   ]
+  },
+  {
+   "id": "write-syscall",
+   "title": "sys_write",
+   "chapterId": "syscalls",
+   "content": "## The write() System Call\n\n`write(fd, buf, count)` is syscall number 1 on Linux x86-64. It writes `count` bytes from `buf` to the file descriptor `fd`. The return value is the number of bytes written, or `-1` on error.\n\n```c\nssize_t write(int fd, const void *buf, size_t count);\n```\n\nIn the kernel, `sys_write` dispatches to the file's `write` method via the VFS layer. For file descriptors 1 (stdout) and 2 (stderr), it ends up in the terminal driver which sends bytes to the screen.\n\n### Your Implementation\n\nWrite `int sys_write(int fd, const char *buf, int len)`:\n- If `fd` is 1 (stdout) or 2 (stderr): write all bytes with `putchar`, return `len`\n- Otherwise: return `-1` (EBADF — bad file descriptor)\n\n```c\nint sys_write(int fd, const char *buf, int len) {\n    if (fd == 1 || fd == 2) {\n        for (int i = 0; i < len; i++) putchar(buf[i]);\n        return len;\n    }\n    return -1;\n}\n```\n\n### Why Separate fd 1 and 2?\n\nReal `write` does not treat stdout and stderr differently at the syscall level — both go to their respective file descriptions. We treat them identically because in our simulation both write to the same output stream.\n\n### Your Task\n\nImplement `sys_write` that writes to stdout/stderr (fd 1/2) and returns -1 for all other file descriptors.",
+   "starterCode": "#include <stdio.h>\n\n#define STDOUT 1\n#define STDERR 2\n\nint sys_write(int fd, const char *buf, int len) {\n\t// Write len bytes to stdout/stderr; return len or -1\n\treturn -1;\n}\n\nint main() {\n\tint n = sys_write(STDOUT, \"hello\\n\", 6);\n\tprintf(\"%d\\n\", n);\n\tprintf(\"%d\\n\", sys_write(0, \"x\", 1));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n\n#define STDOUT 1\n#define STDERR 2\n\nint sys_write(int fd, const char *buf, int len) {\n\tif (fd == STDOUT || fd == STDERR) {\n\t\tfor (int i = 0; i < len; i++) putchar(buf[i]);\n\t\treturn len;\n\t}\n\treturn -1;\n}\n\nint main() {\n\tint n = sys_write(STDOUT, \"hello\\n\", 6);\n\tprintf(\"%d\\n\", n);\n\tint m = sys_write(0, \"x\", 1);\n\tprintf(\"%d\\n\", m);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "write to stdout returns byte count",
+     "expected": "hello\n6\n-1\n"
+    },
+    {
+     "name": "write to stderr also works",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%d\\n\", sys_write(STDERR, \"err\\n\", 4));\n\treturn 0;\n}",
+     "expected": "err\n4\n"
+    },
+    {
+     "name": "write to stdin (fd 0) returns -1",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tint r = sys_write(0, \"x\", 1);\n\tprintf(\"%d\\n\", r);\n\treturn 0;\n}",
+     "expected": "-1\n"
+    },
+    {
+     "name": "write to arbitrary fd returns -1",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tint r = sys_write(5, \"data\", 4);\n\tprintf(\"%d\\n\", r);\n\treturn 0;\n}",
+     "expected": "-1\n"
+    },
+    {
+     "name": "write zero bytes returns 0",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tint r = sys_write(STDOUT, \"anything\", 0);\n\tprintf(\"%d\\n\", r);\n\treturn 0;\n}",
+     "expected": "0\n"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,297 @@
+{
+ "id": "gleam",
+ "title": "Gleam",
+ "description": "GleamLearn the Gleam programming language from scratch. Build type-safe, functional programs with pattern matching, the pipe operator, and the Result type.",
+ "icon": "<svg viewBox=\"0 0 2105 2016\" class=\"w-8 h-8\" fill=\"none\"><path d=\"M842.026 129.177C870.114 49.5833 974.531 31.1719 1028.15 96.3575L1309.17 438.02C1343.94 480.296 1395.4 505.347 1450.14 506.68L1892.78 517.45C1977.29 519.505 2026.92 612.947 1981.45 683.983L1742.87 1056.65C1728.28 1079.43 1718.77 1105.09 1715 1131.88C1711.22 1158.66 1713.27 1185.95 1721 1211.87L1847.34 1635.7C1871.42 1716.45 1797.88 1792.71 1716.03 1771.44L1287.55 1660.11C1261.36 1653.3 1234.01 1652.21 1207.36 1656.91C1180.72 1661.6 1155.39 1671.98 1133.11 1687.34L768.557 1938.51C698.913 1986.48 603.729 1939.98 598.726 1855.86L572.502 1414.38C569.257 1359.74 542.373 1309.24 498.866 1276.01L147.203 1007.41C80.1767 956.216 94.8588 851.43 173.566 820.594L585.833 659.08C636.813 639.107 676.599 597.967 694.813 546.348L842.026 129.177Z\" fill=\"#FFAFF3\"></path><path d=\"M918.91 20.3875C868.969 29.1948 823.32 62.3526 804.42 115.904L657.186 533.07C642.831 573.741 611.52 606.123 571.327 621.871L159.044 783.395C53.2498 824.843 32.7918 970.356 122.981 1039.24L474.644 1307.81C491.576 1320.73 505.522 1337.15 515.528 1355.96C525.534 1374.76 531.366 1395.5 532.625 1416.76L558.835 1858.23C565.559 1971.49 697.668 2035.92 791.287 1971.44L791.289 1971.43L1155.87 1720.26L1155.87 1720.25C1173.42 1708.15 1193.38 1699.97 1214.37 1696.27C1235.37 1692.57 1256.92 1693.43 1277.55 1698.8L1277.55 1698.8L1706.04 1810.11C1816.06 1838.7 1918.17 1732.96 1885.75 1624.22L1885.75 1624.23L1759.42 1200.41L1759.42 1200.41C1753.33 1180 1751.72 1158.52 1754.69 1137.42C1757.66 1116.33 1765.15 1096.13 1776.65 1078.2L1776.65 1078.19L2015.25 705.513L2015.24 705.511C2076.44 609.933 2007.46 480.197 1893.87 477.434L1451.21 466.681C1408.06 465.633 1367.56 445.914 1340.17 412.608L1059.15 70.9554C1023.08 27.1014 968.841 11.5585 918.896 20.3665\" fill=\"#151515\"></path><path d=\"M790.631 1144.08C833.367 1136.54 861.904 1095.79 854.37 1053.06C846.836 1010.32 806.085 981.793 763.349 989.329C720.613 996.866 692.076 1037.62 699.61 1080.35C707.144 1123.08 747.896 1151.62 790.631 1144.08Z\" fill=\"#151515\"></path><path d=\"M1423.7 1032.45C1466.43 1024.92 1494.97 984.164 1487.43 941.432C1479.9 898.699 1439.15 870.166 1396.41 877.703C1353.68 885.239 1325.14 925.991 1332.67 968.724C1340.21 1011.46 1380.96 1039.99 1423.7 1032.45Z\" fill=\"#151515\"></path><path d=\"M1042.09 1126.57C1037.19 1128.46 1032.71 1131.3 1028.9 1134.92C1025.1 1138.54 1022.04 1142.88 1019.92 1147.68C1017.79 1152.49 1016.63 1157.66 1016.5 1162.91C1016.37 1168.16 1017.28 1173.39 1019.17 1178.29C1024.11 1191.06 1031.51 1202.74 1040.96 1212.66L1040.96 1212.66C1050.41 1222.58 1061.72 1230.53 1074.25 1236.07L1074.26 1236.08C1086.77 1241.62 1100.25 1244.64 1113.94 1244.97L1113.95 1244.97L1113.97 1244.97C1127.65 1245.29 1141.26 1242.92 1154.03 1237.99L1154.04 1237.99C1166.81 1233.06 1178.49 1225.66 1188.4 1216.21L1188.41 1216.21L1188.41 1216.2C1198.32 1206.76 1206.27 1195.45 1211.81 1182.94C1217.37 1170.41 1220.39 1156.9 1220.71 1143.2C1220.96 1132.6 1216.99 1122.33 1209.67 1114.65C1202.34 1106.98 1192.27 1102.53 1181.66 1102.28C1176.41 1102.15 1171.19 1103.07 1166.29 1104.96C1161.39 1106.86 1156.91 1109.7 1153.11 1113.33C1149.31 1116.95 1146.26 1121.29 1144.14 1126.1C1142.02 1130.9 1140.86 1136.08 1140.74 1141.33C1140.66 1144.5 1139.96 1147.63 1138.67 1150.53L1138.67 1150.54L1138.66 1150.56C1137.37 1153.47 1135.52 1156.1 1133.22 1158.3C1130.91 1160.5 1128.2 1162.22 1125.23 1163.36L1125.21 1163.37C1122.23 1164.52 1119.06 1165.07 1115.87 1165C1112.69 1164.92 1109.55 1164.21 1106.64 1162.92L1106.62 1162.92L1106.61 1162.91C1103.7 1161.62 1101.08 1159.78 1098.88 1157.48L1098.88 1157.47L1098.88 1157.47C1096.68 1155.16 1094.96 1152.45 1093.81 1149.47C1091.92 1144.57 1089.08 1140.09 1085.46 1136.29C1081.83 1132.49 1077.5 1129.43 1072.69 1127.31C1067.89 1125.18 1062.71 1124.02 1057.46 1123.89C1052.21 1123.76 1046.99 1124.67 1042.09 1126.57Z\" fill=\"#151515\"></path></svg>",
+ "language": "gleam",
+ "runtimeLabel": "Gleam runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "foundations",
+   "title": "Foundations"
+  },
+  {
+   "id": "data-types",
+   "title": "Data Types"
+  },
+  {
+   "id": "control-flow",
+   "title": "Control Flow"
+  },
+  {
+   "id": "collections",
+   "title": "Collections"
+  },
+  {
+   "id": "custom-types",
+   "title": "Custom Types"
+  },
+  {
+   "id": "error-handling",
+   "title": "Error Handling"
+  },
+  {
+   "id": "functional-patterns",
+   "title": "Functional Patterns"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Gleam?\n\nGleam is a friendly functional programming language with a powerful type system that catches mistakes before your code runs. It compiles to both Erlang and JavaScript, letting you build reliable software for any platform.\n\n- **Type safe** -- Gleam's type system catches errors at compile time. No null pointer exceptions, no undefined is not a function. If it compiles, it works.\n- **Functional** -- Immutable data, pattern matching, and the pipe operator make code easy to read and reason about.\n- **Erlang VM** -- Gleam runs on the BEAM, the battle-tested virtual machine behind WhatsApp, Discord, and other systems serving millions of users.\n- **JavaScript target** -- Gleam also compiles to JavaScript, so you can share code between server and client.\n- **Friendly** -- Clear error messages, simple syntax, and a welcoming community. Gleam is designed to be a joy to use.\n\n## The Story\n\nGleam was created by Louis Pilfold, who started working on it in 2018. Louis wanted a language that combined the reliability of the Erlang ecosystem with the developer experience of modern typed languages.\n\nThe Erlang VM is legendary for building fault-tolerant, concurrent systems -- it powers phone networks, messaging apps, and databases that need to stay up 24/7. But Erlang's dynamic typing and unusual syntax can be barriers for newcomers. Gleam bridges this gap with a familiar syntax and a strong type system, while giving you full access to the BEAM ecosystem.\n\nGleam reached version 1.0 in March 2024, marking its stability commitment.\n\n## Who Uses Gleam\n\nGleam is a young but rapidly growing language:\n\n- **Gleam itself** -- the Gleam compiler is written in Rust, and its standard library and package manager are written in Gleam.\n- **Web applications** -- frameworks like Lustre (frontend) and Wisp (backend) let you build full-stack Gleam apps.\n- **The BEAM ecosystem** -- Gleam interoperates seamlessly with Erlang and Elixir libraries.\n\n## What You Will Learn\n\nThis course contains **16 lessons** organized into **7 chapters**:\n\n1. **Foundations** -- How Gleam programs are structured: imports, functions, and printing output.\n2. **Data Types** -- Strings, numbers, and the operations you can perform on them.\n3. **Control Flow** -- Case expressions and pattern matching.\n4. **Collections** -- Lists and tuples for grouping data.\n5. **Custom Types** -- Sum types, records, and generics.\n6. **Error Handling** -- The Result type and the use expression.\n7. **Functional Patterns** -- The pipe operator and higher-order functions.\n\nEach lesson explains a concept, demonstrates it with code examples, and gives you an exercise to practice.\n\nLet's get started.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## Congratulations\n\nYou have completed all 16 lessons. You now have a solid foundation in Gleam: functions, types, pattern matching, custom types, error handling, pipes, and higher-order functions.\n\nThat is a real accomplishment. You understand the key ideas that make Gleam a powerful and enjoyable language.\n\n## What to Explore Next\n\nHere are topics to dive deeper into:\n\n- **The BEAM** -- Learn about processes, message passing, and OTP for building fault-tolerant concurrent systems.\n- **Lustre** -- A frontend framework for building interactive web apps in Gleam.\n- **Wisp** -- A web framework for building backend services in Gleam.\n- **Gleam OTP** -- Typed wrappers around Erlang's OTP behaviors.\n- **JavaScript interop** -- Call JavaScript libraries from Gleam code.\n\n## Build Something\n\nThe best way to learn is to build. Some project ideas:\n\n- **A command-line tool** -- parse arguments, read files, and produce output\n- **A web API** with Wisp -- routes, JSON responses, and database queries\n- **A frontend app** with Lustre -- components, state management, and effects\n- **A Discord bot** -- using Gleam on the BEAM for real-time message handling\n\n## References\n\n- [Gleam Language Tour](https://tour.gleam.run/) -- interactive guide to every Gleam feature.\n- [Gleam Documentation](https://gleam.run/documentation/) -- official language documentation.\n- [Gleam Standard Library](https://hexdocs.pm/gleam_stdlib/) -- API docs for the standard library.\n- [Gleam Packages](https://packages.gleam.run/) -- the Gleam package index.\n- [Awesome Gleam](https://github.com/gleam-lang/awesome-gleam) -- community-curated list of Gleam resources.\n- [Gleam Discord](https://discord.gg/Fm8Pwmy) -- the official community chat.\n"
+ },
+ "lessons": [
+  {
+   "id": "hello-world",
+   "title": "Hello, World!",
+   "chapterId": "foundations",
+   "content": "## Your First Gleam Program\n\nEvery Gleam program starts with imports. To print text, you need the `io` module from the standard library:\n\n```gleam\nimport gleam/io\n```\n\n### The Entry Point\n\nThe entry point is a public function called `main`:\n\n```gleam\npub fn main() {\n  io.println(\"Hello, World!\")\n}\n```\n\nThe `pub` keyword makes the function public. The `fn` keyword declares a function. Gleam functions do not need explicit return types when the compiler can infer them.\n\n### Printing Output\n\nGleam provides two main print functions in `gleam/io`:\n\n| Function | Description |\n|----------|-------------|\n| `io.println` | Prints a string followed by a newline |\n| `io.print` | Prints a string without a newline |\n| `io.debug` | Prints any value in debug format and returns it |\n\nUnlike many languages, `io.println` only accepts strings. To print numbers or other types, you must convert them to strings first (we will learn how in later lessons).\n\n### Gleam's Design\n\nGleam is designed to be simple and predictable:\n\n- **No exceptions** -- errors are values, handled with the `Result` type.\n- **No null** -- optional values use the `Option` type.\n- **Immutable data** -- once a value is created, it cannot be changed.\n- **Expression-based** -- everything is an expression that returns a value.\n\n### Your Task\n\nWrite a program that prints exactly `Hello, World!` followed by a newline.",
+   "starterCode": "import gleam/io\n\npub fn main() {\n\t// Print \"Hello, World!\" here\n}\n",
+   "solution": "import gleam/io\n\npub fn main() {\n\tio.println(\"Hello, World!\")\n}\n",
+   "tests": [
+    {
+     "name": "prints Hello, World!",
+     "expected": "Hello, World!\n"
+    }
+   ]
+  },
+  {
+   "id": "variables-and-types",
+   "title": "Variables and Types",
+   "chapterId": "foundations",
+   "content": "## Let Bindings\n\nIn Gleam, you create variables with `let`:\n\n```gleam\nlet name = \"Gleam\"\nlet age = 1\nlet pi = 3.14\nlet is_fun = True\n```\n\nAll variables in Gleam are **immutable**. Once you bind a value to a name, it cannot be changed. You can, however, rebind a name to a new value:\n\n```gleam\nlet x = 1\nlet x = x + 1  // This creates a new binding, x is now 2\n```\n\n### Basic Types\n\nGleam has these fundamental types:\n\n| Type | Examples | Description |\n|------|----------|-------------|\n| `Int` | `42`, `-7`, `1_000_000` | Arbitrary precision integers |\n| `Float` | `3.14`, `-0.5`, `1.0e10` | 64-bit floating point |\n| `String` | `\"hello\"` | UTF-8 strings |\n| `Bool` | `True`, `False` | Boolean values |\n\n### Type Annotations\n\nGleam can infer types, but you can add annotations for clarity:\n\n```gleam\nlet name: String = \"Gleam\"\nlet age: Int = 1\n```\n\n### Int and Float Are Separate\n\nGleam strictly separates integers and floats. You cannot mix them in arithmetic:\n\n```gleam\nlet x = 1 + 2      // Int arithmetic: +, -, *, /, %\nlet y = 1.0 +. 2.0  // Float arithmetic: +., -., *., /.\n```\n\nThe `.` suffix on operators indicates float operations. This is different from most languages but prevents subtle precision bugs.\n\n### Converting Between Types\n\nUse `int.to_string` and `float.to_string` to convert numbers to strings:\n\n```gleam\nimport gleam/int\nimport gleam/float\n\nlet age_str = int.to_string(42)       // \"42\"\nlet pi_str = float.to_string(3.14)    // \"3.14\"\n```\n\n### Your Task\n\nCreate variables for your name and your favorite number. Print them on separate lines in the format:\n```\nName: Lucy\nNumber: 7\n```",
+   "starterCode": "import gleam/io\nimport gleam/int\n\npub fn main() {\n\tlet name = \"Lucy\"\n\t// Create a variable for your favorite number\n\t// Print \"Name: \" followed by the name\n\t// Print \"Number: \" followed by the number\n}\n",
+   "solution": "import gleam/io\nimport gleam/int\n\npub fn main() {\n\tlet name = \"Lucy\"\n\tlet number = 7\n\tio.println(\"Name: \" <> name)\n\tio.println(\"Number: \" <> int.to_string(number))\n}\n",
+   "tests": [
+    {
+     "name": "prints name and number",
+     "expected": "Name: Lucy\nNumber: 7\n"
+    }
+   ]
+  },
+  {
+   "id": "functions",
+   "title": "Functions",
+   "chapterId": "foundations",
+   "content": "## Defining Functions\n\nFunctions in Gleam are declared with the `fn` keyword:\n\n```gleam\nfn add(a: Int, b: Int) -> Int {\n  a + b\n}\n```\n\nThe last expression in a function body is automatically returned. There is no `return` keyword.\n\n### Public Functions\n\nBy default, functions are private to their module. Use `pub` to make them accessible from other modules:\n\n```gleam\npub fn greet(name: String) -> String {\n  \"Hello, \" <> name <> \"!\"\n}\n```\n\n### Labeled Arguments\n\nGleam supports labeled arguments, which make function calls more readable:\n\n```gleam\npub fn replace(\n  in string: String,\n  each pattern: String,\n  with replacement: String,\n) -> String {\n  // ...\n}\n\n// Called with labels:\nreplace(in: \"hello world\", each: \"world\", with: \"gleam\")\n```\n\nThe label comes before the parameter name. At the call site, you use the label.\n\n### Anonymous Functions\n\nYou can create functions without names:\n\n```gleam\nlet double = fn(x: Int) -> Int { x * 2 }\ndouble(5)  // 10\n```\n\nAnonymous functions are commonly used with higher-order functions like `list.map`.\n\n### Multiple Expressions\n\nA function body can contain multiple expressions. Each expression except the last is evaluated for its side effects:\n\n```gleam\npub fn main() {\n  io.println(\"first\")\n  io.println(\"second\")\n  io.println(\"third\")\n}\n```\n\n### Your Task\n\nWrite a function called `greet` that takes a name and returns a greeting in the format `Hello, <name>!`. Use it in `main` to greet \"World\" and \"Gleam\" on separate lines.",
+   "starterCode": "import gleam/io\n\nfn greet(name: String) -> String {\n\t// Return a greeting string\n\t\"\"\n}\n\npub fn main() {\n\t// Use the greet function to print two greetings\n}\n",
+   "solution": "import gleam/io\n\nfn greet(name: String) -> String {\n\t\"Hello, \" <> name <> \"!\"\n}\n\npub fn main() {\n\tio.println(greet(\"World\"))\n\tio.println(greet(\"Gleam\"))\n}\n",
+   "tests": [
+    {
+     "name": "prints two greetings",
+     "expected": "Hello, World!\nHello, Gleam!\n"
+    }
+   ]
+  },
+  {
+   "id": "strings",
+   "title": "Strings",
+   "chapterId": "data-types",
+   "content": "## String Basics\n\nStrings in Gleam are UTF-8 encoded and immutable. They are created with double quotes:\n\n```gleam\nlet greeting = \"Hello, World!\"\n```\n\n### Concatenation with <>\n\nThe `<>` operator joins strings together:\n\n```gleam\nlet first = \"Hello\"\nlet second = \"World\"\nlet result = first <> \", \" <> second <> \"!\"\n// \"Hello, World!\"\n```\n\nThis is different from most languages which use `+` for string concatenation. The `<>` operator only works on strings -- you cannot accidentally concatenate a number with a string.\n\n### The String Module\n\nThe `gleam/string` module provides functions for working with strings:\n\n```gleam\nimport gleam/string\n\nstring.length(\"hello\")           // 5\nstring.uppercase(\"hello\")        // \"HELLO\"\nstring.lowercase(\"HELLO\")        // \"hello\"\nstring.reverse(\"hello\")          // \"olleh\"\nstring.contains(\"hello\", \"ell\")  // True\nstring.replace(\"hello\", \"l\", \"r\") // \"herro\"\nstring.trim(\"  hello  \")         // \"hello\"\n```\n\n### String Splitting and Joining\n\n```gleam\nstring.split(\"a,b,c\", \",\")       // [\"a\", \"b\", \"c\"]\nstring.join([\"a\", \"b\", \"c\"], \"-\") // \"a-b-c\"\n```\n\n### Inspecting Values\n\nThe `string.inspect` function converts any value to a debug string representation:\n\n```gleam\nstring.inspect(42)     // \"42\"\nstring.inspect(True)   // \"True\"\nstring.inspect([1, 2]) // \"[1, 2]\"\n```\n\n### Your Task\n\nWrite a function called `shout` that takes a string and returns it in uppercase with an exclamation mark at the end. Use it in `main` to shout \"hello\" and \"gleam\" on separate lines.",
+   "starterCode": "import gleam/io\nimport gleam/string\n\nfn shout(text: String) -> String {\n\t// Convert to uppercase and add \"!\"\n\t\"\"\n}\n\npub fn main() {\n\tio.println(shout(\"hello\"))\n\tio.println(shout(\"gleam\"))\n}\n",
+   "solution": "import gleam/io\nimport gleam/string\n\nfn shout(text: String) -> String {\n\tstring.uppercase(text) <> \"!\"\n}\n\npub fn main() {\n\tio.println(shout(\"hello\"))\n\tio.println(shout(\"gleam\"))\n}\n",
+   "tests": [
+    {
+     "name": "shouts hello and gleam",
+     "expected": "HELLO!\nGLEAM!\n"
+    }
+   ]
+  },
+  {
+   "id": "numbers",
+   "title": "Numbers",
+   "chapterId": "data-types",
+   "content": "## Integers and Floats\n\nGleam has two numeric types: `Int` and `Float`. They are completely separate -- you cannot mix them in expressions.\n\n### Integer Arithmetic\n\n```gleam\nlet a = 10\nlet b = 3\na + b   // 13\na - b   // 7\na * b   // 30\na / b   // 3  (integer division, truncates toward zero)\na % b   // 1  (remainder)\n```\n\nYou can use underscores for readability: `1_000_000`.\n\n### Float Arithmetic\n\nFloat operators have a `.` suffix:\n\n```gleam\nlet x = 10.0\nlet y = 3.0\nx +. y   // 13.0\nx -. y   // 7.0\nx *. y   // 30.0\nx /. y   // 3.333...\n```\n\n### The Int Module\n\nThe `gleam/int` module provides useful functions:\n\n```gleam\nimport gleam/int\n\nint.to_string(42)          // \"42\"\nint.to_float(42)           // 42.0\nint.max(10, 20)            // 20\nint.min(10, 20)            // 10\nint.is_even(4)             // True\nint.is_odd(3)              // True\nint.absolute_value(-5)     // 5\n```\n\n### The Float Module\n\n```gleam\nimport gleam/float\n\nfloat.to_string(3.14)        // \"3.14\"\nfloat.round(3.7)             // 4\nfloat.floor(3.7)             // 3.0\nfloat.ceiling(3.2)           // 4.0\nfloat.truncate(3.7)          // 3\n```\n\n### Comparison\n\nComparison operators work on both types, but you cannot compare an `Int` to a `Float`:\n\n```gleam\n1 < 2     // True\n1.0 <. 2.0 // True -- float comparisons use <. >. <=. >=.\n1 == 1    // True\n```\n\n### Your Task\n\nWrite a function called `describe_number` that takes an `Int` and returns:\n- `\"positive\"` if the number is greater than 0\n- `\"negative\"` if the number is less than 0\n- `\"zero\"` if the number is 0\n\nCall it in `main` with 42, -7, and 0, printing each result on a separate line.",
+   "starterCode": "import gleam/io\n\nfn describe_number(n: Int) -> String {\n\t// Return \"positive\", \"negative\", or \"zero\"\n\t\"\"\n}\n\npub fn main() {\n\tio.println(describe_number(42))\n\tio.println(describe_number(-7))\n\tio.println(describe_number(0))\n}\n",
+   "solution": "import gleam/io\n\nfn describe_number(n: Int) -> String {\n\tcase n > 0 {\n\t\tTrue -> \"positive\"\n\t\tFalse -> case n < 0 {\n\t\t\tTrue -> \"negative\"\n\t\t\tFalse -> \"zero\"\n\t\t}\n\t}\n}\n\npub fn main() {\n\tio.println(describe_number(42))\n\tio.println(describe_number(-7))\n\tio.println(describe_number(0))\n}\n",
+   "tests": [
+    {
+     "name": "describes positive, negative, and zero",
+     "expected": "positive\nnegative\nzero\n"
+    }
+   ]
+  },
+  {
+   "id": "recursion",
+   "title": "Recursion",
+   "chapterId": "control-flow",
+   "content": "## Recursion\n\nGleam has no `for` or `while` loops. Instead, you use **recursion** to repeat work. A recursive function calls itself with updated arguments until it reaches a **base case**.\n\n### Basic Recursion\n\nHere is a function that counts down from `n` to 1:\n\n```gleam\nfn countdown(n: Int) -> Nil {\n  case n <= 0 {\n    True -> Nil\n    False -> {\n      io.println(int.to_string(n))\n      countdown(n - 1)\n    }\n  }\n}\n```\n\nThe base case is `n <= 0`, which stops the recursion. Without a base case, the function would recurse forever and crash.\n\n### Accumulating Results\n\nYou can use an extra parameter (an **accumulator**) to build up a result:\n\n```gleam\nfn sum(n: Int, acc: Int) -> Int {\n  case n <= 0 {\n    True -> acc\n    False -> sum(n - 1, acc + n)\n  }\n}\n\n// sum(5, 0) => 15  (5 + 4 + 3 + 2 + 1)\n```\n\nThis style is called **tail recursion** because the recursive call is the last thing the function does. Gleam optimizes tail-recursive functions so they use constant stack space, just like a loop.\n\n### Looping with Recursion\n\nA common pattern is a `loop` helper that iterates from one value to another:\n\n```gleam\nfn loop(current: Int, max: Int) -> Nil {\n  case current > max {\n    True -> Nil\n    False -> {\n      io.println(int.to_string(current))\n      loop(current + 1, max)\n    }\n  }\n}\n```\n\nCalling `loop(1, 5)` prints 1 through 5, one per line.\n\n### Your Task\n\nWrite a function called `factorial` that takes an `Int` and returns its factorial as an `Int`. Recall that `factorial(0) = 1` and `factorial(n) = n * factorial(n - 1)`.\n\nPrint the factorial of 1, 5, and 10, each on a separate line.",
+   "starterCode": "import gleam/io\nimport gleam/int\n\nfn factorial(n: Int) -> Int {\n\t// Implement factorial using recursion\n\t0\n}\n\npub fn main() {\n\t// Print factorial of 1, 5, and 10\n}\n",
+   "solution": "import gleam/io\nimport gleam/int\n\nfn factorial(n: Int) -> Int {\n\tcase n <= 0 {\n\t\tTrue -> 1\n\t\tFalse -> n * factorial(n - 1)\n\t}\n}\n\npub fn main() {\n\tio.println(int.to_string(factorial(1)))\n\tio.println(int.to_string(factorial(5)))\n\tio.println(int.to_string(factorial(10)))\n}\n",
+   "tests": [
+    {
+     "name": "factorial of 1",
+     "expected": "1\n120\n3628800\n"
+    },
+    {
+     "name": "factorial of 5 via test code",
+     "code": "import gleam/io\nimport gleam/int\n\n{{FUNC}}\n\npub fn main() {\n\tio.println(int.to_string(factorial(5)))\n}\n",
+     "expected": "120\n"
+    },
+    {
+     "name": "factorial of 0 (base case)",
+     "code": "import gleam/io\nimport gleam/int\n\n{{FUNC}}\n\npub fn main() {\n\tio.println(int.to_string(factorial(0)))\n}\n",
+     "expected": "1\n"
+    }
+   ]
+  },
+  {
+   "id": "case-expressions",
+   "title": "Case Expressions",
+   "chapterId": "control-flow",
+   "content": "## Case Expressions\n\nGleam does not have `if/else` statements in the traditional sense. Instead, it uses `case` expressions for all branching logic:\n\n```gleam\ncase value {\n  pattern1 -> expression1\n  pattern2 -> expression2\n  _ -> default_expression\n}\n```\n\n### Matching on Values\n\nYou can match on specific values:\n\n```gleam\nfn describe_day(day: Int) -> String {\n  case day {\n    1 -> \"Monday\"\n    2 -> \"Tuesday\"\n    3 -> \"Wednesday\"\n    4 -> \"Thursday\"\n    5 -> \"Friday\"\n    6 -> \"Saturday\"\n    7 -> \"Sunday\"\n    _ -> \"Unknown\"\n  }\n}\n```\n\nThe `_` wildcard matches anything and acts as the default case.\n\n### Matching on Booleans\n\nSince Gleam has no `if/else`, you use `case` with booleans:\n\n```gleam\nlet message = case temperature > 30 {\n  True -> \"It's hot!\"\n  False -> \"It's fine.\"\n}\n```\n\n### Case Is an Expression\n\nEvery `case` returns a value, so you can bind the result to a variable:\n\n```gleam\nlet grade = case score {\n  score if score >= 90 -> \"A\"\n  score if score >= 80 -> \"B\"\n  score if score >= 70 -> \"C\"\n  _ -> \"F\"\n}\n```\n\n### Multiple Patterns\n\nYou can match multiple values at once using a tuple pattern:\n\n```gleam\ncase x, y {\n  0, 0 -> \"origin\"\n  0, _ -> \"y-axis\"\n  _, 0 -> \"x-axis\"\n  _, _ -> \"elsewhere\"\n}\n```\n\n### Guards\n\nYou can add conditions to patterns with `if`:\n\n```gleam\ncase number {\n  n if n > 0 -> \"positive\"\n  n if n < 0 -> \"negative\"\n  _ -> \"zero\"\n}\n```\n\n### Your Task\n\nUsing the recursion concepts from the previous lesson, write a FizzBuzz program.\n\nWrite a function called `fizzbuzz` that takes an `Int` and returns:\n- `\"FizzBuzz\"` if divisible by both 3 and 5\n- `\"Fizz\"` if divisible by 3\n- `\"Buzz\"` if divisible by 5\n- The number as a string otherwise\n\nUse a recursive `loop` helper to print the result for numbers 1 through 15, each on a separate line.",
+   "starterCode": "import gleam/io\nimport gleam/int\n\nfn fizzbuzz(n: Int) -> String {\n\t// Implement FizzBuzz\n\t\"\"\n}\n\npub fn main() {\n\t// Print fizzbuzz for 1 through 15\n}\n",
+   "solution": "import gleam/io\nimport gleam/int\n\nfn fizzbuzz(n: Int) -> String {\n\tcase n % 3, n % 5 {\n\t\t0, 0 -> \"FizzBuzz\"\n\t\t0, _ -> \"Fizz\"\n\t\t_, 0 -> \"Buzz\"\n\t\t_, _ -> int.to_string(n)\n\t}\n}\n\nfn loop(current: Int, max: Int) -> Nil {\n\tcase current > max {\n\t\tTrue -> Nil\n\t\tFalse -> {\n\t\t\tio.println(fizzbuzz(current))\n\t\t\tloop(current + 1, max)\n\t\t}\n\t}\n}\n\npub fn main() {\n\tloop(1, 15)\n}\n",
+   "tests": [
+    {
+     "name": "prints FizzBuzz for 1-15",
+     "expected": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz\n"
+    }
+   ]
+  },
+  {
+   "id": "pattern-matching",
+   "title": "Pattern Matching",
+   "chapterId": "control-flow",
+   "content": "## Destructuring with Patterns\n\nPattern matching in Gleam goes beyond simple value comparison. You can destructure complex data structures and bind parts to variables.\n\n### String Patterns\n\nYou can match on string prefixes:\n\n```gleam\ncase name {\n  \"Dr. \" <> rest -> \"Doctor: \" <> rest\n  \"Mr. \" <> rest -> \"Mister: \" <> rest\n  name -> \"Person: \" <> name\n}\n```\n\n### List Patterns\n\nYou can destructure lists to access their elements:\n\n```gleam\ncase my_list {\n  [] -> \"empty\"\n  [x] -> \"one element: \" <> int.to_string(x)\n  [x, y] -> \"two elements\"\n  [first, ..rest] -> \"first is \" <> int.to_string(first)\n}\n```\n\nThe `[first, ..rest]` pattern binds the first element and the remaining list.\n\n### Tuple Patterns\n\nTuples can be destructured in case expressions:\n\n```gleam\ncase #(x, y) {\n  #(0, 0) -> \"origin\"\n  #(x, 0) -> \"on x-axis\"\n  #(0, y) -> \"on y-axis\"\n  #(x, y) -> \"at point\"\n}\n```\n\n### Variable Binding\n\nWhen you use a name in a pattern, it binds the matched value:\n\n```gleam\ncase some_value {\n  value if value > 10 -> \"big: \" <> int.to_string(value)\n  value -> \"small: \" <> int.to_string(value)\n}\n```\n\n### Let Patterns\n\nYou can also pattern match in `let` bindings:\n\n```gleam\nlet #(first, second) = #(\"hello\", \"world\")\n// first = \"hello\", second = \"world\"\n```\n\n### Exhaustiveness\n\nGleam requires case expressions to be exhaustive -- you must handle every possible value. The compiler will tell you if you miss a case. This prevents bugs caused by unhandled scenarios.\n\n### Your Task\n\nWrite a function called `describe_list` that takes a list of integers and returns:\n- `\"empty\"` for an empty list\n- `\"singleton: <n>\"` for a list with one element\n- `\"pair: <a>, <b>\"` for a list with two elements\n- `\"long: starts with <n>\"` for a list with three or more elements\n\nPrint the result for four different lists.",
+   "starterCode": "import gleam/io\nimport gleam/int\n\nfn describe_list(items: List(Int)) -> String {\n\t// Use pattern matching on the list\n\t\"\"\n}\n\npub fn main() {\n\tio.println(describe_list([]))\n\tio.println(describe_list([42]))\n\tio.println(describe_list([1, 2]))\n\tio.println(describe_list([10, 20, 30]))\n}\n",
+   "solution": "import gleam/io\nimport gleam/int\n\nfn describe_list(items: List(Int)) -> String {\n\tcase items {\n\t\t[] -> \"empty\"\n\t\t[n] -> \"singleton: \" <> int.to_string(n)\n\t\t[a, b] -> \"pair: \" <> int.to_string(a) <> \", \" <> int.to_string(b)\n\t\t[n, ..] -> \"long: starts with \" <> int.to_string(n)\n\t}\n}\n\npub fn main() {\n\tio.println(describe_list([]))\n\tio.println(describe_list([42]))\n\tio.println(describe_list([1, 2]))\n\tio.println(describe_list([10, 20, 30]))\n}\n",
+   "tests": [
+    {
+     "name": "describes lists correctly",
+     "expected": "empty\nsingleton: 42\npair: 1, 2\nlong: starts with 10\n"
+    }
+   ]
+  },
+  {
+   "id": "lists",
+   "title": "Lists",
+   "chapterId": "collections",
+   "content": "## Lists in Gleam\n\nLists are ordered collections of values of the same type:\n\n```gleam\nlet numbers = [1, 2, 3, 4, 5]\nlet names = [\"Alice\", \"Bob\", \"Charlie\"]\nlet empty: List(Int) = []\n```\n\nLists in Gleam are linked lists -- they are efficient for prepending and pattern matching, but not for random access.\n\n### Prepending\n\nYou can add an element to the front of a list with `[x, ..rest]`:\n\n```gleam\nlet numbers = [2, 3, 4]\nlet more = [1, ..numbers]  // [1, 2, 3, 4]\n```\n\n### The List Module\n\nThe `gleam/list` module provides many useful functions:\n\n```gleam\nimport gleam/list\n\nlist.length([1, 2, 3])                    // 3\nlist.reverse([1, 2, 3])                   // [3, 2, 1]\nlist.contains([1, 2, 3], 2)               // True\nlist.append([1, 2], [3, 4])               // [1, 2, 3, 4]\nlist.flatten([[1, 2], [3, 4]])             // [1, 2, 3, 4]\nlist.first([1, 2, 3])                     // Ok(1)\nlist.rest([1, 2, 3])                      // Ok([2, 3])\nlist.sort([3, 1, 2], int.compare)         // [1, 2, 3]\nlist.unique([1, 2, 2, 3, 3])              // [1, 2, 3]\nlist.zip([1, 2], [\"a\", \"b\"])              // [#(1, \"a\"), #(2, \"b\")]\n```\n\n### Recursive Processing\n\nSince Gleam has no loops, you process lists with recursion or library functions:\n\n```gleam\nfn sum(numbers: List(Int)) -> Int {\n  case numbers {\n    [] -> 0\n    [first, ..rest] -> first + sum(rest)\n  }\n}\n```\n\n### Range-Like Behavior\n\nGleam does not have a range syntax. You can use `list.range`:\n\n```gleam\nlist.range(1, 5)  // [1, 2, 3, 4, 5]\n```\n\n### Your Task\n\nWrite a function called `sum` that takes a list of integers and returns their sum using recursion. Print the sum of `[1, 2, 3, 4, 5]` and the sum of an empty list.",
+   "starterCode": "import gleam/io\nimport gleam/int\n\nfn sum(numbers: List(Int)) -> Int {\n\t// Calculate the sum using recursion\n\t0\n}\n\npub fn main() {\n\tio.println(int.to_string(sum([1, 2, 3, 4, 5])))\n\tio.println(int.to_string(sum([])))\n}\n",
+   "solution": "import gleam/io\nimport gleam/int\n\nfn sum(numbers: List(Int)) -> Int {\n\tcase numbers {\n\t\t[] -> 0\n\t\t[first, ..rest] -> first + sum(rest)\n\t}\n}\n\npub fn main() {\n\tio.println(int.to_string(sum([1, 2, 3, 4, 5])))\n\tio.println(int.to_string(sum([])))\n}\n",
+   "tests": [
+    {
+     "name": "sums lists correctly",
+     "expected": "15\n0\n"
+    }
+   ]
+  },
+  {
+   "id": "tuples",
+   "title": "Tuples",
+   "chapterId": "collections",
+   "content": "## Tuples\n\nTuples are fixed-size collections that can hold values of different types:\n\n```gleam\nlet pair = #(1, \"hello\")\nlet triple = #(True, 42, \"world\")\n```\n\nUnlike lists, tuples can contain mixed types and have a fixed size known at compile time.\n\n### Accessing Tuple Elements\n\nUse pattern matching to access tuple elements:\n\n```gleam\nlet point = #(3, 4)\nlet #(x, y) = point\n// x = 3, y = 4\n```\n\nYou can also access elements by index with `.0`, `.1`, etc.:\n\n```gleam\nlet point = #(3, 4)\npoint.0  // 3\npoint.1  // 4\n```\n\n### Multiple Return Values\n\nTuples are commonly used to return multiple values from a function:\n\n```gleam\nfn min_max(numbers: List(Int)) -> #(Int, Int) {\n  // Return both minimum and maximum\n  #(minimum, maximum)\n}\n\nlet #(min, max) = min_max([3, 1, 4, 1, 5])\n```\n\n### Pattern Matching with Tuples\n\nYou can pattern match on tuples in case expressions:\n\n```gleam\ncase #(status, value) {\n  #(\"ok\", v) -> \"Success: \" <> v\n  #(\"error\", msg) -> \"Error: \" <> msg\n  #(_, _) -> \"Unknown\"\n}\n```\n\n### The Pair Module\n\nThe `gleam/pair` module provides utilities for 2-element tuples:\n\n```gleam\nimport gleam/pair\n\npair.first(#(1, \"a\"))      // 1\npair.second(#(1, \"a\"))     // \"a\"\npair.swap(#(1, \"a\"))       // #(\"a\", 1)\npair.map_first(#(1, \"a\"), fn(x) { x + 1 })  // #(2, \"a\")\n```\n\n### Your Task\n\nWrite a function called `swap` that takes a tuple of two strings and returns them swapped. Write another function called `format_pair` that takes a `#(String, String)` tuple and returns it as `\"(first, second)\"`.\n\nPrint the formatted original and swapped pairs.",
+   "starterCode": "import gleam/io\n\nfn swap(pair: #(String, String)) -> #(String, String) {\n\t// Swap the elements\n\t#(\"\", \"\")\n}\n\nfn format_pair(pair: #(String, String)) -> String {\n\t// Format as \"(first, second)\"\n\t\"\"\n}\n\npub fn main() {\n\tlet pair = #(\"hello\", \"world\")\n\tio.println(format_pair(pair))\n\tio.println(format_pair(swap(pair)))\n}\n",
+   "solution": "import gleam/io\n\nfn swap(pair: #(String, String)) -> #(String, String) {\n\tlet #(a, b) = pair\n\t#(b, a)\n}\n\nfn format_pair(pair: #(String, String)) -> String {\n\tlet #(a, b) = pair\n\t\"(\" <> a <> \", \" <> b <> \")\"\n}\n\npub fn main() {\n\tlet pair = #(\"hello\", \"world\")\n\tio.println(format_pair(pair))\n\tio.println(format_pair(swap(pair)))\n}\n",
+   "tests": [
+    {
+     "name": "formats and swaps pairs",
+     "expected": "(hello, world)\n(world, hello)\n"
+    }
+   ]
+  },
+  {
+   "id": "custom-types",
+   "title": "Custom Types",
+   "chapterId": "custom-types",
+   "content": "## Defining Custom Types\n\nCustom types in Gleam are sum types (also called algebraic data types or tagged unions). They let you define a type that can be one of several variants:\n\n```gleam\npub type Season {\n  Spring\n  Summer\n  Autumn\n  Winter\n}\n```\n\nEach variant is a constructor. You create values by calling the constructor:\n\n```gleam\nlet current = Summer\n```\n\n### Variants with Data\n\nVariants can carry data:\n\n```gleam\npub type Shape {\n  Circle(radius: Float)\n  Rectangle(width: Float, height: Float)\n  Triangle(base: Float, height: Float)\n}\n```\n\nYou create them by passing arguments:\n\n```gleam\nlet s = Circle(radius: 5.0)\nlet r = Rectangle(width: 10.0, height: 20.0)\n```\n\n### Matching on Custom Types\n\nUse `case` to handle each variant:\n\n```gleam\nfn describe(shape: Shape) -> String {\n  case shape {\n    Circle(radius: r) -> \"circle with radius \" <> float.to_string(r)\n    Rectangle(width: w, height: h) -> \"rectangle \" <> float.to_string(w) <> \"x\" <> float.to_string(h)\n    Triangle(..) -> \"triangle\"\n  }\n}\n```\n\nThe `..` pattern ignores all fields of a variant.\n\n### The Power of Sum Types\n\nSum types make impossible states impossible. Consider representing a traffic light:\n\n```gleam\npub type Light {\n  Red\n  Yellow\n  Green\n}\n```\n\nThere is no way to create an invalid light color. The type system guarantees correctness.\n\n### Your Task\n\nDefine a `Direction` type with four variants: `North`, `South`, `East`, `West`. Write a function `opposite` that returns the opposite direction. Print the opposite of each direction.",
+   "starterCode": "import gleam/io\n\npub type Direction {\n\t// Define the four directions\n}\n\nfn opposite(dir: Direction) -> Direction {\n\t// Return the opposite direction\n\tNorth\n}\n\nfn to_string(dir: Direction) -> String {\n\tcase dir {\n\t\tNorth -> \"North\"\n\t\tSouth -> \"South\"\n\t\tEast -> \"East\"\n\t\tWest -> \"West\"\n\t}\n}\n\npub fn main() {\n\tio.println(to_string(opposite(North)))\n\tio.println(to_string(opposite(South)))\n\tio.println(to_string(opposite(East)))\n\tio.println(to_string(opposite(West)))\n}\n",
+   "solution": "import gleam/io\n\npub type Direction {\n\tNorth\n\tSouth\n\tEast\n\tWest\n}\n\nfn opposite(dir: Direction) -> Direction {\n\tcase dir {\n\t\tNorth -> South\n\t\tSouth -> North\n\t\tEast -> West\n\t\tWest -> East\n\t}\n}\n\nfn to_string(dir: Direction) -> String {\n\tcase dir {\n\t\tNorth -> \"North\"\n\t\tSouth -> \"South\"\n\t\tEast -> \"East\"\n\t\tWest -> \"West\"\n\t}\n}\n\npub fn main() {\n\tio.println(to_string(opposite(North)))\n\tio.println(to_string(opposite(South)))\n\tio.println(to_string(opposite(East)))\n\tio.println(to_string(opposite(West)))\n}\n",
+   "tests": [
+    {
+     "name": "returns opposite directions",
+     "expected": "South\nNorth\nWest\nEast\n"
+    }
+   ]
+  },
+  {
+   "id": "records",
+   "title": "Records",
+   "chapterId": "custom-types",
+   "content": "## Records\n\nRecords in Gleam are custom types with a single variant that has labeled fields:\n\n```gleam\npub type Person {\n  Person(name: String, age: Int)\n}\n```\n\nThe type name and constructor name are the same. You create a record by calling the constructor:\n\n```gleam\nlet alice = Person(name: \"Alice\", age: 30)\n```\n\n### Accessing Fields\n\nYou can access fields with dot notation:\n\n```gleam\nalice.name  // \"Alice\"\nalice.age   // 30\n```\n\n### Updating Records\n\nSince all data is immutable, you create new records with updated fields using the spread syntax:\n\n```gleam\nlet older_alice = Person(..alice, age: alice.age + 1)\n```\n\nThe `..alice` copies all fields from `alice`, then `age: alice.age + 1` overrides the age.\n\n### Pattern Matching on Records\n\nYou can destructure records in case expressions and let bindings:\n\n```gleam\nlet Person(name: name, age: age) = alice\n// name = \"Alice\", age = 30\n\ncase person {\n  Person(name: \"Admin\", ..) -> \"admin user\"\n  Person(name: name, age: age) if age >= 18 -> name <> \" is an adult\"\n  Person(name: name, ..) -> name <> \" is a minor\"\n}\n```\n\n### Records with Multiple Variants\n\nA custom type can have multiple variants, each with their own fields:\n\n```gleam\npub type Animal {\n  Dog(name: String, breed: String)\n  Cat(name: String, indoor: Bool)\n  Fish(name: String, species: String)\n}\n```\n\n### Your Task\n\nDefine a `Rectangle` record type with `width` and `height` fields (both `Int`). Write a function `area` that calculates the area, and a function `describe` that returns a string in the format `\"<width>x<height> (area: <area>)\"`. Print descriptions for two rectangles.",
+   "starterCode": "import gleam/io\nimport gleam/int\n\npub type Rectangle {\n\t// Define the Rectangle type\n}\n\nfn area(rect: Rectangle) -> Int {\n\t// Calculate the area\n\t0\n}\n\nfn describe(rect: Rectangle) -> String {\n\t// Return \"<width>x<height> (area: <area>)\"\n\t\"\"\n}\n\npub fn main() {\n\tlet a = Rectangle(width: 5, height: 3)\n\tlet b = Rectangle(width: 10, height: 7)\n\tio.println(describe(a))\n\tio.println(describe(b))\n}\n",
+   "solution": "import gleam/io\nimport gleam/int\n\npub type Rectangle {\n\tRectangle(width: Int, height: Int)\n}\n\nfn area(rect: Rectangle) -> Int {\n\trect.width * rect.height\n}\n\nfn describe(rect: Rectangle) -> String {\n\tint.to_string(rect.width)\n\t<> \"x\"\n\t<> int.to_string(rect.height)\n\t<> \" (area: \"\n\t<> int.to_string(area(rect))\n\t<> \")\"\n}\n\npub fn main() {\n\tlet a = Rectangle(width: 5, height: 3)\n\tlet b = Rectangle(width: 10, height: 7)\n\tio.println(describe(a))\n\tio.println(describe(b))\n}\n",
+   "tests": [
+    {
+     "name": "describes rectangles with area",
+     "expected": "5x3 (area: 15)\n10x7 (area: 70)\n"
+    }
+   ]
+  },
+  {
+   "id": "generic-types",
+   "title": "Generic Types",
+   "chapterId": "custom-types",
+   "content": "## Type Parameters\n\nGeneric types let you write code that works with any type. You define them using type parameters in parentheses:\n\n```gleam\npub type Box(a) {\n  Box(value: a)\n}\n```\n\nThe `a` is a type parameter. You can create boxes containing any type:\n\n```gleam\nlet int_box = Box(value: 42)         // Box(Int)\nlet str_box = Box(value: \"hello\")    // Box(String)\n```\n\n### Generic Functions\n\nFunctions can also use type parameters:\n\n```gleam\nfn identity(x: a) -> a {\n  x\n}\n\nfn apply(value: a, f: fn(a) -> b) -> b {\n  f(value)\n}\n```\n\nThe type parameter `a` means \"any type.\" The compiler ensures consistency -- if a function takes `a` and returns `a`, both must be the same type.\n\n### Built-in Generic Types\n\nSeveral built-in types are generic:\n\n- `List(a)` -- a list of any type\n- `Result(value, error)` -- success or failure with typed values\n- `Option(a)` -- a value that may or may not exist\n\n### Multiple Type Parameters\n\nTypes can have multiple parameters:\n\n```gleam\npub type Pair(a, b) {\n  Pair(first: a, second: b)\n}\n\nlet p = Pair(first: 1, second: \"hello\")  // Pair(Int, String)\n```\n\n### Pattern Matching on Generic Types\n\nPattern matching works the same way with generic types:\n\n```gleam\nfn unwrap_or(box: Box(a), default: a) -> a {\n  case box {\n    Box(value: v) -> v\n  }\n}\n```\n\n### Your Task\n\nDefine a generic `Wrapper` type with a `value` field. Write a function `wrap` that takes a value and returns it wrapped, and a function `map_wrapper` that applies a function to the wrapped value. Use them to wrap an integer, double it, and print the result.",
+   "starterCode": "import gleam/io\nimport gleam/int\n\npub type Wrapper(a) {\n\t// Define the Wrapper type\n}\n\nfn wrap(value: a) -> Wrapper(a) {\n\t// Wrap the value\n\tWrapper(value: value)\n}\n\nfn map_wrapper(wrapper: Wrapper(a), f: fn(a) -> b) -> Wrapper(b) {\n\t// Apply f to the wrapped value\n\tWrapper(value: f(wrapper.value))\n}\n\npub fn main() {\n\tlet w = wrap(21)\n\tlet doubled = map_wrapper(w, fn(x) { x * 2 })\n\tio.println(int.to_string(doubled.value))\n}\n",
+   "solution": "import gleam/io\nimport gleam/int\n\npub type Wrapper(a) {\n\tWrapper(value: a)\n}\n\nfn wrap(value: a) -> Wrapper(a) {\n\tWrapper(value: value)\n}\n\nfn map_wrapper(wrapper: Wrapper(a), f: fn(a) -> b) -> Wrapper(b) {\n\tWrapper(value: f(wrapper.value))\n}\n\npub fn main() {\n\tlet w = wrap(21)\n\tlet doubled = map_wrapper(w, fn(x) { x * 2 })\n\tio.println(int.to_string(doubled.value))\n}\n",
+   "tests": [
+    {
+     "name": "wraps and maps correctly",
+     "expected": "42\n"
+    }
+   ]
+  },
+  {
+   "id": "result-type",
+   "title": "The Result Type",
+   "chapterId": "error-handling",
+   "content": "## Error Handling with Result\n\nGleam has no exceptions. Instead, functions that can fail return a `Result` type:\n\n```gleam\npub type Result(value, error) {\n  Ok(value)\n  Error(error)\n}\n```\n\nA `Result` is either `Ok` with a success value, or `Error` with an error value.\n\n### Returning Results\n\n```gleam\nfn divide(a: Int, b: Int) -> Result(Int, String) {\n  case b {\n    0 -> Error(\"division by zero\")\n    _ -> Ok(a / b)\n  }\n}\n```\n\n### Handling Results\n\nUse `case` to handle both outcomes:\n\n```gleam\ncase divide(10, 3) {\n  Ok(value) -> io.println(\"Result: \" <> int.to_string(value))\n  Error(msg) -> io.println(\"Error: \" <> msg)\n}\n```\n\n### The Result Module\n\nThe `gleam/result` module provides functions for working with results:\n\n```gleam\nimport gleam/result\n\n// Transform the Ok value\nresult.map(Ok(5), fn(x) { x * 2 })           // Ok(10)\nresult.map(Error(\"oops\"), fn(x) { x * 2 })   // Error(\"oops\")\n\n// Chain operations that return Results\nresult.try(Ok(5), fn(x) { Ok(x * 2) })       // Ok(10)\nresult.try(Error(\"oops\"), fn(x) { Ok(x * 2) }) // Error(\"oops\")\n\n// Provide a default value\nresult.unwrap(Ok(5), 0)          // 5\nresult.unwrap(Error(\"oops\"), 0)  // 0\n```\n\n### Chaining with result.try\n\n`result.try` is key for chaining operations. If any step returns `Error`, the chain short-circuits:\n\n```gleam\nfn process() -> Result(Int, String) {\n  result.try(parse_int(\"42\"), fn(x) {\n    result.try(divide(x, 2), fn(y) {\n      Ok(y + 1)\n    })\n  })\n}\n```\n\nThis nesting can get deep, which is why Gleam provides the `use` expression (next lesson).\n\n### Your Task\n\nWrite a function called `safe_divide` that takes two integers and returns `Result(Int, String)`. It should return `Error(\"division by zero\")` when the divisor is 0, otherwise `Ok` with the result.\n\nWrite a function called `try_divide_and_add` that divides `a` by `b`, then adds `c` to the result using `result.map`. Print the results for `(10, 2, 3)` and `(10, 0, 3)`.",
+   "starterCode": "import gleam/io\nimport gleam/int\nimport gleam/result\n\nfn safe_divide(a: Int, b: Int) -> Result(Int, String) {\n\t// Return Ok or Error\n\tOk(0)\n}\n\nfn try_divide_and_add(a: Int, b: Int, c: Int) -> Result(Int, String) {\n\t// Divide a by b, then add c\n\tOk(0)\n}\n\nfn print_result(r: Result(Int, String)) -> Nil {\n\tcase r {\n\t\tOk(value) -> io.println(\"Ok: \" <> int.to_string(value))\n\t\tError(msg) -> io.println(\"Error: \" <> msg)\n\t}\n}\n\npub fn main() {\n\tprint_result(try_divide_and_add(10, 2, 3))\n\tprint_result(try_divide_and_add(10, 0, 3))\n}\n",
+   "solution": "import gleam/io\nimport gleam/int\nimport gleam/result\n\nfn safe_divide(a: Int, b: Int) -> Result(Int, String) {\n\tcase b {\n\t\t0 -> Error(\"division by zero\")\n\t\t_ -> Ok(a / b)\n\t}\n}\n\nfn try_divide_and_add(a: Int, b: Int, c: Int) -> Result(Int, String) {\n\tsafe_divide(a, b)\n\t|> result.map(fn(x) { x + c })\n}\n\nfn print_result(r: Result(Int, String)) -> Nil {\n\tcase r {\n\t\tOk(value) -> io.println(\"Ok: \" <> int.to_string(value))\n\t\tError(msg) -> io.println(\"Error: \" <> msg)\n\t}\n}\n\npub fn main() {\n\tprint_result(try_divide_and_add(10, 2, 3))\n\tprint_result(try_divide_and_add(10, 0, 3))\n}\n",
+   "tests": [
+    {
+     "name": "handles division results",
+     "expected": "Ok: 8\nError: division by zero\n"
+    }
+   ]
+  },
+  {
+   "id": "use-expressions",
+   "title": "Use Expressions",
+   "chapterId": "error-handling",
+   "content": "## The Use Expression\n\nGleam's `use` expression is syntactic sugar for callback-based patterns. It flattens nested callbacks into sequential-looking code.\n\n### The Problem\n\nChaining `result.try` calls leads to deeply nested code:\n\n```gleam\nfn process() -> Result(Int, String) {\n  result.try(step_one(), fn(a) {\n    result.try(step_two(a), fn(b) {\n      result.try(step_three(b), fn(c) {\n        Ok(c + 1)\n      })\n    })\n  })\n}\n```\n\n### The Solution: use\n\nThe `use` expression flattens this into:\n\n```gleam\nfn process() -> Result(Int, String) {\n  use a <- result.try(step_one())\n  use b <- result.try(step_two(a))\n  use c <- result.try(step_three(b))\n  Ok(c + 1)\n}\n```\n\nEach `use` line binds the success value. If any step returns `Error`, execution stops and the error propagates.\n\n### How It Works\n\n`use x <- f(arg)` is syntactic sugar for `f(arg, fn(x) { ... })`. The rest of the function body becomes the callback. The function `f` must accept a callback as its last argument.\n\n### use with Other Functions\n\n`use` is not limited to `result.try`. Any function that takes a callback as its last argument works:\n\n```gleam\nimport gleam/bool\n\n// bool.guard runs the callback only if the condition is False\nuse <- bool.guard(when: list.is_empty(items), return: 0)\n// This code only runs if items is not empty\ncalculate_sum(items)\n```\n\n### use with Multiple Values\n\nSome callbacks receive multiple values:\n\n```gleam\nuse first, rest <- pop_front(my_list)\n// first and rest are now available\n```\n\n### Your Task\n\nWrite a function `parse_and_add` that takes two strings, parses each as an integer using `int.parse`, and returns their sum. Use `use` with `result.try` to chain the operations. If either string is not a valid integer, return an error.\n\nPrint the results for `(\"10\", \"20\")` and `(\"10\", \"abc\")`.",
+   "starterCode": "import gleam/io\nimport gleam/int\nimport gleam/result\n\nfn parse_and_add(a: String, b: String) -> Result(Int, Nil) {\n\t// Parse both strings and add them using use\n\tOk(0)\n}\n\nfn print_result(r: Result(Int, Nil)) -> Nil {\n\tcase r {\n\t\tOk(value) -> io.println(\"Ok: \" <> int.to_string(value))\n\t\tError(_) -> io.println(\"Error: not a number\")\n\t}\n}\n\npub fn main() {\n\tprint_result(parse_and_add(\"10\", \"20\"))\n\tprint_result(parse_and_add(\"10\", \"abc\"))\n}\n",
+   "solution": "import gleam/io\nimport gleam/int\nimport gleam/result\n\nfn parse_and_add(a: String, b: String) -> Result(Int, Nil) {\n\tuse x <- result.try(int.parse(a))\n\tuse y <- result.try(int.parse(b))\n\tOk(x + y)\n}\n\nfn print_result(r: Result(Int, Nil)) -> Nil {\n\tcase r {\n\t\tOk(value) -> io.println(\"Ok: \" <> int.to_string(value))\n\t\tError(_) -> io.println(\"Error: not a number\")\n\t}\n}\n\npub fn main() {\n\tprint_result(parse_and_add(\"10\", \"20\"))\n\tprint_result(parse_and_add(\"10\", \"abc\"))\n}\n",
+   "tests": [
+    {
+     "name": "parses and adds or returns error",
+     "expected": "Ok: 30\nError: not a number\n"
+    }
+   ]
+  },
+  {
+   "id": "pipe-operator",
+   "title": "The Pipe Operator",
+   "chapterId": "functional-patterns",
+   "content": "## The Pipe Operator |>\n\nThe pipe operator `|>` passes the result of one expression as the first argument to the next function. It turns nested function calls into a readable chain.\n\n### Without Pipes\n\nNested calls are read from the inside out:\n\n```gleam\nstring.join(list.map(string.split(\"hello world\", \" \"), string.uppercase), \"-\")\n```\n\n### With Pipes\n\nPipes read left to right, top to bottom:\n\n```gleam\n\"hello world\"\n|> string.split(\" \")\n|> list.map(string.uppercase)\n|> string.join(\"-\")\n// \"HELLO-WORLD\"\n```\n\nEach line takes the result of the previous line and passes it as the first argument.\n\n### How It Works\n\n`a |> f(b, c)` is equivalent to `f(a, b, c)`. The left side becomes the first argument.\n\n```gleam\n// These are equivalent:\nstring.length(\"hello\")\n\"hello\" |> string.length\n\n// These are equivalent:\nstring.replace(\"hello world\", \"world\", \"gleam\")\n\"hello world\" |> string.replace(\"world\", \"gleam\")\n```\n\n### Pipes with Anonymous Functions\n\nIf you need to pass the piped value to a different position, use an anonymous function:\n\n```gleam\n10\n|> fn(x) { int.to_string(x) }\n|> io.println\n```\n\n### Building Data Pipelines\n\nPipes are especially powerful for data transformation:\n\n```gleam\n[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\n|> list.filter(int.is_even)\n|> list.map(fn(x) { x * x })\n|> list.fold(0, fn(acc, x) { acc + x })\n// 220\n```\n\n### Your Task\n\nUse the pipe operator to transform the string `\"the quick brown fox\"`:\n1. Split it by spaces\n2. Map each word to uppercase\n3. Join with `\" \"`\n\nPrint the result.",
+   "starterCode": "import gleam/io\nimport gleam/string\nimport gleam/list\n\npub fn main() {\n\t// Transform \"the quick brown fox\" using pipes\n}\n",
+   "solution": "import gleam/io\nimport gleam/string\nimport gleam/list\n\npub fn main() {\n\t\"the quick brown fox\"\n\t|> string.split(\" \")\n\t|> list.map(string.uppercase)\n\t|> string.join(\" \")\n\t|> io.println\n}\n",
+   "tests": [
+    {
+     "name": "pipes string transformation",
+     "expected": "THE QUICK BROWN FOX\n"
+    }
+   ]
+  },
+  {
+   "id": "higher-order-functions",
+   "title": "Higher-Order Functions",
+   "chapterId": "functional-patterns",
+   "content": "## Higher-Order Functions\n\nA higher-order function is a function that takes other functions as arguments or returns functions. Gleam uses them extensively instead of loops.\n\n### Anonymous Functions\n\nYou create anonymous functions with the `fn` keyword:\n\n```gleam\nlet double = fn(x: Int) -> Int { x * 2 }\ndouble(5)  // 10\n```\n\n### list.map\n\nTransforms every element in a list:\n\n```gleam\nlist.map([1, 2, 3], fn(x) { x * 2 })       // [2, 4, 6]\nlist.map([\"a\", \"b\"], string.uppercase)       // [\"A\", \"B\"]\n```\n\n### list.filter\n\nKeeps only elements that satisfy a condition:\n\n```gleam\nlist.filter([1, 2, 3, 4, 5], fn(x) { x > 3 })    // [4, 5]\nlist.filter([1, 2, 3, 4], int.is_even)              // [2, 4]\n```\n\n### list.fold\n\nReduces a list to a single value by applying a function to each element and an accumulator:\n\n```gleam\n// Sum: start at 0, add each element\nlist.fold([1, 2, 3, 4, 5], 0, fn(acc, x) { acc + x })\n// 15\n\n// Product: start at 1, multiply each element\nlist.fold([1, 2, 3, 4, 5], 1, fn(acc, x) { acc * x })\n// 120\n\n// Build a string\nlist.fold([\"a\", \"b\", \"c\"], \"\", fn(acc, x) { acc <> x })\n// \"abc\"\n```\n\nThe accumulator `acc` starts with the initial value and is updated by the function for each element.\n\n### list.each\n\nRuns a side effect for each element (returns `Nil`):\n\n```gleam\nlist.each([1, 2, 3], fn(x) {\n  io.println(int.to_string(x))\n})\n```\n\n### Combining Higher-Order Functions\n\nThe real power comes from combining these functions:\n\n```gleam\n// Sum of squares of even numbers\n[1, 2, 3, 4, 5, 6]\n|> list.filter(int.is_even)\n|> list.map(fn(x) { x * x })\n|> list.fold(0, fn(acc, x) { acc + x })\n// 56\n```\n\n### Function References\n\nYou can pass named functions directly -- no need for wrappers:\n\n```gleam\nlist.map([\"hello\", \"world\"], string.uppercase)\n// Same as: list.map([\"hello\", \"world\"], fn(s) { string.uppercase(s) })\n```\n\n### Your Task\n\nGiven a list of integers from 1 to 10, use `list.filter` to keep only the odd numbers, then use `list.map` to triple each one, and finally use `list.fold` to sum them all. Print the result.\n\nThe odd numbers are 1, 3, 5, 7, 9. Tripled: 3, 9, 15, 21, 27. Sum: 75.",
+   "starterCode": "import gleam/io\nimport gleam/int\nimport gleam/list\n\npub fn main() {\n\t// Filter odd, triple, then sum [1..10]\n}\n",
+   "solution": "import gleam/io\nimport gleam/int\nimport gleam/list\n\npub fn main() {\n\tlet result =\n\t\t[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\n\t\t|> list.filter(int.is_odd)\n\t\t|> list.map(fn(x) { x * 3 })\n\t\t|> list.fold(0, fn(acc, x) { acc + x })\n\tio.println(int.to_string(result))\n}\n",
+   "tests": [
+    {
+     "name": "filters, maps, and folds correctly",
+     "expected": "75\n"
+    }
+   ]
+  }
+ ]
+}

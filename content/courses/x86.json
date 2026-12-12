@@ -1,0 +1,251 @@
+{
+ "id": "x86",
+ "title": "x86",
+ "description": "Learn why x86_64 Assembly is worth learning and what this interactive course covers.",
+ "icon": "<svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" class=\"shrink-0 text-muted-foreground/40 transition-all group-hover:text-foreground group-hover:translate-x-0.5\"><path d=\"M6 3.5L10.5 8L6 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+ "language": "x86",
+ "runtimeLabel": "x86_64 runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "basics",
+   "title": "Basics"
+  },
+  {
+   "id": "arithmetic",
+   "title": "Arithmetic"
+  },
+  {
+   "id": "control-flow",
+   "title": "Control Flow"
+  },
+  {
+   "id": "functions",
+   "title": "Functions"
+  },
+  {
+   "id": "advanced",
+   "title": "Advanced"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why x86_64 Assembly?\n\nx86_64 (AMD64) is the dominant architecture for desktops, laptops, and servers. It powers virtually every PC, every cloud instance on AWS/GCP/Azure, and most supercomputers. Understanding x86_64 assembly gives you direct insight into how the software you use every day actually runs on the hardware.\n\n- **The architecture that runs the world** -- From gaming PCs to data centers, x86_64 is everywhere.\n- **Essential for systems programming** -- Operating systems, compilers, and debuggers all operate at the assembly level.\n- **Performance optimization** -- Understanding assembly lets you write faster code and interpret compiler output.\n- **Security research** -- Reverse engineering, exploit development, and malware analysis all require assembly knowledge.\n\n### What You Will Learn\n\nThis course covers x86_64 assembly in Intel syntax:\n\n1. **Registers and data movement** -- MOV, LEA, PUSH, POP\n2. **Arithmetic** -- ADD, SUB, MUL, DIV, bitwise operations\n3. **Control flow** -- CMP, conditional jumps, loops\n4. **Functions** -- CALL, RET, the System V calling convention\n5. **String operations** -- Byte-level memory access and manipulation\n\n### How This Course Works\n\nEach lesson explains a concept, shows examples, and gives you a coding exercise. Your code runs directly in the browser using a custom x86_64 interpreter -- no native toolchain required.\n\nLet's get started.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## Congratulations\n\nYou have completed all 15 lessons. You now understand x86_64 registers, memory addressing, arithmetic, control flow, functions, and string manipulation in assembly.\n\nThat is a real accomplishment. x86_64 assembly is one of the most complex instruction sets in use today, and you have built a solid foundation.\n\n## What to Explore Next\n\n- **More syscalls** -- Linux has hundreds of syscalls: open, read, mmap, socket, ioctl, and more.\n- **SSE/AVX** -- x86_64 SIMD instructions for parallel data processing.\n- **x87 FPU** -- Legacy floating-point instructions still used in some contexts.\n- **Inline assembly** -- Embed assembly in C/C++ code using GCC's asm syntax.\n- **Performance optimization** -- Instruction scheduling, cache effects, branch prediction, and micro-op fusion.\n\n## Build Something\n\n- **A simple shell** -- Read commands, fork processes, execute programs using only syscalls.\n- **A bootloader** -- Write bare-metal x86_64 code that runs before the OS.\n- **An ELF parser** -- Read and understand the binary format that Linux executables use.\n- **Optimize a hot loop** -- Take a C function, look at the compiler output (`gcc -S`), and hand-optimize it.\n\n## References\n\n- [Intel 64 and IA-32 Architectures Software Developer's Manual](https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html) -- the definitive reference.\n- [x86 and amd64 Instruction Reference](https://www.felixcloutier.com/x86/) -- searchable instruction reference.\n- [Agner Fog's Optimization Manuals](https://www.agner.org/optimize/) -- the gold standard for x86 performance optimization.\n- *Computer Systems: A Programmer's Perspective* by Bryant and O'Hallaron -- excellent textbook covering x86_64 assembly in depth.\n"
+ },
+ "lessons": [
+  {
+   "id": "hello-x86",
+   "title": "Hello, x86_64!",
+   "chapterId": "basics",
+   "content": "## Your First x86_64 Program\n\nx86_64 (also called AMD64) is the dominant desktop and server processor architecture. It powers nearly every laptop, desktop, and cloud server you use. Learning x86_64 assembly gives you a direct view into how your computer really works.\n\n### Program Structure\n\nAn x86_64 assembly program in Intel syntax has two main sections:\n\n- **`section .data`** -- holds your data (strings, numbers, buffers)\n- **`section .text`** -- holds your code (instructions)\n\nThe `_start` label marks where execution begins. The `global _start` directive makes it visible to the system.\n\n### Registers\n\nx86_64 has 16 general-purpose 64-bit registers:\n\n| Register | Typical Use |\n|----------|-------------|\n| `rax` | Return value, syscall number |\n| `rbx` | Callee-saved general purpose |\n| `rcx` | Counter for loops |\n| `rdx` | Syscall arg 3, I/O |\n| `rsi` | Syscall arg 2 (source index) |\n| `rdi` | Syscall arg 1 (destination index) |\n| `rsp` | Stack pointer |\n| `rbp` | Base pointer (frame pointer) |\n| `r8`-`r15` | Additional general purpose |\n\n### Linux x86_64 Syscalls\n\nOn Linux x86_64, you invoke a syscall by:\n\n1. Setting `rax` to the syscall number\n2. Setting arguments in `rdi`, `rsi`, `rdx`, `r10`, `r8`, `r9`\n3. Executing the `syscall` instruction\n\nFor `sys_write` (syscall 1):\n- `rdi` = file descriptor (1 = stdout)\n- `rsi` = pointer to the string in memory\n- `rdx` = length of the string\n\nFor `sys_exit` (syscall 60):\n- `rdi` = exit code\n\n### Loading Addresses\n\nTo load the address of a data label into a register, use `lea` (load effective address):\n\n```asm\nlea rsi, [msg]    ; rsi now holds the address of msg\n```\n\n### Your Task\n\nWrite a program that prints exactly `Hello, x86_64!\\n` (15 characters) to stdout using the `write` syscall, then exits with code 0.",
+   "starterCode": "section .data\nmsg db \"Hello, x86_64!\", 10\n\nsection .text\nglobal _start\n_start:\n\t; Set up the write syscall\n\t; rax = 1 (sys_write)\n\t; rdi = 1 (stdout)\n\t; rsi = address of msg\n\t; rdx = 15 (length)\n\t; syscall\n\n\t; Then exit with code 0\n\t; rax = 60 (sys_exit)\n\t; rdi = 0 (exit code)\n\t; syscall\n",
+   "solution": "section .data\nmsg db \"Hello, x86_64!\", 10\n\nsection .text\nglobal _start\n_start:\n\tmov rax, 1\n\tmov rdi, 1\n\tlea rsi, [msg]\n\tmov rdx, 15\n\tsyscall\n\n\tmov rax, 60\n\tmov rdi, 0\n\tsyscall\n",
+   "tests": [
+    {
+     "name": "prints Hello, x86_64!",
+     "expected": "Hello, x86_64!\n"
+    }
+   ]
+  },
+  {
+   "id": "registers",
+   "title": "Registers",
+   "chapterId": "basics",
+   "content": "## x86_64 Registers\n\nx86_64 processors have 16 general-purpose 64-bit registers. Each register can also be accessed as smaller sub-registers:\n\n| 64-bit | 32-bit | 16-bit | 8-bit (low) |\n|--------|--------|--------|-------------|\n| `rax` | `eax` | `ax` | `al` |\n| `rbx` | `ebx` | `bx` | `bl` |\n| `rcx` | `ecx` | `cx` | `cl` |\n| `rdx` | `edx` | `dx` | `dl` |\n| `rsi` | `esi` | `si` | `sil` |\n| `rdi` | `edi` | `di` | `dil` |\n| `rsp` | `esp` | `sp` | `spl` |\n| `rbp` | `ebp` | `bp` | `bpl` |\n| `r8`  | `r8d` | `r8w` | `r8b` |\n| ... | ... | ... | ... |\n| `r15` | `r15d`| `r15w`| `r15b`|\n\n### Important Rule\n\nWhen you write to a 32-bit register (like `eax`), the upper 32 bits of the corresponding 64-bit register (`rax`) are **automatically zeroed**. This does not happen with 8-bit or 16-bit writes.\n\n### Using `mov` to Set Registers\n\nThe `mov` instruction copies data:\n\n```asm\nmov rax, 42       ; rax = 42\nmov rbx, rax      ; rbx = rax (copy)\nmov rcx, 0xFF     ; rcx = 255 (hex)\n```\n\n### Your Task\n\nWrite a program that:\n1. Stores the value 72 in `rax` (ASCII for 'H')\n2. Stores 105 in `rbx` (ASCII for 'i')\n3. Stores 10 in `rcx` (newline)\n4. Writes the character 'H' to stdout, then 'i', then a newline\n\nHint: To write a single byte, you can store it in memory on the stack and point `rsi` at it.",
+   "starterCode": "section .text\nglobal _start\n_start:\n\t; Store 'H' (72) on the stack and print it\n\tmov rax, 72\n\tpush rax\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 1\n\tsyscall\n\n\t; Store 'i' (105) on the stack and print it\n\t; YOUR CODE HERE\n\n\t; Store newline (10) on the stack and print it\n\t; YOUR CODE HERE\n\n\t; Clean up stack and exit\n\tadd rsp, 8\n\tmov rax, 60\n\tmov rdi, 0\n\tsyscall\n",
+   "solution": "section .text\nglobal _start\n_start:\n\tmov rax, 72\n\tpush rax\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 1\n\tsyscall\n\n\tmov rax, 105\n\tmov [rsp], rax\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 1\n\tsyscall\n\n\tmov rax, 10\n\tmov [rsp], rax\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 1\n\tsyscall\n\n\tadd rsp, 8\n\tmov rax, 60\n\tmov rdi, 0\n\tsyscall\n",
+   "tests": [
+    {
+     "name": "prints Hi with newline",
+     "expected": "Hi\n"
+    }
+   ]
+  },
+  {
+   "id": "mov-instruction",
+   "title": "The MOV Instruction",
+   "chapterId": "basics",
+   "content": "## The MOV Instruction\n\n`mov` is the most fundamental x86_64 instruction. It copies data from a source to a destination.\n\n### Forms of MOV\n\n```asm\nmov reg, imm       ; Load immediate value into register\nmov reg, reg       ; Copy register to register\nmov reg, [mem]     ; Load from memory into register\nmov [mem], reg     ; Store register into memory\nmov [mem], imm     ; Store immediate into memory\n```\n\n### Memory Addressing\n\nx86_64 has powerful addressing modes:\n\n```asm\nmov rax, [rbx]         ; Simple: address in rbx\nmov rax, [rbx + 8]     ; Base + displacement\nmov rax, [rbx + rcx]   ; Base + index\nmov rax, [rbx + rcx*4] ; Base + scaled index\n```\n\n### LEA vs MOV\n\n`lea` (Load Effective Address) computes an address but does not access memory:\n\n```asm\nlea rax, [msg]     ; rax = address of msg (no memory access)\nmov rax, [msg]     ; rax = value AT address of msg (memory access)\n```\n\n### The EQU Directive\n\nYou can define constants with `equ`:\n\n```asm\nmsg db \"Hello\", 10\nmsglen equ 6       ; constant: length of msg\n```\n\n### Your Task\n\nWrite a program that defines two strings in the data section and prints them both. First print \"x86_64 \" (7 chars), then print \"Assembly\\n\" (9 chars).",
+   "starterCode": "section .data\nmsg1 db \"x86_64 \"\nmsg1len equ 7\nmsg2 db \"Assembly\", 10\nmsg2len equ 9\n\nsection .text\nglobal _start\n_start:\n\t; Print msg1\n\t; YOUR CODE HERE\n\n\t; Print msg2\n\t; YOUR CODE HERE\n\n\t; Exit\n\tmov rax, 60\n\tmov rdi, 0\n\tsyscall\n",
+   "solution": "section .data\nmsg1 db \"x86_64 \"\nmsg1len equ 7\nmsg2 db \"Assembly\", 10\nmsg2len equ 9\n\nsection .text\nglobal _start\n_start:\n\tmov rax, 1\n\tmov rdi, 1\n\tlea rsi, [msg1]\n\tmov rdx, msg1len\n\tsyscall\n\n\tmov rax, 1\n\tmov rdi, 1\n\tlea rsi, [msg2]\n\tmov rdx, msg2len\n\tsyscall\n\n\tmov rax, 60\n\tmov rdi, 0\n\tsyscall\n",
+   "tests": [
+    {
+     "name": "prints x86_64 Assembly",
+     "expected": "x86_64 Assembly\n"
+    }
+   ]
+  },
+  {
+   "id": "data-section",
+   "title": "The Data Section",
+   "chapterId": "basics",
+   "content": "## The Data Section\n\nThe `.data` section holds initialized data that your program uses. You define variables using data directives.\n\n### Data Directives\n\n| Directive | Size | Example |\n|-----------|------|---------|\n| `db` | 1 byte | `db 0x41` or `db \"A\"` |\n| `dw` | 2 bytes (word) | `dw 1000` |\n| `dd` | 4 bytes (double word) | `dd 100000` |\n| `dq` | 8 bytes (quad word) | `dq 0xFFFFFFFF` |\n\n### Strings\n\nStrings are just sequences of bytes. Common patterns:\n\n```asm\nmsg db \"Hello\", 10     ; String followed by newline (10 = '\\n')\nmsg db \"Hi\", 0         ; Null-terminated string\nmsg db 72, 101, 108    ; Individual byte values\n```\n\nThe value `10` is the ASCII code for a newline character. You append it after the string with a comma.\n\n### Multiple Data Items\n\nYou can define multiple items:\n\n```asm\nsection .data\ngreeting db \"Hello\", 10\nfarewell db \"Bye\", 10\nnumber dd 42\n```\n\nEach label points to the start of its data in memory.\n\n### Your Task\n\nDefine three strings in the data section and print them in order:\n1. \"One\" followed by a newline (4 bytes)\n2. \"Two\" followed by a newline (4 bytes)\n3. \"Three\" followed by a newline (6 bytes)",
+   "starterCode": "section .data\n; Define your three strings here\n; YOUR CODE HERE\n\nsection .text\nglobal _start\n_start:\n\t; Print all three strings\n\t; YOUR CODE HERE\n\n\t; Exit\n\tmov rax, 60\n\tmov rdi, 0\n\tsyscall\n",
+   "solution": "section .data\none db \"One\", 10\ntwo db \"Two\", 10\nthree db \"Three\", 10\n\nsection .text\nglobal _start\n_start:\n\tmov rax, 1\n\tmov rdi, 1\n\tlea rsi, [one]\n\tmov rdx, 4\n\tsyscall\n\n\tmov rax, 1\n\tmov rdi, 1\n\tlea rsi, [two]\n\tmov rdx, 4\n\tsyscall\n\n\tmov rax, 1\n\tmov rdi, 1\n\tlea rsi, [three]\n\tmov rdx, 6\n\tsyscall\n\n\tmov rax, 60\n\tmov rdi, 0\n\tsyscall\n",
+   "tests": [
+    {
+     "name": "prints One Two Three",
+     "expected": "One\nTwo\nThree\n"
+    }
+   ]
+  },
+  {
+   "id": "add-sub",
+   "title": "Addition & Subtraction",
+   "chapterId": "arithmetic",
+   "content": "## Addition and Subtraction\n\nThe two most basic arithmetic instructions:\n\n```asm\nadd dst, src     ; dst = dst + src\nsub dst, src     ; dst = dst - src\n```\n\nBoth update the flags register (ZF, SF, CF, OF) based on the result.\n\n### Increment and Decrement\n\n```asm\ninc rax          ; rax = rax + 1\ndec rax          ; rax = rax - 1\n```\n\n### NEG: Two's Complement Negation\n\n```asm\nneg rax          ; rax = -rax\n```\n\n### Computing and Printing a Number\n\nTo print a number, you need to convert it to ASCII digits. The simplest approach for single digits is to add 48 (ASCII '0'):\n\n```asm\nmov rax, 7       ; the number 7\nadd rax, 48      ; convert to ASCII '7' (55)\n```\n\nFor this exercise, we will work with single-digit results.\n\n### Your Task\n\nCompute the following and print each result as a digit followed by a newline:\n1. 3 + 4 = 7\n2. 9 - 5 = 4\n3. Start with 0, increment 6 times = 6\n\nPrint: \"7\\n4\\n6\\n\"",
+   "starterCode": "section .text\nglobal _start\n_start:\n\t; Compute 3 + 4, convert to ASCII, store on stack, print\n\tmov rax, 3\n\tadd rax, 4\n\tadd rax, 48\n\tpush rax\n\tmov BYTE [rsp+1], 10\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 2\n\tsyscall\n\n\t; Compute 9 - 5, convert to ASCII, print\n\t; YOUR CODE HERE\n\n\t; Start at 0, increment 6 times, convert to ASCII, print\n\t; YOUR CODE HERE\n\n\t; Clean up and exit\n\tadd rsp, 8\n\tmov rax, 60\n\tmov rdi, 0\n\tsyscall\n",
+   "solution": "section .text\nglobal _start\n_start:\n\tmov rax, 3\n\tadd rax, 4\n\tadd rax, 48\n\tpush rax\n\tmov BYTE [rsp+1], 10\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 2\n\tsyscall\n\n\tmov rax, 9\n\tsub rax, 5\n\tadd rax, 48\n\tmov [rsp], rax\n\tmov BYTE [rsp+1], 10\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 2\n\tsyscall\n\n\txor rax, rax\n\tinc rax\n\tinc rax\n\tinc rax\n\tinc rax\n\tinc rax\n\tinc rax\n\tadd rax, 48\n\tmov [rsp], rax\n\tmov BYTE [rsp+1], 10\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 2\n\tsyscall\n\n\tadd rsp, 8\n\tmov rax, 60\n\tmov rdi, 0\n\tsyscall\n",
+   "tests": [
+    {
+     "name": "prints 7 4 6",
+     "expected": "7\n4\n6\n"
+    }
+   ]
+  },
+  {
+   "id": "mul-div",
+   "title": "Multiplication & Division",
+   "chapterId": "arithmetic",
+   "content": "## Multiplication\n\nx86_64 has two multiply instructions:\n\n### IMUL (Signed Multiply)\n\nThe most common form:\n```asm\nimul rax, rbx        ; rax = rax * rbx\nimul rax, rbx, 5     ; rax = rbx * 5\n```\n\n### MUL (Unsigned Multiply)\n\nOne-operand form that uses `rax` implicitly:\n```asm\nmul rbx              ; rdx:rax = rax * rbx\n```\n\nThe result is 128 bits, split across `rdx` (high) and `rax` (low).\n\n## Division\n\n### IDIV (Signed Divide) and DIV (Unsigned Divide)\n\nDivision also uses implicit registers:\n```asm\n; Before dividing, sign-extend rax into rdx:rax\ncqo                  ; sign-extend rax -> rdx:rax\nidiv rbx             ; rax = rdx:rax / rbx, rdx = remainder\n```\n\nFor unsigned division:\n```asm\nxor rdx, rdx        ; zero rdx (unsigned, no sign extension)\ndiv rbx              ; rax = rdx:rax / rbx, rdx = remainder\n```\n\n> **Important**: You must set up `rdx` before dividing! Use `cqo` for signed or `xor rdx, rdx` for unsigned.\n\n### Your Task\n\nCompute and print:\n1. 3 * 3 = 9\n2. 8 / 2 = 4\n3. 7 % 3 = 1 (remainder)\n\nPrint: \"9\\n4\\n1\\n\"",
+   "starterCode": "section .text\nglobal _start\n_start:\n\t; Compute 3 * 3 = 9\n\tmov rax, 3\n\timul rax, rax, 3\n\t; Convert to ASCII and print\n\tadd rax, 48\n\tpush rax\n\tmov BYTE [rsp+1], 10\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 2\n\tsyscall\n\n\t; Compute 8 / 2 = 4\n\t; YOUR CODE HERE\n\n\t; Compute 7 % 3 = 1 (remainder is in rdx after div)\n\t; YOUR CODE HERE\n\n\tadd rsp, 8\n\tmov rax, 60\n\tmov rdi, 0\n\tsyscall\n",
+   "solution": "section .text\nglobal _start\n_start:\n\tmov rax, 3\n\timul rax, rax, 3\n\tadd rax, 48\n\tpush rax\n\tmov BYTE [rsp+1], 10\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 2\n\tsyscall\n\n\tmov rax, 8\n\txor rdx, rdx\n\tmov rbx, 2\n\tdiv rbx\n\tadd rax, 48\n\tmov [rsp], rax\n\tmov BYTE [rsp+1], 10\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 2\n\tsyscall\n\n\tmov rax, 7\n\txor rdx, rdx\n\tmov rbx, 3\n\tdiv rbx\n\tadd rdx, 48\n\tmov [rsp], rdx\n\tmov BYTE [rsp+1], 10\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 2\n\tsyscall\n\n\tadd rsp, 8\n\tmov rax, 60\n\tmov rdi, 0\n\tsyscall\n",
+   "tests": [
+    {
+     "name": "prints 9 4 1",
+     "expected": "9\n4\n1\n"
+    }
+   ]
+  },
+  {
+   "id": "bitwise-ops",
+   "title": "Bitwise Operations",
+   "chapterId": "arithmetic",
+   "content": "## Bitwise Operations\n\nBitwise instructions operate on individual bits:\n\n| Instruction | Operation | Example |\n|-------------|-----------|---------|\n| `and dst, src` | Bitwise AND | `and rax, 0xFF` |\n| `or dst, src` | Bitwise OR | `or rax, rbx` |\n| `xor dst, src` | Bitwise XOR | `xor rax, rax` |\n| `not dst` | Bitwise NOT | `not rax` |\n| `shl dst, count` | Shift left | `shl rax, 2` |\n| `shr dst, count` | Shift right (unsigned) | `shr rax, 1` |\n| `sar dst, count` | Shift right (signed) | `sar rax, 1` |\n\n### Common Patterns\n\n**Zero a register** (fastest way):\n```asm\nxor rax, rax      ; rax = 0 (faster than mov rax, 0)\n```\n\n**Multiply by powers of 2**:\n```asm\nshl rax, 3         ; rax = rax * 8\n```\n\n**Divide by powers of 2**:\n```asm\nshr rax, 2         ; rax = rax / 4 (unsigned)\n```\n\n**Check if a bit is set** (using AND):\n```asm\nand rax, 1         ; rax = lowest bit of rax (0 or 1)\n```\n\n### Your Task\n\nCompute and print:\n1. 5 AND 3 = 1 (binary: 101 & 011 = 001)\n2. 5 OR 2 = 7 (binary: 101 | 010 = 111)\n3. 3 shifted left by 1 = 6 (binary: 011 << 1 = 110)\n\nPrint: \"1\\n7\\n6\\n\"",
+   "starterCode": "section .text\nglobal _start\n_start:\n\t; Compute 5 AND 3\n\tmov rax, 5\n\tand rax, 3\n\tadd rax, 48\n\tpush rax\n\tmov BYTE [rsp+1], 10\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 2\n\tsyscall\n\n\t; Compute 5 OR 2\n\t; YOUR CODE HERE\n\n\t; Compute 3 SHL 1\n\t; YOUR CODE HERE\n\n\tadd rsp, 8\n\tmov rax, 60\n\tmov rdi, 0\n\tsyscall\n",
+   "solution": "section .text\nglobal _start\n_start:\n\tmov rax, 5\n\tand rax, 3\n\tadd rax, 48\n\tpush rax\n\tmov BYTE [rsp+1], 10\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 2\n\tsyscall\n\n\tmov rax, 5\n\tor rax, 2\n\tadd rax, 48\n\tmov [rsp], rax\n\tmov BYTE [rsp+1], 10\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 2\n\tsyscall\n\n\tmov rax, 3\n\tshl rax, 1\n\tadd rax, 48\n\tmov [rsp], rax\n\tmov BYTE [rsp+1], 10\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 2\n\tsyscall\n\n\tadd rsp, 8\n\tmov rax, 60\n\tmov rdi, 0\n\tsyscall\n",
+   "tests": [
+    {
+     "name": "prints 1 7 6",
+     "expected": "1\n7\n6\n"
+    }
+   ]
+  },
+  {
+   "id": "cmp-flags",
+   "title": "CMP & Flags",
+   "chapterId": "control-flow",
+   "content": "## Comparison and the Flags Register\n\nThe `cmp` instruction compares two values by subtracting them, but discards the result -- it only sets the flags:\n\n```asm\ncmp rax, rbx       ; computes rax - rbx, sets flags\n```\n\n### The Flags Register\n\nAfter `cmp` or arithmetic, these flags are set:\n\n| Flag | Name | Meaning |\n|------|------|---------|\n| ZF | Zero Flag | Result was zero (operands are equal) |\n| SF | Sign Flag | Result was negative (high bit set) |\n| CF | Carry Flag | Unsigned overflow/borrow |\n| OF | Overflow Flag | Signed overflow |\n\n### TEST Instruction\n\n`test` performs a bitwise AND and sets flags (discards result):\n\n```asm\ntest rax, rax      ; sets ZF=1 if rax is zero\n```\n\nThis is the idiomatic way to check if a register is zero.\n\n### Conditional Jumps After CMP\n\nAfter `cmp a, b`:\n\n| Jump | Condition | Meaning (signed) |\n|------|-----------|-------------------|\n| `je`/`jz` | ZF=1 | a == b |\n| `jne`/`jnz` | ZF=0 | a != b |\n| `jg` | ZF=0, SF=OF | a > b |\n| `jge` | SF=OF | a >= b |\n| `jl` | SF!=OF | a < b |\n| `jle` | ZF=1 or SF!=OF | a <= b |\n\n### Your Task\n\nCompare numbers and print the result. For each comparison, print \"Y\" if true, \"N\" if false:\n1. Is 5 == 5? (Y)\n2. Is 3 > 7? (N)\n3. Is 2 < 9? (Y)\n\nPrint: \"Y\\nN\\nY\\n\"",
+   "starterCode": "section .data\nyes db \"Y\", 10\nno db \"N\", 10\n\nsection .text\nglobal _start\n_start:\n\t; Is 5 == 5?\n\tmov rax, 5\n\tcmp rax, 5\n\tje print_yes1\n\tjmp print_no1\nprint_yes1:\n\tmov rax, 1\n\tmov rdi, 1\n\tlea rsi, [yes]\n\tmov rdx, 2\n\tsyscall\n\tjmp check2\nprint_no1:\n\tmov rax, 1\n\tmov rdi, 1\n\tlea rsi, [no]\n\tmov rdx, 2\n\tsyscall\ncheck2:\n\t; Is 3 > 7?\n\t; YOUR CODE HERE\n\tjmp check3\nprint_yes2:\n\tmov rax, 1\n\tmov rdi, 1\n\tlea rsi, [yes]\n\tmov rdx, 2\n\tsyscall\n\tjmp check3\nprint_no2:\n\tmov rax, 1\n\tmov rdi, 1\n\tlea rsi, [no]\n\tmov rdx, 2\n\tsyscall\ncheck3:\n\t; Is 2 < 9?\n\t; YOUR CODE HERE\n\tjmp done\nprint_yes3:\n\tmov rax, 1\n\tmov rdi, 1\n\tlea rsi, [yes]\n\tmov rdx, 2\n\tsyscall\n\tjmp done\nprint_no3:\n\tmov rax, 1\n\tmov rdi, 1\n\tlea rsi, [no]\n\tmov rdx, 2\n\tsyscall\ndone:\n\tmov rax, 60\n\tmov rdi, 0\n\tsyscall\n",
+   "solution": "section .data\nyes db \"Y\", 10\nno db \"N\", 10\n\nsection .text\nglobal _start\n_start:\n\tmov rax, 5\n\tcmp rax, 5\n\tje print_yes1\n\tjmp print_no1\nprint_yes1:\n\tmov rax, 1\n\tmov rdi, 1\n\tlea rsi, [yes]\n\tmov rdx, 2\n\tsyscall\n\tjmp check2\nprint_no1:\n\tmov rax, 1\n\tmov rdi, 1\n\tlea rsi, [no]\n\tmov rdx, 2\n\tsyscall\ncheck2:\n\tmov rax, 3\n\tcmp rax, 7\n\tjg print_yes2\n\tjmp print_no2\nprint_yes2:\n\tmov rax, 1\n\tmov rdi, 1\n\tlea rsi, [yes]\n\tmov rdx, 2\n\tsyscall\n\tjmp check3\nprint_no2:\n\tmov rax, 1\n\tmov rdi, 1\n\tlea rsi, [no]\n\tmov rdx, 2\n\tsyscall\ncheck3:\n\tmov rax, 2\n\tcmp rax, 9\n\tjl print_yes3\n\tjmp print_no3\nprint_yes3:\n\tmov rax, 1\n\tmov rdi, 1\n\tlea rsi, [yes]\n\tmov rdx, 2\n\tsyscall\n\tjmp done\nprint_no3:\n\tmov rax, 1\n\tmov rdi, 1\n\tlea rsi, [no]\n\tmov rdx, 2\n\tsyscall\ndone:\n\tmov rax, 60\n\tmov rdi, 0\n\tsyscall\n",
+   "tests": [
+    {
+     "name": "prints Y N Y",
+     "expected": "Y\nN\nY\n"
+    }
+   ]
+  },
+  {
+   "id": "conditional-jumps",
+   "title": "Conditional Jumps",
+   "chapterId": "control-flow",
+   "content": "## Conditional Jumps\n\nConditional jumps change the flow of execution based on flags. You typically set flags with `cmp` or `test`, then jump.\n\n### Signed vs Unsigned Comparisons\n\nFor **signed** comparisons (treating values as positive or negative):\n- `jg` / `jge` / `jl` / `jle`\n\nFor **unsigned** comparisons (treating values as always positive):\n- `ja` / `jae` / `jb` / `jbe`\n\n### If-Else Pattern\n\n```asm\n\tcmp rax, 10\n\tjl less_than       ; if rax < 10, jump\n\t; else branch here\n\tjmp end\nless_than:\n\t; if branch here\nend:\n```\n\n### Chained If-Else (if/elif/else)\n\n```asm\n\tcmp rax, 0\n\tjl negative\n\tje zero\n\t; positive branch\n\tjmp end\nnegative:\n\t; negative branch\n\tjmp end\nzero:\n\t; zero branch\nend:\n```\n\n### Your Task\n\nWrite a program that classifies a number:\n- If the number (stored in `rax`) is greater than 0, print \"P\\n\" (positive)\n- If the number is 0, print \"Z\\n\" (zero)\n- If the number is less than 0, print \"N\\n\" (negative)\n\nTest with the value 42 -- it should print \"P\\n\".\nThen test with 0 -- it should print \"Z\\n\".\nThen test with -5 -- it should print \"N\\n\".\n\nPrint all three results: \"P\\nZ\\nN\\n\"",
+   "starterCode": "section .data\npos db \"P\", 10\nzero db \"Z\", 10\nneg_s db \"N\", 10\n\nsection .text\nglobal _start\n_start:\n\t; Test 1: classify 42\n\tmov rax, 42\n\t; YOUR CODE: compare and jump\n\n\t; Test 2: classify 0\n\t; YOUR CODE HERE\n\n\t; Test 3: classify -5\n\t; YOUR CODE HERE\n\n\tmov rax, 60\n\tmov rdi, 0\n\tsyscall\n",
+   "solution": "section .data\npos db \"P\", 10\nzero db \"Z\", 10\nneg_s db \"N\", 10\n\nsection .text\nglobal _start\n_start:\n\tmov rax, 42\n\tcmp rax, 0\n\tjg is_pos1\n\tje is_zero1\n\tjmp is_neg1\nis_pos1:\n\tmov rax, 1\n\tmov rdi, 1\n\tlea rsi, [pos]\n\tmov rdx, 2\n\tsyscall\n\tjmp test2\nis_zero1:\n\tmov rax, 1\n\tmov rdi, 1\n\tlea rsi, [zero]\n\tmov rdx, 2\n\tsyscall\n\tjmp test2\nis_neg1:\n\tmov rax, 1\n\tmov rdi, 1\n\tlea rsi, [neg_s]\n\tmov rdx, 2\n\tsyscall\ntest2:\n\tmov rax, 0\n\tcmp rax, 0\n\tjg is_pos2\n\tje is_zero2\n\tjmp is_neg2\nis_pos2:\n\tmov rax, 1\n\tmov rdi, 1\n\tlea rsi, [pos]\n\tmov rdx, 2\n\tsyscall\n\tjmp test3\nis_zero2:\n\tmov rax, 1\n\tmov rdi, 1\n\tlea rsi, [zero]\n\tmov rdx, 2\n\tsyscall\n\tjmp test3\nis_neg2:\n\tmov rax, 1\n\tmov rdi, 1\n\tlea rsi, [neg_s]\n\tmov rdx, 2\n\tsyscall\ntest3:\n\tmov rax, -5\n\tcmp rax, 0\n\tjg is_pos3\n\tje is_zero3\n\tjmp is_neg3\nis_pos3:\n\tmov rax, 1\n\tmov rdi, 1\n\tlea rsi, [pos]\n\tmov rdx, 2\n\tsyscall\n\tjmp done\nis_zero3:\n\tmov rax, 1\n\tmov rdi, 1\n\tlea rsi, [zero]\n\tmov rdx, 2\n\tsyscall\n\tjmp done\nis_neg3:\n\tmov rax, 1\n\tmov rdi, 1\n\tlea rsi, [neg_s]\n\tmov rdx, 2\n\tsyscall\ndone:\n\tmov rax, 60\n\tmov rdi, 0\n\tsyscall\n",
+   "tests": [
+    {
+     "name": "prints P Z N",
+     "expected": "P\nZ\nN\n"
+    }
+   ]
+  },
+  {
+   "id": "loops",
+   "title": "Loops",
+   "chapterId": "control-flow",
+   "content": "## Loops in Assembly\n\nThere is no `for` or `while` keyword in assembly. Loops are built from comparisons and jumps.\n\n### While Loop Pattern\n\n```asm\nloop_start:\n\tcmp rcx, 0\n\tje loop_end\n\t; ... loop body ...\n\tdec rcx\n\tjmp loop_start\nloop_end:\n```\n\n### Counting Up\n\n```asm\n\txor rbx, rbx         ; counter = 0\nloop_top:\n\tcmp rbx, 5\n\tje loop_done\n\t; ... do work ...\n\tinc rbx\n\tjmp loop_top\nloop_done:\n```\n\n### Preserving Registers Across Syscalls\n\nThe `syscall` instruction clobbers `rcx` and `r11`. If you need a loop counter to survive across a syscall, use a callee-saved register like `rbx`, `r12`-`r15`, or save/restore with `push`/`pop`.\n\n### Your Task\n\nWrite a program that uses a loop to print the digits 1 through 5, each followed by a newline.\n\nPrint: \"1\\n2\\n3\\n4\\n5\\n\"",
+   "starterCode": "section .text\nglobal _start\n_start:\n\t; Allocate space on stack for our output buffer\n\tsub rsp, 16\n\n\t; Use rbx as loop counter (1 to 5)\n\tmov rbx, 1\n\nloop_top:\n\tcmp rbx, 6\n\tje loop_done\n\n\t; Convert counter to ASCII digit, store on stack, print\n\t; YOUR CODE HERE\n\n\t; Increment and loop\n\tinc rbx\n\tjmp loop_top\n\nloop_done:\n\tadd rsp, 16\n\tmov rax, 60\n\tmov rdi, 0\n\tsyscall\n",
+   "solution": "section .text\nglobal _start\n_start:\n\tsub rsp, 16\n\tmov rbx, 1\n\nloop_top:\n\tcmp rbx, 6\n\tje loop_done\n\n\tmov rax, rbx\n\tadd rax, 48\n\tmov [rsp], rax\n\tmov BYTE [rsp+1], 10\n\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 2\n\tsyscall\n\n\tinc rbx\n\tjmp loop_top\n\nloop_done:\n\tadd rsp, 16\n\tmov rax, 60\n\tmov rdi, 0\n\tsyscall\n",
+   "tests": [
+    {
+     "name": "prints 1 through 5",
+     "expected": "1\n2\n3\n4\n5\n"
+    }
+   ]
+  },
+  {
+   "id": "stack-push-pop",
+   "title": "The Stack: Push & Pop",
+   "chapterId": "functions",
+   "content": "## The Stack\n\nThe stack is a region of memory that grows **downward** (from high addresses to low). The `rsp` register always points to the top of the stack.\n\n### Push and Pop\n\n```asm\npush rax       ; rsp -= 8, then store rax at [rsp]\npop rbx        ; load [rsp] into rbx, then rsp += 8\n```\n\n### LIFO Order\n\nThe stack is Last-In, First-Out. Values come back in reverse order:\n\n```asm\npush 1         ; push first\npush 2         ; push second\npop rcx        ; rcx = 2 (last pushed, first popped)\npop rdx        ; rdx = 1\n```\n\n### Saving and Restoring Registers\n\nA common use is saving registers you need to preserve:\n\n```asm\npush rbx       ; save rbx\n; ... use rbx freely ...\npop rbx        ; restore rbx\n```\n\n### Using the Stack for Temporary Storage\n\nYou can write directly to the stack-allocated area:\n\n```asm\nsub rsp, 8       ; allocate 8 bytes\nmov BYTE [rsp], 72   ; store 'H' at [rsp]\n; ... use the data ...\nadd rsp, 8       ; free the space\n```\n\n### Your Task\n\nDemonstrate that push/pop follows LIFO order:\n1. Push 3, then push 1, then push 2 onto the stack\n2. Pop all three values and print each as a digit followed by a newline\n3. The output should show them in reverse push order: \"2\\n1\\n3\\n\"",
+   "starterCode": "section .text\nglobal _start\n_start:\n\t; Push three values\n\tpush 3\n\tpush 1\n\tpush 2\n\n\t; Pop first value into rbx, convert to ASCII, print\n\tpop rbx\n\tadd rbx, 48\n\tpush rbx\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 1\n\tsyscall\n\tpop rbx\n\n\t; Print newline\n\tpush 10\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 1\n\tsyscall\n\tadd rsp, 8\n\n\t; Pop second value and print digit + newline\n\t; YOUR CODE HERE\n\n\t; Pop third value and print digit + newline\n\t; YOUR CODE HERE\n\n\tmov rax, 60\n\tmov rdi, 0\n\tsyscall\n",
+   "solution": "section .text\nglobal _start\n_start:\n\tpush 3\n\tpush 1\n\tpush 2\n\n\tpop rbx\n\tadd rbx, 48\n\tpush rbx\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 1\n\tsyscall\n\tpop rbx\n\n\tpush 10\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 1\n\tsyscall\n\tadd rsp, 8\n\n\tpop rbx\n\tadd rbx, 48\n\tpush rbx\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 1\n\tsyscall\n\tpop rbx\n\n\tpush 10\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 1\n\tsyscall\n\tadd rsp, 8\n\n\tpop rbx\n\tadd rbx, 48\n\tpush rbx\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 1\n\tsyscall\n\tpop rbx\n\n\tpush 10\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 1\n\tsyscall\n\tadd rsp, 8\n\n\tmov rax, 60\n\tmov rdi, 0\n\tsyscall\n",
+   "tests": [
+    {
+     "name": "prints 2 1 3 (LIFO order)",
+     "expected": "2\n1\n3\n"
+    }
+   ]
+  },
+  {
+   "id": "call-ret",
+   "title": "Call & Return",
+   "chapterId": "functions",
+   "content": "## Functions with CALL and RET\n\nFunctions in assembly are created with `call` and `ret`:\n\n```asm\ncall my_function   ; push return address, jump to my_function\n; ... execution continues here after ret ...\n\nmy_function:\n\t; function body\n\tret                ; pop return address, jump back to caller\n```\n\n### How It Works\n\n1. `call label` pushes the address of the next instruction onto the stack, then jumps to `label`\n2. `ret` pops the return address from the stack and jumps to it\n\n### A Simple Function\n\n```asm\n; Function that prints a character stored in rbx\nprint_char:\n\tpush rbx\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 1\n\tsyscall\n\tadd rsp, 8\n\tret\n```\n\n### Your Task\n\nWrite a `print_newline` function and a `print_digit` function:\n- `print_digit`: takes a digit (0-9) in `rbx`, converts to ASCII, and prints it\n- `print_newline`: prints a newline character\n\nUse these functions to print \"3\\n7\\n\"",
+   "starterCode": "section .text\nglobal _start\n_start:\n\tmov rbx, 3\n\tcall print_digit\n\tcall print_newline\n\n\tmov rbx, 7\n\tcall print_digit\n\tcall print_newline\n\n\tmov rax, 60\n\tmov rdi, 0\n\tsyscall\n\n; Print the digit in rbx (0-9)\nprint_digit:\n\t; YOUR CODE HERE\n\tret\n\n; Print a newline\nprint_newline:\n\t; YOUR CODE HERE\n\tret\n",
+   "solution": "section .text\nglobal _start\n_start:\n\tmov rbx, 3\n\tcall print_digit\n\tcall print_newline\n\n\tmov rbx, 7\n\tcall print_digit\n\tcall print_newline\n\n\tmov rax, 60\n\tmov rdi, 0\n\tsyscall\n\nprint_digit:\n\tmov rax, rbx\n\tadd rax, 48\n\tpush rax\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 1\n\tsyscall\n\tadd rsp, 8\n\tret\n\nprint_newline:\n\tpush 10\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 1\n\tsyscall\n\tadd rsp, 8\n\tret\n",
+   "tests": [
+    {
+     "name": "prints 3 and 7 with newlines",
+     "expected": "3\n7\n"
+    }
+   ]
+  },
+  {
+   "id": "function-args",
+   "title": "Function Arguments",
+   "chapterId": "functions",
+   "content": "## The System V AMD64 Calling Convention\n\nOn Linux x86_64, the standard calling convention passes function arguments in registers:\n\n| Argument | Register |\n|----------|----------|\n| 1st | `rdi` |\n| 2nd | `rsi` |\n| 3rd | `rdx` |\n| 4th | `rcx` |\n| 5th | `r8` |\n| 6th | `r9` |\n| Return value | `rax` |\n\n### Stack Frame\n\nFunctions that call other functions should set up a stack frame:\n\n```asm\nmy_function:\n\tpush rbp           ; save old base pointer\n\tmov rbp, rsp       ; set up new frame\n\t; ... function body ...\n\tpop rbp            ; restore base pointer\n\tret\n```\n\n### Callee-Saved Registers\n\nThe callee must preserve: `rbx`, `rbp`, `r12`-`r15`. All other registers may be clobbered.\n\n### Your Task\n\nWrite a function `add_three` that:\n- Takes three arguments in `rdi`, `rsi`, `rdx`\n- Returns their sum in `rax`\n\nCall it with (2, 3, 4) and print the result (9), then call it with (1, 5, 1) and print the result (7).\n\nPrint: \"9\\n7\\n\"",
+   "starterCode": "section .text\nglobal _start\n_start:\n\t; Call add_three(2, 3, 4)\n\tmov rdi, 2\n\tmov rsi, 3\n\tmov rdx, 4\n\tcall add_three\n\t; rax should be 9\n\n\t; Print result\n\tadd rax, 48\n\tpush rax\n\tmov BYTE [rsp+1], 10\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 2\n\tsyscall\n\tadd rsp, 8\n\n\t; Call add_three(1, 5, 1)\n\tmov rdi, 1\n\tmov rsi, 5\n\tmov rdx, 1\n\tcall add_three\n\n\t; Print result\n\tadd rax, 48\n\tpush rax\n\tmov BYTE [rsp+1], 10\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 2\n\tsyscall\n\tadd rsp, 8\n\n\tmov rax, 60\n\tmov rdi, 0\n\tsyscall\n\n; add_three(rdi, rsi, rdx) -> rax\nadd_three:\n\t; YOUR CODE HERE\n\tret\n",
+   "solution": "section .text\nglobal _start\n_start:\n\tmov rdi, 2\n\tmov rsi, 3\n\tmov rdx, 4\n\tcall add_three\n\n\tadd rax, 48\n\tpush rax\n\tmov BYTE [rsp+1], 10\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 2\n\tsyscall\n\tadd rsp, 8\n\n\tmov rdi, 1\n\tmov rsi, 5\n\tmov rdx, 1\n\tcall add_three\n\n\tadd rax, 48\n\tpush rax\n\tmov BYTE [rsp+1], 10\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 2\n\tsyscall\n\tadd rsp, 8\n\n\tmov rax, 60\n\tmov rdi, 0\n\tsyscall\n\nadd_three:\n\tmov rax, rdi\n\tadd rax, rsi\n\tadd rax, rdx\n\tret\n",
+   "tests": [
+    {
+     "name": "prints 9 and 7",
+     "expected": "9\n7\n"
+    }
+   ]
+  },
+  {
+   "id": "string-ops",
+   "title": "String Operations",
+   "chapterId": "advanced",
+   "content": "## Working with Strings\n\nIn assembly, strings are just sequences of bytes in memory. You manipulate them by loading and storing individual bytes.\n\n### Reading Bytes from Memory\n\nUse the `BYTE` size specifier to access individual bytes:\n\n```asm\nmovzx rax, BYTE [rsi]     ; load one byte, zero-extend to 64 bits\nmov BYTE [rdi], al         ; store low byte of rax\n```\n\n`movzx` (move with zero-extension) loads a small value and fills the upper bits with zeros.\n\n### Iterating Over a String\n\nTo process each character of a null-terminated string:\n\n```asm\n\tlea rsi, [mystring]\nloop:\n\tmovzx rax, BYTE [rsi]\n\tcmp rax, 0            ; check for null terminator\n\tje done\n\t; ... process character in rax ...\n\tinc rsi               ; advance to next character\n\tjmp loop\ndone:\n```\n\n### Computing String Length\n\nCount characters until you hit a null byte (0) or a known terminator.\n\n### Your Task\n\nWrite a program that computes the length of the string \"Hello\" (which is 5 characters) and prints it as a digit followed by a newline.\n\nThe string is stored in the data section with a null terminator. Loop through it, counting characters until you reach the null byte.\n\nPrint: \"5\\n\"",
+   "starterCode": "section .data\nmystr db \"Hello\", 0\n\nsection .text\nglobal _start\n_start:\n\t; Count the length of mystr\n\tlea rsi, [mystr]\n\txor rbx, rbx          ; rbx = length counter = 0\n\ncount_loop:\n\t; Load the byte at [rsi], check if zero, if not increment counter\n\t; YOUR CODE HERE\n\ncount_done:\n\t; rbx now holds the length (5)\n\t; Convert to ASCII and print\n\tmov rax, rbx\n\tadd rax, 48\n\tpush rax\n\tmov BYTE [rsp+1], 10\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 2\n\tsyscall\n\tadd rsp, 8\n\n\tmov rax, 60\n\tmov rdi, 0\n\tsyscall\n",
+   "solution": "section .data\nmystr db \"Hello\", 0\n\nsection .text\nglobal _start\n_start:\n\tlea rsi, [mystr]\n\txor rbx, rbx\n\ncount_loop:\n\tmovzx rax, BYTE [rsi]\n\tcmp rax, 0\n\tje count_done\n\tinc rbx\n\tinc rsi\n\tjmp count_loop\n\ncount_done:\n\tmov rax, rbx\n\tadd rax, 48\n\tpush rax\n\tmov BYTE [rsp+1], 10\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 2\n\tsyscall\n\tadd rsp, 8\n\n\tmov rax, 60\n\tmov rdi, 0\n\tsyscall\n",
+   "tests": [
+    {
+     "name": "prints string length 5",
+     "expected": "5\n"
+    }
+   ]
+  },
+  {
+   "id": "putting-it-together",
+   "title": "Putting It All Together",
+   "chapterId": "advanced",
+   "content": "## Putting It All Together\n\nTime to combine everything you have learned: data sections, registers, arithmetic, control flow, functions, and string operations.\n\n### Your Task\n\nWrite a program that computes the **factorial of 5** (5! = 120) and prints the result followed by a newline.\n\nSince 120 is a multi-digit number, you will need to convert it to a string of ASCII digits. The algorithm:\n\n1. Compute 5! = 120 using a loop or function\n2. Convert 120 to the string \"120\" by repeatedly dividing by 10:\n   - 120 / 10 = 12, remainder 0 -> digit '0'\n   - 12 / 10 = 1, remainder 2 -> digit '2'\n   - 1 / 10 = 0, remainder 1 -> digit '1'\n3. The digits come out in reverse order, so store them on the stack and print in the right order\n\n### Hints\n\n- Use `div` with divisor 10 to extract digits\n- Remember to `xor rdx, rdx` before each `div`\n- Push each digit onto the stack as you extract it\n- Count how many digits you pushed\n- Print them all at once, or one at a time\n\nPrint: \"120\\n\"",
+   "starterCode": "section .text\nglobal _start\n_start:\n\t; Compute 5! = 1 * 2 * 3 * 4 * 5\n\tmov rax, 1       ; accumulator\n\tmov rbx, 1       ; counter\n\nfact_loop:\n\tcmp rbx, 6\n\tje fact_done\n\timul rax, rbx\n\tinc rbx\n\tjmp fact_loop\nfact_done:\n\t; rax = 120\n\n\t; Now convert rax to ASCII digits and print\n\t; Use the stack to store digits in reverse\n\tmov rbx, 10      ; divisor\n\txor r12, r12     ; digit count\n\n\t; YOUR CODE: extract digits by dividing by 10\n\t; Push each digit (as ASCII) onto the stack\n\t; Then print all digits followed by a newline\n\n\tmov rax, 60\n\tmov rdi, 0\n\tsyscall\n",
+   "solution": "section .text\nglobal _start\n_start:\n\tmov rax, 1\n\tmov rbx, 1\n\nfact_loop:\n\tcmp rbx, 6\n\tje fact_done\n\timul rax, rbx\n\tinc rbx\n\tjmp fact_loop\nfact_done:\n\n\tmov rbx, 10\n\txor r12, r12\n\ndigit_loop:\n\txor rdx, rdx\n\tdiv rbx\n\tadd rdx, 48\n\tpush rdx\n\tinc r12\n\tcmp rax, 0\n\tjne digit_loop\n\nprint_loop:\n\tcmp r12, 0\n\tje print_newline\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 1\n\tsyscall\n\tadd rsp, 8\n\tdec r12\n\tjmp print_loop\n\nprint_newline:\n\tpush 10\n\tmov rax, 1\n\tmov rdi, 1\n\tmov rsi, rsp\n\tmov rdx, 1\n\tsyscall\n\tadd rsp, 8\n\n\tmov rax, 60\n\tmov rdi, 0\n\tsyscall\n",
+   "tests": [
+    {
+     "name": "prints 120",
+     "expected": "120\n"
+    }
+   ]
+  }
+ ]
+}

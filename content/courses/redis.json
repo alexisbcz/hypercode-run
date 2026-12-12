@@ -1,0 +1,380 @@
+{
+ "id": "redis",
+ "title": "Redis",
+ "description": "Learn Redis from scratch. Master strings, lists, sets, hashes, sorted sets, transactions, and caching patterns — all in a live Redis emulator.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><ellipse cx=\"16\" cy=\"24\" rx=\"13\" ry=\"4.5\" fill=\"#A31515\"></ellipse><rect x=\"3\" y=\"18\" width=\"26\" height=\"6\" fill=\"#DC382D\"></rect><ellipse cx=\"16\" cy=\"18\" rx=\"13\" ry=\"4.5\" fill=\"#FF6B6B\"></ellipse><rect x=\"3\" y=\"12\" width=\"26\" height=\"6\" fill=\"#DC382D\"></rect><ellipse cx=\"16\" cy=\"12\" rx=\"13\" ry=\"4.5\" fill=\"#FF8C8C\"></ellipse></svg>",
+ "language": "redis",
+ "runtimeLabel": "Redis emulator",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "strings",
+   "title": "Strings"
+  },
+  {
+   "id": "collections",
+   "title": "Collections"
+  },
+  {
+   "id": "key-ops",
+   "title": "Key Operations"
+  },
+  {
+   "id": "patterns",
+   "title": "Patterns"
+  },
+  {
+   "id": "advanced",
+   "title": "Advanced"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Redis?\n\nRedis is the world's most popular in-memory data structure store. It is used as a cache, message broker, and database. Sub-millisecond response times, hundreds of thousands of operations per second.\n\n- **Blazing fast** — all data lives in RAM; reads and writes in microseconds\n- **Versatile** — strings, lists, sets, hashes, sorted sets, streams, and more\n- **Persistent** — optional disk persistence; data survives restarts\n- **Atomic** — single commands are atomic; no race conditions\n- **Pub/Sub** — built-in messaging between clients\n- **TTL** — keys expire automatically; perfect for sessions and caches\n\n## The Story\n\nRedis was created by Salvatore Sanfilippo (antirez) in 2009 while working on a startup in Italy. He was frustrated with MySQL's performance for a real-time web analytics tool. He wrote the first version of Redis overnight and open-sourced it.\n\nRedis stands for **Re**mote **Di**ctionary **S**erver. Redis Labs (now Redis Inc.) funds its development. Redis 7.0 introduced radical improvements to performance and memory efficiency.\n\n## Who Uses Redis\n\nRedis is used in production by virtually every major technology company:\n\n- **Twitter** — caches timelines and user data\n- **GitHub** — queues background jobs\n- **Stack Overflow** — caches question and answer data\n- **Pinterest** — stores social graphs\n- **Snapchat** — stores message metadata\n- **Uber** — geospatial real-time driver tracking\n\n## What You Will Learn\n\nThis course contains **15 lessons** organized into **5 chapters**:\n\n1. **Strings** — SET/GET, string operations, TTL/expiry, atomic counters.\n2. **Collections** — Lists, Sets, Hashes, and Sorted Sets.\n3. **Key Operations** — KEYS, TYPE, RENAME, and cursor-based SCAN.\n4. **Patterns** — Transactions, caching patterns, and leaderboards.\n5. **Advanced** — HyperLogLog and data modeling.\n\nEach lesson explains a concept with examples and gives you an exercise to practice against a live Redis emulator in your browser.\n\nLet's get started.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## Congratulations\n\nYou have completed all 15 lessons. You now understand Redis's core data structures, key management, transactions, caching patterns, and HyperLogLog.\n\n## What to Explore Next\n\n- **Pub/Sub** — SUBSCRIBE/PUBLISH for real-time messaging between clients.\n- **Streams** — XADD/XREAD for durable, consumer-group message logs (Kafka-like).\n- **Lua Scripting** — EVAL for complex atomic server-side operations.\n- **Redis Modules** — RedisSearch (full-text), RedisJSON, RedisGraph, RedisTimeSeries.\n- **Redis Sentinel** — automatic failover and high availability.\n- **Redis Cluster** — horizontal scaling across multiple nodes.\n\n## Use Redis in Your Projects\n\n- **Node.js** — `ioredis` or the official `@redis/client`\n- **Python** — `redis-py` (`pip install redis`)\n- **Go** — `github.com/redis/go-redis`\n- **Bun** — use `ioredis` or `@redis/client`\n\n## References\n\n- [Redis Documentation](https://redis.io/docs/) — comprehensive command reference.\n- [Redis University](https://university.redis.com/) — free courses from Redis Inc.\n- [Try Redis](https://try.redis.io/) — interactive Redis in the browser.\n"
+ },
+ "lessons": [
+  {
+   "id": "intro",
+   "title": "What is Redis?",
+   "chapterId": "strings",
+   "content": "## What is Redis?\n\nRedis (**Re**mote **Di**ctionary **S**erver) is an in-memory data structure store. Unlike traditional databases that store data on disk, Redis keeps all data in RAM — making it orders of magnitude faster than disk-based databases for read and write operations.\n\n### Why Redis?\n\n- **Blazing fast** — sub-millisecond response times, hundreds of thousands of operations per second\n- **Versatile** — stores strings, lists, sets, hashes, sorted sets, streams, and more\n- **Persistent** — optional disk persistence via RDB snapshots and AOF logging\n- **Atomic** — all operations are atomic; no race conditions for single commands\n- **Pub/Sub** — built-in messaging between clients\n\n### Where Redis is Used\n\nRedis is most commonly used for:\n\n- **Caching** — store expensive query results in memory; retrieve them in microseconds\n- **Session storage** — web sessions that expire automatically\n- **Rate limiting** — count requests per user per time window\n- **Leaderboards** — sorted sets make ranking trivial\n- **Message queues** — lists as FIFO queues; streams as durable logs\n- **Real-time analytics** — HyperLogLog for approximate counts\n\nCompanies using Redis in production: Twitter, GitHub, Stack Overflow, Pinterest, Snapchat, Craigslist, and many others.\n\n### The Redis CLI Format\n\nIn this course, you write Redis commands one per line — the same syntax as the `redis-cli` tool:\n\n```\nSET name \"Alice\"\nGET name\n```\n\nCommands are case-insensitive (`SET` = `set` = `Set`). Keys and values are case-sensitive.\n\n### Core Commands: SET, GET, DEL, EXISTS\n\n```\nSET key value        -- store a string value\nGET key              -- retrieve it (\"value\" or (nil))\nDEL key [key ...]   -- delete one or more keys, returns count deleted\nEXISTS key [key ...] -- 1 if exists, 0 if not (sums for multiple keys)\n```\n\nExample:\n```\nSET greeting \"Hello, Redis!\"\nGET greeting\nDEL greeting\nGET greeting\n```\n\nOutput:\n```\nOK\n\"Hello, Redis!\"\n(integer) 1\n(nil)\n```\n\n### Your Task\n\nSet a key `city` to `\"Tokyo\"`, then retrieve it with GET.",
+   "starterCode": "# Set city to \"Tokyo\" and retrieve it\nSET city \"Tokyo\"\nGET city",
+   "solution": "SET city \"Tokyo\"\nGET city",
+   "tests": [
+    {
+     "name": "GET returns Tokyo",
+     "expected": "{\"type\":\"lastLine\",\"value\":\"\\\"Tokyo\\\"\"}"
+    },
+    {
+     "name": "output contains OK",
+     "expected": "{\"type\":\"contains\",\"value\":\"OK\"}"
+    }
+   ]
+  },
+  {
+   "id": "string-operations",
+   "title": "String Operations",
+   "chapterId": "strings",
+   "content": "## String Operations\n\nRedis strings are binary-safe — they can contain any sequence of bytes. The maximum size is 512 MB.\n\n### MSET and MGET — Multiple Keys\n\nSetting and getting multiple keys in a single round-trip:\n\n```\nMSET key1 val1 key2 val2 key3 val3\nMGET key1 key2 key3\n```\n\nOutput:\n```\nOK\n1) \"val1\"\n2) \"val2\"\n3) \"val3\"\n```\n\n`MGET` returns `(nil)` for keys that don't exist.\n\n### APPEND — Concatenate\n\nAppend a value to an existing string. Returns the new length:\n\n```\nSET log \"2024-01-01: \"\nAPPEND log \"server started\"\nGET log\n```\n\nOutput:\n```\nOK\n(integer) 26\n\"2024-01-01: server started\"\n```\n\nIf the key doesn't exist, APPEND creates it (like SET).\n\n### STRLEN — String Length\n\n```\nSET message \"Hello\"\nSTRLEN message\n```\n\nOutput:\n```\nOK\n(integer) 5\n```\n\n### GETSET — Atomic Get-and-Set\n\nGet the old value while setting a new one — useful for swapping:\n\n```\nSET counter \"old\"\nGETSET counter \"new\"\nGET counter\n```\n\nOutput:\n```\nOK\n\"old\"\n\"new\"\n```\n\n### SETNX — Set if Not Exists\n\nSet a key only if it does not already exist. Returns 1 if set, 0 if skipped:\n\n```\nSETNX lock \"process-1\"\nSETNX lock \"process-2\"\nGET lock\n```\n\nOutput:\n```\n(integer) 1\n(integer) 0\n\"process-1\"\n```\n\n`SETNX` is the basis for distributed locks in Redis.\n\n### Your Task\n\nUse `MSET` to set three keys at once: `name` → `\"Redis\"`, `version` → `\"7\"`, `language` → `\"C\"`. Then use `MGET` to retrieve all three.",
+   "starterCode": "# Set three keys with MSET\nMSET name \"Redis\" version \"7\" language \"C\"\n\n# Get all three with MGET\nMGET name version language",
+   "solution": "MSET name \"Redis\" version \"7\" language \"C\"\nMGET name version language",
+   "tests": [
+    {
+     "name": "MGET returns all three values",
+     "expected": "{\"type\":\"contains\",\"value\":\"\\\"Redis\\\"\"}"
+    },
+    {
+     "name": "output has 4 lines (OK + 3 values)",
+     "expected": "{\"type\":\"lineCount\",\"value\":4}"
+    }
+   ]
+  },
+  {
+   "id": "expiry",
+   "title": "Expiry and TTL",
+   "chapterId": "strings",
+   "content": "## Key Expiry\n\nOne of Redis's killer features is built-in key expiration. You can set any key to automatically disappear after a given time. No cron jobs, no cleanup code — Redis handles it automatically.\n\n### SET with EX (seconds)\n\nSet a key and its expiry in one command:\n\n```\nSET session \"abc123\" EX 3600\n```\n\nThis key will expire in 3600 seconds (1 hour). Redis's lazy expiration removes expired keys when they are accessed.\n\n### EXPIRE — Set Expiry After the Fact\n\nAdd expiry to an existing key:\n\n```\nSET cache \"some data\"\nEXPIRE cache 300\n```\n\nReturns `(integer) 1` if the expiry was set, `(integer) 0` if the key doesn't exist.\n\n### TTL — Time To Live\n\nCheck how many seconds remain before a key expires:\n\n```\nSET token \"xyz\" EX 60\nTTL token\n```\n\nOutput:\n```\nOK\n(integer) 60\n```\n\nReturn values:\n- Positive integer: seconds until expiry\n- `-1`: key exists but has no expiry\n- `-2`: key does not exist\n\n### PEXPIRE and PTTL — Millisecond Precision\n\n```\nPEXPIRE key 5000    -- expire in 5000 milliseconds\nPTTL key            -- remaining time in milliseconds\n```\n\n### PERSIST — Remove Expiry\n\nTurn a key with expiry into a permanent key:\n\n```\nSET temp \"value\" EX 60\nPERSIST temp\nTTL temp\n```\n\nOutput:\n```\nOK\n(integer) 1\n(integer) -1\n```\n\n### Common Patterns\n\n**Session tokens:**\n```\nSET session:user123 \"token_data\" EX 86400\n```\n\n**Cache with TTL:**\n```\nSET cache:query:12345 \"result_data\" EX 300\n```\n\n**One-time codes:**\n```\nSET otp:user@example.com \"482910\" EX 300\n```\n\n### Your Task\n\nSet a key `api_key` to `\"secret123\"` with a 60-second expiry. Then check its TTL.",
+   "starterCode": "# Set api_key with 60-second expiry\nSET api_key \"secret123\" EX 60\n\n# Check the TTL\nTTL api_key",
+   "solution": "SET api_key \"secret123\" EX 60\nTTL api_key",
+   "tests": [
+    {
+     "name": "SET returns OK",
+     "expected": "{\"type\":\"contains\",\"value\":\"OK\"}"
+    },
+    {
+     "name": "TTL returns 60",
+     "expected": "{\"type\":\"lastLine\",\"value\":\"(integer) 60\"}"
+    }
+   ]
+  },
+  {
+   "id": "counters",
+   "title": "Counters",
+   "chapterId": "strings",
+   "content": "## Atomic Counters\n\nRedis string commands include atomic integer operations. Because they are atomic, multiple clients can increment a counter simultaneously without race conditions — no transactions needed.\n\n### INCR — Increment by 1\n\n```\nSET pageviews 0\nINCR pageviews\nINCR pageviews\nINCR pageviews\nGET pageviews\n```\n\nOutput:\n```\nOK\n(integer) 1\n(integer) 2\n(integer) 3\n\"3\"\n```\n\nIf the key doesn't exist, `INCR` starts from 0 and increments to 1.\n\n### INCRBY — Increment by N\n\n```\nINCRBY pageviews 10\n```\n\n### DECR and DECRBY — Decrement\n\n```\nDECR pageviews\nDECRBY pageviews 5\n```\n\n### INCRBYFLOAT — Floating-Point Increment\n\n```\nSET price 10.50\nINCRBYFLOAT price 2.25\nGET price\n```\n\nOutput:\n```\nOK\n\"12.75\"\n\"12.75\"\n```\n\n### Pattern: Rate Limiting\n\nThe INCR pattern is ideal for rate limiting:\n\n```\n# Allow 100 requests per minute per user\nINCR rate:user123\nEXPIRE rate:user123 60\n\n# On each request:\n# If GET rate:user123 > 100, reject the request\n```\n\nThe key expires automatically after 60 seconds, resetting the counter.\n\n### Pattern: Page View Counters\n\n```\n# Increment on each page load\nINCR views:article:42\n\n# Get current count\nGET views:article:42\n```\n\n### Pattern: Inventory Management\n\n```\nSET inventory:item:5 100\nDECRBY inventory:item:5 3\nGET inventory:item:5\n```\n\n### Your Task\n\nSet a key `score` to `0`. Increment it 3 times with `INCR`. Then add 10 more with `INCRBY`. The final value should be 13.",
+   "starterCode": "# Initialize score\nSET score 0\n\n# Increment 3 times\nINCR score\nINCR score\nINCR score\n\n# Add 10 more\nINCRBY score 10",
+   "solution": "SET score 0\nINCR score\nINCR score\nINCR score\nINCRBY score 10",
+   "tests": [
+    {
+     "name": "final value is 13",
+     "expected": "{\"type\":\"lastLine\",\"value\":\"(integer) 13\"}"
+    }
+   ]
+  },
+  {
+   "id": "lists",
+   "title": "Lists",
+   "chapterId": "collections",
+   "content": "## Redis Lists\n\nA Redis list is a linked list of strings. Elements can be added to or removed from either end efficiently — making lists ideal for queues, stacks, and activity feeds.\n\n### LPUSH and RPUSH — Add Elements\n\n- `LPUSH key elem [elem ...]` — push to the **left** (head) of the list\n- `RPUSH key elem [elem ...]` — push to the **right** (tail) of the list\n\nBoth return the new length of the list.\n\n```\nRPUSH tasks \"email\" \"report\" \"backup\"\nLLEN tasks\n```\n\nOutput:\n```\n(integer) 3\n(integer) 3\n```\n\nWhen pushing multiple elements, they are added in the order given (for RPUSH) or in reverse (for LPUSH).\n\n### LRANGE — Get a Range\n\n`LRANGE key start stop` returns elements from index start to stop (inclusive). Indices are 0-based; negative indices count from the end:\n\n```\nRPUSH fruits \"apple\" \"banana\" \"cherry\"\nLRANGE fruits 0 -1    -- all elements\nLRANGE fruits 0 1     -- first two\nLRANGE fruits -2 -1   -- last two\n```\n\nOutput:\n```\n(integer) 3\n1) \"apple\"\n2) \"banana\"\n3) \"cherry\"\n1) \"apple\"\n2) \"banana\"\n1) \"banana\"\n2) \"cherry\"\n```\n\n### LPOP and RPOP — Remove Elements\n\nPop (remove and return) from either end:\n\n```\nLPOP tasks         -- remove and return first element\nRPOP tasks         -- remove and return last element\n```\n\n```\nLPOP tasks 2       -- remove and return first 2 elements\n```\n\n### LLEN — List Length\n\n```\nLLEN tasks\n```\n\n### Patterns\n\n**Queue (FIFO):** RPUSH to enqueue, LPOP to dequeue.\n\n```\nRPUSH queue \"job1\" \"job2\" \"job3\"\nLPOP queue    -- \"job1\" (first in, first out)\n```\n\n**Stack (LIFO):** RPUSH to push, RPOP to pop.\n\n```\nRPUSH stack \"a\" \"b\" \"c\"\nRPOP stack    -- \"c\" (last in, first out)\n```\n\n**Activity Feed:** LPUSH new events, LRANGE to get recent events.\n\n```\nLPUSH feed:user1 \"liked post 42\" \"commented on 17\"\nLRANGE feed:user1 0 9    -- latest 10 events\n```\n\n### Your Task\n\nCreate a queue called `jobs`. RPUSH three jobs: `\"build\"`, `\"test\"`, `\"deploy\"`. Then use LRANGE to see all jobs.",
+   "starterCode": "# Add 3 jobs to the queue\nRPUSH jobs \"build\" \"test\" \"deploy\"\n\n# See all jobs\nLRANGE jobs 0 -1",
+   "solution": "RPUSH jobs \"build\" \"test\" \"deploy\"\nLRANGE jobs 0 -1",
+   "tests": [
+    {
+     "name": "RPUSH returns 3",
+     "expected": "{\"type\":\"contains\",\"value\":\"(integer) 3\"}"
+    },
+    {
+     "name": "LRANGE contains build",
+     "expected": "{\"type\":\"contains\",\"value\":\"\\\"build\\\"\"}"
+    },
+    {
+     "name": "LRANGE contains deploy",
+     "expected": "{\"type\":\"contains\",\"value\":\"\\\"deploy\\\"\"}"
+    }
+   ]
+  },
+  {
+   "id": "sets",
+   "title": "Sets",
+   "chapterId": "collections",
+   "content": "## Redis Sets\n\nA Redis set is an unordered collection of unique strings. Duplicate members are automatically ignored. Sets are ideal for tracking unique items, managing relationships, and performing set operations.\n\n### SADD — Add Members\n\n```\nSADD online \"Alice\" \"Bob\" \"Charlie\"\nSADD online \"Alice\"    -- duplicate, ignored\nSCARD online            -- count = 3\n```\n\nOutput:\n```\n(integer) 3\n(integer) 0\n(integer) 3\n```\n\n### SMEMBERS — Get All Members\n\nReturns all members in **sorted order** (alphabetically in this emulator):\n\n```\nSMEMBERS online\n```\n\nOutput:\n```\n1) \"Alice\"\n2) \"Bob\"\n3) \"Charlie\"\n```\n\n### SISMEMBER — Check Membership\n\n```\nSISMEMBER online \"Alice\"    -- 1 (true)\nSISMEMBER online \"Dave\"     -- 0 (false)\n```\n\n### SCARD — Set Cardinality (Size)\n\n```\nSCARD online\n```\n\n### SREM — Remove Members\n\n```\nSREM online \"Charlie\"\nSCARD online    -- now 2\n```\n\n### Set Operations — SUNION, SINTER, SDIFF\n\nThese are some of Redis's most powerful features:\n\n```\nSADD team_a \"Alice\" \"Bob\" \"Charlie\"\nSADD team_b \"Bob\" \"Charlie\" \"Dave\"\n\nSUNION team_a team_b      -- all unique members across both sets\nSINTER team_a team_b      -- members in BOTH sets\nSDIFF team_a team_b       -- members in team_a but NOT team_b\n```\n\nOutput:\n```\n1) \"Alice\"\n2) \"Bob\"\n3) \"Charlie\"\n4) \"Dave\"\n---\n1) \"Bob\"\n2) \"Charlie\"\n---\n1) \"Alice\"\n```\n\n### Real-World Patterns\n\n**Who follows both Alice and Bob?**\n```\nSADD followers:alice \"u1\" \"u2\" \"u3\"\nSADD followers:bob \"u2\" \"u3\" \"u4\"\nSINTER followers:alice followers:bob    -- u2, u3\n```\n\n**Unique visitors today:**\n```\nSADD visitors:2024-01-15 \"user1\" \"user2\" \"user1\"\nSCARD visitors:2024-01-15    -- 2 unique\n```\n\n### Your Task\n\nCreate two sets: `python_devs` with members `\"Alice\"`, `\"Bob\"`, `\"Charlie\"` and `\"js_devs\"` with members `\"Bob\"`, `\"Charlie\"`, `\"Dave\"`. Use SINTER to find developers who know both languages.",
+   "starterCode": "# Add Python developers\nSADD python_devs \"Alice\" \"Bob\" \"Charlie\"\n\n# Add JS developers\nSADD js_devs \"Bob\" \"Charlie\" \"Dave\"\n\n# Find developers who know both\nSINTER python_devs js_devs",
+   "solution": "SADD python_devs \"Alice\" \"Bob\" \"Charlie\"\nSADD js_devs \"Bob\" \"Charlie\" \"Dave\"\nSINTER python_devs js_devs",
+   "tests": [
+    {
+     "name": "SINTER result contains Bob",
+     "expected": "{\"type\":\"contains\",\"value\":\"\\\"Bob\\\"\"}"
+    },
+    {
+     "name": "SINTER result contains Charlie",
+     "expected": "{\"type\":\"contains\",\"value\":\"\\\"Charlie\\\"\"}"
+    },
+    {
+     "name": "output has 4 lines (2 SADD + 2 SINTER results)",
+     "expected": "{\"type\":\"lineCount\",\"value\":4}"
+    }
+   ]
+  },
+  {
+   "id": "hashes",
+   "title": "Hashes",
+   "chapterId": "collections",
+   "content": "## Redis Hashes\n\nA Redis hash is a map between string field names and string values. Hashes are perfect for representing objects — a user profile, product details, session data — while keeping everything in a single key.\n\n### HSET — Set Fields\n\n```\nHSET user:1 name \"Alice\" email \"alice@example.com\" age \"30\"\n```\n\nReturns the number of **new** fields added (not updated). Existing fields are updated silently.\n\n### HGET — Get a Single Field\n\n```\nHGET user:1 name\nHGET user:1 email\n```\n\nOutput:\n```\n\"Alice\"\n\"alice@example.com\"\n```\n\n### HGETALL — Get All Fields and Values\n\n```\nHGETALL user:1\n```\n\nOutput (interleaved field/value pairs):\n```\n1) \"name\"\n2) \"Alice\"\n3) \"email\"\n4) \"alice@example.com\"\n5) \"age\"\n6) \"30\"\n```\n\n### HKEYS, HVALS, HLEN\n\n```\nHKEYS user:1     -- all field names\nHVALS user:1     -- all field values\nHLEN user:1      -- number of fields\n```\n\n### HEXISTS — Check if Field Exists\n\n```\nHEXISTS user:1 name    -- 1 (exists)\nHEXISTS user:1 phone   -- 0 (not found)\n```\n\n### HDEL — Delete Fields\n\n```\nHDEL user:1 age\n```\n\n### HMGET — Get Multiple Fields\n\n```\nHMGET user:1 name email phone\n```\n\nOutput:\n```\n1) \"Alice\"\n2) \"alice@example.com\"\n3) (nil)\n```\n\n### HINCRBY — Increment a Hash Field\n\n```\nHSET product:42 stock \"100\"\nHINCRBY product:42 stock -3\nHGET product:42 stock    -- \"97\"\n```\n\n### Why Hashes?\n\nCompared to storing a JSON string:\n- Access individual fields without parsing the whole value\n- Modify one field without rewriting the entire object\n- Check if a field exists without loading all data\n\n### Your Task\n\nStore a product in a hash `product:1` with fields: `name` → `\"Laptop\"`, `price` → `\"999\"`, `stock` → `\"50\"`. Then use HGETALL to verify.",
+   "starterCode": "# Store product:1 fields\nHSET product:1 name \"Laptop\" price \"999\" stock \"50\"\n\n# Get all fields\nHGETALL product:1",
+   "solution": "HSET product:1 name \"Laptop\" price \"999\" stock \"50\"\nHGETALL product:1",
+   "tests": [
+    {
+     "name": "HSET added 3 new fields",
+     "expected": "{\"type\":\"contains\",\"value\":\"(integer) 3\"}"
+    },
+    {
+     "name": "HGETALL contains Laptop",
+     "expected": "{\"type\":\"contains\",\"value\":\"\\\"Laptop\\\"\"}"
+    },
+    {
+     "name": "HGETALL contains price field",
+     "expected": "{\"type\":\"contains\",\"value\":\"\\\"price\\\"\"}"
+    }
+   ]
+  },
+  {
+   "id": "sorted-sets",
+   "title": "Sorted Sets",
+   "chapterId": "collections",
+   "content": "## Redis Sorted Sets\n\nA sorted set is like a set (unique members) but each member has an associated floating-point **score**. Members are always kept in score order. Sorted sets are perfect for leaderboards, rankings, and priority queues.\n\n### ZADD — Add Members with Scores\n\n```\nZADD leaderboard 100 \"Alice\" 85 \"Bob\" 92 \"Charlie\"\n```\n\nReturns the number of **new** members added (not updated).\n\n### ZRANGE — Get Members in Score Order (Ascending)\n\n```\nZRANGE leaderboard 0 -1\nZRANGE leaderboard 0 -1 WITHSCORES\n```\n\nOutput:\n```\n1) \"Bob\"\n2) \"Charlie\"\n3) \"Alice\"\n---\n1) \"Bob\"\n2) \"85\"\n3) \"Charlie\"\n4) \"92\"\n5) \"Alice\"\n6) \"100\"\n```\n\n### ZREVRANGE — Get Members in Reverse Order (Descending)\n\n```\nZREVRANGE leaderboard 0 2 WITHSCORES\n```\n\nReturns top 3, highest score first.\n\n### ZRANK and ZREVRANK — Get Rank\n\n```\nZRANK leaderboard \"Alice\"       -- 2 (0-indexed, ascending)\nZREVRANK leaderboard \"Alice\"    -- 0 (0-indexed, descending = rank 1)\n```\n\n### ZSCORE — Get Score\n\n```\nZSCORE leaderboard \"Alice\"    -- \"100\"\n```\n\n### ZINCRBY — Change Score\n\n```\nZINCRBY leaderboard 15 \"Bob\"\nZSCORE leaderboard \"Bob\"    -- \"100\"\n```\n\n### ZCARD — Number of Members\n\n```\nZCARD leaderboard    -- 3\n```\n\n### ZRANGEBYSCORE — Range by Score\n\n```\nZRANGEBYSCORE leaderboard 90 100    -- members scoring 90-100\nZRANGEBYSCORE leaderboard -inf +inf -- all members\nZRANGEBYSCORE leaderboard (85 100   -- exclusive lower bound (>85)\n```\n\n### Real-World Uses\n\n**Gaming leaderboard:**\n```\nZADD game:scores 1200 \"Charlie\" 1000 \"Alice\" 750 \"Bob\"\nZREVRANGE game:scores 0 2 WITHSCORES    -- top 3\n```\n\n**Priority queue:**\n```\nZADD tasks 1 \"critical-bug\" 5 \"feature\" 3 \"refactor\"\nZPOPMIN tasks    -- get highest priority (lowest score)\n```\n\n### Your Task\n\nBuild a leaderboard `scores` with: `\"Alice\"` at 100, `\"Bob\"` at 75, `\"Charlie\"` at 92, `\"Dave\"` at 88. Then use ZREVRANGE to get all members with scores, highest first.",
+   "starterCode": "# Add players to leaderboard\nZADD scores 100 \"Alice\" 75 \"Bob\" 92 \"Charlie\" 88 \"Dave\"\n\n# Get all players, highest score first\nZREVRANGE scores 0 -1 WITHSCORES",
+   "solution": "ZADD scores 100 \"Alice\" 75 \"Bob\" 92 \"Charlie\" 88 \"Dave\"\nZREVRANGE scores 0 -1 WITHSCORES",
+   "tests": [
+    {
+     "name": "ZADD added 4 members",
+     "expected": "{\"type\":\"contains\",\"value\":\"(integer) 4\"}"
+    },
+    {
+     "name": "Alice appears in output",
+     "expected": "{\"type\":\"contains\",\"value\":\"\\\"Alice\\\"\"}"
+    },
+    {
+     "name": "scores appear in output",
+     "expected": "{\"type\":\"contains\",\"value\":\"\\\"100\\\"\"}"
+    }
+   ]
+  },
+  {
+   "id": "key-management",
+   "title": "Key Management",
+   "chapterId": "key-ops",
+   "content": "## Managing Keys\n\nRedis provides several commands for inspecting and managing keys themselves — independent of their data type.\n\n### KEYS — Find Keys by Pattern\n\n```\nKEYS *              -- all keys\nKEYS user:*         -- keys starting with \"user:\"\nKEYS *:session      -- keys ending with \":session\"\nKEYS user:?         -- keys matching single character after \"user:\"\n```\n\nPattern wildcards:\n- `*` — matches any number of characters\n- `?` — matches exactly one character\n- `[abc]` — matches one character from the set\n\n> **Warning:** `KEYS` blocks the server while scanning all keys. Use `SCAN` in production.\n\n### TYPE — Get Data Type\n\n```\nSET mystr \"hello\"\nRPUSH mylist \"a\" \"b\"\nSADD myset \"x\" \"y\"\nHSET myhash f1 v1\n\nTYPE mystr     -- string\nTYPE mylist    -- list\nTYPE myset     -- set\nTYPE myhash    -- hash\n```\n\n### RENAME — Rename a Key\n\n```\nSET old_name \"value\"\nRENAME old_name new_name\nGET new_name    -- \"value\"\nEXISTS old_name -- 0\n```\n\nIf the new key already exists, it is overwritten.\n\n### DEL — Delete Multiple Keys\n\n```\nDEL key1 key2 key3    -- returns count of deleted keys\n```\n\n### EXISTS — Check Multiple Keys\n\n```\nSET a \"1\"\nSET b \"2\"\nEXISTS a b c    -- 2 (a and b exist, c does not)\n```\n\nNote: `EXISTS` counts occurrences — if you pass the same key twice, it counts twice.\n\n### COPY — Copy a Key\n\n```\nSET source \"original\"\nCOPY source destination\nGET destination    -- \"original\"\n```\n\nReturns 1 if copied, 0 if destination already exists.\n\n### OBJECT ENCODING — Internal Representation\n\n```\nSET num 42\nOBJECT ENCODING num    -- \"int\"\n\nSET short \"hello\"\nOBJECT ENCODING short  -- \"embstr\"\n```\n\n### Your Task\n\nSet three keys: `user:1` → `\"Alice\"`, `user:2` → `\"Bob\"`, `product:1` → `\"Laptop\"`. Then use `KEYS user:*` to find only user keys.",
+   "starterCode": "# Set some keys\nSET user:1 \"Alice\"\nSET user:2 \"Bob\"\nSET product:1 \"Laptop\"\n\n# Find only user keys\nKEYS user:*",
+   "solution": "SET user:1 \"Alice\"\nSET user:2 \"Bob\"\nSET product:1 \"Laptop\"\nKEYS user:*",
+   "tests": [
+    {
+     "name": "KEYS user:* returns user:1",
+     "expected": "{\"type\":\"contains\",\"value\":\"\\\"user:1\\\"\"}"
+    },
+    {
+     "name": "KEYS user:* returns user:2",
+     "expected": "{\"type\":\"contains\",\"value\":\"\\\"user:2\\\"\"}"
+    },
+    {
+     "name": "KEYS result has 2 items (not product:1)",
+     "expected": "{\"type\":\"lineCount\",\"value\":5}"
+    }
+   ]
+  },
+  {
+   "id": "scanning",
+   "title": "SCAN — Iterating Keys",
+   "chapterId": "key-ops",
+   "content": "## SCAN vs KEYS\n\n`KEYS pattern` is simple but dangerous in production: it blocks the entire Redis server while it scans all keys. For a database with millions of keys, this can take seconds and freeze your application.\n\n`SCAN` solves this by iterating keys in **batches** without blocking:\n\n### SCAN — Cursor-Based Iteration\n\n```\nSCAN cursor [MATCH pattern] [COUNT count]\n```\n\n- `cursor` — start with `0`, use the returned cursor for the next call\n- Returns `0` as the cursor when the full iteration is complete\n- `MATCH` — filter keys by pattern (applied after fetching, not before)\n- `COUNT` — hint for how many keys to check per call (not a guarantee)\n\n**Example — iterate all keys:**\n```\nSCAN 0\n```\n\nOutput:\n```\n1) \"0\"        -- next cursor (0 means scan complete)\n2) 1) \"key1\"\n   2) \"key2\"\n   3) \"key3\"\n```\n\n**Example — iterate with pattern:**\n```\nSET user:1 \"Alice\"\nSET user:2 \"Bob\"\nSET product:1 \"Laptop\"\n\nSCAN 0 MATCH user:*\n```\n\nOutput:\n```\n1) \"0\"\n2) 1) \"user:1\"\n   2) \"user:2\"\n```\n\n### How Cursor Iteration Works\n\nIn real Redis, SCAN returns a cursor that you use in subsequent calls:\n\n```bash\ncursor = 0\ndo:\n  cursor, keys = SCAN cursor MATCH pattern COUNT 100\n  process(keys)\nwhile cursor != 0\n```\n\nThis emulator always returns cursor `0` (scan complete in one call), matching real Redis behavior for small datasets.\n\n### HSCAN, SSCAN, ZSCAN\n\nThese work similarly but iterate over hash fields, set members, and sorted set members:\n\n```\nHSET user:1 name \"Alice\" email \"a@b.com\" age \"30\"\nHSCAN user:1 0\n\nSADD tags \"redis\" \"cache\" \"db\"\nSSCAN tags 0\n\nZADD scores 100 \"Alice\" 90 \"Bob\"\nZSCAN scores 0\n```\n\n### Production Pattern\n\nIn application code with ioredis or redis-py:\n```python\n# Python: iterate all keys matching pattern\nfor key in redis.scan_iter(\"user:*\"):\n    print(key)\n```\n\n### Your Task\n\nSet three keys: `session:abc` → `\"user1\"`, `session:def` → `\"user2\"`, `cache:page1` → `\"html\"`. Use SCAN with MATCH to find only session keys.",
+   "starterCode": "# Set some keys\nSET session:abc \"user1\"\nSET session:def \"user2\"\nSET cache:page1 \"html\"\n\n# Scan for session keys only\nSCAN 0 MATCH session:*",
+   "solution": "SET session:abc \"user1\"\nSET session:def \"user2\"\nSET cache:page1 \"html\"\nSCAN 0 MATCH session:*",
+   "tests": [
+    {
+     "name": "output contains session:abc",
+     "expected": "{\"type\":\"contains\",\"value\":\"\\\"session:abc\\\"\"}"
+    },
+    {
+     "name": "output contains session:def",
+     "expected": "{\"type\":\"contains\",\"value\":\"\\\"session:def\\\"\"}"
+    },
+    {
+     "name": "cursor returned is 0",
+     "expected": "{\"type\":\"contains\",\"value\":\"\\\"0\\\"\"}"
+    }
+   ]
+  },
+  {
+   "id": "transactions",
+   "title": "Transactions",
+   "chapterId": "patterns",
+   "content": "## MULTI/EXEC — Transactions\n\nRedis transactions let you queue a series of commands and execute them atomically. No other client can interleave commands between the queued operations.\n\n### MULTI and EXEC\n\n```\nMULTI\nSET account:1 1000\nSET account:2 500\nEXEC\n```\n\nOutput:\n```\nOK\nQUEUED\nQUEUED\n1) OK\n2) OK\n```\n\n- `MULTI` — begin the transaction\n- Each command responds with `QUEUED` (not yet executed)\n- `EXEC` — execute all queued commands atomically; returns an array of results\n\n### DISCARD — Cancel the Transaction\n\n```\nMULTI\nSET temp \"value\"\nDISCARD\nGET temp\n```\n\nOutput:\n```\nOK\nQUEUED\nOK\n(nil)\n```\n\n`DISCARD` cancels the transaction and discards all queued commands.\n\n### Atomicity in Redis\n\nRedis transactions guarantee that:\n1. All commands in a `MULTI/EXEC` block run sequentially\n2. No other client's commands can interleave\n3. Either all commands execute or none do (after `EXEC`)\n\n> **Note:** Redis does not roll back on command errors within a transaction. If a command fails (e.g., INCR on a string), other commands still execute. Use `DISCARD` to explicitly cancel.\n\n### Transfer Example\n\nAtomically transfer 100 from account A to account B:\n\n```\nSET balance:alice 1000\nSET balance:bob 500\n\nMULTI\nDECRBY balance:alice 100\nINCRBY balance:bob 100\nEXEC\n\nGET balance:alice\nGET balance:bob\n```\n\nOutput:\n```\nOK\nOK\nOK\nQUEUED\nQUEUED\n1) (integer) 900\n2) (integer) 600\n\"900\"\n\"600\"\n```\n\n### WATCH — Optimistic Locking\n\n`WATCH key [key ...]` monitors keys for changes. If a watched key is modified before `EXEC`, the entire transaction is aborted (EXEC returns nil):\n\n```\nWATCH balance:alice\nMULTI\nDECRBY balance:alice 100\nEXEC\n```\n\nThis is useful for compare-and-swap operations without locking.\n\n### Your Task\n\nUse MULTI/EXEC to atomically:\n1. SET `inventory` to `100`\n2. DECRBY `inventory` by `10`\n\nThen GET the final value.",
+   "starterCode": "# Begin transaction\nMULTI\nSET inventory 100\nDECRBY inventory 10\nEXEC\n\n# Check the result\nGET inventory",
+   "solution": "MULTI\nSET inventory 100\nDECRBY inventory 10\nEXEC\nGET inventory",
+   "tests": [
+    {
+     "name": "EXEC output contains QUEUED results",
+     "expected": "{\"type\":\"contains\",\"value\":\"QUEUED\"}"
+    },
+    {
+     "name": "final GET returns 90",
+     "expected": "{\"type\":\"lastLine\",\"value\":\"\\\"90\\\"\"}"
+    }
+   ]
+  },
+  {
+   "id": "caching",
+   "title": "Caching Patterns",
+   "chapterId": "patterns",
+   "content": "## Redis as a Cache\n\nCaching is Redis's most common use case. By storing frequently-accessed data in Redis, you avoid repeated expensive database queries or API calls.\n\n### Cache-Aside Pattern\n\nThe most common caching pattern:\n\n1. Check Redis for the data\n2. If found (cache hit), return it\n3. If not found (cache miss), fetch from the database, store in Redis, return it\n\n```\n# Cache hit scenario:\nSET cache:user:1 '{\"name\":\"Alice\",\"email\":\"a@b.com\"}' EX 300\nGET cache:user:1    -- returns cached JSON\n\n# Cache miss scenario:\nGET cache:user:99   -- (nil) → fetch from DB, then cache\n```\n\n### SET with NX and XX Flags\n\n`SET key value NX` — only set if key does **not** exist (like SETNX):\n```\nSET lock \"worker-1\" NX EX 30    -- acquire lock, expire in 30s\nSET lock \"worker-2\" NX EX 30    -- fails if lock exists\nGET lock                         -- \"worker-1\"\n```\n\n`SET key value XX` — only set if key **exists** (update only):\n```\nSET user:1 \"Alice\"\nSET user:1 \"Alice Updated\" XX    -- updates existing key\nSET user:99 \"Bob\" XX             -- (nil) — key doesn't exist\n```\n\n### GETDEL — Get and Delete Atomically\n\nPerfect for one-time use tokens:\n```\nSET otp:user123 \"482910\" EX 300\nGETDEL otp:user123    -- \"482910\" (and deletes the key)\nGETDEL otp:user123    -- (nil)\n```\n\n### Distributed Lock Pattern\n\n```\n# Acquire: SET key value NX EX timeout\nSET lock:resource \"process-1\" NX EX 30\n\n# If successful ((integer) 1 returned or \"OK\"), we have the lock\n# Do work...\n\n# Release: delete the key (check it's still ours first!)\nGET lock:resource    -- verify it's \"process-1\"\nDEL lock:resource\n```\n\n### Cache Warming\n\nPre-load frequently accessed data on startup:\n```\nMSET\n  cache:config:maxitems \"100\"\n  cache:config:timeout \"30\"\n  cache:config:version \"2\"\n```\n\n### Write-Through Cache\n\nUpdate both the cache and database simultaneously:\n```\nSET user:1 \"updated data\" EX 3600\n# Also write to database (in application code)\n```\n\n### Your Task\n\nImplement a simple lock using SET NX EX:\n1. Set `lock:task` to `\"worker-1\"` with NX and EX 60 (acquires lock)\n2. Try to set `lock:task` to `\"worker-2\"` with NX (should fail)\n3. GET `lock:task` to confirm worker-1 holds the lock",
+   "starterCode": "# Acquire lock as worker-1\nSET lock:task \"worker-1\" NX EX 60\n\n# Try to acquire as worker-2 (should fail)\nSET lock:task \"worker-2\" NX EX 60\n\n# Confirm who holds the lock\nGET lock:task",
+   "solution": "SET lock:task \"worker-1\" NX EX 60\nSET lock:task \"worker-2\" NX EX 60\nGET lock:task",
+   "tests": [
+    {
+     "name": "first SET returns OK (lock acquired)",
+     "expected": "{\"type\":\"contains\",\"value\":\"OK\"}"
+    },
+    {
+     "name": "GET shows worker-1 holds the lock",
+     "expected": "{\"type\":\"lastLine\",\"value\":\"\\\"worker-1\\\"\"}"
+    }
+   ]
+  },
+  {
+   "id": "leaderboards",
+   "title": "Leaderboards",
+   "chapterId": "patterns",
+   "content": "## Leaderboards with Sorted Sets\n\nLeaderboards are one of the most popular Redis use cases. Sorted sets make ranking operations trivially efficient — O(log N) for most operations, regardless of the number of players.\n\n### Building a Leaderboard\n\n```\nZADD game:scores 1200 \"Charlie\" 1000 \"Alice\" 750 \"Bob\" 500 \"Dave\"\n```\n\n### Get Top N Players\n\n`ZREVRANGE` returns members in descending score order:\n\n```\nZREVRANGE game:scores 0 2 WITHSCORES    -- top 3\n```\n\nOutput:\n```\n1) \"Charlie\"\n2) \"1200\"\n3) \"Alice\"\n4) \"1000\"\n5) \"Bob\"\n6) \"750\"\n```\n\n### Get a Player's Rank\n\n`ZREVRANK` gives 0-based rank (0 = first place):\n\n```\nZREVRANK game:scores \"Alice\"    -- 1 (second place)\nZREVRANK game:scores \"Dave\"     -- 3 (last place)\n```\n\n### Get a Player's Score\n\n```\nZSCORE game:scores \"Alice\"    -- \"1000\"\n```\n\n### Update a Score\n\n`ZINCRBY` atomically adds to a score:\n\n```\nZINCRBY game:scores 300 \"Bob\"    -- Bob's score becomes 1050\nZREVRANK game:scores \"Bob\"       -- now rank 2\n```\n\n### Players in a Score Range\n\n```\nZRANGEBYSCORE game:scores 800 1100 WITHSCORES    -- scores 800-1100\nZRANGEBYSCORE game:scores -inf +inf              -- everyone\n```\n\n### Real-Time Leaderboard Pattern\n\n```\n# Player completes a level — add to their score\nZINCRBY leaderboard:daily 500 \"user:42\"\n\n# Refresh player's rank display\nZREVRANK leaderboard:daily \"user:42\"\nZSCORE leaderboard:daily \"user:42\"\n\n# Get top 10\nZREVRANGE leaderboard:daily 0 9 WITHSCORES\n```\n\n### Multiple Leaderboards\n\nRedis makes it trivial to maintain leaderboards at different scopes:\n```\nZINCRBY leaderboard:daily 100 \"alice\"\nZINCRBY leaderboard:weekly 100 \"alice\"\nZINCRBY leaderboard:alltime 100 \"alice\"\n```\n\n### Your Task\n\nBuild a game leaderboard with four players: Alice at 950, Bob at 1100, Charlie at 800, Dave at 1050. Get the **top 3** players with their scores using ZREVRANGE.",
+   "starterCode": "# Build the leaderboard\nZADD game 950 \"Alice\" 1100 \"Bob\" 800 \"Charlie\" 1050 \"Dave\"\n\n# Get top 3 with scores\nZREVRANGE game 0 2 WITHSCORES",
+   "solution": "ZADD game 950 \"Alice\" 1100 \"Bob\" 800 \"Charlie\" 1050 \"Dave\"\nZREVRANGE game 0 2 WITHSCORES",
+   "tests": [
+    {
+     "name": "Bob is first (highest score 1100)",
+     "expected": "{\"type\":\"contains\",\"value\":\"\\\"Bob\\\"\"}"
+    },
+    {
+     "name": "score 1100 appears",
+     "expected": "{\"type\":\"contains\",\"value\":\"\\\"1100\\\"\"}"
+    },
+    {
+     "name": "ZADD added 4 members",
+     "expected": "{\"type\":\"contains\",\"value\":\"(integer) 4\"}"
+    }
+   ]
+  },
+  {
+   "id": "hyperloglog",
+   "title": "HyperLogLog",
+   "chapterId": "advanced",
+   "content": "## HyperLogLog — Approximate Counting\n\nHyperLogLog (HLL) is a probabilistic data structure that estimates the cardinality (unique count) of a set using a fixed amount of memory — typically 12 KB — regardless of how many unique elements you add.\n\nThis makes it ideal for counting unique visitors, unique search queries, unique events, or any other \"how many distinct things?\" problem at scale.\n\n### The Trade-Off\n\nHyperLogLog is **approximate**: it estimates cardinality with a standard error of about **0.81%**. For most analytics use cases, this is perfectly acceptable.\n\nExact counting with a Set would require memory proportional to the number of unique items. HyperLogLog uses a fixed 12 KB no matter how many items you add.\n\n> **Note:** In this emulator, HyperLogLog uses an exact set internally, so counts are always precise. In real Redis, results are approximate.\n\n### PFADD — Add Elements\n\n```\nPFADD visitors \"user1\" \"user2\" \"user3\"\nPFADD visitors \"user1\" \"user2\"    -- duplicates ignored in counting\n```\n\n`PFADD` returns `1` if the HLL was modified (new unique element added), `0` if not.\n\n### PFCOUNT — Estimate Cardinality\n\n```\nPFADD visitors \"user1\" \"user2\" \"user3\" \"user1\"\nPFCOUNT visitors    -- (integer) 3 (only 3 unique)\n```\n\n### PFMERGE — Merge Multiple HLLs\n\nCombine multiple HyperLogLogs into one:\n\n```\nPFADD page:home \"u1\" \"u2\" \"u3\"\nPFADD page:about \"u2\" \"u3\" \"u4\" \"u5\"\n\nPFMERGE site:total page:home page:about\nPFCOUNT site:total    -- unique visitors across both pages\n```\n\nOutput:\n```\n(integer) 1\n(integer) 1\nOK\n(integer) 5\n```\n\n### Real-World Use Cases\n\n**Daily unique visitors:**\n```\nPFADD visitors:2024-01-15 \"user1\" \"user2\" \"user3\"\nPFCOUNT visitors:2024-01-15\n\n# Weekly total (merge 7 days)\nPFMERGE visitors:week:3 visitors:2024-01-15 visitors:2024-01-16 ...\nPFCOUNT visitors:week:3\n```\n\n**Unique search queries:**\n```\nPFADD searches:today \"redis tutorial\" \"python redis\" \"redis tutorial\"\nPFCOUNT searches:today    -- 2 unique queries\n```\n\n**Unique API callers:**\n```\nPFADD api:callers:hourly \"client-123\" \"client-456\" \"client-123\"\nPFCOUNT api:callers:hourly\n```\n\n### Why \"PF\"?\n\nThe \"PF\" prefix honors **Philippe Flajolet**, the French mathematician who invented the HyperLogLog algorithm in 2007.\n\n### Your Task\n\nTrack unique visitors across two pages:\n1. PFADD `page:home` with visitors: `\"u1\"`, `\"u2\"`, `\"u3\"`, `\"u4\"`\n2. PFADD `page:docs` with visitors: `\"u3\"`, `\"u4\"`, `\"u5\"`\n3. PFMERGE `site` from both pages\n4. PFCOUNT `site` to get total unique visitors",
+   "starterCode": "# Home page visitors\nPFADD page:home \"u1\" \"u2\" \"u3\" \"u4\"\n\n# Docs page visitors\nPFADD page:docs \"u3\" \"u4\" \"u5\"\n\n# Merge and count unique visitors across site\nPFMERGE site page:home page:docs\nPFCOUNT site",
+   "solution": "PFADD page:home \"u1\" \"u2\" \"u3\" \"u4\"\nPFADD page:docs \"u3\" \"u4\" \"u5\"\nPFMERGE site page:home page:docs\nPFCOUNT site",
+   "tests": [
+    {
+     "name": "total unique visitors is 5",
+     "expected": "{\"type\":\"lastLine\",\"value\":\"(integer) 5\"}"
+    },
+    {
+     "name": "PFMERGE returns OK",
+     "expected": "{\"type\":\"contains\",\"value\":\"OK\"}"
+    }
+   ]
+  },
+  {
+   "id": "data-modeling",
+   "title": "Data Modeling",
+   "chapterId": "advanced",
+   "content": "## Data Modeling in Redis\n\nRedis is not relational. Data is stored as flat key-value pairs, and there are no JOINs. This requires thinking differently about your data model — choosing the right data structure and key naming strategy.\n\n### Key Naming Conventions\n\nUse colons to separate namespaces in key names:\n\n```\nuser:1              -- a single user (string or hash)\nuser:1:posts        -- a set or list of post IDs for user 1\npost:42             -- a single post hash\npost:42:comments    -- a list of comment IDs\nindex:posts:by_tag:redis  -- sorted set of posts tagged \"redis\"\n```\n\nThis creates a consistent, readable key structure.\n\n### Storing Objects\n\n**Option 1: Hash** (recommended for objects with many fields)\n```\nHSET user:1 name \"Alice\" email \"alice@example.com\" role \"admin\"\nHGET user:1 name\nHGETALL user:1\n```\n\n**Option 2: JSON string** (when you always need the whole object)\n```\nSET user:2 '{\"name\":\"Bob\",\"email\":\"bob@example.com\"}'\nGET user:2\n```\n\n### One-to-Many Relationships\n\nUser → Posts: store post IDs in a set or sorted set:\n```\nHSET post:1 title \"Hello Redis\" author \"alice\" views \"0\"\nHSET post:2 title \"Redis Patterns\" author \"alice\" views \"0\"\nSADD user:1:posts \"post:1\" \"post:2\"\n\n# Get Alice's posts\nSMEMBERS user:1:posts\n```\n\n### Tags and Inverted Indexes\n\n```\n# Tag posts by topic\nSADD tag:redis \"post:1\" \"post:2\"\nSADD tag:database \"post:2\" \"post:3\"\n\n# Find posts tagged with both redis AND database\nSINTER tag:redis tag:database\n```\n\n### Rate Limiting Pattern\n\n```\n# Key = rate:userId:windowStart (minute-based)\nSET rate:user123:api 0\nINCR rate:user123:api\nEXPIRE rate:user123:api 60\n\n# Check before processing:\n# If GET rate:user123:api > 100, reject\n```\n\n### Session Storage\n\n```\nHSET session:abc123 user_id \"42\" role \"admin\" csrf_token \"xyz\"\nEXPIRE session:abc123 3600\nHGET session:abc123 user_id\n```\n\n### Analytics with Sorted Sets\n\n```\n# Track product popularity (view count as score)\nZINCRBY trending:products 1 \"product:laptop\"\nZINCRBY trending:products 1 \"product:laptop\"\nZINCRBY trending:products 1 \"product:phone\"\n\n# Get most popular\nZREVRANGE trending:products 0 4 WITHSCORES\n```\n\n### Your Task\n\nModel a simple blog:\n1. HSET `post:1` with fields: `title` → `\"Redis Guide\"`, `author` → `\"Alice\"`, `views` → `\"0\"`\n2. SADD `tag:redis` with member `\"post:1\"`\n3. HINCRBY `post:1` `views` by 5\n4. HGET `post:1` `views` to see the updated view count",
+   "starterCode": "# Create blog post\nHSET post:1 title \"Redis Guide\" author \"Alice\" views \"0\"\n\n# Tag it\nSADD tag:redis \"post:1\"\n\n# Simulate 5 views\nHINCRBY post:1 views 5\n\n# Check view count\nHGET post:1 views",
+   "solution": "HSET post:1 title \"Redis Guide\" author \"Alice\" views \"0\"\nSADD tag:redis \"post:1\"\nHINCRBY post:1 views 5\nHGET post:1 views",
+   "tests": [
+    {
+     "name": "HGET views returns 5",
+     "expected": "{\"type\":\"lastLine\",\"value\":\"\\\"5\\\"\"}"
+    },
+    {
+     "name": "SADD returns 1",
+     "expected": "{\"type\":\"contains\",\"value\":\"(integer) 1\"}"
+    }
+   ]
+  },
+  {
+   "id": "streams",
+   "title": "Streams",
+   "chapterId": "advanced",
+   "content": "## Redis Streams\n\nStreams are an append-only log data structure, introduced in Redis 5.0. They are similar to Apache Kafka topics but built into Redis. Each entry in a stream has a unique ID and consists of field-value pairs.\n\n### Why Streams?\n\n- **Event sourcing**: Record every event (order placed, user clicked, sensor reading)\n- **Message queues**: Producers add messages, consumers read them\n- **Activity feeds**: Append events and read recent history\n- **Audit logs**: Immutable, ordered record of changes\n\n### XADD — Append an Entry\n\n```\nXADD mystream * name \"Alice\" action \"login\"\nXADD mystream * name \"Bob\" action \"purchase\" item \"book\"\n```\n\nThe `*` tells Redis to auto-generate a unique ID (timestamp-based). Each entry has field-value pairs, like a mini hash.\n\n### XLEN — Count Entries\n\n```\nXLEN mystream    -- (integer) 2\n```\n\n### XRANGE — Read Entries (Oldest First)\n\n```\nXRANGE mystream - +\n```\n\nUse `-` for the minimum ID and `+` for the maximum. This returns all entries in chronological order.\n\n### XREVRANGE — Read Entries (Newest First)\n\n```\nXREVRANGE mystream + -\n```\n\n### XREAD — Read From One or More Streams\n\n```\nXREAD COUNT 2 STREAMS mystream 0\n```\n\n`XREAD` reads entries after the given ID. Use `0` to start from the beginning. The `COUNT` option limits how many entries are returned.\n\n### Stream Entry IDs\n\nEvery stream entry has an ID in the format `<millisecondsTime>-<sequenceNumber>`, e.g. `1526919030474-0`. When you use `*`, Redis generates this automatically. You can also specify your own IDs if they are greater than the last entry.\n\n### XTRIM — Limit Stream Length\n\n```\nXTRIM mystream MAXLEN 1000\n```\n\nTrims the stream to the most recent 1000 entries, removing the oldest.\n\n### Real-World: Event Log\n\n```\n# Log user events\nXADD events:user:42 * type \"page_view\" url \"/products\"\nXADD events:user:42 * type \"add_to_cart\" product \"laptop\"\nXADD events:user:42 * type \"checkout\" total \"999\"\n\n# Read all events for this user\nXRANGE events:user:42 - +\nXLEN events:user:42\n```\n\n### Pub/Sub vs Streams\n\nRedis also has a **Pub/Sub** system (`PUBLISH`/`SUBSCRIBE`) for real-time messaging. The key differences:\n\n| Feature | Pub/Sub | Streams |\n|---------|---------|---------|\n| Persistence | No (fire-and-forget) | Yes (stored on disk) |\n| History | No (miss messages if offline) | Yes (read past entries) |\n| Consumer groups | No | Yes |\n| Delivery guarantee | At-most-once | At-least-once |\n\nPub/Sub is ideal for real-time notifications where missing a message is acceptable. Streams are better when you need reliability, persistence, and the ability to replay history.\n\n### Your Task\n\nBuild an event log for a web application:\n1. XADD three events to `events`:\n   - `type \"signup\" user \"alice\"`\n   - `type \"login\" user \"bob\"`\n   - `type \"purchase\" user \"alice\" amount \"50\"`\n2. Use XLEN to count the entries\n3. Use XRANGE to read all entries",
+   "starterCode": "# Add events to the stream\nXADD events * type \"signup\" user \"alice\"\nXADD events * type \"login\" user \"bob\"\nXADD events * type \"purchase\" user \"alice\" amount \"50\"\n\n# Count events\nXLEN events\n\n# Read all events\nXRANGE events - +",
+   "solution": "XADD events * type \"signup\" user \"alice\"\nXADD events * type \"login\" user \"bob\"\nXADD events * type \"purchase\" user \"alice\" amount \"50\"\nXLEN events\nXRANGE events - +",
+   "tests": [
+    {
+     "name": "stream has 3 entries",
+     "expected": "{\"type\":\"contains\",\"value\":\"(integer) 3\"}"
+    },
+    {
+     "name": "signup event recorded",
+     "expected": "{\"type\":\"contains\",\"value\":\"\\\"signup\\\"\"}"
+    },
+    {
+     "name": "purchase event has amount",
+     "expected": "{\"type\":\"contains\",\"value\":\"\\\"50\\\"\"}"
+    }
+   ]
+  },
+  {
+   "id": "geospatial",
+   "title": "Geospatial Indexes",
+   "chapterId": "advanced",
+   "content": "## Redis Geospatial Indexes\n\nRedis can store geographic coordinates (longitude/latitude) and efficiently query them by distance. Under the hood, geospatial data is stored in a sorted set using a geohash encoding, but Redis provides dedicated commands for spatial queries.\n\n### GEOADD — Store Locations\n\n```\nGEOADD restaurants -73.985428 40.748817 \"Empire State Diner\"\nGEOADD restaurants -73.968285 40.763710 \"Central Park Cafe\"\nGEOADD restaurants -74.006015 40.714270 \"Wall Street Grill\"\n```\n\nFormat: `GEOADD key longitude latitude member`. You can add multiple members in a single command.\n\n> **Note:** Longitude comes before latitude in Redis commands (opposite of Google Maps' lat/lng order).\n\n### GEODIST — Distance Between Two Points\n\n```\nGEODIST restaurants \"Empire State Diner\" \"Central Park Cafe\" km\n```\n\nSupported units: `m` (meters, default), `km`, `mi` (miles), `ft` (feet).\n\n### GEOPOS — Get Coordinates\n\n```\nGEOPOS restaurants \"Empire State Diner\"\n```\n\nReturns the longitude and latitude of the stored member.\n\n### GEOSEARCH — Find Nearby Locations\n\n```\nGEOSEARCH restaurants FROMLONLAT -73.985 40.749 BYRADIUS 3 km ASC\n```\n\nFinds all members within 3 km of the given coordinates, sorted by distance (ASC = nearest first, DESC = farthest first).\n\nYou can also search from an existing member:\n\n```\nGEOSEARCH restaurants FROMMEMBER \"Empire State Diner\" BYRADIUS 5 km ASC\n```\n\n### Real-World Use Cases\n\n**Ride-sharing (find nearby drivers):**\n```\nGEOADD drivers -73.9857 40.7484 \"driver:101\"\nGEOADD drivers -73.9712 40.7831 \"driver:102\"\nGEOADD drivers -73.9903 40.7527 \"driver:103\"\n\nGEOSEARCH drivers FROMLONLAT -73.985 40.750 BYRADIUS 2 km ASC COUNT 3\n```\n\n**Store locator:**\n```\nGEOADD stores -122.4194 37.7749 \"SF Downtown\"\nGEOADD stores -122.4089 37.7837 \"Union Square\"\nGEOADD stores -122.4332 37.7899 \"Marina\"\n\nGEOSEARCH stores FROMLONLAT -122.42 37.78 BYRADIUS 5 km ASC\n```\n\n**Delivery radius check:**\n```\nGEOADD warehouse -73.985 40.748 \"main-warehouse\"\nGEOADD customers -73.970 40.760 \"customer:1\"\n\nGEODIST warehouse \"main-warehouse\" \"customer:1\" km\n# If distance > 10km, charge delivery fee\n```\n\n### How It Works Internally\n\nRedis encodes each longitude/latitude pair into a **52-bit geohash** and stores it as the score in a sorted set. This means:\n\n- `ZRANGE`, `ZCARD`, and other sorted set commands also work on geo keys\n- Memory usage is the same as a sorted set\n- Range queries use the sorted set's O(log N) lookup\n\n### Your Task\n\nBuild a \"find nearby coffee shops\" feature:\n1. GEOADD `shops` with these locations:\n   - `-73.985130 40.758896 \"Times Square Bean\"`\n   - `-73.968285 40.763710 \"Park Ave Coffee\"`\n   - `-73.993500 40.750600 \"Hudson Yards Brew\"`\n   - `-74.006015 40.714270 \"FiDi Espresso\"`\n2. Find all shops within 4 km of longitude `-73.985`, latitude `40.755`, sorted nearest first\n3. Get the distance between \"Times Square Bean\" and \"FiDi Espresso\" in km",
+   "starterCode": "# Add coffee shops with coordinates (all in one command)\nGEOADD shops -73.985130 40.758896 \"Times Square Bean\" -73.968285 40.763710 \"Park Ave Coffee\" -73.993500 40.750600 \"Hudson Yards Brew\" -74.006015 40.714270 \"FiDi Espresso\"\n\n# Find shops within 4 km of Times Square area\nGEOSEARCH shops FROMLONLAT -73.985 40.755 BYRADIUS 4 km ASC\n\n# Distance from Times Square to FiDi\nGEODIST shops \"Times Square Bean\" \"FiDi Espresso\" km",
+   "solution": "GEOADD shops -73.985130 40.758896 \"Times Square Bean\" -73.968285 40.763710 \"Park Ave Coffee\" -73.993500 40.750600 \"Hudson Yards Brew\" -74.006015 40.714270 \"FiDi Espresso\"\nGEOSEARCH shops FROMLONLAT -73.985 40.755 BYRADIUS 4 km ASC\nGEODIST shops \"Times Square Bean\" \"FiDi Espresso\" km",
+   "tests": [
+    {
+     "name": "GEOADD added 4 shops",
+     "expected": "{\"type\":\"contains\",\"value\":\"(integer) 4\"}"
+    },
+    {
+     "name": "Times Square Bean found in search",
+     "expected": "{\"type\":\"contains\",\"value\":\"\\\"Times Square Bean\\\"\"}"
+    },
+    {
+     "name": "distance is calculated",
+     "expected": "{\"type\":\"contains\",\"value\":\"\\\"\"}",
+     "code": "GEOADD shops -73.985130 40.758896 \"Times Square Bean\" -74.006015 40.714270 \"FiDi Espresso\"\n---VALIDATE---\nGEODIST shops \"Times Square Bean\" \"FiDi Espresso\" km"
+    }
+   ]
+  }
+ ]
+}

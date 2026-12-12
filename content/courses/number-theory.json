@@ -1,0 +1,537 @@
+{
+ "id": "number-theory",
+ "title": "Number Theory in Python",
+ "description": "Master the mathematics of integers with Python. Implement the Euclidean algorithm, prime factorization, the Sieve of Eratosthenes, Euler's totient, the Chinese Remainder Theorem, Fermat's Little Theorem, and RSA encryption from scratch.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><text x=\"2\" y=\"26\" font-size=\"22\" font-family=\"Georgia, serif\" fill=\"#A8B9CC\">ℤ</text></svg>",
+ "language": "python",
+ "runtimeLabel": "Python runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "divisibility",
+   "title": "Divisibility"
+  },
+  {
+   "id": "primes",
+   "title": "Prime Numbers"
+  },
+  {
+   "id": "modular",
+   "title": "Modular Arithmetic"
+  },
+  {
+   "id": "applications",
+   "title": "Applications"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Number Theory?\n\nNumber theory is the study of integers — their structure, divisibility, and the primes that underlie all of arithmetic. It is one of the oldest branches of mathematics, yet it drives modern cryptography, error-correcting codes, and computer algorithms.\n\nDespite its ancient roots, number theory is full of unsolved problems. Goldbach's conjecture, the Twin Prime Conjecture, and the Riemann Hypothesis remain open — yet the tools you will build in this course are used every day in software, cryptography, and mathematics.\n\n## How This Course Works\n\nEach lesson introduces one concept, explains the mathematics, and asks you to implement it in pure Python — no libraries beyond the standard library. You will implement everything from scratch: GCD via the Euclidean algorithm, prime sieves, the Chinese Remainder Theorem, and full RSA encryption.\n\n## What You Will Build\n\n1. **Divisibility** — GCD, LCM, prime factorization, divisors, perfect numbers, and the Extended Euclidean Algorithm\n2. **Prime Numbers** — Primality testing, the Sieve of Eratosthenes, prime gaps, Goldbach's conjecture, and the prime counting function\n3. **Modular Arithmetic** — Modular addition, multiplication, fast exponentiation, Euler's totient, and the Chinese Remainder Theorem\n4. **Applications** — Fermat's Little Theorem, modular inverses, and a working RSA encryption system\n\nLet's start with the most fundamental operation in all of number theory.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## What's Next\n\nYou have implemented the core algorithms of number theory — from the Euclidean GCD to a working RSA cryptosystem. Here are natural next steps:\n\n- **Cryptography** — AES, elliptic curve cryptography (ECC), and digital signatures all build on modular arithmetic\n- **Algebraic Number Theory** — Extend the integers to rings like the Gaussian integers $\\mathbb{Z}[i]$ and $p$-adic numbers\n- **Analytic Number Theory** — The Riemann zeta function and the distribution of prime numbers\n- **Computational Number Theory** — Pollard's rho factorization, Miller-Rabin primality, Baby-step giant-step discrete logarithm\n\n## Further Reading\n\n- **An Introduction to the Theory of Numbers** by Hardy & Wright — The classic reference, elegant and comprehensive.\n- **Elementary Number Theory** by David Burton — Clear exposition, ideal for self-study.\n- **A Course in Number Theory and Cryptography** by Neal Koblitz — Bridges pure number theory and modern cryptography.\n- [Project Euler](https://projecteuler.net/) — 800+ mathematical programming problems, many in number theory.\n"
+ },
+ "lessons": [
+  {
+   "id": "gcd-lcm",
+   "title": "GCD & LCM",
+   "chapterId": "divisibility",
+   "content": "## Greatest Common Divisor & Least Common Multiple\n\nTwo of the most fundamental operations in number theory are the **GCD** (greatest common divisor) and the **LCM** (least common multiple).\n\n### Euclidean Algorithm\n\nThe GCD of two integers $a$ and $b$ is the largest integer that divides both. The Euclidean algorithm computes it efficiently using the key identity:\n\n$$\\gcd(a, b) = \\gcd(b,\\, a \\bmod b)$$\n\nThis recurses until $b = 0$, at which point $\\gcd(a, 0) = a$.\n\n```python\ndef gcd(a, b):\n    while b:\n        a, b = b, a % b\n    return a\n\nprint(gcd(48, 18))  # 6\n```\n\nThe algorithm runs in $O(\\log(\\min(a,b)))$ steps — extremely fast even for very large numbers.\n\n### Least Common Multiple\n\nThe LCM is the smallest positive integer divisible by both $a$ and $b$. It is related to GCD by:\n\n$$\\text{lcm}(a, b) = \\frac{a \\cdot b}{\\gcd(a, b)}$$\n\nUse integer division (`//`) to avoid floating-point issues:\n\n```python\ndef lcm(a, b):\n    return a * b // gcd(a, b)\n\nprint(lcm(4, 6))  # 12\n```\n\n### Why This Works\n\nFor any two integers, $a \\cdot b = \\gcd(a,b) \\cdot \\text{lcm}(a,b)$. This is because the prime factorizations of $a$ and $b$ interlock: GCD takes the **minimum** exponent of each prime, while LCM takes the **maximum**.\n\n### Your Task\n\nImplement `gcd(a, b)` using the Euclidean algorithm (do **not** use `math.gcd`), and `lcm(a, b)` using the formula above.",
+   "starterCode": "def gcd(a, b):\n    # Implement using the Euclidean algorithm\n    pass\n\ndef lcm(a, b):\n    # Use the formula: a * b // gcd(a, b)\n    pass\n\nprint(gcd(48, 18))\nprint(lcm(4, 6))\n",
+   "solution": "def gcd(a, b):\n    while b:\n        a, b = b, a % b\n    return a\n\ndef lcm(a, b):\n    return a * b // gcd(a, b)\n\nprint(gcd(48, 18))\nprint(lcm(4, 6))\n",
+   "tests": [
+    {
+     "name": "gcd(48, 18) = 6, lcm(4, 6) = 12",
+     "expected": "6\n12\n"
+    },
+    {
+     "name": "gcd(100, 75) = 25",
+     "code": "{{FUNC}}\nprint(gcd(100, 75))",
+     "expected": "25\n"
+    },
+    {
+     "name": "lcm(12, 18) = 36",
+     "code": "{{FUNC}}\nprint(lcm(12, 18))",
+     "expected": "36\n"
+    },
+    {
+     "name": "gcd(7, 13) = 1 (coprime primes)",
+     "code": "{{FUNC}}\nprint(gcd(7, 13))",
+     "expected": "1\n"
+    },
+    {
+     "name": "lcm(5, 7) = 35",
+     "code": "{{FUNC}}\nprint(lcm(5, 7))",
+     "expected": "35\n"
+    }
+   ]
+  },
+  {
+   "id": "prime-factorization",
+   "title": "Prime Factorization",
+   "chapterId": "divisibility",
+   "content": "## Prime Factorization\n\nThe **Fundamental Theorem of Arithmetic** states that every integer $n > 1$ can be written uniquely as a product of prime numbers:\n\n$$n = p_1^{e_1} \\cdot p_2^{e_2} \\cdots p_k^{e_k}$$\n\nFor example: $60 = 2^2 \\cdot 3 \\cdot 5$, written as the sorted list `[2, 2, 3, 5]`.\n\n### Trial Division\n\nThe simplest factorization algorithm tries dividing $n$ by each candidate divisor starting from 2. A key insight: if $n$ has no factor $\\leq \\sqrt{n}$, then $n$ itself is prime.\n\n```python\ndef prime_factors(n):\n    factors = []\n    d = 2\n    while d * d <= n:\n        while n % d == 0:\n            factors.append(d)\n            n //= d\n        d += 1\n    if n > 1:          # n is a remaining prime factor\n        factors.append(n)\n    return sorted(factors)\n\nprint(prime_factors(12))  # [2, 2, 3]\nprint(prime_factors(60))  # [2, 2, 3, 5]\n```\n\n### How It Works\n\n1. Try dividing by $d = 2, 3, 4, \\ldots$ up to $\\sqrt{n}$\n2. Every time $d \\mid n$, append $d$ and divide $n$ by $d$ (repeat for repeated factors)\n3. After the loop, if $n > 1$, then $n$ is a prime — append it\n\nThe time complexity is $O(\\sqrt{n})$, which is practical for numbers up to $\\sim 10^{12}$.\n\n### Counting with Multiplicity\n\nThe list returned includes each prime factor **with repetition** (multiplicity). For example:\n- $12 = 2^2 \\cdot 3$ → `[2, 2, 3]`\n- $36 = 2^2 \\cdot 3^2` → `[2, 2, 3, 3]`\n\n### Your Task\n\nImplement `prime_factors(n)` that returns a **sorted list** of prime factors of $n$ with repetition.",
+   "starterCode": "def prime_factors(n):\n    # Trial division: try d=2,3,... up to sqrt(n)\n    # Return sorted list with repetition\n    pass\n\nprint(prime_factors(12))\nprint(prime_factors(60))\n",
+   "solution": "def prime_factors(n):\n    factors = []\n    d = 2\n    while d * d <= n:\n        while n % d == 0:\n            factors.append(d)\n            n //= d\n        d += 1\n    if n > 1:\n        factors.append(n)\n    return sorted(factors)\n\nprint(prime_factors(12))\nprint(prime_factors(60))\n",
+   "tests": [
+    {
+     "name": "prime_factors(12) = [2, 2, 3], prime_factors(60) = [2, 2, 3, 5]",
+     "expected": "[2, 2, 3]\n[2, 2, 3, 5]\n"
+    },
+    {
+     "name": "prime_factors(36) = [2, 2, 3, 3]",
+     "code": "{{FUNC}}\nprint(prime_factors(36))",
+     "expected": "[2, 2, 3, 3]\n"
+    },
+    {
+     "name": "prime_factors(7) = [7] (prime itself)",
+     "code": "{{FUNC}}\nprint(prime_factors(7))",
+     "expected": "[7]\n"
+    },
+    {
+     "name": "prime_factors(100) = [2, 2, 5, 5]",
+     "code": "{{FUNC}}\nprint(prime_factors(100))",
+     "expected": "[2, 2, 5, 5]\n"
+    }
+   ]
+  },
+  {
+   "id": "divisors",
+   "title": "Divisors",
+   "chapterId": "divisibility",
+   "content": "## Divisors of a Number\n\nA **divisor** (or factor) of $n$ is an integer $d$ such that $d \\mid n$ (i.e., $n \\bmod d = 0$). Finding all divisors of a number is a foundational task in number theory.\n\n### Efficient Divisor Finding\n\nA naive approach checks all integers from $1$ to $n$, which is $O(n)$. We can do better: divisors come in **pairs** $(d,\\, n/d)$ where $d \\leq \\sqrt{n}$, so we only need to check up to $\\sqrt{n}$:\n\n```python\ndef divisors(n):\n    divs = []\n    for i in range(1, int(n**0.5) + 1):\n        if n % i == 0:\n            divs.append(i)\n            if i != n // i:       # avoid duplicating perfect-square root\n                divs.append(n // i)\n    return sorted(divs)\n\nprint(divisors(12))   # [1, 2, 3, 4, 6, 12]\n```\n\nThis runs in $O(\\sqrt{n})$ time.\n\n### Number of Divisors\n\nThe **divisor function** $\\tau(n)$ (also written $d(n)$ or $\\sigma_0(n)$) counts how many divisors $n$ has. If $n = p_1^{e_1} \\cdots p_k^{e_k}$, then:\n\n$$\\tau(n) = (e_1 + 1)(e_2 + 1) \\cdots (e_k + 1)$$\n\nFor example, $12 = 2^2 \\cdot 3^1$ so $\\tau(12) = (2+1)(1+1) = 6$.\n\n```python\ndef count_divisors(n):\n    return len(divisors(n))\n\nprint(count_divisors(12))  # 6\n```\n\n### Highly Composite Numbers\n\nNumbers with unusually many divisors are called **highly composite numbers**: 1, 2, 4, 6, 12, 24, 36, 48, 60, …\n\n### Your Task\n\nImplement `divisors(n)` returning a **sorted list** of all divisors of $n$, and `count_divisors(n)` returning the count.",
+   "starterCode": "def divisors(n):\n    # Find all divisors using the pair trick (check up to sqrt(n))\n    # Return sorted list\n    pass\n\ndef count_divisors(n):\n    # Return the number of divisors of n\n    pass\n\nprint(divisors(12))\nprint(count_divisors(12))\n",
+   "solution": "def divisors(n):\n    divs = []\n    for i in range(1, int(n**0.5) + 1):\n        if n % i == 0:\n            divs.append(i)\n            if i != n // i:\n                divs.append(n // i)\n    return sorted(divs)\n\ndef count_divisors(n):\n    return len(divisors(n))\n\nprint(divisors(12))\nprint(count_divisors(12))\n",
+   "tests": [
+    {
+     "name": "divisors(12) = [1,2,3,4,6,12], count_divisors(12) = 6",
+     "expected": "[1, 2, 3, 4, 6, 12]\n6\n"
+    },
+    {
+     "name": "divisors(28) = [1,2,4,7,14,28]",
+     "code": "{{FUNC}}\nprint(divisors(28))",
+     "expected": "[1, 2, 4, 7, 14, 28]\n"
+    },
+    {
+     "name": "count_divisors(28) = 6",
+     "code": "{{FUNC}}\nprint(count_divisors(28))",
+     "expected": "6\n"
+    },
+    {
+     "name": "divisors(7) = [1, 7] (prime)",
+     "code": "{{FUNC}}\nprint(divisors(7))",
+     "expected": "[1, 7]\n"
+    },
+    {
+     "name": "count_divisors(36) = 9",
+     "code": "{{FUNC}}\nprint(count_divisors(36))",
+     "expected": "9\n"
+    }
+   ]
+  },
+  {
+   "id": "perfect-numbers",
+   "title": "Perfect Numbers",
+   "chapterId": "divisibility",
+   "content": "## Perfect, Abundant & Deficient Numbers\n\nThe ancient Greeks classified numbers by comparing them to the **sum of their proper divisors** — all divisors except the number itself.\n\n$$s(n) = \\sum_{\\substack{d \\mid n \\\\ d < n}} d$$\n\nBased on this sum, every positive integer $n > 1$ falls into one of three categories:\n\n| Category | Condition | Example |\n|----------|-----------|---------|\n| **Perfect** | $s(n) = n$ | $6$: $1+2+3 = 6$ |\n| **Abundant** | $s(n) > n$ | $12$: $1+2+3+4+6 = 16 > 12$ |\n| **Deficient** | $s(n) < n$ | $7$: $1 < 7$ |\n\n### Perfect Numbers\n\nA **perfect number** equals the sum of its proper divisors. The first four are: 6, 28, 496, 8128. Euler proved that all even perfect numbers have the form $2^{p-1}(2^p - 1)$ where $2^p - 1$ is a Mersenne prime. No odd perfect number has ever been found.\n\n```python\ndef proper_divisor_sum(n):\n    return sum(i for i in range(1, n) if n % i == 0)\n\nprint(proper_divisor_sum(6))   # 6  → perfect\nprint(proper_divisor_sum(28))  # 28 → perfect\n```\n\n### Classification\n\n```python\ndef is_perfect(n):\n    return proper_divisor_sum(n) == n\n\ndef classify(n):\n    s = proper_divisor_sum(n)\n    if s == n:\n        return \"perfect\"\n    elif s > n:\n        return \"abundant\"\n    else:\n        return \"deficient\"\n\nprint(classify(12))  # abundant\nprint(classify(7))   # deficient\n```\n\n### Your Task\n\nImplement `proper_divisor_sum(n)`, `is_perfect(n)`, and `classify(n)` which returns `\"perfect\"`, `\"abundant\"`, or `\"deficient\"`.",
+   "starterCode": "def proper_divisor_sum(n):\n    # Sum of all proper divisors of n (divisors < n)\n    pass\n\ndef is_perfect(n):\n    # Return True if n equals its proper divisor sum\n    pass\n\ndef classify(n):\n    # Return \"perfect\", \"abundant\", or \"deficient\"\n    pass\n\nprint(proper_divisor_sum(6))\nprint(is_perfect(6))\nprint(classify(6))\n",
+   "solution": "def proper_divisor_sum(n):\n    return sum(i for i in range(1, n) if n % i == 0)\n\ndef is_perfect(n):\n    return proper_divisor_sum(n) == n\n\ndef classify(n):\n    s = proper_divisor_sum(n)\n    if s == n:\n        return \"perfect\"\n    elif s > n:\n        return \"abundant\"\n    else:\n        return \"deficient\"\n\nprint(proper_divisor_sum(6))\nprint(is_perfect(6))\nprint(classify(6))\n",
+   "tests": [
+    {
+     "name": "proper_divisor_sum(6) = 6, is_perfect(6) = True, classify(6) = 'perfect'",
+     "expected": "6\nTrue\nperfect\n"
+    },
+    {
+     "name": "classify(12) = abundant",
+     "code": "{{FUNC}}\nprint(classify(12))",
+     "expected": "abundant\n"
+    },
+    {
+     "name": "classify(7) = deficient",
+     "code": "{{FUNC}}\nprint(classify(7))",
+     "expected": "deficient\n"
+    },
+    {
+     "name": "is_perfect(28) = True",
+     "code": "{{FUNC}}\nprint(is_perfect(28))",
+     "expected": "True\n"
+    },
+    {
+     "name": "proper_divisor_sum(28) = 28",
+     "code": "{{FUNC}}\nprint(proper_divisor_sum(28))",
+     "expected": "28\n"
+    }
+   ]
+  },
+  {
+   "id": "gcd-extended",
+   "title": "Extended Euclidean Algorithm",
+   "chapterId": "divisibility",
+   "content": "## Extended Euclidean Algorithm\n\nThe **Extended Euclidean Algorithm** does more than just find $\\gcd(a, b)$. It also finds integers $x$ and $y$ such that:\n\n$$ax + by = \\gcd(a, b)$$\n\nThis is known as **Bezout's identity**, and the pair $(x, y)$ is called a **Bezout coefficient** pair. These coefficients are essential for computing modular inverses and solving linear Diophantine equations.\n\n### The Recursion\n\nThe algorithm extends the standard Euclidean recursion. If $\\gcd(a, b) = \\gcd(b, a \\bmod b)$, we track coefficients backward:\n\n$$\\gcd(a, b) = g, \\quad bx' + (a \\bmod b)y' = g$$\n\nThen the coefficients for the original $(a, b)$ are:\n\n$$x = y', \\quad y = x' - \\left\\lfloor \\frac{a}{b} \\right\\rfloor y'$$\n\n```python\ndef extended_gcd(a, b):\n    if b == 0:\n        return a, 1, 0      # gcd=a, x=1, y=0 since a*1 + 0*0 = a\n    g, x, y = extended_gcd(b, a % b)\n    return g, y, x - (a // b) * y\n\ng, x, y = extended_gcd(35, 15)\nprint(g, x, y)   # 5 1 -2\n# Verify: 35*1 + 15*(-2) = 35 - 30 = 5 ✓\n```\n\n### Applications\n\n- **Modular inverse**: if $\\gcd(a, m) = 1$ then $x$ from $\\text{extended\\_gcd}(a, m)$ gives $a^{-1} \\pmod{m}$\n- **Chinese Remainder Theorem**: solve systems of congruences\n- **Linear Diophantine equations**: $ax + by = c$ has integer solutions iff $\\gcd(a,b) \\mid c$\n\n### Your Task\n\nImplement `extended_gcd(a, b)` that returns a tuple `(g, x, y)` where $g = \\gcd(a, b)$ and $ax + by = g$.",
+   "starterCode": "def extended_gcd(a, b):\n    # Base case: if b == 0, return (a, 1, 0)\n    # Recursive case: recurse on (b, a % b), then adjust coefficients\n    pass\n\ng, x, y = extended_gcd(35, 15)\nprint(g, x, y)\n",
+   "solution": "def extended_gcd(a, b):\n    if b == 0:\n        return a, 1, 0\n    g, x, y = extended_gcd(b, a % b)\n    return g, y, x - (a // b) * y\n\ng, x, y = extended_gcd(35, 15)\nprint(g, x, y)\n",
+   "tests": [
+    {
+     "name": "extended_gcd(35, 15) = (5, 1, -2)",
+     "expected": "5 1 -2\n"
+    },
+    {
+     "name": "extended_gcd(3, 5): gcd=1 and 3x+5y=1",
+     "code": "{{FUNC}}\ng, x, y = extended_gcd(3, 5)\nprint(g)\nprint(3*x + 5*y)",
+     "expected": "1\n1\n"
+    },
+    {
+     "name": "extended_gcd(30, 20): gcd=10",
+     "code": "{{FUNC}}\ng, x, y = extended_gcd(30, 20)\nprint(g)\nprint(30*x + 20*y)",
+     "expected": "10\n10\n"
+    },
+    {
+     "name": "extended_gcd(7, 13): coprime, Bezout identity holds",
+     "code": "{{FUNC}}\ng, x, y = extended_gcd(7, 13)\nprint(g)\nprint(7*x + 13*y)",
+     "expected": "1\n1\n"
+    }
+   ]
+  },
+  {
+   "id": "primality",
+   "title": "Primality Testing",
+   "chapterId": "primes",
+   "content": "## Testing Whether a Number is Prime\n\nA **prime number** is a natural number greater than 1 that has no positive divisors other than 1 and itself. Primality testing is one of the most studied problems in number theory.\n\n### Trial Division\n\nThe simplest primality test: check if any integer from 2 to $\\sqrt{n}$ divides $n$. We only need to test up to $\\sqrt{n}$ because if $n = a \\cdot b$ and $a \\leq b$, then $a \\leq \\sqrt{n}$.\n\n```python\ndef is_prime(n):\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n    for i in range(3, int(n**0.5) + 1, 2):\n        if n % i == 0:\n            return False\n    return True\n\nprint(is_prime(17))   # True\nprint(is_prime(15))   # False (3 × 5)\n```\n\nOptimizations applied:\n- Handle 2 specially (the only even prime)\n- Skip even numbers in the loop (step 2, starting from 3)\n- Stop at $\\sqrt{n}$\n\n### Finding the Next Prime\n\nTo find the next prime after $n$, increment a candidate and test each:\n\n```python\ndef next_prime(n):\n    candidate = n + 1\n    while not is_prime(candidate):\n        candidate += 1\n    return candidate\n\nprint(next_prime(14))  # 17\n```\n\n### Distribution of Primes\n\nPrimes become less frequent as numbers grow. The **Prime Number Theorem** tells us that the number of primes up to $x$ is approximately $x / \\ln x$. Yet there are infinitely many primes — this was proved by Euclid around 300 BCE.\n\n### Your Task\n\nImplement `is_prime(n)` using trial division, and `next_prime(n)` which returns the smallest prime strictly greater than $n$.",
+   "starterCode": "def is_prime(n):\n    # Handle edge cases, then trial divide up to sqrt(n)\n    pass\n\ndef next_prime(n):\n    # Find the smallest prime > n\n    pass\n\nprint(is_prime(17))\nprint(next_prime(14))\n",
+   "solution": "def is_prime(n):\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n    for i in range(3, int(n**0.5) + 1, 2):\n        if n % i == 0:\n            return False\n    return True\n\ndef next_prime(n):\n    candidate = n + 1\n    while not is_prime(candidate):\n        candidate += 1\n    return candidate\n\nprint(is_prime(17))\nprint(next_prime(14))\n",
+   "tests": [
+    {
+     "name": "is_prime(17) = True, next_prime(14) = 17",
+     "expected": "True\n17\n"
+    },
+    {
+     "name": "is_prime(15) = False",
+     "code": "{{FUNC}}\nprint(is_prime(15))",
+     "expected": "False\n"
+    },
+    {
+     "name": "is_prime(2) = True",
+     "code": "{{FUNC}}\nprint(is_prime(2))",
+     "expected": "True\n"
+    },
+    {
+     "name": "next_prime(17) = 19",
+     "code": "{{FUNC}}\nprint(next_prime(17))",
+     "expected": "19\n"
+    },
+    {
+     "name": "next_prime(100) = 101",
+     "code": "{{FUNC}}\nprint(next_prime(100))",
+     "expected": "101\n"
+    }
+   ]
+  },
+  {
+   "id": "sieve",
+   "title": "Sieve of Eratosthenes",
+   "chapterId": "primes",
+   "content": "## Sieve of Eratosthenes\n\nWhen you need **all primes up to some limit** $n$, running individual primality tests is inefficient. The **Sieve of Eratosthenes** (attributed to the Greek mathematician Eratosthenes, ~240 BCE) generates all primes up to $n$ in $O(n \\log \\log n)$ time.\n\n### The Algorithm\n\n1. Create a boolean array `is_prime[0..n]`, initially all `True`\n2. Mark `is_prime[0] = is_prime[1] = False`\n3. For each $i$ from 2 to $\\sqrt{n}$: if `is_prime[i]` is `True`, mark all multiples of $i$ starting from $i^2$ as `False`\n4. Collect all indices $i$ where `is_prime[i]` is `True`\n\n```python\ndef sieve(n):\n    if n < 2:\n        return []\n    is_p = [True] * (n + 1)\n    is_p[0] = is_p[1] = False\n    for i in range(2, int(n**0.5) + 1):\n        if is_p[i]:\n            for j in range(i*i, n+1, i):\n                is_p[j] = False\n    return [i for i in range(2, n+1) if is_p[i]]\n\nprint(sieve(20))  # [2, 3, 5, 7, 11, 13, 17, 19]\n```\n\n### Why Start from $i^2$?\n\nWhen we reach $i$, all composites of the form $k \\cdot i$ where $k < i$ have already been marked by earlier primes. So we start at $i^2$, saving significant work.\n\n### Time & Space Complexity\n\n| Method | Time per query | Space |\n|--------|---------------|-------|\n| Trial division (one number) | $O(\\sqrt{n})$ | $O(1)$ |\n| Sieve (all primes up to $n$) | $O(n \\log \\log n)$ total | $O(n)$ |\n\nThe sieve wins when you need many primes. It is the go-to algorithm for primes up to $\\sim 10^8$.\n\n### Your Task\n\nImplement `sieve(n)` that returns a **list of all primes** up to and including $n$.",
+   "starterCode": "def sieve(n):\n    # Create boolean array, mark composites, return list of primes\n    pass\n\nprint(sieve(20))\n",
+   "solution": "def sieve(n):\n    if n < 2:\n        return []\n    is_p = [True] * (n + 1)\n    is_p[0] = is_p[1] = False\n    for i in range(2, int(n**0.5) + 1):\n        if is_p[i]:\n            for j in range(i*i, n+1, i):\n                is_p[j] = False\n    return [i for i in range(2, n+1) if is_p[i]]\n\nprint(sieve(20))\n",
+   "tests": [
+    {
+     "name": "sieve(20) = [2, 3, 5, 7, 11, 13, 17, 19]",
+     "expected": "[2, 3, 5, 7, 11, 13, 17, 19]\n"
+    },
+    {
+     "name": "sieve(10) = [2, 3, 5, 7]",
+     "code": "{{FUNC}}\nprint(sieve(10))",
+     "expected": "[2, 3, 5, 7]\n"
+    },
+    {
+     "name": "sieve(30) = [2,3,5,7,11,13,17,19,23,29]",
+     "code": "{{FUNC}}\nprint(sieve(30))",
+     "expected": "[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]\n"
+    },
+    {
+     "name": "sieve(1) = [] (no primes)",
+     "code": "{{FUNC}}\nprint(sieve(1))",
+     "expected": "[]\n"
+    },
+    {
+     "name": "len(sieve(100)) = 25",
+     "code": "{{FUNC}}\nprint(len(sieve(100)))",
+     "expected": "25\n"
+    }
+   ]
+  },
+  {
+   "id": "prime-gaps",
+   "title": "Prime Gaps & Twin Primes",
+   "chapterId": "primes",
+   "content": "## Prime Gaps\n\nA **prime gap** is the difference between two consecutive primes $p$ and $q$ where $q$ is the next prime after $p$:\n\n$$g(p) = \\text{next\\_prime}(p) - p$$\n\nThe smallest possible gap is 2 (since consecutive integers differ by 1, and at least one must be even, so consecutive primes must differ by at least 2 — except for the pair (2, 3)).\n\n### Twin Primes\n\nTwo primes $(p, p+2)$ are called **twin primes** — the smallest possible gap between odd primes. Examples: $(3,5)$, $(5,7)$, $(11,13)$, $(17,19)$, $(29,31)$, …\n\nThe **Twin Prime Conjecture** (unsolved!) states there are infinitely many twin prime pairs.\n\n```python\ndef is_prime(n):\n    if n < 2: return False\n    if n == 2: return True\n    if n % 2 == 0: return False\n    for i in range(3, int(n**0.5) + 1, 2):\n        if n % i == 0: return False\n    return True\n\ndef next_prime(n):\n    candidate = n + 1\n    while not is_prime(candidate):\n        candidate += 1\n    return candidate\n\ndef prime_gap(p):\n    return next_prime(p) - p\n\ndef is_twin_prime(p):\n    return is_prime(p) and prime_gap(p) == 2\n\nprint(prime_gap(11))      # 2  (next prime is 13)\nprint(is_twin_prime(11))  # True\nprint(prime_gap(7))       # 4  (next prime is 11)\nprint(is_twin_prime(7))   # False\n```\n\n### Maximal Gaps\n\nPrime gaps grow on average (by the Prime Number Theorem), but they are irregular. After $p = 23$, the next prime is $29$ — a gap of 6. After $p = 89$, the next is $97$ — a gap of 8.\n\n### Polignac's Conjecture\n\nEvery even number $n$ occurs as a prime gap infinitely often. This is unsolved for every specific even value, including 2 (the Twin Prime Conjecture).\n\n### Your Task\n\nUsing the `is_prime` and `next_prime` helpers provided in the starter code, implement:\n- `prime_gap(p)`: gap from $p$ to the next prime\n- `is_twin_prime(p)`: whether $p$ is the smaller of a twin prime pair",
+   "starterCode": "def is_prime(n):\n    if n < 2: return False\n    if n == 2: return True\n    if n % 2 == 0: return False\n    for i in range(3, int(n**0.5) + 1, 2):\n        if n % i == 0: return False\n    return True\n\ndef next_prime(n):\n    candidate = n + 1\n    while not is_prime(candidate):\n        candidate += 1\n    return candidate\n\ndef prime_gap(p):\n    # Return next_prime(p) - p\n    pass\n\ndef is_twin_prime(p):\n    # Return True if p is prime and prime_gap(p) == 2\n    pass\n\nprint(prime_gap(11))\nprint(is_twin_prime(11))\n",
+   "solution": "def is_prime(n):\n    if n < 2: return False\n    if n == 2: return True\n    if n % 2 == 0: return False\n    for i in range(3, int(n**0.5) + 1, 2):\n        if n % i == 0: return False\n    return True\n\ndef next_prime(n):\n    candidate = n + 1\n    while not is_prime(candidate):\n        candidate += 1\n    return candidate\n\ndef prime_gap(p):\n    return next_prime(p) - p\n\ndef is_twin_prime(p):\n    return is_prime(p) and prime_gap(p) == 2\n\nprint(prime_gap(11))\nprint(is_twin_prime(11))\n",
+   "tests": [
+    {
+     "name": "prime_gap(11) = 2, is_twin_prime(11) = True",
+     "expected": "2\nTrue\n"
+    },
+    {
+     "name": "prime_gap(7) = 4 (next prime is 11)",
+     "code": "{{FUNC}}\nprint(prime_gap(7))",
+     "expected": "4\n"
+    },
+    {
+     "name": "is_twin_prime(7) = False",
+     "code": "{{FUNC}}\nprint(is_twin_prime(7))",
+     "expected": "False\n"
+    },
+    {
+     "name": "is_twin_prime(5) = True (5 and 7)",
+     "code": "{{FUNC}}\nprint(is_twin_prime(5))",
+     "expected": "True\n"
+    },
+    {
+     "name": "prime_gap(23) = 6 (next prime is 29)",
+     "code": "{{FUNC}}\nprint(prime_gap(23))",
+     "expected": "6\n"
+    }
+   ]
+  },
+  {
+   "id": "goldbach",
+   "title": "Goldbach's Conjecture",
+   "chapterId": "primes",
+   "content": "## Goldbach's Conjecture\n\nIn 1742, Christian Goldbach wrote to Euler with the following conjecture:\n\n> **Every even integer greater than 2 can be expressed as the sum of two prime numbers.**\n\nFor example:\n- $4 = 2 + 2$\n- $10 = 3 + 7 = 5 + 5$\n- $28 = 5 + 23 = 11 + 17$\n\nDespite being one of the oldest unsolved problems in mathematics, Goldbach's conjecture has been **verified for all even numbers up to $4 \\times 10^{18}$** — but never proved in general.\n\n### Finding a Goldbach Pair\n\nGiven an even number $n > 2$, find the pair $(p, q)$ with $p \\leq q$ such that $p + q = n$ and both are prime. We want the **smallest** such $p$:\n\n```python\ndef goldbach_pair(n):\n    primes = sieve(n)\n    prime_set = set(primes)\n    for p in primes:\n        if n - p in prime_set and p <= n - p:\n            return (p, n - p)\n    return None\n\nprint(goldbach_pair(28))  # (5, 23)\nprint(goldbach_pair(10))  # (3, 7)\n```\n\n### Counting Goldbach Pairs\n\nThe number of ways to write $n$ as a sum of two primes $p \\leq q$ varies: some numbers have many representations. This is related to the **Goldbach comet**.\n\n```python\ndef goldbach_count(n):\n    primes = sieve(n)\n    prime_set = set(primes)\n    return sum(1 for p in primes if n - p in prime_set and p <= n - p)\n\nprint(goldbach_count(28))   # 2  (5+23, 11+17)\n```\n\n### Your Task\n\nUsing a helper `sieve(n)` provided in the starter code, implement:\n- `goldbach_pair(n)` → the pair `(p, q)` with $p \\leq q$, $p + q = n$, smallest $p$ first\n- `goldbach_count(n)` → the number of such pairs",
+   "starterCode": "def sieve(n):\n    if n < 2:\n        return []\n    is_p = [True] * (n + 1)\n    is_p[0] = is_p[1] = False\n    for i in range(2, int(n**0.5) + 1):\n        if is_p[i]:\n            for j in range(i*i, n+1, i):\n                is_p[j] = False\n    return [i for i in range(2, n+1) if is_p[i]]\n\ndef goldbach_pair(n):\n    # Find the smallest prime p such that n-p is also prime, p <= n-p\n    pass\n\ndef goldbach_count(n):\n    # Count all pairs (p, q) with p <= q, p+q=n, both prime\n    pass\n\nprint(goldbach_pair(28))\nprint(goldbach_count(28))\n",
+   "solution": "def sieve(n):\n    if n < 2:\n        return []\n    is_p = [True] * (n + 1)\n    is_p[0] = is_p[1] = False\n    for i in range(2, int(n**0.5) + 1):\n        if is_p[i]:\n            for j in range(i*i, n+1, i):\n                is_p[j] = False\n    return [i for i in range(2, n+1) if is_p[i]]\n\ndef goldbach_pair(n):\n    primes = sieve(n)\n    prime_set = set(primes)\n    for p in primes:\n        if n - p in prime_set and p <= n - p:\n            return (p, n - p)\n    return None\n\ndef goldbach_count(n):\n    primes = sieve(n)\n    prime_set = set(primes)\n    return sum(1 for p in primes if n - p in prime_set and p <= n - p)\n\nprint(goldbach_pair(28))\nprint(goldbach_count(28))\n",
+   "tests": [
+    {
+     "name": "goldbach_pair(28) = (5, 23), goldbach_count(28) = 2",
+     "expected": "(5, 23)\n2\n"
+    },
+    {
+     "name": "goldbach_pair(10) = (3, 7)",
+     "code": "{{FUNC}}\nprint(goldbach_pair(10))",
+     "expected": "(3, 7)\n"
+    },
+    {
+     "name": "goldbach_count(10) = 2 (3+7 and 5+5)",
+     "code": "{{FUNC}}\nprint(goldbach_count(10))",
+     "expected": "2\n"
+    },
+    {
+     "name": "goldbach_pair(4) = (2, 2)",
+     "code": "{{FUNC}}\nprint(goldbach_pair(4))",
+     "expected": "(2, 2)\n"
+    },
+    {
+     "name": "goldbach_count(100) = number of pairs summing to 100",
+     "code": "{{FUNC}}\nprint(goldbach_count(100))",
+     "expected": "6\n"
+    }
+   ]
+  },
+  {
+   "id": "prime-counting",
+   "title": "Prime Counting Function",
+   "chapterId": "primes",
+   "content": "## The Prime Counting Function\n\nThe **prime counting function** $\\pi(x)$ counts the number of primes less than or equal to $x$:\n\n$$\\pi(x) = \\#\\{p \\leq x : p \\text{ is prime}\\}$$\n\nFor example: $\\pi(10) = 4$ (the primes 2, 3, 5, 7), $\\pi(100) = 25$.\n\n### Prime Number Theorem\n\nThe **Prime Number Theorem** (proved independently by Hadamard and de la Vallée Poussin in 1896) gives the asymptotic behavior:\n\n$$\\pi(x) \\sim \\frac{x}{\\ln x}$$\n\nA better approximation is:\n\n$$\\pi(x) \\approx \\frac{x}{\\ln x - 1}$$\n\nThis approximation is accurate to within a few percent for moderate values of $x$.\n\n```python\nimport math\n\ndef prime_pi_approx(n):\n    if n < 2:\n        return 0\n    return int(round(n / (math.log(n) - 1), 0))\n\nprint(prime_pi_approx(100))  # 28  (exact: 25)\n```\n\n### Exact Count with the Sieve\n\nFor the exact count, the Sieve of Eratosthenes gives $\\pi(n)$ in $O(n \\log \\log n)$ time:\n\n```python\ndef prime_pi(n):\n    if n < 2:\n        return 0\n    is_p = [True] * (n + 1)\n    is_p[0] = is_p[1] = False\n    for i in range(2, int(n**0.5) + 1):\n        if is_p[i]:\n            for j in range(i*i, n+1, i):\n                is_p[j] = False\n    return sum(is_p)\n\nprint(prime_pi(100))   # 25\nprint(prime_pi(1000))  # 168\n```\n\n### Error of the Approximation\n\n| $n$ | $\\pi(n)$ exact | $\\approx n/(\\ln n - 1)$ | Error |\n|-----|----------------|--------------------------|-------|\n| 100 | 25 | 28 | +12% |\n| 1000 | 168 | 169 | +0.6% |\n| 10000 | 1229 | 1218 | −0.9% |\n\n### Your Task\n\nImplement:\n- `prime_pi(n)` — exact count using the sieve\n- `prime_pi_approx(n)` — approximation $\\text{int}(\\text{round}(n / (\\ln n - 1), 0))$",
+   "starterCode": "import math\n\ndef prime_pi(n):\n    # Exact count using sieve of Eratosthenes\n    pass\n\ndef prime_pi_approx(n):\n    # Approximate: int(round(n / (math.log(n) - 1), 0))\n    pass\n\nprint(prime_pi(100))\nprint(prime_pi_approx(100))\n",
+   "solution": "import math\n\ndef prime_pi(n):\n    if n < 2:\n        return 0\n    is_p = [True] * (n + 1)\n    is_p[0] = is_p[1] = False\n    for i in range(2, int(n**0.5) + 1):\n        if is_p[i]:\n            for j in range(i*i, n+1, i):\n                is_p[j] = False\n    return sum(is_p)\n\ndef prime_pi_approx(n):\n    if n < 2:\n        return 0\n    return int(round(n / (math.log(n) - 1), 0))\n\nprint(prime_pi(100))\nprint(prime_pi_approx(100))\n",
+   "tests": [
+    {
+     "name": "prime_pi(100) = 25, prime_pi_approx(100) = 28",
+     "expected": "25\n28\n"
+    },
+    {
+     "name": "prime_pi(20) = 8",
+     "code": "{{FUNC}}\nprint(prime_pi(20))",
+     "expected": "8\n"
+    },
+    {
+     "name": "prime_pi(50) = 15",
+     "code": "{{FUNC}}\nprint(prime_pi(50))",
+     "expected": "15\n"
+    },
+    {
+     "name": "prime_pi_approx(50) = 17",
+     "code": "{{FUNC}}\nprint(prime_pi_approx(50))",
+     "expected": "17\n"
+    },
+    {
+     "name": "prime_pi(1000) = 168",
+     "code": "{{FUNC}}\nprint(prime_pi(1000))",
+     "expected": "168\n"
+    }
+   ]
+  },
+  {
+   "id": "modular-arithmetic",
+   "title": "Modular Arithmetic",
+   "chapterId": "modular",
+   "content": "## Modular Arithmetic\n\n**Modular arithmetic** is arithmetic on a \"clock\" — numbers wrap around after reaching a modulus $m$. We write:\n\n$$a \\equiv b \\pmod{m}$$\n\nwhich means $m \\mid (a - b)$, i.e., $a$ and $b$ leave the same remainder when divided by $m$.\n\n### Basic Operations\n\nModular arithmetic is closed under addition and multiplication:\n\n$$\\begin{align}\n(a + b) \\bmod m &= ((a \\bmod m) + (b \\bmod m)) \\bmod m \\\\\n(a \\cdot b) \\bmod m &= ((a \\bmod m) \\cdot (b \\bmod m)) \\bmod m\n\\end{align}$$\n\n```python\ndef mod_add(a, b, m):\n    return (a + b) % m\n\ndef mod_mul(a, b, m):\n    return (a * b) % m\n```\n\n### Fast Modular Exponentiation\n\nComputing $a^n \\pmod{m}$ by repeated squaring runs in $O(\\log n)$ instead of $O(n)$:\n\n$$a^n = \\begin{cases} 1 & \\text{if } n = 0 \\\\ (a^{n/2})^2 & \\text{if } n \\text{ even} \\\\ a \\cdot a^{n-1} & \\text{if } n \\text{ odd} \\end{cases}$$\n\n```python\ndef mod_pow(base, exp, m):\n    result = 1\n    base = base % m\n    while exp > 0:\n        if exp % 2 == 1:\n            result = (result * base) % m\n        exp //= 2\n        base = (base * base) % m\n    return result\n\nprint(mod_pow(2, 10, 1000))  # 1024 % 1000 = 24\n```\n\nThis iterative approach processes each bit of `exp` from right to left, squaring `base` each iteration and multiplying into `result` when the bit is 1.\n\n### Applications\n\nModular exponentiation is the heart of:\n- **RSA encryption**: $c = m^e \\bmod n$\n- **Diffie-Hellman key exchange**: $g^a \\bmod p$\n- **Primality testing**: Fermat and Miller-Rabin tests\n\n### Your Task\n\nImplement `mod_add(a, b, m)`, `mod_mul(a, b, m)`, and `mod_pow(base, exp, m)`. Do **not** use Python's built-in 3-argument `pow()` for `mod_pow` — implement it yourself with the squaring loop.",
+   "starterCode": "def mod_add(a, b, m):\n    return (a + b) % m\n\ndef mod_mul(a, b, m):\n    return (a * b) % m\n\ndef mod_pow(base, exp, m):\n    # Implement fast exponentiation by repeated squaring\n    pass\n\nprint(mod_add(7, 8, 5))\nprint(mod_mul(4, 7, 5))\nprint(mod_pow(2, 10, 1000))\n",
+   "solution": "def mod_add(a, b, m):\n    return (a + b) % m\n\ndef mod_mul(a, b, m):\n    return (a * b) % m\n\ndef mod_pow(base, exp, m):\n    result = 1\n    base = base % m\n    while exp > 0:\n        if exp % 2 == 1:\n            result = (result * base) % m\n        exp //= 2\n        base = (base * base) % m\n    return result\n\nprint(mod_add(7, 8, 5))\nprint(mod_mul(4, 7, 5))\nprint(mod_pow(2, 10, 1000))\n",
+   "tests": [
+    {
+     "name": "mod_add(7,8,5)=0, mod_mul(4,7,5)=3, mod_pow(2,10,1000)=24",
+     "expected": "0\n3\n24\n"
+    },
+    {
+     "name": "mod_pow(3, 4, 7) = 4",
+     "code": "{{FUNC}}\nprint(mod_pow(3, 4, 7))",
+     "expected": "4\n"
+    },
+    {
+     "name": "mod_pow(5, 3, 13) = 8",
+     "code": "{{FUNC}}\nprint(mod_pow(5, 3, 13))",
+     "expected": "8\n"
+    },
+    {
+     "name": "mod_add(999, 1, 1000) = 0",
+     "code": "{{FUNC}}\nprint(mod_add(999, 1, 1000))",
+     "expected": "0\n"
+    },
+    {
+     "name": "mod_mul(123, 456, 100) = 88",
+     "code": "{{FUNC}}\nprint(mod_mul(123, 456, 100))",
+     "expected": "88\n"
+    }
+   ]
+  },
+  {
+   "id": "euler-totient",
+   "title": "Euler's Totient Function",
+   "chapterId": "modular",
+   "content": "## Euler's Totient Function\n\n**Euler's totient function** $\\varphi(n)$ (phi of n) counts how many integers in $\\{1, 2, \\ldots, n\\}$ are **coprime** to $n$ (i.e., share no common factor with $n$ other than 1):\n\n$$\\varphi(n) = \\#\\{k : 1 \\leq k \\leq n,\\; \\gcd(k, n) = 1\\}$$\n\n### Examples\n\n- $\\varphi(12) = 4$: the numbers $\\{1, 5, 7, 11\\}$ are coprime to 12\n- $\\varphi(7) = 6$: all of $\\{1, 2, 3, 4, 5, 6\\}$ are coprime to 7 (7 is prime)\n- For any prime $p$: $\\varphi(p) = p - 1$\n\n### Computing the Totient\n\nA direct approach: count $k$ from 1 to $n$ using the GCD.\n\n```python\ndef gcd(a, b):\n    while b:\n        a, b = b, a % b\n    return a\n\ndef euler_totient(n):\n    return sum(1 for k in range(1, n + 1) if gcd(k, n) == 1)\n\nprint(euler_totient(12))  # 4\n```\n\nThere is also a product formula using the prime factorization of $n$:\n\n$$\\varphi(n) = n \\prod_{p \\mid n} \\left(1 - \\frac{1}{p}\\right)$$\n\n### Euler's Theorem\n\nIf $\\gcd(a, n) = 1$, then:\n\n$$a^{\\varphi(n)} \\equiv 1 \\pmod{n}$$\n\nThis generalizes Fermat's Little Theorem (which applies only when $n$ is prime) and is the theoretical foundation of RSA encryption.\n\n### Totient Sum\n\nThe sum of the totient over all integers up to $n$ has a neat relation to counting coprime pairs:\n\n$$\\sum_{k=1}^{n} \\varphi(k) \\approx \\frac{3n^2}{\\pi^2}$$\n\n```python\ndef totient_sum(n):\n    return sum(euler_totient(k) for k in range(1, n + 1))\n\nprint(totient_sum(5))   # 10\n```\n\n### Your Task\n\nImplement `euler_totient(n)` and `totient_sum(n)` using the GCD-based approach.",
+   "starterCode": "def gcd(a, b):\n    while b:\n        a, b = b, a % b\n    return a\n\ndef euler_totient(n):\n    # Count k in [1, n] with gcd(k, n) == 1\n    pass\n\ndef totient_sum(n):\n    # Sum of euler_totient(k) for k = 1 to n\n    pass\n\nprint(euler_totient(12))\nprint(totient_sum(5))\n",
+   "solution": "def gcd(a, b):\n    while b:\n        a, b = b, a % b\n    return a\n\ndef euler_totient(n):\n    return sum(1 for k in range(1, n + 1) if gcd(k, n) == 1)\n\ndef totient_sum(n):\n    return sum(euler_totient(k) for k in range(1, n + 1))\n\nprint(euler_totient(12))\nprint(totient_sum(5))\n",
+   "tests": [
+    {
+     "name": "euler_totient(12) = 4, totient_sum(5) = 10",
+     "expected": "4\n10\n"
+    },
+    {
+     "name": "euler_totient(7) = 6 (prime: all 1..6 are coprime)",
+     "code": "{{FUNC}}\nprint(euler_totient(7))",
+     "expected": "6\n"
+    },
+    {
+     "name": "euler_totient(1) = 1",
+     "code": "{{FUNC}}\nprint(euler_totient(1))",
+     "expected": "1\n"
+    },
+    {
+     "name": "totient_sum(10) = 32",
+     "code": "{{FUNC}}\nprint(totient_sum(10))",
+     "expected": "32\n"
+    },
+    {
+     "name": "euler_totient(36) = 12",
+     "code": "{{FUNC}}\nprint(euler_totient(36))",
+     "expected": "12\n"
+    }
+   ]
+  },
+  {
+   "id": "chinese-remainder",
+   "title": "Chinese Remainder Theorem",
+   "chapterId": "modular",
+   "content": "## Chinese Remainder Theorem\n\nThe **Chinese Remainder Theorem** (CRT) solves systems of simultaneous congruences. Given:\n\n$$x \\equiv a_1 \\pmod{m_1}$$\n$$x \\equiv a_2 \\pmod{m_2}$$\n\nwhen $\\gcd(m_1, m_2) = 1$, there is a **unique** solution $x$ modulo $m_1 m_2$.\n\n### Historical Context\n\nThe theorem is named after the \"Mathematical Classic of Sun Zi\" (4th century AD), which posed: \"We have things of which we do not know the number; if we count them by threes, we have two left over; by fives, we have three left over; by sevens, we have two left over. How many things are there?\"\n\n### Solving with Extended GCD\n\nUsing Bezout's identity: find $s, t$ such that $m_1 s + m_2 t = 1$ (using extended GCD). Then:\n\n$$x = a_1 m_2 t + a_2 m_1 s \\pmod{m_1 m_2}$$\n\nEquivalently, we can write it as:\n\n$$x = a_1 + m_1 \\cdot s \\cdot (a_2 - a_1) \\pmod{m_1 m_2}$$\n\n```python\ndef extended_gcd(a, b):\n    if b == 0:\n        return a, 1, 0\n    g, x, y = extended_gcd(b, a % b)\n    return g, y, x - (a // b) * y\n\ndef crt(a1, m1, a2, m2):\n    g, s, t = extended_gcd(m1, m2)\n    modulus = m1 * m2 // g\n    x = (a1 + m1 * s * (a2 - a1) // g) % modulus\n    return x\n\n# x ≡ 2 (mod 3), x ≡ 3 (mod 5) → x = 8\nprint(crt(2, 3, 3, 5))   # 8\n# Verify: 8 % 3 = 2 ✓, 8 % 5 = 3 ✓\n```\n\n### Verification\n\nAlways verify: if `x = crt(a1, m1, a2, m2)` then `x % m1 == a1` and `x % m2 == a2`.\n\n### Generalization\n\nCRT extends to any number of congruences, applying the two-congruence version iteratively. It also works when $\\gcd(m_1, m_2) \\neq 1$, but only if $\\gcd(m_1, m_2) \\mid (a_2 - a_1)$.\n\n### Your Task\n\nUsing an `extended_gcd` helper provided in the starter code, implement `crt(a1, m1, a2, m2)` that returns the unique $x \\in [0, m_1 m_2)$ satisfying both congruences.",
+   "starterCode": "def extended_gcd(a, b):\n    if b == 0:\n        return a, 1, 0\n    g, x, y = extended_gcd(b, a % b)\n    return g, y, x - (a // b) * y\n\ndef crt(a1, m1, a2, m2):\n    # Find x in [0, m1*m2) with x ≡ a1 (mod m1) and x ≡ a2 (mod m2)\n    pass\n\nprint(crt(2, 3, 3, 5))\n",
+   "solution": "def extended_gcd(a, b):\n    if b == 0:\n        return a, 1, 0\n    g, x, y = extended_gcd(b, a % b)\n    return g, y, x - (a // b) * y\n\ndef crt(a1, m1, a2, m2):\n    g, s, t = extended_gcd(m1, m2)\n    modulus = m1 * m2 // g\n    x = (a1 + m1 * s * (a2 - a1) // g) % modulus\n    return x\n\nprint(crt(2, 3, 3, 5))\n",
+   "tests": [
+    {
+     "name": "crt(2, 3, 3, 5) = 8",
+     "expected": "8\n"
+    },
+    {
+     "name": "crt(1, 4, 3, 7): x≡1(mod4), x≡3(mod7) → x=17",
+     "code": "{{FUNC}}\nprint(crt(1, 4, 3, 7))",
+     "expected": "17\n"
+    },
+    {
+     "name": "crt(0, 3, 1, 4): x≡0(mod3), x≡1(mod4) → x=9",
+     "code": "{{FUNC}}\nprint(crt(0, 3, 1, 4))",
+     "expected": "9\n"
+    },
+    {
+     "name": "verify crt(2,3,3,5): result % 3 == 2 and % 5 == 3",
+     "code": "{{FUNC}}\nx = crt(2, 3, 3, 5)\nprint(x % 3)\nprint(x % 5)",
+     "expected": "2\n3\n"
+    },
+    {
+     "name": "verify crt(1,4,3,7): result % 4 == 1 and % 7 == 3",
+     "code": "{{FUNC}}\nx = crt(1, 4, 3, 7)\nprint(x % 4)\nprint(x % 7)",
+     "expected": "1\n3\n"
+    }
+   ]
+  },
+  {
+   "id": "fermats-little",
+   "title": "Fermat's Little Theorem",
+   "chapterId": "modular",
+   "content": "## Fermat's Little Theorem\n\n**Fermat's Little Theorem** (proved by Fermat in 1640, published by Euler in 1736) states:\n\n> If $p$ is prime and $\\gcd(a, p) = 1$ (i.e., $p \\nmid a$), then:\n> $$a^{p-1} \\equiv 1 \\pmod{p}$$\n\nFor example, with $a = 2$ and $p = 7$:\n$$2^6 = 64 = 9 \\cdot 7 + 1 \\equiv 1 \\pmod{7}$$\n\n### Fermat Primality Test\n\nThis gives a fast **probabilistic primality test**: if $a^{p-1} \\not\\equiv 1 \\pmod{p}$ for some $a$, then $p$ is definitely **not** prime. If $a^{p-1} \\equiv 1 \\pmod{p}$, then $p$ is probably prime (but may be a **Carmichael number**).\n\n```python\ndef fermat_test(a, p):\n    return pow(a, p - 1, p) == 1\n\nprint(fermat_test(2, 7))   # True  (7 is prime)\nprint(fermat_test(2, 11))  # True  (11 is prime)\n```\n\n### Modular Inverse via Fermat\n\nFermat's theorem gives us a way to compute **modular inverses** when $p$ is prime:\n\n$$a^{-1} \\equiv a^{p-2} \\pmod{p}$$\n\nThis is because $a \\cdot a^{p-2} = a^{p-1} \\equiv 1 \\pmod{p}$.\n\n```python\ndef mod_inverse_fermat(a, p):\n    return pow(a, p - 2, p)\n\n# 3^(-1) mod 7: 3 * ? ≡ 1 (mod 7)\nprint(mod_inverse_fermat(3, 7))   # 5  (since 3*5=15≡1 mod 7)\n```\n\n### When Fermat's Test Fails\n\n**Carmichael numbers** are composite numbers $n$ where $a^{n-1} \\equiv 1 \\pmod{n}$ for all $a$ coprime to $n$. The smallest is 561 = 3 × 11 × 17. For reliable primality testing, use the **Miller-Rabin test** instead.\n\n### Your Task\n\nImplement:\n- `fermat_test(a, p)` → `True` if $a^{p-1} \\equiv 1 \\pmod{p}$\n- `mod_inverse_fermat(a, p)` → $a^{p-2} \\bmod p$ (modular inverse when $p$ is prime)\n\nYou may use Python's built-in `pow(a, exp, mod)` for these.",
+   "starterCode": "def fermat_test(a, p):\n    # Return True if a^(p-1) % p == 1\n    pass\n\ndef mod_inverse_fermat(a, p):\n    # Return a^(p-2) % p (Fermat inverse, p must be prime)\n    pass\n\nprint(fermat_test(2, 7))\nprint(mod_inverse_fermat(3, 7))\n",
+   "solution": "def fermat_test(a, p):\n    return pow(a, p - 1, p) == 1\n\ndef mod_inverse_fermat(a, p):\n    return pow(a, p - 2, p)\n\nprint(fermat_test(2, 7))\nprint(mod_inverse_fermat(3, 7))\n",
+   "tests": [
+    {
+     "name": "fermat_test(2, 7) = True, mod_inverse_fermat(3, 7) = 5",
+     "expected": "True\n5\n"
+    },
+    {
+     "name": "fermat_test(3, 7) = True",
+     "code": "{{FUNC}}\nprint(fermat_test(3, 7))",
+     "expected": "True\n"
+    },
+    {
+     "name": "fermat_test(2, 11) = True",
+     "code": "{{FUNC}}\nprint(fermat_test(2, 11))",
+     "expected": "True\n"
+    },
+    {
+     "name": "mod_inverse_fermat(5, 11) = 9 (since 5*9=45≡1 mod 11)",
+     "code": "{{FUNC}}\nprint(mod_inverse_fermat(5, 11))",
+     "expected": "9\n"
+    },
+    {
+     "name": "verify inverse: a * mod_inverse_fermat(a,p) ≡ 1 (mod p)",
+     "code": "{{FUNC}}\na, p = 7, 13\ninv = mod_inverse_fermat(a, p)\nprint((a * inv) % p)",
+     "expected": "1\n"
+    }
+   ]
+  },
+  {
+   "id": "rsa-basics",
+   "title": "RSA Encryption Basics",
+   "chapterId": "applications",
+   "content": "## RSA Encryption\n\n**RSA** (Rivest–Shamir–Adleman, 1977) is the most widely used public-key cryptosystem. Its security rests on the difficulty of **factoring large numbers**.\n\n### Key Generation\n\nGiven two distinct primes $p$ and $q$:\n\n1. Compute $n = p \\cdot q$ (the **modulus**)\n2. Compute $\\varphi(n) = (p-1)(q-1)$ (Euler's totient)\n3. Choose $e$ with $1 < e < \\varphi(n)$ and $\\gcd(e, \\varphi(n)) = 1$ (the **public exponent**)\n4. Compute $d \\equiv e^{-1} \\pmod{\\varphi(n)}$ using the Extended Euclidean Algorithm (the **private exponent**)\n\nThe **public key** is $(e, n)$. The **private key** is $(d, n)$.\n\n### Classic Example\n\nWith $p = 61$, $q = 53$, $e = 17$:\n- $n = 3233$\n- $\\varphi(n) = 3120$\n- $d = e^{-1} \\bmod 3120 = 2753$\n\n### Encryption & Decryption\n\n$$\\text{encrypt}(m) = m^e \\bmod n$$\n$$\\text{decrypt}(c) = c^d \\bmod n$$\n\nBoth operations use fast modular exponentiation:\n\n```python\ndef rsa_encrypt(msg_int, e, n):\n    result = 1\n    base = msg_int % n\n    exp = e\n    while exp > 0:\n        if exp % 2 == 1:\n            result = (result * base) % n\n        exp //= 2\n        base = (base * base) % n\n    return result\n\ndef rsa_decrypt(cipher_int, d, n):\n    result = 1\n    base = cipher_int % n\n    exp = d\n    while exp > 0:\n        if exp % 2 == 1:\n            result = (result * base) % n\n        exp //= 2\n        base = (base * base) % n\n    return result\n\n# Encrypt message 42 with public key (17, 3233)\ncipher = rsa_encrypt(42, 17, 3233)    # 2557\nmsg    = rsa_decrypt(2557, 2753, 3233) # 42\n```\n\n### Why It Works\n\nBy Euler's theorem: $m^{\\varphi(n)} \\equiv 1 \\pmod{n}$, so $m^{ed} = m^{1 + k\\varphi(n)} \\equiv m \\pmod{n}$.\n\n### Modular Inverse via Extended GCD\n\n```python\ndef mod_inverse(e, phi):\n    def extended_gcd(a, b):\n        if b == 0: return a, 1, 0\n        g, x, y = extended_gcd(b, a % b)\n        return g, y, x - (a // b) * y\n    g, x, _ = extended_gcd(e, phi)\n    return x % phi   # ensure positive\n\nd = mod_inverse(17, 3120)   # 2753\n```\n\n### Your Task\n\nImplement:\n- `mod_inverse(e, phi)` using extended GCD — returns $e^{-1} \\bmod \\varphi$\n- `rsa_encrypt(msg_int, e, n)` — returns $m^e \\bmod n$\n- `rsa_decrypt(cipher_int, d, n)` — returns $c^d \\bmod n$",
+   "starterCode": "def mod_inverse(e, phi):\n    # Use extended GCD to find e^(-1) mod phi\n    pass\n\ndef rsa_encrypt(msg_int, e, n):\n    # Return msg_int^e mod n using fast exponentiation\n    pass\n\ndef rsa_decrypt(cipher_int, d, n):\n    # Return cipher_int^d mod n using fast exponentiation\n    pass\n\nprint(rsa_encrypt(42, 17, 3233))\nprint(rsa_decrypt(2557, 2753, 3233))\n",
+   "solution": "def mod_inverse(e, phi):\n    def extended_gcd(a, b):\n        if b == 0:\n            return a, 1, 0\n        g, x, y = extended_gcd(b, a % b)\n        return g, y, x - (a // b) * y\n    g, x, _ = extended_gcd(e, phi)\n    return x % phi\n\ndef rsa_encrypt(msg_int, e, n):\n    result = 1\n    base = msg_int % n\n    exp = e\n    while exp > 0:\n        if exp % 2 == 1:\n            result = (result * base) % n\n        exp //= 2\n        base = (base * base) % n\n    return result\n\ndef rsa_decrypt(cipher_int, d, n):\n    result = 1\n    base = cipher_int % n\n    exp = d\n    while exp > 0:\n        if exp % 2 == 1:\n            result = (result * base) % n\n        exp //= 2\n        base = (base * base) % n\n    return result\n\nprint(rsa_encrypt(42, 17, 3233))\nprint(rsa_decrypt(2557, 2753, 3233))\n",
+   "tests": [
+    {
+     "name": "rsa_encrypt(42, 17, 3233) = 2557, rsa_decrypt(2557, 2753, 3233) = 42",
+     "expected": "2557\n42\n"
+    },
+    {
+     "name": "mod_inverse(17, 3120) = 2753",
+     "code": "{{FUNC}}\nprint(mod_inverse(17, 3120))",
+     "expected": "2753\n"
+    },
+    {
+     "name": "encrypt then decrypt returns original message",
+     "code": "{{FUNC}}\ne, d, n = 17, 2753, 3233\nmsg = 100\ncipher = rsa_encrypt(msg, e, n)\nprint(rsa_decrypt(cipher, d, n))",
+     "expected": "100\n"
+    },
+    {
+     "name": "rsa_encrypt(1, 17, 3233) = 1",
+     "code": "{{FUNC}}\nprint(rsa_encrypt(1, 17, 3233))",
+     "expected": "1\n"
+    },
+    {
+     "name": "mod_inverse(3, 10) = 7 (since 3*7=21≡1 mod 10)",
+     "code": "{{FUNC}}\nprint(mod_inverse(3, 10))",
+     "expected": "7\n"
+    }
+   ]
+  }
+ ]
+}

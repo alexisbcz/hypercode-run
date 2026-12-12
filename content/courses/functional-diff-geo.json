@@ -1,0 +1,487 @@
+{
+ "id": "functional-diff-geo",
+ "title": "Functional Differential Geometry",
+ "description": "Functional Differential GeometryLearn differential geometry the way Sussman and Wisdom teach it at MIT — by programming it. Implement function composition, numerical derivatives, coordinate systems, Jacobians, tangent vectors, vector fields, one-forms, exterior derivatives, Lie brackets, metrics, Christoffel symbols, parallel transport, the Riemann curvature tensor, and geodesics in pure Python.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"#A8B9CC\" stroke-width=\"1.5\" stroke-linecap=\"round\"><path d=\"M3 22 Q8 8 16 14 Q24 20 29 10\"></path><path d=\"M3 26 Q8 12 16 18 Q24 24 29 14\" opacity=\"0.4\"></path><line x1=\"3\" y1=\"22\" x2=\"3\" y2=\"26\" opacity=\"0.3\"></line><line x1=\"16\" y1=\"14\" x2=\"16\" y2=\"18\" opacity=\"0.3\"></line><line x1=\"29\" y1=\"10\" x2=\"29\" y2=\"14\" opacity=\"0.3\"></line></svg>",
+ "language": "python",
+ "runtimeLabel": "Python runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "functional-foundations",
+   "title": "Functional Foundations"
+  },
+  {
+   "id": "manifolds",
+   "title": "Manifolds"
+  },
+  {
+   "id": "vector-fields",
+   "title": "Vector & Form Fields"
+  },
+  {
+   "id": "connections-curvature",
+   "title": "Connections & Curvature"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why Functional Differential Geometry?\n\nDifferential geometry is the mathematical language of general relativity, gauge theory, and modern theoretical physics. But it is notorious for its dense notation — indices, summation conventions, and abstract tensor calculus that obscure the underlying ideas.\n\nGerald Jay Sussman and Jack Wisdom (authors of *Structure and Interpretation of Classical Mechanics* and creators of Scheme) wrote *Functional Differential Geometry* to fix this. Their insight: **by programming the mathematics, you are forced to be precise**. A computer will not tolerate vague or incomplete constructions. Every ambiguity in the notation must be resolved before you can write working code.\n\nThis course follows their approach, translated into Python. Every concept — derivative, tangent vector, metric, curvature — is represented as a Python function or higher-order function. You will implement differential geometry from scratch, building up from function composition to geodesics on the sphere.\n\n## What You Will Learn\n\nThis course contains **15 lessons** organized into **4 chapters**:\n\n1. **Functional Foundations** — Function composition, the derivative operator `D` as a higher-order function, and partial derivatives as operators.\n2. **Manifolds** — Coordinate systems as pairs of inverse functions (chart/point), the Jacobian of coordinate transformations, and tangent vectors as derivations.\n3. **Vector & Form Fields** — Vector fields as differential operators, one-form fields as duals of vector fields, the exterior derivative (curl), and the Lie bracket.\n4. **Connections & Curvature** — The metric tensor, Christoffel symbols from the metric, parallel transport along curves, the Riemann curvature tensor, and geodesic equations.\n\nBy the end, you will have implemented the mathematical machinery needed to describe curved spacetime — the foundation of general relativity.\n\n## Prerequisites\n\n- Basic Python (functions, lists, loops)\n- Calculus (derivatives, partial derivatives)\n- Linear algebra (vectors, matrices) is helpful\n\n## The Book\n\nThis course is based on *Functional Differential Geometry* by Gerald Jay Sussman and Jack Wisdom (MIT Press, 2013). The original uses Scheme; we use Python. The ideas are identical.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## What's Next\n\nYou have implemented the core machinery of differential geometry in Python — from function composition to Riemann curvature and geodesics. Here are natural next steps:\n\n- **General Relativity** — Apply what you built to the Schwarzschild metric (spacetime around a black hole). Compute geodesics in Schwarzschild coordinates to see light bending and orbital precession.\n- **Gauge Theory** — The connection and curvature you implemented are the mathematical heart of Yang-Mills theory and the Standard Model of particle physics.\n- **The Original Book** — Read *Functional Differential Geometry* by Sussman and Wisdom. The Scheme code maps directly to your Python implementation.\n- **SICM** — *Structure and Interpretation of Classical Mechanics* by the same authors applies functional programming to classical mechanics with the same philosophy.\n- **Differential Forms** — Deepen your understanding of exterior algebra, Stokes's theorem in full generality, and de Rham cohomology.\n\n## Further Reading\n\n- *Functional Differential Geometry* by Sussman & Wisdom (MIT Press) — The source for this course. Free PDF at groups.csail.mit.edu.\n- *Gravitation* by Misner, Thorne & Wheeler — The comprehensive reference for general relativity, with extensive use of differential geometry.\n- *Differential Geometry, Gauge Theories, and Gravity* by Göckeler & Schücker — Bridges differential geometry and physics.\n- *Geometry, Topology and Physics* by Nakahara — Graduate-level treatment connecting geometry to quantum field theory.\n"
+ },
+ "lessons": [
+  {
+   "id": "compose",
+   "title": "Function Composition",
+   "chapterId": "functional-foundations",
+   "content": "# Function Composition\n\nIn Functional Differential Geometry, mathematical objects like derivatives, coordinate transformations, and vector fields are all **functions**. The most fundamental operation is **composition**: chaining functions together.\n\nIf $f$ and $g$ are functions, their composition is:\n\n$$(f \\circ g)(x) = f(g(x))$$\n\nApply $g$ first, then $f$.\n\n## Why This Matters\n\nDifferential geometry is built on composing transformations. A coordinate change on a manifold is a composition of two coordinate functions. The chain rule — the heart of calculus on manifolds — is a rule for differentiating compositions.\n\nGerald Jay Sussman and Jack Wisdom's *Functional Differential Geometry* represents geometric objects as functions and operators as higher-order functions. Every concept in this course will build on composition.\n\n## In Python\n\nPython's first-class functions let you write composition directly:\n\n```python\ndef compose(f, g):\n    return lambda x: f(g(x))\n\ndouble = lambda x: 2 * x\ninc    = lambda x: x + 1\n\nprint(compose(double, inc)(3))   # 2*(3+1) = 8\nprint(compose(inc, double)(3))   # 2*3 + 1 = 7\n```\n\n## Your Task\n\nImplement `compose(f, g)` that returns the function $f \\circ g$.\n\nThen use it to build a **triple composition** helper that chains three functions: `compose3(f, g, h)` returns $f \\circ g \\circ h$.\n",
+   "starterCode": "def compose(f, g):\n    pass\n\ndef compose3(f, g, h):\n    pass\n\ndouble = lambda x: 2 * x\nsquare = lambda x: x * x\ninc    = lambda x: x + 1\n\nprint(compose(double, inc)(3))        # 8\nprint(compose(inc, double)(3))        # 7\nprint(compose3(inc, double, square)(3))  # 2*9 + 1 = 19\n",
+   "solution": "def compose(f, g):\n    return lambda x: f(g(x))\n\ndef compose3(f, g, h):\n    return compose(f, compose(g, h))\n\ndouble = lambda x: 2 * x\nsquare = lambda x: x * x\ninc    = lambda x: x + 1\n\nprint(compose(double, inc)(3))\nprint(compose(inc, double)(3))\nprint(compose3(inc, double, square)(3))\n",
+   "tests": [
+    {
+     "name": "compose(square, inc)(3) = 16",
+     "code": "{{FUNC}}\nprint(compose(lambda x: x**2, lambda x: x+1)(3))",
+     "expected": "16\n"
+    },
+    {
+     "name": "compose(inc, square)(3) = 10",
+     "code": "{{FUNC}}\nprint(compose(lambda x: x+1, lambda x: x**2)(3))",
+     "expected": "10\n"
+    },
+    {
+     "name": "compose(double, inc)(5) = 12",
+     "code": "{{FUNC}}\nprint(compose(lambda x: 2*x, lambda x: x+1)(5))",
+     "expected": "12\n"
+    },
+    {
+     "name": "compose3(inc, double, square)(3) = 19",
+     "code": "{{FUNC}}\nprint(compose3(lambda x: x+1, lambda x: 2*x, lambda x: x**2)(3))",
+     "expected": "19\n"
+    }
+   ]
+  },
+  {
+   "id": "derivative",
+   "title": "The Derivative Operator",
+   "chapterId": "functional-foundations",
+   "content": "# The Derivative Operator\n\nIn standard calculus, the derivative is written $\\frac{d}{dx}f(x)$ — an expression that involves a specific variable name. This is ambiguous in complex situations. Is $x$ a free variable? Which $x$?\n\nSussman and Wisdom replace expression derivatives with **functional derivatives**. The operator $D$ takes a function and returns a new function — its derivative:\n\n$$(Df)(x) = \\lim_{h \\to 0} \\frac{f(x+h) - f(x-h)}{2h}$$\n\nThis is unambiguous: $D$ is a higher-order function (a function that takes and returns functions).\n\n## Examples\n\n$$D(x \\mapsto x^2) = (x \\mapsto 2x)$$\n$$D(x \\mapsto \\sin x) = (x \\mapsto \\cos x)$$\n$$D(D(x \\mapsto x^3)) = (x \\mapsto 6x)$$\n\n## Numerical Implementation\n\nWe approximate $D$ using the **central difference formula**:\n\n$$Df(x) \\approx \\frac{f(x+h) - f(x-h)}{2h}$$\n\nWith $h = 10^{-7}$, this is accurate to about 14 significant figures for smooth functions.\n\n## Your Task\n\nImplement `D(f)` that returns the numerical derivative of `f` as a new function.\n",
+   "starterCode": "import math\n\ndef D(f, h=1e-7):\n    pass\n\n# D of x^2 is 2x\nDf = D(lambda x: x**2)\nprint(f\"{Df(3.0):.4f}\")   # 6.0000\n\n# D of x^3 is 3x^2\nDg = D(lambda x: x**3)\nprint(f\"{Dg(2.0):.4f}\")   # 12.0000\n\n# D of sin is cos\nprint(f\"{D(math.sin)(0.0):.4f}\")  # 1.0000\n",
+   "solution": "import math\n\ndef D(f, h=1e-7):\n    return lambda x: (f(x + h) - f(x - h)) / (2 * h)\n\nDf = D(lambda x: x**2)\nprint(f\"{Df(3.0):.4f}\")\n\nDg = D(lambda x: x**3)\nprint(f\"{Dg(2.0):.4f}\")\n\nprint(f\"{D(math.sin)(0.0):.4f}\")\n",
+   "tests": [
+    {
+     "name": "D(x^2)(3) ≈ 6",
+     "code": "{{FUNC}}\nprint(f\"{D(lambda x: x**2)(3.0):.4f}\")",
+     "expected": "6.0000\n"
+    },
+    {
+     "name": "D(x^3)(2) ≈ 12",
+     "code": "{{FUNC}}\nprint(f\"{D(lambda x: x**3)(2.0):.4f}\")",
+     "expected": "12.0000\n"
+    },
+    {
+     "name": "D(x^2 + 3x)(4) ≈ 11",
+     "code": "{{FUNC}}\nprint(f\"{D(lambda x: x**2 + 3*x)(4.0):.4f}\")",
+     "expected": "11.0000\n"
+    },
+    {
+     "name": "D(sin)(0) ≈ 1",
+     "code": "{{FUNC}}\nimport math\nprint(f\"{D(math.sin)(0.0):.4f}\")",
+     "expected": "1.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "partial-derivative",
+   "title": "Partial Derivatives",
+   "chapterId": "functional-foundations",
+   "content": "# Partial Derivatives\n\nFunctions in differential geometry often take multiple arguments — coordinates on a manifold. The **partial derivative** $\\partial_i f$ differentiates $f$ with respect to its $i$-th argument while holding all others fixed.\n\nIn functional notation, $\\partial_i$ is itself a higher-order function:\n\n$$\\partial_i f(x_0, x_1, \\ldots) = \\lim_{h \\to 0} \\frac{f(\\ldots, x_i + h, \\ldots) - f(\\ldots, x_i - h, \\ldots)}{2h}$$\n\n## The Lagrangian\n\nThe book opens with the Lagrange equations of motion. For a Lagrangian $L(t, q, \\dot{q})$:\n\n$$\\frac{d}{dt}(\\partial_2 L) - \\partial_1 L = 0$$\n\nHere $\\partial_1 L$ is the partial derivative of $L$ with respect to its second argument (position $q$), and $\\partial_2 L$ is the partial with respect to its third argument (velocity $\\dot{q}$). Index 0 is time.\n\nFor the harmonic oscillator $L = \\frac{1}{2}\\dot{q}^2 - \\frac{1}{2}kq^2$:\n- $\\partial_1 L = -kq$\n- $\\partial_2 L = \\dot{q}$\n\n## Your Task\n\nImplement `partial(i, f)` that returns the partial derivative of `f` with respect to argument `i` (0-indexed).\n",
+   "starterCode": "def partial(i, f, h=1e-7):\n    pass\n\n# f(x, y) = x^2 * y\nf = lambda x, y: x**2 * y\n\ndf_dx = partial(0, f)   # 2xy\ndf_dy = partial(1, f)   # x^2\n\nprint(f\"{df_dx(2.0, 3.0):.4f}\")  # 12.0000\nprint(f\"{df_dy(2.0, 3.0):.4f}\")  # 4.0000\n\n# Lagrangian: L(t, q, qdot) = 0.5*qdot^2 - 0.5*q^2\nL = lambda t, q, qdot: 0.5 * qdot**2 - 0.5 * q**2\ndL_dq    = partial(1, L)   # -q\ndL_dqdot = partial(2, L)   # qdot\n\nprint(f\"{dL_dq(0.0, 1.0, 2.0):.4f}\")    # -1.0000\nprint(f\"{dL_dqdot(0.0, 1.0, 2.0):.4f}\") # 2.0000\n",
+   "solution": "def partial(i, f, h=1e-7):\n    def df(*args):\n        args = list(args)\n        p = args[:]\n        m = args[:]\n        p[i] += h\n        m[i] -= h\n        return (f(*p) - f(*m)) / (2 * h)\n    return df\n\nf = lambda x, y: x**2 * y\ndf_dx = partial(0, f)\ndf_dy = partial(1, f)\n\nprint(f\"{df_dx(2.0, 3.0):.4f}\")\nprint(f\"{df_dy(2.0, 3.0):.4f}\")\n\nL = lambda t, q, qdot: 0.5 * qdot**2 - 0.5 * q**2\ndL_dq    = partial(1, L)\ndL_dqdot = partial(2, L)\n\nprint(f\"{dL_dq(0.0, 1.0, 2.0):.4f}\")\nprint(f\"{dL_dqdot(0.0, 1.0, 2.0):.4f}\")\n",
+   "tests": [
+    {
+     "name": "∂(x²y)/∂x at (2,3) = 12",
+     "code": "{{FUNC}}\nprint(f\"{partial(0, lambda x, y: x**2 * y)(2.0, 3.0):.4f}\")",
+     "expected": "12.0000\n"
+    },
+    {
+     "name": "∂(x²y)/∂y at (2,3) = 4",
+     "code": "{{FUNC}}\nprint(f\"{partial(1, lambda x, y: x**2 * y)(2.0, 3.0):.4f}\")",
+     "expected": "4.0000\n"
+    },
+    {
+     "name": "∂(xy)/∂x at (3,4) = 4",
+     "code": "{{FUNC}}\nprint(f\"{partial(0, lambda x, y: x*y)(3.0, 4.0):.4f}\")",
+     "expected": "4.0000\n"
+    },
+    {
+     "name": "∂(x²+y²)/∂y at (1,2) = 4",
+     "code": "{{FUNC}}\nprint(f\"{partial(1, lambda x, y: x**2 + y**2)(1.0, 2.0):.4f}\")",
+     "expected": "4.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "coordinates",
+   "title": "Coordinate Systems",
+   "chapterId": "manifolds",
+   "content": "# Coordinate Systems\n\nA **manifold** is a space that locally looks like $\\mathbb{R}^n$. To do calculus on a manifold, we need **coordinate systems** — smooth maps that identify regions of the manifold with regions of $\\mathbb{R}^n$.\n\nA coordinate system consists of two inverse functions:\n- **chart** $\\chi$: maps manifold points → coordinate tuples (e.g., $(x,y)$ or $(r,\\theta)$)\n- **point** $\\chi^{-1}$: maps coordinate tuples → manifold points\n\nThe book introduces these as `(chart coordsys)` and `(point coordsys)` in Scheme. In Python, we represent a coordinate system as a pair of functions.\n\n## Example: Polar Coordinates on $\\mathbb{R}^2$\n\nA point $p = (x, y)$ in rectangular coordinates has polar coordinates:\n\n$$r = \\sqrt{x^2 + y^2}, \\quad \\theta = \\text{atan2}(y, x)$$\n\nGoing back from polar to rectangular:\n\n$$x = r\\cos\\theta, \\quad y = r\\sin\\theta$$\n\n## Coordinate Independence\n\nThe key insight: a **manifold point** is a geometric object independent of coordinates. The point $(3, 4)$ in rectangular and the point $(5, \\text{atan2}(4,3))$ in polar refer to the **same point** on the manifold. Both coordinate systems describe the same reality.\n\n## Your Task\n\nImplement the polar coordinate system:\n- `polar_chart(p)`: convert rectangular point $(x, y)$ → polar coordinates $(r, \\theta)$\n- `polar_point(c)`: convert polar coordinates $(r, \\theta)$ → rectangular point $(x, y)$\n",
+   "starterCode": "import math\n\ndef polar_chart(p):\n    \"\"\"Convert rectangular (x, y) to polar (r, theta).\"\"\"\n    pass\n\ndef polar_point(c):\n    \"\"\"Convert polar (r, theta) to rectangular (x, y).\"\"\"\n    pass\n\np = (3.0, 4.0)\nc = polar_chart(p)\nprint(f\"{c[0]:.4f}\")   # r = 5.0000\nprint(f\"{c[1]:.4f}\")   # theta = 0.9273\n\n# Round-trip: rect -> polar -> rect\np_back = polar_point(c)\nprint(f\"{p_back[0]:.4f}\")  # 3.0000\nprint(f\"{p_back[1]:.4f}\")  # 4.0000\n",
+   "solution": "import math\n\ndef polar_chart(p):\n    x, y = p\n    return (math.sqrt(x**2 + y**2), math.atan2(y, x))\n\ndef polar_point(c):\n    r, theta = c\n    return (r * math.cos(theta), r * math.sin(theta))\n\np = (3.0, 4.0)\nc = polar_chart(p)\nprint(f\"{c[0]:.4f}\")\nprint(f\"{c[1]:.4f}\")\n\np_back = polar_point(c)\nprint(f\"{p_back[0]:.4f}\")\nprint(f\"{p_back[1]:.4f}\")\n",
+   "tests": [
+    {
+     "name": "polar_chart((3,4))[0] = 5",
+     "code": "{{FUNC}}\nprint(f\"{polar_chart((3.0, 4.0))[0]:.4f}\")",
+     "expected": "5.0000\n"
+    },
+    {
+     "name": "polar_chart((1,0))[1] = 0 (theta)",
+     "code": "{{FUNC}}\nprint(f\"{polar_chart((1.0, 0.0))[1]:.4f}\")",
+     "expected": "0.0000\n"
+    },
+    {
+     "name": "polar_point((1, π/2))[0] ≈ 0 (x)",
+     "code": "{{FUNC}}\nimport math\nprint(f\"{polar_point((1.0, math.pi/2))[0]:.4f}\")",
+     "expected": "0.0000\n"
+    },
+    {
+     "name": "polar_point((1, π/2))[1] = 1 (y)",
+     "code": "{{FUNC}}\nimport math\nprint(f\"{polar_point((1.0, math.pi/2))[1]:.4f}\")",
+     "expected": "1.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "jacobian",
+   "title": "The Jacobian Matrix",
+   "chapterId": "manifolds",
+   "content": "# The Jacobian Matrix\n\nWhen we change coordinates on a manifold, vectors and tensors transform. The transformation is governed by the **Jacobian** — the matrix of all partial derivatives of the coordinate change.\n\nFor a map $F: \\mathbb{R}^n \\to \\mathbb{R}^m$ with $F = (F_0, F_1, \\ldots, F_{m-1})$, the Jacobian at a point $p$ is:\n\n$$J_{ij} = \\frac{\\partial F_i}{\\partial x_j}(p)$$\n\n## Example: Polar-to-Rectangular\n\nThe map $F(r, \\theta) = (r\\cos\\theta,\\; r\\sin\\theta)$ has Jacobian:\n\n$$J = \\begin{pmatrix} \\cos\\theta & -r\\sin\\theta \\\\ \\sin\\theta & r\\cos\\theta \\end{pmatrix}$$\n\nAt $(r=1, \\theta=0)$: $J = \\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}$ — the identity.\n\nAt $(r=2, \\theta=0)$: $J = \\begin{pmatrix} 1 & 0 \\\\ 0 & 2 \\end{pmatrix}$ — $\\partial y / \\partial \\theta = r = 2$.\n\n## Determinant\n\nThe determinant $\\det(J)$ is the **local volume scale factor**: how much the map stretches areas. For polar coordinates, $\\det(J) = r$, so the area element in polar coords is $r\\,dr\\,d\\theta$.\n\n## Your Task\n\nImplement `jacobian(F, n)` that takes a vector-valued function $F: \\mathbb{R}^n \\to \\mathbb{R}^m$ and returns a function `J(point)` that computes the Jacobian matrix $J[i][j] = \\partial F_i / \\partial x_j$ at that point.\n",
+   "starterCode": "import math\n\ndef jacobian(F, n, h=1e-7):\n    \"\"\"Return J(point) where J[i][j] = ∂F_i/∂x_j.\"\"\"\n    pass\n\n# Polar -> rectangular: (r, theta) -> (r*cos(theta), r*sin(theta))\nF = lambda c: [c[0]*math.cos(c[1]), c[0]*math.sin(c[1])]\nJ = jacobian(F, 2)\n\nj0 = J([1.0, 0.0])   # At (r=1, theta=0)\nprint(f\"{j0[0][0]:.4f}\")  # ∂x/∂r = cos(0) = 1.0\nprint(f\"{j0[0][1]:.4f}\")  # ∂x/∂θ = -r*sin(0) = 0.0\nprint(f\"{j0[1][0]:.4f}\")  # ∂y/∂r = sin(0) = 0.0\nprint(f\"{j0[1][1]:.4f}\")  # ∂y/∂θ = r*cos(0) = 1.0\n",
+   "solution": "import math\n\ndef jacobian(F, n, h=1e-7):\n    def J(point):\n        m = len(F(point))\n        result = [[0.0]*n for _ in range(m)]\n        for j in range(n):\n            p_plus  = list(point)\n            p_minus = list(point)\n            p_plus[j]  += h\n            p_minus[j] -= h\n            Fp = F(p_plus)\n            Fm = F(p_minus)\n            for i in range(m):\n                result[i][j] = (Fp[i] - Fm[i]) / (2 * h)\n        return result\n    return J\n\nF = lambda c: [c[0]*math.cos(c[1]), c[0]*math.sin(c[1])]\nJ = jacobian(F, 2)\n\nj0 = J([1.0, 0.0])\nprint(f\"{j0[0][0]:.4f}\")\nprint(f\"{j0[0][1]:.4f}\")\nprint(f\"{j0[1][0]:.4f}\")\nprint(f\"{j0[1][1]:.4f}\")\n",
+   "tests": [
+    {
+     "name": "∂x/∂r at (r=1, θ=0) = 1",
+     "code": "{{FUNC}}\nF = lambda c: [c[0]*math.cos(c[1]), c[0]*math.sin(c[1])]\nJ = jacobian(F, 2)\nprint(f\"{J([1.0, 0.0])[0][0]:.4f}\")",
+     "expected": "1.0000\n"
+    },
+    {
+     "name": "∂x/∂θ at (r=1, θ=0) = 0",
+     "code": "{{FUNC}}\nF = lambda c: [c[0]*math.cos(c[1]), c[0]*math.sin(c[1])]\nJ = jacobian(F, 2)\nprint(f\"{J([1.0, 0.0])[0][1]:.4f}\")",
+     "expected": "0.0000\n"
+    },
+    {
+     "name": "∂x/∂r at (r=1, θ=π/2) = 0",
+     "code": "{{FUNC}}\nimport math\nF = lambda c: [c[0]*math.cos(c[1]), c[0]*math.sin(c[1])]\nJ = jacobian(F, 2)\nprint(f\"{J([1.0, math.pi/2])[0][0]:.4f}\")",
+     "expected": "0.0000\n"
+    },
+    {
+     "name": "∂y/∂θ at (r=2, θ=0) = 2",
+     "code": "{{FUNC}}\nF = lambda c: [c[0]*math.cos(c[1]), c[0]*math.sin(c[1])]\nJ = jacobian(F, 2)\nprint(f\"{J([2.0, 0.0])[1][1]:.4f}\")",
+     "expected": "2.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "tangent-vector",
+   "title": "Tangent Vectors as Derivations",
+   "chapterId": "manifolds",
+   "content": "# Tangent Vectors as Derivations\n\nTraditional calculus defines a tangent vector as an arrow at a point. But this geometric picture breaks down on abstract manifolds. The book takes the **algebraic** approach: a tangent vector is defined by how it acts on functions.\n\nA **tangent vector** $v$ at a point $p$ is a **derivation** — a linear map from smooth functions to real numbers:\n\n$$v[f] = \\sum_i v^i \\frac{\\partial f}{\\partial x^i}(p)$$\n\nwhere $v^0, v^1, \\ldots$ are the **components** of $v$ in the coordinate basis.\n\n## The Coordinate Basis\n\nFor rectangular coordinates $(x, y)$, the coordinate basis vectors are:\n$$\\partial/\\partial x: \\quad f \\mapsto \\frac{\\partial f}{\\partial x}(p)$$\n$$\\partial/\\partial y: \\quad f \\mapsto \\frac{\\partial f}{\\partial y}(p)$$\n\nThese are the \"unit vectors\" in each coordinate direction, expressed as operators on functions.\n\n## Example\n\nThe vector $v = [3, -1]$ (meaning $3\\partial/\\partial x - \\partial/\\partial y$) acts on $f(x,y) = x^2 + y^2$:\n\n$$v[f](1, 2) = 3 \\cdot \\frac{\\partial}{\\partial x}(x^2+y^2)\\Big|_{(1,2)} + (-1) \\cdot \\frac{\\partial}{\\partial y}(x^2+y^2)\\Big|_{(1,2)}$$\n$$= 3 \\cdot 2 + (-1) \\cdot 4 = 2$$\n\n## Your Task\n\nImplement `tangent_vector(components)` that returns a function `v` such that `v(f)(*point)` computes the directional derivative of `f` in direction `components` at `point`.\n",
+   "starterCode": "def partial(i, f, h=1e-7):\n    def df(*args):\n        args = list(args)\n        p = args[:]\n        m = args[:]\n        p[i] += h\n        m[i] -= h\n        return (f(*p) - f(*m)) / (2 * h)\n    return df\n\ndef tangent_vector(components):\n    \"\"\"Return v such that v(f)(*point) = sum_i components[i] * ∂f/∂x_i at point.\"\"\"\n    pass\n\n# ∂/∂x acting on f(x,y) = x^2 at (2, 3)\nd_dx = tangent_vector([1, 0])\nf = lambda x, y: x**2\nprint(f\"{d_dx(f)(2.0, 3.0):.4f}\")  # 2x = 4.0000\n\n# General vector [2, -1] acting on g(x,y) = x*y at (3, 4)\nv = tangent_vector([2, -1])\ng = lambda x, y: x * y\nprint(f\"{v(g)(3.0, 4.0):.4f}\")   # 2*y - 1*x = 2*4 - 3 = 5.0000\n",
+   "solution": "def partial(i, f, h=1e-7):\n    def df(*args):\n        args = list(args)\n        p = args[:]\n        m = args[:]\n        p[i] += h\n        m[i] -= h\n        return (f(*p) - f(*m)) / (2 * h)\n    return df\n\ndef tangent_vector(components):\n    def v(f):\n        def action(*point):\n            n = len(components)\n            return sum(components[i] * partial(i, f)(*point) for i in range(n))\n        return action\n    return v\n\nd_dx = tangent_vector([1, 0])\nf = lambda x, y: x**2\nprint(f\"{d_dx(f)(2.0, 3.0):.4f}\")\n\nv = tangent_vector([2, -1])\ng = lambda x, y: x * y\nprint(f\"{v(g)(3.0, 4.0):.4f}\")\n",
+   "tests": [
+    {
+     "name": "[1,0](x²) at (2,3) = 4",
+     "code": "{{FUNC}}\nd_dx = tangent_vector([1, 0])\nprint(f\"{d_dx(lambda x, y: x**2)(2.0, 3.0):.4f}\")",
+     "expected": "4.0000\n"
+    },
+    {
+     "name": "[0,1](y²) at (2,3) = 6",
+     "code": "{{FUNC}}\nd_dy = tangent_vector([0, 1])\nprint(f\"{d_dy(lambda x, y: y**2)(2.0, 3.0):.4f}\")",
+     "expected": "6.0000\n"
+    },
+    {
+     "name": "[1,1](x+y) at (1,1) = 2",
+     "code": "{{FUNC}}\nv = tangent_vector([1, 1])\nprint(f\"{v(lambda x, y: x + y)(1.0, 1.0):.4f}\")",
+     "expected": "2.0000\n"
+    },
+    {
+     "name": "[2,-1](xy) at (3,4) = 5",
+     "code": "{{FUNC}}\nv = tangent_vector([2, -1])\nprint(f\"{v(lambda x, y: x * y)(3.0, 4.0):.4f}\")",
+     "expected": "5.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "vector-field",
+   "title": "Vector Fields",
+   "chapterId": "vector-fields",
+   "content": "# Vector Fields\n\nA **vector field** assigns a tangent vector to every point of a manifold. In coordinates, a vector field $V$ has components $V^i(p)$ that vary smoothly from point to point.\n\nA vector field acts as a **differential operator** on scalar functions:\n\n$$V[f](p) = \\sum_i V^i(p) \\frac{\\partial f}{\\partial x^i}(p)$$\n\nThis produces a new scalar function — the directional derivative of $f$ along $V$.\n\n## Important Vector Fields on $\\mathbb{R}^2$\n\n**Radial field**: $X = x\\partial/\\partial x + y\\partial/\\partial y$\n\nThis field points radially outward. Acting on $f = x^2 + y^2$:\n$$X[f](1,2) = x \\cdot 2x + y \\cdot 2y = 2 + 8 = 10$$\n\n**Rotation field**: $Y = -y\\partial/\\partial x + x\\partial/\\partial y$\n\nThis field rotates counterclockwise. Acting on $f = x^2 + y^2$ (which is rotationally symmetric):\n$$Y[f](1,2) = -y \\cdot 2x + x \\cdot 2y = -4 + 4 = 0$$\n\nThe rotation field kills radially-symmetric functions — it detects *angular* variation.\n\n## Your Task\n\nImplement `vector_field(comps_fn)` where `comps_fn(point)` returns the component list $[V^0(p), V^1(p)]$. The result should be a function $V$ such that $V(f)(*point)$ gives the directional derivative.\n",
+   "starterCode": "def partial(i, f, h=1e-7):\n    def df(*args):\n        args = list(args)\n        p = args[:]\n        m = args[:]\n        p[i] += h\n        m[i] -= h\n        return (f(*p) - f(*m)) / (2 * h)\n    return df\n\ndef vector_field(comps_fn):\n    \"\"\"Return V such that V(f)(*point) = sum_i comps_fn(point)[i] * ∂f/∂x_i.\"\"\"\n    pass\n\n# Radial field: X = x ∂/∂x + y ∂/∂y\nX = vector_field(lambda p: [p[0], p[1]])\n# Rotation field: Y = -y ∂/∂x + x ∂/∂y\nY = vector_field(lambda p: [-p[1], p[0]])\n\nf = lambda x, y: x**2 + y**2\n\nprint(f\"{X(f)(1.0, 2.0):.4f}\")  # 10.0000\nprint(f\"{Y(f)(1.0, 2.0):.4f}\")  # 0.0000\n\ng = lambda x, y: x\nprint(f\"{X(g)(1.0, 2.0):.4f}\")  # 1.0000\nprint(f\"{Y(g)(1.0, 2.0):.4f}\")  # -2.0000\n",
+   "solution": "def partial(i, f, h=1e-7):\n    def df(*args):\n        args = list(args)\n        p = args[:]\n        m = args[:]\n        p[i] += h\n        m[i] -= h\n        return (f(*p) - f(*m)) / (2 * h)\n    return df\n\ndef vector_field(comps_fn):\n    def V(f):\n        def Vf(*point):\n            comps = comps_fn(list(point))\n            n = len(comps)\n            return sum(comps[i] * partial(i, f)(*point) for i in range(n))\n        return Vf\n    return V\n\nX = vector_field(lambda p: [p[0], p[1]])\nY = vector_field(lambda p: [-p[1], p[0]])\n\nf = lambda x, y: x**2 + y**2\n\nprint(f\"{X(f)(1.0, 2.0):.4f}\")\nprint(f\"{Y(f)(1.0, 2.0):.4f}\")\n\ng = lambda x, y: x\nprint(f\"{X(g)(1.0, 2.0):.4f}\")\nprint(f\"{Y(g)(1.0, 2.0):.4f}\")\n",
+   "tests": [
+    {
+     "name": "radial field on x²+y² at (1,2) = 10",
+     "code": "{{FUNC}}\nX = vector_field(lambda p: [p[0], p[1]])\nf = lambda x, y: x**2 + y**2\nprint(f\"{X(f)(1.0, 2.0):.4f}\")",
+     "expected": "10.0000\n"
+    },
+    {
+     "name": "rotation field on x²+y² at (1,2) = 0",
+     "code": "{{FUNC}}\nY = vector_field(lambda p: [-p[1], p[0]])\nf = lambda x, y: x**2 + y**2\nprint(f\"{abs(Y(f)(1.0, 2.0)):.4f}\")",
+     "expected": "0.0000\n"
+    },
+    {
+     "name": "radial field on x at (1,2) = 1",
+     "code": "{{FUNC}}\nX = vector_field(lambda p: [p[0], p[1]])\ng = lambda x, y: x\nprint(f\"{X(g)(1.0, 2.0):.4f}\")",
+     "expected": "1.0000\n"
+    },
+    {
+     "name": "rotation field on x at (1,2) = -2",
+     "code": "{{FUNC}}\nY = vector_field(lambda p: [-p[1], p[0]])\ng = lambda x, y: x\nprint(f\"{Y(g)(1.0, 2.0):.4f}\")",
+     "expected": "-2.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "one-form",
+   "title": "One-Form Fields",
+   "chapterId": "vector-fields",
+   "content": "# One-Form Fields\n\nA **one-form field** (or covector field) assigns to each point a linear functional on tangent vectors. While a vector field eats a function and produces a number at each point, a one-form field eats a vector field and produces a scalar function.\n\nThe most natural one-form is the **differential** $df$ of a scalar function $f$:\n\n$$df(V)(p) = V[f](p) = \\sum_i V^i(p)\\frac{\\partial f}{\\partial x^i}(p)$$\n\nThis is the **directional derivative** of $f$ along $V$ — a purely functional definition.\n\n## Coordinate One-Forms\n\nIn coordinates $(x, y)$, the **coordinate one-forms** are $dx$ and $dy$:\n\n$$dx(V) = V^x = \\text{the }x\\text{-component of }V$$\n$$dy(V) = V^y = \\text{the }y\\text{-component of }V$$\n\nThese are the duals of the coordinate basis vectors $\\partial/\\partial x$ and $\\partial/\\partial y$.\n\n## Example\n\nFor $f(x,y) = x^2 + y^2$:\n\n$$df = 2x\\,dx + 2y\\,dy$$\n\nActing on the constant vector field $V = \\partial/\\partial x$ at the point $(3,4)$:\n\n$$df(\\partial/\\partial x)(3,4) = 2 \\cdot 3 = 6$$\n\n## Your Task\n\nImplement `df(f)` that returns the differential one-form of a scalar function $f$. The one-form should be callable as `df(f)(V)(*point)` where `V(point)` returns the vector components.\n",
+   "starterCode": "def partial(i, f, h=1e-7):\n    def dfn(*args):\n        args = list(args)\n        p = args[:]\n        m = args[:]\n        p[i] += h\n        m[i] -= h\n        return (f(*p) - f(*m)) / (2 * h)\n    return dfn\n\ndef df(f):\n    \"\"\"Return the differential one-form of f.\n    df(f)(V)(*point) = V[f] at point,\n    where V is a function: point -> [V^0, V^1, ...].\n    \"\"\"\n    pass\n\n# f(x, y) = x^2 + y^2\nf = lambda x, y: x**2 + y**2\n\nV_x = lambda p: [1, 0]   # ∂/∂x\nV_y = lambda p: [0, 1]   # ∂/∂y\n\nprint(f\"{df(f)(V_x)(3.0, 4.0):.4f}\")  # ∂f/∂x = 2x = 6.0\nprint(f\"{df(f)(V_y)(3.0, 4.0):.4f}\")  # ∂f/∂y = 2y = 8.0\n",
+   "solution": "def partial(i, f, h=1e-7):\n    def dfn(*args):\n        args = list(args)\n        p = args[:]\n        m = args[:]\n        p[i] += h\n        m[i] -= h\n        return (f(*p) - f(*m)) / (2 * h)\n    return dfn\n\ndef df(f):\n    def omega(V):\n        def at(*point):\n            comps = V(list(point))\n            n = len(comps)\n            return sum(comps[i] * partial(i, f)(*point) for i in range(n))\n        return at\n    return omega\n\nf = lambda x, y: x**2 + y**2\n\nV_x = lambda p: [1, 0]\nV_y = lambda p: [0, 1]\n\nprint(f\"{df(f)(V_x)(3.0, 4.0):.4f}\")\nprint(f\"{df(f)(V_y)(3.0, 4.0):.4f}\")\n",
+   "tests": [
+    {
+     "name": "d(x²+y²)(∂/∂x) at (3,4) = 6",
+     "code": "{{FUNC}}\nf = lambda x, y: x**2 + y**2\nprint(f\"{df(f)(lambda p: [1, 0])(3.0, 4.0):.4f}\")",
+     "expected": "6.0000\n"
+    },
+    {
+     "name": "d(x²+y²)(∂/∂y) at (3,4) = 8",
+     "code": "{{FUNC}}\nf = lambda x, y: x**2 + y**2\nprint(f\"{df(f)(lambda p: [0, 1])(3.0, 4.0):.4f}\")",
+     "expected": "8.0000\n"
+    },
+    {
+     "name": "d(xy)(∂/∂x) at (2,3) = 3",
+     "code": "{{FUNC}}\ng = lambda x, y: x * y\nprint(f\"{df(g)(lambda p: [1, 0])(2.0, 3.0):.4f}\")",
+     "expected": "3.0000\n"
+    },
+    {
+     "name": "d(xy)(∂/∂y) at (2,3) = 2",
+     "code": "{{FUNC}}\ng = lambda x, y: x * y\nprint(f\"{df(g)(lambda p: [0, 1])(2.0, 3.0):.4f}\")",
+     "expected": "2.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "exterior-derivative",
+   "title": "The Exterior Derivative",
+   "chapterId": "vector-fields",
+   "content": "# The Exterior Derivative\n\nThe **exterior derivative** $d$ generalizes the gradient, curl, and divergence into a single unified operator. It maps $p$-forms to $(p+1)$-forms.\n\nFor a **1-form** $\\omega = P\\,dx + Q\\,dy$ on $\\mathbb{R}^2$, the exterior derivative is a **2-form**:\n\n$$d\\omega = \\left(\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y}\\right) dx \\wedge dy$$\n\nThe coefficient $\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y}$ is the **curl** of the vector field $(P, Q)$.\n\n## Closed and Exact Forms\n\nA form $\\omega$ is:\n- **Closed** if $d\\omega = 0$ — the curl vanishes\n- **Exact** if $\\omega = df$ for some function $f$ — it is the differential of something\n\nStokes's theorem says: $\\int_{\\partial M} \\omega = \\int_M d\\omega$.\n\n## Examples\n\n| One-form $\\omega$ | $d\\omega$ coefficient |\n|---|---|\n| $y\\,dx - x\\,dy$ | $-1 - 1 = -2$ |\n| $x\\,dx + y\\,dy = d(\\frac{x^2+y^2}{2})$ | $0$ (exact) |\n| $x^2\\,dx + xy\\,dy$ | $y - 0 = y$ |\n\n## Your Task\n\nImplement `exterior_d(P, Q)` that computes the exterior derivative of the 1-form $\\omega = P\\,dx + Q\\,dy$. Return a function of $(x, y)$ giving the coefficient of $dx \\wedge dy$.\n",
+   "starterCode": "def partial(i, f, h=1e-7):\n    def df(*args):\n        args = list(args)\n        p = args[:]\n        m = args[:]\n        p[i] += h\n        m[i] -= h\n        return (f(*p) - f(*m)) / (2 * h)\n    return df\n\ndef exterior_d(P, Q):\n    \"\"\"Exterior derivative of ω = P dx + Q dy.\n    Returns a function (x, y) -> coefficient of dx∧dy = ∂Q/∂x - ∂P/∂y.\n    \"\"\"\n    pass\n\n# ω = y dx - x dy  (not closed)\nprint(f\"{exterior_d(lambda x,y: y, lambda x,y: -x)(1.0, 2.0):.4f}\")   # -2.0000\n\n# ω = x dx + y dy  (exact: d(x²/2 + y²/2))\nprint(f\"{exterior_d(lambda x,y: x, lambda x,y: y)(3.0, 4.0):.4f}\")    # 0.0000\n\n# ω = x² dx + xy dy\nprint(f\"{exterior_d(lambda x,y: x**2, lambda x,y: x*y)(1.0, 3.0):.4f}\")  # 3.0000\n",
+   "solution": "def partial(i, f, h=1e-7):\n    def df(*args):\n        args = list(args)\n        p = args[:]\n        m = args[:]\n        p[i] += h\n        m[i] -= h\n        return (f(*p) - f(*m)) / (2 * h)\n    return df\n\ndef exterior_d(P, Q):\n    def curl(x, y):\n        return partial(0, Q)(x, y) - partial(1, P)(x, y)\n    return curl\n\nprint(f\"{exterior_d(lambda x,y: y, lambda x,y: -x)(1.0, 2.0):.4f}\")\nprint(f\"{exterior_d(lambda x,y: x, lambda x,y: y)(3.0, 4.0):.4f}\")\nprint(f\"{exterior_d(lambda x,y: x**2, lambda x,y: x*y)(1.0, 3.0):.4f}\")\n",
+   "tests": [
+    {
+     "name": "d(y dx - x dy) = -2",
+     "code": "{{FUNC}}\nprint(f\"{exterior_d(lambda x,y: y, lambda x,y: -x)(1.0, 2.0):.4f}\")",
+     "expected": "-2.0000\n"
+    },
+    {
+     "name": "d(x dx + y dy) = 0 (exact form)",
+     "code": "{{FUNC}}\nprint(f\"{exterior_d(lambda x,y: x, lambda x,y: y)(3.0, 4.0):.4f}\")",
+     "expected": "0.0000\n"
+    },
+    {
+     "name": "d(x² dx + xy dy) = y at (1,3)",
+     "code": "{{FUNC}}\nprint(f\"{exterior_d(lambda x,y: x**2, lambda x,y: x*y)(1.0, 3.0):.4f}\")",
+     "expected": "3.0000\n"
+    },
+    {
+     "name": "d(0 dx + x dy) = 1",
+     "code": "{{FUNC}}\nprint(f\"{exterior_d(lambda x,y: 0, lambda x,y: x)(2.0, 2.0):.4f}\")",
+     "expected": "1.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "lie-bracket",
+   "title": "The Lie Bracket",
+   "chapterId": "vector-fields",
+   "content": "# The Lie Bracket\n\nTwo vector fields $V$ and $W$ can be applied in sequence to a function $f$: first apply $W$ to get $W[f]$, then apply $V$ to get $V[W[f]]$. In general, the result depends on the order:\n\n$$V[W[f]] \\neq W[V[f]]$$\n\nThe **Lie bracket** $[V, W]$ measures this failure to commute:\n\n$$[V, W][f] = V[W[f]] - W[V[f]]$$\n\nThe Lie bracket is itself a vector field! This is a fundamental result: the space of vector fields is closed under the Lie bracket.\n\n## In Coordinates\n\nFor $V = V^i \\partial_i$ and $W = W^j \\partial_j$:\n\n$$[V, W]^k = V^i \\partial_i W^k - W^i \\partial_i V^k$$\n\n## Geometric Meaning\n\nThe Lie bracket measures the *obstruction to commutativity* of flows. If you flow along $V$ for time $\\epsilon$, then along $W$ for $\\epsilon$, then back along $V$ for $\\epsilon$, then back along $W$ for $\\epsilon$, you end up displaced by $\\epsilon^2 [V, W]$ from where you started.\n\n## Examples\n\n| $V$ | $W$ | $[V, W]$ |\n|-----|-----|----------|\n| $\\partial/\\partial x$ | $\\partial/\\partial y$ | $0$ (commute) |\n| $y\\partial/\\partial x$ | $x\\partial/\\partial y$ | $y\\partial/\\partial y - x\\partial/\\partial x$ |\n\n## Your Task\n\nImplement `lie_bracket(V, W)` where $V$ and $W$ are vector fields (as built by `vector_field`). Return the Lie bracket $[V, W]$ as a vector field.\n",
+   "starterCode": "def partial(i, f, h=1e-7):\n    def df(*args):\n        args = list(args)\n        p = args[:]\n        m = args[:]\n        p[i] += h\n        m[i] -= h\n        return (f(*p) - f(*m)) / (2 * h)\n    return df\n\ndef vector_field(comps_fn):\n    def V(f):\n        def Vf(*point):\n            comps = comps_fn(list(point))\n            n = len(comps)\n            return sum(comps[i] * partial(i, f)(*point) for i in range(n))\n        return Vf\n    return V\n\ndef lie_bracket(V, W):\n    \"\"\"Return [V, W] = VW - WV as a vector field operator.\"\"\"\n    pass\n\n# [∂/∂x, ∂/∂y] = 0 (partial derivatives commute)\nd_dx = vector_field(lambda p: [1, 0])\nd_dy = vector_field(lambda p: [0, 1])\nbracket1 = lie_bracket(d_dx, d_dy)\nf = lambda x, y: x**2 * y\nprint(f\"{bracket1(f)(1.0, 2.0):.4f}\")   # 0.0000\n\n# [y∂/∂x, x∂/∂y](x²) at (1,2)\nV = vector_field(lambda p: [p[1], 0])\nW = vector_field(lambda p: [0, p[0]])\nbracket2 = lie_bracket(V, W)\ng = lambda x, y: x**2\nprint(f\"{bracket2(g)(1.0, 2.0):.4f}\")   # -2.0000\n",
+   "solution": "def partial(i, f, h=1e-7):\n    def df(*args):\n        args = list(args)\n        p = args[:]\n        m = args[:]\n        p[i] += h\n        m[i] -= h\n        return (f(*p) - f(*m)) / (2 * h)\n    return df\n\ndef vector_field(comps_fn):\n    def V(f):\n        def Vf(*point):\n            comps = comps_fn(list(point))\n            n = len(comps)\n            return sum(comps[i] * partial(i, f)(*point) for i in range(n))\n        return Vf\n    return V\n\ndef lie_bracket(V, W):\n    def VW(f):\n        def VWf(*point):\n            return V(W(f))(*point) - W(V(f))(*point)\n        return VWf\n    return VW\n\nd_dx = vector_field(lambda p: [1, 0])\nd_dy = vector_field(lambda p: [0, 1])\nbracket1 = lie_bracket(d_dx, d_dy)\nf = lambda x, y: x**2 * y\nprint(f\"{bracket1(f)(1.0, 2.0):.4f}\")\n\nV = vector_field(lambda p: [p[1], 0])\nW = vector_field(lambda p: [0, p[0]])\nbracket2 = lie_bracket(V, W)\ng = lambda x, y: x**2\nprint(f\"{bracket2(g)(1.0, 2.0):.4f}\")\n",
+   "tests": [
+    {
+     "name": "[∂/∂x, ∂/∂y](x²y) at (1,2) = 0",
+     "code": "{{FUNC}}\nd_dx = vector_field(lambda p: [1, 0])\nd_dy = vector_field(lambda p: [0, 1])\nb = lie_bracket(d_dx, d_dy)\nprint(f\"{b(lambda x, y: x**2 * y)(1.0, 2.0):.4f}\")",
+     "expected": "0.0000\n"
+    },
+    {
+     "name": "[y∂/∂x, x∂/∂y](x²) at (1,2) = -2",
+     "code": "{{FUNC}}\nV = vector_field(lambda p: [p[1], 0])\nW = vector_field(lambda p: [0, p[0]])\nb = lie_bracket(V, W)\nprint(f\"{b(lambda x, y: x**2)(1.0, 2.0):.4f}\")",
+     "expected": "-2.0000\n"
+    },
+    {
+     "name": "[y∂/∂x, x∂/∂y](x²+y²) at (1,2) = 6",
+     "code": "{{FUNC}}\nV = vector_field(lambda p: [p[1], 0])\nW = vector_field(lambda p: [0, p[0]])\nb = lie_bracket(V, W)\nprint(f\"{b(lambda x, y: x**2 + y**2)(1.0, 2.0):.4f}\")",
+     "expected": "6.0000\n"
+    },
+    {
+     "name": "[y∂/∂x, x∂/∂y](xy) at (1,1) = 0",
+     "code": "{{FUNC}}\nV = vector_field(lambda p: [p[1], 0])\nW = vector_field(lambda p: [0, p[0]])\nb = lie_bracket(V, W)\nprint(f\"{b(lambda x, y: x * y)(1.0, 1.0):.4f}\")",
+     "expected": "0.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "metric-tensor",
+   "title": "The Metric Tensor",
+   "chapterId": "connections-curvature",
+   "content": "# The Metric Tensor\n\nA **metric tensor** $g$ gives the manifold its geometry — it defines lengths, angles, and volumes. At each point $p$, $g_p$ is a symmetric bilinear form on tangent vectors:\n\n$$g(u, v) = \\sum_{i,j} g_{ij}(p)\\, u^i v^j$$\n\nwhere $g_{ij}$ is the metric **component matrix**.\n\n## Examples\n\n**Euclidean metric** on $\\mathbb{R}^2$: $g_{ij} = \\delta_{ij}$ (identity matrix)\n$$g(u, v) = u_x v_x + u_y v_y$$\n\n**Sphere of radius $R$** in colatitude $\\theta$, longitude $\\phi$:\n$$g = \\begin{pmatrix} R^2 & 0 \\\\ 0 & R^2\\sin^2\\theta \\end{pmatrix}$$\n\nThe $\\phi$-direction shrinks near the poles ($\\theta \\to 0$ or $\\pi$) because circles of latitude get smaller.\n\n## Length of a Vector\n\n$$|v|^2 = g(v, v) = \\sum_{i,j} g_{ij} v^i v^j$$\n\nFor $v = [3, 4]$ on flat $\\mathbb{R}^2$: $|v|^2 = 9 + 16 = 25$, so $|v| = 5$.\n\n## Lagrangian Connection\n\nThe kinetic energy Lagrangian for free motion on a manifold with metric $g$ is:\n\n$$L = \\frac{1}{2} m\\, g(\\dot{q}, \\dot{q}) = \\frac{m}{2}\\sum_{ij} g_{ij}(q)\\dot{q}^i \\dot{q}^j$$\n\nThis connects geometry to dynamics.\n\n## Your Task\n\nImplement `metric(G_fn)` where `G_fn(point)` returns the $n \\times n$ matrix $[g_{ij}]$. Return a function `g` such that `g(u, v)(*point)` computes $g_p(u, v)$.\n",
+   "starterCode": "import math\n\ndef metric(G_fn):\n    \"\"\"Return g such that g(u, v)(*point) = sum_ij G_fn(point)[i][j] * u[i] * v[j].\"\"\"\n    pass\n\n# Euclidean metric: g = identity\ng_flat = metric(lambda p: [[1, 0], [0, 1]])\n\nprint(f\"{g_flat([1, 0], [0, 1])(3.0, 4.0):.4f}\")   # 0.0000  (orthogonal)\nprint(f\"{g_flat([3, 4], [3, 4])(0.0, 0.0):.4f}\")   # 25.0000 (length squared)\n\n# Sphere metric (R=1): g = diag(1, sin²θ)\ng_sphere = metric(lambda p: [[1, 0], [0, math.sin(p[0])**2]])\ntheta = math.pi / 2   # equator\n\nprint(f\"{g_sphere([1, 0], [1, 0])(theta, 0.0):.4f}\")  # 1.0000\nprint(f\"{g_sphere([0, 1], [0, 1])(theta, 0.0):.4f}\")  # sin²(π/2) = 1.0000\n",
+   "solution": "import math\n\ndef metric(G_fn):\n    def g(u, v):\n        def inner(*point):\n            G = G_fn(list(point))\n            n = len(u)\n            return sum(G[i][j] * u[i] * v[j] for i in range(n) for j in range(n))\n        return inner\n    return g\n\ng_flat = metric(lambda p: [[1, 0], [0, 1]])\n\nprint(f\"{g_flat([1, 0], [0, 1])(3.0, 4.0):.4f}\")\nprint(f\"{g_flat([3, 4], [3, 4])(0.0, 0.0):.4f}\")\n\ng_sphere = metric(lambda p: [[1, 0], [0, math.sin(p[0])**2]])\ntheta = math.pi / 2\n\nprint(f\"{g_sphere([1, 0], [1, 0])(theta, 0.0):.4f}\")\nprint(f\"{g_sphere([0, 1], [0, 1])(theta, 0.0):.4f}\")\n",
+   "tests": [
+    {
+     "name": "flat metric: [1,0]·[0,1] = 0",
+     "code": "{{FUNC}}\ng = metric(lambda p: [[1, 0], [0, 1]])\nprint(f\"{g([1, 0], [0, 1])(3.0, 4.0):.4f}\")",
+     "expected": "0.0000\n"
+    },
+    {
+     "name": "flat metric: |[3,4]|² = 25",
+     "code": "{{FUNC}}\ng = metric(lambda p: [[1, 0], [0, 1]])\nprint(f\"{g([3, 4], [3, 4])(0.0, 0.0):.4f}\")",
+     "expected": "25.0000\n"
+    },
+    {
+     "name": "sphere metric: θ-vector at equator has length 1",
+     "code": "{{FUNC}}\nimport math\ng = metric(lambda p: [[1, 0], [0, math.sin(p[0])**2]])\nprint(f\"{g([1, 0], [1, 0])(math.pi/2, 0.0):.4f}\")",
+     "expected": "1.0000\n"
+    },
+    {
+     "name": "sphere metric: φ-vector at equator has length 1",
+     "code": "{{FUNC}}\nimport math\ng = metric(lambda p: [[1, 0], [0, math.sin(p[0])**2]])\nprint(f\"{g([0, 1], [0, 1])(math.pi/2, 0.0):.4f}\")",
+     "expected": "1.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "christoffel",
+   "title": "Christoffel Symbols",
+   "chapterId": "connections-curvature",
+   "content": "# Christoffel Symbols\n\nTo differentiate a vector field on a manifold, we need a **connection** — a rule for comparing vectors at different points. The most natural choice for a Riemannian manifold is the **Levi-Civita connection**, encoded by the **Christoffel symbols** $\\Gamma^k_{ij}$.\n\nFrom the metric $g_{ij}$, the Christoffel symbols are:\n\n$$\\Gamma^k_{ij} = \\frac{1}{2} g^{kl}\\left(\\frac{\\partial g_{lj}}{\\partial x^i} + \\frac{\\partial g_{li}}{\\partial x^j} - \\frac{\\partial g_{ij}}{\\partial x^l}\\right)$$\n\nwhere $g^{kl}$ is the **inverse metric**.\n\n## Sphere Example\n\nFor the unit sphere with metric $g = \\text{diag}(1, \\sin^2\\theta)$:\n\n$$\\Gamma^\\theta_{\\phi\\phi} = -\\sin\\theta\\cos\\theta$$\n$$\\Gamma^\\phi_{\\theta\\phi} = \\Gamma^\\phi_{\\phi\\theta} = \\cot\\theta$$\n\nAll others vanish. At $\\theta = \\pi/4$:\n- $\\Gamma^\\theta_{\\phi\\phi} = -\\sin(\\pi/4)\\cos(\\pi/4) = -0.5$\n- $\\Gamma^\\phi_{\\theta\\phi} = \\cot(\\pi/4) = 1.0$\n\n## Flat Space\n\nOn flat $\\mathbb{R}^n$ with $g_{ij} = \\delta_{ij}$, all Christoffel symbols vanish: $\\Gamma^k_{ij} = 0$.\n\n## Your Task\n\nImplement `christoffel(g_fn)` that takes a metric function and returns a function `at(point)` that computes the $2 \\times 2 \\times 2$ array `Gamma[k][i][j]` = $\\Gamma^k_{ij}$ at that point.\n",
+   "starterCode": "import math\n\ndef partial(i, f, h=1e-5):\n    def df(*args):\n        args = list(args)\n        p = args[:]\n        m = args[:]\n        p[i] += h\n        m[i] -= h\n        return (f(*p) - f(*m)) / (2 * h)\n    return df\n\ndef christoffel(g_fn, n=2):\n    \"\"\"Return at(point) -> Gamma[k][i][j] = Γ^k_ij.\"\"\"\n    def at(point):\n        G = g_fn(point)\n        # 2x2 inverse\n        det = G[0][0]*G[1][1] - G[0][1]*G[1][0]\n        Ginv = [[G[1][1]/det, -G[0][1]/det],\n                [-G[1][0]/det, G[0][0]/det]]\n\n        # Metric derivatives: dG[k][a][b] = ∂g_ab/∂x_k\n        dG = [[[0.0]*n for _ in range(n)] for _ in range(n)]\n        for k in range(n):\n            for a in range(n):\n                for b in range(n):\n                    pass  # fill in\n\n        # Gamma[k][i][j] = 0.5 * sum_l Ginv[k][l] * (dG[i][l][j] + dG[j][l][i] - dG[l][i][j])\n        Gamma = [[[0.0]*n for _ in range(n)] for _ in range(n)]\n        # fill in\n        return Gamma\n    return at\n\n# Test: flat metric -> all zeros\nat_flat = christoffel(lambda p: [[1, 0], [0, 1]])\nG_flat = at_flat([0.0, 0.0])\nprint(f\"{G_flat[0][0][0]:.4f}\")  # 0.0000\n\n# Test: sphere metric at θ=π/4\nat_sphere = christoffel(lambda p: [[1, 0], [0, math.sin(p[0])**2]])\nG_sp = at_sphere([math.pi/4, 0.0])\nprint(f\"{G_sp[0][1][1]:.4f}\")   # Γ^θ_φφ = -sin(π/4)cos(π/4) = -0.5000\nprint(f\"{G_sp[1][0][1]:.4f}\")   # Γ^φ_θφ = cot(π/4) = 1.0000\n",
+   "solution": "import math\n\ndef partial(i, f, h=1e-5):\n    def df(*args):\n        args = list(args)\n        p = args[:]\n        m = args[:]\n        p[i] += h\n        m[i] -= h\n        return (f(*p) - f(*m)) / (2 * h)\n    return df\n\ndef christoffel(g_fn, n=2):\n    def at(point):\n        G = g_fn(point)\n        det = G[0][0]*G[1][1] - G[0][1]*G[1][0]\n        Ginv = [[G[1][1]/det, -G[0][1]/det],\n                [-G[1][0]/det, G[0][0]/det]]\n\n        dG = [[[0.0]*n for _ in range(n)] for _ in range(n)]\n        for k in range(n):\n            for a in range(n):\n                for b in range(n):\n                    def g_ab_fn(a=a, b=b):\n                        def f(*args):\n                            return g_fn(list(args))[a][b]\n                        return f\n                    dG[k][a][b] = partial(k, g_ab_fn())(*point)\n\n        Gamma = [[[0.0]*n for _ in range(n)] for _ in range(n)]\n        for k in range(n):\n            for i in range(n):\n                for j in range(n):\n                    Gamma[k][i][j] = 0.5 * sum(\n                        Ginv[k][l] * (dG[i][l][j] + dG[j][l][i] - dG[l][i][j])\n                        for l in range(n)\n                    )\n        return Gamma\n    return at\n\nat_flat = christoffel(lambda p: [[1, 0], [0, 1]])\nG_flat = at_flat([0.0, 0.0])\nprint(f\"{G_flat[0][0][0]:.4f}\")\n\nat_sphere = christoffel(lambda p: [[1, 0], [0, math.sin(p[0])**2]])\nG_sp = at_sphere([math.pi/4, 0.0])\nprint(f\"{G_sp[0][1][1]:.4f}\")\nprint(f\"{G_sp[1][0][1]:.4f}\")\n",
+   "tests": [
+    {
+     "name": "flat metric: all Christoffel = 0",
+     "code": "{{FUNC}}\nat = christoffel(lambda p: [[1, 0], [0, 1]])\nG = at([0.0, 0.0])\nprint(f\"{G[0][0][0]:.4f}\")",
+     "expected": "0.0000\n"
+    },
+    {
+     "name": "sphere: Γ^θ_φφ = -0.5 at θ=π/4",
+     "code": "{{FUNC}}\nimport math\nat = christoffel(lambda p: [[1, 0], [0, math.sin(p[0])**2]])\nG = at([math.pi/4, 0.0])\nprint(f\"{G[0][1][1]:.4f}\")",
+     "expected": "-0.5000\n"
+    },
+    {
+     "name": "sphere: Γ^φ_θφ = 1.0 at θ=π/4",
+     "code": "{{FUNC}}\nimport math\nat = christoffel(lambda p: [[1, 0], [0, math.sin(p[0])**2]])\nG = at([math.pi/4, 0.0])\nprint(f\"{G[1][0][1]:.4f}\")",
+     "expected": "1.0000\n"
+    },
+    {
+     "name": "sphere: Γ^φ_φθ = 1.0 at θ=π/4 (symmetric)",
+     "code": "{{FUNC}}\nimport math\nat = christoffel(lambda p: [[1, 0], [0, math.sin(p[0])**2]])\nG = at([math.pi/4, 0.0])\nprint(f\"{G[1][1][0]:.4f}\")",
+     "expected": "1.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "parallel-transport",
+   "title": "Parallel Transport",
+   "chapterId": "connections-curvature",
+   "content": "# Parallel Transport\n\nWhen you move a vector along a curve on a manifold while keeping it \"as parallel as possible\", you perform **parallel transport**. This is the covariant version of \"keeping a vector constant\".\n\nGiven a curve $\\gamma(t)$ with velocity $\\dot{\\gamma}^i$, the parallel transport equation for a vector $V^k$ is:\n\n$$\\frac{dV^k}{dt} + \\Gamma^k_{ij}\\, \\dot{\\gamma}^i\\, V^j = 0$$\n\nFlat space: all $\\Gamma = 0$, so $dV/dt = 0$ — vectors don't change.\n\n## Sphere Example: Transport Along a Meridian\n\nConsider the unit sphere with $\\theta$ as colatitude and $\\phi$ as longitude. Transport the vector $V = [0, 1]$ (pointing east) along the meridian $\\phi = 0$, decreasing $\\theta$ from $\\pi/2$ toward $0$.\n\nThe curve: $\\gamma(t) = (\\pi/2 - t,\\; 0)$, so $\\dot{\\theta} = -1$, $\\dot{\\phi} = 0$.\n\nThe equations become:\n$$\\frac{dV^\\theta}{dt} = 0$$\n$$\\frac{dV^\\phi}{dt} = \\Gamma^\\phi_{\\theta\\phi}\\, V^\\phi = \\cot(\\theta)\\, V^\\phi$$\n\nStarting from $V = [0, 1]$ at $\\theta = \\pi/2$, after time $t$:\n\n$$V^\\phi(t) = \\frac{1}{\\cos t}$$\n\nAt $t = \\pi/3$: $V^\\phi = 1/\\cos(\\pi/3) = 2.0$. The coordinate component grows, but the **physical length** stays 1: $|V|^2 = \\sin^2(\\pi/6) \\cdot 4 = 1$.\n\n## Your Task\n\nImplement `parallel_transport(gamma_dot, V0, christoffel_fn, t_end, steps)` using RK4 integration. It should return the final transported vector.\n",
+   "starterCode": "import math\n\ndef partial(i, f, h=1e-5):\n    def df(*args):\n        args = list(args)\n        p = args[:]\n        m = args[:]\n        p[i] += h\n        m[i] -= h\n        return (f(*p) - f(*m)) / (2 * h)\n    return df\n\ndef christoffel(g_fn, n=2):\n    def at(point):\n        G = g_fn(point)\n        det = G[0][0]*G[1][1] - G[0][1]*G[1][0]\n        Ginv = [[G[1][1]/det, -G[0][1]/det],\n                [-G[1][0]/det, G[0][0]/det]]\n        dG = [[[0.0]*n for _ in range(n)] for _ in range(n)]\n        for k in range(n):\n            for a in range(n):\n                for b in range(n):\n                    def g_ab_fn(a=a, b=b):\n                        def f(*args):\n                            return g_fn(list(args))[a][b]\n                        return f\n                    dG[k][a][b] = partial(k, g_ab_fn())(*point)\n        Gamma = [[[0.0]*n for _ in range(n)] for _ in range(n)]\n        for k in range(n):\n            for i in range(n):\n                for j in range(n):\n                    Gamma[k][i][j] = 0.5 * sum(\n                        Ginv[k][l] * (dG[i][l][j] + dG[j][l][i] - dG[l][i][j])\n                        for l in range(n)\n                    )\n        return Gamma\n    return at\n\ndef parallel_transport(p0, V0, gamma_dot_fn, christoffel_fn, t_end, steps=2000):\n    \"\"\"Transport vector V0 from p0 along curve gamma(t) for t in [0, t_end].\n    gamma_dot_fn(t, point) -> [dγ^0/dt, dγ^1/dt]\n    Returns final vector [V^0, V^1]. Use RK4 integration.\n    \"\"\"\n    pass\n\n# Flat R2: transport [1, 0] along x-axis — should stay [1, 0]\nflat_chris = christoffel(lambda p: [[1, 0], [0, 1]])\nV_flat = parallel_transport(\n    [0.0, 0.0], [1.0, 0.0],\n    lambda t, p: [1.0, 0.0],\n    flat_chris, t_end=1.0\n)\nprint(f\"{V_flat[0]:.4f}\")  # 1.0000\nprint(f\"{V_flat[1]:.4f}\")  # 0.0000\n",
+   "solution": "import math\n\ndef partial(i, f, h=1e-5):\n    def df(*args):\n        args = list(args)\n        p = args[:]\n        m = args[:]\n        p[i] += h\n        m[i] -= h\n        return (f(*p) - f(*m)) / (2 * h)\n    return df\n\ndef christoffel(g_fn, n=2):\n    def at(point):\n        G = g_fn(point)\n        det = G[0][0]*G[1][1] - G[0][1]*G[1][0]\n        Ginv = [[G[1][1]/det, -G[0][1]/det],\n                [-G[1][0]/det, G[0][0]/det]]\n        dG = [[[0.0]*n for _ in range(n)] for _ in range(n)]\n        for k in range(n):\n            for a in range(n):\n                for b in range(n):\n                    def g_ab_fn(a=a, b=b):\n                        def f(*args):\n                            return g_fn(list(args))[a][b]\n                        return f\n                    dG[k][a][b] = partial(k, g_ab_fn())(*point)\n        Gamma = [[[0.0]*n for _ in range(n)] for _ in range(n)]\n        for k in range(n):\n            for i in range(n):\n                for j in range(n):\n                    Gamma[k][i][j] = 0.5 * sum(\n                        Ginv[k][l] * (dG[i][l][j] + dG[j][l][i] - dG[l][i][j])\n                        for l in range(n)\n                    )\n        return Gamma\n    return at\n\ndef parallel_transport(p0, V0, gamma_dot_fn, christoffel_fn, t_end, steps=2000):\n    n = len(V0)\n    p = list(p0)\n    V = list(V0)\n    dt = t_end / steps\n\n    def deriv(t, p, V):\n        gd = gamma_dot_fn(t, p)\n        Gamma = christoffel_fn(p)\n        dV = [-sum(Gamma[k][i][j] * gd[i] * V[j]\n                   for i in range(n) for j in range(n))\n              for k in range(n)]\n        return list(gd), dV\n\n    for step in range(steps):\n        t = step * dt\n        dp1, dV1 = deriv(t, p, V)\n        p2 = [p[i] + 0.5*dt*dp1[i] for i in range(n)]\n        V2 = [V[k] + 0.5*dt*dV1[k] for k in range(n)]\n        dp2, dV2 = deriv(t + 0.5*dt, p2, V2)\n        p3 = [p[i] + 0.5*dt*dp2[i] for i in range(n)]\n        V3 = [V[k] + 0.5*dt*dV2[k] for k in range(n)]\n        dp3, dV3 = deriv(t + 0.5*dt, p3, V3)\n        p4 = [p[i] + dt*dp3[i] for i in range(n)]\n        V4 = [V[k] + dt*dV3[k] for k in range(n)]\n        dp4, dV4 = deriv(t + dt, p4, V4)\n        p = [p[i] + dt*(dp1[i] + 2*dp2[i] + 2*dp3[i] + dp4[i])/6 for i in range(n)]\n        V = [V[k] + dt*(dV1[k] + 2*dV2[k] + 2*dV3[k] + dV4[k])/6 for k in range(n)]\n    return V\n\nflat_chris = christoffel(lambda p: [[1, 0], [0, 1]])\nV_flat = parallel_transport(\n    [0.0, 0.0], [1.0, 0.0],\n    lambda t, p: [1.0, 0.0],\n    flat_chris, t_end=1.0\n)\nprint(f\"{V_flat[0]:.4f}\")\nprint(f\"{V_flat[1]:.4f}\")\n",
+   "tests": [
+    {
+     "name": "flat R2: V^x stays 1.0",
+     "code": "{{FUNC}}\nflat_chris = christoffel(lambda p: [[1, 0], [0, 1]])\nV = parallel_transport([0.0, 0.0], [1.0, 0.0], lambda t, p: [1.0, 0.0], flat_chris, t_end=1.0)\nprint(f\"{V[0]:.4f}\")",
+     "expected": "1.0000\n"
+    },
+    {
+     "name": "flat R2: V^y stays 0.0",
+     "code": "{{FUNC}}\nflat_chris = christoffel(lambda p: [[1, 0], [0, 1]])\nV = parallel_transport([0.0, 0.0], [1.0, 0.0], lambda t, p: [1.0, 0.0], flat_chris, t_end=1.0)\nprint(f\"{V[1]:.4f}\")",
+     "expected": "0.0000\n"
+    },
+    {
+     "name": "sphere meridian transport: V^φ → 2.0 at t=π/3",
+     "code": "{{FUNC}}\nimport math\nsphere_chris = christoffel(lambda p: [[1, 0], [0, math.sin(p[0])**2]])\n# Transport [0,1] from θ=π/2 along meridian (dθ/dt=-1, dφ/dt=0) for t=π/3\nV = parallel_transport(\n    [math.pi/2, 0.0], [0.0, 1.0],\n    lambda t, p: [-1.0, 0.0],\n    sphere_chris, t_end=math.pi/3, steps=5000\n)\nprint(f\"{V[1]:.4f}\")",
+     "expected": "2.0000\n"
+    },
+    {
+     "name": "sphere meridian transport: V^θ stays 0.0",
+     "code": "{{FUNC}}\nimport math\nsphere_chris = christoffel(lambda p: [[1, 0], [0, math.sin(p[0])**2]])\nV = parallel_transport(\n    [math.pi/2, 0.0], [0.0, 1.0],\n    lambda t, p: [-1.0, 0.0],\n    sphere_chris, t_end=math.pi/3, steps=5000\n)\nprint(f\"{V[0]:.4f}\")",
+     "expected": "0.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "riemann-curvature",
+   "title": "Riemann Curvature Tensor",
+   "chapterId": "connections-curvature",
+   "content": "# Riemann Curvature Tensor\n\nThe **Riemann curvature tensor** $R$ measures how much parallel transport around a small loop rotates vectors. This is the quantitative measure of the curvature of a manifold.\n\nThe Riemann tensor is defined in terms of the Lie bracket and covariant derivative:\n\n$$R(u, v)w = \\nabla_u \\nabla_v w - \\nabla_v \\nabla_u w - \\nabla_{[u,v]} w$$\n\nIn components, using the Christoffel symbols:\n\n$$R^k{}_{l ij} = \\partial_i \\Gamma^k_{jl} - \\partial_j \\Gamma^k_{il} + \\sum_m\\left(\\Gamma^k_{im}\\Gamma^m_{jl} - \\Gamma^k_{jm}\\Gamma^m_{il}\\right)$$\n\n## Sphere Example\n\nFor the unit sphere with $g = \\text{diag}(1, \\sin^2\\theta)$:\n\n$$R^\\theta{}_{\\phi\\theta\\phi} = \\sin^2\\theta$$\n\nAt $\\theta = \\pi/2$: $R^\\theta{}_{\\phi\\theta\\phi} = 1$.\n\nAt $\\theta = \\pi/4$: $R^\\theta{}_{\\phi\\theta\\phi} = \\sin^2(\\pi/4) = 0.5$.\n\n## Gaussian Curvature\n\nFor a 2D surface, the Riemann tensor has one independent component. The **Gaussian curvature** is:\n\n$$K = \\frac{R^\\theta{}_{\\phi\\theta\\phi}}{g_{\\phi\\phi}} = \\frac{\\sin^2\\theta}{\\sin^2\\theta} = 1$$\n\nFor the unit sphere, $K = 1$ everywhere — it is a surface of constant positive curvature.\n\nFlat space has $K = 0$: all $\\Gamma = 0$, so all $R = 0$.\n\n## Your Task\n\nImplement `riemann(g_fn)` that returns a function `at(point)` computing $R[k][l][i][j] = R^k{}_{lij}$.\n",
+   "starterCode": "import math\n\ndef partial(i, f, h=1e-5):\n    def df(*args):\n        args = list(args)\n        p = args[:]\n        m = args[:]\n        p[i] += h\n        m[i] -= h\n        return (f(*p) - f(*m)) / (2 * h)\n    return df\n\ndef christoffel(g_fn, n=2):\n    def at(point):\n        G = g_fn(point)\n        det = G[0][0]*G[1][1] - G[0][1]*G[1][0]\n        Ginv = [[G[1][1]/det, -G[0][1]/det],\n                [-G[1][0]/det, G[0][0]/det]]\n        dG = [[[0.0]*n for _ in range(n)] for _ in range(n)]\n        for k in range(n):\n            for a in range(n):\n                for b in range(n):\n                    def g_ab_fn(a=a, b=b):\n                        def f(*args):\n                            return g_fn(list(args))[a][b]\n                        return f\n                    dG[k][a][b] = partial(k, g_ab_fn())(*point)\n        Gamma = [[[0.0]*n for _ in range(n)] for _ in range(n)]\n        for k in range(n):\n            for i in range(n):\n                for j in range(n):\n                    Gamma[k][i][j] = 0.5 * sum(\n                        Ginv[k][l] * (dG[i][l][j] + dG[j][l][i] - dG[l][i][j])\n                        for l in range(n)\n                    )\n        return Gamma\n    return at\n\ndef riemann(g_fn, n=2):\n    \"\"\"Return at(point) -> R[k][l][i][j] = R^k_lij.\"\"\"\n    chris = christoffel(g_fn, n)\n    def at(point):\n        Gamma = chris(point)\n\n        # ∂_i Gamma^k_jl at point\n        dGamma = [[[[0.0]*n for _ in range(n)] for _ in range(n)] for _ in range(n)]\n        for i in range(n):\n            for k in range(n):\n                for j in range(n):\n                    for l in range(n):\n                        pass  # fill in: dGamma[i][k][j][l] = ∂_i Gamma^k_jl\n\n        # R^k_lij = ∂_i Γ^k_jl - ∂_j Γ^k_il + Γ^k_im Γ^m_jl - Γ^k_jm Γ^m_il\n        R = [[[[0.0]*n for _ in range(n)] for _ in range(n)] for _ in range(n)]\n        # fill in\n        return R\n    return at\n\n# Flat space: all R = 0\nat_flat = riemann(lambda p: [[1, 0], [0, 1]])\nR_flat = at_flat([1.0, 1.0])\nprint(f\"{R_flat[0][1][0][1]:.4f}\")   # 0.0000\n\n# Unit sphere at θ=π/2: R^θ_φθφ = sin²(π/2) = 1\nat_sphere = riemann(lambda p: [[1, 0], [0, math.sin(p[0])**2]])\nR_sp = at_sphere([math.pi/2, 0.0])\nprint(f\"{R_sp[0][1][0][1]:.4f}\")     # 1.0000\n",
+   "solution": "import math\n\ndef partial(i, f, h=1e-5):\n    def df(*args):\n        args = list(args)\n        p = args[:]\n        m = args[:]\n        p[i] += h\n        m[i] -= h\n        return (f(*p) - f(*m)) / (2 * h)\n    return df\n\ndef christoffel(g_fn, n=2):\n    def at(point):\n        G = g_fn(point)\n        det = G[0][0]*G[1][1] - G[0][1]*G[1][0]\n        Ginv = [[G[1][1]/det, -G[0][1]/det],\n                [-G[1][0]/det, G[0][0]/det]]\n        dG = [[[0.0]*n for _ in range(n)] for _ in range(n)]\n        for k in range(n):\n            for a in range(n):\n                for b in range(n):\n                    def g_ab_fn(a=a, b=b):\n                        def f(*args):\n                            return g_fn(list(args))[a][b]\n                        return f\n                    dG[k][a][b] = partial(k, g_ab_fn())(*point)\n        Gamma = [[[0.0]*n for _ in range(n)] for _ in range(n)]\n        for k in range(n):\n            for i in range(n):\n                for j in range(n):\n                    Gamma[k][i][j] = 0.5 * sum(\n                        Ginv[k][l] * (dG[i][l][j] + dG[j][l][i] - dG[l][i][j])\n                        for l in range(n)\n                    )\n        return Gamma\n    return at\n\ndef riemann(g_fn, n=2):\n    chris = christoffel(g_fn, n)\n    def at(point):\n        Gamma = chris(point)\n        dGamma = [[[[0.0]*n for _ in range(n)] for _ in range(n)] for _ in range(n)]\n        for i in range(n):\n            for k in range(n):\n                for j2 in range(n):\n                    for l in range(n):\n                        def G_kjl(k=k, j2=j2, l=l):\n                            def f(*args):\n                                return chris(list(args))[k][j2][l]\n                            return f\n                        dGamma[i][k][j2][l] = partial(i, G_kjl())(*point)\n        R = [[[[0.0]*n for _ in range(n)] for _ in range(n)] for _ in range(n)]\n        for k in range(n):\n            for l in range(n):\n                for i in range(n):\n                    for j in range(n):\n                        R[k][l][i][j] = (\n                            dGamma[i][k][j][l] - dGamma[j][k][i][l] +\n                            sum(Gamma[k][i][m]*Gamma[m][j][l] - Gamma[k][j][m]*Gamma[m][i][l]\n                                for m in range(n))\n                        )\n        return R\n    return at\n\nat_flat = riemann(lambda p: [[1, 0], [0, 1]])\nR_flat = at_flat([1.0, 1.0])\nprint(f\"{R_flat[0][1][0][1]:.4f}\")\n\nat_sphere = riemann(lambda p: [[1, 0], [0, math.sin(p[0])**2]])\nR_sp = at_sphere([math.pi/2, 0.0])\nprint(f\"{R_sp[0][1][0][1]:.4f}\")\n",
+   "tests": [
+    {
+     "name": "flat space: R = 0",
+     "code": "{{FUNC}}\nat = riemann(lambda p: [[1, 0], [0, 1]])\nR = at([1.0, 1.0])\nprint(f\"{R[0][1][0][1]:.4f}\")",
+     "expected": "0.0000\n"
+    },
+    {
+     "name": "unit sphere at θ=π/2: R^θ_φθφ = 1",
+     "code": "{{FUNC}}\nimport math\nat = riemann(lambda p: [[1, 0], [0, math.sin(p[0])**2]])\nR = at([math.pi/2, 0.0])\nprint(f\"{R[0][1][0][1]:.4f}\")",
+     "expected": "1.0000\n"
+    },
+    {
+     "name": "unit sphere at θ=π/4: R^θ_φθφ = 0.5",
+     "code": "{{FUNC}}\nimport math\nat = riemann(lambda p: [[1, 0], [0, math.sin(p[0])**2]])\nR = at([math.pi/4, 0.0])\nprint(f\"{R[0][1][0][1]:.4f}\")",
+     "expected": "0.5000\n"
+    },
+    {
+     "name": "antisymmetry: R^θ_φφθ = -1 at θ=π/2",
+     "code": "{{FUNC}}\nimport math\nat = riemann(lambda p: [[1, 0], [0, math.sin(p[0])**2]])\nR = at([math.pi/2, 0.0])\nprint(f\"{R[0][1][1][0]:.4f}\")",
+     "expected": "-1.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "geodesics",
+   "title": "Geodesic Equations",
+   "chapterId": "connections-curvature",
+   "content": "# Geodesic Equations\n\n**Geodesics** are the \"straightest possible curves\" on a manifold — the generalization of straight lines to curved spaces. A curve $\\gamma(t)$ is a geodesic if its velocity vector is parallel-transported along itself:\n\n$$\\nabla_{\\dot\\gamma} \\dot\\gamma = 0$$\n\nIn coordinates, this becomes the geodesic equation:\n\n$$\\frac{d^2 x^k}{dt^2} + \\Gamma^k_{ij}\\frac{dx^i}{dt}\\frac{dx^j}{dt} = 0$$\n\n## Connection to the Lagrangian\n\nThis is exactly the Euler-Lagrange equation for the Lagrangian $L = \\frac{1}{2}g_{ij}\\dot{x}^i\\dot{x}^j$! The Christoffel coefficients appear in the Lagrange equations for free motion — the deep connection between geometry and dynamics.\n\n## Integration\n\nIntroduce the velocity $v^k = dx^k/dt$ as an auxiliary variable:\n\n$$\\frac{dx^k}{dt} = v^k, \\qquad \\frac{dv^k}{dt} = -\\Gamma^k_{ij}\\, v^i\\, v^j$$\n\nThis is a first-order ODE system we can integrate with RK4.\n\n## Examples\n\n**Flat $\\mathbb{R}^2$**: All $\\Gamma = 0$, so $\\ddot{x} = 0$: straight lines.\n\n**Unit sphere**: Geodesics are **great circles** — the equator, meridians, and any circle obtained by slicing the sphere with a plane through the center.\n\nThe equator $\\gamma(t) = (\\pi/2, t)$ is a geodesic: at $\\theta = \\pi/2$, $\\Gamma^\\theta_{\\phi\\phi} = -\\sin(\\pi/2)\\cos(\\pi/2) = 0$, so no acceleration.\n\n## Your Task\n\nImplement `integrate_geodesic(p0, v0, christoffel_fn, t_end, steps)` using RK4 integration. Return the final position.\n",
+   "starterCode": "import math\n\ndef partial(i, f, h=1e-5):\n    def df(*args):\n        args = list(args)\n        p = args[:]\n        m = args[:]\n        p[i] += h\n        m[i] -= h\n        return (f(*p) - f(*m)) / (2 * h)\n    return df\n\ndef christoffel(g_fn, n=2):\n    def at(point):\n        G = g_fn(point)\n        det = G[0][0]*G[1][1] - G[0][1]*G[1][0]\n        Ginv = [[G[1][1]/det, -G[0][1]/det],\n                [-G[1][0]/det, G[0][0]/det]]\n        dG = [[[0.0]*n for _ in range(n)] for _ in range(n)]\n        for k in range(n):\n            for a in range(n):\n                for b in range(n):\n                    def g_ab_fn(a=a, b=b):\n                        def f(*args):\n                            return g_fn(list(args))[a][b]\n                        return f\n                    dG[k][a][b] = partial(k, g_ab_fn())(*point)\n        Gamma = [[[0.0]*n for _ in range(n)] for _ in range(n)]\n        for k in range(n):\n            for i in range(n):\n                for j in range(n):\n                    Gamma[k][i][j] = 0.5 * sum(\n                        Ginv[k][l] * (dG[i][l][j] + dG[j][l][i] - dG[l][i][j])\n                        for l in range(n)\n                    )\n        return Gamma\n    return at\n\ndef integrate_geodesic(p0, v0, christoffel_fn, t_end, steps=500):\n    \"\"\"Integrate geodesic equations using RK4.\n    State = p + v (concatenated).\n    Returns final position p.\n    \"\"\"\n    pass\n\n# Flat R2: straight line from (0,0) with velocity (1,0)\nflat_chris = christoffel(lambda p: [[1, 0], [0, 1]])\np_final = integrate_geodesic([0.0, 0.0], [1.0, 0.0], flat_chris, t_end=1.0)\nprint(f\"{p_final[0]:.4f}\")  # 1.0000\nprint(f\"{p_final[1]:.4f}\")  # 0.0000\n",
+   "solution": "import math\n\ndef partial(i, f, h=1e-5):\n    def df(*args):\n        args = list(args)\n        p = args[:]\n        m = args[:]\n        p[i] += h\n        m[i] -= h\n        return (f(*p) - f(*m)) / (2 * h)\n    return df\n\ndef christoffel(g_fn, n=2):\n    def at(point):\n        G = g_fn(point)\n        det = G[0][0]*G[1][1] - G[0][1]*G[1][0]\n        Ginv = [[G[1][1]/det, -G[0][1]/det],\n                [-G[1][0]/det, G[0][0]/det]]\n        dG = [[[0.0]*n for _ in range(n)] for _ in range(n)]\n        for k in range(n):\n            for a in range(n):\n                for b in range(n):\n                    def g_ab_fn(a=a, b=b):\n                        def f(*args):\n                            return g_fn(list(args))[a][b]\n                        return f\n                    dG[k][a][b] = partial(k, g_ab_fn())(*point)\n        Gamma = [[[0.0]*n for _ in range(n)] for _ in range(n)]\n        for k in range(n):\n            for i in range(n):\n                for j in range(n):\n                    Gamma[k][i][j] = 0.5 * sum(\n                        Ginv[k][l] * (dG[i][l][j] + dG[j][l][i] - dG[l][i][j])\n                        for l in range(n)\n                    )\n        return Gamma\n    return at\n\ndef integrate_geodesic(p0, v0, christoffel_fn, t_end, steps=500):\n    n = len(p0)\n    p = list(p0)\n    v = list(v0)\n    dt = t_end / steps\n\n    def deriv(p, v):\n        Gamma = christoffel_fn(p)\n        accel = [-sum(Gamma[k][i][j] * v[i] * v[j]\n                      for i in range(n) for j in range(n))\n                 for k in range(n)]\n        return v, accel\n\n    for _ in range(steps):\n        v1, a1 = deriv(p, v)\n        p2 = [p[k] + 0.5*dt*v1[k] for k in range(n)]\n        v2_s = [v[k] + 0.5*dt*a1[k] for k in range(n)]\n        v2, a2 = deriv(p2, v2_s)\n        p3 = [p[k] + 0.5*dt*v2[k] for k in range(n)]\n        v3_s = [v[k] + 0.5*dt*a2[k] for k in range(n)]\n        v3, a3 = deriv(p3, v3_s)\n        p4 = [p[k] + dt*v3[k] for k in range(n)]\n        v4_s = [v[k] + dt*a3[k] for k in range(n)]\n        v4, a4 = deriv(p4, v4_s)\n        p = [p[k] + (dt/6)*(v1[k]+2*v2[k]+2*v3[k]+v4[k]) for k in range(n)]\n        v = [v[k] + (dt/6)*(a1[k]+2*a2[k]+2*a3[k]+a4[k]) for k in range(n)]\n\n    return p\n\nflat_chris = christoffel(lambda p: [[1, 0], [0, 1]])\np_final = integrate_geodesic([0.0, 0.0], [1.0, 0.0], flat_chris, t_end=1.0)\nprint(f\"{p_final[0]:.4f}\")\nprint(f\"{p_final[1]:.4f}\")\n",
+   "tests": [
+    {
+     "name": "flat R2: x moves to 1.0",
+     "code": "{{FUNC}}\nflat = christoffel(lambda p: [[1, 0], [0, 1]])\np = integrate_geodesic([0.0, 0.0], [1.0, 0.0], flat, t_end=1.0)\nprint(f\"{p[0]:.4f}\")",
+     "expected": "1.0000\n"
+    },
+    {
+     "name": "flat R2: y stays 0.0",
+     "code": "{{FUNC}}\nflat = christoffel(lambda p: [[1, 0], [0, 1]])\np = integrate_geodesic([0.0, 0.0], [1.0, 0.0], flat, t_end=1.0)\nprint(f\"{p[1]:.4f}\")",
+     "expected": "0.0000\n"
+    },
+    {
+     "name": "sphere equator geodesic: θ stays π/2",
+     "code": "{{FUNC}}\nimport math\nsphere = christoffel(lambda p: [[1, 0], [0, math.sin(p[0])**2]])\np = integrate_geodesic([math.pi/2, 0.0], [0.0, 1.0], sphere, t_end=math.pi/2, steps=1000)\nprint(f\"{p[0]:.4f}\")",
+     "expected": "1.5708\n"
+    },
+    {
+     "name": "sphere equator geodesic: φ reaches π/2",
+     "code": "{{FUNC}}\nimport math\nsphere = christoffel(lambda p: [[1, 0], [0, math.sin(p[0])**2]])\np = integrate_geodesic([math.pi/2, 0.0], [0.0, 1.0], sphere, t_end=math.pi/2, steps=1000)\nprint(f\"{p[1]:.4f}\")",
+     "expected": "1.5708\n"
+    }
+   ]
+  }
+ ]
+}

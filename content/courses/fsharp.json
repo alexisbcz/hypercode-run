@@ -1,0 +1,353 @@
+{
+ "id": "fsharp",
+ "title": "F#",
+ "description": "Learn F# from scratch — values, pattern matching, functions, recursion, collections, records, and discriminated unions. Runs in your browser via a JS transpiler.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><defs><linearGradient id=\"fsharpGrad\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#378BBA\"></stop><stop offset=\"100%\" stop-color=\"#30B9DB\"></stop></linearGradient></defs><rect width=\"32\" height=\"32\" rx=\"4\" fill=\"url(#fsharpGrad)\"></rect><text x=\"16\" y=\"22\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"16\" fill=\"white\">F#</text></svg>",
+ "language": "fsharp",
+ "runtimeLabel": "JS Transpiler",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "basics",
+   "title": "Basics"
+  },
+  {
+   "id": "functions",
+   "title": "Functions"
+  },
+  {
+   "id": "collections",
+   "title": "Collections"
+  },
+  {
+   "id": "types",
+   "title": "Types"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why F#?\n\nF# is a functional-first, statically typed language for .NET. It blends the expressiveness of functional programming with full access to the .NET ecosystem — making it ideal for data analysis, financial modeling, and robust backend services.\n\n- **Functional-first** — immutable values, first-class functions, and pattern matching are the default.\n- **Concise** — type inference means you rarely need to write types, but the compiler still catches errors at compile time.\n- **Algebraic types** — discriminated unions and records let you model your domain precisely.\n- **Currying and pipes** — F# functions are curried by default; the `|>` pipe operator enables clean left-to-right data transformation.\n- **.NET interop** — F# runs on the same CLR as C#, giving you access to all .NET libraries.\n\n## What You Will Learn\n\n- Binding values with `let` (immutable and mutable)\n- String interpolation with `$\"...\"`\n- Conditionals as expressions (`if/elif/else`)\n- Pattern matching with `match`\n- Defining and applying functions (currying, partial application)\n- Recursive functions with `let rec`\n- Higher-order functions and anonymous `fun`\n- The pipe operator `|>`\n- Lists, ranges, and common `List` functions\n- Tuples, records, and discriminated unions\n\n## Resources\n\n- [F# Official Documentation](https://learn.microsoft.com/en-us/dotnet/fsharp/) — the official F# language reference.\n- [F# for Fun and Profit](https://fsharpforfunandprofit.com/) — comprehensive guide to functional programming in F#.\n- [Tour of F#](https://learn.microsoft.com/en-us/dotnet/fsharp/tour) — a quick walkthrough of F# features.\n- [Exercism F# Track](https://exercism.org/tracks/fsharp) — practice problems with mentoring.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## What's Next\n\nYou have completed the F# course. You can now write idiomatic F# — defining functions, transforming collections with pipes, and modeling data with records and discriminated unions.\n\n## Go Deeper\n\n- **Option and Result types** — F#'s `Option<'T>` and `Result<'T, 'E>` replace null and exceptions for safe error handling.\n- **Computation expressions** — `async { }` and `seq { }` are built on a powerful abstraction for composing effects.\n- **Active patterns** — extend `match` with custom decompositions of any type.\n- **Type providers** — generate types at compile time from JSON, CSV, SQL, and more.\n- **Domain modeling** — use DUs and records to make illegal states unrepresentable.\n\n## Resources\n\n- [F# Official Documentation](https://learn.microsoft.com/en-us/dotnet/fsharp/) — the official F# language reference.\n- [F# for Fun and Profit](https://fsharpforfunandprofit.com/) — comprehensive guide to functional programming in F#.\n- [Domain Modeling Made Functional](https://pragprog.com/titles/swdddf/domain-modeling-made-functional/) by Scott Wlaschin — the definitive book on F# domain modeling.\n"
+ },
+ "lessons": [
+  {
+   "id": "hello-world",
+   "title": "Hello, World!",
+   "chapterId": "basics",
+   "content": "## Hello, World!\n\nF# uses `printfn` to print to the console. The `fn` stands for \"with newline\":\n\n```fsharp\nprintfn \"Hello, World!\"\n```\n\nF# is a functional-first language on the .NET platform. It is statically typed, concise, and designed for both data manipulation and general-purpose programming.\n\n### Your Task\n\nPrint `Hello, World!` to the console.",
+   "starterCode": "printfn \"Hello, World!\"\n",
+   "solution": "printfn \"Hello, World!\"\n",
+   "tests": [
+    {
+     "name": "prints Hello, World!",
+     "expected": "Hello, World!\n"
+    }
+   ]
+  },
+  {
+   "id": "values",
+   "title": "Values",
+   "chapterId": "basics",
+   "content": "## Values\n\nIn F#, `let` binds a name to a value. Bindings are **immutable** by default:\n\n```fsharp\nlet x = 42\nlet name = \"Alice\"\nlet pi = 3.14159\n```\n\nUse `let mutable` when you need reassignment:\n\n```fsharp\nlet mutable count = 0\ncount <- count + 1\nprintfn $\"{count}\"  // 1\n```\n\n### String Interpolation\n\nF# 5+ supports `$\"...\"` for embedding values:\n\n```fsharp\nlet city = \"Paris\"\nprintfn $\"I live in {city}.\"\n```\n\n### Your Task\n\nCreate a `let` binding `score = 100`, a `let mutable` binding `level = 1`, increment `level` by 1, then print `score` and `level` on separate lines.",
+   "starterCode": "let score = 100\nlet mutable level = 1\nlevel <- level + 1\nprintfn $\"{score}\"\nprintfn $\"{level}\"\n",
+   "solution": "let score = 100\nlet mutable level = 1\nlevel <- level + 1\nprintfn $\"{score}\"\nprintfn $\"{level}\"\n",
+   "tests": [
+    {
+     "name": "score = 100, level = 2",
+     "expected": "100\n2\n"
+    }
+   ]
+  },
+  {
+   "id": "string-interpolation",
+   "title": "String Interpolation",
+   "chapterId": "basics",
+   "content": "## String Interpolation\n\nF#'s `$\"...\"` strings let you embed any expression with `{expr}`:\n\n```fsharp\nlet name = \"Alice\"\nlet age = 30\nprintfn $\"Hello, {name}! You are {age} years old.\"\n// Hello, Alice! You are 30 years old.\n```\n\nYou can embed arbitrary expressions:\n\n```fsharp\nlet a = 3\nlet b = 4\nprintfn $\"{a} + {b} = {a + b}\"\n// 3 + 4 = 7\n```\n\n### Your Task\n\nWrite a function `greet` that takes a `name` and `age` and returns the string `\"Hello, <name>! You are <age> years old.\"` using string interpolation.",
+   "starterCode": "let greet name age = $\"Hello, {name}! You are {age} years old.\"\n\nlet msg = greet \"Alice\" 30\nprintfn $\"{msg}\"\n",
+   "solution": "let greet name age = $\"Hello, {name}! You are {age} years old.\"\n\nlet msg = greet \"Alice\" 30\nprintfn $\"{msg}\"\n",
+   "tests": [
+    {
+     "name": "greet Alice 30",
+     "expected": "Hello, Alice! You are 30 years old.\n",
+     "code": "{{FUNC}}\nlet msg = greet \"Alice\" 30\nprintfn $\"{msg}\"\n"
+    },
+    {
+     "name": "greet Bob 25",
+     "expected": "Hello, Bob! You are 25 years old.\n",
+     "code": "{{FUNC}}\nlet msg = greet \"Bob\" 25\nprintfn $\"{msg}\"\n"
+    }
+   ]
+  },
+  {
+   "id": "conditionals",
+   "title": "Conditionals",
+   "chapterId": "basics",
+   "content": "## Conditionals\n\nIn F#, `if/elif/else` is an **expression** — it returns a value:\n\n```fsharp\nlet score = 85\nlet grade = if score >= 90 then \"A\" elif score >= 80 then \"B\" else \"C\"\nprintfn $\"{grade}\"  // B\n```\n\nUse it directly as a function body:\n\n```fsharp\nlet max a b = if a > b then a else b\n```\n\n### Comparison & Logic\n\n`=`, `<>`, `<`, `>`, `<=`, `>=`, `&&`, `||`, `not`\n\nNote: F# uses `=` for equality (not `==`) and `<>` for inequality.\n\n### Your Task\n\nWrite a function `sign` that takes an integer and returns:\n- `\"positive\"` if greater than 0\n- `\"negative\"` if less than 0\n- `\"zero\"` if equal to 0",
+   "starterCode": "let sign n = if n > 0 then \"positive\" elif n < 0 then \"negative\" else \"zero\"\n\nlet r1 = sign 5\nlet r2 = sign -3\nlet r3 = sign 0\nprintfn $\"{r1}\"\nprintfn $\"{r2}\"\nprintfn $\"{r3}\"\n",
+   "solution": "let sign n = if n > 0 then \"positive\" elif n < 0 then \"negative\" else \"zero\"\n\nlet r1 = sign 5\nlet r2 = sign -3\nlet r3 = sign 0\nprintfn $\"{r1}\"\nprintfn $\"{r2}\"\nprintfn $\"{r3}\"\n",
+   "tests": [
+    {
+     "name": "positive number",
+     "expected": "positive\n",
+     "code": "{{FUNC}}\nlet r = sign 5\nprintfn $\"{r}\"\n"
+    },
+    {
+     "name": "negative number",
+     "expected": "negative\n",
+     "code": "{{FUNC}}\nlet r = sign -3\nprintfn $\"{r}\"\n"
+    },
+    {
+     "name": "zero",
+     "expected": "zero\n",
+     "code": "{{FUNC}}\nlet r = sign 0\nprintfn $\"{r}\"\n"
+    }
+   ]
+  },
+  {
+   "id": "pattern-matching",
+   "title": "Pattern Matching",
+   "chapterId": "basics",
+   "content": "## Pattern Matching\n\nF#'s `match` expression is more powerful than a switch. It returns a value and handles multiple patterns cleanly:\n\n```fsharp\nlet n = 3\nlet name = match n with\n           | 1 -> \"one\"\n           | 2 -> \"two\"\n           | 3 -> \"three\"\n           | _ -> \"other\"  // wildcard: matches anything\nprintfn $\"{name}\"  // three\n```\n\n### OR Patterns\n\nUse `|` to match multiple values in one case:\n\n```fsharp\nlet isWeekend day = match day with\n                    | 6 | 7 -> true\n                    | _     -> false\n```\n\n### Your Task\n\nWrite a function `season` that maps a month number (1–12) to its season:\n- `\"winter\"` for months 12, 1, 2\n- `\"spring\"` for months 3, 4, 5\n- `\"summer\"` for months 6, 7, 8\n- `\"autumn\"` for months 9, 10, 11",
+   "starterCode": "let season month =\n    match month with\n    | 12 | 1 | 2 -> \"winter\"\n    | 3 | 4 | 5  -> \"spring\"\n    | 6 | 7 | 8  -> \"summer\"\n    | _          -> \"autumn\"\n\nlet s = season 1\nprintfn $\"{s}\"\n",
+   "solution": "let season month =\n    match month with\n    | 12 | 1 | 2 -> \"winter\"\n    | 3 | 4 | 5  -> \"spring\"\n    | 6 | 7 | 8  -> \"summer\"\n    | _          -> \"autumn\"\n\nlet s = season 1\nprintfn $\"{s}\"\n",
+   "tests": [
+    {
+     "name": "January is winter",
+     "expected": "winter\n",
+     "code": "{{FUNC}}\nlet r = season 1\nprintfn $\"{r}\"\n"
+    },
+    {
+     "name": "April is spring",
+     "expected": "spring\n",
+     "code": "{{FUNC}}\nlet r = season 4\nprintfn $\"{r}\"\n"
+    },
+    {
+     "name": "July is summer",
+     "expected": "summer\n",
+     "code": "{{FUNC}}\nlet r = season 7\nprintfn $\"{r}\"\n"
+    },
+    {
+     "name": "October is autumn",
+     "expected": "autumn\n",
+     "code": "{{FUNC}}\nlet r = season 10\nprintfn $\"{r}\"\n"
+    }
+   ]
+  },
+  {
+   "id": "functions",
+   "title": "Functions",
+   "chapterId": "functions",
+   "content": "## Functions\n\nF# functions are defined with `let`. Parameters are space-separated — no parentheses or commas needed:\n\n```fsharp\nlet add x y = x + y\nlet result = add 3 4\nprintfn $\"{result}\"  // 7\n```\n\nAll F# functions are **curried** by default — applying fewer arguments than needed returns a new function:\n\n```fsharp\nlet addFive = add 5   // partial application\nprintfn $\"{addFive 3}\"  // 8\n```\n\n### Type Annotations (optional)\n\nF# infers types, but you can be explicit:\n\n```fsharp\nlet multiply (x: int) (y: int) : int = x * y\n```\n\n### Your Task\n\nWrite a function `area` that takes `width` and `height` (both integers) and returns their product.",
+   "starterCode": "let area width height = width * height\n\nlet r1 = area 5 4\nlet r2 = area 3 7\nprintfn $\"{r1}\"\nprintfn $\"{r2}\"\n",
+   "solution": "let area width height = width * height\n\nlet r1 = area 5 4\nlet r2 = area 3 7\nprintfn $\"{r1}\"\nprintfn $\"{r2}\"\n",
+   "tests": [
+    {
+     "name": "area 5x4 = 20",
+     "expected": "20\n",
+     "code": "{{FUNC}}\nlet r = area 5 4\nprintfn $\"{r}\"\n"
+    },
+    {
+     "name": "area 3x7 = 21",
+     "expected": "21\n",
+     "code": "{{FUNC}}\nlet r = area 3 7\nprintfn $\"{r}\"\n"
+    }
+   ]
+  },
+  {
+   "id": "recursion",
+   "title": "Recursion",
+   "chapterId": "functions",
+   "content": "## Recursion\n\nF# supports recursion with `let rec`:\n\n```fsharp\nlet rec factorial n =\n    if n <= 1 then 1\n    else n * factorial (n - 1)\n\nprintfn $\"{factorial 5}\"  // 120\n```\n\nThe `rec` keyword is required — F# doesn't allow a function to call itself without it.\n\n### Your Task\n\nWrite a recursive function `power` that takes a base `b` and exponent `e` (both integers) and returns `b` raised to the power `e`. Assume `e >= 0`. Base case: `power b 0 = 1`.",
+   "starterCode": "let rec power b e =\n    if e = 0 then 1\n    else b * (power b (e - 1))\n\nlet r1 = power 2 10\nlet r2 = power 3 4\nprintfn $\"{r1}\"\nprintfn $\"{r2}\"\n",
+   "solution": "let rec power b e =\n    if e = 0 then 1\n    else b * (power b (e - 1))\n\nlet r1 = power 2 10\nlet r2 = power 3 4\nprintfn $\"{r1}\"\nprintfn $\"{r2}\"\n",
+   "tests": [
+    {
+     "name": "2^10 = 1024",
+     "expected": "1024\n",
+     "code": "{{FUNC}}\nlet r = power 2 10\nprintfn $\"{r}\"\n"
+    },
+    {
+     "name": "3^4 = 81",
+     "expected": "81\n",
+     "code": "{{FUNC}}\nlet r = power 3 4\nprintfn $\"{r}\"\n"
+    },
+    {
+     "name": "5^0 = 1",
+     "expected": "1\n",
+     "code": "{{FUNC}}\nlet r = power 5 0\nprintfn $\"{r}\"\n"
+    }
+   ]
+  },
+  {
+   "id": "higher-order",
+   "title": "Higher-Order Functions",
+   "chapterId": "functions",
+   "content": "## Higher-Order Functions\n\nFunctions in F# are first-class values — you can pass them as arguments:\n\n```fsharp\nlet apply f x = f x\n\nlet double x = x * 2\nprintfn $\"{apply double 5}\"  // 10\n```\n\nAnonymous functions use `fun`:\n\n```fsharp\nlet result = apply (fun x -> x + 10) 5\nprintfn $\"{result}\"  // 15\n```\n\n`List.map` applies a function to every element:\n\n```fsharp\nlet nums = [1; 2; 3; 4; 5]\nlet doubled = List.map (fun x -> x * 2) nums\n// [2; 4; 6; 8; 10]\n```\n\n### Your Task\n\nWrite a function `sumDoubled` that takes a list of integers and returns the sum of each element doubled. Use `List.map` and `List.sum`.",
+   "starterCode": "let sumDoubled lst =\n    List.map (fun x -> x * 2) lst |> List.sum\n\nlet r1 = sumDoubled [1; 2; 3; 4; 5]\nlet r2 = sumDoubled [10; 20; 30]\nprintfn $\"{r1}\"\nprintfn $\"{r2}\"\n",
+   "solution": "let sumDoubled lst =\n    List.map (fun x -> x * 2) lst |> List.sum\n\nlet r1 = sumDoubled [1; 2; 3; 4; 5]\nlet r2 = sumDoubled [10; 20; 30]\nprintfn $\"{r1}\"\nprintfn $\"{r2}\"\n",
+   "tests": [
+    {
+     "name": "sumDoubled [1;2;3;4;5] = 30",
+     "expected": "30\n",
+     "code": "{{FUNC}}\nlet r = sumDoubled [1; 2; 3; 4; 5]\nprintfn $\"{r}\"\n"
+    },
+    {
+     "name": "sumDoubled [10;20;30] = 120",
+     "expected": "120\n",
+     "code": "{{FUNC}}\nlet r = sumDoubled [10; 20; 30]\nprintfn $\"{r}\"\n"
+    }
+   ]
+  },
+  {
+   "id": "pipe",
+   "title": "Pipe Operator",
+   "chapterId": "functions",
+   "content": "## Pipe Operator\n\nThe `|>` operator passes a value as the last argument to a function. It lets you write left-to-right data pipelines:\n\n```fsharp\nlet result =\n    [1; 2; 3; 4; 5]\n    |> List.filter (fun x -> x % 2 = 0)\n    |> List.map (fun x -> x * x)\n    |> List.sum\nprintfn $\"{result}\"  // 20  (4 + 16)\n```\n\nThis reads top-to-bottom: start with the list, keep evens, square each, sum all.\n\nWithout pipes, the same code would be deeply nested:\n```fsharp\nlet result = List.sum (List.map (fun x -> x * x) (List.filter (fun x -> x % 2 = 0) [1;2;3;4;5]))\n```\n\n### Your Task\n\nWrite a pipeline that takes the list `[1; 2; 3; 4; 5; 6; 7; 8; 9; 10]`, keeps only numbers divisible by 3, doubles each, and sums the result. Print the answer.",
+   "starterCode": "let result =\n    [1; 2; 3; 4; 5; 6; 7; 8; 9; 10]\n    |> List.filter (fun x -> x % 3 = 0)\n    |> List.map (fun x -> x * 2)\n    |> List.sum\n\nprintfn $\"{result}\"\n",
+   "solution": "let result =\n    [1; 2; 3; 4; 5; 6; 7; 8; 9; 10]\n    |> List.filter (fun x -> x % 3 = 0)\n    |> List.map (fun x -> x * 2)\n    |> List.sum\n\nprintfn $\"{result}\"\n",
+   "tests": [
+    {
+     "name": "sum of doubled multiples of 3 from 1..10 = 36",
+     "expected": "36\n"
+    }
+   ]
+  },
+  {
+   "id": "lists",
+   "title": "Lists",
+   "chapterId": "collections",
+   "content": "## Lists\n\nF# lists are immutable, singly-linked sequences written with `[` and `]`, elements separated by `;`:\n\n```fsharp\nlet nums = [1; 2; 3; 4; 5]\n```\n\nYou can use ranges:\n\n```fsharp\nlet oneToTen = [1..10]\n```\n\nCommon `List` functions:\n\n```fsharp\nList.length [1; 2; 3]       // 3\nList.head [10; 20; 30]      // 10\nList.tail [10; 20; 30]      // [20; 30]\nList.sum [1; 2; 3; 4; 5]    // 15\nList.rev [1; 2; 3]          // [3; 2; 1]\n```\n\n### Your Task\n\nCreate a list `nums` containing `[10; 20; 30; 40; 50]`. Print its length, its first element, and its sum on separate lines.",
+   "starterCode": "let nums = [10; 20; 30; 40; 50]\n\nprintfn $\"{List.length nums}\"\nprintfn $\"{List.head nums}\"\nprintfn $\"{List.sum nums}\"\n",
+   "solution": "let nums = [10; 20; 30; 40; 50]\n\nprintfn $\"{List.length nums}\"\nprintfn $\"{List.head nums}\"\nprintfn $\"{List.sum nums}\"\n",
+   "tests": [
+    {
+     "name": "length = 5, head = 10, sum = 150",
+     "expected": "5\n10\n150\n"
+    }
+   ]
+  },
+  {
+   "id": "map-filter",
+   "title": "Map & Filter",
+   "chapterId": "collections",
+   "content": "## Map & Filter\n\n`List.map` transforms every element:\n\n```fsharp\nlet squares = List.map (fun x -> x * x) [1; 2; 3; 4; 5]\n// [1; 4; 9; 16; 25]\n```\n\n`List.filter` keeps elements that satisfy a predicate:\n\n```fsharp\nlet evens = List.filter (fun x -> x % 2 = 0) [1; 2; 3; 4; 5; 6]\n// [2; 4; 6]\n```\n\nCombine them with the pipe operator:\n\n```fsharp\nlet result =\n    [1..10]\n    |> List.filter (fun x -> x % 2 <> 0)\n    |> List.map (fun x -> x * x)\n    |> List.sum\n// 1 + 9 + 25 + 49 + 81 = 165\n```\n\n### Your Task\n\nWrite a function `evenSquaresSum` that takes a list of integers, keeps the even numbers, squares each, and returns the sum. Use pipes.",
+   "starterCode": "let evenSquaresSum lst =\n    lst\n    |> List.filter (fun x -> x % 2 = 0)\n    |> List.map (fun x -> x * x)\n    |> List.sum\n\nlet r1 = evenSquaresSum [1; 2; 3; 4; 5; 6]\nlet r2 = evenSquaresSum [1..10]\nprintfn $\"{r1}\"\nprintfn $\"{r2}\"\n",
+   "solution": "let evenSquaresSum lst =\n    lst\n    |> List.filter (fun x -> x % 2 = 0)\n    |> List.map (fun x -> x * x)\n    |> List.sum\n\nlet r1 = evenSquaresSum [1; 2; 3; 4; 5; 6]\nlet r2 = evenSquaresSum [1..10]\nprintfn $\"{r1}\"\nprintfn $\"{r2}\"\n",
+   "tests": [
+    {
+     "name": "evenSquaresSum [1;2;3;4;5;6] = 56",
+     "expected": "56\n",
+     "code": "{{FUNC}}\nlet r = evenSquaresSum [1; 2; 3; 4; 5; 6]\nprintfn $\"{r}\"\n"
+    },
+    {
+     "name": "evenSquaresSum [1..10] = 220",
+     "expected": "220\n",
+     "code": "{{FUNC}}\nlet r = evenSquaresSum [1..10]\nprintfn $\"{r}\"\n"
+    }
+   ]
+  },
+  {
+   "id": "fold",
+   "title": "Fold",
+   "chapterId": "collections",
+   "content": "## Fold\n\n`List.fold` reduces a list to a single value by accumulating results:\n\n```fsharp\nList.fold (fun acc x -> acc + x) 0 [1; 2; 3; 4; 5]\n// 15\n```\n\nThe signature: `fold (acc -> elem -> acc) initialValue list`.\n\n- The function takes the current accumulator and the current element\n- Returns the new accumulator\n- Starts with `initialValue`\n\nBuild a string from a list:\n\n```fsharp\nlet joined = List.fold (fun acc x -> acc + x + \" \") \"\" [\"hello\"; \"world\"]\n// \"hello world \"\n```\n\n### Your Task\n\nWrite a function `product` that takes a list of integers and returns their product using `List.fold`. The identity element for multiplication is `1`.",
+   "starterCode": "let product lst = List.fold (fun acc x -> acc * x) 1 lst\n\nlet r1 = product [1; 2; 3; 4; 5]\nlet r2 = product [2; 3; 4]\nprintfn $\"{r1}\"\nprintfn $\"{r2}\"\n",
+   "solution": "let product lst = List.fold (fun acc x -> acc * x) 1 lst\n\nlet r1 = product [1; 2; 3; 4; 5]\nlet r2 = product [2; 3; 4]\nprintfn $\"{r1}\"\nprintfn $\"{r2}\"\n",
+   "tests": [
+    {
+     "name": "product [1;2;3;4;5] = 120",
+     "expected": "120\n",
+     "code": "{{FUNC}}\nlet r = product [1; 2; 3; 4; 5]\nprintfn $\"{r}\"\n"
+    },
+    {
+     "name": "product [2;3;4] = 24",
+     "expected": "24\n",
+     "code": "{{FUNC}}\nlet r = product [2; 3; 4]\nprintfn $\"{r}\"\n"
+    },
+    {
+     "name": "product [7] = 7",
+     "expected": "7\n",
+     "code": "{{FUNC}}\nlet r = product [7]\nprintfn $\"{r}\"\n"
+    }
+   ]
+  },
+  {
+   "id": "tuples",
+   "title": "Tuples",
+   "chapterId": "collections",
+   "content": "## Tuples\n\nTuples group multiple values without naming them:\n\n```fsharp\nlet point = (3, 4)\nlet name, age = \"Alice\", 30  // destructuring\nprintfn $\"{name} is {age}\"\n```\n\nUse `fst` and `snd` to access the first and second element of a pair:\n\n```fsharp\nlet p = (10, 20)\nprintfn $\"{fst p}\"  // 10\nprintfn $\"{snd p}\"  // 20\n```\n\nDestructure in function parameters:\n\n```fsharp\nlet addPair (a, b) = a + b\nprintfn $\"{addPair (3, 4)}\"  // 7\n```\n\n### Your Task\n\nWrite a function `swap` that takes a tuple `(a, b)` and returns `(b, a)`. Then write a function `sumPair` that takes a tuple of two integers and returns their sum.",
+   "starterCode": "let swap (a, b) = (b, a)\nlet sumPair (a, b) = a + b\n\nlet s1 = swap (1, 2)\nlet s2 = sumPair (3, 7)\nprintfn $\"{fst s1}\"\nprintfn $\"{snd s1}\"\nprintfn $\"{s2}\"\n",
+   "solution": "let swap (a, b) = (b, a)\nlet sumPair (a, b) = a + b\n\nlet s1 = swap (1, 2)\nlet s2 = sumPair (3, 7)\nprintfn $\"{fst s1}\"\nprintfn $\"{snd s1}\"\nprintfn $\"{s2}\"\n",
+   "tests": [
+    {
+     "name": "swap (1, 2) = (2, 1)",
+     "expected": "2\n1\n",
+     "code": "{{FUNC}}\nlet s = swap (1, 2)\nprintfn $\"{fst s}\"\nprintfn $\"{snd s}\"\n"
+    },
+    {
+     "name": "sumPair (3, 7) = 10",
+     "expected": "10\n",
+     "code": "{{FUNC}}\nlet r = sumPair (3, 7)\nprintfn $\"{r}\"\n"
+    },
+    {
+     "name": "swap (\"hello\", 42)",
+     "expected": "42\nhello\n",
+     "code": "{{FUNC}}\nlet s = swap (\"hello\", 42)\nprintfn $\"{fst s}\"\nprintfn $\"{snd s}\"\n"
+    }
+   ]
+  },
+  {
+   "id": "records",
+   "title": "Records",
+   "chapterId": "types",
+   "content": "## Records\n\nRecords are named, immutable data structures with labeled fields:\n\n```fsharp\ntype Point = { X: int; Y: int }\n\nlet p = { X = 3; Y = 4 }\nprintfn $\"({p.X}, {p.Y})\"\n```\n\nCreate a modified copy with `with`:\n\n```fsharp\nlet p2 = { p with X = 10 }\n// { X = 10; Y = 4 }\n```\n\nRecords work well as function parameters:\n\n```fsharp\nlet distance p = sqrt (float (p.X * p.X + p.Y * p.Y))\n```\n\n### Your Task\n\nDefine a record type `Rectangle` with fields `Width: int` and `Height: int`. Then write a function `area` that returns `Width * Height`, and a function `perimeter` that returns `2 * (Width + Height)`.",
+   "starterCode": "type Rectangle = { Width: int; Height: int }\n\nlet area r = r.Width * r.Height\nlet perimeter r = 2 * (r.Width + r.Height)\n\nlet rect = { Width = 5; Height = 3 }\nprintfn $\"{area rect}\"\nprintfn $\"{perimeter rect}\"\n",
+   "solution": "type Rectangle = { Width: int; Height: int }\n\nlet area r = r.Width * r.Height\nlet perimeter r = 2 * (r.Width + r.Height)\n\nlet rect = { Width = 5; Height = 3 }\nprintfn $\"{area rect}\"\nprintfn $\"{perimeter rect}\"\n",
+   "tests": [
+    {
+     "name": "area of 5x3 = 15",
+     "expected": "15\n",
+     "code": "{{FUNC}}\nlet r = { Width = 5; Height = 3 }\nprintfn $\"{area r}\"\n"
+    },
+    {
+     "name": "perimeter of 5x3 = 16",
+     "expected": "16\n",
+     "code": "{{FUNC}}\nlet r = { Width = 5; Height = 3 }\nprintfn $\"{perimeter r}\"\n"
+    },
+    {
+     "name": "area of 7x4 = 28",
+     "expected": "28\n",
+     "code": "{{FUNC}}\nlet r = { Width = 7; Height = 4 }\nprintfn $\"{area r}\"\n"
+    }
+   ]
+  },
+  {
+   "id": "discriminated-unions",
+   "title": "Discriminated Unions",
+   "chapterId": "types",
+   "content": "## Discriminated Unions\n\nDiscriminated Unions (DUs) let you define types with named cases, each possibly carrying data:\n\n```fsharp\ntype Shape =\n    | Circle of float\n    | Rectangle of float * float\n\nlet area shape = match shape with\n                 | Circle r -> 3.14159 * r * r\n                 | Rectangle (w, h) -> w * h\n```\n\nDUs are ideal for modeling alternatives — each case is a distinct constructor.\n\nUse `match` to pattern-match on the case and extract the data.\n\n### Your Task\n\nDefine a DU `Expr` with three cases:\n- `Num of int` — a literal number\n- `Add of int * int` — addition of two numbers\n- `Mul of int * int` — multiplication of two numbers\n\nWrite a function `eval` that pattern-matches on an `Expr` and returns an `int`.",
+   "starterCode": "type Expr =\n    | Num of int\n    | Add of int * int\n    | Mul of int * int\n\nlet eval expr =\n    match expr with\n    | Num n -> n\n    | Add (a, b) -> a + b\n    | Mul (a, b) -> a * b\n\nprintfn $\"{eval (Num 42)}\"\nprintfn $\"{eval (Add (3, 4))}\"\nprintfn $\"{eval (Mul (6, 7))}\"\n",
+   "solution": "type Expr =\n    | Num of int\n    | Add of int * int\n    | Mul of int * int\n\nlet eval expr =\n    match expr with\n    | Num n -> n\n    | Add (a, b) -> a + b\n    | Mul (a, b) -> a * b\n\nprintfn $\"{eval (Num 42)}\"\nprintfn $\"{eval (Add (3, 4))}\"\nprintfn $\"{eval (Mul (6, 7))}\"\n",
+   "tests": [
+    {
+     "name": "Num 42 = 42",
+     "expected": "42\n",
+     "code": "{{FUNC}}\nprintfn $\"{eval (Num 42)}\"\n"
+    },
+    {
+     "name": "Add (3, 4) = 7",
+     "expected": "7\n",
+     "code": "{{FUNC}}\nprintfn $\"{eval (Add (3, 4))}\"\n"
+    },
+    {
+     "name": "Mul (6, 7) = 42",
+     "expected": "42\n",
+     "code": "{{FUNC}}\nprintfn $\"{eval (Mul (6, 7))}\"\n"
+    }
+   ]
+  }
+ ]
+}

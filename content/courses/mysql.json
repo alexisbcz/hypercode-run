@@ -1,0 +1,459 @@
+{
+ "id": "mysql",
+ "title": "MySQL",
+ "description": "Learn MySQL from scratch. Master SELECT, WHERE, JOIN, GROUP BY, aggregations, subqueries, and CTEs with a live in-browser database.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><ellipse cx=\"16\" cy=\"8\" rx=\"11\" ry=\"4\" fill=\"#5B9BD5\"></ellipse><rect x=\"5\" y=\"8\" width=\"22\" height=\"10\" fill=\"#4479A1\"></rect><ellipse cx=\"16\" cy=\"18\" rx=\"11\" ry=\"4\" fill=\"#5B9BD5\"></ellipse><rect x=\"5\" y=\"14\" width=\"22\" height=\"4\" fill=\"#4479A1\"></rect><ellipse cx=\"16\" cy=\"8\" rx=\"11\" ry=\"4\" fill=\"#5B9BD5\"></ellipse><text x=\"10\" y=\"16\" font-size=\"7\" font-family=\"monospace\" fill=\"white\" font-weight=\"bold\">MY</text></svg>",
+ "language": "mysql",
+ "runtimeLabel": "MySQL runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "getting-started",
+   "title": "Getting Started"
+  },
+  {
+   "id": "querying",
+   "title": "Querying Data"
+  },
+  {
+   "id": "schema",
+   "title": "Table Design"
+  },
+  {
+   "id": "joins",
+   "title": "Joins"
+  },
+  {
+   "id": "aggregations",
+   "title": "Aggregations"
+  },
+  {
+   "id": "advanced",
+   "title": "Advanced Queries"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why MySQL?\n\nMySQL is the most widely deployed open-source relational database in the world. It powers WordPress (40% of all websites), Wikipedia, GitHub, Facebook, and countless web applications. If you have ever filled out a web form, placed an online order, or logged into a website, there is a good chance MySQL stored the data.\n\n### The Relational Model\n\nMySQL organizes data into **tables** — structured grids of rows and columns. Tables are linked through **foreign keys**, eliminating data duplication and maintaining consistency. Instead of storing a customer's name on every order, you store a customer id. This is the heart of relational database design.\n\n### SQL — One Language for Everything\n\nSQL (Structured Query Language) is a declarative language: you describe *what* you want, and the database figures out *how* to retrieve it efficiently. The same SQL you write today will work in MySQL 5.7, MySQL 8.0, MariaDB, and — with minor adjustments — PostgreSQL and SQLite.\n\n### What You Will Learn\n\nThis course contains **15 lessons** across **6 chapters**:\n\n1. **Getting Started** — The SELECT statement, column aliases, DISTINCT, and filtering with WHERE.\n2. **Querying Data** — Sorting with ORDER BY, pagination with LIMIT/OFFSET, NULL handling, and string functions.\n3. **Table Design** — CREATE TABLE, MySQL data types, inserting, updating, and deleting rows.\n4. **Joins** — INNER JOIN to match rows, LEFT JOIN to include unmatched rows.\n5. **Aggregations** — COUNT, SUM, AVG, MIN, MAX, GROUP BY, and HAVING.\n6. **Advanced Queries** — Subqueries, EXISTS, and Common Table Expressions (CTEs).\n\nEach lesson explains a concept with real examples and gives you an exercise to practice against a live database."
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## What's Next\n\nYou have completed the MySQL course. Here are natural next steps:\n\n- **PostgreSQL** — MySQL's most capable open-source competitor. Adds native JSON (JSONB), better window functions, full-text search, and stricter SQL standards compliance.\n- **SQLite** — The world's most deployed database. Zero configuration, a single file, and perfect for local tools, mobile apps, and testing.\n- **Database design** — Study normalization (1NF, 2NF, 3NF, BCNF), ER diagrams, and indexing strategies. The schema design behind an application determines its performance for years.\n- **Query optimization** — Learn how MySQL's query planner works. Use `EXPLAIN` to see execution plans, add indexes, and avoid full table scans.\n- **Transactions** — MySQL supports ACID transactions with `BEGIN`, `COMMIT`, and `ROLLBACK`. Understand isolation levels (READ COMMITTED, REPEATABLE READ, SERIALIZABLE).\n- **Replication** — MySQL's primary-replica replication scales reads horizontally across many servers.\n\n## Resources\n\n- [MySQL 8.0 Reference Manual](https://dev.mysql.com/doc/refman/8.0/en/) — The complete official documentation.\n- [Use The Index, Luke](https://use-the-index-luke.com/) — An exceptional free guide to SQL indexing and performance.\n- **Learning MySQL** by Dyer, Beaulieu & Pachev — Practical O'Reilly introduction.\n- **High Performance MySQL** by Schwartz, Zaitsev & Tkachenko — The definitive guide to MySQL at scale."
+ },
+ "lessons": [
+  {
+   "id": "intro-to-mysql",
+   "title": "Introduction to MySQL",
+   "chapterId": "getting-started",
+   "content": "## What is MySQL?\n\nMySQL is the world's most popular open-source relational database management system (RDBMS). It was created in 1995 by Michael Widenius and David Axmark, acquired by Sun Microsystems in 2008, and then by Oracle in 2010. Despite corporate ownership, MySQL remains open-source under the GPL license, and a community fork called **MariaDB** was created by the original authors to keep it fully open.\n\n### Where is MySQL Used?\n\nMySQL powers a significant portion of the internet:\n\n- **WordPress** — The most popular CMS in the world uses MySQL by default.\n- **Facebook** — Started on MySQL and still uses it for some workloads at massive scale.\n- **Twitter** — Used MySQL for core data storage in its early years.\n- **Wikipedia** — The encyclopedia runs on MySQL (via MariaDB).\n- **Airbnb, GitHub, Netflix** — All use MySQL or MariaDB in production.\n\nThe classic **LAMP stack** (Linux, Apache, MySQL, PHP) built the early web and remains in widespread use today.\n\n### Relational Databases\n\nMySQL is a **relational** database. Data is organized into **tables**, which are like spreadsheets with rows and columns. Tables relate to each other through **foreign keys**.\n\nFor example, a store database might have:\n\n| Table | What it stores |\n|-------|---------------|\n| `products` | Item catalog with prices |\n| `customers` | People who buy things |\n| `orders` | Purchase transactions |\n| `order_items` | Line items within each order |\n\nThis structure avoids duplicating data. Instead of storing a customer's name on every order, you store a `customer_id` that points back to the `customers` table.\n\n### SQL — Structured Query Language\n\nYou interact with MySQL using **SQL** (Structured Query Language). SQL is a declarative language: you describe *what* you want, and the database figures out *how* to get it.\n\nThe most fundamental SQL statement is `SELECT`:\n\n```sql\nSELECT * FROM products;\n```\n\nThis reads as: \"Give me all columns (`*`) from the `products` table.\"\n\n### MySQL vs. Other Databases\n\n| Feature | MySQL | PostgreSQL | SQLite |\n|---------|-------|-----------|--------|\n| License | GPL / Commercial | PostgreSQL (BSD-like) | Public domain |\n| Server | Yes | Yes | No (embedded) |\n| Speed | Very fast reads | Balanced | Fastest for local use |\n| JSON | Supported | Native (JSONB) | Limited |\n| Full-text search | Built-in | Built-in (tsvector) | FTS extension |\n| Use case | Web apps, OLTP | Analytics, complex queries | Local/embedded |\n\n### The Exercise Database\n\nThroughout this course, you will work with a store database containing four tables:\n\n| Table | Columns |\n|-------|---------|\n| `products` | id, name, price, category, stock |\n| `customers` | id, name, email, city |\n| `orders` | id, customer_id, total, status, order_date |\n| `order_items` | id, order_id, product_id, quantity, unit_price |\n\n### Your Task\n\nSelect all columns from the `products` table to see what data you are working with.",
+   "starterCode": "-- Select all columns from the products table\nSELECT",
+   "solution": "SELECT * FROM products;",
+   "tests": [
+    {
+     "name": "returns all 10 products",
+     "expected": "{\"type\":\"rowCount\",\"value\":10}"
+    },
+    {
+     "name": "returns name, price, and category columns",
+     "expected": "{\"type\":\"contains\",\"columns\":[\"name\",\"price\",\"category\"]}"
+    },
+    {
+     "name": "includes Electronics category",
+     "expected": "{\"type\":\"contains\",\"value\":\"Electronics\"}"
+    },
+    {
+     "name": "includes Laptop product",
+     "expected": "{\"type\":\"contains\",\"value\":\"Laptop\"}"
+    }
+   ]
+  },
+  {
+   "id": "select-basics",
+   "title": "SELECT Basics",
+   "chapterId": "getting-started",
+   "content": "## The SELECT Statement\n\nThe `SELECT` statement is the most used SQL command. It retrieves data from one or more tables.\n\n### Selecting Specific Columns\n\nInstead of `SELECT *` (all columns), you can name exactly which columns you want:\n\n```sql\nSELECT name, price FROM products;\n```\n\nThis is better practice than `SELECT *` because:\n- You get only the data you need\n- Queries are faster — less data to transfer\n- Your code doesn't break if new columns are added\n\n### Column Aliases with AS\n\nUse `AS` to rename a column in the result:\n\n```sql\nSELECT name AS product_name, price AS cost\nFROM products;\n```\n\nAliases are useful for:\n- Making output more readable\n- Renaming calculated expressions\n- Shortening long column names\n\n### DISTINCT — Removing Duplicates\n\n`SELECT DISTINCT` returns unique values only:\n\n```sql\nSELECT DISTINCT category FROM products;\n```\n\nWithout `DISTINCT`, every row in the table is returned even if it has the same category as another row. With `DISTINCT`, each unique category appears once.\n\n### Expressions and Calculations\n\nYou can compute values directly in SELECT:\n\n```sql\nSELECT\n  name,\n  price,\n  price * 1.08 AS price_with_tax\nFROM products;\n```\n\nMySQL supports all arithmetic operators: `+`, `-`, `*`, `/`, `%` (modulo).\n\n### String Literals\n\nYou can include constant text in results:\n\n```sql\nSELECT name, 'in stock' AS availability\nFROM products;\n```\n\n### The Order of Clauses\n\nIn a full SELECT statement, clauses must appear in this order:\n\n```sql\nSELECT   column1, column2\nFROM     table_name\nWHERE    condition\nGROUP BY column\nHAVING   group_condition\nORDER BY column\nLIMIT    n;\n```\n\nYou will learn each clause in upcoming lessons. For now, focus on `SELECT` and `FROM`.\n\n### Your Task\n\nUse `SELECT DISTINCT` to find all unique product categories. Return only the `category` column.",
+   "starterCode": "-- Find all unique categories\nSELECT DISTINCT",
+   "solution": "SELECT DISTINCT category FROM products;",
+   "tests": [
+    {
+     "name": "returns 4 distinct categories",
+     "expected": "{\"type\":\"rowCount\",\"value\":4}"
+    },
+    {
+     "name": "returns category column",
+     "expected": "{\"type\":\"contains\",\"columns\":[\"category\"]}"
+    },
+    {
+     "name": "includes Electronics",
+     "expected": "{\"type\":\"contains\",\"value\":\"Electronics\"}"
+    },
+    {
+     "name": "includes Office",
+     "expected": "{\"type\":\"contains\",\"value\":\"Office\"}"
+    }
+   ]
+  },
+  {
+   "id": "filtering-with-where",
+   "title": "Filtering with WHERE",
+   "chapterId": "getting-started",
+   "content": "## The WHERE Clause\n\n`WHERE` filters rows before they are returned. Only rows where the condition is true are included in the result.\n\n```sql\nSELECT * FROM products WHERE category = 'Electronics';\n```\n\n### Comparison Operators\n\n| Operator | Meaning | Example |\n|----------|---------|---------|\n| `=` | Equal | `category = 'Electronics'` |\n| `!=` or `<>` | Not equal | `category != 'Office'` |\n| `>` | Greater than | `price > 100` |\n| `>=` | Greater than or equal | `price >= 99.99` |\n| `<` | Less than | `price < 50` |\n| `<=` | Less than or equal | `stock <= 100` |\n\n### Logical Operators: AND, OR, NOT\n\nCombine conditions with logical operators:\n\n```sql\n-- Both conditions must be true\nSELECT * FROM products\nWHERE category = 'Electronics' AND price < 100;\n\n-- At least one condition must be true\nSELECT * FROM products\nWHERE category = 'Kitchen' OR price < 10;\n\n-- Negate a condition\nSELECT * FROM products\nWHERE NOT category = 'Office';\n```\n\nUse parentheses to control precedence. `AND` binds more tightly than `OR`:\n\n```sql\n-- This: (category = 'Electronics' AND price < 100) OR category = 'Kitchen'\nSELECT * FROM products\nWHERE category = 'Electronics' AND price < 100\n   OR category = 'Kitchen';\n\n-- vs this: category = 'Electronics' AND (price < 100 OR category = 'Kitchen')\nSELECT * FROM products\nWHERE category = 'Electronics'\n  AND (price < 100 OR category = 'Kitchen');\n```\n\n### BETWEEN — Range Conditions\n\n`BETWEEN` is a shortcut for range checks (inclusive on both ends):\n\n```sql\nSELECT * FROM products WHERE price BETWEEN 20 AND 60;\n-- Equivalent to: WHERE price >= 20 AND price <= 60\n```\n\n### IN — Matching a List\n\n`IN` checks if a value is in a list:\n\n```sql\nSELECT * FROM products\nWHERE category IN ('Electronics', 'Kitchen');\n\n-- Equivalent to:\n-- WHERE category = 'Electronics' OR category = 'Kitchen'\n```\n\n### LIKE — Pattern Matching\n\n`LIKE` matches string patterns. Use `%` for any sequence of characters and `_` for exactly one character:\n\n```sql\nSELECT * FROM products WHERE name LIKE 'Head%';   -- starts with Head\nSELECT * FROM products WHERE name LIKE '%er';      -- ends with er\nSELECT * FROM products WHERE name LIKE '%Book%';  -- contains Book\n```\n\n### Your Task\n\nFind all products that are in the `'Electronics'` category **or** have a price below `20`. Return the `name` and `price` columns.",
+   "starterCode": "-- Find Electronics products or products under $20\nSELECT name, price\nFROM products\nWHERE",
+   "solution": "SELECT name, price\nFROM products\nWHERE category = 'Electronics' OR price < 20;",
+   "tests": [
+    {
+     "name": "returns 6 products",
+     "expected": "{\"type\":\"rowCount\",\"value\":6}"
+    },
+    {
+     "name": "returns name and price columns",
+     "expected": "{\"type\":\"contains\",\"columns\":[\"name\",\"price\"]}"
+    },
+    {
+     "name": "includes Laptop (Electronics)",
+     "expected": "{\"type\":\"contains\",\"value\":\"Laptop\"}"
+    },
+    {
+     "name": "includes Notebook (price < $20)",
+     "expected": "{\"type\":\"contains\",\"value\":\"Notebook\"}"
+    }
+   ]
+  },
+  {
+   "id": "sorting-and-limiting",
+   "title": "Sorting and Limiting",
+   "chapterId": "querying",
+   "content": "## Ordering Results with ORDER BY\n\nBy default, MySQL returns rows in an unspecified order. Use `ORDER BY` to sort results:\n\n```sql\nSELECT name, price FROM products ORDER BY price;\n```\n\nThis sorts ascending (lowest first) by default.\n\n### Ascending and Descending\n\n```sql\n-- Ascending (A→Z, 0→9) — the default\nSELECT name, price FROM products ORDER BY price ASC;\n\n-- Descending (Z→A, 9→0)\nSELECT name, price FROM products ORDER BY price DESC;\n```\n\n### Sorting by Multiple Columns\n\nYou can sort by multiple columns. The first column is primary, the second breaks ties:\n\n```sql\nSELECT name, category, price\nFROM products\nORDER BY category ASC, price DESC;\n```\n\nThis sorts by category alphabetically, and within each category, by price from highest to lowest.\n\n### Sorting by Column Position\n\nYou can also reference columns by their position in the SELECT list (1-indexed):\n\n```sql\nSELECT name, price FROM products ORDER BY 2 DESC;\n-- Equivalent to: ORDER BY price DESC\n```\n\nThis is common in quick queries but should be avoided in production code (fragile when column order changes).\n\n### Limiting Results with LIMIT\n\n`LIMIT` restricts how many rows are returned:\n\n```sql\nSELECT name, price FROM products ORDER BY price DESC LIMIT 3;\n```\n\nReturns the 3 most expensive products.\n\n### LIMIT with OFFSET — Pagination\n\n`OFFSET` skips rows before applying `LIMIT`. Together, they enable pagination:\n\n```sql\n-- Page 1: rows 1-5\nSELECT name, price FROM products ORDER BY price LIMIT 5 OFFSET 0;\n\n-- Page 2: rows 6-10\nSELECT name, price FROM products ORDER BY price LIMIT 5 OFFSET 5;\n\n-- MySQL also supports: LIMIT offset, count\nSELECT name, price FROM products ORDER BY price LIMIT 5, 5;\n```\n\n### Top-N Queries\n\nA very common pattern: find the top N records by some metric:\n\n```sql\n-- Most expensive products\nSELECT name, price FROM products ORDER BY price DESC LIMIT 3;\n\n-- Cheapest products\nSELECT name, price FROM products ORDER BY price ASC LIMIT 3;\n\n-- Most recent orders\nSELECT id, total, order_date FROM orders ORDER BY order_date DESC LIMIT 5;\n```\n\n### Your Task\n\nSelect the `name` and `price` of the **5 most expensive products**, sorted from highest to lowest price.",
+   "starterCode": "-- Get the 5 most expensive products\nSELECT name, price\nFROM products\nORDER BY",
+   "solution": "SELECT name, price\nFROM products\nORDER BY price DESC\nLIMIT 5;",
+   "tests": [
+    {
+     "name": "returns exactly 5 products",
+     "expected": "{\"type\":\"rowCount\",\"value\":5}"
+    },
+    {
+     "name": "returns name and price columns",
+     "expected": "{\"type\":\"contains\",\"columns\":[\"name\",\"price\"]}"
+    },
+    {
+     "name": "Laptop is first (highest price)",
+     "expected": "{\"type\":\"exact\",\"value\":\"Laptop\"}"
+    },
+    {
+     "name": "includes Coffee Maker (5th most expensive)",
+     "expected": "{\"type\":\"contains\",\"value\":\"Coffee Maker\"}"
+    }
+   ]
+  },
+  {
+   "id": "null-handling",
+   "title": "NULL Values",
+   "chapterId": "querying",
+   "content": "## NULL in MySQL\n\n`NULL` represents the absence of a value — it means \"unknown\" or \"not applicable\". It is not the same as zero, an empty string, or `false`.\n\nIn our database, the `customers.city` column can be `NULL` for customers who didn't provide their city when signing up.\n\n### NULL Is Not Equal to Anything\n\nThis is a common pitfall:\n\n```sql\n-- WRONG: This never matches NULL\nSELECT * FROM customers WHERE city = NULL;\n\n-- CORRECT: Use IS NULL\nSELECT * FROM customers WHERE city IS NULL;\n```\n\nNULL is not equal even to itself. `NULL = NULL` evaluates to `NULL` (not `TRUE`).\n\n### IS NULL and IS NOT NULL\n\n```sql\n-- Customers with no city\nSELECT name FROM customers WHERE city IS NULL;\n\n-- Customers who have provided a city\nSELECT name FROM customers WHERE city IS NOT NULL;\n```\n\n### NULL in Comparisons\n\nAny comparison with NULL returns NULL (which is treated as false in WHERE):\n\n```sql\nSELECT NULL = NULL;   -- NULL (not TRUE)\nSELECT NULL > 5;      -- NULL (not FALSE)\nSELECT NULL + 10;     -- NULL\n```\n\n### COALESCE — Default Values for NULL\n\n`COALESCE(expr1, expr2, ...)` returns the first non-NULL argument:\n\n```sql\nSELECT name, COALESCE(city, 'Unknown') AS city\nFROM customers;\n```\n\nWhen `city` is NULL, `COALESCE` returns `'Unknown'`. When `city` has a value, it returns the value unchanged.\n\n### IFNULL — MySQL Shorthand\n\nMySQL's `IFNULL(expr, default)` is equivalent to `COALESCE` with two arguments:\n\n```sql\nSELECT name, IFNULL(city, 'Unknown') AS city\nFROM customers;\n```\n\n### NULLIF — Conditional NULL\n\n`NULLIF(expr1, expr2)` returns NULL if both expressions are equal, otherwise returns `expr1`:\n\n```sql\n-- Treat 'N/A' as NULL for reporting\nSELECT name, NULLIF(city, 'N/A') AS city FROM customers;\n```\n\n### NULL in Aggregations\n\nAggregate functions like `COUNT`, `SUM`, `AVG` ignore NULL values:\n\n```sql\n-- Counts only non-NULL city values\nSELECT COUNT(city) FROM customers;\n\n-- Counts all rows including NULL city\nSELECT COUNT(*) FROM customers;\n```\n\nThis distinction matters: `COUNT(city)` ≠ `COUNT(*)` when some cities are NULL.\n\n### Your Task\n\nSelect the `name` and `city` from the `customers` table. For customers with a `NULL` city, display `'Unknown'` instead. Use `COALESCE` and alias the result as `city`.",
+   "starterCode": "-- Replace NULL city with 'Unknown'\nSELECT name, COALESCE(city, 'Unknown') AS city\nFROM",
+   "solution": "SELECT name, COALESCE(city, 'Unknown') AS city\nFROM customers;",
+   "tests": [
+    {
+     "name": "returns all 5 customers",
+     "expected": "{\"type\":\"rowCount\",\"value\":5}"
+    },
+    {
+     "name": "returns name and city columns",
+     "expected": "{\"type\":\"contains\",\"columns\":[\"name\",\"city\"]}"
+    },
+    {
+     "name": "NULL city is replaced with Unknown",
+     "expected": "{\"type\":\"contains\",\"value\":\"Unknown\"}"
+    },
+    {
+     "name": "known cities are preserved",
+     "expected": "{\"type\":\"contains\",\"value\":\"New York\"}"
+    }
+   ]
+  },
+  {
+   "id": "string-functions",
+   "title": "String Functions",
+   "chapterId": "querying",
+   "content": "## String Functions in MySQL\n\nMySQL provides a rich set of built-in functions for manipulating text. These are applied per-row in SELECT, WHERE, and other clauses.\n\n### Case Conversion\n\n```sql\nSELECT UPPER('hello');   -- 'HELLO'\nSELECT LOWER('WORLD');   -- 'world'\n\nSELECT UPPER(name) AS name_upper FROM products;\n```\n\n### String Length\n\n`LENGTH(str)` returns the number of bytes. For ASCII text this equals the number of characters. For multibyte UTF-8 characters, use `CHAR_LENGTH(str)`:\n\n```sql\nSELECT LENGTH('Laptop');      -- 6\nSELECT CHAR_LENGTH('Laptop'); -- 6 (same for ASCII)\nSELECT LENGTH('café');        -- 5 (é is 2 bytes in UTF-8)\nSELECT CHAR_LENGTH('café');   -- 4 (4 characters)\n```\n\n### Substring Extraction\n\n`SUBSTRING(str, pos, len)` extracts part of a string. Position starts at 1:\n\n```sql\nSELECT SUBSTRING('Laptop', 1, 3);   -- 'Lap'\nSELECT SUBSTRING('Headphones', 5);  -- 'phones' (from pos 5 to end)\n```\n\n`LEFT(str, n)` and `RIGHT(str, n)` are shortcuts:\n\n```sql\nSELECT LEFT('Laptop', 3);   -- 'Lap'\nSELECT RIGHT('Laptop', 3);  -- 'top'\n```\n\n### String Replacement\n\n`REPLACE(str, from_str, to_str)` replaces all occurrences:\n\n```sql\nSELECT REPLACE('Pen Set', 'Set', 'Pack');  -- 'Pen Pack'\nSELECT REPLACE(name, ' ', '_') AS slug FROM products;\n```\n\n### Concatenation\n\nMySQL uses the `CONCAT()` function to join strings:\n\n```sql\nSELECT CONCAT(name, ' - $', price) AS label FROM products;\n-- 'Laptop - $999.99'\n```\n\n`CONCAT_WS(separator, str1, str2, ...)` joins with a separator:\n\n```sql\nSELECT CONCAT_WS(', ', name, category) FROM products;\n-- 'Laptop, Electronics'\n```\n\n### Trimming Whitespace\n\n```sql\nSELECT TRIM('  hello  ');         -- 'hello'\nSELECT LTRIM('  hello  ');        -- 'hello  '\nSELECT RTRIM('  hello  ');        -- '  hello'\nSELECT TRIM(LEADING 'x' FROM 'xxxHello');   -- 'Hello'\nSELECT TRIM(TRAILING 'x' FROM 'Helloxxx'); -- 'Hello'\n```\n\n### String Search\n\n`INSTR(str, substr)` returns the position of the first occurrence (0 if not found):\n\n```sql\nSELECT INSTR('Laptop', 'top');  -- 4\nSELECT INSTR('Laptop', 'xyz');  -- 0\n```\n\n`LOCATE(substr, str)` is equivalent:\n\n```sql\nSELECT LOCATE('top', 'Laptop');  -- 4\n```\n\n### Padding\n\n`LPAD` and `RPAD` pad a string to a given length:\n\n```sql\nSELECT LPAD('42', 5, '0');   -- '00042'\nSELECT RPAD('hello', 8, '!');  -- 'hello!!!'\n```\n\n### Your Task\n\nSelect the `name` converted to uppercase as `name_upper`, and the character length of the name as `name_length`, from `products` where the name is **longer than 8 characters**.",
+   "starterCode": "-- Find products with long names\nSELECT UPPER(name) AS name_upper, LENGTH(name) AS name_length\nFROM products\nWHERE",
+   "solution": "SELECT UPPER(name) AS name_upper, LENGTH(name) AS name_length\nFROM products\nWHERE LENGTH(name) > 8;",
+   "tests": [
+    {
+     "name": "returns 5 products with long names",
+     "expected": "{\"type\":\"rowCount\",\"value\":5}"
+    },
+    {
+     "name": "returns name_upper and name_length columns",
+     "expected": "{\"type\":\"contains\",\"columns\":[\"name_upper\",\"name_length\"]}"
+    },
+    {
+     "name": "UPPER converts to uppercase (HEADPHONES)",
+     "expected": "{\"type\":\"contains\",\"value\":\"HEADPHONES\"}"
+    },
+    {
+     "name": "includes WATER BOTTLE (12 chars)",
+     "expected": "{\"type\":\"contains\",\"value\":\"WATER BOTTLE\"}"
+    }
+   ]
+  },
+  {
+   "id": "creating-tables",
+   "title": "Creating Tables",
+   "chapterId": "schema",
+   "content": "## CREATE TABLE\n\nThe `CREATE TABLE` statement defines a new table's structure. In MySQL, every table needs at least one column and typically a primary key.\n\n### Basic Syntax\n\n```sql\nCREATE TABLE employees (\n  id        INT AUTO_INCREMENT PRIMARY KEY,\n  name      VARCHAR(100) NOT NULL,\n  email     VARCHAR(100) UNIQUE,\n  salary    DECIMAL(10, 2),\n  hired_at  DATE\n);\n```\n\n### MySQL Data Types\n\n| Type | Description | Example |\n|------|-------------|---------|\n| `INT` | Whole numbers (-2B to 2B) | `42` |\n| `BIGINT` | Large whole numbers | `9876543210` |\n| `DECIMAL(p,s)` | Exact decimal (p digits, s after point) | `999.99` |\n| `FLOAT` / `DOUBLE` | Approximate decimal | `3.14159` |\n| `VARCHAR(n)` | Variable-length string, max n chars | `'Alice'` |\n| `TEXT` | Long text, up to 65535 chars | Long descriptions |\n| `CHAR(n)` | Fixed-length string, always n chars | Country codes |\n| `DATE` | Date only: YYYY-MM-DD | `'2024-01-15'` |\n| `DATETIME` | Date and time: YYYY-MM-DD HH:MM:SS | `'2024-01-15 14:30:00'` |\n| `TIMESTAMP` | Like DATETIME, stored in UTC | Auto-updated on insert |\n| `BOOLEAN` | 0 or 1 (MySQL stores as TINYINT(1)) | `TRUE`, `FALSE` |\n| `JSON` | Validated JSON documents | `'{\"key\":\"val\"}'` |\n| `ENUM` | One value from a defined list | `ENUM('active','inactive')` |\n\n### PRIMARY KEY\n\nEvery table should have a primary key — a column (or combination) that uniquely identifies each row:\n\n```sql\n-- Single-column primary key\nid INT AUTO_INCREMENT PRIMARY KEY\n\n-- Or declared separately (required for composite keys)\nPRIMARY KEY (order_id, product_id)\n```\n\n### AUTO_INCREMENT\n\n`AUTO_INCREMENT` tells MySQL to automatically assign the next integer value when you insert a row without specifying the id:\n\n```sql\nCREATE TABLE categories (\n  id   INT AUTO_INCREMENT PRIMARY KEY,\n  name VARCHAR(100) NOT NULL\n);\n\nINSERT INTO categories (name) VALUES ('Books');\n-- id is automatically assigned as 1\n```\n\n### NOT NULL and DEFAULT\n\n```sql\nname    VARCHAR(100) NOT NULL,           -- must always have a value\nstatus  VARCHAR(20) DEFAULT 'active',    -- uses 'active' if not specified\nscore   INT DEFAULT 0,\nnotes   TEXT                             -- nullable (default NULL)\n```\n\n### IF NOT EXISTS\n\nPrevent errors if the table already exists:\n\n```sql\nCREATE TABLE IF NOT EXISTS employees (...);\n```\n\n### Your Task\n\nCreate a table called `employees` with these columns:\n- `id` — integer primary key\n- `name` — up to 100 characters, required\n- `email` — up to 100 characters, must be unique\n- `salary` — decimal with 2 decimal places\n- `department` — up to 50 characters",
+   "starterCode": "-- Create the employees table\nCREATE TABLE employees (\n  id        INTEGER PRIMARY KEY,\n  name      VARCHAR(100) NOT NULL,\n  email     VARCHAR(100) UNIQUE,\n  salary    DECIMAL(10, 2),\n  department VARCHAR(50)\n);",
+   "solution": "CREATE TABLE employees (\n  id        INTEGER PRIMARY KEY,\n  name      VARCHAR(100) NOT NULL,\n  email     VARCHAR(100) UNIQUE,\n  salary    DECIMAL(10, 2),\n  department VARCHAR(50)\n);",
+   "tests": [
+    {
+     "name": "employees table has 5 columns",
+     "code": "{{USER_SQL}}\n---VALIDATE---\nSELECT COUNT(*) FROM pragma_table_info('employees')",
+     "expected": "{\"type\":\"exact\",\"value\":\"5\"}"
+    },
+    {
+     "name": "name column exists",
+     "code": "{{USER_SQL}}\n---VALIDATE---\nSELECT name FROM pragma_table_info('employees') WHERE name='name'",
+     "expected": "{\"type\":\"rowCount\",\"value\":1}"
+    },
+    {
+     "name": "salary column exists",
+     "code": "{{USER_SQL}}\n---VALIDATE---\nSELECT name FROM pragma_table_info('employees') WHERE name='salary'",
+     "expected": "{\"type\":\"rowCount\",\"value\":1}"
+    },
+    {
+     "name": "email column exists",
+     "code": "{{USER_SQL}}\n---VALIDATE---\nSELECT name FROM pragma_table_info('employees') WHERE name='email'",
+     "expected": "{\"type\":\"rowCount\",\"value\":1}"
+    }
+   ]
+  },
+  {
+   "id": "inserting-data",
+   "title": "Inserting Data",
+   "chapterId": "schema",
+   "content": "## INSERT INTO\n\nThe `INSERT INTO` statement adds new rows to a table.\n\n### Basic Insert\n\n```sql\nINSERT INTO products (name, price, category, stock)\nVALUES ('USB Hub', 29.99, 'Electronics', 100);\n```\n\nYou list the columns, then the corresponding values in the same order. Columns with `DEFAULT` values or `AUTO_INCREMENT` can be omitted.\n\n### Inserting Without Column Names\n\nIf you provide values for every column in order, you can omit the column list:\n\n```sql\nINSERT INTO products VALUES (11, 'USB Hub', 29.99, 'Electronics', 100);\n```\n\nThis is fragile — if you add a column later, this query breaks. Always prefer the explicit column list.\n\n### Multi-Row Insert\n\nMySQL can insert multiple rows in one statement, which is much faster than separate INSERT statements:\n\n```sql\nINSERT INTO products (name, price, category, stock)\nVALUES\n  ('USB Hub', 29.99, 'Electronics', 100),\n  ('Mouse Pad', 9.99, 'Accessories', 250),\n  ('Webcam', 89.99, 'Electronics', 45);\n```\n\n### INSERT IGNORE\n\nIf a row violates a unique constraint, `INSERT IGNORE` silently skips it instead of throwing an error:\n\n```sql\nINSERT IGNORE INTO customers (id, name, email, city)\nVALUES (1, 'Alice', 'alice@example.com', 'New York');\n-- If id=1 already exists, this is silently ignored\n```\n\n### INSERT ... ON DUPLICATE KEY UPDATE\n\nThis is MySQL's upsert syntax — insert a row, or update it if a duplicate key is found:\n\n```sql\nINSERT INTO products (id, name, price, category, stock)\nVALUES (1, 'Laptop', 999.99, 'Electronics', 60)\nON DUPLICATE KEY UPDATE stock = stock + 10;\n-- If id=1 exists, updates stock instead of inserting\n```\n\n### LAST_INSERT_ID()\n\nAfter inserting a row with `AUTO_INCREMENT`, retrieve the generated id:\n\n```sql\nINSERT INTO customers (name, email, city)\nVALUES ('Frank', 'frank@example.com', 'Seattle');\n\nSELECT LAST_INSERT_ID();  -- Returns the auto-generated id\n```\n\n### Inserting from SELECT\n\nYou can insert data selected from another table:\n\n```sql\nINSERT INTO archive_customers (name, email, city)\nSELECT name, email, city FROM customers WHERE city IS NULL;\n```\n\n### Your Task\n\nInsert a new product into the `products` table:\n- name: `'USB Hub'`\n- price: `29.99`\n- category: `'Electronics'`\n- stock: `100`",
+   "starterCode": "-- Insert a new product\nINSERT INTO products (name, price, category, stock)\nVALUES",
+   "solution": "INSERT INTO products (name, price, category, stock)\nVALUES ('USB Hub', 29.99, 'Electronics', 100);",
+   "tests": [
+    {
+     "name": "products table now has 11 rows",
+     "code": "{{USER_SQL}}\n---VALIDATE---\nSELECT COUNT(*) FROM products",
+     "expected": "{\"type\":\"exact\",\"value\":\"11\"}"
+    },
+    {
+     "name": "USB Hub exists in the table",
+     "code": "{{USER_SQL}}\n---VALIDATE---\nSELECT name FROM products WHERE name='USB Hub'",
+     "expected": "{\"type\":\"rowCount\",\"value\":1}"
+    },
+    {
+     "name": "price is correct (29.99)",
+     "code": "{{USER_SQL}}\n---VALIDATE---\nSELECT price FROM products WHERE name='USB Hub'",
+     "expected": "{\"type\":\"exact\",\"value\":\"29.99\"}"
+    },
+    {
+     "name": "category is Electronics",
+     "code": "{{USER_SQL}}\n---VALIDATE---\nSELECT category FROM products WHERE name='USB Hub'",
+     "expected": "{\"type\":\"exact\",\"value\":\"Electronics\"}"
+    }
+   ]
+  },
+  {
+   "id": "updating-data",
+   "title": "Updating Data",
+   "chapterId": "schema",
+   "content": "## UPDATE\n\nThe `UPDATE` statement modifies existing rows.\n\n### Basic Syntax\n\n```sql\nUPDATE products\nSET price = 899.99\nWHERE id = 1;\n```\n\nAlways include a `WHERE` clause. Without it, **every row** in the table is updated.\n\n### Updating Multiple Columns\n\nSeparate column assignments with commas:\n\n```sql\nUPDATE products\nSET price = 79.99, stock = 150\nWHERE name = 'Headphones';\n```\n\n### Expressions in SET\n\nYou can use expressions referencing the current value:\n\n```sql\n-- Add 10 to current stock\nUPDATE products SET stock = stock + 10 WHERE category = 'Kitchen';\n\n-- Apply percentage change\nUPDATE products SET price = ROUND(price * 1.05, 2) WHERE category = 'Electronics';\n\n-- Concatenate to existing string\nUPDATE customers SET city = CONCAT(city, ', USA') WHERE city IS NOT NULL;\n```\n\n### Conditional Updates with CASE\n\n`CASE` inside `SET` lets you apply different values per row:\n\n```sql\nUPDATE orders\nSET status = CASE\n  WHEN total > 500 THEN 'priority'\n  WHEN total > 100 THEN 'standard'\n  ELSE 'economy'\nEND;\n```\n\n### Updating Based on Other Tables (Subquery)\n\n```sql\n-- Discount products that have never been ordered\nUPDATE products\nSET price = price * 0.8\nWHERE id NOT IN (SELECT DISTINCT product_id FROM order_items);\n```\n\n### Safe UPDATE Mode\n\nMySQL Workbench and some clients enforce **safe update mode**: you must include a `WHERE` clause that references a primary key or use `LIMIT`. To disable this for a session:\n\n```sql\nSET SQL_SAFE_UPDATES = 0;\n```\n\n### Limiting Updates\n\n`LIMIT` restricts how many rows are updated. Useful as a safety net:\n\n```sql\n-- Update at most 1 row\nUPDATE products SET stock = 0 WHERE category = 'Office' LIMIT 1;\n```\n\n### Your Task\n\nIncrease the `stock` of all **Kitchen** products by `10`.",
+   "starterCode": "-- Increase stock for Kitchen products by 10\nUPDATE products\nSET stock = stock + 10\nWHERE",
+   "solution": "UPDATE products\nSET stock = stock + 10\nWHERE category = 'Kitchen';",
+   "tests": [
+    {
+     "name": "Coffee Maker stock is now 85",
+     "code": "{{USER_SQL}}\n---VALIDATE---\nSELECT stock FROM products WHERE name='Coffee Maker'",
+     "expected": "{\"type\":\"exact\",\"value\":\"85\"}"
+    },
+    {
+     "name": "Blender stock is now 70",
+     "code": "{{USER_SQL}}\n---VALIDATE---\nSELECT stock FROM products WHERE name='Blender'",
+     "expected": "{\"type\":\"exact\",\"value\":\"70\"}"
+    },
+    {
+     "name": "only Kitchen products have updated stock (Coffee Maker > 80)",
+     "code": "{{USER_SQL}}\n---VALIDATE---\nSELECT COUNT(*) FROM products WHERE category='Kitchen' AND stock > 80",
+     "expected": "{\"type\":\"exact\",\"value\":\"1\"}"
+    },
+    {
+     "name": "non-Kitchen products are unchanged (Laptop stock still 50)",
+     "code": "{{USER_SQL}}\n---VALIDATE---\nSELECT stock FROM products WHERE name='Laptop'",
+     "expected": "{\"type\":\"exact\",\"value\":\"50\"}"
+    }
+   ]
+  },
+  {
+   "id": "deleting-data",
+   "title": "Deleting Data",
+   "chapterId": "schema",
+   "content": "## DELETE\n\nThe `DELETE` statement removes rows from a table.\n\n### Basic Syntax\n\n```sql\nDELETE FROM products WHERE id = 10;\n```\n\nAlways include a `WHERE` clause. `DELETE FROM products;` without a `WHERE` deletes **all rows** from the table (the table structure remains).\n\n### Deleting Multiple Rows\n\nAny condition works in the `WHERE` clause:\n\n```sql\n-- Delete all cancelled orders\nDELETE FROM orders WHERE status = 'cancelled';\n\n-- Delete cheap products\nDELETE FROM products WHERE price < 5;\n\n-- Delete products that have never been ordered\nDELETE FROM products\nWHERE id NOT IN (SELECT DISTINCT product_id FROM order_items);\n```\n\n### Referential Integrity\n\nWhen tables have foreign key relationships, you must delete child rows before parent rows. In our database, `order_items` references `orders`, so:\n\n```sql\n-- CORRECT order\nDELETE FROM order_items WHERE order_id = 5;\nDELETE FROM orders WHERE id = 5;\n\n-- WRONG — will fail with foreign key violation\nDELETE FROM orders WHERE id = 5;\n-- ERROR: Cannot delete a parent row (a foreign key constraint fails)\n```\n\nMySQL's `ON DELETE CASCADE` can automate this if defined on the foreign key:\n\n```sql\nCREATE TABLE order_items (\n  ...\n  order_id INT,\n  FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE\n);\n-- Now deleting from orders auto-deletes matching order_items\n```\n\n### TRUNCATE — Fast Delete All\n\n`TRUNCATE TABLE` deletes all rows faster than `DELETE` without a `WHERE`:\n\n```sql\nTRUNCATE TABLE order_items;\n```\n\nKey differences from `DELETE`:\n- `TRUNCATE` resets `AUTO_INCREMENT` counter to 1\n- `TRUNCATE` cannot be rolled back in MySQL (it's DDL, not DML)\n- `TRUNCATE` does not fire `DELETE` triggers\n- `DELETE` is logged row-by-row; `TRUNCATE` deallocates pages\n\n### Soft Deletes\n\nA common pattern is to never actually delete data, instead marking it as deleted:\n\n```sql\nALTER TABLE products ADD COLUMN deleted_at DATETIME DEFAULT NULL;\n\n-- \"Delete\" a product\nUPDATE products SET deleted_at = NOW() WHERE id = 10;\n\n-- Query only active products\nSELECT * FROM products WHERE deleted_at IS NULL;\n```\n\nThis preserves history and allows recovery, at the cost of filtering overhead.\n\n### Your Task\n\nThe order with `id = 5` has status `'cancelled'`. Delete all its items from `order_items` first, then delete the order itself from `orders`.",
+   "starterCode": "-- Delete cancelled order (id=5) and its items\nDELETE FROM order_items WHERE order_id = 5;\nDELETE FROM orders WHERE id = 5;",
+   "solution": "DELETE FROM order_items WHERE order_id = 5;\nDELETE FROM orders WHERE id = 5;",
+   "tests": [
+    {
+     "name": "order_items has 7 rows after deletion",
+     "code": "{{USER_SQL}}\n---VALIDATE---\nSELECT COUNT(*) FROM order_items",
+     "expected": "{\"type\":\"exact\",\"value\":\"7\"}"
+    },
+    {
+     "name": "orders has 5 rows after deletion",
+     "code": "{{USER_SQL}}\n---VALIDATE---\nSELECT COUNT(*) FROM orders",
+     "expected": "{\"type\":\"exact\",\"value\":\"5\"}"
+    },
+    {
+     "name": "no cancelled orders remain",
+     "code": "{{USER_SQL}}\n---VALIDATE---\nSELECT COUNT(*) FROM orders WHERE status='cancelled'",
+     "expected": "{\"type\":\"exact\",\"value\":\"0\"}"
+    },
+    {
+     "name": "order 5 items are all gone",
+     "code": "{{USER_SQL}}\n---VALIDATE---\nSELECT COUNT(*) FROM order_items WHERE order_id=5",
+     "expected": "{\"type\":\"exact\",\"value\":\"0\"}"
+    }
+   ]
+  },
+  {
+   "id": "inner-joins",
+   "title": "INNER JOIN",
+   "chapterId": "joins",
+   "content": "## Joining Tables\n\nData spread across multiple tables is combined using `JOIN`. The most common is `INNER JOIN`.\n\n### Why Joins Exist\n\nIn our store database, orders don't store the customer's name — they store a `customer_id`. To see the order along with the customer's name, you need to join the two tables.\n\n### INNER JOIN Syntax\n\n```sql\nSELECT o.id, c.name, o.total\nFROM orders o\nINNER JOIN customers c ON o.customer_id = c.id;\n```\n\nBreaking this down:\n- `orders o` — the `orders` table, aliased as `o`\n- `INNER JOIN customers c` — join with `customers` table, aliased as `c`\n- `ON o.customer_id = c.id` — the join condition (how rows match)\n\nAn `INNER JOIN` returns only rows where the join condition is satisfied in **both** tables. Unmatched rows are excluded from both sides.\n\n### Table Aliases\n\nTable aliases shorten queries when referencing columns from multiple tables:\n\n```sql\n-- Without aliases (verbose)\nSELECT orders.id, customers.name, orders.total\nFROM orders INNER JOIN customers ON orders.customer_id = customers.id;\n\n-- With aliases (clean)\nSELECT o.id, c.name, o.total\nFROM orders o INNER JOIN customers c ON o.customer_id = c.id;\n```\n\n### Joining Three Tables\n\nChain multiple JOINs to combine three or more tables:\n\n```sql\nSELECT\n  c.name AS customer,\n  p.name AS product,\n  oi.quantity,\n  oi.unit_price\nFROM order_items oi\nINNER JOIN orders o    ON oi.order_id = o.id\nINNER JOIN customers c ON o.customer_id = c.id\nINNER JOIN products p  ON oi.product_id = p.id;\n```\n\n### Filtering Joined Results\n\nCombine `JOIN` with `WHERE` to filter:\n\n```sql\nSELECT c.name, o.total, o.status\nFROM orders o\nINNER JOIN customers c ON o.customer_id = c.id\nWHERE o.status = 'completed';\n```\n\n### Column Name Conflicts\n\nWhen two tables share a column name, prefix with the table alias:\n\n```sql\n-- Both orders and customers have an 'id' column\nSELECT o.id AS order_id, c.id AS customer_id, c.name\nFROM orders o INNER JOIN customers c ON o.customer_id = c.id;\n```\n\n### JOIN vs INNER JOIN\n\n`JOIN` and `INNER JOIN` are synonymous in MySQL. `INNER JOIN` is more explicit and preferred for clarity.\n\n### Your Task\n\nJoin `orders` with `customers` to show each order's details alongside the customer's name. Return `customer_name` (the customer's name), `total`, and `status`.",
+   "starterCode": "-- Join orders with customers\nSELECT c.name AS customer_name, o.total, o.status\nFROM orders o\nINNER JOIN customers c ON",
+   "solution": "SELECT c.name AS customer_name, o.total, o.status\nFROM orders o\nINNER JOIN customers c ON o.customer_id = c.id;",
+   "tests": [
+    {
+     "name": "returns 6 order rows",
+     "expected": "{\"type\":\"rowCount\",\"value\":6}"
+    },
+    {
+     "name": "returns customer_name, total, and status columns",
+     "expected": "{\"type\":\"contains\",\"columns\":[\"customer_name\",\"total\",\"status\"]}"
+    },
+    {
+     "name": "Alice Johnson's orders are included",
+     "expected": "{\"type\":\"contains\",\"value\":\"Alice Johnson\"}"
+    },
+    {
+     "name": "includes completed status",
+     "expected": "{\"type\":\"contains\",\"value\":\"completed\"}"
+    }
+   ]
+  },
+  {
+   "id": "outer-joins",
+   "title": "LEFT JOIN and RIGHT JOIN",
+   "chapterId": "joins",
+   "content": "## Outer Joins\n\n`INNER JOIN` only returns rows that match in both tables. **Outer joins** include unmatched rows from one or both sides.\n\n### LEFT JOIN\n\n`LEFT JOIN` returns all rows from the **left** table, plus matched rows from the right table. When there is no match on the right side, the right columns are `NULL`.\n\n```sql\n-- All customers, even those with no orders\nSELECT c.name, o.id AS order_id, o.total\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id;\n```\n\nIn our database, Eve Martinez (id=5) has no orders. With `LEFT JOIN`, she appears in the result with `NULL` for the order columns.\n\n### RIGHT JOIN\n\n`RIGHT JOIN` is the mirror of `LEFT JOIN` — all rows from the **right** table are included:\n\n```sql\nSELECT c.name, o.id AS order_id\nFROM customers c\nRIGHT JOIN orders o ON o.customer_id = c.id;\n```\n\n`RIGHT JOIN` is less common because you can always rewrite it as a `LEFT JOIN` by swapping the tables.\n\n### Finding Unmatched Rows\n\nA classic use of `LEFT JOIN` is finding rows with no match in the other table:\n\n```sql\n-- Customers who have never placed an order\nSELECT c.name\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nWHERE o.id IS NULL;\n```\n\nWhen `o.id` is `NULL`, it means no matching order exists for that customer.\n\n### LEFT JOIN with Aggregation\n\nCombine `LEFT JOIN` with `GROUP BY` and `COUNT` to count matches per row:\n\n```sql\nSELECT\n  c.name AS customer_name,\n  COUNT(o.id) AS order_count,\n  COALESCE(SUM(o.total), 0) AS total_spent\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nGROUP BY c.id, c.name;\n```\n\nNote: `COUNT(o.id)` counts non-NULL order ids — it returns 0 for customers with no orders. `COUNT(*)` would return 1 for unmatched customers (it counts the NULL row).\n\n### FULL OUTER JOIN\n\nMySQL does **not** support `FULL OUTER JOIN` natively. Simulate it with a `UNION`:\n\n```sql\nSELECT c.name, o.id\nFROM customers c LEFT JOIN orders o ON o.customer_id = c.id\nUNION\nSELECT c.name, o.id\nFROM customers c RIGHT JOIN orders o ON o.customer_id = c.id;\n```\n\n### Your Task\n\nFor each customer, count how many orders they have placed. Use a `LEFT JOIN` so that customers with zero orders are also included. Return `customer_name` and `order_count`.",
+   "starterCode": "-- Count orders per customer, including those with zero orders\nSELECT c.name AS customer_name, COUNT(o.id) AS order_count\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nGROUP BY",
+   "solution": "SELECT c.name AS customer_name, COUNT(o.id) AS order_count\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nGROUP BY c.id, c.name;",
+   "tests": [
+    {
+     "name": "returns all 5 customers",
+     "expected": "{\"type\":\"rowCount\",\"value\":5}"
+    },
+    {
+     "name": "returns customer_name and order_count columns",
+     "expected": "{\"type\":\"contains\",\"columns\":[\"customer_name\",\"order_count\"]}"
+    },
+    {
+     "name": "Eve Martinez is included",
+     "expected": "{\"type\":\"contains\",\"value\":\"Eve Martinez\"}"
+    },
+    {
+     "name": "includes 0 order count for customer with no orders",
+     "expected": "{\"type\":\"contains\",\"value\":\"0\"}"
+    },
+    {
+     "name": "Alice Johnson has 2 orders",
+     "expected": "{\"type\":\"contains\",\"value\":\"2\"}"
+    }
+   ]
+  },
+  {
+   "id": "aggregate-functions",
+   "title": "Aggregate Functions",
+   "chapterId": "aggregations",
+   "content": "## Aggregate Functions\n\nAggregate functions compute a single result from a set of rows. They collapse multiple rows into one summary value.\n\n### The Core Aggregates\n\n| Function | Description |\n|----------|-------------|\n| `COUNT(*)` | Number of rows |\n| `COUNT(col)` | Number of non-NULL values |\n| `SUM(col)` | Total of all values |\n| `AVG(col)` | Average of all values |\n| `MIN(col)` | Smallest value |\n| `MAX(col)` | Largest value |\n\n```sql\nSELECT\n  COUNT(*) AS total_products,\n  MIN(price) AS cheapest,\n  MAX(price) AS most_expensive,\n  ROUND(AVG(price), 2) AS avg_price,\n  SUM(stock) AS total_stock\nFROM products;\n```\n\n### GROUP BY — Aggregating by Category\n\nWithout `GROUP BY`, aggregates collapse all rows into one. With `GROUP BY`, rows are grouped first, then aggregated per group:\n\n```sql\nSELECT category, COUNT(*) AS count, ROUND(AVG(price), 2) AS avg_price\nFROM products\nGROUP BY category;\n```\n\nThis produces one row per distinct category value.\n\n### Rules for GROUP BY\n\nAny column in `SELECT` must either:\n1. Appear in the `GROUP BY` clause, or\n2. Be wrapped in an aggregate function\n\n```sql\n-- WRONG: name is not in GROUP BY and not aggregated\nSELECT category, name, COUNT(*) FROM products GROUP BY category;\n\n-- CORRECT: name is aggregated\nSELECT category, MAX(name) AS sample_name, COUNT(*) FROM products GROUP BY category;\n```\n\n### Counting with Conditions\n\n`COUNT` only counts non-NULL values. Use `SUM` with a conditional expression to count matching rows:\n\n```sql\n-- Count how many products are low stock (< 100)\nSELECT\n  category,\n  COUNT(*) AS total,\n  SUM(CASE WHEN stock < 100 THEN 1 ELSE 0 END) AS low_stock\nFROM products\nGROUP BY category;\n```\n\n### DISTINCT in Aggregates\n\n`COUNT(DISTINCT col)` counts unique non-NULL values:\n\n```sql\n-- How many unique cities do our customers live in?\nSELECT COUNT(DISTINCT city) AS unique_cities FROM customers;\n```\n\n### GROUP_CONCAT\n\nMySQL's `GROUP_CONCAT` concatenates values from a group into a single string:\n\n```sql\nSELECT\n  category,\n  GROUP_CONCAT(name ORDER BY name SEPARATOR ', ') AS products\nFROM products\nGROUP BY category;\n-- Electronics: Headphones, Laptop, Smartphone\n```\n\n### Your Task\n\nFor each product `category`, compute:\n- `product_count` — number of products\n- `avg_price` — average price rounded to 2 decimal places\n- `max_price` — the highest price\n\nGroup by `category`.",
+   "starterCode": "-- Aggregate products by category\nSELECT\n  category,\n  COUNT(*) AS product_count,\n  ROUND(AVG(price), 2) AS avg_price,\n  MAX(price) AS max_price\nFROM products\nGROUP BY",
+   "solution": "SELECT\n  category,\n  COUNT(*) AS product_count,\n  ROUND(AVG(price), 2) AS avg_price,\n  MAX(price) AS max_price\nFROM products\nGROUP BY category;",
+   "tests": [
+    {
+     "name": "returns 4 category rows",
+     "expected": "{\"type\":\"rowCount\",\"value\":4}"
+    },
+    {
+     "name": "returns category, product_count, avg_price, and max_price columns",
+     "expected": "{\"type\":\"contains\",\"columns\":[\"category\",\"product_count\",\"avg_price\",\"max_price\"]}"
+    },
+    {
+     "name": "includes Electronics category",
+     "expected": "{\"type\":\"contains\",\"value\":\"Electronics\"}"
+    },
+    {
+     "name": "includes max price of 999.99 (Laptop)",
+     "expected": "{\"type\":\"contains\",\"value\":\"999.99\"}"
+    }
+   ]
+  },
+  {
+   "id": "having",
+   "title": "GROUP BY and HAVING",
+   "chapterId": "aggregations",
+   "content": "## HAVING — Filtering Groups\n\n`WHERE` filters rows before grouping. `HAVING` filters **after** grouping — it filters the aggregated results.\n\n### The Difference\n\n```sql\n-- WHERE filters individual rows BEFORE grouping\nSELECT category, COUNT(*) AS cnt\nFROM products\nWHERE price > 20\nGROUP BY category;\n\n-- HAVING filters groups AFTER aggregation\nSELECT category, COUNT(*) AS cnt\nFROM products\nGROUP BY category\nHAVING COUNT(*) >= 3;\n```\n\nYou cannot use aggregate functions in `WHERE`. Use `HAVING` for that.\n\n### HAVING Syntax\n\n```sql\nSELECT category, COUNT(*) AS product_count\nFROM products\nGROUP BY category\nHAVING COUNT(*) >= 3;\n```\n\nThis returns only categories that contain 3 or more products.\n\n### Using Aliases in HAVING\n\nMySQL allows referencing SELECT aliases in `HAVING`:\n\n```sql\nSELECT category, COUNT(*) AS cnt\nFROM products\nGROUP BY category\nHAVING cnt >= 3;\n```\n\nThis is a MySQL extension — it does not work in all databases (e.g., PostgreSQL requires repeating the expression).\n\n### Combining WHERE and HAVING\n\nUse both together to filter rows first, then filter groups:\n\n```sql\n-- Categories with 2+ products priced over $30\nSELECT category, COUNT(*) AS cnt, AVG(price) AS avg_price\nFROM products\nWHERE price > 30\nGROUP BY category\nHAVING COUNT(*) >= 2;\n```\n\nStep 1: `WHERE price > 30` eliminates cheap products.\nStep 2: Remaining rows are grouped by category.\nStep 3: `HAVING COUNT(*) >= 2` keeps only groups with 2+ rows.\n\n### HAVING with SUM and AVG\n\n```sql\n-- Customers who have spent more than $500 total\nSELECT customer_id, SUM(total) AS total_spent\nFROM orders\nGROUP BY customer_id\nHAVING SUM(total) > 500;\n\n-- Categories where average price exceeds $100\nSELECT category, ROUND(AVG(price), 2) AS avg_price\nFROM products\nGROUP BY category\nHAVING AVG(price) > 100;\n```\n\n### Full Clause Order\n\nThe complete order of SQL clauses is:\n\n```sql\nSELECT   columns\nFROM     table\nWHERE    row_filter\nGROUP BY grouping_columns\nHAVING   group_filter\nORDER BY sort_columns\nLIMIT    n;\n```\n\nThis is the order they must be written, and it roughly matches how they are evaluated (except SELECT aliases are resolved last in most databases).\n\n### Your Task\n\nFind product categories that have **3 or more** products. Return the `category` and `product_count`.",
+   "starterCode": "-- Find categories with 3 or more products\nSELECT category, COUNT(*) AS product_count\nFROM products\nGROUP BY category\nHAVING",
+   "solution": "SELECT category, COUNT(*) AS product_count\nFROM products\nGROUP BY category\nHAVING COUNT(*) >= 3;",
+   "tests": [
+    {
+     "name": "returns 2 categories with 3+ products",
+     "expected": "{\"type\":\"rowCount\",\"value\":2}"
+    },
+    {
+     "name": "returns category and product_count columns",
+     "expected": "{\"type\":\"contains\",\"columns\":[\"category\",\"product_count\"]}"
+    },
+    {
+     "name": "Electronics is included (has 3 products)",
+     "expected": "{\"type\":\"contains\",\"value\":\"Electronics\"}"
+    },
+    {
+     "name": "Office is included (has 3 products)",
+     "expected": "{\"type\":\"contains\",\"value\":\"Office\"}"
+    },
+    {
+     "name": "each category has exactly 3 products (product_count = 3)",
+     "expected": "{\"type\":\"contains\",\"value\":\"3\"}"
+    }
+   ]
+  },
+  {
+   "id": "subqueries-and-ctes",
+   "title": "Subqueries and CTEs",
+   "chapterId": "advanced",
+   "content": "## Subqueries\n\nA subquery is a SELECT statement nested inside another SQL statement.\n\n### Subquery in WHERE\n\n```sql\n-- Find products more expensive than the average price\nSELECT name, price\nFROM products\nWHERE price > (SELECT AVG(price) FROM products);\n```\n\nThe inner query runs first and returns a single value (the average price), which the outer query then uses.\n\n### IN with Subquery\n\n```sql\n-- Find customers who have placed at least one order\nSELECT name FROM customers\nWHERE id IN (SELECT DISTINCT customer_id FROM orders);\n\n-- Find products that have never been ordered\nSELECT name FROM products\nWHERE id NOT IN (SELECT DISTINCT product_id FROM order_items);\n```\n\n### EXISTS\n\n`EXISTS` returns `TRUE` if the subquery returns any rows:\n\n```sql\n-- Customers with at least one completed order\nSELECT c.name\nFROM customers c\nWHERE EXISTS (\n  SELECT 1 FROM orders o\n  WHERE o.customer_id = c.id AND o.status = 'completed'\n);\n```\n\n`EXISTS` is often faster than `IN` for large datasets because it stops scanning as soon as one match is found.\n\n### Subquery in FROM (Derived Table)\n\n```sql\n-- Average of per-category averages\nSELECT AVG(cat_avg) AS overall_avg\nFROM (\n  SELECT category, AVG(price) AS cat_avg\n  FROM products\n  GROUP BY category\n) AS category_stats;\n```\n\nSubqueries in `FROM` must be aliased (`AS category_stats`).\n\n### Common Table Expressions (CTEs)\n\nA CTE defines a named, reusable subquery at the top of a statement using the `WITH` clause:\n\n```sql\nWITH category_stats AS (\n  SELECT category, COUNT(*) AS cnt, AVG(price) AS avg_price\n  FROM products\n  GROUP BY category\n)\nSELECT * FROM category_stats WHERE cnt >= 2;\n```\n\n### Multiple CTEs\n\nChain multiple CTEs separated by commas:\n\n```sql\nWITH\n  order_totals AS (\n    SELECT customer_id, SUM(total) AS total_spent\n    FROM orders\n    GROUP BY customer_id\n  ),\n  high_spenders AS (\n    SELECT customer_id FROM order_totals WHERE total_spent > 500\n  )\nSELECT c.name, ot.total_spent\nFROM customers c\nJOIN order_totals ot ON c.id = ot.customer_id\nJOIN high_spenders hs ON c.id = hs.customer_id;\n```\n\n### When to Use CTEs vs Subqueries\n\n| Use | Prefer |\n|-----|--------|\n| One-time use, simple | Subquery |\n| Reused multiple times in same query | CTE |\n| Complex, multi-step logic | CTE (more readable) |\n| Recursive queries | CTE (required) |\n\n### Recursive CTEs\n\nMySQL 8.0+ supports recursive CTEs for hierarchical data:\n\n```sql\nWITH RECURSIVE numbers AS (\n  SELECT 1 AS n\n  UNION ALL\n  SELECT n + 1 FROM numbers WHERE n < 10\n)\nSELECT * FROM numbers;\n```\n\n### Your Task\n\nUse a CTE named `customer_totals` to compute each customer's total spending (`total_spent`) from the `orders` table. Then join with `customers` to return customers whose total spending is **over $100**, showing their `name` and `total_spent`, ordered by `total_spent` descending.",
+   "starterCode": "-- Use a CTE to find high-spending customers\nWITH customer_totals AS (\n  SELECT customer_id, SUM(total) AS total_spent\n  FROM orders\n  GROUP BY customer_id\n  HAVING SUM(total) > 100\n)\nSELECT c.name, ct.total_spent\nFROM customers c\nINNER JOIN customer_totals ct ON c.id = ct.customer_id\nORDER BY ct.total_spent DESC;",
+   "solution": "WITH customer_totals AS (\n  SELECT customer_id, SUM(total) AS total_spent\n  FROM orders\n  GROUP BY customer_id\n  HAVING SUM(total) > 100\n)\nSELECT c.name, ct.total_spent\nFROM customers c\nINNER JOIN customer_totals ct ON c.id = ct.customer_id\nORDER BY ct.total_spent DESC;",
+   "tests": [
+    {
+     "name": "returns 3 high-spending customers",
+     "expected": "{\"type\":\"rowCount\",\"value\":3}"
+    },
+    {
+     "name": "returns name and total_spent columns",
+     "expected": "{\"type\":\"contains\",\"columns\":[\"name\",\"total_spent\"]}"
+    },
+    {
+     "name": "Alice Johnson is included (top spender)",
+     "expected": "{\"type\":\"contains\",\"value\":\"Alice Johnson\"}"
+    },
+    {
+     "name": "Alice Johnson is first (highest total spend)",
+     "expected": "{\"type\":\"exact\",\"value\":\"Alice Johnson\"}"
+    }
+   ]
+  }
+ ]
+}

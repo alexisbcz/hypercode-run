@@ -1,0 +1,401 @@
+{
+ "id": "pcb-design",
+ "title": "PCB Design",
+ "description": "PCB DesignLearn printed circuit board design by implementing the engineering formulas in JavaScript. Compute trace resistance, current capacity, propagation delay, microstrip and stripline impedance, differential pair coupling, via parasitics, decoupling capacitor selection, and signal integrity constraints.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"26\" height=\"26\" rx=\"2\"></rect><rect x=\"10\" y=\"10\" width=\"12\" height=\"12\" rx=\"1\"></rect><path d=\"M10 7 L10 3\"></path><path d=\"M16 7 L16 3\"></path><path d=\"M22 7 L22 3\"></path><path d=\"M10 25 L10 29\"></path><path d=\"M22 25 L22 29\"></path><path d=\"M3 16 L7 16\"></path><path d=\"M25 16 L29 16\"></path></svg>",
+ "language": "javascript",
+ "runtimeLabel": "JavaScript",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "trace-design",
+   "title": "Trace Design"
+  },
+  {
+   "id": "impedance-control",
+   "title": "Impedance Control"
+  },
+  {
+   "id": "via-design",
+   "title": "Via Design"
+  },
+  {
+   "id": "power-integrity",
+   "title": "Power Integrity"
+  },
+  {
+   "id": "signal-integrity",
+   "title": "Signal Integrity"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why PCB Design?\n\nA **Printed Circuit Board (PCB)** is the physical substrate that connects electronic components. Designing one correctly requires understanding electrical engineering at every layer: how copper carries current, how signals propagate, how parasitic inductance and capacitance affect high-speed signals, and how to prevent noise from corrupting your circuits.\n\nThis course implements the key PCB engineering formulas in JavaScript. You will compute real numbers used by professional PCB designers and EDA tools every day.\n\nYou will implement:\n\n- **Trace Design** — Resistance, current capacity (IPC-2221), and propagation delay\n- **Impedance Control** — Microstrip, stripline, and differential pair characteristic impedance — the math behind 50Ω and 100Ω traces used in USB, PCIe, and Ethernet\n- **Via Design** — Via resistance and inductance, and why vias become problematic at GHz frequencies\n- **Power Integrity** — Self-resonant frequency, decoupling capacitor impedance, target impedance, and parallel capacitor strategies\n- **Signal Integrity** — Rise time, bandwidth, critical trace length, skin effect, and design rule checking\n\nThis is the engineering behind tools like [tscircuit](https://tscircuit.com/) — where PCB layouts are generated from TypeScript and React components."
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## What's Next\n\n- **Digital Logic** — The gate-level logic that runs on the chips you're routing\n- **Circuits** — Analog circuit analysis: Ohm's law, RC transients, and filter design\n- **Electromagnetism** — The Maxwell's equations underlying transmission line theory\n"
+ },
+ "lessons": [
+  {
+   "id": "trace-resistance",
+   "title": "Trace Resistance",
+   "chapterId": "trace-design",
+   "content": "## Trace Resistance\n\nEvery copper trace on a PCB has electrical resistance. Understanding this is crucial for power delivery: too much resistance drops voltage across the trace, causing components to receive less power than expected.\n\nThe resistance formula is:\n\n```\nR = ρ × L / (W × T)\n```\n\nWhere:\n- **ρ** = resistivity of copper = **1.72 × 10⁻⁸ Ω·m**\n- **L** = trace length (meters)\n- **W** = trace width (meters)\n- **T** = trace thickness (meters)\n\nCommon copper weights:\n| Oz | Thickness (μm) |\n|----|----------------|\n| 0.5 oz | 17.5 μm |\n| 1 oz | 35 μm |\n| 2 oz | 70 μm |\n\n**Example:** A 100 mm long, 0.5 mm wide, 1 oz (35 μm) trace:\n`R = 1.72×10⁻⁸ × 0.1 / (0.0005 × 0.000035) = 98.3 mΩ`\n\n### Your Task\n\nImplement `traceResistance(lengthMm, widthMm, thicknessMm)` that returns resistance in **milliohms** (mΩ).",
+   "starterCode": "function traceResistance(lengthMm, widthMm, thicknessMm) {\n  const rho = 1.72e-8; // copper resistivity in Ω·m\n  // Convert mm to m, compute R in ohms, return in milliohms\n}\n\n// 100mm long, 0.5mm wide, 35μm thick (1 oz copper)\nconsole.log(traceResistance(100, 0.5, 0.035).toFixed(2));\n// 50mm long, 1mm wide, 35μm thick\nconsole.log(traceResistance(50, 1, 0.035).toFixed(2));\n",
+   "solution": "function traceResistance(lengthMm, widthMm, thicknessMm) {\n  const rho = 1.72e-8;\n  const L = lengthMm / 1000;\n  const W = widthMm / 1000;\n  const T = thicknessMm / 1000;\n  return (rho * L / (W * T)) * 1000;\n}\n\nconsole.log(traceResistance(100, 0.5, 0.035).toFixed(2));\nconsole.log(traceResistance(50, 1, 0.035).toFixed(2));\n",
+   "tests": [
+    {
+     "name": "100mm×0.5mm×35μm and 50mm×1mm×35μm",
+     "expected": "98.29\n24.57\n"
+    },
+    {
+     "name": "1mm wide 1oz 100mm trace",
+     "code": "{{FUNC}}\nconsole.log(traceResistance(100, 1, 0.035).toFixed(2));",
+     "expected": "49.14\n"
+    },
+    {
+     "name": "2oz copper reduces resistance by half",
+     "code": "{{FUNC}}\nconst r1oz = traceResistance(100, 0.5, 0.035);\nconst r2oz = traceResistance(100, 0.5, 0.070);\nconsole.log((r1oz / r2oz).toFixed(1));",
+     "expected": "2.0\n"
+    }
+   ]
+  },
+  {
+   "id": "trace-current-capacity",
+   "title": "Trace Current Capacity",
+   "chapterId": "trace-design",
+   "content": "## Trace Current Capacity (IPC-2221)\n\nHow much current can a trace carry before overheating? The IPC-2221 standard provides empirical formulas based on temperature rise.\n\n```\nI = K × ΔT^0.44 × A^0.725\n```\n\nWhere:\n- **I** = maximum current (Amps)\n- **K** = 0.048 for external traces, 0.024 for internal traces\n- **ΔT** = allowed temperature rise above ambient (°C)\n- **A** = cross-sectional area of the trace (mils²) — 1 mil = 0.0254 mm\n\nThe cross-section area in mils²:\n```\nA = (width in mils) × (thickness in mils)\n```\n\nCommon trace thicknesses in mils: 1 oz = 1.378 mils, 2 oz = 2.756 mils.\n\n**Example:** External 10 mil wide, 1 oz trace, 10°C rise:\n- A = 10 × 1.378 = 13.78 mils²\n- I = 0.048 × 10^0.44 × 13.78^0.725 ≈ 0.048 × 2.754 × 6.68 ≈ 0.884 A\n\n### Your Task\n\nImplement `traceCurrentCapacity(widthMm, thicknessMm, deltaT, external)`:\n- `widthMm`, `thicknessMm`: dimensions in mm\n- `deltaT`: temperature rise in °C\n- `external`: boolean (true = external trace)\n- Returns max current in Amps",
+   "starterCode": "function traceCurrentCapacity(widthMm, thicknessMm, deltaT, external) {\n  const mmToMils = 1 / 0.0254;\n  const K = external ? 0.048 : 0.024;\n  // Compute area in mils², apply IPC-2221 formula\n}\n\n// 0.254mm (10mil) wide, 1oz (0.0350mm) thick, 10°C rise, external\nconsole.log(traceCurrentCapacity(0.254, 0.0350, 10, true).toFixed(3));\n// Internal trace same dimensions\nconsole.log(traceCurrentCapacity(0.254, 0.0350, 10, false).toFixed(3));\n",
+   "solution": "function traceCurrentCapacity(widthMm, thicknessMm, deltaT, external) {\n  const mmToMils = 1 / 0.0254;\n  const K = external ? 0.048 : 0.024;\n  const widthMils = widthMm * mmToMils;\n  const thickMils = thicknessMm * mmToMils;\n  const A = widthMils * thickMils;\n  return K * Math.pow(deltaT, 0.44) * Math.pow(A, 0.725);\n}\n\nconsole.log(traceCurrentCapacity(0.254, 0.0350, 10, true).toFixed(3));\nconsole.log(traceCurrentCapacity(0.254, 0.0350, 10, false).toFixed(3));\n",
+   "tests": [
+    {
+     "name": "external and internal 10mil 1oz 10C rise",
+     "expected": "0.885\n0.443\n"
+    },
+    {
+     "name": "doubling width increases current",
+     "code": "{{FUNC}}\nconst i1 = traceCurrentCapacity(0.254, 0.035, 10, true);\nconst i2 = traceCurrentCapacity(0.508, 0.035, 10, true);\nconsole.log(i2 > i1 ? \"yes\" : \"no\");",
+     "expected": "yes\n"
+    },
+    {
+     "name": "internal is half of external",
+     "code": "{{FUNC}}\nconst ext = traceCurrentCapacity(0.5, 0.035, 20, true);\nconst int_ = traceCurrentCapacity(0.5, 0.035, 20, false);\nconsole.log((ext / int_).toFixed(1));",
+     "expected": "2.0\n"
+    }
+   ]
+  },
+  {
+   "id": "propagation-delay",
+   "title": "Propagation Delay",
+   "chapterId": "trace-design",
+   "content": "## Propagation Delay\n\nSignals don't travel instantaneously through PCB traces. The **propagation delay** depends on the dielectric constant (Dk or εr) of the PCB material.\n\n```\nt_pd = (√εr) / c\n```\n\nWhere:\n- **t_pd** = delay per unit length (seconds/meter)\n- **εr** = relative permittivity (dielectric constant)\n- **c** = speed of light = 2.998 × 10⁸ m/s\n\nCommon PCB materials:\n| Material | εr |\n|----------|----|\n| Air | 1.0 |\n| FR4 (common PCB) | 4.2 |\n| Rogers 4003C | 3.55 |\n| PTFE (Teflon) | 2.1 |\n\nFor a **microstrip** (trace on outer layer), the effective εr is lower than the bulk value because part of the field travels through air. A common approximation:\n\n```\nεr_eff ≈ (εr + 1) / 2\n```\n\nTotal delay for a trace of length L (meters):\n```\nT = t_pd × L = L × √εr / c\n```\n\n### Your Task\n\nImplement `propagationDelay(lengthMm, er)` that returns total delay in **picoseconds** (ps) using the effective dielectric constant approximation for microstrip.",
+   "starterCode": "function propagationDelay(lengthMm, er) {\n  const c = 2.998e8; // m/s\n  // Use effective er = (er + 1) / 2\n  // Return delay in picoseconds\n}\n\n// 100mm trace on FR4 (er=4.2)\nconsole.log(propagationDelay(100, 4.2).toFixed(2));\n// 100mm trace on Rogers 4003C (er=3.55)\nconsole.log(propagationDelay(100, 3.55).toFixed(2));\n",
+   "solution": "function propagationDelay(lengthMm, er) {\n  const c = 2.998e8;\n  const erEff = (er + 1) / 2;\n  const L = lengthMm / 1000;\n  const tpd = Math.sqrt(erEff) / c;\n  return tpd * L * 1e12;\n}\n\nconsole.log(propagationDelay(100, 4.2).toFixed(2));\nconsole.log(propagationDelay(100, 3.55).toFixed(2));\n",
+   "tests": [
+    {
+     "name": "FR4 and Rogers 4003C 100mm",
+     "expected": "537.84\n503.11\n"
+    },
+    {
+     "name": "delay scales linearly with length",
+     "code": "{{FUNC}}\nconst d1 = propagationDelay(100, 4.2);\nconst d2 = propagationDelay(200, 4.2);\nconsole.log((d2 / d1).toFixed(1));",
+     "expected": "2.0\n"
+    },
+    {
+     "name": "air has minimum delay",
+     "code": "{{FUNC}}\nconst dAir = propagationDelay(100, 1.0);\nconst dFR4 = propagationDelay(100, 4.2);\nconsole.log(dAir < dFR4 ? \"yes\" : \"no\");",
+     "expected": "yes\n"
+    }
+   ]
+  },
+  {
+   "id": "microstrip-impedance",
+   "title": "Microstrip Impedance",
+   "chapterId": "impedance-control",
+   "content": "## Microstrip Impedance\n\n**Impedance control** is critical for high-speed PCB design. When a signal's wavelength approaches the trace length, impedance mismatches cause reflections that corrupt data.\n\nA **microstrip** is a trace on an outer layer with a ground plane below it. Its characteristic impedance Z₀ is determined by the trace geometry and dielectric constant.\n\nThe IPC-2141 formula:\n```\nZ₀ = (87 / √(εr + 1.41)) × ln(5.98H / (0.8W + T))\n```\n\nWhere:\n- **εr** = substrate dielectric constant\n- **H** = height of dielectric (distance to ground plane), in the same units as W and T\n- **W** = trace width\n- **T** = trace thickness\n\nCommon target impedances:\n- **50 Ω** — single-ended signals (RF, USB, Ethernet)\n- **90 Ω** differential — USB, PCIe\n- **100 Ω** differential — Ethernet, HDMI\n\n### Your Task\n\nImplement `microstripImpedance(er, H, W, T)` where H, W, T are in mm, returning Z₀ in ohms.",
+   "starterCode": "function microstripImpedance(er, H, W, T) {\n  // Z0 = (87 / sqrt(er + 1.41)) * ln(5.98*H / (0.8*W + T))\n}\n\n// FR4: er=4.2, H=0.2mm, W=0.36mm, T=0.035mm → ~50Ω\nconsole.log(microstripImpedance(4.2, 0.2, 0.36, 0.035).toFixed(1));\n// Wider trace → lower impedance\nconsole.log(microstripImpedance(4.2, 0.2, 0.6, 0.035).toFixed(1));\n",
+   "solution": "function microstripImpedance(er, H, W, T) {\n  return (87 / Math.sqrt(er + 1.41)) * Math.log(5.98 * H / (0.8 * W + T));\n}\n\nconsole.log(microstripImpedance(4.2, 0.2, 0.36, 0.035).toFixed(1));\nconsole.log(microstripImpedance(4.2, 0.2, 0.6, 0.035).toFixed(1));\n",
+   "tests": [
+    {
+     "name": "50 ohm microstrip and wider trace",
+     "expected": "48.1\n30.9\n"
+    },
+    {
+     "name": "wider trace has lower impedance",
+     "code": "{{FUNC}}\nconst z1 = microstripImpedance(4.2, 0.2, 0.3, 0.035);\nconst z2 = microstripImpedance(4.2, 0.2, 0.6, 0.035);\nconsole.log(z1 > z2 ? \"yes\" : \"no\");",
+     "expected": "yes\n"
+    },
+    {
+     "name": "higher dielectric = lower impedance",
+     "code": "{{FUNC}}\nconst z1 = microstripImpedance(3.0, 0.2, 0.36, 0.035);\nconst z2 = microstripImpedance(5.0, 0.2, 0.36, 0.035);\nconsole.log(z1 > z2 ? \"yes\" : \"no\");",
+     "expected": "yes\n"
+    }
+   ]
+  },
+  {
+   "id": "stripline-impedance",
+   "title": "Stripline Impedance",
+   "chapterId": "impedance-control",
+   "content": "## Stripline Impedance\n\nA **stripline** is a trace embedded between two ground planes (an inner layer). Because the trace is completely surrounded by the dielectric, there is no air exposure — the effective dielectric constant equals the bulk value, giving better impedance consistency than microstrip.\n\nThe IPC-2141 stripline formula:\n```\nZ₀ = (60 / √εr) × ln(4B / (0.67π × (0.8W + T)))\n```\n\nWhere:\n- **εr** = substrate dielectric constant\n- **B** = total distance between the two ground planes\n- **W** = trace width\n- **T** = trace thickness\n\nStriplines are preferred for:\n- Differential pairs requiring tight impedance control\n- EMI-sensitive signals (shielded by ground planes on both sides)\n- High-frequency signals above ~1 GHz\n\n### Your Task\n\nImplement `striplineImpedance(er, B, W, T)` where B, W, T are in mm, returning Z₀ in ohms.",
+   "starterCode": "function striplineImpedance(er, B, W, T) {\n  // Z0 = (60 / sqrt(er)) * ln(4*B / (0.67*pi*(0.8*W+T)))\n}\n\n// FR4: er=4.2, B=0.4mm, W=0.22mm, T=0.035mm → ~50Ω\nconsole.log(striplineImpedance(4.2, 0.4, 0.22, 0.035).toFixed(1));\n// Wider trace\nconsole.log(striplineImpedance(4.2, 0.4, 0.35, 0.035).toFixed(1));\n",
+   "solution": "function striplineImpedance(er, B, W, T) {\n  return (60 / Math.sqrt(er)) * Math.log(4 * B / (0.67 * Math.PI * (0.8 * W + T)));\n}\n\nconsole.log(striplineImpedance(4.2, 0.4, 0.22, 0.035).toFixed(1));\nconsole.log(striplineImpedance(4.2, 0.4, 0.35, 0.035).toFixed(1));\n",
+   "tests": [
+    {
+     "name": "50 ohm stripline and wider trace",
+     "expected": "37.5\n25.8\n"
+    },
+    {
+     "name": "wider B increases impedance",
+     "code": "{{FUNC}}\nconst z1 = striplineImpedance(4.2, 0.4, 0.22, 0.035);\nconst z2 = striplineImpedance(4.2, 0.6, 0.22, 0.035);\nconsole.log(z2 > z1 ? \"yes\" : \"no\");",
+     "expected": "yes\n"
+    },
+    {
+     "name": "higher er = lower impedance",
+     "code": "{{FUNC}}\nconst z1 = striplineImpedance(3.5, 0.4, 0.22, 0.035);\nconst z2 = striplineImpedance(4.5, 0.4, 0.22, 0.035);\nconsole.log(z1 > z2 ? \"yes\" : \"no\");",
+     "expected": "yes\n"
+    }
+   ]
+  },
+  {
+   "id": "differential-pair",
+   "title": "Differential Pair Impedance",
+   "chapterId": "impedance-control",
+   "content": "## Differential Pair Impedance\n\nHigh-speed protocols like USB, Ethernet, PCIe, and HDMI use **differential signaling**: two traces carry the same signal with opposite polarity. This rejects common-mode noise and allows higher speeds.\n\nFor a **differential microstrip pair**, the differential impedance depends on how closely the two traces are spaced:\n\n```\nZdiff = 2 × Z₀ × (1 - 0.347 × e^(-2.9 × S/H))\n```\n\nWhere:\n- **Z₀** = single-ended microstrip impedance of each trace\n- **S** = spacing between traces (edge-to-edge), same units as H\n- **H** = dielectric height to ground plane\n\nWhen S is large compared to H, the traces don't interact and Zdiff ≈ 2×Z₀. When the traces are close, mutual coupling reduces Zdiff.\n\nCommon targets:\n- **90 Ω** differential: USB 2.0, USB 3.0\n- **100 Ω** differential: Ethernet, HDMI, PCIe\n\n### Your Task\n\nImplement `diffPairImpedance(z0, S, H)` returning differential impedance in ohms.\n\nThen find the spacing S needed to achieve 90Ω differential for Z₀=45Ω, H=0.2mm.",
+   "starterCode": "function diffPairImpedance(z0, S, H) {\n  // Zdiff = 2 * z0 * (1 - 0.347 * exp(-2.9 * S/H))\n}\n\n// Z0=45Ω, H=0.2mm, various spacings\nconsole.log(diffPairImpedance(45, 0.1, 0.2).toFixed(1));\nconsole.log(diffPairImpedance(45, 0.2, 0.2).toFixed(1));\nconsole.log(diffPairImpedance(45, 0.5, 0.2).toFixed(1));\n",
+   "solution": "function diffPairImpedance(z0, S, H) {\n  return 2 * z0 * (1 - 0.347 * Math.exp(-2.9 * S / H));\n}\n\nconsole.log(diffPairImpedance(45, 0.1, 0.2).toFixed(1));\nconsole.log(diffPairImpedance(45, 0.2, 0.2).toFixed(1));\nconsole.log(diffPairImpedance(45, 0.5, 0.2).toFixed(1));\n",
+   "tests": [
+    {
+     "name": "spacing 0.1, 0.2, 0.5 with Z0=45",
+     "expected": "82.7\n88.3\n90.0\n"
+    },
+    {
+     "name": "larger spacing approaches 2*Z0",
+     "code": "{{FUNC}}\nconst zdiff = diffPairImpedance(50, 10, 0.2);\nconsole.log(zdiff.toFixed(0));",
+     "expected": "100\n"
+    },
+    {
+     "name": "tighter spacing reduces impedance",
+     "code": "{{FUNC}}\nconst z1 = diffPairImpedance(50, 0.05, 0.2);\nconst z2 = diffPairImpedance(50, 0.5, 0.2);\nconsole.log(z1 < z2 ? \"yes\" : \"no\");",
+     "expected": "yes\n"
+    }
+   ]
+  },
+  {
+   "id": "via-resistance",
+   "title": "Via Resistance",
+   "chapterId": "via-design",
+   "content": "## Via Resistance\n\nA **via** is a plated hole that connects traces on different PCB layers. Like a trace, a via has electrical resistance due to the thin copper plating on its barrel walls.\n\nThe via resistance formula:\n```\nR = ρ × H / (π × D × T_plating)\n```\n\nWhere:\n- **ρ** = copper resistivity = 1.72 × 10⁻⁸ Ω·m\n- **H** = via height (board thickness), meters\n- **D** = via drill diameter, meters\n- **T_plating** = copper plating thickness on via wall, meters\n\nA typical via:\n- Board thickness: 1.6 mm\n- Drill diameter: 0.3 mm\n- Plating thickness: 25 μm (standard spec)\n\n`R = 1.72×10⁻⁸ × 0.0016 / (π × 0.0003 × 0.000025) ≈ 1.17 mΩ`\n\nVias are very low resistance — typically < 5 mΩ — so they rarely cause voltage drop problems.\n\n### Your Task\n\nImplement `viaResistance(H_mm, D_mm, T_mm)` returning resistance in **milliohms** (mΩ).",
+   "starterCode": "function viaResistance(H_mm, D_mm, T_mm) {\n  const rho = 1.72e-8;\n  // Convert mm to m, apply formula, return in milliohms\n}\n\n// Standard via: 1.6mm board, 0.3mm drill, 25μm plating\nconsole.log(viaResistance(1.6, 0.3, 0.025).toFixed(3));\n// Thin board: 0.8mm, 0.2mm drill, 25μm plating\nconsole.log(viaResistance(0.8, 0.2, 0.025).toFixed(3));\n",
+   "solution": "function viaResistance(H_mm, D_mm, T_mm) {\n  const rho = 1.72e-8;\n  const H = H_mm / 1000;\n  const D = D_mm / 1000;\n  const T = T_mm / 1000;\n  return (rho * H / (Math.PI * D * T)) * 1000;\n}\n\nconsole.log(viaResistance(1.6, 0.3, 0.025).toFixed(3));\nconsole.log(viaResistance(0.8, 0.2, 0.025).toFixed(3));\n",
+   "tests": [
+    {
+     "name": "standard and thin board vias",
+     "expected": "1.168\n0.876\n"
+    },
+    {
+     "name": "thicker plating reduces resistance",
+     "code": "{{FUNC}}\nconst r1 = viaResistance(1.6, 0.3, 0.025);\nconst r2 = viaResistance(1.6, 0.3, 0.050);\nconsole.log((r1 / r2).toFixed(1));",
+     "expected": "2.0\n"
+    },
+    {
+     "name": "via resistance is very low",
+     "code": "{{FUNC}}\nconst r = viaResistance(1.6, 0.3, 0.025);\nconsole.log(r < 5 ? \"yes\" : \"no\");",
+     "expected": "yes\n"
+    }
+   ]
+  },
+  {
+   "id": "via-inductance",
+   "title": "Via Inductance",
+   "chapterId": "via-design",
+   "content": "## Via Inductance\n\nAt high frequencies, via **inductance** matters more than resistance. A via's parasitic inductance can cause signal integrity problems for fast edge rates.\n\nThe via inductance formula (Howard Johnson approximation):\n```\nL = 5.08 × H × (ln(4H/D) + 1) nH\n```\n\nWhere:\n- **H** = via height (board thickness) in **inches**\n- **D** = via drill diameter in **inches**\n- **L** = inductance in **nanohenries (nH)**\n\nWait — old formulas often use inches. We'll accept mm inputs and convert:\n```\n1 inch = 25.4 mm\nH_in = H_mm / 25.4\nD_in = D_mm / 25.4\n```\n\n**Example:** Standard 1.6mm board, 0.3mm drill:\n- H_in = 0.0630, D_in = 0.01181\n- L = 5.08 × 0.0630 × (ln(4×0.0630/0.01181) + 1) ≈ 5.08 × 0.063 × (3.054 + 1) ≈ 1.30 nH\n\nAt 1 GHz, Z = 2π × 1e9 × 1.30e-9 ≈ 8.2 Ω — significant for a 50Ω system!\n\n### Your Task\n\nImplement `viaInductance(H_mm, D_mm)` returning inductance in **nH**.",
+   "starterCode": "function viaInductance(H_mm, D_mm) {\n  // Convert to inches, apply L = 5.08 * H * (ln(4H/D) + 1)\n}\n\n// 1.6mm board, 0.3mm drill\nconsole.log(viaInductance(1.6, 0.3).toFixed(3));\n// 0.8mm board, 0.2mm drill (blind via)\nconsole.log(viaInductance(0.8, 0.2).toFixed(3));\n",
+   "solution": "function viaInductance(H_mm, D_mm) {\n  const H = H_mm / 25.4;\n  const D = D_mm / 25.4;\n  return 5.08 * H * (Math.log(4 * H / D) + 1);\n}\n\nconsole.log(viaInductance(1.6, 0.3).toFixed(3));\nconsole.log(viaInductance(0.8, 0.2).toFixed(3));\n",
+   "tests": [
+    {
+     "name": "standard and blind via inductance",
+     "expected": "1.299\n0.604\n"
+    },
+    {
+     "name": "shorter via has less inductance",
+     "code": "{{FUNC}}\nconst l1 = viaInductance(1.6, 0.3);\nconst l2 = viaInductance(0.4, 0.3);\nconsole.log(l1 > l2 ? \"yes\" : \"no\");",
+     "expected": "yes\n"
+    },
+    {
+     "name": "via impedance at 1GHz exceeds 5 ohm",
+     "code": "{{FUNC}}\nconst L = viaInductance(1.6, 0.3) * 1e-9;\nconst Z = 2 * Math.PI * 1e9 * L;\nconsole.log(Z > 5 ? \"yes\" : \"no\");",
+     "expected": "yes\n"
+    }
+   ]
+  },
+  {
+   "id": "self-resonant-frequency",
+   "title": "Self-Resonant Frequency",
+   "chapterId": "power-integrity",
+   "content": "## Self-Resonant Frequency (SRF)\n\nEvery real capacitor has **parasitic inductance** (ESL — Equivalent Series Inductance) from its leads and internal structure. This creates an LC circuit that resonates at the **self-resonant frequency (SRF)**:\n\n```\nf_SRF = 1 / (2π × √(L × C))\n```\n\nWhere:\n- **L** = ESL in Henries\n- **C** = capacitance in Farads\n\nBelow SRF: the component behaves as a capacitor (impedance decreases with frequency).\nAbove SRF: the component behaves as an inductor (impedance increases with frequency).\n\n**This is critical for decoupling!** A 100nF capacitor with 1nH ESL resonates at:\n`f = 1 / (2π × √(1e-9 × 100e-9)) ≈ 15.9 MHz`\n\nAbove 15.9 MHz, it stops decoupling! You need smaller capacitors (lower ESL) for higher frequencies.\n\nTypical ESL values:\n| Package | ESL |\n|---------|-----|\n| 0402 | ~0.4 nH |\n| 0201 | ~0.2 nH |\n| 0603 | ~0.8 nH |\n\n### Your Task\n\nImplement `selfResonantFreq(C_nF, L_nH)` returning SRF in **MHz**.",
+   "starterCode": "function selfResonantFreq(C_nF, L_nH) {\n  // f = 1 / (2 * pi * sqrt(L * C))\n  // Return in MHz\n}\n\n// 100nF with 1nH ESL\nconsole.log(selfResonantFreq(100, 1).toFixed(2));\n// 10nF with 0.4nH ESL (0402 package)\nconsole.log(selfResonantFreq(10, 0.4).toFixed(2));\n// 1nF with 0.4nH ESL\nconsole.log(selfResonantFreq(1, 0.4).toFixed(2));\n",
+   "solution": "function selfResonantFreq(C_nF, L_nH) {\n  const C = C_nF * 1e-9;\n  const L = L_nH * 1e-9;\n  return (1 / (2 * Math.PI * Math.sqrt(L * C))) / 1e6;\n}\n\nconsole.log(selfResonantFreq(100, 1).toFixed(2));\nconsole.log(selfResonantFreq(10, 0.4).toFixed(2));\nconsole.log(selfResonantFreq(1, 0.4).toFixed(2));\n",
+   "tests": [
+    {
+     "name": "100nF/1nH, 10nF/0.4nH, 1nF/0.4nH",
+     "expected": "15.92\n79.58\n251.65\n"
+    },
+    {
+     "name": "smaller capacitor has higher SRF",
+     "code": "{{FUNC}}\nconst f1 = selfResonantFreq(100, 1);\nconst f2 = selfResonantFreq(1, 1);\nconsole.log(f2 > f1 ? \"yes\" : \"no\");",
+     "expected": "yes\n"
+    },
+    {
+     "name": "lower ESL has higher SRF",
+     "code": "{{FUNC}}\nconst f1 = selfResonantFreq(10, 1.0);\nconst f2 = selfResonantFreq(10, 0.2);\nconsole.log(f2 > f1 ? \"yes\" : \"no\");",
+     "expected": "yes\n"
+    }
+   ]
+  },
+  {
+   "id": "decoupling-impedance",
+   "title": "Decoupling Capacitor Impedance",
+   "chapterId": "power-integrity",
+   "content": "## Decoupling Capacitor Impedance\n\nA real capacitor's impedance is not just `1/(2πfC)`. It includes:\n- **ESR** (Equivalent Series Resistance): resistive losses\n- **ESL** (Equivalent Series Inductance): inductive parasitics\n\nTotal impedance at frequency f:\n```\nZ = √(ESR² + (2πf·ESL - 1/(2πf·C))²)\n```\n\nAt the **self-resonant frequency**, the capacitive and inductive reactances cancel, leaving only ESR — the minimum impedance point.\n\nThe capacitor is only effective as a decoupler **near its resonant frequency** where Z is minimized.\n\n### Frequency Regions\n- **f < SRF**: capacitive — Z decreases as f increases\n- **f = SRF**: Z = ESR (minimum impedance)\n- **f > SRF**: inductive — Z increases as f increases\n\n### Your Task\n\nImplement `capImpedance(f_MHz, C_nF, ESR_ohm, ESL_nH)` returning impedance in ohms.\n\nThen find the frequency of minimum impedance for a 100nF, 50mΩ ESR, 1nH ESL capacitor by evaluating at 1, 10, and 16 MHz.",
+   "starterCode": "function capImpedance(f_MHz, C_nF, ESR_ohm, ESL_nH) {\n  const f = f_MHz * 1e6;\n  const C = C_nF * 1e-9;\n  const L = ESL_nH * 1e-9;\n  // Z = sqrt(ESR^2 + (2*pi*f*L - 1/(2*pi*f*C))^2)\n}\n\n// 100nF, ESR=50mΩ, ESL=1nH\nconsole.log(capImpedance(1, 100, 0.05, 1).toFixed(4));\nconsole.log(capImpedance(10, 100, 0.05, 1).toFixed(4));\nconsole.log(capImpedance(15.92, 100, 0.05, 1).toFixed(4));\n",
+   "solution": "function capImpedance(f_MHz, C_nF, ESR_ohm, ESL_nH) {\n  const f = f_MHz * 1e6;\n  const C = C_nF * 1e-9;\n  const L = ESL_nH * 1e-9;\n  const Xc = 1 / (2 * Math.PI * f * C);\n  const Xl = 2 * Math.PI * f * L;\n  return Math.sqrt(ESR_ohm * ESR_ohm + (Xl - Xc) * (Xl - Xc));\n}\n\nconsole.log(capImpedance(1, 100, 0.05, 1).toFixed(4));\nconsole.log(capImpedance(10, 100, 0.05, 1).toFixed(4));\nconsole.log(capImpedance(15.92, 100, 0.05, 1).toFixed(4));\n",
+   "tests": [
+    {
+     "name": "impedance at 1MHz, 10MHz, 15.92MHz (SRF)",
+     "expected": "1.5861\n0.1085\n0.0500\n"
+    },
+    {
+     "name": "impedance at SRF equals ESR",
+     "code": "{{FUNC}}\nconst z = capImpedance(15.92, 100, 0.05, 1);\nconsole.log(Math.abs(z - 0.05) < 0.001 ? \"yes\" : \"no\");",
+     "expected": "yes\n"
+    },
+    {
+     "name": "impedance above SRF is higher than at SRF",
+     "code": "{{FUNC}}\nconst zAt = capImpedance(15.92, 100, 0.05, 1);\nconst zAbove = capImpedance(100, 100, 0.05, 1);\nconsole.log(zAbove > zAt ? \"yes\" : \"no\");",
+     "expected": "yes\n"
+    }
+   ]
+  },
+  {
+   "id": "target-impedance",
+   "title": "Target Impedance",
+   "chapterId": "power-integrity",
+   "content": "## Target Impedance\n\n**Target impedance** is the maximum PDN (Power Delivery Network) impedance allowed to keep voltage ripple within spec.\n\n```\nZ_target = VDD × (ΔV/VDD) / I_max\n```\n\nWhere:\n- **VDD** = supply voltage (V)\n- **ΔV/VDD** = allowed ripple as a fraction of VDD (e.g., 0.05 = 5%)\n- **I_max** = maximum current transient (A)\n\n**Example:** A 1.0V core, 5% ripple, 10A transient:\n`Z_target = 1.0 × 0.05 / 10 = 5 mΩ`\n\nYou must keep the PDN impedance below Z_target across the entire frequency range of interest.\n\n### Selecting Decoupling Capacitors\n\nOnce you know Z_target, you choose capacitors so that their impedance stays below Z_target near their resonant frequency. The required capacitance to achieve Z_target at frequency f is:\n\n```\nC_min = 1 / (2π × f × Z_target)\n```\n\n### Your Task\n\nImplement:\n- `targetImpedance(VDD, rippleFraction, I_max)` returning Z_target in **milliohms**\n- `minCapacitance(Z_target_mohm, f_MHz)` returning required capacitance in **μF**",
+   "starterCode": "function targetImpedance(VDD, rippleFraction, I_max) {\n  // Return Z_target in milliohms\n}\n\nfunction minCapacitance(Z_target_mohm, f_MHz) {\n  // C = 1 / (2 * pi * f * Z_target)\n  // Return in microfarads\n}\n\n// 1.0V core, 5% ripple, 10A transient\nconst zt = targetImpedance(1.0, 0.05, 10);\nconsole.log(zt.toFixed(1));\n// Capacitance needed at 10 MHz\nconsole.log(minCapacitance(zt, 10).toFixed(3));\n",
+   "solution": "function targetImpedance(VDD, rippleFraction, I_max) {\n  return (VDD * rippleFraction / I_max) * 1000;\n}\n\nfunction minCapacitance(Z_target_mohm, f_MHz) {\n  const Z = Z_target_mohm / 1000;\n  const f = f_MHz * 1e6;\n  return (1 / (2 * Math.PI * f * Z)) * 1e6;\n}\n\nconst zt = targetImpedance(1.0, 0.05, 10);\nconsole.log(zt.toFixed(1));\nconsole.log(minCapacitance(zt, 10).toFixed(3));\n",
+   "tests": [
+    {
+     "name": "Z_target and min capacitance at 10MHz",
+     "expected": "5.0\n3.183\n"
+    },
+    {
+     "name": "higher current needs lower target impedance",
+     "code": "{{FUNC}}\nconst z1 = targetImpedance(1.0, 0.05, 5);\nconst z2 = targetImpedance(1.0, 0.05, 20);\nconsole.log(z1 > z2 ? \"yes\" : \"no\");",
+     "expected": "yes\n"
+    },
+    {
+     "name": "3.3V 3% 5A target impedance",
+     "code": "{{FUNC}}\nconsole.log(targetImpedance(3.3, 0.03, 5).toFixed(2));",
+     "expected": "19.80\n"
+    }
+   ]
+  },
+  {
+   "id": "parallel-capacitors",
+   "title": "Parallel Decoupling Strategy",
+   "chapterId": "power-integrity",
+   "content": "## Parallel Decoupling Strategy\n\nA single capacitor only decouples effectively near its resonant frequency. For broad-spectrum decoupling, you **parallelize capacitors of different values** — each one handles a different frequency range.\n\n**Anti-resonance problem:** Two parallel capacitors with different SRFs create an anti-resonance (impedance peak) between their resonant frequencies. This can cause worse noise than a single capacitor!\n\nThe impedance of N parallel capacitors (assuming they don't interact):\n```\n1/Z_total = 1/Z₁ + 1/Z₂ + ... + 1/Zₙ\n```\n\n### The Strategy\n\nA well-designed PDN uses a **capacitance hierarchy**:\n- **Bulk caps** (10–470 μF): low-frequency (kHz range) bulk storage\n- **Ceramic MLCC** (100 nF–10 μF): mid-frequency (1–100 MHz)  \n- **Small ceramics** (1–100 nF): high-frequency (100 MHz+)\n\nEach capacitor's effective frequency range: from ~SRF/10 to ~SRF×10.\n\n### Your Task\n\nImplement `parallelImpedance(capacitors, f_MHz)` where `capacitors` is an array of `{C_nF, ESR_ohm, ESL_nH}` objects.\n\nCompute total impedance at frequency f_MHz using parallel combination.",
+   "starterCode": "function capImpedance(f_MHz, C_nF, ESR_ohm, ESL_nH) {\n  const f = f_MHz * 1e6;\n  const C = C_nF * 1e-9;\n  const L = ESL_nH * 1e-9;\n  const Xc = 1 / (2 * Math.PI * f * C);\n  const Xl = 2 * Math.PI * f * L;\n  return Math.sqrt(ESR_ohm * ESR_ohm + (Xl - Xc) * (Xl - Xc));\n}\n\nfunction parallelImpedance(capacitors, f_MHz) {\n  // Sum 1/Z for each cap, return 1/total\n}\n\nconst caps = [\n  { C_nF: 100, ESR_ohm: 0.05, ESL_nH: 1.0 },  // SRF ~16 MHz\n  { C_nF: 10,  ESR_ohm: 0.05, ESL_nH: 0.4 },  // SRF ~80 MHz\n];\n\nconsole.log(parallelImpedance(caps, 16).toFixed(4));\nconsole.log(parallelImpedance(caps, 80).toFixed(4));\n",
+   "solution": "function capImpedance(f_MHz, C_nF, ESR_ohm, ESL_nH) {\n  const f = f_MHz * 1e6;\n  const C = C_nF * 1e-9;\n  const L = ESL_nH * 1e-9;\n  const Xc = 1 / (2 * Math.PI * f * C);\n  const Xl = 2 * Math.PI * f * L;\n  return Math.sqrt(ESR_ohm * ESR_ohm + (Xl - Xc) * (Xl - Xc));\n}\n\nfunction parallelImpedance(capacitors, f_MHz) {\n  let invSum = 0;\n  for (const cap of capacitors) {\n    invSum += 1 / capImpedance(f_MHz, cap.C_nF, cap.ESR_ohm, cap.ESL_nH);\n  }\n  return 1 / invSum;\n}\n\nconst caps = [\n  { C_nF: 100, ESR_ohm: 0.05, ESL_nH: 1.0 },\n  { C_nF: 10,  ESR_ohm: 0.05, ESL_nH: 0.4 },\n];\n\nconsole.log(parallelImpedance(caps, 16).toFixed(4));\nconsole.log(parallelImpedance(caps, 80).toFixed(4));\n",
+   "tests": [
+    {
+     "name": "parallel impedance at 16MHz and 80MHz",
+     "expected": "0.0475\n0.0454\n"
+    },
+    {
+     "name": "parallel impedance lower than individual",
+     "code": "{{FUNC}}\nconst caps = [{ C_nF: 100, ESR_ohm: 0.05, ESL_nH: 1 }];\nconst zSingle = parallelImpedance(caps, 16);\nconst caps2 = [\n  { C_nF: 100, ESR_ohm: 0.05, ESL_nH: 1 },\n  { C_nF: 100, ESR_ohm: 0.05, ESL_nH: 1 },\n];\nconst zDouble = parallelImpedance(caps2, 16);\nconsole.log(zDouble < zSingle ? \"yes\" : \"no\");",
+     "expected": "yes\n"
+    },
+    {
+     "name": "two identical caps halve impedance",
+     "code": "{{FUNC}}\nconst cap = { C_nF: 100, ESR_ohm: 0.05, ESL_nH: 1 };\nconst z1 = parallelImpedance([cap], 16);\nconst z2 = parallelImpedance([cap, cap], 16);\nconsole.log((z1 / z2).toFixed(1));",
+     "expected": "2.0\n"
+    }
+   ]
+  },
+  {
+   "id": "rise-time-bandwidth",
+   "title": "Rise Time and Bandwidth",
+   "chapterId": "signal-integrity",
+   "content": "## Rise Time and Bandwidth\n\nEvery digital signal has a **rise time** — the time to transition from 10% to 90% of the final voltage. Faster rise times mean higher signal bandwidth, which means more stringent PCB design requirements.\n\nThe relationship between rise time and bandwidth (using a Gaussian approximation):\n```\nBW = 0.35 / t_rise\n```\n\nWhere:\n- **BW** = bandwidth in Hz\n- **t_rise** = 10-90% rise time in seconds\n\nThis bandwidth tells you the **highest frequency content** in the signal. Your PCB traces must support this bandwidth without excessive loss or reflection.\n\n### Critical Length Rule\n\nA trace is considered **electrically long** (transmission line behavior must be modeled) when:\n```\nL_critical = t_rise × v / 6\n```\n\nWhere:\n- **v** = signal velocity ≈ c / √εr_eff (propagation velocity)\n- For FR4 microstrip: v ≈ c / √2.6 ≈ 1.86 × 10⁸ m/s\n\nAny trace longer than L_critical needs controlled impedance.\n\n### Your Task\n\nImplement:\n- `signalBandwidth(t_rise_ps)` returning bandwidth in **GHz**\n- `criticalLength(t_rise_ps, v_mmps)` returning critical trace length in **mm**\n  - `v_mmps` = signal velocity in mm/ps (default FR4: ~0.186 mm/ps)",
+   "starterCode": "function signalBandwidth(t_rise_ps) {\n  // BW = 0.35 / t_rise, return in GHz\n}\n\nfunction criticalLength(t_rise_ps, v_mmps) {\n  // L = t_rise * v / 6, return in mm\n}\n\n// USB 2.0: rise time ~500ps\nconsole.log(signalBandwidth(500).toFixed(3));\nconsole.log(criticalLength(500, 0.186).toFixed(1));\n\n// PCIe Gen3: rise time ~100ps\nconsole.log(signalBandwidth(100).toFixed(3));\nconsole.log(criticalLength(100, 0.186).toFixed(1));\n",
+   "solution": "function signalBandwidth(t_rise_ps) {\n  const t = t_rise_ps * 1e-12;\n  return 0.35 / t / 1e9;\n}\n\nfunction criticalLength(t_rise_ps, v_mmps) {\n  return t_rise_ps * v_mmps / 6;\n}\n\nconsole.log(signalBandwidth(500).toFixed(3));\nconsole.log(criticalLength(500, 0.186).toFixed(1));\nconsole.log(signalBandwidth(100).toFixed(3));\nconsole.log(criticalLength(100, 0.186).toFixed(1));\n",
+   "tests": [
+    {
+     "name": "USB 2.0 and PCIe Gen3 bandwidth and critical length",
+     "expected": "0.700\n15.5\n3.500\n3.1\n"
+    },
+    {
+     "name": "faster rise time means more bandwidth",
+     "code": "{{FUNC}}\nconst bw1 = signalBandwidth(1000);\nconst bw2 = signalBandwidth(100);\nconsole.log(bw2 > bw1 ? \"yes\" : \"no\");",
+     "expected": "yes\n"
+    },
+    {
+     "name": "faster signals have shorter critical length",
+     "code": "{{FUNC}}\nconst l1 = criticalLength(1000, 0.186);\nconst l2 = criticalLength(100, 0.186);\nconsole.log(l1 > l2 ? \"yes\" : \"no\");",
+     "expected": "yes\n"
+    }
+   ]
+  },
+  {
+   "id": "skin-effect",
+   "title": "Skin Effect",
+   "chapterId": "signal-integrity",
+   "content": "## Skin Effect\n\nAt high frequencies, current doesn't flow uniformly through a conductor — it concentrates near the surface. This is the **skin effect**, and it increases the effective resistance of traces at high frequencies.\n\nThe **skin depth** δ (how deep current penetrates) is:\n```\nδ = √(ρ / (π × f × μ))\n```\n\nWhere:\n- **ρ** = resistivity (copper: 1.72 × 10⁻⁸ Ω·m)\n- **f** = frequency (Hz)\n- **μ** = permeability = μ₀ × μᵣ = 4π × 10⁻⁷ × 1 for copper\n\nAt high frequency, the effective cross-section is only a thin shell of thickness δ, increasing resistance.\n\nFor a trace of width W and thickness T >> δ, the AC resistance per unit length is approximately:\n```\nR_ac ≈ ρ / (2 × δ × W)   (two sides carrying current)\n```\n\n### Your Task\n\nImplement:\n- `skinDepth(f_GHz)` returning skin depth in **micrometers (μm)**\n- `acResistance(f_GHz, widthMm)` returning AC resistance per meter in **Ω/m** (1oz trace, T >> δ assumption)",
+   "starterCode": "function skinDepth(f_GHz) {\n  const rho = 1.72e-8;\n  const mu = 4 * Math.PI * 1e-7;\n  // delta = sqrt(rho / (pi * f * mu))\n  // Return in micrometers\n}\n\nfunction acResistance(f_GHz, widthMm) {\n  // R_ac = rho / (2 * delta * W) per meter\n  // Return in Ohm/m\n}\n\nconsole.log(skinDepth(0.001).toFixed(1)); // 1 MHz\nconsole.log(skinDepth(1).toFixed(2));     // 1 GHz\nconsole.log(skinDepth(10).toFixed(2));    // 10 GHz\nconsole.log(acResistance(1, 0.1).toFixed(1)); // 1GHz, 0.1mm trace\n",
+   "solution": "function skinDepth(f_GHz) {\n  const rho = 1.72e-8;\n  const mu = 4 * Math.PI * 1e-7;\n  const f = f_GHz * 1e9;\n  return Math.sqrt(rho / (Math.PI * f * mu)) * 1e6;\n}\n\nfunction acResistance(f_GHz, widthMm) {\n  const rho = 1.72e-8;\n  const delta = skinDepth(f_GHz) * 1e-6;\n  const W = widthMm / 1000;\n  return rho / (2 * delta * W);\n}\n\nconsole.log(skinDepth(0.001).toFixed(1));\nconsole.log(skinDepth(1).toFixed(2));\nconsole.log(skinDepth(10).toFixed(2));\nconsole.log(acResistance(1, 0.1).toFixed(1));\n",
+   "tests": [
+    {
+     "name": "skin depth at 1MHz, 1GHz, 10GHz and AC resistance",
+     "expected": "66.0\n2.09\n0.66\n41.2\n"
+    },
+    {
+     "name": "skin depth decreases with frequency",
+     "code": "{{FUNC}}\nconst d1 = skinDepth(0.1);\nconst d2 = skinDepth(1);\nconsole.log(d1 > d2 ? \"yes\" : \"no\");",
+     "expected": "yes\n"
+    },
+    {
+     "name": "skin depth scales as 1/sqrt(f)",
+     "code": "{{FUNC}}\nconst d1 = skinDepth(1);\nconst d4 = skinDepth(4);\nconsole.log((d1 / d4).toFixed(1));",
+     "expected": "2.0\n"
+    }
+   ]
+  },
+  {
+   "id": "design-rules",
+   "title": "Design Rule Checking",
+   "chapterId": "signal-integrity",
+   "content": "## Design Rule Checking (DRC)\n\n**Design rules** are minimum constraints that PCB manufacturers impose based on their process capabilities. Violating them makes the board unfabricable.\n\nCommon PCB design rules (for standard 2-layer boards):\n\n| Rule | Typical Value |\n|------|--------------|\n| Minimum trace width | 0.1 mm (4 mil) |\n| Minimum trace spacing | 0.1 mm (4 mil) |\n| Minimum drill diameter | 0.2 mm |\n| Minimum annular ring | 0.1 mm |\n| Minimum copper to board edge | 0.3 mm |\n\nThe **annular ring** is the copper ring around a drilled hole. For a via with pad diameter D_pad and drill diameter D_drill:\n```\nannularRing = (D_pad - D_drill) / 2\n```\n\nA **clearance check** verifies that two nets don't come closer than the minimum spacing.\n\n### Your Task\n\nImplement a DRC checker function `checkDesignRules(rules)` that takes an array of rule objects and returns an array of violations.\n\nEach rule object has: `{ name, value, min }`\n\nReturn violation objects: `{ name, value, min, violation: true }` for rules where `value < min`.",
+   "starterCode": "function checkDesignRules(rules) {\n  // Return array of violations where value < min\n}\n\nfunction annularRing(padDiameterMm, drillDiameterMm) {\n  // Return annular ring size in mm\n}\n\nconst rules = [\n  { name: \"trace width\", value: 0.15, min: 0.1 },\n  { name: \"trace spacing\", value: 0.08, min: 0.1 },\n  { name: \"drill diameter\", value: 0.25, min: 0.2 },\n  { name: \"annular ring\", value: annularRing(0.5, 0.3), min: 0.1 },\n  { name: \"edge clearance\", value: 0.25, min: 0.3 },\n];\n\nconst violations = checkDesignRules(rules);\nconsole.log(violations.length);\nviolations.forEach(v => console.log(v.name));\n",
+   "solution": "function checkDesignRules(rules) {\n  return rules.filter(r => r.value < r.min);\n}\n\nfunction annularRing(padDiameterMm, drillDiameterMm) {\n  return (padDiameterMm - drillDiameterMm) / 2;\n}\n\nconst rules = [\n  { name: \"trace width\", value: 0.15, min: 0.1 },\n  { name: \"trace spacing\", value: 0.08, min: 0.1 },\n  { name: \"drill diameter\", value: 0.25, min: 0.2 },\n  { name: \"annular ring\", value: annularRing(0.5, 0.3), min: 0.1 },\n  { name: \"edge clearance\", value: 0.25, min: 0.3 },\n];\n\nconst violations = checkDesignRules(rules);\nconsole.log(violations.length);\nviolations.forEach(v => console.log(v.name));\n",
+   "tests": [
+    {
+     "name": "detects 2 violations: trace spacing and edge clearance",
+     "expected": "2\ntrace spacing\nedge clearance\n"
+    },
+    {
+     "name": "no violations when all rules pass",
+     "code": "{{FUNC}}\nconst passing = [\n  { name: \"trace width\", value: 0.2, min: 0.1 },\n  { name: \"drill\", value: 0.3, min: 0.2 },\n];\nconsole.log(checkDesignRules(passing).length);",
+     "expected": "0\n"
+    },
+    {
+     "name": "annularRing(0.5, 0.3) returns 0.1",
+     "code": "{{FUNC}}\nconsole.log(annularRing(0.5, 0.3).toFixed(1));",
+     "expected": "0.1\n"
+    }
+   ]
+  }
+ ]
+}

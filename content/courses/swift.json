@@ -1,0 +1,365 @@
+{
+ "id": "swift",
+ "title": "Swift",
+ "description": "Learn Swift from scratch — variables, optionals, closures, structs, enums, classes, and protocols. Apple's modern language for iOS, macOS, and beyond.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><rect width=\"32\" height=\"32\" rx=\"3\" fill=\"#F05138\"></rect><text x=\"3\" y=\"22\" font-size=\"10\" font-family=\"monospace\" fill=\"white\" font-weight=\"bold\">Swift</text></svg>",
+ "language": "swift",
+ "runtimeLabel": "JS Transpiler",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "basics",
+   "title": "Basics"
+  },
+  {
+   "id": "collections",
+   "title": "Collections"
+  },
+  {
+   "id": "functional",
+   "title": "Functional"
+  },
+  {
+   "id": "types",
+   "title": "Types"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why Swift?\n\nSwift is a modern, safe, and expressive programming language created by Apple. Since its introduction in 2014, it has become the primary language for iOS and macOS development, while also running on Linux and the web.\n\n- **Safe by design** — optionals, strong typing, and automatic memory management eliminate entire classes of bugs at compile time.\n- **Expressive** — closures, generics, and protocol-oriented programming let you write clean, composable code.\n- **Fast** — Swift compiles to native machine code and consistently outperforms Objective-C.\n- **Modern syntax** — string interpolation, trailing closures, and type inference keep code concise and readable.\n\n## A Brief History\n\nSwift was announced at Apple's WWDC in June 2014 and immediately replaced Objective-C as the primary language for Apple platforms. It became open source in December 2015. Swift 3 (2016) stabilized the language; Swift 5 (2019) achieved ABI stability, enabling binary frameworks. Today, Swift 6 brings strict concurrency checking, making safe async code the default.\n\n## What You Will Learn\n\nThis course has **15 lessons** organized into **4 chapters**:\n\n1. **Basics** — Hello World, variables, string interpolation, conditionals, switch, and loops.\n2. **Collections** — Arrays, dictionaries, and optionals.\n3. **Functional** — Closures and higher-order functions (`map`, `filter`, `reduce`).\n4. **Types** — Structs, enums, classes, and protocols.\n\nAll code runs entirely in your browser via a JavaScript transpiler — no installation required.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## What's Next\n\nYou now know the core of Swift. Here are the natural next steps:\n\n- **SwiftUI** — Apple's declarative UI framework for building apps across iOS, macOS, watchOS, and tvOS.\n- **Combine** — Swift's reactive framework for handling async events and data streams.\n- **Swift Concurrency** — `async`/`await` and actors for safe, structured concurrency.\n- **Swift on Server** — frameworks like Vapor and Hummingbird bring Swift to backend development.\n- **Swift Packages** — the Swift Package Manager for sharing reusable code.\n\n## Resources\n\n- [Swift.org Documentation](https://swift.org/documentation/) — the official Swift language guide and reference.\n- [The Swift Programming Language](https://docs.swift.org/swift-book/) — the free, official book by Apple.\n- [Hacking with Swift](https://www.hackingwithswift.com/) — practical Swift tutorials and projects.\n- [Swift by Sundell](https://swiftbysundell.com/) — articles and podcasts on Swift best practices.\n"
+ },
+ "lessons": [
+  {
+   "id": "hello-world",
+   "title": "Hello, World!",
+   "chapterId": "basics",
+   "content": "## Your First Swift Program\n\nIn Swift, `print()` outputs text to the console, followed by a newline:\n\n```swift\nprint(\"Hello, World!\")\n```\n\nYou can print multiple values by separating them with commas — Swift will join them with spaces:\n\n```swift\nprint(\"The answer is\", 42)\n// The answer is 42\n```\n\n### Comments\n\nSingle-line comments start with `//`, multi-line use `/* ... */`:\n\n```swift\n// This is a comment\nprint(\"code\") // inline comment\n```\n\n### Your Task\n\nPrint exactly `Hello, World!`.",
+   "starterCode": "print(\"Hello, World!\")\n",
+   "solution": "print(\"Hello, World!\")\n",
+   "tests": [
+    {
+     "name": "prints Hello, World!",
+     "expected": "Hello, World!\n"
+    }
+   ]
+  },
+  {
+   "id": "variables",
+   "title": "Variables & Constants",
+   "chapterId": "basics",
+   "content": "## Variables and Constants\n\nSwift uses `let` for constants and `var` for variables:\n\n```swift\nlet pi = 3.14159     // constant — cannot be changed\nvar count = 0        // variable — can be changed\ncount = 10\n```\n\nSwift infers the type from the initial value. You can also annotate explicitly:\n\n```swift\nlet name: String = \"Alice\"\nvar age: Int = 30\n```\n\n### Basic Types\n\n| Type | Example |\n|------|---------|\n| `Int` | `42` |\n| `Double` | `3.14` |\n| `String` | `\"hello\"` |\n| `Bool` | `true`, `false` |\n\n### Your Task\n\nCreate a constant `x` with value `10`, a variable `y` with value `5`, then set `y` to `y + x` and print `y`.",
+   "starterCode": "let x = 10\nvar y = 5\ny = y + x\nprint(y)\n",
+   "solution": "let x = 10\nvar y = 5\ny = y + x\nprint(y)\n",
+   "tests": [
+    {
+     "name": "prints 15",
+     "expected": "15\n"
+    }
+   ]
+  },
+  {
+   "id": "string-interpolation",
+   "title": "String Interpolation",
+   "chapterId": "basics",
+   "content": "## String Interpolation\n\nSwift lets you embed values directly inside strings using `\\(expr)`:\n\n```swift\nlet name = \"Alice\"\nlet age = 30\nprint(\"Hello, \\(name)! You are \\(age) years old.\")\n// Hello, Alice! You are 30 years old.\n```\n\nAny expression works inside the parentheses:\n\n```swift\nlet a = 3\nlet b = 4\nprint(\"\\(a) + \\(b) = \\(a + b)\")\n// 3 + 4 = 7\n```\n\n### Your Task\n\nWrite a function `greet` that takes a name (String) and an age (Int), and returns the greeting string `\"Hello, <name>! You are <age> years old.\"` using string interpolation. Then call it and print the result.",
+   "starterCode": "func greet(_ name: String, _ age: Int) -> String {\n    return \"Hello, \\(name)! You are \\(age) years old.\"\n}\n\nprint(greet(\"Alice\", 30))\n",
+   "solution": "func greet(_ name: String, _ age: Int) -> String {\n    return \"Hello, \\(name)! You are \\(age) years old.\"\n}\n\nprint(greet(\"Alice\", 30))\n",
+   "tests": [
+    {
+     "name": "greet Alice 30",
+     "expected": "Hello, Alice! You are 30 years old.\n",
+     "code": "{{FUNC}}\nprint(greet(\"Alice\", 30))\n"
+    },
+    {
+     "name": "greet Bob 25",
+     "expected": "Hello, Bob! You are 25 years old.\n",
+     "code": "{{FUNC}}\nprint(greet(\"Bob\", 25))\n"
+    }
+   ]
+  },
+  {
+   "id": "conditionals",
+   "title": "Conditionals",
+   "chapterId": "basics",
+   "content": "## Conditionals\n\nSwift `if`/`else if`/`else` work like most languages:\n\n```swift\nlet score = 85\n\nif score >= 90 {\n    print(\"A\")\n} else if score >= 80 {\n    print(\"B\")\n} else {\n    print(\"C\")\n}\n// B\n```\n\n### Comparison Operators\n\n`==`, `!=`, `<`, `>`, `<=`, `>=`\n\n### Logical Operators\n\n`&&` (and), `||` (or), `!` (not)\n\n### Your Task\n\nWrite a function `sign` that takes an `Int` and returns:\n- `\"positive\"` if the number is greater than 0\n- `\"negative\"` if less than 0\n- `\"zero\"` if equal to 0",
+   "starterCode": "func sign(_ n: Int) -> String {\n    if n > 0 {\n        return \"positive\"\n    } else if n < 0 {\n        return \"negative\"\n    } else {\n        return \"zero\"\n    }\n}\n\nprint(sign(5))\nprint(sign(-3))\nprint(sign(0))\n",
+   "solution": "func sign(_ n: Int) -> String {\n    if n > 0 {\n        return \"positive\"\n    } else if n < 0 {\n        return \"negative\"\n    } else {\n        return \"zero\"\n    }\n}\n\nprint(sign(5))\nprint(sign(-3))\nprint(sign(0))\n",
+   "tests": [
+    {
+     "name": "positive number",
+     "expected": "positive\n",
+     "code": "{{FUNC}}\nprint(sign(5))\n"
+    },
+    {
+     "name": "negative number",
+     "expected": "negative\n",
+     "code": "{{FUNC}}\nprint(sign(-3))\n"
+    },
+    {
+     "name": "zero",
+     "expected": "zero\n",
+     "code": "{{FUNC}}\nprint(sign(0))\n"
+    }
+   ]
+  },
+  {
+   "id": "switch",
+   "title": "Switch",
+   "chapterId": "basics",
+   "content": "## Switch Statements\n\nSwift's `switch` is more powerful than C's. Cases don't fall through by default, and no explicit `break` is needed:\n\n```swift\nlet day = 3\n\nswitch day {\ncase 1:\n    print(\"Monday\")\ncase 2:\n    print(\"Tuesday\")\ncase 3:\n    print(\"Wednesday\")\ndefault:\n    print(\"Other\")\n}\n// Wednesday\n```\n\n### Multiple Values Per Case\n\n```swift\nswitch month {\ncase 12, 1, 2:\n    print(\"winter\")\ncase 3, 4, 5:\n    print(\"spring\")\ndefault:\n    print(\"other\")\n}\n```\n\n### Your Task\n\nWrite a function `season` that takes a month number (1-12) and returns the season:\n- `\"winter\"` for months 12, 1, 2\n- `\"spring\"` for months 3, 4, 5\n- `\"summer\"` for months 6, 7, 8\n- `\"autumn\"` for months 9, 10, 11",
+   "starterCode": "func season(_ month: Int) -> String {\n    switch month {\n    case 12, 1, 2:\n        return \"winter\"\n    case 3, 4, 5:\n        return \"spring\"\n    case 6, 7, 8:\n        return \"summer\"\n    default:\n        return \"autumn\"\n    }\n}\n\nprint(season(1))\nprint(season(4))\nprint(season(7))\nprint(season(10))\n",
+   "solution": "func season(_ month: Int) -> String {\n    switch month {\n    case 12, 1, 2:\n        return \"winter\"\n    case 3, 4, 5:\n        return \"spring\"\n    case 6, 7, 8:\n        return \"summer\"\n    default:\n        return \"autumn\"\n    }\n}\n\nprint(season(1))\nprint(season(4))\nprint(season(7))\nprint(season(10))\n",
+   "tests": [
+    {
+     "name": "January is winter",
+     "expected": "winter\n",
+     "code": "{{FUNC}}\nprint(season(1))\n"
+    },
+    {
+     "name": "April is spring",
+     "expected": "spring\n",
+     "code": "{{FUNC}}\nprint(season(4))\n"
+    },
+    {
+     "name": "July is summer",
+     "expected": "summer\n",
+     "code": "{{FUNC}}\nprint(season(7))\n"
+    },
+    {
+     "name": "October is autumn",
+     "expected": "autumn\n",
+     "code": "{{FUNC}}\nprint(season(10))\n"
+    }
+   ]
+  },
+  {
+   "id": "loops",
+   "title": "Loops",
+   "chapterId": "basics",
+   "content": "## Loops\n\n### For-In Loops\n\nSwift uses `for x in range` syntax. Ranges are created with `...` (inclusive) or `..<` (exclusive upper bound):\n\n```swift\n// 1 through 5 (inclusive)\nfor i in 1...5 {\n    print(i)\n}\n\n// 0 through 4 (exclusive upper bound)\nfor i in 0..<5 {\n    print(i)\n}\n```\n\n### While Loops\n\n```swift\nvar n = 1\nwhile n < 100 {\n    n *= 2\n}\nprint(n) // 128\n```\n\n### Your Task\n\nWrite a function `sumTo` that takes an `Int` `n` and returns the sum of all integers from 1 to `n` (inclusive), using a `for` loop.",
+   "starterCode": "func sumTo(_ n: Int) -> Int {\n    var total = 0\n    for i in 1...n {\n        total += i\n    }\n    return total\n}\n\nprint(sumTo(5))\nprint(sumTo(10))\n",
+   "solution": "func sumTo(_ n: Int) -> Int {\n    var total = 0\n    for i in 1...n {\n        total += i\n    }\n    return total\n}\n\nprint(sumTo(5))\nprint(sumTo(10))\n",
+   "tests": [
+    {
+     "name": "sum 1 to 5",
+     "expected": "15\n",
+     "code": "{{FUNC}}\nprint(sumTo(5))\n"
+    },
+    {
+     "name": "sum 1 to 10",
+     "expected": "55\n",
+     "code": "{{FUNC}}\nprint(sumTo(10))\n"
+    }
+   ]
+  },
+  {
+   "id": "arrays",
+   "title": "Arrays",
+   "chapterId": "collections",
+   "content": "## Arrays\n\nSwift arrays are ordered collections of values of the same type:\n\n```swift\nvar nums = [1, 2, 3, 4, 5]\nvar names = [\"Alice\", \"Bob\", \"Charlie\"]\n```\n\n### Common Operations\n\n```swift\nnums.append(6)          // add to end\nprint(nums.count)       // number of elements\nprint(nums[0])          // access by index (first = 0)\nnums[0] = 10            // modify element\n```\n\n### Iterating\n\n```swift\nfor num in nums {\n    print(num)\n}\n```\n\n### Your Task\n\nWrite a function `sum` that takes an array of integers and returns their sum.",
+   "starterCode": "func sum(_ nums: [Int]) -> Int {\n    var total = 0\n    for n in nums {\n        total += n\n    }\n    return total\n}\n\nprint(sum([1, 2, 3, 4, 5]))\n",
+   "solution": "func sum(_ nums: [Int]) -> Int {\n    var total = 0\n    for n in nums {\n        total += n\n    }\n    return total\n}\n\nprint(sum([1, 2, 3, 4, 5]))\n",
+   "tests": [
+    {
+     "name": "sum [1,2,3,4,5]",
+     "expected": "15\n",
+     "code": "{{FUNC}}\nprint(sum([1, 2, 3, 4, 5]))\n"
+    },
+    {
+     "name": "sum [10, 20, 30]",
+     "expected": "60\n",
+     "code": "{{FUNC}}\nprint(sum([10, 20, 30]))\n"
+    },
+    {
+     "name": "sum empty array",
+     "expected": "0\n",
+     "code": "{{FUNC}}\nprint(sum([]))\n"
+    }
+   ]
+  },
+  {
+   "id": "dictionaries",
+   "title": "Dictionaries",
+   "chapterId": "collections",
+   "content": "## Dictionaries\n\nDictionaries store key-value pairs:\n\n```swift\nvar scores = [\"Alice\": 95, \"Bob\": 82, \"Charlie\": 78]\n```\n\n### Accessing Values\n\nDictionary lookups return an optional because the key might not exist:\n\n```swift\nlet aliceScore = scores[\"Alice\"] ?? 0   // 95\nlet daveScore = scores[\"Dave\"] ?? 0     // 0 (default)\n```\n\n### Adding and Updating\n\n```swift\nscores[\"Dave\"] = 91     // add new entry\nscores[\"Alice\"] = 100   // update existing\n```\n\n### Iterating\n\n```swift\nfor (name, score) in scores {\n    print(\"\\(name): \\(score)\")\n}\n```\n\n### Your Task\n\nWrite a function `countFrequency` that takes an array of strings and a target string, and returns how many times the target appears in the array.",
+   "starterCode": "func countFrequency(_ words: [String], _ target: String) -> Int {\n    var count = 0\n    for word in words {\n        if word == target {\n            count += 1\n        }\n    }\n    return count\n}\n\nprint(countFrequency([\"apple\", \"banana\", \"apple\", \"cherry\", \"apple\"], \"apple\"))\n",
+   "solution": "func countFrequency(_ words: [String], _ target: String) -> Int {\n    var count = 0\n    for word in words {\n        if word == target {\n            count += 1\n        }\n    }\n    return count\n}\n\nprint(countFrequency([\"apple\", \"banana\", \"apple\", \"cherry\", \"apple\"], \"apple\"))\n",
+   "tests": [
+    {
+     "name": "apple appears 3 times",
+     "expected": "3\n",
+     "code": "{{FUNC}}\nprint(countFrequency([\"apple\", \"banana\", \"apple\", \"cherry\", \"apple\"], \"apple\"))\n"
+    },
+    {
+     "name": "banana appears 1 time",
+     "expected": "1\n",
+     "code": "{{FUNC}}\nprint(countFrequency([\"apple\", \"banana\", \"apple\", \"cherry\", \"apple\"], \"banana\"))\n"
+    },
+    {
+     "name": "grape appears 0 times",
+     "expected": "0\n",
+     "code": "{{FUNC}}\nprint(countFrequency([\"apple\", \"banana\", \"apple\", \"cherry\", \"apple\"], \"grape\"))\n"
+    }
+   ]
+  },
+  {
+   "id": "optionals",
+   "title": "Optionals",
+   "chapterId": "collections",
+   "content": "## Optionals\n\nAn optional represents a value that may or may not exist. You declare it by appending `?` to the type:\n\n```swift\nvar name: String? = \"Alice\"\nname = nil  // now it has no value\n```\n\n### Nil-Coalescing Operator\n\nUse `??` to provide a default value when an optional is `nil`:\n\n```swift\nlet displayName = name ?? \"Anonymous\"\n```\n\n### Optional Binding\n\nUse `if let` to safely unwrap an optional:\n\n```swift\nif let unwrapped = name {\n    print(\"Hello, \\(unwrapped)\")\n} else {\n    print(\"No name\")\n}\n```\n\n### Returning Optionals\n\nFunctions can return optionals to signal possible failure:\n\n```swift\nfunc findFirst(_ nums: [Int], _ target: Int) -> Int? {\n    for (i, n) in nums.enumerated() {\n        if n == target { return i }\n    }\n    return nil\n}\n```\n\n### Your Task\n\nWrite a function `safeDivide` that takes two integers `a` and `b`, and returns `a / b` as an `Int?`. Return `nil` if `b` is zero.",
+   "starterCode": "func safeDivide(_ a: Int, _ b: Int) -> Int? {\n    if b == 0 {\n        return nil\n    }\n    return a / b\n}\n\nlet result = safeDivide(10, 2) ?? -1\nprint(result)\n\nlet bad = safeDivide(10, 0) ?? -1\nprint(bad)\n",
+   "solution": "func safeDivide(_ a: Int, _ b: Int) -> Int? {\n    if b == 0 {\n        return nil\n    }\n    return a / b\n}\n\nlet result = safeDivide(10, 2) ?? -1\nprint(result)\n\nlet bad = safeDivide(10, 0) ?? -1\nprint(bad)\n",
+   "tests": [
+    {
+     "name": "10 / 2 = 5",
+     "expected": "5\n",
+     "code": "{{FUNC}}\nlet r = safeDivide(10, 2) ?? -1\nprint(r)\n"
+    },
+    {
+     "name": "division by zero returns nil",
+     "expected": "-1\n",
+     "code": "{{FUNC}}\nlet r = safeDivide(10, 0) ?? -1\nprint(r)\n"
+    }
+   ]
+  },
+  {
+   "id": "closures",
+   "title": "Closures",
+   "chapterId": "functional",
+   "content": "## Closures\n\nClosures are self-contained blocks of functionality that can be passed around. In Swift, functions are first-class values — they can be stored in variables and passed as arguments:\n\n```swift\nlet double = { (x: Int) -> Int in x * 2 }\nprint(double(5))  // 10\n```\n\n### Closures as Function Parameters\n\n```swift\nfunc applyTwice(_ f: (Int) -> Int, _ x: Int) -> Int {\n    return f(f(x))\n}\n\nprint(applyTwice({ n in n + 3 }, 10))  // 16\n```\n\n### Trailing Closure Syntax\n\nWhen a closure is the last argument, you can place it outside the parentheses:\n\n```swift\napplyTwice(10) { n in n + 3 }  // 16\n```\n\n### Your Task\n\nWrite a function `applyTwice` that takes a function `f: (Int) -> Int` and an integer `x`, and returns the result of applying `f` to `x` twice (i.e., `f(f(x))`).",
+   "starterCode": "func applyTwice(_ f: (Int) -> Int, _ x: Int) -> Int {\n    return f(f(x))\n}\n\nprint(applyTwice({ n in n * 2 }, 3))\nprint(applyTwice({ n in n + 10 }, 5))\n",
+   "solution": "func applyTwice(_ f: (Int) -> Int, _ x: Int) -> Int {\n    return f(f(x))\n}\n\nprint(applyTwice({ n in n * 2 }, 3))\nprint(applyTwice({ n in n + 10 }, 5))\n",
+   "tests": [
+    {
+     "name": "double 3 twice = 12",
+     "expected": "12\n",
+     "code": "{{FUNC}}\nprint(applyTwice({ n in n * 2 }, 3))\n"
+    },
+    {
+     "name": "add 10 twice to 5 = 25",
+     "expected": "25\n",
+     "code": "{{FUNC}}\nprint(applyTwice({ n in n + 10 }, 5))\n"
+    }
+   ]
+  },
+  {
+   "id": "higher-order",
+   "title": "Higher-Order Functions",
+   "chapterId": "functional",
+   "content": "## Higher-Order Functions\n\nSwift arrays have powerful built-in higher-order functions:\n\n### map — transform each element\n\n```swift\nlet nums = [1, 2, 3, 4]\nlet doubled = nums.map { $0 * 2 }  // [2, 4, 6, 8]\n```\n\n### filter — keep elements matching a predicate\n\n```swift\nlet evens = nums.filter { $0 % 2 == 0 }  // [2, 4]\n```\n\n### reduce — combine all elements into one value\n\n```swift\nlet total = nums.reduce(0) { $0 + $1 }  // 10\n```\n\n### Chaining\n\n```swift\nlet result = nums.filter { $0 % 2 == 0 }.map { $0 * $0 }  // [4, 16]\n```\n\nThe shorthand `$0`, `$1`, etc. refer to the first and second closure arguments.\n\n### Your Task\n\nWrite a function `sumOfSquaresOfEvens` that takes an array of integers and returns the sum of the squares of all even numbers. Use `filter`, `map`, and `reduce`.",
+   "starterCode": "func sumOfSquaresOfEvens(_ nums: [Int]) -> Int {\n    return nums.filter { $0 % 2 == 0 }.map { $0 * $0 }.reduce(0) { $0 + $1 }\n}\n\nprint(sumOfSquaresOfEvens([1, 2, 3, 4, 5]))\n",
+   "solution": "func sumOfSquaresOfEvens(_ nums: [Int]) -> Int {\n    return nums.filter { $0 % 2 == 0 }.map { $0 * $0 }.reduce(0) { $0 + $1 }\n}\n\nprint(sumOfSquaresOfEvens([1, 2, 3, 4, 5]))\n",
+   "tests": [
+    {
+     "name": "[1,2,3,4,5] → 20",
+     "expected": "20\n",
+     "code": "{{FUNC}}\nprint(sumOfSquaresOfEvens([1, 2, 3, 4, 5]))\n"
+    },
+    {
+     "name": "[2,4,6] → 56",
+     "expected": "56\n",
+     "code": "{{FUNC}}\nprint(sumOfSquaresOfEvens([2, 4, 6]))\n"
+    },
+    {
+     "name": "[1,3,5] → 0",
+     "expected": "0\n",
+     "code": "{{FUNC}}\nprint(sumOfSquaresOfEvens([1, 3, 5]))\n"
+    }
+   ]
+  },
+  {
+   "id": "structs",
+   "title": "Structs",
+   "chapterId": "types",
+   "content": "## Structs\n\nStructs are value types that group related data and behavior:\n\n```swift\nstruct Point {\n    var x: Int\n    var y: Int\n\n    func distanceFromOrigin() -> Double {\n        return Double(x * x + y * y)\n    }\n}\n\nlet p = Point(x: 3, y: 4)\nprint(p.x)  // 3\n```\n\n### Memberwise Initializer\n\nSwift automatically generates an initializer from the properties:\n\n```swift\nlet p = Point(x: 3, y: 4)  // free memberwise init\n```\n\n### Mutating Methods\n\nStructs are value types, so methods that modify properties must be marked `mutating`:\n\n```swift\nstruct Counter {\n    var count = 0\n    mutating func increment() { count += 1 }\n}\n```\n\n### Your Task\n\nCreate a `Rectangle` struct with `width` and `height` (both `Int`), and two methods:\n- `area() -> Int` — returns `width * height`\n- `perimeter() -> Int` — returns `2 * (width + height)`",
+   "starterCode": "struct Rectangle {\n    var width: Int\n    var height: Int\n\n    func area() -> Int {\n        return width * height\n    }\n\n    func perimeter() -> Int {\n        return 2 * (width + height)\n    }\n}\n\nlet rect = Rectangle(width: 5, height: 4)\nprint(rect.area())\nprint(rect.perimeter())\n",
+   "solution": "struct Rectangle {\n    var width: Int\n    var height: Int\n\n    func area() -> Int {\n        return width * height\n    }\n\n    func perimeter() -> Int {\n        return 2 * (width + height)\n    }\n}\n\nlet rect = Rectangle(width: 5, height: 4)\nprint(rect.area())\nprint(rect.perimeter())\n",
+   "tests": [
+    {
+     "name": "area of 5x4",
+     "expected": "20\n",
+     "code": "{{FUNC}}\nlet r = Rectangle(width: 5, height: 4)\nprint(r.area())\n"
+    },
+    {
+     "name": "perimeter of 5x4",
+     "expected": "18\n",
+     "code": "{{FUNC}}\nlet r = Rectangle(width: 5, height: 4)\nprint(r.perimeter())\n"
+    },
+    {
+     "name": "area of 3x7",
+     "expected": "21\n",
+     "code": "{{FUNC}}\nlet r = Rectangle(width: 3, height: 7)\nprint(r.area())\n"
+    }
+   ]
+  },
+  {
+   "id": "enums",
+   "title": "Enums",
+   "chapterId": "types",
+   "content": "## Enums\n\nEnums define a type with a fixed set of cases:\n\n```swift\nenum Direction {\n    case north\n    case south\n    case east\n    case west\n}\n\nlet dir = Direction.north\n```\n\n### Raw Values\n\nEnums can have raw values of any type:\n\n```swift\nenum Planet: String {\n    case mercury = \"Mercury\"\n    case venus   = \"Venus\"\n    case earth   = \"Earth\"\n}\n\nprint(Planet.earth.rawValue)  // Earth\n```\n\n### Switching on Enums\n\n```swift\nswitch dir {\ncase .north:\n    print(\"Going north\")\ncase .south:\n    print(\"Going south\")\ndefault:\n    print(\"Going elsewhere\")\n}\n```\n\n### Your Task\n\nDefine an enum `Planet` with `String` raw values for `mercury`, `venus`, `earth`, `mars`. Then write a function `describe` that takes a `Planet` and returns a string like `\"Earth is a planet.\"`.",
+   "starterCode": "enum Planet: String {\n    case mercury = \"Mercury\"\n    case venus = \"Venus\"\n    case earth = \"Earth\"\n    case mars = \"Mars\"\n}\n\nfunc describe(_ p: Planet) -> String {\n    return \"\\(p.rawValue) is a planet.\"\n}\n\nprint(describe(Planet.earth))\nprint(describe(Planet.mars))\n",
+   "solution": "enum Planet: String {\n    case mercury = \"Mercury\"\n    case venus = \"Venus\"\n    case earth = \"Earth\"\n    case mars = \"Mars\"\n}\n\nfunc describe(_ p: Planet) -> String {\n    return \"\\(p.rawValue) is a planet.\"\n}\n\nprint(describe(Planet.earth))\nprint(describe(Planet.mars))\n",
+   "tests": [
+    {
+     "name": "describe Earth",
+     "expected": "Earth is a planet.\n",
+     "code": "{{FUNC}}\nprint(describe(Planet.earth))\n"
+    },
+    {
+     "name": "describe Mars",
+     "expected": "Mars is a planet.\n",
+     "code": "{{FUNC}}\nprint(describe(Planet.mars))\n"
+    },
+    {
+     "name": "describe Mercury",
+     "expected": "Mercury is a planet.\n",
+     "code": "{{FUNC}}\nprint(describe(Planet.mercury))\n"
+    }
+   ]
+  },
+  {
+   "id": "classes",
+   "title": "Classes",
+   "chapterId": "types",
+   "content": "## Classes\n\nClasses are reference types (unlike structs which are value types). Multiple variables can refer to the same instance:\n\n```swift\nclass Animal {\n    var name: String\n\n    init(_ name: String) {\n        self.name = name\n    }\n\n    func speak() -> String {\n        return \"...\"\n    }\n}\n\nlet a = Animal(\"Dog\")\nprint(a.speak())  // ...\n```\n\n### Inheritance\n\n```swift\nclass Dog: Animal {\n    override func speak() -> String {\n        return \"Woof!\"\n    }\n}\n\nlet d = Dog(\"Rex\")\nprint(d.speak())  // Woof!\n```\n\n### Your Task\n\nCreate a `Counter` class with:\n- A stored property `count` initialized to 0\n- An `increment()` method that adds 1 to `count`\n- A `value()` method that returns the current `count`",
+   "starterCode": "class Counter {\n    var count = 0\n\n    func increment() {\n        count += 1\n    }\n\n    func value() -> Int {\n        return count\n    }\n}\n\nlet c = Counter()\nc.increment()\nc.increment()\nc.increment()\nprint(c.value())\n",
+   "solution": "class Counter {\n    var count = 0\n\n    func increment() {\n        count += 1\n    }\n\n    func value() -> Int {\n        return count\n    }\n}\n\nlet c = Counter()\nc.increment()\nc.increment()\nc.increment()\nprint(c.value())\n",
+   "tests": [
+    {
+     "name": "counter after 3 increments",
+     "expected": "3\n",
+     "code": "{{FUNC}}\nlet c = Counter()\nc.increment()\nc.increment()\nc.increment()\nprint(c.value())\n"
+    },
+    {
+     "name": "counter starts at 0",
+     "expected": "0\n",
+     "code": "{{FUNC}}\nlet c = Counter()\nprint(c.value())\n"
+    }
+   ]
+  },
+  {
+   "id": "protocols",
+   "title": "Protocols",
+   "chapterId": "types",
+   "content": "## Protocols\n\nA protocol defines a blueprint of methods and properties that conforming types must implement — similar to interfaces in other languages:\n\n```swift\nprotocol Greetable {\n    func greet() -> String\n}\n\nclass Person: Greetable {\n    var name: String\n    init(_ name: String) { self.name = name }\n    func greet() -> String { return \"Hello, I'm \\(name)\" }\n}\n```\n\n### Protocol as a Type\n\nYou can use a protocol as a type to write polymorphic code:\n\n```swift\nfunc introduce(_ g: Greetable) {\n    print(g.greet())\n}\n```\n\n### Structs Can Conform Too\n\n```swift\nstruct Robot: Greetable {\n    func greet() -> String { return \"Beep boop.\" }\n}\n```\n\n### Your Task\n\nDefine a `Shape` protocol with an `area() -> Int` method. Then create a `Circle` class that conforms to `Shape` and has an `init(_ radius: Int)`. The area should be `radius * radius * 3` (integer approximation of π×r²).",
+   "starterCode": "protocol Shape {\n    func area() -> Int\n}\n\nclass Circle: Shape {\n    var radius: Int\n\n    init(_ radius: Int) {\n        self.radius = radius\n    }\n\n    func area() -> Int {\n        return radius * radius * 3\n    }\n}\n\nlet c = Circle(5)\nprint(c.area())\n",
+   "solution": "protocol Shape {\n    func area() -> Int\n}\n\nclass Circle: Shape {\n    var radius: Int\n\n    init(_ radius: Int) {\n        self.radius = radius\n    }\n\n    func area() -> Int {\n        return radius * radius * 3\n    }\n}\n\nlet c = Circle(5)\nprint(c.area())\n",
+   "tests": [
+    {
+     "name": "circle radius 5 area",
+     "expected": "75\n",
+     "code": "{{FUNC}}\nlet c = Circle(5)\nprint(c.area())\n"
+    },
+    {
+     "name": "circle radius 3 area",
+     "expected": "27\n",
+     "code": "{{FUNC}}\nlet c = Circle(3)\nprint(c.area())\n"
+    }
+   ]
+  }
+ ]
+}

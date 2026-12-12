@@ -1,0 +1,507 @@
+{
+ "id": "algo-trading",
+ "title": "algo-trading",
+ "description": "Learn why Algorithmic Trading in Python is worth learning and what this interactive course covers.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><rect x=\"4\" y=\"18\" width=\"5\" height=\"10\" rx=\"1\" fill=\"#10b981\"></rect><rect x=\"11\" y=\"12\" width=\"5\" height=\"16\" rx=\"1\" fill=\"#10b981\"></rect><rect x=\"18\" y=\"6\" width=\"5\" height=\"22\" rx=\"1\" fill=\"#10b981\"></rect><polyline points=\"6,16 13,10 20,4\" stroke=\"#10b981\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></polyline></svg>",
+ "language": "python",
+ "runtimeLabel": "Python runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "signals",
+   "title": "Signals & Indicators"
+  },
+  {
+   "id": "trend-following",
+   "title": "Trend Following"
+  },
+  {
+   "id": "mean-reversion",
+   "title": "Mean Reversion"
+  },
+  {
+   "id": "backtesting",
+   "title": "Backtesting"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why Algorithmic Trading?\n\nAlgorithmic trading is the practice of using computer programs to execute trading strategies automatically. Nearly all professional trading today is algorithmic — from high-frequency market making to systematic hedge funds. Understanding the mathematics and code behind these strategies gives you a window into one of the most quantitative fields in finance.\n\nThis course teaches algorithmic trading by implementing everything from scratch in pure Python. No pandas, no numpy, no scipy — just the mathematics expressed as functions. Each lesson introduces one concept, explains the financial intuition, and asks you to write the implementation.\n\nYou will build:\n\n- **Moving Averages** — Simple and exponential moving averages; the building blocks of all technical indicators\n- **Bollinger Bands** — Volatility envelopes using rolling mean and standard deviation\n- **RSI** — Relative Strength Index; a momentum oscillator ranging from 0 to 100\n- **MACD** — Moving Average Convergence Divergence; a trend-following momentum indicator\n- **SMA Crossover** — The classic trend-following signal: buy when fast crosses above slow\n- **Momentum Strategy** — Return over a lookback period; buy winners, short losers\n- **Trend Following Returns** — Simulate strategy P&L using momentum signals\n- **Z-Score Mean Reversion** — Rolling z-score to identify statistical extremes\n- **Pairs Trading** — Spread between correlated assets; trade the divergence from equilibrium\n- **Portfolio Rebalancing** — Compute trades needed to return to target weights\n- **Backtest Engine** — Simulate a trading strategy on historical prices, tracking cash and position\n- **Slippage & Transaction Costs** — Model the real-world impact of market impact and commissions\n- **Sharpe Ratio** — The canonical risk-adjusted performance metric; annualized via sqrt(252)\n- **Walk-Forward Validation** — Time-series cross-validation that prevents look-ahead bias\n- **Kelly Criterion** — Optimal position sizing to maximize long-term geometric growth"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## What's Next\n\nYou have implemented the core toolkit of quantitative trading strategies. Here are natural next steps:\n\n- **Backtesting Frameworks** — Apply your knowledge to Backtrader or Zipline to run backtests on real historical data with more realistic market simulation.\n- **Portfolio Theory** — Explore mean-variance optimization, the efficient frontier, and factor models (Fama-French).\n- **Options Pricing** — Learn Black-Scholes, the Greeks, and delta hedging — the mathematics of derivatives.\n- **Time Series Analysis** — ARIMA, GARCH, cointegration tests (Engle-Granger, Johansen), and the Kalman filter for dynamic hedge ratios.\n- **Machine Learning for Trading** — Feature engineering from technical indicators, cross-validation for financial data, and regime detection.\n\n## Resources\n\n- **Quantitative Trading** by Ernest Chan — Practical guide to building systematic strategies; excellent treatment of backtesting pitfalls.\n- **Advances in Financial Machine Learning** by Marcos López de Prado — State-of-the-art techniques for applying ML to financial data.\n- **Algorithmic Trading and DMA** by Barry Johnson — Deep dive into market microstructure, execution, and transaction cost analysis.\n- **Active Portfolio Management** by Grinold & Kahn — The foundational text on quantitative active management and the fundamental law of active management.\n- **Options, Futures, and Other Derivatives** by John Hull — The standard reference for derivatives pricing and risk management.\n"
+ },
+ "lessons": [
+  {
+   "id": "moving-averages",
+   "title": "Simple & Exponential Moving Averages",
+   "chapterId": "signals",
+   "content": "## Simple & Exponential Moving Averages\n\nMoving averages smooth out price data to identify trends. They are the foundation of most technical indicators.\n\n### Simple Moving Average (SMA)\n\nThe SMA over a window of size `w` at time `t` is the arithmetic mean of the last `w` prices:\n\n```\nSMA[t] = (prices[t] + prices[t-1] + ... + prices[t-w+1]) / w\n```\n\nThe first `w - 1` values are `None` because there is not enough data yet.\n\n### Exponential Moving Average (EMA)\n\nThe EMA applies an exponentially decaying weight to past prices using a smoothing factor `alpha`:\n\n```\nEMA[0] = prices[0]\nEMA[t] = alpha * prices[t] + (1 - alpha) * EMA[t-1]\n```\n\nHigher `alpha` gives more weight to recent prices.\n\n### Task\n\nImplement:\n- `sma(prices, window)` — returns a list where the first `window - 1` elements are `None` and subsequent elements are the rolling mean.\n- `ema(prices, alpha)` — returns the exponential moving average starting from `prices[0]`.",
+   "starterCode": "def sma(prices, window):\n    result = [None] * (window - 1)\n    # TODO: append rolling mean for each valid window\n    return result\n\ndef ema(prices, alpha):\n    result = [prices[0]]\n    # TODO: apply EMA formula for each subsequent price\n    return result",
+   "solution": "def sma(prices, window):\n    result = [None] * (window - 1)\n    for i in range(window - 1, len(prices)):\n        result.append(sum(prices[i - window + 1:i + 1]) / window)\n    return result\n\ndef ema(prices, alpha):\n    result = [prices[0]]\n    for t in range(1, len(prices)):\n        result.append(alpha * prices[t] + (1 - alpha) * result[-1])\n    return result",
+   "tests": [
+    {
+     "name": "sma([10,11,12,13,14,15], 3) — first two are None",
+     "code": "{{FUNC}}\nresult = sma([10, 11, 12, 13, 14, 15], 3)\nprint(result[0] is None, result[1] is None)",
+     "expected": "True True\n"
+    },
+    {
+     "name": "sma([10,11,12,13,14,15], 3) — rolling values",
+     "code": "{{FUNC}}\nresult = sma([10, 11, 12, 13, 14, 15], 3)\nprint([round(x, 4) if x is not None else None for x in result])",
+     "expected": "[None, None, 11.0, 12.0, 13.0, 14.0]\n"
+    },
+    {
+     "name": "ema([10,11,12,13,14,15], 0.3) — first value equals prices[0]",
+     "code": "{{FUNC}}\nresult = ema([10, 11, 12, 13, 14, 15], 0.3)\nprint(round(result[0], 4))",
+     "expected": "10\n"
+    },
+    {
+     "name": "ema([10,11,12,13,14,15], 0.3) — last value",
+     "code": "{{FUNC}}\nresult = ema([10, 11, 12, 13, 14, 15], 0.3)\nprint(round(result[-1], 4))",
+     "expected": "13.0588\n"
+    }
+   ]
+  },
+  {
+   "id": "bollinger-bands",
+   "title": "Bollinger Bands",
+   "chapterId": "signals",
+   "content": "## Bollinger Bands\n\nBollinger Bands are a volatility indicator consisting of three lines:\n- **Middle band**: Simple Moving Average (SMA) over a rolling window\n- **Upper band**: Middle + `n_std` standard deviations\n- **Lower band**: Middle − `n_std` standard deviations\n\nThey help identify overbought or oversold conditions. When prices touch the upper band, the asset may be overbought; when they touch the lower band, it may be oversold.\n\n### Standard Deviation (Population)\n\nFor a window `w` ending at index `t`:\n\n```\nmean = sum(prices[t-w+1:t+1]) / w\nstd  = sqrt(sum((p - mean)^2 for p in window) / w)\n```\n\n### Task\n\nImplement `bollinger_bands(prices, window, n_std=2.0)` that returns a tuple `(upper, middle, lower)`, each a list of the same length as `prices`. The first `window - 1` elements of each list are `None`.",
+   "starterCode": "import math\n\ndef bollinger_bands(prices, window, n_std=2.0):\n    upper = [None] * (window - 1)\n    middle = [None] * (window - 1)\n    lower = [None] * (window - 1)\n    # TODO: compute rolling mean and std, then upper/lower bands\n    return upper, middle, lower",
+   "solution": "import math\n\ndef bollinger_bands(prices, window, n_std=2.0):\n    upper = [None] * (window - 1)\n    middle = [None] * (window - 1)\n    lower = [None] * (window - 1)\n    for i in range(window - 1, len(prices)):\n        window_prices = prices[i - window + 1:i + 1]\n        m = sum(window_prices) / window\n        variance = sum((x - m) ** 2 for x in window_prices) / window\n        std = math.sqrt(variance)\n        middle.append(m)\n        upper.append(m + n_std * std)\n        lower.append(m - n_std * std)\n    return upper, middle, lower",
+   "tests": [
+    {
+     "name": "bollinger_bands — first window-1 values are None",
+     "code": "{{FUNC}}\nu, m, lo = bollinger_bands([10, 11, 12, 13, 14, 15], 3)\nprint(u[0] is None, u[1] is None, m[0] is None, lo[0] is None)",
+     "expected": "True True True True\n"
+    },
+    {
+     "name": "bollinger_bands — middle equals SMA",
+     "code": "{{FUNC}}\nu, m, lo = bollinger_bands([10, 11, 12, 13, 14, 15], 3)\nprint([round(x, 4) if x is not None else None for x in m])",
+     "expected": "[None, None, 11.0, 12.0, 13.0, 14.0]\n"
+    },
+    {
+     "name": "bollinger_bands — upper > middle > lower at index 3",
+     "code": "{{FUNC}}\nu, m, lo = bollinger_bands([10, 11, 12, 13, 14, 15], 3)\nprint(u[3] > m[3] > lo[3])",
+     "expected": "True\n"
+    },
+    {
+     "name": "bollinger_bands — correct values at index 3",
+     "code": "{{FUNC}}\nu, m, lo = bollinger_bands([10, 11, 12, 13, 14, 15], 3)\nprint(round(u[3], 4), round(m[3], 4), round(lo[3], 4))",
+     "expected": "13.633 12.0 10.367\n"
+    }
+   ]
+  },
+  {
+   "id": "rsi",
+   "title": "RSI (Relative Strength Index)",
+   "chapterId": "signals",
+   "content": "## RSI — Relative Strength Index\n\nThe RSI is a momentum oscillator that measures the speed and magnitude of price changes. It ranges from 0 to 100. Values above 70 are typically considered overbought; values below 30 are considered oversold.\n\n### Algorithm\n\nFor each time step `t` (after `window` prices):\n\n1. Compute daily differences: `diff[i] = prices[i] - prices[i-1]`\n2. Separate into gains (`max(0, diff)`) and losses (`max(0, -diff)`)\n3. Compute rolling averages over the window:\n   ```\n   avg_gain = mean of gains in window\n   avg_loss = mean of losses in window\n   ```\n4. RS = avg_gain / avg_loss\n5. RSI = 100 − 100 / (1 + RS)\n\nIf `avg_loss == 0`, RSI = 100.\n\nThe first `window` values are `None` because there is insufficient data.\n\n### Task\n\nImplement `rsi(prices, window=14)` returning a list where the first `window` elements are `None` and the rest are RSI values.",
+   "starterCode": "def rsi(prices, window=14):\n    result = [None] * window\n    gains = []\n    losses = []\n    for i in range(1, len(prices)):\n        diff = prices[i] - prices[i - 1]\n        gains.append(max(0, diff))\n        losses.append(max(0, -diff))\n    # TODO: compute rolling avg_gain/avg_loss and RSI for each valid window\n    return result",
+   "solution": "def rsi(prices, window=14):\n    result = [None] * window\n    gains = []\n    losses = []\n    for i in range(1, len(prices)):\n        diff = prices[i] - prices[i - 1]\n        gains.append(max(0, diff))\n        losses.append(max(0, -diff))\n    for i in range(window - 1, len(prices) - 1):\n        w_gains = gains[i - window + 1:i + 1]\n        w_losses = losses[i - window + 1:i + 1]\n        avg_gain = sum(w_gains) / window\n        avg_loss = sum(w_losses) / window\n        if avg_loss == 0:\n            result.append(100.0)\n        else:\n            rs = avg_gain / avg_loss\n            result.append(100 - 100 / (1 + rs))\n    return result",
+   "tests": [
+    {
+     "name": "rsi — first window values are None",
+     "code": "{{FUNC}}\nresult = rsi([10, 12, 11, 13, 12, 14, 13], window=3)\nprint(result[0] is None, result[1] is None, result[2] is None)",
+     "expected": "True True True\n"
+    },
+    {
+     "name": "rsi — RSI=80 when gains dominate (window=3)",
+     "code": "{{FUNC}}\nresult = rsi([10, 12, 11, 13, 12, 14, 13], window=3)\nprint(round(result[3], 4))",
+     "expected": "80.0\n"
+    },
+    {
+     "name": "rsi — RSI=50 when equal gains and losses (window=3)",
+     "code": "{{FUNC}}\nresult = rsi([10, 12, 11, 13, 12, 14, 13], window=3)\nprint(round(result[4], 4))",
+     "expected": "50.0\n"
+    },
+    {
+     "name": "rsi — RSI=100 on all-gains series (window=3)",
+     "code": "{{FUNC}}\nresult = rsi([10, 11, 12, 13, 14, 15, 16], window=3)\nprint(round(result[3], 4))",
+     "expected": "100.0\n"
+    }
+   ]
+  },
+  {
+   "id": "macd",
+   "title": "MACD",
+   "chapterId": "signals",
+   "content": "## MACD — Moving Average Convergence Divergence\n\nMACD is a trend-following momentum indicator. It consists of three components:\n\n### Components\n\n**MACD Line**: Difference between a fast and slow EMA:\n```\nmacd_line[t] = EMA(fast)[t] - EMA(slow)[t]\n```\n\n**Signal Line**: EMA of the MACD line with a signal period:\n```\nsignal[t] = EMA(macd_line, signal_period)[t]\n```\n\n**Histogram**: Difference between the MACD line and signal line:\n```\nhistogram[t] = macd_line[t] - signal[t]\n```\n\n### EMA Formula\n\nUse `alpha = 2 / (period + 1)` and the standard EMA recurrence starting from `prices[0]`.\n\n### Typical Parameters\n\n- Fast: 12 periods\n- Slow: 26 periods\n- Signal: 9 periods\n\n### Task\n\nImplement:\n- `macd_line(prices, fast=12, slow=26)`\n- `macd_signal(prices, fast=12, slow=26, signal=9)`\n- `macd_histogram(prices, fast=12, slow=26, signal=9)`",
+   "starterCode": "def ema_list(prices, period):\n    alpha = 2.0 / (period + 1)\n    result = [prices[0]]\n    for t in range(1, len(prices)):\n        result.append(alpha * prices[t] + (1 - alpha) * result[-1])\n    return result\n\ndef macd_line(prices, fast=12, slow=26):\n    # TODO: return EMA(fast) - EMA(slow) element-wise\n    pass\n\ndef macd_signal(prices, fast=12, slow=26, signal=9):\n    # TODO: return EMA of macd_line with signal period\n    pass\n\ndef macd_histogram(prices, fast=12, slow=26, signal=9):\n    # TODO: return macd_line - macd_signal element-wise\n    pass",
+   "solution": "def ema_list(prices, period):\n    alpha = 2.0 / (period + 1)\n    result = [prices[0]]\n    for t in range(1, len(prices)):\n        result.append(alpha * prices[t] + (1 - alpha) * result[-1])\n    return result\n\ndef macd_line(prices, fast=12, slow=26):\n    e_fast = ema_list(prices, fast)\n    e_slow = ema_list(prices, slow)\n    return [f - s for f, s in zip(e_fast, e_slow)]\n\ndef macd_signal(prices, fast=12, slow=26, signal=9):\n    ml = macd_line(prices, fast, slow)\n    return ema_list(ml, signal)\n\ndef macd_histogram(prices, fast=12, slow=26, signal=9):\n    ml = macd_line(prices, fast, slow)\n    sig = ema_list(ml, signal)\n    return [m - s for m, s in zip(ml, sig)]",
+   "tests": [
+    {
+     "name": "macd_line — zero when fast equals slow (same period)",
+     "code": "{{FUNC}}\nresult = macd_line([10, 11, 12, 11, 10, 11, 12, 13, 14, 15], fast=3, slow=5)\nprint(round(result[0], 4))",
+     "expected": "0\n"
+    },
+    {
+     "name": "macd_line — last value with fast=3, slow=5",
+     "code": "{{FUNC}}\nresult = macd_line([10, 11, 12, 11, 10, 11, 12, 13, 14, 15], fast=3, slow=5)\nprint(round(result[-1], 4))",
+     "expected": "0.7042\n"
+    },
+    {
+     "name": "macd_signal — last value with fast=3, slow=5, signal=3",
+     "code": "{{FUNC}}\nresult = macd_signal([10, 11, 12, 11, 10, 11, 12, 13, 14, 15], fast=3, slow=5, signal=3)\nprint(round(result[-1], 4))",
+     "expected": "0.5675\n"
+    },
+    {
+     "name": "macd_histogram — last value equals line minus signal",
+     "code": "{{FUNC}}\nprices = [10, 11, 12, 11, 10, 11, 12, 13, 14, 15]\nresult = macd_histogram(prices, fast=3, slow=5, signal=3)\nprint(round(result[-1], 4))",
+     "expected": "0.1367\n"
+    }
+   ]
+  },
+  {
+   "id": "sma-crossover",
+   "title": "SMA Crossover Signal",
+   "chapterId": "trend-following",
+   "content": "## SMA Crossover Signal\n\nThe SMA crossover is one of the simplest and most popular trend-following signals. When a fast-moving average crosses above a slow-moving average, it signals an uptrend (buy). When it crosses below, it signals a downtrend (sell).\n\n### Rules\n\nCompare the fast and slow SMA at consecutive time steps:\n\n- **Signal = 1** (bullish crossover): `fast_sma[t-1] <= slow_sma[t-1]` and `fast_sma[t] > slow_sma[t]`\n- **Signal = -1** (bearish crossover): `fast_sma[t-1] >= slow_sma[t-1]` and `fast_sma[t] < slow_sma[t]`\n- **Signal = 0**: otherwise (including positions where either SMA is `None`)\n\nThe output list has the same length as `prices`.\n\n### Task\n\nImplement `crossover_signal(prices, fast, slow)` that returns a list of signals (`1`, `-1`, or `0`) for each time step.",
+   "starterCode": "def sma(prices, window):\n    result = [None] * (window - 1)\n    for i in range(window - 1, len(prices)):\n        result.append(sum(prices[i - window + 1:i + 1]) / window)\n    return result\n\ndef crossover_signal(prices, fast, slow):\n    fast_sma = sma(prices, fast)\n    slow_sma = sma(prices, slow)\n    signals = []\n    prev_fast = None\n    prev_slow = None\n    # TODO: iterate through SMAs and detect crossovers\n    return signals",
+   "solution": "def sma(prices, window):\n    result = [None] * (window - 1)\n    for i in range(window - 1, len(prices)):\n        result.append(sum(prices[i - window + 1:i + 1]) / window)\n    return result\n\ndef crossover_signal(prices, fast, slow):\n    fast_sma = sma(prices, fast)\n    slow_sma = sma(prices, slow)\n    signals = []\n    prev_fast = None\n    prev_slow = None\n    for i in range(len(prices)):\n        if fast_sma[i] is None or slow_sma[i] is None:\n            signals.append(0)\n        else:\n            if prev_fast is not None and prev_slow is not None:\n                if prev_fast <= prev_slow and fast_sma[i] > slow_sma[i]:\n                    signals.append(1)\n                elif prev_fast >= prev_slow and fast_sma[i] < slow_sma[i]:\n                    signals.append(-1)\n                else:\n                    signals.append(0)\n            else:\n                signals.append(0)\n            prev_fast = fast_sma[i]\n            prev_slow = slow_sma[i]\n    return signals",
+   "tests": [
+    {
+     "name": "crossover_signal — bullish crossover at index 4",
+     "code": "{{FUNC}}\nprices = [10, 9, 8, 9, 10, 11, 12, 11, 10, 9]\nresult = crossover_signal(prices, fast=2, slow=4)\nprint(result[4])",
+     "expected": "1\n"
+    },
+    {
+     "name": "crossover_signal — bearish crossover at index 8",
+     "code": "{{FUNC}}\nprices = [10, 9, 8, 9, 10, 11, 12, 11, 10, 9]\nresult = crossover_signal(prices, fast=2, slow=4)\nprint(result[8])",
+     "expected": "-1\n"
+    },
+    {
+     "name": "crossover_signal — zero where no crossover",
+     "code": "{{FUNC}}\nprices = [10, 9, 8, 9, 10, 11, 12, 11, 10, 9]\nresult = crossover_signal(prices, fast=2, slow=4)\nprint(result[5])",
+     "expected": "0\n"
+    },
+    {
+     "name": "crossover_signal — full signal list",
+     "code": "{{FUNC}}\nprices = [10, 9, 8, 9, 10, 11, 12, 11, 10, 9]\nresult = crossover_signal(prices, fast=2, slow=4)\nprint(result)",
+     "expected": "[0, 0, 0, 0, 1, 0, 0, 0, -1, 0]\n"
+    }
+   ]
+  },
+  {
+   "id": "momentum",
+   "title": "Momentum Strategy",
+   "chapterId": "trend-following",
+   "content": "## Momentum Strategy\n\nMomentum investing is based on the observation that assets that have performed well recently tend to continue performing well in the short term (and vice versa).\n\n### Momentum\n\nThe momentum at time `t` with lookback period `lb` is the return over the lookback window:\n\n```\nmomentum[t] = prices[t] / prices[t - lb] - 1\n```\n\nThe first `lb` values are `None` because there are not enough prior prices.\n\n### Momentum Signal\n\n- **+1** if momentum > 0 (upward trend, go long)\n- **-1** if momentum < 0 (downward trend, go short)\n- **0** if momentum == 0 or None\n\n### Task\n\nImplement:\n- `momentum(prices, lookback)` — returns the momentum series (first `lookback` values are `None`)\n- `momentum_signal(prices, lookback)` — returns `1`, `-1`, or `0` for each time step",
+   "starterCode": "def momentum(prices, lookback):\n    result = [None] * lookback\n    # TODO: compute return over lookback period for each valid index\n    return result\n\ndef momentum_signal(prices, lookback):\n    mom = momentum(prices, lookback)\n    result = []\n    # TODO: map momentum values to 1, -1, or 0\n    return result",
+   "solution": "def momentum(prices, lookback):\n    result = [None] * lookback\n    for t in range(lookback, len(prices)):\n        result.append(prices[t] / prices[t - lookback] - 1)\n    return result\n\ndef momentum_signal(prices, lookback):\n    mom = momentum(prices, lookback)\n    result = []\n    for m in mom:\n        if m is None:\n            result.append(0)\n        elif m > 0:\n            result.append(1)\n        elif m < 0:\n            result.append(-1)\n        else:\n            result.append(0)\n    return result",
+   "tests": [
+    {
+     "name": "momentum — first lookback values are None",
+     "code": "{{FUNC}}\nresult = momentum([100, 102, 101, 105, 103, 108], 2)\nprint(result[0] is None, result[1] is None)",
+     "expected": "True True\n"
+    },
+    {
+     "name": "momentum — correct value at index 2",
+     "code": "{{FUNC}}\nresult = momentum([100, 102, 101, 105, 103, 108], 2)\nprint(round(result[2], 4))",
+     "expected": "0.01\n"
+    },
+    {
+     "name": "momentum_signal — positive momentum gives 1",
+     "code": "{{FUNC}}\nresult = momentum_signal([100, 102, 101, 105, 103, 108], 2)\nprint(result[2], result[3], result[4], result[5])",
+     "expected": "1 1 1 1\n"
+    },
+    {
+     "name": "momentum_signal — negative momentum gives -1",
+     "code": "{{FUNC}}\nresult = momentum_signal([100, 102, 99, 97, 100, 95], 2)\nprint(result[2])",
+     "expected": "-1\n"
+    }
+   ]
+  },
+  {
+   "id": "trend-following-returns",
+   "title": "Trend Following Returns",
+   "chapterId": "trend-following",
+   "content": "## Trend Following Returns\n\nOnce we have a momentum signal, we can compute the strategy's returns. The idea is simple: trade in the direction of the signal, entering positions based on the prior day's signal.\n\n### Algorithm\n\nFor each day `t` from 1 to `len(prices) - 1`:\n\n1. Compute the daily return: `daily_ret = prices[t] / prices[t-1] - 1`\n2. Read the signal from the previous day: `sig = signals[t-1]`\n3. Strategy return: `sig * daily_ret`\n\nThis means:\n- If the signal was `1` (long), we earn the daily return.\n- If the signal was `-1` (short), we earn the negative of the daily return.\n- If the signal was `0` (flat), we earn nothing.\n\nThe result list has length `len(prices) - 1`.\n\n### Task\n\nImplement `trend_returns(prices, lookback)` using the momentum signal from the previous lesson.",
+   "starterCode": "def momentum(prices, lookback):\n    result = [None] * lookback\n    for t in range(lookback, len(prices)):\n        result.append(prices[t] / prices[t - lookback] - 1)\n    return result\n\ndef momentum_signal(prices, lookback):\n    mom = momentum(prices, lookback)\n    result = []\n    for m in mom:\n        if m is None:\n            result.append(0)\n        elif m > 0:\n            result.append(1)\n        elif m < 0:\n            result.append(-1)\n        else:\n            result.append(0)\n    return result\n\ndef trend_returns(prices, lookback):\n    signals = momentum_signal(prices, lookback)\n    returns = []\n    # TODO: compute strategy daily returns using prior-day signal\n    return returns",
+   "solution": "def momentum(prices, lookback):\n    result = [None] * lookback\n    for t in range(lookback, len(prices)):\n        result.append(prices[t] / prices[t - lookback] - 1)\n    return result\n\ndef momentum_signal(prices, lookback):\n    mom = momentum(prices, lookback)\n    result = []\n    for m in mom:\n        if m is None:\n            result.append(0)\n        elif m > 0:\n            result.append(1)\n        elif m < 0:\n            result.append(-1)\n        else:\n            result.append(0)\n    return result\n\ndef trend_returns(prices, lookback):\n    signals = momentum_signal(prices, lookback)\n    returns = []\n    for t in range(1, len(prices)):\n        daily_ret = prices[t] / prices[t - 1] - 1\n        sig = signals[t - 1]\n        returns.append(sig * daily_ret)\n    return returns",
+   "tests": [
+    {
+     "name": "trend_returns — length is len(prices) - 1",
+     "code": "{{FUNC}}\nresult = trend_returns([100, 102, 104, 103, 106, 108], 2)\nprint(len(result))",
+     "expected": "5\n"
+    },
+    {
+     "name": "trend_returns — zero return when signal is flat",
+     "code": "{{FUNC}}\nresult = trend_returns([100, 102, 104, 103, 106, 108], 2)\nprint(round(result[0], 6), round(result[1], 6))",
+     "expected": "0.0 0.0\n"
+    },
+    {
+     "name": "trend_returns — negative return when long into a down day",
+     "code": "{{FUNC}}\nresult = trend_returns([100, 102, 104, 103, 106, 108], 2)\nprint(round(result[2], 6))",
+     "expected": "-0.009615\n"
+    },
+    {
+     "name": "trend_returns — positive return when long into an up day",
+     "code": "{{FUNC}}\nresult = trend_returns([100, 102, 104, 103, 106, 108], 2)\nprint(round(result[3], 6))",
+     "expected": "0.029126\n"
+    }
+   ]
+  },
+  {
+   "id": "zscore-reversion",
+   "title": "Z-Score Mean Reversion",
+   "chapterId": "trend-following",
+   "content": "## Z-Score Mean Reversion\n\nThe z-score measures how many standard deviations a value is from the rolling mean. It is widely used in mean-reversion strategies: if a price is far above its recent average (high z-score), it may revert downward; if it is far below (low z-score), it may revert upward.\n\n### Rolling Z-Score\n\nFor a window `w` ending at index `t`:\n\n```\nmean = sum(xs[t-w+1:t+1]) / w\nstd  = sqrt(sum((x - mean)^2 for x in window) / w)   # population std\nz    = (xs[t] - mean) / std\n```\n\nIf `std == 0`, return `0.0` to avoid division by zero.\n\nThe first `window - 1` values are `None`.\n\n### Task\n\nImplement `zscore(xs, window)` that returns the rolling z-score list.",
+   "starterCode": "import math\n\ndef zscore(xs, window):\n    result = [None] * (window - 1)\n    for i in range(window - 1, len(xs)):\n        w = xs[i - window + 1:i + 1]\n        mean = sum(w) / window\n        variance = sum((x - mean) ** 2 for x in w) / window\n        std = math.sqrt(variance)\n        # TODO: append z-score (handle std == 0)\n    return result",
+   "solution": "import math\n\ndef zscore(xs, window):\n    result = [None] * (window - 1)\n    for i in range(window - 1, len(xs)):\n        w = xs[i - window + 1:i + 1]\n        mean = sum(w) / window\n        variance = sum((x - mean) ** 2 for x in w) / window\n        std = math.sqrt(variance)\n        if std == 0:\n            result.append(0.0)\n        else:\n            result.append((xs[i] - mean) / std)\n    return result",
+   "tests": [
+    {
+     "name": "zscore — first window-1 values are None",
+     "code": "{{FUNC}}\nresult = zscore([10, 9, 11, 10, 8, 12, 10], 3)\nprint(result[0] is None, result[1] is None)",
+     "expected": "True True\n"
+    },
+    {
+     "name": "zscore — positive z when value above mean",
+     "code": "{{FUNC}}\nresult = zscore([10, 9, 11, 10, 8, 12, 10], 3)\nprint(round(result[2], 4))",
+     "expected": "1.2247\n"
+    },
+    {
+     "name": "zscore — zero z when value equals mean",
+     "code": "{{FUNC}}\nresult = zscore([10, 9, 11, 10, 8, 12, 10], 3)\nprint(round(result[3], 4))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "zscore — negative z when value below mean",
+     "code": "{{FUNC}}\nresult = zscore([10, 9, 11, 10, 8, 12, 10], 3)\nprint(round(result[4], 4))",
+     "expected": "-1.3363\n"
+    }
+   ]
+  },
+  {
+   "id": "pairs-trading",
+   "title": "Pairs Trading (Spread & Entry)",
+   "chapterId": "mean-reversion",
+   "content": "## Pairs Trading\n\nPairs trading is a market-neutral strategy that exploits the co-movement of two related assets. When the spread between them deviates from its historical norm, you bet on reversion.\n\n### Spread\n\nThe spread is the difference between two price series, adjusted by a **hedge ratio**:\n\n```\nspread[i] = series_a[i] - hedge_ratio * series_b[i]\n```\n\n### Entry Signal\n\nTo generate signals, compute the z-score of the entire spread series and use an entry threshold:\n\n```\nmean  = mean(spread)\nstd   = population std(spread)\nentry_z = entry_threshold * std\n```\n\n- **+1** (short spread): `spread[i] > entry_z` (spread too wide, expect reversion)\n- **-1** (long spread): `spread[i] < -entry_z` (spread too narrow, expect expansion)\n- **0**: otherwise\n\n### Task\n\nImplement:\n- `spread(series_a, series_b, hedge_ratio)`\n- `pairs_signal(spread_series, entry_threshold=1.5)`",
+   "starterCode": "import math\n\ndef spread(series_a, series_b, hedge_ratio):\n    # TODO: return series_a[i] - hedge_ratio * series_b[i] for each i\n    pass\n\ndef pairs_signal(spread_series, entry_threshold=1.5):\n    n = len(spread_series)\n    mean = sum(spread_series) / n\n    variance = sum((x - mean) ** 2 for x in spread_series) / n\n    std = math.sqrt(variance)\n    entry_z = entry_threshold * std\n    result = []\n    # TODO: assign 1, -1, or 0 based on spread vs entry_z\n    return result",
+   "solution": "import math\n\ndef spread(series_a, series_b, hedge_ratio):\n    return [a - hedge_ratio * b for a, b in zip(series_a, series_b)]\n\ndef pairs_signal(spread_series, entry_threshold=1.5):\n    n = len(spread_series)\n    mean = sum(spread_series) / n\n    variance = sum((x - mean) ** 2 for x in spread_series) / n\n    std = math.sqrt(variance)\n    entry_z = entry_threshold * std\n    result = []\n    for s in spread_series:\n        if s > entry_z:\n            result.append(1)\n        elif s < -entry_z:\n            result.append(-1)\n        else:\n            result.append(0)\n    return result",
+   "tests": [
+    {
+     "name": "spread — basic calculation with hedge_ratio=1.0",
+     "code": "{{FUNC}}\na = [10, 11, 9, 13, 10]\nb = [9, 9, 10, 9, 10]\nresult = spread(a, b, 1.0)\nprint([round(x, 4) for x in result])",
+     "expected": "[1.0, 2.0, -1.0, 4.0, 0.0]\n"
+    },
+    {
+     "name": "spread — hedge_ratio scales correctly",
+     "code": "{{FUNC}}\na = [20, 22, 21, 24, 20]\nb = [10, 11, 10, 12, 10]\nresult = spread(a, b, 2.0)\nprint([round(x, 4) for x in result])",
+     "expected": "[0.0, 0.0, 1.0, 0.0, 0.0]\n"
+    },
+    {
+     "name": "pairs_signal — entry when spread far above threshold",
+     "code": "{{FUNC}}\nsp = [1.0, 2.0, -1.0, 4.0, 0.0]\nresult = pairs_signal(sp, entry_threshold=1.0)\nprint(result)",
+     "expected": "[0, 1, 0, 1, 0]\n"
+    },
+    {
+     "name": "pairs_signal — higher threshold reduces signals",
+     "code": "{{FUNC}}\nsp = [1.0, 2.0, -1.0, 4.0, 0.0]\nresult = pairs_signal(sp, entry_threshold=2.0)\nprint(result)",
+     "expected": "[0, 0, 0, 1, 0]\n"
+    }
+   ]
+  },
+  {
+   "id": "rebalancing",
+   "title": "Portfolio Rebalancing",
+   "chapterId": "mean-reversion",
+   "content": "## Portfolio Rebalancing\n\nPortfolio rebalancing is the process of realigning the weights of a portfolio to match a target allocation. Over time, winning assets grow and losing assets shrink, causing the portfolio to drift from the desired allocation.\n\n### Rebalance Trades\n\nTo rebalance, we compute how many shares (or units) of each asset to buy or sell:\n\n```\ntrade[i] = (target_weights[i] - current_weights[i]) * portfolio_value / prices[i]\n```\n\n- A **positive** trade means buying more of that asset.\n- A **negative** trade means selling some of that asset.\n- A **zero** trade means no change needed.\n\n### Task\n\nImplement `rebalance(current_weights, target_weights, prices, portfolio_value)` that returns a list of trade sizes for each asset.",
+   "starterCode": "def rebalance(current_weights, target_weights, prices, portfolio_value):\n    trades = []\n    # TODO: compute (target - current) * portfolio_value / price for each asset\n    return trades",
+   "solution": "def rebalance(current_weights, target_weights, prices, portfolio_value):\n    return [\n        (t - c) * portfolio_value / p\n        for c, t, p in zip(current_weights, target_weights, prices)\n    ]",
+   "tests": [
+    {
+     "name": "rebalance — buy asset when underweight",
+     "code": "{{FUNC}}\ntrades = rebalance([0.4, 0.4, 0.2], [0.5, 0.3, 0.2], [100.0, 50.0, 200.0], 10000.0)\nprint(round(trades[0], 4))",
+     "expected": "10.0\n"
+    },
+    {
+     "name": "rebalance — sell asset when overweight",
+     "code": "{{FUNC}}\ntrades = rebalance([0.4, 0.4, 0.2], [0.5, 0.3, 0.2], [100.0, 50.0, 200.0], 10000.0)\nprint(round(trades[1], 4))",
+     "expected": "-20.0\n"
+    },
+    {
+     "name": "rebalance — zero trade when weight unchanged",
+     "code": "{{FUNC}}\ntrades = rebalance([0.4, 0.4, 0.2], [0.5, 0.3, 0.2], [100.0, 50.0, 200.0], 10000.0)\nprint(round(trades[2], 4))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "rebalance — correct trades for different values",
+     "code": "{{FUNC}}\ntrades = rebalance([0.3, 0.3, 0.4], [0.4, 0.4, 0.2], [50.0, 100.0, 25.0], 5000.0)\nprint([round(x, 4) for x in trades])",
+     "expected": "[10.0, 5.0, -40.0]\n"
+    }
+   ]
+  },
+  {
+   "id": "backtest-engine",
+   "title": "Backtest Engine (P&L Tracking)",
+   "chapterId": "mean-reversion",
+   "content": "## Backtest Engine\n\nA backtest engine simulates a trading strategy on historical data to estimate its profitability. We track portfolio value over time.\n\n### Rules\n\n- **Signals**: `1` = long (buy), `-1` = short (sell), `0` = flat (no position)\n- Positions are entered at the current bar's price when the signal changes.\n- The portfolio value at the next bar is: `cash + position * prices[t+1]`\n\n### Algorithm\n\nStarting with `initial_capital`:\n\n```\nportfolio = [initial_capital]\nposition = 0\ncash = initial_capital\n\nfor t in range(len(signals) - 1):\n    sig = signals[t]\n    if sig != position:\n        cash += position * prices[t]   # close existing position\n        if sig != 0:\n            cash -= sig * prices[t]    # open new position\n        position = sig\n    portfolio.append(cash + position * prices[t+1])\n```\n\n### Task\n\nImplement `backtest(prices, signals, initial_capital=10000.0)` that returns a list of portfolio values over time (same length as `prices`).",
+   "starterCode": "def backtest(prices, signals, initial_capital=10000.0):\n    portfolio = [initial_capital]\n    position = 0\n    cash = initial_capital\n    for t in range(len(signals) - 1):\n        sig = signals[t]\n        if sig != position:\n            # TODO: close current position, open new position\n            pass\n        portfolio_value = cash + position * prices[t + 1]\n        portfolio.append(portfolio_value)\n    return portfolio",
+   "solution": "def backtest(prices, signals, initial_capital=10000.0):\n    portfolio = [initial_capital]\n    position = 0\n    cash = initial_capital\n    for t in range(len(signals) - 1):\n        sig = signals[t]\n        if sig != position:\n            cash += position * prices[t]\n            if sig != 0:\n                cash -= sig * prices[t]\n            position = sig\n        portfolio_value = cash + position * prices[t + 1]\n        portfolio.append(portfolio_value)\n    return portfolio",
+   "tests": [
+    {
+     "name": "backtest — initial portfolio value equals initial capital",
+     "code": "{{FUNC}}\nresult = backtest([100, 102, 104, 103, 105], [1, 1, 1, -1, 0], 10000.0)\nprint(result[0])",
+     "expected": "10000.0\n"
+    },
+    {
+     "name": "backtest — long position gains on up move",
+     "code": "{{FUNC}}\nresult = backtest([100, 102, 104, 103, 105], [1, 1, 1, -1, 0], 10000.0)\nprint(result[1])",
+     "expected": "10002.0\n"
+    },
+    {
+     "name": "backtest — flat position preserves capital",
+     "code": "{{FUNC}}\nresult = backtest([100, 102, 104, 103, 105], [0, 0, 0, 0, 0], 10000.0)\nprint(result)",
+     "expected": "[10000.0, 10000.0, 10000.0, 10000.0, 10000.0]\n"
+    },
+    {
+     "name": "backtest — full portfolio values for long/short strategy",
+     "code": "{{FUNC}}\nresult = backtest([100, 102, 104, 103, 105], [1, 1, 1, -1, 0], 10000.0)\nprint([round(x, 4) for x in result])",
+     "expected": "[10000.0, 10002.0, 10004.0, 10003.0, 10001.0]\n"
+    }
+   ]
+  },
+  {
+   "id": "slippage-costs",
+   "title": "Slippage & Transaction Costs",
+   "chapterId": "mean-reversion",
+   "content": "## Slippage & Transaction Costs\n\nReal trading incurs costs that reduce profitability. Two major sources are:\n\n### Slippage\n\nSlippage is the difference between the expected price and the actual execution price. When buying, you pay slightly more; when selling, you receive slightly less.\n\n```\neffective_price = price * (1 + direction * slippage)\n```\n\n- `direction = 1` for a buy (price goes up slightly)\n- `direction = -1` for a sell (price goes down slightly)\n\n### Net Return\n\nAfter accounting for trading costs (spread, commission, etc.), the net return is simply:\n\n```\nnet_return = gross_return - trade_cost_pct\n```\n\n### Task\n\nImplement:\n- `apply_slippage(price, direction, slippage=0.001)` — returns the effective execution price\n- `net_return(gross_return, trade_cost_pct)` — returns the return after costs",
+   "starterCode": "def apply_slippage(price, direction, slippage=0.001):\n    # TODO: return price * (1 + direction * slippage)\n    pass\n\ndef net_return(gross_return, trade_cost_pct):\n    # TODO: return gross_return minus cost\n    pass",
+   "solution": "def apply_slippage(price, direction, slippage=0.001):\n    return price * (1 + direction * slippage)\n\ndef net_return(gross_return, trade_cost_pct):\n    return gross_return - trade_cost_pct",
+   "tests": [
+    {
+     "name": "apply_slippage — buy price is higher",
+     "code": "{{FUNC}}\nprint(round(apply_slippage(100.0, 1, 0.001), 4))",
+     "expected": "100.1\n"
+    },
+    {
+     "name": "apply_slippage — sell price is lower",
+     "code": "{{FUNC}}\nprint(round(apply_slippage(100.0, -1, 0.001), 4))",
+     "expected": "99.9\n"
+    },
+    {
+     "name": "apply_slippage — larger slippage",
+     "code": "{{FUNC}}\nprint(round(apply_slippage(200.0, 1, 0.002), 4))",
+     "expected": "200.4\n"
+    },
+    {
+     "name": "net_return — gross return minus cost",
+     "code": "{{FUNC}}\nprint(round(net_return(0.05, 0.001), 4))",
+     "expected": "0.049\n"
+    }
+   ]
+  },
+  {
+   "id": "backtest-sharpe",
+   "title": "Sharpe Ratio via Backtest",
+   "chapterId": "backtesting",
+   "content": "## Sharpe Ratio\n\nThe Sharpe ratio measures risk-adjusted return. A higher Sharpe ratio means more return per unit of risk. It is one of the most widely used metrics for evaluating trading strategies.\n\n### Formula\n\nGiven a series of daily portfolio values:\n\n1. Compute daily returns: `r[t] = portfolio[t] / portfolio[t-1] - 1`\n2. Compute mean excess return: `mean_excess = mean(r) - rf / 252`\n   (where `rf` is the annualized risk-free rate, divided by 252 trading days)\n3. Compute population standard deviation of returns\n4. Annualize: multiply by `sqrt(252)`\n\n```\nSharpe = (mean_excess / std) * sqrt(252)\n```\n\nIf `std == 0`, return `0.0`.\n\n### Task\n\nImplement `backtest_sharpe(portfolio_values, rf=0.0)` that returns the annualized Sharpe ratio of the portfolio.",
+   "starterCode": "import math\n\ndef backtest_sharpe(portfolio_values, rf=0.0):\n    returns = [(portfolio_values[i] / portfolio_values[i - 1]) - 1\n               for i in range(1, len(portfolio_values))]\n    n = len(returns)\n    mean = sum(returns) / n\n    excess = mean - rf / 252\n    variance = sum((r - mean) ** 2 for r in returns) / n\n    std = math.sqrt(variance)\n    # TODO: return annualized Sharpe (handle std == 0)\n    pass",
+   "solution": "import math\n\ndef backtest_sharpe(portfolio_values, rf=0.0):\n    returns = [(portfolio_values[i] / portfolio_values[i - 1]) - 1\n               for i in range(1, len(portfolio_values))]\n    n = len(returns)\n    mean = sum(returns) / n\n    excess = mean - rf / 252\n    variance = sum((r - mean) ** 2 for r in returns) / n\n    std = math.sqrt(variance)\n    if std == 0:\n        return 0.0\n    return (excess / std) * math.sqrt(252)",
+   "tests": [
+    {
+     "name": "backtest_sharpe — positive Sharpe on uptrending portfolio",
+     "code": "{{FUNC}}\npv = [10000, 10100, 10050, 10200, 10150, 10300]\nresult = backtest_sharpe(pv)\nprint(result > 0)",
+     "expected": "True\n"
+    },
+    {
+     "name": "backtest_sharpe — correct Sharpe value",
+     "code": "{{FUNC}}\npv = [10000, 10100, 10050, 10200, 10150, 10300]\nresult = backtest_sharpe(pv)\nprint(round(result, 4))",
+     "expected": "10.4472\n"
+    },
+    {
+     "name": "backtest_sharpe — negative Sharpe on downtrending portfolio",
+     "code": "{{FUNC}}\npv = [10000, 9900, 9950, 9800, 9850, 9700]\nresult = backtest_sharpe(pv)\nprint(result < 0)",
+     "expected": "True\n"
+    },
+    {
+     "name": "backtest_sharpe — zero Sharpe when std is zero",
+     "code": "{{FUNC}}\npv = [10000, 10000, 10000, 10000, 10000]\nresult = backtest_sharpe(pv)\nprint(round(result, 4))",
+     "expected": "0.0\n"
+    }
+   ]
+  },
+  {
+   "id": "walk-forward",
+   "title": "Walk-Forward Validation",
+   "chapterId": "backtesting",
+   "content": "## Walk-Forward Validation\n\nWalk-forward validation is a more rigorous backtesting technique that prevents overfitting. Instead of optimizing and testing on the same data, you repeatedly train on a historical window and test on the immediately following period.\n\n### Algorithm\n\nGiven `n` total data points, a training window of size `n_train`, and a test window of size `n_test`:\n\n```\nstart = 0\nwhile start + n_train + n_test <= n:\n    train: [start, start + n_train)\n    test:  [start + n_train, start + n_train + n_test)\n    start += n_test   # walk forward by one test period\n```\n\nEach split is represented as `(train_start, train_end, test_start, test_end)`.\n\n### Example\n\n`walk_forward_splits(20, 10, 5)` produces:\n- `(0, 10, 10, 15)`  — train on 0–9, test on 10–14\n- `(5, 15, 15, 20)`  — train on 5–14, test on 15–19\n\n### Task\n\nImplement `walk_forward_splits(n, n_train, n_test)` that returns a list of tuples.",
+   "starterCode": "def walk_forward_splits(n, n_train, n_test):\n    splits = []\n    start = 0\n    # TODO: generate (train_start, train_end, test_start, test_end) tuples\n    return splits",
+   "solution": "def walk_forward_splits(n, n_train, n_test):\n    splits = []\n    start = 0\n    while start + n_train + n_test <= n:\n        train_start = start\n        train_end = start + n_train\n        test_start = train_end\n        test_end = test_start + n_test\n        splits.append((train_start, train_end, test_start, test_end))\n        start += n_test\n    return splits",
+   "tests": [
+    {
+     "name": "walk_forward_splits(20, 10, 5) — produces 2 splits",
+     "code": "{{FUNC}}\nresult = walk_forward_splits(20, 10, 5)\nprint(len(result))",
+     "expected": "2\n"
+    },
+    {
+     "name": "walk_forward_splits(20, 10, 5) — first split",
+     "code": "{{FUNC}}\nresult = walk_forward_splits(20, 10, 5)\nprint(result[0])",
+     "expected": "(0, 10, 10, 15)\n"
+    },
+    {
+     "name": "walk_forward_splits(20, 10, 5) — second split",
+     "code": "{{FUNC}}\nresult = walk_forward_splits(20, 10, 5)\nprint(result[1])",
+     "expected": "(5, 15, 15, 20)\n"
+    },
+    {
+     "name": "walk_forward_splits(30, 10, 5) — produces 4 splits",
+     "code": "{{FUNC}}\nresult = walk_forward_splits(30, 10, 5)\nprint(len(result))",
+     "expected": "4\n"
+    }
+   ]
+  },
+  {
+   "id": "kelly-criterion",
+   "title": "Kelly Criterion Sizing",
+   "chapterId": "backtesting",
+   "content": "## Kelly Criterion\n\nThe Kelly Criterion is a formula for determining the optimal fraction of capital to wager on a bet (or trade) to maximize the long-term growth rate of wealth.\n\n### Formula\n\nGiven:\n- `p` = probability of winning\n- `q = 1 - p` = probability of losing\n- `b` = win/loss ratio (how much you win per unit risked)\n\n```\nkelly_fraction = p - q / b\n```\n\n### Interpretation\n\n- **Positive Kelly**: bet this fraction of your capital\n- **Zero or negative**: do not take the bet\n\n### Half-Kelly\n\nIn practice, many traders use \"half-Kelly\" — betting half the Kelly fraction — to reduce volatility while sacrificing some growth:\n\n```\nhalf_kelly = kelly_fraction / 2\n```\n\n### Example\n\nIf you win 60% of the time (`p = 0.6`) with a 2:1 payout (`b = 2`):\n```\nkelly = 0.6 - 0.4 / 2 = 0.6 - 0.2 = 0.4\n```\n\nBet 40% of your capital on each trade.\n\n### Drawdown Limits\n\nA **maximum drawdown limit** caps how much the portfolio can fall from its peak before the strategy stops trading. The drawdown at time t is:\n\n```\ndrawdown(t) = (peak - value(t)) / peak\n```\n\nIf drawdown exceeds the limit, the position size is set to zero. This is a critical risk control that prevents catastrophic losses — even a strategy with a positive Kelly fraction can experience devastating drawdowns.\n\n### Volatility Targeting\n\n**Volatility targeting** scales position size so the portfolio maintains a constant annualized volatility target. Given recent realized volatility σ_realized and a target σ_target:\n\n```\nvol_scale = sigma_target / sigma_realized\n```\n\nThe Kelly fraction (or any position size) is then multiplied by `vol_scale`. When the market is calm, you trade larger; when volatile, you reduce exposure. This is the most common professional risk management technique and is used by virtually all systematic funds.\n\n### Task\n\nImplement:\n- `kelly_fraction(win_prob, win_loss_ratio)` and `half_kelly(win_prob, win_loss_ratio)`\n- `max_drawdown(portfolio_values)` — returns the maximum drawdown (as a positive fraction) from a list of portfolio values\n- `vol_target_scale(recent_returns, target_vol)` — returns the scaling factor given a list of recent daily returns and an annualized target volatility. Annualize daily std by multiplying by sqrt(252). If realized vol is 0, return 1.0.",
+   "starterCode": "import math\n\ndef kelly_fraction(win_prob, win_loss_ratio):\n    p = win_prob\n    q = 1 - p\n    b = win_loss_ratio\n    # TODO: return p - q / b\n    pass\n\ndef half_kelly(win_prob, win_loss_ratio):\n    # TODO: return half the Kelly fraction\n    pass\n\ndef max_drawdown(portfolio_values):\n    # TODO: compute max drawdown from peak\n    pass\n\ndef vol_target_scale(recent_returns, target_vol):\n    # TODO: return target_vol / annualized realized vol\n    pass",
+   "solution": "import math\n\ndef kelly_fraction(win_prob, win_loss_ratio):\n    p = win_prob\n    q = 1 - p\n    b = win_loss_ratio\n    return p - q / b\n\ndef half_kelly(win_prob, win_loss_ratio):\n    return kelly_fraction(win_prob, win_loss_ratio) / 2\n\ndef max_drawdown(portfolio_values):\n    peak = portfolio_values[0]\n    max_dd = 0.0\n    for v in portfolio_values:\n        if v > peak:\n            peak = v\n        dd = (peak - v) / peak\n        if dd > max_dd:\n            max_dd = dd\n    return max_dd\n\ndef vol_target_scale(recent_returns, target_vol):\n    n = len(recent_returns)\n    mean = sum(recent_returns) / n\n    var = sum((r - mean) ** 2 for r in recent_returns) / n\n    daily_vol = math.sqrt(var)\n    realized_vol = daily_vol * math.sqrt(252)\n    if realized_vol == 0:\n        return 1.0\n    return target_vol / realized_vol",
+   "tests": [
+    {
+     "name": "kelly_fraction(0.6, 2.0) = 0.4",
+     "code": "{{FUNC}}\nprint(round(kelly_fraction(0.6, 2.0), 4))",
+     "expected": "0.4\n"
+    },
+    {
+     "name": "kelly_fraction(0.5, 1.5) = 0.1667",
+     "code": "{{FUNC}}\nprint(round(kelly_fraction(0.5, 1.5), 4))",
+     "expected": "0.1667\n"
+    },
+    {
+     "name": "kelly_fraction(0.5, 1.0) = 0.0 (break-even bet)",
+     "code": "{{FUNC}}\nprint(round(kelly_fraction(0.5, 1.0), 4))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "half_kelly(0.6, 2.0) = 0.2",
+     "code": "{{FUNC}}\nprint(round(half_kelly(0.6, 2.0), 4))",
+     "expected": "0.2\n"
+    },
+    {
+     "name": "max_drawdown — 20% drawdown from peak",
+     "code": "{{FUNC}}\npv = [100, 120, 110, 96, 105, 115]\nprint(round(max_drawdown(pv), 4))",
+     "expected": "0.2\n"
+    },
+    {
+     "name": "max_drawdown — no drawdown on monotonic increase",
+     "code": "{{FUNC}}\npv = [100, 110, 120, 130]\nprint(round(max_drawdown(pv), 4))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "vol_target_scale — scales down when realized > target",
+     "code": "{{FUNC}}\nreturns = [0.01, -0.02, 0.015, -0.01, 0.005]\nscale = vol_target_scale(returns, 0.10)\nprint(round(scale, 4))",
+     "expected": "0.4831\n"
+    },
+    {
+     "name": "vol_target_scale — returns 1.0 when realized vol is zero",
+     "code": "{{FUNC}}\nreturns = [0.0, 0.0, 0.0]\nprint(vol_target_scale(returns, 0.10))",
+     "expected": "1.0\n"
+    }
+   ]
+  }
+ ]
+}

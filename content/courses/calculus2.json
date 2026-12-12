@@ -1,0 +1,563 @@
+{
+ "id": "calculus2",
+ "title": "calculus2",
+ "description": "Learn why Calculus 2 in C is worth learning and what this interactive course covers.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><text x=\"1\" y=\"24\" font-size=\"22\" font-family=\"Georgia, serif\" fill=\"#A8B9CC\">Σ</text></svg>",
+ "language": "c",
+ "runtimeLabel": "TCC compiler",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "integration-applications",
+   "title": "Integration Applications"
+  },
+  {
+   "id": "sequences-and-series",
+   "title": "Sequences & Series"
+  },
+  {
+   "id": "taylor-series",
+   "title": "Taylor Series"
+  },
+  {
+   "id": "parametric-and-polar",
+   "title": "Parametric & Polar"
+  },
+  {
+   "id": "fourier-series",
+   "title": "Fourier Series"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Calculus 2?\n\nCalculus 2 takes the foundations of Calculus 1 and extends them in three major directions: more powerful integration techniques, the theory of infinite series, and new coordinate systems for curves that can't be described with simple `y = f(x)` equations.\n\n- **Integration Applications** -- Arc length, surface area, work done by variable forces, and improper integrals that span infinite intervals\n- **Sequences and Series** -- Rigorous theory of convergence: geometric series, p-series, alternating series, and the ratio test\n- **Taylor Series** -- Approximate any smooth function as a polynomial, with quantified error bounds — the computational backbone of numerical computing\n- **Parametric and Polar** -- Curves defined by parameter or angle: circles, spirals, rose curves, and their arc lengths and areas\n\n## The Computational Angle\n\nThis course implements every concept in C using **numerical algorithms** — no symbolic algebra. You will:\n\n- Compute arc lengths and surface areas with numerical integration + numerical derivatives\n- Approximate improper integrals by integrating to large finite bounds\n- Implement partial sums to observe series convergence empirically\n- Build a Taylor polynomial engine using recursive central differences\n- Compute curvature using the second-derivative formula\n\nEach function you write is a small numerical experiment. When your output matches the analytic formula, you know both the theory and the implementation are correct.\n\n## Prerequisites\n\nCalculus 1 (limits, derivatives, integrals) and basic C programming (pointers, loops, structs). The Calculus 1 in C course on this platform is ideal preparation.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## Congratulations\n\nYou have completed all 15 lessons of Calculus 2. You can now implement arc length, surface area, improper integrals, partial sums, Taylor polynomials, parametric arc length, polar area, and curvature — all from scratch in C.\n\n## What to Explore Next\n\n- **Multivariable Calculus** -- Partial derivatives, gradient descent, Lagrange multipliers, double and triple integrals, line integrals, Stokes' theorem\n- **Differential Equations** -- Apply integration and series directly to ODEs: separation of variables, series solutions, Laplace transforms\n- **Numerical Analysis** -- Adaptive step-size quadrature, Gaussian quadrature, Chebyshev approximation — the professional tools built on these ideas\n- **Complex Analysis** -- Taylor and Laurent series in the complex plane, residue theorem, conformal mappings\n\n## Key Formulas\n\n| Concept | Formula |\n|---------|---------|\n| Arc length | `∫_a^b √(1 + f'²) dx` |\n| Surface area | `2π ∫_a^b f(x)√(1+f'²) dx` |\n| Geometric series | `a/(1-r)` for `|r|<1` |\n| Taylor polynomial | `Σ f^(k)(a)/k! · (x-a)^k` |\n| Polar area | `½ ∫_a^b r(θ)² dθ` |\n| Curvature | `|f''| / (1+f'²)^{3/2}` |\n\n## References\n\n- [Calculus](https://www.stewartcalculus.com/) by James Stewart — the standard university textbook (Chapters 8–12)\n- [Numerical Recipes in C](http://numerical.recipes/) — the practitioner's guide to numerical algorithms\n- [3Blue1Brown: Essence of Calculus](https://www.3blue1brown.com/topics/calculus) — visual intuition for the concepts\n"
+ },
+ "lessons": [
+  {
+   "id": "arc-length",
+   "title": "Arc Length",
+   "chapterId": "integration-applications",
+   "content": "## Arc Length\n\nThe **length** of a curve $y = f(x)$ from $a$ to $b$:\n\n$$L = int_a^b sqrt{1 + [f'(x)]^2} , dx$$\n\n### Why It Works\n\nAt each $x$, the curve moves right by $dx$ and up by $f'(x)dx$. By the Pythagorean theorem, the infinitesimal piece has length $sqrt{dx^2 + (f'dx)^2} = sqrt{1+f'^2} , dx$.\n\n### Examples\n\n**Straight line** $y = mx$ on $[a, b]$: $f' = m$, so $L = (b-a)sqrt{1+m^2}$\n\n- $y = x$ on $[0,3]$: $L = 3sqrt{2} approx 4.2426$\n- $y = 3x$ on $[0,4]$: $L = 4sqrt{10} approx 12.6491$\n\n### Numerical Approach\n\nUse the midpoint rule with a central difference derivative:\n\n```c\ndouble dx = (b - a) / n;\nfor each midpoint x:\n    double deriv = (f(x+h) - f(x-h)) / (2*h);\n    sum += my_sqrt(1.0 + deriv * deriv);\nreturn sum * dx;\n```\n\n### Your Task\n\nImplement `double arc_length(double (*f)(double), double a, double b, int n, double h)`.\n\nUse the midpoint rule with step $dx = (b-a)/n$ and central difference with step $h$ for the derivative. A Newton's-method sqrt helper is provided.",
+   "starterCode": "#include <stdio.h>\n\nstatic double my_sqrt(double x) {\n\tdouble r = x;\n\tfor (int i = 0; i < 50; i++) r = (r + x / r) / 2.0;\n\treturn r;\n}\n\ndouble arc_length(double (*f)(double), double a, double b, int n, double h) {\n\tdouble dx = (b - a) / n;\n\tdouble sum = 0.0;\n\tfor (int i = 0; i < n; i++) {\n\t\tdouble x = a + (i + 0.5) * dx;\n\t\tdouble deriv = (f(x + h) - f(x - h)) / (2.0 * h);\n\t\tsum += my_sqrt(1.0 + deriv * deriv);\n\t}\n\treturn sum * dx;\n}\n\ndouble line(double x) { return x; }\n\nint main() {\n\t/* arc length of y=x on [0,3] = 3*sqrt(2) ~ 4.2426 */\n\tprintf(\"%.4f\\n\", arc_length(line, 0.0, 3.0, 100, 1e-5));\n\treturn 0;\n}",
+   "solution": "#include <stdio.h>\n\nstatic double my_sqrt(double x) {\n\tdouble r = x;\n\tfor (int i = 0; i < 50; i++) r = (r + x / r) / 2.0;\n\treturn r;\n}\n\ndouble arc_length(double (*f)(double), double a, double b, int n, double h) {\n\tdouble dx = (b - a) / n;\n\tdouble sum = 0.0;\n\tfor (int i = 0; i < n; i++) {\n\t\tdouble x = a + (i + 0.5) * dx;\n\t\tdouble deriv = (f(x + h) - f(x - h)) / (2.0 * h);\n\t\tsum += my_sqrt(1.0 + deriv * deriv);\n\t}\n\treturn sum * dx;\n}\n\ndouble line(double x) { return x; }\n\nint main() {\n\tprintf(\"%.4f\\n\", arc_length(line, 0.0, 3.0, 100, 1e-5));\n\treturn 0;\n}",
+   "tests": [
+    {
+     "name": "arc length of y=x on [0,3] = 3√2 ≈ 4.2426",
+     "expected": "4.2426\n"
+    },
+    {
+     "name": "arc length of horizontal line y=5 on [0,4] = 4",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble horiz(double x) { return 5.0; }\nint main() {\n\tprintf(\"%.4f\\n\", arc_length(horiz, 0.0, 4.0, 100, 1e-5));\n\treturn 0;\n}",
+     "expected": "4.0000\n"
+    },
+    {
+     "name": "arc length of y=3x on [0,4] = 4√10 ≈ 12.6491",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble triple(double x) { return 3.0 * x; }\nint main() {\n\tprintf(\"%.4f\\n\", arc_length(triple, 0.0, 4.0, 100, 1e-5));\n\treturn 0;\n}",
+     "expected": "12.6491\n"
+    },
+    {
+     "name": "arc length of y=2x on [0,1] = √5 ≈ 2.2361",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble two_x(double x) { return 2.0 * x; }\nint main() {\n\tprintf(\"%.4f\\n\", arc_length(two_x, 0.0, 1.0, 100, 1e-5));\n\treturn 0;\n}",
+     "expected": "2.2361\n"
+    }
+   ]
+  },
+  {
+   "id": "surface-area",
+   "title": "Surface Area of Revolution",
+   "chapterId": "integration-applications",
+   "content": "## Surface Area of Revolution\n\nRotating $y = f(x)$ around the **x-axis** creates a surface. Its area is:\n\n$$SA = 2pi int_a^b f(x) cdot sqrt{1 + [f'(x)]^2} , dx$$\n\n### Why It Works\n\nEach strip of width $dx$ wraps into a ribbon of radius $f(x)$ and slant height $sqrt{1+f'^2},dx$. The ribbon's area is $2pi cdot f(x) cdot sqrt{1+f'^2},dx$.\n\n### Classic Examples\n\n**Cylinder** $f(x) = r$ on $[0, L]$: $f' = 0$, so $SA = 2pi r L$\n\n**Cone** $f(x) = x$ on $[0, 1]$: $f' = 1$, so:\n\n$$SA = 2pi int_0^1 xcdotsqrt{2} , dx = 2pisqrt{2} cdot left[\frac{x^2}{2}\right]_0^1 = pisqrt{2} approx 4.4429$$\n\n### Numerical Approach\n\n```c\n#define PI 3.14159265358979\nfor each midpoint x:\n    double fp = (f(x+h) - f(x-h)) / (2*h);\n    sum += f(x) * my_sqrt(1.0 + fp * fp);\nreturn 2.0 * PI * sum * dx;\n```\n\n### Your Task\n\nImplement `double surface_area(double (*f)(double), double a, double b, int n, double h)`.",
+   "starterCode": "#include <stdio.h>\n#define PI 3.14159265358979\n\nstatic double my_sqrt(double x) {\n\tdouble r = x;\n\tfor (int i = 0; i < 50; i++) r = (r + x / r) / 2.0;\n\treturn r;\n}\n\ndouble surface_area(double (*f)(double), double a, double b, int n, double h) {\n\tdouble dx = (b - a) / n;\n\tdouble sum = 0.0;\n\tfor (int i = 0; i < n; i++) {\n\t\tdouble x = a + (i + 0.5) * dx;\n\t\tdouble fp = (f(x + h) - f(x - h)) / (2.0 * h);\n\t\tsum += f(x) * my_sqrt(1.0 + fp * fp);\n\t}\n\treturn 2.0 * PI * sum * dx;\n}\n\ndouble unit(double x) { return 1.0; }\n\nint main() {\n\t/* cylinder r=1, L=3: SA = 2*pi*1*3 = 6*pi ~ 18.8496 */\n\tprintf(\"%.4f\\n\", surface_area(unit, 0.0, 3.0, 100, 1e-5));\n\treturn 0;\n}",
+   "solution": "#include <stdio.h>\n#define PI 3.14159265358979\n\nstatic double my_sqrt(double x) {\n\tdouble r = x;\n\tfor (int i = 0; i < 50; i++) r = (r + x / r) / 2.0;\n\treturn r;\n}\n\ndouble surface_area(double (*f)(double), double a, double b, int n, double h) {\n\tdouble dx = (b - a) / n;\n\tdouble sum = 0.0;\n\tfor (int i = 0; i < n; i++) {\n\t\tdouble x = a + (i + 0.5) * dx;\n\t\tdouble fp = (f(x + h) - f(x - h)) / (2.0 * h);\n\t\tsum += f(x) * my_sqrt(1.0 + fp * fp);\n\t}\n\treturn 2.0 * PI * sum * dx;\n}\n\ndouble unit(double x) { return 1.0; }\n\nint main() {\n\tprintf(\"%.4f\\n\", surface_area(unit, 0.0, 3.0, 100, 1e-5));\n\treturn 0;\n}",
+   "tests": [
+    {
+     "name": "cylinder r=1 on [0,3]: SA = 6π ≈ 18.8496",
+     "expected": "18.8496\n"
+    },
+    {
+     "name": "cone y=x on [0,1]: SA = π√2 ≈ 4.4429",
+     "code": "#include <stdio.h>\n#define PI 3.14159265358979\n{{FUNC}}\ndouble id(double x) { return x; }\nint main() {\n\tprintf(\"%.4f\\n\", surface_area(id, 0.0, 1.0, 100, 1e-5));\n\treturn 0;\n}",
+     "expected": "4.4429\n"
+    },
+    {
+     "name": "cylinder r=3 on [0,2]: SA = 12π ≈ 37.6991",
+     "code": "#include <stdio.h>\n#define PI 3.14159265358979\n{{FUNC}}\ndouble three(double x) { return 3.0; }\nint main() {\n\tprintf(\"%.4f\\n\", surface_area(three, 0.0, 2.0, 100, 1e-5));\n\treturn 0;\n}",
+     "expected": "37.6991\n"
+    },
+    {
+     "name": "cylinder r=2 on [0,1]: SA = 4π ≈ 12.5664",
+     "code": "#include <stdio.h>\n#define PI 3.14159265358979\n{{FUNC}}\ndouble two(double x) { return 2.0; }\nint main() {\n\tprintf(\"%.4f\\n\", surface_area(two, 0.0, 1.0, 100, 1e-5));\n\treturn 0;\n}",
+     "expected": "12.5664\n"
+    }
+   ]
+  },
+  {
+   "id": "work",
+   "title": "Work by Variable Force",
+   "chapterId": "integration-applications",
+   "content": "## Work by Variable Force\n\nWhen force varies with position, work is the integral of force over displacement:\n\n$$W = int_a^b F(x) , dx$$\n\n### Physical Interpretation\n\n- $F(x)$ is the force (in Newtons) at position $x$ (in meters)\n- Work is measured in Joules (N·m)\n- **Constant force**: $W = F cdot d$ (special case where F is uniform)\n\n### Hooke's Law (Spring)\n\nA spring with stiffness $k$ exerts force $F(x) = kx$ when stretched by $x$:\n\n$$W = int_0^d kx , dx = \frac{k cdot d^2}{2}$$\n\n**Example**: spring constant $k=4$, stretched $3\text{m}$:\n$W = int_0^3 4x , dx = [2x^2]_0^3 = 18 \text{ J}$\n\n### Lifting Variable-Weight Loads\n\nA chain of linear density $\rho$ being lifted: $F(x) = \rho cdot (L-x)$ where $L$ is chain length. The work to lift the full chain:\n\n$$W = int_0^L \rho(L-x) , dx = \frac{\rho L^2}{2}$$\n\n### Your Task\n\nImplement `double work(double (*force)(double), double a, double b, int n)` using the midpoint rule.",
+   "starterCode": "#include <stdio.h>\n\ndouble work(double (*force)(double), double a, double b, int n) {\n\tdouble h = (b - a) / n;\n\tdouble sum = 0.0;\n\tfor (int i = 0; i < n; i++) {\n\t\tsum += force(a + (i + 0.5) * h);\n\t}\n\treturn sum * h;\n}\n\ndouble constant_ten(double x) { return 10.0; }\n\nint main() {\n\t/* constant force 10 N over 5 m = 50 J */\n\tprintf(\"%.4f\\n\", work(constant_ten, 0.0, 5.0, 1000));\n\treturn 0;\n}",
+   "solution": "#include <stdio.h>\n\ndouble work(double (*force)(double), double a, double b, int n) {\n\tdouble h = (b - a) / n;\n\tdouble sum = 0.0;\n\tfor (int i = 0; i < n; i++) {\n\t\tsum += force(a + (i + 0.5) * h);\n\t}\n\treturn sum * h;\n}\n\ndouble constant_ten(double x) { return 10.0; }\n\nint main() {\n\tprintf(\"%.4f\\n\", work(constant_ten, 0.0, 5.0, 1000));\n\treturn 0;\n}",
+   "tests": [
+    {
+     "name": "constant force 10 N over 5 m = 50 J",
+     "expected": "50.0000\n"
+    },
+    {
+     "name": "spring k=4 over [0,3]: W = 18 J",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble spring(double x) { return 4.0 * x; }\nint main() {\n\tprintf(\"%.4f\\n\", work(spring, 0.0, 3.0, 10000));\n\treturn 0;\n}",
+     "expected": "18.0000\n"
+    },
+    {
+     "name": "variable force 3x² over [0,2]: W = 8 J",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble cubic(double x) { return 3.0 * x * x; }\nint main() {\n\tprintf(\"%.4f\\n\", work(cubic, 0.0, 2.0, 10000));\n\treturn 0;\n}",
+     "expected": "8.0000\n"
+    },
+    {
+     "name": "linear force x+1 over [0,4]: W = ∫(x+1)dx = [x²/2+x]_0^4 = 12",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble linear(double x) { return x + 1.0; }\nint main() {\n\tprintf(\"%.4f\\n\", work(linear, 0.0, 4.0, 10000));\n\treturn 0;\n}",
+     "expected": "12.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "improper-integrals",
+   "title": "Improper Integrals",
+   "chapterId": "integration-applications",
+   "content": "## Improper Integrals\n\nAn integral with an **infinite limit** is defined as a limit:\n\n$$int_a^{infty} f(x) , dx = lim_{T \to infty} int_a^T f(x) , dx$$\n\nIf the limit exists, the integral **converges**. Otherwise, it **diverges**.\n\n### Key Examples\n\n| Integral | Result | Converges? |\n|----------|--------|------------|\n| $int_1^{infty} \frac{1}{x} , dx$ | $infty$ | No |\n| $int_1^{infty} \frac{1}{x^2} , dx$ | $1$ | Yes |\n| $int_1^{infty} \frac{1}{x^p} , dx$ | $\frac{1}{p-1}$ | Yes if $p > 1$ |\n\n### The p-Test\n\n$int_1^{infty} \frac{1}{x^p} , dx$ converges if and only if **$p > 1$**.\n\nThis is why the harmonic series $sum \frac{1}{n}$ diverges ($p=1$), but $sum \frac{1}{n^2}$ converges ($p=2$).\n\n### Numerical Approach\n\nIntegrate to a large finite $T$:\n\n$$int_a^{infty} f(x) , dx approx int_a^T f(x) , dx quad (T \text{ large})$$\n\nThe truncation error is roughly $left|int_T^{infty} f(x) , dx\right|$. For $\frac{1}{x^2}$, this is $\frac{1}{T}$, so $T=100000$ gives 5-decimal accuracy.\n\n### Your Task\n\nImplement `double improper_integral(double (*f)(double), double a, double T, int n)` that approximates $int_a^T f(x) , dx$ using the midpoint rule.",
+   "starterCode": "#include <stdio.h>\n\ndouble improper_integral(double (*f)(double), double a, double T, int n) {\n\tdouble h = (T - a) / n;\n\tdouble sum = 0.0;\n\tfor (int i = 0; i < n; i++) {\n\t\tsum += f(a + (i + 0.5) * h);\n\t}\n\treturn sum * h;\n}\n\ndouble two_inv_cb(double x) { return 2.0 / (x * x * x); }\n\nint main() {\n\t/* ∫_1^∞ 2/x³ dx = 1 (approximate with T=200) */\n\tprintf(\"%.4f\\n\", improper_integral(two_inv_cb, 1.0, 200.0, 100000));\n\treturn 0;\n}",
+   "solution": "#include <stdio.h>\n\ndouble improper_integral(double (*f)(double), double a, double T, int n) {\n\tdouble h = (T - a) / n;\n\tdouble sum = 0.0;\n\tfor (int i = 0; i < n; i++) {\n\t\tsum += f(a + (i + 0.5) * h);\n\t}\n\treturn sum * h;\n}\n\ndouble two_inv_cb(double x) { return 2.0 / (x * x * x); }\n\nint main() {\n\tprintf(\"%.4f\\n\", improper_integral(two_inv_cb, 1.0, 200.0, 100000));\n\treturn 0;\n}",
+   "tests": [
+    {
+     "name": "∫_1^∞ 2/x³ dx = 1 (via T=200)",
+     "expected": "1.0000\n"
+    },
+    {
+     "name": "∫_1^∞ 1/x³ dx = 0.5 (via T=200)",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble inv_cube(double x) { return 1.0 / (x * x * x); }\nint main() {\n\tprintf(\"%.4f\\n\", improper_integral(inv_cube, 1.0, 200.0, 100000));\n\treturn 0;\n}",
+     "expected": "0.5000\n"
+    },
+    {
+     "name": "∫_0^∞ finite constant: ∫_0^5 3 dx = 15",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble three(double x) { return 3.0; }\nint main() {\n\tprintf(\"%.4f\\n\", improper_integral(three, 0.0, 5.0, 1000));\n\treturn 0;\n}",
+     "expected": "15.0000\n"
+    },
+    {
+     "name": "∫_1^∞ 1/x^4 dx = 1/3 ≈ 0.3333 (via T=200)",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble inv_4(double x) { return 1.0 / (x * x * x * x); }\nint main() {\n\tprintf(\"%.4f\\n\", improper_integral(inv_4, 1.0, 200.0, 100000));\n\treturn 0;\n}",
+     "expected": "0.3333\n"
+    }
+   ]
+  },
+  {
+   "id": "partial-sums",
+   "title": "Partial Sums of Series",
+   "chapterId": "sequences-and-series",
+   "content": "## Partial Sums of Series\n\nAn infinite series $sum a_n$ is defined as the limit of **partial sums**:\n\n$$S_n = a_1 + a_2 + cdots + a_n = sum_{k=1}^n a_k$$\n\nIf $lim_{n \to infty} S_n = L$, the series **converges** to $L$.\n\n### Famous Series\n\n**Harmonic series** (diverges):\n\n$$sum \frac{1}{k} = 1 + \frac{1}{2} + \frac{1}{3} + \frac{1}{4} + cdots \to infty$$\n\n**Basel problem** (converges to $pi^2/6 approx 1.6449$):\n\n$$sum \frac{1}{k^2} = 1 + \frac{1}{4} + \frac{1}{9} + \frac{1}{16} + cdots$$\n\n**Telescoping** (exact finite sum):\n\n$$sum_{k=1}^n \frac{1}{k(k+1)} = 1 - \frac{1}{n+1}$$\n\nBecause $\frac{1}{k(k+1)} = \frac{1}{k} - \frac{1}{k+1}$, most terms cancel.\n\n### Convergence Test: Divergence\n\nIf $lim_{n \to infty} a_n \neq 0$, the series **must** diverge. (But $a_n \to 0$ alone doesn't guarantee convergence — the harmonic series is the classic counterexample.)\n\n### Your Task\n\nImplement `double partial_sum(double (*a_n)(int), int n)` that computes $sum_{k=1}^n a_n(k)$.",
+   "starterCode": "#include <stdio.h>\n\ndouble partial_sum(double (*a_n)(int), int n) {\n\tdouble sum = 0.0;\n\tfor (int k = 1; k <= n; k++) {\n\t\tsum += a_n(k);\n\t}\n\treturn sum;\n}\n\ndouble ones(int k) { return 1.0; }\n\nint main() {\n\t/* Σ_{k=1}^5 1 = 5 */\n\tprintf(\"%.4f\\n\", partial_sum(ones, 5));\n\treturn 0;\n}",
+   "solution": "#include <stdio.h>\n\ndouble partial_sum(double (*a_n)(int), int n) {\n\tdouble sum = 0.0;\n\tfor (int k = 1; k <= n; k++) {\n\t\tsum += a_n(k);\n\t}\n\treturn sum;\n}\n\ndouble ones(int k) { return 1.0; }\n\nint main() {\n\tprintf(\"%.4f\\n\", partial_sum(ones, 5));\n\treturn 0;\n}",
+   "tests": [
+    {
+     "name": "Σ_{k=1}^5 1 = 5",
+     "expected": "5.0000\n"
+    },
+    {
+     "name": "Σ_{k=1}^4 k = 10",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble id(int k) { return (double)k; }\nint main() {\n\tprintf(\"%.4f\\n\", partial_sum(id, 4));\n\treturn 0;\n}",
+     "expected": "10.0000\n"
+    },
+    {
+     "name": "telescoping Σ_{k=1}^5 1/(k(k+1)) = 5/6 ≈ 0.8333",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble telescope(int k) { return 1.0 / ((double)k * (k + 1)); }\nint main() {\n\tprintf(\"%.4f\\n\", partial_sum(telescope, 5));\n\treturn 0;\n}",
+     "expected": "0.8333\n"
+    },
+    {
+     "name": "Σ_{k=1}^1000 1/k² ≈ 1.6439 (approaching π²/6)",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble inv_sq(int k) { return 1.0 / ((double)k * k); }\nint main() {\n\tprintf(\"%.4f\\n\", partial_sum(inv_sq, 1000));\n\treturn 0;\n}",
+     "expected": "1.6439\n"
+    }
+   ]
+  },
+  {
+   "id": "geometric-series",
+   "title": "Geometric Series",
+   "chapterId": "sequences-and-series",
+   "content": "## Geometric Series\n\nA **geometric series** has each term a constant multiple of the previous:\n\n$$sum_{k=0}^{n-1} a cdot r^k = a + ar + ar^2 + cdots + ar^{n-1}$$\n\n### Closed-Form Formula\n\nFor $r \neq 1$:\n\n$$S_n = a cdot \frac{1 - r^n}{1 - r}$$\n\n### Convergence\n\nThe infinite geometric series $sum a cdot r^k$ converges if and only if $|r| < 1$:\n\n$$sum_{k=0}^{infty} a cdot r^k = \frac{a}{1 - r} quad \text{when } |r| < 1$$\n\n| $r$ | Series behavior |\n|-----|-----------------|\n| $r = 0.5$ | converges to $2a$ |\n| $r = 1$ | diverges (grows linearly) |\n| $r = 2$ | diverges (grows exponentially) |\n| $r = -1$ | oscillates (diverges) |\n\n### Example\n\n$a = 1$, $r = 0.5$, $n = 10$:\n\n$$S_{10} = 1 + 0.5 + 0.25 + cdots + \frac{1}{512} = \frac{1 cdot (1 - 0.5^{10})}{1 - 0.5} = 2 cdot left(1 - \frac{1}{1024}\right) approx 1.9980$$\n\nThe infinite sum: $\frac{1}{1-0.5} = 2$ — the partial sum already reached $1.998$.\n\n### Your Task\n\nImplement `double geometric_partial(double a, double r, int n)` that computes $sum_{k=0}^{n-1} a cdot r^k$ using a loop.",
+   "starterCode": "#include <stdio.h>\n\ndouble geometric_partial(double a, double r, int n) {\n\tdouble sum = 0.0;\n\tdouble term = a;\n\tfor (int k = 0; k < n; k++) {\n\t\tsum += term;\n\t\tterm *= r;\n\t}\n\treturn sum;\n}\n\nint main() {\n\t/* a=1, r=0.5, n=10 ~ 1.9980 */\n\tprintf(\"%.4f\\n\", geometric_partial(1.0, 0.5, 10));\n\treturn 0;\n}",
+   "solution": "#include <stdio.h>\n\ndouble geometric_partial(double a, double r, int n) {\n\tdouble sum = 0.0;\n\tdouble term = a;\n\tfor (int k = 0; k < n; k++) {\n\t\tsum += term;\n\t\tterm *= r;\n\t}\n\treturn sum;\n}\n\nint main() {\n\tprintf(\"%.4f\\n\", geometric_partial(1.0, 0.5, 10));\n\treturn 0;\n}",
+   "tests": [
+    {
+     "name": "a=1, r=0.5, n=10 ≈ 1.9980",
+     "expected": "1.9980\n"
+    },
+    {
+     "name": "a=1, r=0.5, n=1 = 1.0000 (first term only)",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", geometric_partial(1.0, 0.5, 1));\n\treturn 0;\n}",
+     "expected": "1.0000\n"
+    },
+    {
+     "name": "a=3, r=0.25, n=4 = 3(1+0.25+0.0625+0.015625) ≈ 3.9844",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", geometric_partial(3.0, 0.25, 4));\n\treturn 0;\n}",
+     "expected": "3.9844\n"
+    },
+    {
+     "name": "a=1, r=2, n=3 = 1+2+4 = 7.0000 (diverging)",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", geometric_partial(1.0, 2.0, 3));\n\treturn 0;\n}",
+     "expected": "7.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "p-series",
+   "title": "p-Series",
+   "chapterId": "sequences-and-series",
+   "content": "## p-Series\n\nA **p-series** has the form:\n\n$$sum_{k=1}^{infty} \frac{1}{k^p} = 1 + \frac{1}{2^p} + \frac{1}{3^p} + cdots$$\n\n### Convergence Test\n\nThe p-series converges if and only if **$p > 1$**.\n\n| $p$ | Series | Converges? | Limit |\n|-----|--------|------------|-------|\n| $1$ | harmonic $sum 1/k$ | No | $infty$ |\n| $2$ | Basel $sum 1/k^2$ | Yes | $pi^2/6 approx 1.6449$ |\n| $3$ | Apéry $sum 1/k^3$ | Yes | $approx 1.2021$ |\n| $4$ | $sum 1/k^4$ | Yes | $pi^4/90 approx 1.0823$ |\n\n### Why p=1 Diverges\n\nGroup the harmonic series:\n\n$$1 + \frac{1}{2} + left(\frac{1}{3}+\frac{1}{4}\right) + left(\frac{1}{5}+cdots+\frac{1}{8}\right) + cdots$$\n\nEach group sums to at least $\frac{1}{2}$, so the total diverges.\n\n### Why p=2 Converges\n\nThe Basel problem — Euler showed the sum equals $\frac{pi^2}{6}$ using the factorization of $\frac{sin(x)}{x}$. Numerically, the partial sums converge slowly: $S_{1000} approx 1.6439$, approaching $1.6449$.\n\n### Your Task\n\nImplement `double p_series(int p, int n)` that computes $sum_{k=1}^n \frac{1}{k^p}$.\n\nUse a loop to compute $k^p$ without `math.h`.",
+   "starterCode": "#include <stdio.h>\n\nstatic double int_pow(double base, int exp) {\n\tdouble result = 1.0;\n\tfor (int i = 0; i < exp; i++) result *= base;\n\treturn result;\n}\n\ndouble p_series(int p, int n) {\n\tdouble sum = 0.0;\n\tfor (int k = 1; k <= n; k++) {\n\t\tsum += 1.0 / int_pow((double)k, p);\n\t}\n\treturn sum;\n}\n\nint main() {\n\t/* Σ_{k=1}^4 1/k = 1 + 1/2 + 1/3 + 1/4 ~ 2.0833 */\n\tprintf(\"%.4f\\n\", p_series(1, 4));\n\treturn 0;\n}",
+   "solution": "#include <stdio.h>\n\nstatic double int_pow(double base, int exp) {\n\tdouble result = 1.0;\n\tfor (int i = 0; i < exp; i++) result *= base;\n\treturn result;\n}\n\ndouble p_series(int p, int n) {\n\tdouble sum = 0.0;\n\tfor (int k = 1; k <= n; k++) {\n\t\tsum += 1.0 / int_pow((double)k, p);\n\t}\n\treturn sum;\n}\n\nint main() {\n\tprintf(\"%.4f\\n\", p_series(1, 4));\n\treturn 0;\n}",
+   "tests": [
+    {
+     "name": "p=1, n=4: harmonic partial sum ≈ 2.0833",
+     "expected": "2.0833\n"
+    },
+    {
+     "name": "p=2, n=5: 1+1/4+1/9+1/16+1/25 ≈ 1.4636",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", p_series(2, 5));\n\treturn 0;\n}",
+     "expected": "1.4636\n"
+    },
+    {
+     "name": "p=3, n=3: 1+1/8+1/27 ≈ 1.1620",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", p_series(3, 3));\n\treturn 0;\n}",
+     "expected": "1.1620\n"
+    },
+    {
+     "name": "p=2, n=1: just the first term = 1.0000",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", p_series(2, 1));\n\treturn 0;\n}",
+     "expected": "1.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "alternating-series",
+   "title": "Alternating Series",
+   "chapterId": "sequences-and-series",
+   "content": "## Alternating Series\n\nAn **alternating series** has terms that switch sign:\n\n$$sum_{k=1}^{infty} (-1)^{k+1} a_k = a_1 - a_2 + a_3 - a_4 + cdots$$\n\n### Alternating Series Test (Leibniz)\n\nIf $a_k > 0$, $a_k$ is decreasing, and $a_k \to 0$, then the series **converges**.\n\n### Famous Example: Alternating Harmonic\n\n$$1 - \frac{1}{2} + \frac{1}{3} - \frac{1}{4} + cdots = ln(2) approx 0.6931$$\n\nThe partial sums oscillate around $ln(2)$, narrowing with each term.\n\n### Error Bound\n\nThe error of stopping at term $n$ is at most $|a_{n+1}|$ — the next term's absolute value. This makes alternating series easy to approximate with controlled accuracy.\n\n### Comparison\n\n| $n$ | $S_n$ (alternating harmonic) |\n|-----|------------------------------|\n| $1$ | $1.0000$ |\n| $2$ | $0.5000$ |\n| $3$ | $0.8333$ |\n| $4$ | $0.5833$ |\n| $5$ | $0.7833$ |\n| $infty$ | $0.6931$ |\n\nThe partial sums zigzag toward $ln(2)$, each one closer than the last.\n\n### Your Task\n\nImplement `double alternating_sum(double (*a_n)(int), int n)` that computes $sum_{k=1}^n (-1)^{k+1} a_n(k)$.",
+   "starterCode": "#include <stdio.h>\n\ndouble alternating_sum(double (*a_n)(int), int n) {\n\tdouble sum = 0.0;\n\tfor (int k = 1; k <= n; k++) {\n\t\tdouble sign = (k % 2 == 1) ? 1.0 : -1.0;\n\t\tsum += sign * a_n(k);\n\t}\n\treturn sum;\n}\n\ndouble inv_k(int k) { return 1.0 / (double)k; }\n\nint main() {\n\t/* 1 - 1/2 + 1/3 - 1/4 + 1/5 ~ 0.7833 */\n\tprintf(\"%.4f\\n\", alternating_sum(inv_k, 5));\n\treturn 0;\n}",
+   "solution": "#include <stdio.h>\n\ndouble alternating_sum(double (*a_n)(int), int n) {\n\tdouble sum = 0.0;\n\tfor (int k = 1; k <= n; k++) {\n\t\tdouble sign = (k % 2 == 1) ? 1.0 : -1.0;\n\t\tsum += sign * a_n(k);\n\t}\n\treturn sum;\n}\n\ndouble inv_k(int k) { return 1.0 / (double)k; }\n\nint main() {\n\tprintf(\"%.4f\\n\", alternating_sum(inv_k, 5));\n\treturn 0;\n}",
+   "tests": [
+    {
+     "name": "alternating harmonic n=5: 1-1/2+1/3-1/4+1/5 ≈ 0.7833",
+     "expected": "0.7833\n"
+    },
+    {
+     "name": "alternating harmonic n=1: just 1.0000",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", alternating_sum(inv_k, 1));\n\treturn 0;\n}",
+     "expected": "1.0000\n"
+    },
+    {
+     "name": "alternating 1/k², n=4: 1-1/4+1/9-1/16 ≈ 0.7986",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble inv_sq(int k) { return 1.0 / ((double)k * k); }\nint main() {\n\tprintf(\"%.4f\\n\", alternating_sum(inv_sq, 4));\n\treturn 0;\n}",
+     "expected": "0.7986\n"
+    },
+    {
+     "name": "alternating 1/(k(k+1)), n=3: 1/2-1/6+1/12 = 5/12 ≈ 0.4167",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble telescope(int k) { return 1.0 / ((double)k * (k + 1)); }\nint main() {\n\tprintf(\"%.4f\\n\", alternating_sum(telescope, 3));\n\treturn 0;\n}",
+     "expected": "0.4167\n"
+    }
+   ]
+  },
+  {
+   "id": "ratio-test",
+   "title": "Ratio Test",
+   "chapterId": "sequences-and-series",
+   "content": "## Ratio Test\n\nFor a series $sum a_n$, compute:\n\n$$L = lim_{n \to infty} left|\frac{a_{n+1}}{a_n}\right|$$\n\n- **$L < 1$**: series converges absolutely\n- **$L > 1$**: series diverges\n- **$L = 1$**: inconclusive (try another test)\n\n### Why It Works\n\nIf the ratio approaches $L < 1$, the tail of the series eventually behaves like a geometric series with ratio $L$, which converges.\n\n### Examples\n\n**Factorial series** $sum \frac{1}{n!}$:\n\n$$left|\frac{a_{n+1}}{a_n}\right| = \frac{n!}{(n+1)!} = \frac{1}{n+1} \to 0 quad (L=0 < 1, \text{ converges})$$\n\n**Power series** $sum \frac{x^n}{n!}$ (Taylor series for $e^x$):\n\n$$left|\frac{a_{n+1}}{a_n}\right| = \frac{|x|}{n+1} \to 0 quad (\text{converges for all } x)$$\n\n**Geometric series** $sum r^n$:\n\n$$left|\frac{a_{n+1}}{a_n}\right| = |r| quad (\text{constant — converges iff } |r| < 1)$$\n\n**Harmonic** $sum \frac{1}{n}$:\n\n$$left|\frac{a_{n+1}}{a_n}\right| = \frac{n}{n+1} \to 1 quad (L=1, \text{ inconclusive})$$\n\n### Numerically\n\nCompute $a_n(n+1) / a_n(n)$ for a large $n$ to approximate $L$.\n\n### Your Task\n\nImplement `double ratio_test_limit(double (*a_n)(int), int n)` that returns $a_n(n+1) / a_n(n)$, approximating the ratio test limit.",
+   "starterCode": "#include <stdio.h>\n\ndouble ratio_test_limit(double (*a_n)(int), int n) {\n\treturn a_n(n + 1) / a_n(n);\n}\n\ndouble harmonic(int k) { return 1.0 / (double)k; }\n\nint main() {\n\t/* harmonic: ratio at n=100 = 100/101 ~ 0.9901 (L→1, inconclusive) */\n\tprintf(\"%.4f\\n\", ratio_test_limit(harmonic, 100));\n\treturn 0;\n}",
+   "solution": "#include <stdio.h>\n\ndouble ratio_test_limit(double (*a_n)(int), int n) {\n\treturn a_n(n + 1) / a_n(n);\n}\n\ndouble harmonic(int k) { return 1.0 / (double)k; }\n\nint main() {\n\tprintf(\"%.4f\\n\", ratio_test_limit(harmonic, 100));\n\treturn 0;\n}",
+   "tests": [
+    {
+     "name": "harmonic 1/k at n=100: ratio ≈ 0.9901 (inconclusive, L→1)",
+     "expected": "0.9901\n"
+    },
+    {
+     "name": "geometric 1/2^k at n=10: ratio = 0.5000 (converges)",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble geo(int k) {\n\tdouble r = 1.0;\n\tfor (int i = 0; i < k; i++) r /= 2.0;\n\treturn r;\n}\nint main() {\n\tprintf(\"%.4f\\n\", ratio_test_limit(geo, 10));\n\treturn 0;\n}",
+     "expected": "0.5000\n"
+    },
+    {
+     "name": "geometric 2^k at n=10: ratio = 2.0000 (diverges)",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble pow2(int k) {\n\tdouble r = 1.0;\n\tfor (int i = 0; i < k; i++) r *= 2.0;\n\treturn r;\n}\nint main() {\n\tprintf(\"%.4f\\n\", ratio_test_limit(pow2, 10));\n\treturn 0;\n}",
+     "expected": "2.0000\n"
+    },
+    {
+     "name": "factorial 1/k! at n=10: ratio = 1/11 ≈ 0.0909 (converges rapidly)",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble inv_fact(int k) {\n\tdouble f = 1.0;\n\tfor (int i = 2; i <= k; i++) f *= (double)i;\n\treturn 1.0 / f;\n}\nint main() {\n\tprintf(\"%.4f\\n\", ratio_test_limit(inv_fact, 10));\n\treturn 0;\n}",
+     "expected": "0.0909\n"
+    }
+   ]
+  },
+  {
+   "id": "taylor-polynomial",
+   "title": "Taylor Polynomial",
+   "chapterId": "taylor-series",
+   "content": "## Taylor Polynomial\n\nThe **Taylor polynomial of degree $n$** approximates $f(x)$ near point $a$:\n\n$$P_n(x) = sum_{k=0}^n \frac{f^{(k)}(a)}{k!} cdot (x-a)^k$$\n\nWhere $f^{(k)}(a)$ is the $k$-th derivative of $f$ at $a$.\n\n### Building Intuition\n\n- $P_0(x) = f(a)$ — constant (matches value at $a$)\n- $P_1(x) = f(a) + f'(a)(x-a)$ — linear (also matches slope)\n- $P_2(x)$ — also matches curvature\n- Each higher term matches one more derivative at $a$\n\n### Exact for Polynomials\n\nA degree-$n$ Taylor polynomial reproduces any degree-$n$ polynomial **exactly**:\n\n$f(x) = x^2$ at $a=0$:\n\n$$P_2(x) = f(0) + f'(0)x + \frac{f''(0)}{2!} x^2 = 0 + 0 + \frac{2}{2} x^2 = x^2 checkmark$$\n\n### Numerical nth Derivative\n\nUse recursive central differences:\n```c\nf^(0)(x) = f(x)\nf^(n)(x) ≈ (f^(n-1)(x+h) - f^(n-1)(x-h)) / (2h)\n```\n\nThis is accurate to $O(h^2)$ at each level. Keep $n leq 4$ and $h approx 10^{-3}$ for best results.\n\n### Your Task\n\nImplement `double taylor_poly(double (*f)(double), double a, double x, int n, double h)`.\n\nUse recursive `nth_deriv` and a loop-based `factorial`. Helper stubs are provided.",
+   "starterCode": "#include <stdio.h>\n\nstatic double factorial(int n) {\n\tdouble r = 1.0;\n\tfor (int i = 2; i <= n; i++) r *= i;\n\treturn r;\n}\n\nstatic double powi(double base, int exp) {\n\tdouble r = 1.0;\n\tfor (int i = 0; i < exp; i++) r *= base;\n\treturn r;\n}\n\nstatic double nth_deriv(double (*f)(double), double x, int n, double h) {\n\tif (n == 0) return f(x);\n\treturn (nth_deriv(f, x + h, n - 1, h) - nth_deriv(f, x - h, n - 1, h)) / (2.0 * h);\n}\n\ndouble taylor_poly(double (*f)(double), double a, double x, int n, double h) {\n\tdouble sum = 0.0;\n\tfor (int k = 0; k <= n; k++) {\n\t\tsum += nth_deriv(f, a, k, h) / factorial(k) * powi(x - a, k);\n\t}\n\treturn sum;\n}\n\ndouble quad(double x) { return x * x; }\n\nint main() {\n\t/* P_2 of x^2 at a=0, x=2: = 4 (exact) */\n\tprintf(\"%.4f\\n\", taylor_poly(quad, 0.0, 2.0, 2, 1e-3));\n\treturn 0;\n}",
+   "solution": "#include <stdio.h>\n\nstatic double factorial(int n) {\n\tdouble r = 1.0;\n\tfor (int i = 2; i <= n; i++) r *= i;\n\treturn r;\n}\n\nstatic double powi(double base, int exp) {\n\tdouble r = 1.0;\n\tfor (int i = 0; i < exp; i++) r *= base;\n\treturn r;\n}\n\nstatic double nth_deriv(double (*f)(double), double x, int n, double h) {\n\tif (n == 0) return f(x);\n\treturn (nth_deriv(f, x + h, n - 1, h) - nth_deriv(f, x - h, n - 1, h)) / (2.0 * h);\n}\n\ndouble taylor_poly(double (*f)(double), double a, double x, int n, double h) {\n\tdouble sum = 0.0;\n\tfor (int k = 0; k <= n; k++) {\n\t\tsum += nth_deriv(f, a, k, h) / factorial(k) * powi(x - a, k);\n\t}\n\treturn sum;\n}\n\ndouble quad(double x) { return x * x; }\n\nint main() {\n\tprintf(\"%.4f\\n\", taylor_poly(quad, 0.0, 2.0, 2, 1e-3));\n\treturn 0;\n}",
+   "tests": [
+    {
+     "name": "P_2 of x² at a=0, x=2: exact = 4.0000",
+     "expected": "4.0000\n"
+    },
+    {
+     "name": "P_3 of x³ at a=0, x=2: exact = 8.0000",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble cubic(double x) { return x * x * x; }\nint main() {\n\tprintf(\"%.4f\\n\", taylor_poly(cubic, 0.0, 2.0, 3, 1e-3));\n\treturn 0;\n}",
+     "expected": "8.0000\n"
+    },
+    {
+     "name": "P_2 of x² at a=1, x=3: exact = 9.0000",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", taylor_poly(quad, 1.0, 3.0, 2, 1e-3));\n\treturn 0;\n}",
+     "expected": "9.0000\n"
+    },
+    {
+     "name": "P_1 of x² at a=0, x=3: P_1=0 (misses x² term), = 0.0000",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", taylor_poly(quad, 0.0, 3.0, 1, 1e-3));\n\treturn 0;\n}",
+     "expected": "0.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "maclaurin-exp",
+   "title": "Maclaurin Series for eˣ",
+   "chapterId": "taylor-series",
+   "content": "## Maclaurin Series for $e^x$\n\nThe most important Taylor series is for $e^x$ centered at $a = 0$ (Maclaurin):\n\n$$e^x = sum_{k=0}^{infty} \frac{x^k}{k!} = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \frac{x^4}{4!} + cdots$$\n\n### Why This Works\n\nEvery derivative of $e^x$ is $e^x$, so $f^{(k)}(0) = e^0 = 1$ for all $k$. The Taylor series becomes:\n\n$$P_n(x) = sum_{k=0}^n \frac{x^k}{k!}$$\n\n### Convergence\n\nThis series converges for **all** $x$. By the ratio test:\n\n$$left|\frac{a_{k+1}}{a_k}\right| = \frac{|x|}{k+1} \to 0 quad \text{as } k \to infty$$\n\n### How Fast It Converges\n\nFor $x=1$ (computing $e$):\n\n| $n$ | $P_n(1)$ | Error |\n|-----|----------|-------|\n| $5$ | $2.7167$ | $0.0016$ |\n| $10$ | $2.71828$ | $< 10^{-7}$ |\n| $20$ | $2.71828182ldots$ | machine precision |\n\n### Efficient Evaluation (Horner's Method Alternative)\n\nInstead of computing $x^k/k!$ from scratch each time, update iteratively:\n```c\ndouble term = 1.0;   // x^0 / 0! = 1\nfor k = 0 to n:\n    sum += term\n    term = term * x / (k+1)   // term becomes x^{k+1} / (k+1)!\n```\n\nEach iteration does just 2 operations — no power or factorial needed.\n\n### Your Task\n\nImplement `double maclaurin_exp(double x, int n)` that computes $sum_{k=0}^n \frac{x^k}{k!}$.",
+   "starterCode": "#include <stdio.h>\n\ndouble maclaurin_exp(double x, int n) {\n\tdouble sum = 0.0;\n\tdouble term = 1.0;\n\tfor (int k = 0; k <= n; k++) {\n\t\tsum += term;\n\t\tterm = term * x / (k + 1);\n\t}\n\treturn sum;\n}\n\nint main() {\n\t/* e^1 = e ~ 2.7183 */\n\tprintf(\"%.4f\\n\", maclaurin_exp(1.0, 20));\n\treturn 0;\n}",
+   "solution": "#include <stdio.h>\n\ndouble maclaurin_exp(double x, int n) {\n\tdouble sum = 0.0;\n\tdouble term = 1.0;\n\tfor (int k = 0; k <= n; k++) {\n\t\tsum += term;\n\t\tterm = term * x / (k + 1);\n\t}\n\treturn sum;\n}\n\nint main() {\n\tprintf(\"%.4f\\n\", maclaurin_exp(1.0, 20));\n\treturn 0;\n}",
+   "tests": [
+    {
+     "name": "e^1 with n=20 ≈ 2.7183",
+     "expected": "2.7183\n"
+    },
+    {
+     "name": "e^0 = 1.0000 (any n)",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", maclaurin_exp(0.0, 10));\n\treturn 0;\n}",
+     "expected": "1.0000\n"
+    },
+    {
+     "name": "e^2 with n=30 ≈ 7.3891",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", maclaurin_exp(2.0, 30));\n\treturn 0;\n}",
+     "expected": "7.3891\n"
+    },
+    {
+     "name": "e^(-1) with n=20 ≈ 0.3679 (1/e)",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", maclaurin_exp(-1.0, 20));\n\treturn 0;\n}",
+     "expected": "0.3679\n"
+    }
+   ]
+  },
+  {
+   "id": "taylor-error",
+   "title": "Taylor Series Error",
+   "chapterId": "taylor-series",
+   "content": "## Taylor Series Error\n\nThe error of a degree-$n$ Taylor approximation is:\n\n$$E_n(x) = |f(x) - P_n(x)|$$\n\n### Taylor's Remainder Theorem\n\nThere exists some $c$ between $a$ and $x$ such that:\n\n$$E_n(x) = \frac{|f^{(n+1)}(c)|}{(n+1)!} cdot |x-a|^{n+1}$$\n\nThis bounds the error by the **next term** of the series (at the worst $c$).\n\n### Intuition\n\n- The degree-$n$ polynomial matches $f$ through all derivatives up to order $n$ at $a$\n- The first \"mismatch\" comes from the $(n+1)$-th derivative\n- The further $x$ is from $a$, the larger the error (raised to the $n+1$ power)\n\n### Example: $x^3$ with $P_2$\n\nFor $f(x) = x^3$, the Taylor polynomial at $a=0$ with $n=2$:\n\n$$P_2(x) = f(0) + f'(0)x + \frac{f''(0)}{2!} x^2 = 0 + 0 + 0 = 0$$\n\nAt $x=2$: error $= |8 - 0| =$ **8**.\n\nThe bound from the theorem: $\frac{|f'''(c)|}{3!} cdot |2|^3 = \frac{6}{6} cdot 8 = 8$. Tight!\n\n### Convergence Check\n\nFor polynomial $f(x) = x^k$, a Taylor polynomial of degree $k$ at $a=0$ has **zero error** (it's exact).\n\n### Your Task\n\nImplement `double taylor_error(double (*f)(double), double a, double x, int n, double h)` that returns $|f(x) - P_n(x)|$.\n\nHelper functions from the Taylor polynomial lesson are provided.",
+   "starterCode": "#include <stdio.h>\n\nstatic double factorial(int n) {\n\tdouble r = 1.0;\n\tfor (int i = 2; i <= n; i++) r *= i;\n\treturn r;\n}\n\nstatic double powi(double base, int exp) {\n\tdouble r = 1.0;\n\tfor (int i = 0; i < exp; i++) r *= base;\n\treturn r;\n}\n\nstatic double nth_deriv(double (*f)(double), double x, int n, double h) {\n\tif (n == 0) return f(x);\n\treturn (nth_deriv(f, x + h, n - 1, h) - nth_deriv(f, x - h, n - 1, h)) / (2.0 * h);\n}\n\nstatic double taylor_poly(double (*f)(double), double a, double x, int n, double h) {\n\tdouble sum = 0.0;\n\tfor (int k = 0; k <= n; k++) {\n\t\tsum += nth_deriv(f, a, k, h) / factorial(k) * powi(x - a, k);\n\t}\n\treturn sum;\n}\n\ndouble taylor_error(double (*f)(double), double a, double x, int n, double h) {\n\tdouble diff = f(x) - taylor_poly(f, a, x, n, h);\n\treturn diff < 0.0 ? -diff : diff;\n}\n\ndouble cubic(double x) { return x * x * x; }\n\nint main() {\n\t/* x^3, P_2 at a=0, x=2: P_2=0, error=|8-0|=8 */\n\tprintf(\"%.4f\\n\", taylor_error(cubic, 0.0, 2.0, 2, 1e-3));\n\treturn 0;\n}",
+   "solution": "#include <stdio.h>\n\nstatic double factorial(int n) {\n\tdouble r = 1.0;\n\tfor (int i = 2; i <= n; i++) r *= i;\n\treturn r;\n}\n\nstatic double powi(double base, int exp) {\n\tdouble r = 1.0;\n\tfor (int i = 0; i < exp; i++) r *= base;\n\treturn r;\n}\n\nstatic double nth_deriv(double (*f)(double), double x, int n, double h) {\n\tif (n == 0) return f(x);\n\treturn (nth_deriv(f, x + h, n - 1, h) - nth_deriv(f, x - h, n - 1, h)) / (2.0 * h);\n}\n\nstatic double taylor_poly(double (*f)(double), double a, double x, int n, double h) {\n\tdouble sum = 0.0;\n\tfor (int k = 0; k <= n; k++) {\n\t\tsum += nth_deriv(f, a, k, h) / factorial(k) * powi(x - a, k);\n\t}\n\treturn sum;\n}\n\ndouble taylor_error(double (*f)(double), double a, double x, int n, double h) {\n\tdouble diff = f(x) - taylor_poly(f, a, x, n, h);\n\treturn diff < 0.0 ? -diff : diff;\n}\n\ndouble cubic(double x) { return x * x * x; }\n\nint main() {\n\tprintf(\"%.4f\\n\", taylor_error(cubic, 0.0, 2.0, 2, 1e-3));\n\treturn 0;\n}",
+   "tests": [
+    {
+     "name": "x³, P_2 at a=0, x=2: error = 8.0000",
+     "expected": "8.0000\n"
+    },
+    {
+     "name": "x², P_2 at a=0, x=2: exact polynomial, error ≈ 0.0000",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble quad(double x) { return x * x; }\nint main() {\n\tprintf(\"%.4f\\n\", taylor_error(quad, 0.0, 2.0, 2, 1e-3));\n\treturn 0;\n}",
+     "expected": "0.0000\n"
+    },
+    {
+     "name": "x⁴, P_3 at a=0, x=2: P_3=0, error = 16.0000",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble quart(double x) { return x * x * x * x; }\nint main() {\n\tprintf(\"%.4f\\n\", taylor_error(quart, 0.0, 2.0, 3, 1e-3));\n\treturn 0;\n}",
+     "expected": "16.0000\n"
+    },
+    {
+     "name": "x², P_1 at a=0, x=3: P_1=0, error = 9.0000",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble quad(double x) { return x * x; }\nint main() {\n\tprintf(\"%.4f\\n\", taylor_error(quad, 0.0, 3.0, 1, 1e-3));\n\treturn 0;\n}",
+     "expected": "9.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "parametric-arc-length",
+   "title": "Parametric Arc Length",
+   "chapterId": "parametric-and-polar",
+   "content": "## Parametric Arc Length\n\nA **parametric curve** is defined by two functions of a parameter $t$:\n\n$$x = x(t), quad y = y(t), quad t in [t_0, t_1]$$\n\nThe arc length is:\n\n$$L = int_{t_0}^{t_1} sqrt{[x'(t)]^2 + [y'(t)]^2} , dt$$\n\n### Why It Works\n\nAt parameter $t$, the curve moves $x'dt$ in $x$ and $y'dt$ in $y$. The Pythagorean theorem gives length $sqrt{x'^2+y'^2},dt$.\n\n### Examples\n\n**Diagonal line** $x=t, y=t$ on $[0,1]$: $x'=y'=1$, so $L = sqrt{2} approx 1.4142$\n\n**Line with slope** $x=t, y=2t$ on $[0,1]$: $x'=1$, $y'=2$, so $L = sqrt{5} approx 2.2361$\n\n**Circle** $x=cos(t), y=sin(t)$ on $[0,2pi]$:\n\n$$x'=-sin(t), y'=cos(t) implies sqrt{sin^2 t + cos^2 t} = 1$$\n$$L = int_0^{2pi} 1 , dt = 2pi approx 6.2832$$\n\n### Numerical Approach\n\n```c\nfor each midpoint t:\n    double xp = (x_fn(t+h) - x_fn(t-h)) / (2*h);\n    double yp = (y_fn(t+h) - y_fn(t-h)) / (2*h);\n    sum += my_sqrt(xp*xp + yp*yp);\n```\n\n### Your Task\n\nImplement `double param_arc_length(double (*x_fn)(double), double (*y_fn)(double), double t0, double t1, int n, double h)`.",
+   "starterCode": "#include <stdio.h>\n\nstatic double my_sqrt(double x) {\n\tdouble r = x;\n\tfor (int i = 0; i < 50; i++) r = (r + x / r) / 2.0;\n\treturn r;\n}\n\ndouble param_arc_length(double (*x_fn)(double), double (*y_fn)(double),\n\t\tdouble t0, double t1, int n, double h) {\n\tdouble dt = (t1 - t0) / n;\n\tdouble sum = 0.0;\n\tfor (int i = 0; i < n; i++) {\n\t\tdouble t = t0 + (i + 0.5) * dt;\n\t\tdouble xp = (x_fn(t + h) - x_fn(t - h)) / (2.0 * h);\n\t\tdouble yp = (y_fn(t + h) - y_fn(t - h)) / (2.0 * h);\n\t\tsum += my_sqrt(xp * xp + yp * yp);\n\t}\n\treturn sum * dt;\n}\n\ndouble lt(double t) { return t; }\n\nint main() {\n\t/* x=t, y=t on [0,1]: length = sqrt(2) ~ 1.4142 */\n\tprintf(\"%.4f\\n\", param_arc_length(lt, lt, 0.0, 1.0, 100, 1e-5));\n\treturn 0;\n}",
+   "solution": "#include <stdio.h>\n\nstatic double my_sqrt(double x) {\n\tdouble r = x;\n\tfor (int i = 0; i < 50; i++) r = (r + x / r) / 2.0;\n\treturn r;\n}\n\ndouble param_arc_length(double (*x_fn)(double), double (*y_fn)(double),\n\t\tdouble t0, double t1, int n, double h) {\n\tdouble dt = (t1 - t0) / n;\n\tdouble sum = 0.0;\n\tfor (int i = 0; i < n; i++) {\n\t\tdouble t = t0 + (i + 0.5) * dt;\n\t\tdouble xp = (x_fn(t + h) - x_fn(t - h)) / (2.0 * h);\n\t\tdouble yp = (y_fn(t + h) - y_fn(t - h)) / (2.0 * h);\n\t\tsum += my_sqrt(xp * xp + yp * yp);\n\t}\n\treturn sum * dt;\n}\n\ndouble lt(double t) { return t; }\n\nint main() {\n\tprintf(\"%.4f\\n\", param_arc_length(lt, lt, 0.0, 1.0, 100, 1e-5));\n\treturn 0;\n}",
+   "tests": [
+    {
+     "name": "x=t, y=t on [0,1]: length = √2 ≈ 1.4142",
+     "expected": "1.4142\n"
+    },
+    {
+     "name": "x=2t, y=0 on [0,3]: length = 2*3 = 6.0000",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble two_t(double t) { return 2.0 * t; }\ndouble zero(double t) { return 0.0; }\nint main() {\n\tprintf(\"%.4f\\n\", param_arc_length(two_t, zero, 0.0, 3.0, 100, 1e-5));\n\treturn 0;\n}",
+     "expected": "6.0000\n"
+    },
+    {
+     "name": "x=t, y=2t on [0,1]: length = √5 ≈ 2.2361",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble two_t(double t) { return 2.0 * t; }\nint main() {\n\tprintf(\"%.4f\\n\", param_arc_length(lt, two_t, 0.0, 1.0, 100, 1e-5));\n\treturn 0;\n}",
+     "expected": "2.2361\n"
+    },
+    {
+     "name": "x=3t, y=4t on [0,1]: length = √(9+16) = 5.0000",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble three_t(double t) { return 3.0 * t; }\ndouble four_t(double t) { return 4.0 * t; }\nint main() {\n\tprintf(\"%.4f\\n\", param_arc_length(three_t, four_t, 0.0, 1.0, 100, 1e-5));\n\treturn 0;\n}",
+     "expected": "5.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "polar-area",
+   "title": "Polar Area",
+   "chapterId": "parametric-and-polar",
+   "content": "## Polar Area\n\nIn **polar coordinates**, a curve is defined by radius as a function of angle: $r = r(\theta)$.\n\nThe area enclosed by a polar curve from $\theta = a$ to $\theta = b$:\n\n$$A = \frac{1}{2} int_a^b [r(\theta)]^2 , d\theta$$\n\n### Why the Formula Works\n\nEach infinitesimal slice at angle $\theta$ is a sector with radius $r(\theta)$ and angle $d\theta$. A sector's area is $\frac{1}{2}r^2 d\theta$ (fraction of circle area $pi r^2$).\n\n### Classic Examples\n\n**Full circle** $r = R$ on $[0, 2pi]$:\n\n$$A = \frac{1}{2} int_0^{2pi} R^2 , d\theta = \frac{1}{2} cdot R^2 cdot 2pi = pi R^2$$\n\n**Semicircle** $r = 1$ on $[0, pi]$:\n\n$$A = \frac{1}{2} int_0^{pi} 1 , d\theta = \frac{pi}{2} approx 1.5708$$\n\n**Rose curves** and **limaçons**: more complex integrands requiring numerical integration.\n\n### Numerical Approach\n\nApply the midpoint rule:\n```c\n#define PI 3.14159265358979\ndouble h = (b - a) / n;\nfor each midpoint θ:\n    double r = r_fn(θ);\n    sum += r * r;\nreturn 0.5 * sum * h;\n```\n\n### Your Task\n\nImplement `double polar_area(double (*r_fn)(double), double a, double b, int n)`.",
+   "starterCode": "#include <stdio.h>\n#define PI 3.14159265358979\n\ndouble polar_area(double (*r_fn)(double), double a, double b, int n) {\n\tdouble h = (b - a) / n;\n\tdouble sum = 0.0;\n\tfor (int i = 0; i < n; i++) {\n\t\tdouble theta = a + (i + 0.5) * h;\n\t\tdouble r = r_fn(theta);\n\t\tsum += r * r;\n\t}\n\treturn 0.5 * sum * h;\n}\n\ndouble two(double theta) { return 2.0; }\n\nint main() {\n\t/* full circle r=2: A = pi*4 ~ 12.5664 */\n\tprintf(\"%.4f\\n\", polar_area(two, 0.0, 2.0 * PI, 100000));\n\treturn 0;\n}",
+   "solution": "#include <stdio.h>\n#define PI 3.14159265358979\n\ndouble polar_area(double (*r_fn)(double), double a, double b, int n) {\n\tdouble h = (b - a) / n;\n\tdouble sum = 0.0;\n\tfor (int i = 0; i < n; i++) {\n\t\tdouble theta = a + (i + 0.5) * h;\n\t\tdouble r = r_fn(theta);\n\t\tsum += r * r;\n\t}\n\treturn 0.5 * sum * h;\n}\n\ndouble two(double theta) { return 2.0; }\n\nint main() {\n\tprintf(\"%.4f\\n\", polar_area(two, 0.0, 2.0 * PI, 100000));\n\treturn 0;\n}",
+   "tests": [
+    {
+     "name": "full circle r=2 on [0,2π]: A = 4π ≈ 12.5664",
+     "expected": "12.5664\n"
+    },
+    {
+     "name": "semicircle r=1 on [0,π]: A = π/2 ≈ 1.5708",
+     "code": "#include <stdio.h>\n#define PI 3.14159265358979\n{{FUNC}}\ndouble one(double theta) { return 1.0; }\nint main() {\n\tprintf(\"%.4f\\n\", polar_area(one, 0.0, PI, 100000));\n\treturn 0;\n}",
+     "expected": "1.5708\n"
+    },
+    {
+     "name": "full circle r=3 on [0,2π]: A = 9π ≈ 28.2743",
+     "code": "#include <stdio.h>\n#define PI 3.14159265358979\n{{FUNC}}\ndouble three(double theta) { return 3.0; }\nint main() {\n\tprintf(\"%.4f\\n\", polar_area(three, 0.0, 2.0 * PI, 100000));\n\treturn 0;\n}",
+     "expected": "28.2743\n"
+    },
+    {
+     "name": "quarter circle r=2 on [0,π/2]: A = π ≈ 3.1416",
+     "code": "#include <stdio.h>\n#define PI 3.14159265358979\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", polar_area(two, 0.0, PI / 2.0, 100000));\n\treturn 0;\n}",
+     "expected": "3.1416\n"
+    }
+   ]
+  },
+  {
+   "id": "curvature",
+   "title": "Curvature",
+   "chapterId": "parametric-and-polar",
+   "content": "## Curvature\n\n**Curvature** $kappa$ measures how sharply a curve bends at a point. For $y = f(x)$:\n\n$$kappa = \frac{|f''(x)|}{left(1 + [f'(x)]^2\right)^{3/2}}$$\n\n### Intuition\n\n- **Straight line**: $f'' = 0$, so $kappa = 0$ (no bending)\n- **Circle of radius $R$**: $kappa = \frac{1}{R}$ everywhere (constant curvature)\n- **Parabola** $y = x^2$ at $x=0$: tightest bend is at the vertex\n\nThe **radius of curvature** is $R = \frac{1}{kappa}$ — the radius of the osculating (best-fit) circle.\n\n### Example: Parabola $y = x^2$\n\n$$f'(x) = 2x, quad f''(x) = 2$$\n$$kappa(x) = \frac{2}{(1 + 4x^2)^{3/2}}$$\n\nAt $x=0$: $kappa = \frac{2}{1} = 2$ (tightest)\n\nAt $x=1$: $kappa = \frac{2}{(1+4)^{3/2}} = \frac{2}{5sqrt{5}} approx 0.1789$ (much gentler)\n\nAs $x \to infty$: $kappa \to 0$ (nearly straight)\n\n### Computing $(1+f'^2)^{3/2}$\n\nWithout `pow()`, use the identity $u^{3/2} = u cdot sqrt{u}$:\n```c\ndouble u = 1.0 + fp * fp;\ndouble kappa = fpp_abs / (u * my_sqrt(u));\n```\n\n### Your Task\n\nImplement `double curvature(double (*f)(double), double x, double h)` using central differences for $f'$ and $f''$.",
+   "starterCode": "#include <stdio.h>\n\nstatic double my_sqrt(double x) {\n\tdouble r = x;\n\tfor (int i = 0; i < 50; i++) r = (r + x / r) / 2.0;\n\treturn r;\n}\n\ndouble curvature(double (*f)(double), double x, double h) {\n\tdouble fp  = (f(x + h) - f(x - h)) / (2.0 * h);\n\tdouble fpp = (f(x + h) - 2.0 * f(x) + f(x - h)) / (h * h);\n\tdouble fpp_abs = fpp < 0.0 ? -fpp : fpp;\n\tdouble u = 1.0 + fp * fp;\n\treturn fpp_abs / (u * my_sqrt(u));\n}\n\ndouble parabola(double x) { return x * x; }\n\nint main() {\n\t/* y=x^2 at x=0: kappa = 2/(1+0)^(3/2) = 2.0000 */\n\tprintf(\"%.4f\\n\", curvature(parabola, 0.0, 1e-4));\n\treturn 0;\n}",
+   "solution": "#include <stdio.h>\n\nstatic double my_sqrt(double x) {\n\tdouble r = x;\n\tfor (int i = 0; i < 50; i++) r = (r + x / r) / 2.0;\n\treturn r;\n}\n\ndouble curvature(double (*f)(double), double x, double h) {\n\tdouble fp  = (f(x + h) - f(x - h)) / (2.0 * h);\n\tdouble fpp = (f(x + h) - 2.0 * f(x) + f(x - h)) / (h * h);\n\tdouble fpp_abs = fpp < 0.0 ? -fpp : fpp;\n\tdouble u = 1.0 + fp * fp;\n\treturn fpp_abs / (u * my_sqrt(u));\n}\n\ndouble parabola(double x) { return x * x; }\n\nint main() {\n\tprintf(\"%.4f\\n\", curvature(parabola, 0.0, 1e-4));\n\treturn 0;\n}",
+   "tests": [
+    {
+     "name": "y=x² at x=0: κ = 2.0000 (maximum curvature of parabola)",
+     "expected": "2.0000\n"
+    },
+    {
+     "name": "y=x (line) at x=5: κ = 0.0000 (straight line, no curvature)",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble line(double x) { return x; }\nint main() {\n\tprintf(\"%.4f\\n\", curvature(line, 5.0, 1e-4));\n\treturn 0;\n}",
+     "expected": "0.0000\n"
+    },
+    {
+     "name": "y=x² at x=1: κ = 2/(5√5) ≈ 0.1789",
+     "code": "#include <stdio.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", curvature(parabola, 1.0, 1e-4));\n\treturn 0;\n}",
+     "expected": "0.1789\n"
+    },
+    {
+     "name": "y=4x² at x=0: κ = 8/(1)^(3/2) = 8.0000",
+     "code": "#include <stdio.h>\n{{FUNC}}\ndouble wide(double x) { return 4.0 * x * x; }\nint main() {\n\tprintf(\"%.4f\\n\", curvature(wide, 0.0, 1e-4));\n\treturn 0;\n}",
+     "expected": "8.0000\n"
+    }
+   ]
+  },
+  {
+   "id": "root-test",
+   "title": "Root Test",
+   "chapterId": "sequences-and-series",
+   "content": "## The Root Test\n\nThe **root test** (also called Cauchy's root test) determines whether a series $\\sum a_n$ converges by computing:\n\n$$L = \\lim_{n \\to \\infty} \\sqrt[n]{|a_n|} = \\lim_{n \\to \\infty} |a_n|^{1/n}$$\n\n**Conclusion:**\n- $L < 1$ → series **converges absolutely**\n- $L > 1$ → series **diverges**\n- $L = 1$ → **inconclusive** (try another test)\n\n### Comparison with the Ratio Test\n\nBoth tests use the same threshold ($L < 1$ converges, $L > 1$ diverges), but the root test is more powerful — it gives a conclusion in some cases where the ratio test is inconclusive. It is especially useful when $a_n$ is a power or exponential expression raised to the $n$-th power.\n\n### Examples\n\n**$\\sum (1/2)^n$** — geometric series:\n$$L = \\lim_{n\\to\\infty} \\left(\\frac{1}{2^n}\\right)^{1/n} = \\frac{1}{2} = 0.5 < 1 \\implies \\text{converges}$$\n\n**$\\sum 2^n$** — divergent geometric:\n$$L = \\lim_{n\\to\\infty} (2^n)^{1/n} = 2 > 1 \\implies \\text{diverges}$$\n\n**$\\sum n^{-n}$** — ultra-fast convergence:\n$$L = \\lim_{n\\to\\infty} (n^{-n})^{1/n} = \\lim 1/n = 0 < 1 \\implies \\text{converges}$$\n\n### Numerical Approximation\n\nFor large $n$, $|a_n|^{1/n}$ is a good approximation of $L$:\n\n```c\ndouble root_test_limit(double (*a)(int), int n) {\n    return pow(fabs(a(n)), 1.0 / (double)n);\n}\n```\n\n### Your Task\n\nImplement `double root_test_limit(a, n)` that computes $|a_n|^{1/n}$ for a given term function $a$ and large $n$.",
+   "starterCode": "#include <stdio.h>\n#include <math.h>\n\ndouble root_test_limit(double (*a)(int), int n) {\n\treturn 0.0;\n}\n\ndouble geo_half(int n) { return pow(0.5, (double)n); }\n\nint main() {\n\t/* (1/2)^n: root = 0.5 → converges */\n\tprintf(\"%.4f\\n\", root_test_limit(geo_half, 1000));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <math.h>\n\ndouble root_test_limit(double (*a)(int), int n) {\n\treturn pow(fabs(a(n)), 1.0 / (double)n);\n}\n\ndouble geo_half(int n) { return pow(0.5, (double)n); }\n\nint main() {\n\tprintf(\"%.4f\\n\", root_test_limit(geo_half, 1000));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "(1/2)^n: root limit = 0.5",
+     "expected": "0.5000\n"
+    },
+    {
+     "name": "2^n: root limit = 2 → diverges",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\ndouble geo_two(int n) { return pow(2.0, (double)n); }\nint main() {\n\tprintf(\"%.4f\\n\", root_test_limit(geo_two, 1000));\n\treturn 0;\n}",
+     "expected": "2.0000\n"
+    },
+    {
+     "name": "(1/3)^n: root limit = 0.3333 → converges",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\ndouble geo_third(int n) { return pow(1.0/3.0, (double)n); }\nint main() {\n\tprintf(\"%.4f\\n\", root_test_limit(geo_third, 100));\n\treturn 0;\n}",
+     "expected": "0.3333\n"
+    },
+    {
+     "name": "n^(-n): root limit = 1/n, at n=10 gives 0.1",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\ndouble nn(int n) {\n\tdouble b = (double)n;\n\treturn 1.0 / pow(b, b);\n}\nint main() {\n\t/* (10^{-10})^{1/10} = 10^{-1} = 0.1 */\n\tprintf(\"%.4f\\n\", root_test_limit(nn, 10));\n\treturn 0;\n}",
+     "expected": "0.1000\n"
+    }
+   ]
+  },
+  {
+   "id": "maclaurin-cos",
+   "title": "Maclaurin Series for cos(x)",
+   "chapterId": "taylor-series",
+   "content": "## Maclaurin Series for $\\cos(x)$\n\nThe **Maclaurin series** is a Taylor series centred at $x = 0$. For cosine:\n\n$$\\cos(x) = \\sum_{k=0}^{\\infty} \\frac{(-1)^k}{(2k)!} x^{2k} = 1 - \\frac{x^2}{2!} + \\frac{x^4}{4!} - \\frac{x^6}{6!} + \\cdots$$\n\nThis series converges for **all real $x$**.\n\n### Building Terms Iteratively\n\nComputing each term from scratch (with a factorial and power) is slow. Instead, use the recurrence:\n\n$$t_{k+1} = t_k \\cdot \\frac{-x^2}{(2k+1)(2k+2)}$$\n\nStarting with $t_0 = 1$:\n\n```c\ndouble maclaurin_cos(double x, int terms) {\n    double sum = 0.0, term = 1.0;\n    for (int k = 0; k < terms; k++) {\n        sum += term;\n        term *= -x * x / ((2.0*k + 1) * (2.0*k + 2));\n    }\n    return sum;\n}\n```\n\n### Accuracy vs. Terms\n\n| Terms | $\\cos(\\pi)$ approximation | Error |\n|-------|--------------------------|-------|\n| 3 | $-1.2337$ | 23% |\n| 5 | $-0.9997$ | 0.03% |\n| 10 | $-1.0000$ | $\\approx 10^{-9}$ |\n\n### Key Values\n\n```\ncos(0)     = 1\ncos(π/2)   = 0\ncos(π)     = -1\ncos(2π)    = 1\n```\n\n### Your Task\n\nImplement `double maclaurin_cos(double x, int terms)` using the iterative term recurrence.",
+   "starterCode": "#include <stdio.h>\n#include <math.h>\n\ndouble maclaurin_cos(double x, int terms) {\n\t/* sum terms of the cosine Maclaurin series */\n\treturn 0.0;\n}\n\nint main() {\n\tprintf(\"%.4f\\n\", maclaurin_cos(0.0, 10));    /* cos(0) = 1 */\n\tprintf(\"%.4f\\n\", maclaurin_cos(M_PI, 10));   /* cos(π) = -1 */\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <math.h>\n\ndouble maclaurin_cos(double x, int terms) {\n\tdouble neg_x2 = -(x * x);\n\tdouble sum = 0.0, term = 1.0;\n\tfor (int k = 0; k < terms; k++) {\n\t\tsum += term;\n\t\tterm *= neg_x2 / ((2.0 * k + 1.0) * (2.0 * k + 2.0));\n\t}\n\treturn sum;\n}\n\nint main() {\n\tprintf(\"%.4f\\n\", maclaurin_cos(0.0, 10));\n\tprintf(\"%.4f\\n\", maclaurin_cos(1.0, 10));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "cos(0) = 1.0000, cos(1) ≈ 0.5403",
+     "expected": "1.0000\n0.5403\n"
+    },
+    {
+     "name": "cos(3) ≈ -0.9900 with 10 terms",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", maclaurin_cos(3.0, 10));\n\treturn 0;\n}",
+     "expected": "-0.9900\n"
+    },
+    {
+     "name": "cos(0.5) ≈ 0.8776 with 8 terms",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", maclaurin_cos(0.5, 8));\n\treturn 0;\n}",
+     "expected": "0.8776\n"
+    },
+    {
+     "name": "cos(2) ≈ -0.4161 with 12 terms",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", maclaurin_cos(2.0, 12));\n\treturn 0;\n}",
+     "expected": "-0.4161\n"
+    }
+   ]
+  },
+  {
+   "id": "fourier-sine",
+   "title": "Fourier Sine Coefficients",
+   "chapterId": "fourier-series",
+   "content": "## Fourier Series\n\nAny periodic function can be expressed as a sum of sines and cosines — the **Fourier series**:\n\n$$f(x) = \\frac{a_0}{2} + \\sum_{n=1}^{\\infty} \\left[a_n \\cos(nx) + b_n \\sin(nx)\\right]$$\n\nfor functions on $[-\\pi, \\pi]$. The coefficients are:\n\n$$a_n = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f(x)\\cos(nx)\\,dx \\qquad b_n = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f(x)\\sin(nx)\\,dx$$\n\n### Sine Coefficients of $f(x) = x$\n\nSince $f(x) = x$ is an **odd function**, all cosine coefficients $a_n = 0$. The sine coefficients are:\n\n$$b_n = \\frac{2(-1)^{n+1}}{n}$$\n\nSo:\n$$x = 2\\sin(x) - \\sin(2x) + \\frac{2}{3}\\sin(3x) - \\cdots \\quad \\text{on } (-\\pi, \\pi)$$\n\n| $n$ | $b_n$ |\n|-----|-------|\n| 1 | 2.0000 |\n| 2 | −1.0000 |\n| 3 | 0.6667 |\n\n### Numerical Computation\n\nApproximate the integral using the left Riemann sum with $N$ steps on $[-\\pi, \\pi]$:\n\n$$b_n \\approx \\frac{1}{\\pi} \\sum_{i=0}^{N-1} f(x_i) \\sin(n x_i) \\cdot h \\quad \\text{where } h = \\frac{2\\pi}{N}$$\n\n### Your Task\n\nImplement `double fourier_bn(f, n, steps)` that numerically computes the $n$-th Fourier sine coefficient of $f$ on $[-\\pi, \\pi]$.",
+   "starterCode": "#include <stdio.h>\n#include <math.h>\n\ndouble fourier_bn(double (*f)(double), int n, int steps) {\n\tdouble h = 2.0 * M_PI / steps;\n\tdouble sum = 0.0;\n\t/* sum f(x_i) * sin(n * x_i) * h, divide by pi */\n\treturn 0.0;\n}\n\ndouble identity(double x) { return x; }\n\nint main() {\n\t/* b_1 of f(x)=x on [-π,π] = 2 */\n\tprintf(\"%.4f\\n\", fourier_bn(identity, 1, 100000));\n\treturn 0;\n}\n",
+   "solution": "#include <stdio.h>\n#include <math.h>\n\ndouble fourier_bn(double (*f)(double), int n, int steps) {\n\tdouble h = 2.0 * M_PI / steps;\n\tdouble sum = 0.0;\n\tfor (int i = 0; i < steps; i++) {\n\t\tdouble x = -M_PI + i * h;\n\t\tsum += f(x) * sin((double)n * x);\n\t}\n\treturn sum * h / M_PI;\n}\n\ndouble identity(double x) { return x; }\n\nint main() {\n\tprintf(\"%.4f\\n\", fourier_bn(identity, 1, 100000));\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "b_1 of f(x)=x on [-π,π] = 2",
+     "expected": "2.0000\n"
+    },
+    {
+     "name": "b_2 of f(x)=x = -1",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\ndouble linf(double x) { return x; }\nint main() {\n\tprintf(\"%.4f\\n\", fourier_bn(linf, 2, 10000));\n\treturn 0;\n}",
+     "expected": "-1.0000\n"
+    },
+    {
+     "name": "b_1 of sin(x) on [-π,π] = 1 (since sin is its own Fourier term)",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\nint main() {\n\tprintf(\"%.4f\\n\", fourier_bn(sin, 1, 10000));\n\treturn 0;\n}",
+     "expected": "1.0000\n"
+    },
+    {
+     "name": "b_1 of constant 1 = 0 (even function, no sine terms)",
+     "code": "#include <stdio.h>\n#include <math.h>\n{{FUNC}}\ndouble one(double x) { return 1.0 + x * 0.0; }\nint main() {\n\tprintf(\"%.4f\\n\", fourier_bn(one, 1, 10000));\n\treturn 0;\n}",
+     "expected": "0.0000\n"
+    }
+   ]
+  }
+ ]
+}

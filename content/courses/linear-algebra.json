@@ -1,0 +1,568 @@
+{
+ "id": "linear-algebra",
+ "title": "Linear Algebra in Python",
+ "description": "Master linear algebra with NumPy and SymPy. Build vectors and matrices, solve linear systems, compute eigenvalues, fit lines with least squares, and render beautiful equations with SymPy's pprint.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><rect x=\"4\" y=\"4\" width=\"10\" height=\"10\" rx=\"1\" stroke=\"#A8B9CC\" stroke-width=\"1.5\" fill=\"none\"></rect><rect x=\"18\" y=\"4\" width=\"10\" height=\"10\" rx=\"1\" stroke=\"#A8B9CC\" stroke-width=\"1.5\" fill=\"none\"></rect><rect x=\"4\" y=\"18\" width=\"10\" height=\"10\" rx=\"1\" stroke=\"#A8B9CC\" stroke-width=\"1.5\" fill=\"none\"></rect><rect x=\"18\" y=\"18\" width=\"10\" height=\"10\" rx=\"1\" stroke=\"#A8B9CC\" stroke-width=\"1.5\" fill=\"none\"></rect></svg>",
+ "language": "python",
+ "runtimeLabel": "Pyodide",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "vectors",
+   "title": "Vectors"
+  },
+  {
+   "id": "matrices",
+   "title": "Matrices"
+  },
+  {
+   "id": "systems",
+   "title": "Linear Systems"
+  },
+  {
+   "id": "numerical",
+   "title": "Numerical Methods"
+  },
+  {
+   "id": "decompositions",
+   "title": "Decompositions"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Linear Algebra?\n\nLinear algebra is the mathematics of vectors and matrices — the language of machine learning, computer graphics, scientific computing, and data analysis. Every neural network, every 3D game, every recommendation system is built on it.\n\n- **Machine Learning** — gradient descent, PCA, SVD, attention in transformers\n- **Computer Graphics** — transformations, projections, shading\n- **Data Science** — dimensionality reduction, regression, covariance\n- **Physics Simulations** — systems of differential equations\n- **Cryptography** — lattice-based cryptography is pure linear algebra\n\n## Why NumPy and SymPy?\n\n**NumPy** gives you fast numerical linear algebra:\n- Vectors and matrices as `np.array`\n- `np.dot`, `np.linalg.solve`, `np.linalg.eig` — all backed by LAPACK and BLAS\n- Runs at C speed on arrays of millions of values\n\n**SymPy** gives you exact symbolic algebra with beautiful rendering:\n- Symbols, expressions, equations — no floating point error\n- `sympy.pprint()` renders equations as Unicode art in your terminal:\n\n```\n ⎡1  2⎤           2\n ⎢    ⎥   (x + 1)\n ⎣3  4⎦\n```\n\nTogether, they cover both the computational and symbolic sides of linear algebra.\n\n## What You Will Learn\n\nThis course contains **15 lessons** organized into **4 chapters**:\n\n1. **Vectors** — Create NumPy vectors, perform element-wise operations, compute dot products, and normalize with the L2 norm.\n2. **Matrices** — Build 2D matrices, apply transpose, multiply with the `@` operator, and compute determinants.\n3. **Linear Systems** — Test invertibility, solve `Ax = b` with `np.linalg.solve`, find eigenvalues, and fit lines with least squares.\n4. **Symbolic Math** — Use SymPy to factor polynomials, solve equations exactly, and render expressions as beautiful Unicode math.\n\nLet's compute.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## Congratulations\n\nYou have implemented 15 linear algebra concepts in Python: vectors, element-wise operations, dot products, norms, matrices, transpose, multiplication, determinants, invertibility, solving systems, eigenvalues, least squares, symbolic factoring, symbolic solving, and symbolic matrix algebra.\n\nThis is the mathematical foundation for machine learning, graphics, and scientific computing.\n\n## What to Explore Next\n\n- **Singular Value Decomposition (SVD)** — `np.linalg.svd`. Every matrix has an SVD. It powers image compression (JPEG), recommendation systems (Netflix), and dimensionality reduction.\n- **Principal Component Analysis (PCA)** — compute eigenvectors of the covariance matrix to find the directions of maximum variance. The foundation of dimensionality reduction.\n- **NumPy Broadcasting** — operations between arrays of different shapes. Eliminates explicit loops for most tensor operations.\n- **SciPy** — builds on NumPy with sparse matrices, FFT, optimization, and statistics.\n- **Matplotlib** — visualize vectors, transformations, eigenspaces, and regression lines.\n\n## Build Something\n\n- **Image compression** — load a grayscale image as a matrix, compute its SVD, reconstruct with k singular values, and compare quality vs. size.\n- **Linear regression** — implement gradient descent from scratch using matrix operations on the Boston housing dataset.\n- **2D transformation visualizer** — apply rotation/scaling/shear matrices to a set of points and plot before/after.\n- **PageRank** — model the web as an adjacency matrix and find the dominant eigenvector.\n\n## References\n\n- *Linear Algebra and Its Applications* by Gilbert Strang — the most readable linear algebra textbook, used at MIT.\n- [3Blue1Brown: Essence of Linear Algebra](https://www.3blue1brown.com/topics/linear-algebra) — 16 videos with stunning visualizations of every concept from this course.\n- [NumPy documentation](https://numpy.org/doc/stable/reference/routines.linalg.html) — complete reference for `np.linalg`.\n- [SymPy documentation](https://docs.sympy.org/latest/tutorials/intro-tutorial/index.html) — SymPy tutorial and full API.\n"
+ },
+ "lessons": [
+  {
+   "id": "vectors",
+   "title": "Vectors",
+   "chapterId": "vectors",
+   "content": "## Vectors in Python\n\nA **vector** is an ordered list of numbers. In Python, we represent vectors as plain lists.\n\n```python\nv = [3, 1, 4, 1, 5]\nprint(v)        # [3, 1, 4, 1, 5]\nprint(len(v))   # 5  — number of elements\nprint(v[0])     # 3  — zero-indexed\n```\n\n### Why Lists?\n\nPython lists are flexible and sufficient for learning linear algebra concepts. For high-performance numerical work, libraries like NumPy provide array types with vectorized operations.\n\n### Indexing\n\nPython uses 0-based indexing. `v[0]` is the first element, `v[-1]` is the last.\n\n### Length\n\n`len(v)` returns the number of elements. For a vector in $\\mathbb{R}^n$, this is $n$.\n\n### Your Task\n\nImplement `make_vector(values)` that takes a Python list and returns it as a vector (list).",
+   "starterCode": "def make_vector(values):\n    # Return a list from the values\n    pass\n\nv = make_vector([3, 1, 4, 1, 5])\nprint(v)\nprint(len(v))\nprint(v[0])\n",
+   "solution": "def make_vector(values):\n    return list(values)\n\nv = make_vector([3, 1, 4, 1, 5])\nprint(v)\nprint(len(v))\nprint(v[0])\n",
+   "tests": [
+    {
+     "name": "make_vector returns [3, 1, 4, 1, 5], length 5, index 0 = 3",
+     "expected": "[3, 1, 4, 1, 5]\n5\n3\n"
+    },
+    {
+     "name": "indexing into vector",
+     "code": "{{FUNC}}\nv = make_vector([10, 20, 30])\nprint(v[1])\nprint(v[2])",
+     "expected": "20\n30\n"
+    },
+    {
+     "name": "vector length",
+     "code": "{{FUNC}}\nprint(len(make_vector([1, 2, 3, 4])))",
+     "expected": "4\n"
+    },
+    {
+     "name": "vector length of 3-element vector",
+     "code": "{{FUNC}}\nprint(len(make_vector([7, 8, 9])))",
+     "expected": "3\n"
+    }
+   ]
+  },
+  {
+   "id": "vector-ops",
+   "title": "Vector Operations",
+   "chapterId": "vectors",
+   "content": "## Vector Operations\n\nWe can add vectors, subtract them, and scale them — all element-wise.\n\n```python\na = [1, 2, 3]\nb = [4, 5, 6]\n\nadd = [a[i] + b[i] for i in range(len(a))]   # [5, 7, 9]\nsub = [b[i] - a[i] for i in range(len(a))]   # [3, 3, 3]\nscale = [2 * x for x in a]                   # [2, 4, 6]\n```\n\n### Linear Combination\n\nThe most fundamental vector operation is a **linear combination**:\n\n$$c = alpha cdot mathbf{a} + \beta cdot mathbf{b}$$\n\nEvery vector in the **span** of $mathbf{a}$ and $mathbf{b}$ can be expressed this way.\n\n```python\nalpha, beta = 2, 3\nc = [alpha * a[i] + beta * b[i] for i in range(len(a))]\n# 2·[1,2,3] + 3·[4,5,6] = [2,4,6] + [12,15,18] = [14,19,24]\n```\n\n### Scalar Multiplication\n\nMultiplying a vector by a scalar scales every component. It stretches or shrinks the vector without changing its direction (unless the scalar is negative — then it flips).\n\n### Your Task\n\nImplement `linear_combination(a, b, alpha, beta)` that returns $\\alpha \\cdot \\mathbf{a} + \\beta \\cdot \\mathbf{b}$ as a list.",
+   "starterCode": "def linear_combination(a, b, alpha, beta):\n    # Return alpha * a + beta * b as a list\n    pass\n\na = [1, 2, 3]\nb = [1, 0, -1]\nprint(linear_combination(a, b, 2, 3))\n",
+   "solution": "def linear_combination(a, b, alpha, beta):\n    return [alpha * a[i] + beta * b[i] for i in range(len(a))]\n\na = [1, 2, 3]\nb = [1, 0, -1]\nprint(linear_combination(a, b, 2, 3))\n",
+   "tests": [
+    {
+     "name": "2·[1,2,3] + 3·[1,0,-1] = [5, 4, 3]",
+     "expected": "[5, 4, 3]\n"
+    },
+    {
+     "name": "1·a + 0·b = a",
+     "code": "{{FUNC}}\na = [7, 8, 9]\nb = [1, 2, 3]\nprint(linear_combination(a, b, 1, 0))",
+     "expected": "[7, 8, 9]\n"
+    },
+    {
+     "name": "0·a + 1·b = b",
+     "code": "{{FUNC}}\na = [0, 0, 0]\nb = [4, 5, 6]\nprint(linear_combination(a, b, 0, 1))",
+     "expected": "[4, 5, 6]\n"
+    },
+    {
+     "name": "negative scale flips sign",
+     "code": "{{FUNC}}\na = [1, 2, 3]\nb = [0, 0, 0]\nprint(linear_combination(a, b, -1, 0))",
+     "expected": "[-1, -2, -3]\n"
+    }
+   ]
+  },
+  {
+   "id": "dot-product",
+   "title": "Dot Product",
+   "chapterId": "vectors",
+   "content": "## The Dot Product\n\nThe **dot product** of two vectors multiplies corresponding elements and sums the results:\n\n$$mathbf{a} cdot mathbf{b} = a_0 b_0 + a_1 b_1 + a_2 b_2 + cdots = sum_{i=0}^{n-1} a_i b_i$$\n\n```python\na = [1, 2, 3]\nb = [4, 5, 6]\n\nresult = sum(x * y for x, y in zip(a, b))\n# 1·4 + 2·5 + 3·6 = 4 + 10 + 18 = 32\nprint(result)\n```\n\n### Geometric Meaning\n\n$$mathbf{a} cdot mathbf{b} = lVert mathbf{a} \rVert cdot lVert mathbf{b} \rVert cdot cos(\theta)$$\n\nWhere $\theta$ is the angle between the vectors.\n\n- If $mathbf{a} cdot mathbf{b} = 0$ → vectors are **orthogonal** (perpendicular, 90°)\n- If $mathbf{a} cdot mathbf{b} > 0$ → vectors point in similar directions ($\theta < 90°$)\n- If $mathbf{a} cdot mathbf{b} < 0$ → vectors point in opposite directions ($\theta > 90°$)\n\n```python\n# Orthogonal vectors — dot product is 0\nx_axis = [1, 0]\ny_axis = [0, 1]\nprint(sum(x*y for x, y in zip(x_axis, y_axis)))  # 0\n```\n\n### Applications\n\n- **Projection** — how much of one vector lies along another\n- **Similarity** — used in cosine similarity for ML and recommendation systems\n- **Matrix multiplication** — each output entry is a dot product\n\n### Your Task\n\nImplement `dot_product(a, b)` that returns the dot product of two vectors.",
+   "starterCode": "def dot_product(a, b):\n    # Return the dot product of a and b\n    pass\n\na = [1, 2, 3]\nb = [4, 5, 6]\nprint(dot_product(a, b))\nprint(dot_product([1, 0], [0, 1]))\n",
+   "solution": "def dot_product(a, b):\n    return sum(x * y for x, y in zip(a, b))\n\na = [1, 2, 3]\nb = [4, 5, 6]\nprint(dot_product(a, b))\nprint(dot_product([1, 0], [0, 1]))\n",
+   "tests": [
+    {
+     "name": "[1,2,3]·[4,5,6] = 32, orthogonal = 0",
+     "expected": "32\n0\n"
+    },
+    {
+     "name": "dot product is commutative",
+     "code": "{{FUNC}}\na = [3, 4, 5]\nb = [1, 2, 3]\nprint(dot_product(a, b))\nprint(dot_product(b, a))",
+     "expected": "26\n26\n"
+    },
+    {
+     "name": "dot with itself = squared norm",
+     "code": "{{FUNC}}\nv = [3, 4]\nprint(dot_product(v, v))",
+     "expected": "25\n"
+    },
+    {
+     "name": "anti-parallel vectors give negative dot product",
+     "code": "{{FUNC}}\na = [1, 0]\nb = [-1, 0]\nprint(dot_product(a, b))",
+     "expected": "-1\n"
+    }
+   ]
+  },
+  {
+   "id": "vector-norm",
+   "title": "Vector Norm",
+   "chapterId": "vectors",
+   "content": "## Vector Norm (Magnitude)\n\nThe **norm** (or magnitude) of a vector is its length:\n\n$$lVert mathbf{v} \rVert = sqrt{v_0^2 + v_1^2 + cdots + v_n^2} = sqrt{sum_{i=0}^{n} v_i^2}$$\n\n```python\nimport math\n\nv = [3, 4]\nnorm = math.sqrt(sum(x**2 for x in v))\nprint(norm)  # √(9 + 16) = √25 = 5.0\n```\n\n### Unit Vectors\n\nA **unit vector** has norm 1. To **normalize** a vector — convert it to a unit vector — divide by its norm:\n\n```python\nimport math\n\nv = [3, 4]\nnorm = math.sqrt(sum(x**2 for x in v))   # 5.0\nunit = [round(x / norm, 2) for x in v]   # [0.6, 0.8]\n\nprint(math.sqrt(sum(x**2 for x in unit)))  # ≈ 1.0\n```\n\nUnit vectors preserve direction but discard magnitude. They answer: *which way?* rather than *how far?*\n\n### Why It Matters\n\n- **Normalization** is used everywhere in ML: embeddings, attention weights, cosine similarity\n- The dot product formula $mathbf{a} cdot mathbf{b} = lVert mathbf{a} \rVert lVert mathbf{b} \rVert cos(\theta)$ uses norms to extract the angle\n- **L2 regularization** in neural networks penalizes the norm of the weight vector\n\n### Your Task\n\nImplement `normalize(v)` that returns the unit vector in the direction of $mathbf{v}$, with each component rounded to 2 decimal places.",
+   "starterCode": "import math\n\ndef normalize(v):\n    # Return unit vector as a list, each component rounded to 2 decimal places\n    pass\n\nv = [3, 4]\nu = normalize(v)\nprint(u)\nprint(round(math.sqrt(sum(x**2 for x in u)), 1))\n",
+   "solution": "import math\n\ndef normalize(v):\n    norm = math.sqrt(sum(x**2 for x in v))\n    return [round(x / norm, 2) for x in v]\n\nv = [3, 4]\nu = normalize(v)\nprint(u)\nprint(round(math.sqrt(sum(x**2 for x in u)), 1))\n",
+   "tests": [
+    {
+     "name": "normalize [3,4] → [0.6, 0.8], norm ≈ 1.0",
+     "expected": "[0.6, 0.8]\n1.0\n"
+    },
+    {
+     "name": "normalize [1,0] → [1.0, 0.0]",
+     "code": "{{FUNC}}\nprint(normalize([1, 0]))",
+     "expected": "[1.0, 0.0]\n"
+    },
+    {
+     "name": "normalize [5,0,0] → [1.0, 0.0, 0.0]",
+     "code": "{{FUNC}}\nprint(normalize([5, 0, 0]))",
+     "expected": "[1.0, 0.0, 0.0]\n"
+    },
+    {
+     "name": "normalize [0,0,4] → [0.0, 0.0, 1.0]",
+     "code": "{{FUNC}}\nprint(normalize([0, 0, 4]))",
+     "expected": "[0.0, 0.0, 1.0]\n"
+    }
+   ]
+  },
+  {
+   "id": "matrices",
+   "title": "Matrices",
+   "chapterId": "matrices",
+   "content": "## Matrices in Python\n\nA **matrix** is a 2D array of numbers with $m$ rows and $n$ columns — an $m \times n$ matrix. In Python, we represent it as a list of lists.\n\n```python\nA = [[1, 2, 3],\n     [4, 5, 6]]\n\nprint(A)           # [[1, 2, 3], [4, 5, 6]]\nprint(len(A))      # 2  — rows\nprint(len(A[0]))   # 3  — columns\nprint(A[0][1])     # 2  — row 0, column 1\nprint(A[1])        # [4, 5, 6] — entire row 1\n```\n\n### Special Matrices\n\n```python\n# Zeros matrix (3×4)\nzeros = [[0]*4 for _ in range(3)]\n\n# Identity matrix (3×3)\nI = [[1 if i == j else 0 for j in range(3)] for i in range(3)]\n# [[1, 0, 0],\n#  [0, 1, 0],\n#  [0, 0, 1]]\n```\n\n### The Identity Matrix\n\nThe identity matrix $I$ is the matrix equivalent of the number 1: $mathbf{A} cdot I = mathbf{A}$ for any matrix $mathbf{A}$. It has 1s on the diagonal and 0s everywhere else.\n\n### Your Task\n\nImplement `identity(n)` that returns the $n \times n$ identity matrix as a list of lists.",
+   "starterCode": "def identity(n):\n    # Return the n×n identity matrix as a list of lists\n    pass\n\nprint(identity(3))\nprint(identity(2))\n",
+   "solution": "def identity(n):\n    return [[1 if i == j else 0 for j in range(n)] for i in range(n)]\n\nprint(identity(3))\nprint(identity(2))\n",
+   "tests": [
+    {
+     "name": "identity(3) and identity(2)",
+     "expected": "[[1, 0, 0], [0, 1, 0], [0, 0, 1]]\n[[1, 0], [0, 1]]\n"
+    },
+    {
+     "name": "identity(1)",
+     "code": "{{FUNC}}\nprint(identity(1))",
+     "expected": "[[1]]\n"
+    },
+    {
+     "name": "size of identity(4) is 4×4",
+     "code": "{{FUNC}}\nI = identity(4)\nprint(len(I))\nprint(len(I[0]))",
+     "expected": "4\n4\n"
+    },
+    {
+     "name": "identity diagonal is all ones",
+     "code": "{{FUNC}}\nI = identity(5)\nprint(all(I[i][i] == 1 for i in range(5)))",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "matrix-ops",
+   "title": "Matrix Operations",
+   "chapterId": "matrices",
+   "content": "## Matrix Operations\n\nMatrices support element-wise operations and **transpose**.\n\n```python\nA = [[1, 2], [3, 4]]\nB = [[5, 6], [7, 8]]\n\n# Element-wise addition\nadd = [[A[i][j] + B[i][j] for j in range(len(A[0]))] for i in range(len(A))]\nprint(add)    # [[6, 8], [10, 12]]\n\n# Scalar multiplication\nscaled = [[3 * A[i][j] for j in range(len(A[0]))] for i in range(len(A))]\nprint(scaled) # [[3, 6], [9, 12]]\n```\n\n### Transpose\n\nThe **transpose** $mathbf{A}^T$ flips a matrix along its diagonal — rows become columns:\n\n```python\nA = [[1, 2, 3],\n     [4, 5, 6]]\n\nAT = [[A[i][j] for i in range(len(A))] for j in range(len(A[0]))]\nprint(AT)\n# [[1, 4], [2, 5], [3, 6]]\n# rows: len(AT) = 3, cols: len(AT[0]) = 2\n```\n\n### Symmetric Matrices\n\nA matrix is **symmetric** if $mathbf{A} = mathbf{A}^T$. Covariance matrices and Gram matrices are always symmetric.\n\n### Your Task\n\nImplement `transpose(A)` that returns the transpose of a matrix as a list of lists.",
+   "starterCode": "def transpose(A):\n    # Return the transpose of matrix A as a list of lists\n    pass\n\nA = [[1, 2, 3], [4, 5, 6]]\nprint(transpose(A))\nT = transpose(A)\nprint(len(T))\nprint(len(T[0]))\n",
+   "solution": "def transpose(A):\n    rows, cols = len(A), len(A[0])\n    return [[A[i][j] for i in range(rows)] for j in range(cols)]\n\nA = [[1, 2, 3], [4, 5, 6]]\nprint(transpose(A))\nT = transpose(A)\nprint(len(T))\nprint(len(T[0]))\n",
+   "tests": [
+    {
+     "name": "transpose [[1,2,3],[4,5,6]] → shape 3×2",
+     "expected": "[[1, 4], [2, 5], [3, 6]]\n3\n2\n"
+    },
+    {
+     "name": "transpose of square matrix",
+     "code": "{{FUNC}}\nA = [[1, 2], [3, 4]]\nprint(transpose(A))",
+     "expected": "[[1, 3], [2, 4]]\n"
+    },
+    {
+     "name": "double transpose = original",
+     "code": "{{FUNC}}\nA = [[1, 2, 3], [4, 5, 6]]\nprint(transpose(transpose(A)) == A)",
+     "expected": "True\n"
+    },
+    {
+     "name": "identity is symmetric",
+     "code": "{{FUNC}}\nI = [[1 if i==j else 0 for j in range(4)] for i in range(4)]\nprint(transpose(I) == I)",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "matrix-multiply",
+   "title": "Matrix Multiplication",
+   "chapterId": "matrices",
+   "content": "## Matrix Multiplication\n\nMatrix multiplication is **not** element-wise. Each entry of the result is a **dot product** of a row from the left matrix with a column from the right matrix.\n\nFor $mathbf{A}$ of shape $(m \times n)$ and $mathbf{B}$ of shape $(n \times p)$, the result $mathbf{C}$ has shape $(m \times p)$:\n\n$$C_{ij} = sum_{k=1}^{n} A_{ik} cdot B_{kj}$$\n\n```python\nA = [[1, 2],\n     [3, 4]]\n\nB = [[5, 6],\n     [7, 8]]\n\ndef mat_mul(A, B):\n    m, n, p = len(A), len(A[0]), len(B[0])\n    return [[sum(A[i][k] * B[k][j] for k in range(n))\n             for j in range(p)]\n            for i in range(m)]\n\nprint(mat_mul(A, B))\n# [[1·5+2·7, 1·6+2·8],   [[19, 22],\n#  [3·5+4·7, 3·6+4·8]] =  [43, 50]]\n```\n\n### Shape Rule\n\nThe **inner dimensions must match**: if $mathbf{A}$ is $(m \times n)$ and $mathbf{B}$ is $(n \times p)$, then $mathbf{A}mathbf{B}$ is $(m \times p)$.\n\n### Non-Commutativity\n\n$mathbf{A}mathbf{B} \neq mathbf{B}mathbf{A}$ in general. Order matters.\n\n### Your Task\n\nImplement `mat_mul(A, B)` that returns the matrix product $mathbf{A}mathbf{B}$ as a list of lists.",
+   "starterCode": "def mat_mul(A, B):\n    # Return the matrix product A @ B as a list of lists\n    pass\n\nA = [[1, 2], [3, 4]]\nB = [[5, 6], [7, 8]]\nprint(mat_mul(A, B))\n",
+   "solution": "def mat_mul(A, B):\n    m, n, p = len(A), len(A[0]), len(B[0])\n    return [[sum(A[i][k] * B[k][j] for k in range(n))\n             for j in range(p)]\n            for i in range(m)]\n\nA = [[1, 2], [3, 4]]\nB = [[5, 6], [7, 8]]\nprint(mat_mul(A, B))\n",
+   "tests": [
+    {
+     "name": "[[1,2],[3,4]] @ [[5,6],[7,8]] = [[19,22],[43,50]]",
+     "expected": "[[19, 22], [43, 50]]\n"
+    },
+    {
+     "name": "multiply by identity leaves matrix unchanged",
+     "code": "{{FUNC}}\nA = [[1, 2], [3, 4]]\nI = [[1, 0], [0, 1]]\nprint(mat_mul(A, I))",
+     "expected": "[[1, 2], [3, 4]]\n"
+    },
+    {
+     "name": "output shape is (m, p)",
+     "code": "{{FUNC}}\nA = [[1]*4 for _ in range(3)]   # 3×4\nB = [[1]*2 for _ in range(4)]   # 4×2\nC = mat_mul(A, B)\nprint(len(C))\nprint(len(C[0]))",
+     "expected": "3\n2\n"
+    },
+    {
+     "name": "row vector times column vector = scalar",
+     "code": "{{FUNC}}\nrow = [[1, 2, 3]]         # 1×3\ncol = [[4], [5], [6]]     # 3×1\nprint(mat_mul(row, col))",
+     "expected": "[[32]]\n"
+    }
+   ]
+  },
+  {
+   "id": "determinant",
+   "title": "Determinant",
+   "chapterId": "matrices",
+   "content": "## The Determinant\n\nThe **determinant** of a square matrix is a single number that encodes how the matrix scales area (2D) or volume (3D).\n\nFor a $2 \times 2$ matrix:\n\n$$det\begin{pmatrix} a & b \\ c & d end{pmatrix} = ad - bc$$\n\n```python\ndef det(A):\n    if len(A) == 1:\n        return A[0][0]\n    if len(A) == 2:\n        return A[0][0]*A[1][1] - A[0][1]*A[1][0]\n    # Cofactor expansion along first row\n    return sum(\n        ((-1)**j) * A[0][j] * det([[A[i][k] for k in range(len(A)) if k != j]\n                                    for i in range(1, len(A))])\n        for j in range(len(A))\n    )\n\nA = [[3, 0], [0, 2]]\nprint(int(round(det(A))))  # 6  — scales area by 6\n```\n\n### What the Determinant Tells You\n\n| $det(mathbf{A})$ | Meaning |\n|--------|---------|\n| $= 0$  | Matrix is **singular** — no inverse exists, squishes space to a lower dimension |\n| $> 0$  | Preserves orientation |\n| $< 0$  | Flips orientation |\n| $= 1$  | Preserves area/volume |\n\n### Singular Matrices\n\nIf rows are linearly dependent (one row is a multiple of another), the determinant is 0:\n\n```python\nS = [[1, 2], [2, 4]]  # row 2 = 2 × row 1\nprint(int(round(det(S))))  # 0\n```\n\n### Your Task\n\nImplement `det(A)` that returns the determinant as an integer (rounded).",
+   "starterCode": "def det(A):\n    # Return the determinant as a rounded integer\n    # Hint: for 2x2 use a*d - b*c; for larger use cofactor expansion\n    pass\n\nprint(det([[3, 0], [0, 2]]))\nprint(det([[1, 2], [3, 4]]))\nprint(det([[1, 2], [2, 4]]))\n",
+   "solution": "def det(A):\n    n = len(A)\n    if n == 1:\n        return A[0][0]\n    if n == 2:\n        return int(round(A[0][0]*A[1][1] - A[0][1]*A[1][0]))\n    return int(round(sum(\n        ((-1)**j) * A[0][j] * det([[A[i][k] for k in range(n) if k != j]\n                                    for i in range(1, n)])\n        for j in range(n)\n    )))\n\nprint(det([[3, 0], [0, 2]]))\nprint(det([[1, 2], [3, 4]]))\nprint(det([[1, 2], [2, 4]]))\n",
+   "tests": [
+    {
+     "name": "diagonal, 2x2, singular",
+     "expected": "6\n-2\n0\n"
+    },
+    {
+     "name": "identity has det 1",
+     "code": "{{FUNC}}\nI = [[1 if i==j else 0 for j in range(3)] for i in range(3)]\nprint(det(I))",
+     "expected": "1\n"
+    },
+    {
+     "name": "swap rows negates determinant",
+     "code": "{{FUNC}}\nA = [[1, 2], [3, 4]]\nB = [[3, 4], [1, 2]]\nprint(det(A))\nprint(det(B))",
+     "expected": "-2\n2\n"
+    },
+    {
+     "name": "det of 3x3 diagonal",
+     "code": "{{FUNC}}\nA = [[2, 0, 0],\n     [0, 3, 0],\n     [0, 0, 4]]\nprint(det(A))",
+     "expected": "24\n"
+    }
+   ]
+  },
+  {
+   "id": "inverse",
+   "title": "Matrix Inverse",
+   "chapterId": "systems",
+   "content": "## The Matrix Inverse\n\nThe **inverse** of a matrix $mathbf{A}$ is the matrix $mathbf{A}^{-1}$ such that:\n\n$$mathbf{A} cdot mathbf{A}^{-1} = mathbf{A}^{-1} cdot mathbf{A} = I$$\n\n### When Does an Inverse Exist?\n\nA matrix is **invertible** (non-singular) if and only if its determinant is non-zero:\n\n```python\ndef det(A):\n    if len(A) == 1: return A[0][0]\n    if len(A) == 2: return A[0][0]*A[1][1] - A[0][1]*A[1][0]\n    return sum(((-1)**j)*A[0][j]*det([[A[i][k] for k in range(len(A)) if k!=j]\n                                      for i in range(1,len(A))]) for j in range(len(A)))\n\nA = [[2, 1], [1, 1]]\nS = [[1, 2], [2, 4]]  # det = 0 (singular)\n\nprint(abs(det(A)) > 1e-10)   # True\nprint(abs(det(S)) > 1e-10)   # False\n```\n\n### Why Invertibility Matters\n\nThe equation $mathbf{A}mathbf{x} = mathbf{b}$ can be solved as $mathbf{x} = mathbf{A}^{-1}mathbf{b}$ — *if* $mathbf{A}$ is invertible. In practice, use Gaussian elimination instead (it's faster and more numerically stable).\n\n### Your Task\n\nImplement `is_invertible(A)` that returns `True` if the matrix is invertible, `False` otherwise. Use the determinant.",
+   "starterCode": "def det(A):\n    if len(A) == 1: return A[0][0]\n    if len(A) == 2: return A[0][0]*A[1][1] - A[0][1]*A[1][0]\n    return sum(((-1)**j)*A[0][j]*det([[A[i][k] for k in range(len(A)) if k!=j]\n                                      for i in range(1,len(A))]) for j in range(len(A)))\n\ndef is_invertible(A):\n    # Return True if A is invertible (det != 0), False otherwise\n    pass\n\nA = [[2, 1], [1, 1]]\nS = [[1, 2], [2, 4]]\nprint(is_invertible(A))\nprint(is_invertible(S))\n",
+   "solution": "def det(A):\n    if len(A) == 1: return A[0][0]\n    if len(A) == 2: return A[0][0]*A[1][1] - A[0][1]*A[1][0]\n    return sum(((-1)**j)*A[0][j]*det([[A[i][k] for k in range(len(A)) if k!=j]\n                                      for i in range(1,len(A))]) for j in range(len(A)))\n\ndef is_invertible(A):\n    return abs(det(A)) > 1e-10\n\nA = [[2, 1], [1, 1]]\nS = [[1, 2], [2, 4]]\nprint(is_invertible(A))\nprint(is_invertible(S))\n",
+   "tests": [
+    {
+     "name": "invertible and singular",
+     "expected": "True\nFalse\n"
+    },
+    {
+     "name": "identity is invertible",
+     "code": "{{FUNC}}\nI = [[1 if i==j else 0 for j in range(3)] for i in range(3)]\nprint(is_invertible(I))",
+     "expected": "True\n"
+    },
+    {
+     "name": "zero matrix is not invertible",
+     "code": "{{FUNC}}\nZ = [[0]*3 for _ in range(3)]\nprint(is_invertible(Z))",
+     "expected": "False\n"
+    },
+    {
+     "name": "diagonal matrix is invertible iff no zero on diagonal",
+     "code": "{{FUNC}}\nD1 = [[2, 0], [0, 3]]\nD2 = [[2, 0], [0, 0]]\nprint(is_invertible(D1))\nprint(is_invertible(D2))",
+     "expected": "True\nFalse\n"
+    }
+   ]
+  },
+  {
+   "id": "solve",
+   "title": "Solving Ax = b",
+   "chapterId": "systems",
+   "content": "## Solving a Linear System\n\nA **system of linear equations** like:\n\n$$2x + y = 5$$\n$$x + y = 3$$\n\ncan be written in matrix form as $mathbf{A}mathbf{x} = mathbf{b}$:\n\n```python\nA = [[2, 1],\n     [1, 1]]\nb = [5, 3]\n```\n\n### Gaussian Elimination\n\nWe solve this by **row reduction** — transforming $mathbf{A}$ into upper triangular form, then back-substituting:\n\n```python\ndef solve(A, b):\n    n = len(b)\n    # Augment [A|b]\n    M = [A[i][:] + [b[i]] for i in range(n)]\n    # Forward elimination\n    for col in range(n):\n        for row in range(col+1, n):\n            factor = M[row][col] / M[col][col]\n            M[row] = [M[row][k] - factor*M[col][k] for k in range(n+1)]\n    # Back substitution\n    x = [0.0] * n\n    for i in range(n-1, -1, -1):\n        x[i] = (M[i][n] - sum(M[i][j]*x[j] for j in range(i+1, n))) / M[i][i]\n    return [round(xi, 1) for xi in x]\n\nx = solve([[2,1],[1,1]], [5,3])\nprint(x)  # [2.0, 1.0]  →  x=2, y=1\n```\n\n### Why Gaussian Elimination?\n\n- More numerically stable than computing the inverse\n- Works directly on the augmented matrix $[mathbf{A} mid mathbf{b}]$\n- Basis for LU decomposition\n\n### Verifying the Solution\n\nCheck: $mathbf{A}mathbf{x}$ should equal $mathbf{b}$:\n\n```python\nAx = [sum(A[i][j]*x[j] for j in range(len(x))) for i in range(len(A))]\nprint(all(abs(Ax[i] - b[i]) < 1e-9 for i in range(len(b))))  # True\n```\n\n### Your Task\n\nImplement `solve(A, b)` that returns the solution vector $mathbf{x}$ to $mathbf{A}mathbf{x} = mathbf{b}$, rounded to 1 decimal place.",
+   "starterCode": "def solve(A, b):\n    # Return the solution x to Ax = b, rounded to 1 decimal place\n    # Use Gaussian elimination\n    pass\n\nA = [[2.0, 1.0], [1.0, 1.0]]\nb = [5.0, 3.0]\nprint(solve(A, b))\n",
+   "solution": "def solve(A, b):\n    n = len(b)\n    M = [A[i][:] + [b[i]] for i in range(n)]\n    for col in range(n):\n        for row in range(col + 1, n):\n            factor = M[row][col] / M[col][col]\n            M[row] = [M[row][k] - factor * M[col][k] for k in range(n + 1)]\n    x = [0.0] * n\n    for i in range(n - 1, -1, -1):\n        x[i] = (M[i][n] - sum(M[i][j] * x[j] for j in range(i + 1, n))) / M[i][i]\n    return [round(xi, 1) for xi in x]\n\nA = [[2.0, 1.0], [1.0, 1.0]]\nb = [5.0, 3.0]\nprint(solve(A, b))\n",
+   "tests": [
+    {
+     "name": "2x+y=5, x+y=3 → x=2, y=1",
+     "expected": "[2.0, 1.0]\n"
+    },
+    {
+     "name": "diagonal system",
+     "code": "{{FUNC}}\nA = [[2.0, 0.0], [0.0, 3.0]]\nb = [6.0, 9.0]\nprint(solve(A, b))",
+     "expected": "[3.0, 3.0]\n"
+    },
+    {
+     "name": "identity system: x = b",
+     "code": "{{FUNC}}\nA = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]\nb = [1.0, 2.0, 3.0]\nprint(solve(A, b))",
+     "expected": "[1.0, 2.0, 3.0]\n"
+    },
+    {
+     "name": "solution satisfies Ax = b",
+     "code": "{{FUNC}}\nA = [[3.0, 1.0], [1.0, 2.0]]\nb = [9.0, 8.0]\nx = solve(A, b)\nAx = [sum(A[i][j]*x[j] for j in range(len(x))) for i in range(len(A))]\nprint(all(abs(Ax[i] - b[i]) < 1e-6 for i in range(len(b))))",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "eigenvalues",
+   "title": "Eigenvalues & Eigenvectors",
+   "chapterId": "systems",
+   "content": "## Eigenvalues and Eigenvectors\n\nAn **eigenvector** $mathbf{v}$ of a matrix $mathbf{A}$ is a vector that only gets **scaled** (not rotated) when multiplied by $mathbf{A}$:\n\n$$mathbf{A} cdot mathbf{v} = lambda cdot mathbf{v}$$\n\nThe scalar $lambda$ (lambda) is the **eigenvalue** — it tells you *how much* the eigenvector is stretched.\n\n### The Characteristic Equation\n\nEigenvalues satisfy $det(mathbf{A} - lambda I) = 0$. For a $2 \times 2$ matrix this yields:\n\n$$lambda^2 - \text{trace}(mathbf{A}) cdot lambda + det(mathbf{A}) = 0$$\n\nUsing the quadratic formula:\n\n```python\nimport math\n\ndef eigenvalues_2x2(A):\n    tr = A[0][0] + A[1][1]          # trace\n    d = A[0][0]*A[1][1] - A[0][1]*A[1][0]   # determinant\n    disc = tr**2 - 4*d\n    l1 = (tr - math.sqrt(disc)) / 2\n    l2 = (tr + math.sqrt(disc)) / 2\n    return sorted([int(round(l1)), int(round(l2))])\n\nA = [[3, 0], [0, 5]]\nprint(eigenvalues_2x2(A))   # [3, 5]\n```\n\n### Diagonal Matrices\n\nFor diagonal matrices, the eigenvalues are just the diagonal entries.\n\n### Why Eigenvalues Matter\n\n- **PCA (Principal Component Analysis)** — eigenvectors of the covariance matrix give the principal components; eigenvalues give the variance explained\n- **Google PageRank** — the web's link structure is a matrix; the PageRank vector is its dominant eigenvector\n- **Stability analysis** — eigenvalues determine whether a dynamical system converges or diverges\n\n### Your Task\n\nImplement `sorted_eigenvalues(A)` that returns the eigenvalues of a $2 \times 2$ matrix $mathbf{A}$ sorted in ascending order, as a list of integers.",
+   "starterCode": "import math\n\ndef sorted_eigenvalues(A):\n    # Return eigenvalues of 2×2 A sorted ascending, as integers\n    pass\n\nA = [[3, 0], [0, 5]]\nprint(sorted_eigenvalues(A))\n\nB = [[1, 0], [0, 7]]\nprint(sorted_eigenvalues(B))\n",
+   "solution": "import math\n\ndef sorted_eigenvalues(A):\n    tr = A[0][0] + A[1][1]\n    d = A[0][0]*A[1][1] - A[0][1]*A[1][0]\n    disc = tr**2 - 4*d\n    l1 = (tr - math.sqrt(disc)) / 2\n    l2 = (tr + math.sqrt(disc)) / 2\n    return sorted([int(round(l1)), int(round(l2))])\n\nA = [[3, 0], [0, 5]]\nprint(sorted_eigenvalues(A))\n\nB = [[1, 0], [0, 7]]\nprint(sorted_eigenvalues(B))\n",
+   "tests": [
+    {
+     "name": "diagonal matrices: eigenvalues are diagonal entries",
+     "expected": "[3, 5]\n[1, 7]\n"
+    },
+    {
+     "name": "identity has all eigenvalues = 1",
+     "code": "{{FUNC}}\nprint(sorted_eigenvalues([[1, 0], [0, 1]]))",
+     "expected": "[1, 1]\n"
+    },
+    {
+     "name": "2x scaling matrix has eigenvalue 2",
+     "code": "{{FUNC}}\nA = [[2, 0], [0, 2]]\nprint(sorted_eigenvalues(A))",
+     "expected": "[2, 2]\n"
+    },
+    {
+     "name": "non-diagonal 2x2 matrix",
+     "code": "{{FUNC}}\nA = [[4, 1], [2, 3]]\nprint(sorted_eigenvalues(A))",
+     "expected": "[2, 5]\n"
+    }
+   ]
+  },
+  {
+   "id": "least-squares",
+   "title": "Least Squares",
+   "chapterId": "systems",
+   "content": "## Least Squares: Fitting a Line\n\nWhen you have data points and want to fit a line $y = mx + c$, the **least squares** method finds the slope and intercept that minimize the sum of squared residuals.\n\n### Normal Equations\n\nThe slope and intercept can be computed directly using the **normal equations**:\n\n```python\ndef fit_line(x_vals, y_vals):\n    n = len(x_vals)\n    sx = sum(x_vals)\n    sy = sum(y_vals)\n    sxy = sum(x*y for x, y in zip(x_vals, y_vals))\n    sxx = sum(x**2 for x in x_vals)\n\n    slope = (n*sxy - sx*sy) / (n*sxx - sx**2)\n    intercept = (sy - slope*sx) / n\n    return [round(slope, 1), round(intercept, 1)]\n\nx = [0, 1, 2, 3, 4]\ny = [1, 3, 5, 7, 9]  # y = 2x + 1\n\nprint(fit_line(x, y))  # [2.0, 1.0]\n```\n\n### When Data is Noisy\n\nEven with noisy data, least squares finds the best-fit line — the one that minimizes the total vertical distance (squared) from the points to the line.\n\n### The Normal Equations (Matrix Form)\n\nFor overdetermined systems with matrix $mathbf{A}$ and vector $mathbf{b}$, least squares minimizes $lVert mathbf{A}mathbf{x} - mathbf{b} \rVert^2$. The solution satisfies:\n\n$$mathbf{A}^T mathbf{A} mathbf{x} = mathbf{A}^T mathbf{b}$$\n\n### Your Task\n\nImplement `fit_line(x_vals, y_vals)` that returns `[slope, intercept]` rounded to 1 decimal place.",
+   "starterCode": "def fit_line(x_vals, y_vals):\n    # Return [slope, intercept] rounded to 1 decimal place\n    pass\n\nx = [0, 1, 2, 3, 4]\ny = [1, 3, 5, 7, 9]\nprint(fit_line(x, y))\n",
+   "solution": "def fit_line(x_vals, y_vals):\n    n = len(x_vals)\n    sx = sum(x_vals)\n    sy = sum(y_vals)\n    sxy = sum(x*y for x, y in zip(x_vals, y_vals))\n    sxx = sum(x**2 for x in x_vals)\n    slope = (n*sxy - sx*sy) / (n*sxx - sx**2)\n    intercept = (sy - slope*sx) / n\n    return [round(slope, 1), round(intercept, 1)]\n\nx = [0, 1, 2, 3, 4]\ny = [1, 3, 5, 7, 9]\nprint(fit_line(x, y))\n",
+   "tests": [
+    {
+     "name": "fit y = 2x + 1 exactly",
+     "expected": "[2.0, 1.0]\n"
+    },
+    {
+     "name": "fit y = 3x + 0",
+     "code": "{{FUNC}}\nx = [0, 1, 2]\ny = [0, 3, 6]\nprint(fit_line(x, y))",
+     "expected": "[3.0, 0.0]\n"
+    },
+    {
+     "name": "fit y = 0x + 5 (horizontal line)",
+     "code": "{{FUNC}}\nx = [0, 1, 2, 3]\ny = [5, 5, 5, 5]\nprint(fit_line(x, y))",
+     "expected": "[0.0, 5.0]\n"
+    },
+    {
+     "name": "fit y = x + 2",
+     "code": "{{FUNC}}\nx = [1, 2, 3, 4]\ny = [3, 4, 5, 6]\nprint(fit_line(x, y))",
+     "expected": "[1.0, 2.0]\n"
+    }
+   ]
+  },
+  {
+   "id": "polynomial-roots",
+   "title": "Polynomial Roots",
+   "chapterId": "numerical",
+   "content": "## Finding Roots of Quadratics\n\nA **quadratic** equation $ax^2 + bx + c = 0$ has roots given by the **quadratic formula**:\n\n$$x = \frac{-b pm sqrt{b^2 - 4ac}}{2a}$$\n\nThe expression under the square root, $Delta = b^2 - 4ac$, is the **discriminant**:\n\n- $Delta > 0$ → two distinct real roots\n- $Delta = 0$ → one repeated real root\n- $Delta < 0$ → no real roots (complex)\n\n```python\nimport math\n\ndef quadratic_roots(a, b, c):\n    disc = b**2 - 4*a*c\n    if disc < 0:\n        return None   # complex roots\n    x1 = (-b - math.sqrt(disc)) / (2*a)\n    x2 = (-b + math.sqrt(disc)) / (2*a)\n    return sorted([round(x1, 6), round(x2, 6)])\n\nprint(quadratic_roots(1, -3, 2))   # [1.0, 2.0]  (x-1)(x-2)=0\nprint(quadratic_roots(1, 0, -4))   # [-2.0, 2.0] (x-2)(x+2)=0\nprint(quadratic_roots(1, 0, 1))    # None (complex roots)\n```\n\n### Applications\n\n- **Signal processing** — filter design uses polynomial roots\n- **Control systems** — stability determined by root locations\n- **Numerical methods** — root-finding is fundamental to scientific computing\n\n### Your Task\n\nImplement `quadratic_roots(a, b, c)` that returns a sorted list of real roots `[x1, x2]` rounded to 6 decimal places, or `None` if the roots are complex (discriminant $< 0$).",
+   "starterCode": "import math\n\ndef quadratic_roots(a, b, c):\n    # Return sorted [x1, x2] rounded to 6 decimal places, or None if complex\n    pass\n\nprint(quadratic_roots(1, -3, 2))\nprint(quadratic_roots(1, 0, -4))\nprint(quadratic_roots(1, 0, 1))\n",
+   "solution": "import math\n\ndef quadratic_roots(a, b, c):\n    disc = b**2 - 4*a*c\n    if disc < 0:\n        return None\n    x1 = (-b - math.sqrt(disc)) / (2*a)\n    x2 = (-b + math.sqrt(disc)) / (2*a)\n    return sorted([round(x1, 6), round(x2, 6)])\n\nprint(quadratic_roots(1, -3, 2))\nprint(quadratic_roots(1, 0, -4))\nprint(quadratic_roots(1, 0, 1))\n",
+   "tests": [
+    {
+     "name": "x²-3x+2=0 → [1.0, 2.0], x²-4=0 → [-2.0, 2.0], x²+1=0 → None",
+     "expected": "[1.0, 2.0]\n[-2.0, 2.0]\nNone\n"
+    },
+    {
+     "name": "x²-1=0 → [-1.0, 1.0]",
+     "code": "{{FUNC}}\nprint(quadratic_roots(1, 0, -1))",
+     "expected": "[-1.0, 1.0]\n"
+    },
+    {
+     "name": "perfect square x²+2x+1=0 → [-1.0, -1.0]",
+     "code": "{{FUNC}}\nprint(quadratic_roots(1, 2, 1))",
+     "expected": "[-1.0, -1.0]\n"
+    },
+    {
+     "name": "2x²-8=0 → [-2.0, 2.0]",
+     "code": "{{FUNC}}\nprint(quadratic_roots(2, 0, -8))",
+     "expected": "[-2.0, 2.0]\n"
+    }
+   ]
+  },
+  {
+   "id": "newton-raphson",
+   "title": "Newton-Raphson Method",
+   "chapterId": "numerical",
+   "content": "## Newton's Method for Root-Finding\n\nThe **Newton-Raphson method** is an iterative algorithm for finding roots of equations — values of $x$ where $f(x) = 0$.\n\nStarting from an initial guess $x_0$, it repeatedly improves the estimate:\n\n$$x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$$\n\n```python\ndef newton(f, df, x0, tol=1e-6):\n    x = x0\n    for _ in range(100):\n        fx = f(x)\n        if abs(fx) < tol:\n            break\n        x = x - fx / df(x)\n    return round(x, 6)\n\n# Find √2: solve x² - 2 = 0\nf  = lambda x: x**2 - 2\ndf = lambda x: 2*x\nprint(newton(f, df, 1.0))   # 1.414214\n```\n\n### Why It Works\n\nNewton's method uses the **tangent line** at the current point to approximate where the function crosses zero. Each iteration gives quadratic convergence — the number of correct digits roughly doubles each step.\n\n### Convergence\n\nThe method converges quickly when:\n- The initial guess $x_0$ is close to the root\n- $f'(x)$ is not near zero at the root\n\n### Applications\n\n- Root-finding in optimization (gradient = 0)\n- Solving implicit equations in physics\n- Computing square roots and logarithms in hardware\n\n### Your Task\n\nImplement `newton(f, df, x0, tol=1e-6)` that returns the root of $f$ starting from $x_0$, rounded to 6 decimal places.",
+   "starterCode": "def newton(f, df, x0, tol=1e-6):\n    # Iterate: x = x - f(x)/df(x) until |f(x)| < tol\n    # Return the root rounded to 6 decimal places\n    pass\n\n# Find √2\nf  = lambda x: x**2 - 2\ndf = lambda x: 2*x\nprint(newton(f, df, 1.0))\n",
+   "solution": "def newton(f, df, x0, tol=1e-6):\n    x = x0\n    for _ in range(100):\n        fx = f(x)\n        if abs(fx) < tol:\n            break\n        x = x - fx / df(x)\n    return round(x, 6)\n\n# Find √2\nf  = lambda x: x**2 - 2\ndf = lambda x: 2*x\nprint(newton(f, df, 1.0))\n",
+   "tests": [
+    {
+     "name": "find √2 ≈ 1.414214",
+     "expected": "1.414214\n"
+    },
+    {
+     "name": "find cube root of 8 = 2.0",
+     "code": "{{FUNC}}\nf  = lambda x: x**3 - 8\ndf = lambda x: 3*x**2\nprint(newton(f, df, 1.5))",
+     "expected": "2.0\n"
+    },
+    {
+     "name": "find root of x³ - x - 2 ≈ 1.521380",
+     "code": "{{FUNC}}\nf  = lambda x: x**3 - x - 2\ndf = lambda x: 3*x**2 - 1\nprint(newton(f, df, 1.5))",
+     "expected": "1.52138\n"
+    },
+    {
+     "name": "find root of x² - 9 = ±3 starting from 4.0",
+     "code": "{{FUNC}}\nf  = lambda x: x**2 - 9\ndf = lambda x: 2*x\nprint(newton(f, df, 4.0))",
+     "expected": "3.0\n"
+    }
+   ]
+  },
+  {
+   "id": "power-iteration",
+   "title": "Power Iteration",
+   "chapterId": "numerical",
+   "content": "## Finding the Dominant Eigenvalue\n\n**Power iteration** is an iterative algorithm that finds the **largest eigenvalue** (in magnitude) of a matrix.\n\nStarting from a random vector, repeatedly multiply by $mathbf{A}$ and normalize:\n\n```python\nimport math\n\ndef power_iteration(A, num_iter=100):\n    n = len(A)\n    # Start with a ones vector\n    v = [1.0] * n\n    eigenvalue = 0.0\n    for _ in range(num_iter):\n        # Multiply A @ v\n        Av = [sum(A[i][j] * v[j] for j in range(n)) for i in range(n)]\n        # Rayleigh quotient: λ ≈ (v · Av) / (v · v)\n        num = sum(v[i] * Av[i] for i in range(n))\n        den = sum(v[i] * v[i] for i in range(n))\n        eigenvalue = num / den\n        # Normalize\n        norm = math.sqrt(sum(x**2 for x in Av))\n        v = [x / norm for x in Av]\n    return round(eigenvalue, 4)\n\nA = [[3, 0], [0, 5]]\nprint(power_iteration(A))   # 5.0\n```\n\n### Why It Works\n\nMultiplying any vector by $mathbf{A}$ amplifies the component in the direction of the largest eigenvector. After enough iterations, the vector aligns with that eigenvector, and the **Rayleigh quotient** gives the eigenvalue.\n\n### The Rayleigh Quotient\n\nFor a vector $mathbf{v}$ and matrix $mathbf{A}$:\n\n$$lambda approx \frac{mathbf{v}^T mathbf{A} mathbf{v}}{mathbf{v}^T mathbf{v}}$$\n\nThis converges to the dominant eigenvalue as $mathbf{v}$ aligns with the dominant eigenvector.\n\n### Applications\n\n- **PageRank** — Google's algorithm is power iteration on the web graph\n- **PCA** — the first principal component corresponds to the dominant eigenvector\n- **Markov chains** — finding stationary distributions\n\n### Your Task\n\nImplement `power_iteration(A, num_iter=100)` that returns the dominant eigenvalue of $mathbf{A}$, rounded to 4 decimal places.",
+   "starterCode": "import math\n\ndef power_iteration(A, num_iter=100):\n    # Use Rayleigh quotient to find dominant eigenvalue\n    # Return rounded to 4 decimal places\n    pass\n\nA = [[3, 0], [0, 5]]\nprint(power_iteration(A))\n",
+   "solution": "import math\n\ndef power_iteration(A, num_iter=100):\n    n = len(A)\n    v = [1.0] * n\n    eigenvalue = 0.0\n    for _ in range(num_iter):\n        Av = [sum(A[i][j] * v[j] for j in range(n)) for i in range(n)]\n        num = sum(v[i] * Av[i] for i in range(n))\n        den = sum(v[i] * v[i] for i in range(n))\n        eigenvalue = num / den\n        norm = math.sqrt(sum(x**2 for x in Av))\n        v = [x / norm for x in Av]\n    return round(eigenvalue, 4)\n\nA = [[3, 0], [0, 5]]\nprint(power_iteration(A))\n",
+   "tests": [
+    {
+     "name": "diagonal matrix [[3,0],[0,5]] → dominant eigenvalue 5.0",
+     "expected": "5.0\n"
+    },
+    {
+     "name": "symmetric 2×2 [[4,1],[1,3]] → dominant eigenvalue 4.618",
+     "code": "{{FUNC}}\nA = [[4, 1], [1, 3]]\nprint(power_iteration(A))",
+     "expected": "4.618\n"
+    },
+    {
+     "name": "identity matrix → eigenvalue 1.0",
+     "code": "{{FUNC}}\nI = [[1, 0], [0, 1]]\nprint(power_iteration(I))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "scaling matrix [[6,0],[0,6]] → eigenvalue 6.0",
+     "code": "{{FUNC}}\nA = [[6, 0], [0, 6]]\nprint(power_iteration(A))",
+     "expected": "6.0\n"
+    }
+   ]
+  },
+  {
+   "id": "gram-schmidt",
+   "title": "Gram-Schmidt Orthogonalization",
+   "chapterId": "decompositions",
+   "content": "## Gram-Schmidt Orthogonalization\n\nGiven a set of linearly independent vectors, **Gram-Schmidt** produces an **orthonormal basis** spanning the same subspace.\n\n### Algorithm\n\nFor vectors $\\mathbf{v}_1, \\mathbf{v}_2, \\ldots, \\mathbf{v}_n$:\n\n1. $\\mathbf{e}_1 = \\mathbf{v}_1 / \\|\\mathbf{v}_1\\|$\n2. For each $\\mathbf{v}_k$ ($k \\geq 2$): subtract projections onto all previous basis vectors, then normalize:\n\n$$\\mathbf{u}_k = \\mathbf{v}_k - \\sum_{j=1}^{k-1} (\\mathbf{v}_k \\cdot \\mathbf{e}_j)\\,\\mathbf{e}_j$$\n$$\\mathbf{e}_k = \\mathbf{u}_k / \\|\\mathbf{u}_k\\|$$\n\n### Example\n\n$\\mathbf{v}_1 = [1, 1]$, $\\mathbf{v}_2 = [0, 1]$:\n\n$$\\mathbf{e}_1 = \\frac{1}{\\sqrt{2}}[1, 1] \\approx [0.7071, 0.7071]$$\n\n$$\\mathbf{u}_2 = [0,1] - \\frac{1}{\\sqrt{2}} \\cdot \\frac{1}{\\sqrt{2}}[1,1] = [-0.5, 0.5]$$\n\n$$\\mathbf{e}_2 = \\frac{1}{1/\\sqrt{2}}[-0.5, 0.5] = [-0.7071, 0.7071]$$\n\n**Verify**: $\\mathbf{e}_1 \\cdot \\mathbf{e}_2 = -0.5 + 0.5 = 0$ ✓\n\n### Connection to QR Decomposition\n\nGram-Schmidt is the algorithm behind **QR decomposition**: $A = QR$ where $Q$ has the orthonormal vectors as columns and $R$ is upper-triangular.\n\n```python\nimport math\n\ndef gram_schmidt(vecs):\n    basis = []\n    for v in vecs:\n        u = v[:]\n        for e in basis:\n            proj = sum(v[i]*e[i] for i in range(len(v)))\n            u = [u[i] - proj*e[i] for i in range(len(u))]\n        norm = math.sqrt(sum(x**2 for x in u))\n        basis.append([x/norm for x in u])\n    return basis\n```\n\n### Your Task\n\nImplement `gram_schmidt(vecs)` that returns a list of orthonormal basis vectors.",
+   "starterCode": "import math\n\ndef gram_schmidt(vecs):\n    basis = []\n    for v in vecs:\n        # subtract projections onto all previous basis vectors\n        # then normalize\n        pass\n    return basis\n\ndef dot(a, b): return sum(a[i]*b[i] for i in range(len(a)))\ndef norm(v): return math.sqrt(dot(v, v))\n\nQ = gram_schmidt([[1,1],[0,1]])\nprint(round(dot(Q[0], Q[1]), 4))  # orthogonal → 0.0\nprint(round(norm(Q[0]), 4))       # unit length → 1.0\n",
+   "solution": "import math\n\ndef gram_schmidt(vecs):\n    basis = []\n    for v in vecs:\n        u = v[:]\n        for e in basis:\n            proj = sum(v[i] * e[i] for i in range(len(v)))\n            u = [u[i] - proj * e[i] for i in range(len(u))]\n        norm_u = math.sqrt(sum(x**2 for x in u))\n        basis.append([x / norm_u for x in u])\n    return basis\n\ndef dot(a, b): return sum(a[i]*b[i] for i in range(len(a)))\ndef norm(v): return math.sqrt(dot(v, v))\n\nQ = gram_schmidt([[1,1],[0,1]])\nprint(round(dot(Q[0], Q[1]), 4))\nprint(round(norm(Q[0]), 4))\n",
+   "tests": [
+    {
+     "name": "e1·e2 = 0.0 (orthogonal) and ‖e1‖ = 1.0",
+     "expected": "0.0\n1.0\n"
+    },
+    {
+     "name": "norm of e2 = 1.0",
+     "code": "{{FUNC}}\nimport math\ndef norm(v): return math.sqrt(sum(x**2 for x in v))\nQ = gram_schmidt([[1,1],[0,1]])\nprint(round(norm(Q[1]), 4))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "orthonormal basis from standard basis → identity",
+     "code": "{{FUNC}}\nimport math\ndef dot(a, b): return sum(a[i]*b[i] for i in range(len(a)))\nQ = gram_schmidt([[1,0,0],[0,1,0],[0,0,1]])\nprint(round(dot(Q[0], Q[1]), 4))\nprint(round(dot(Q[0], Q[2]), 4))",
+     "expected": "0.0\n0.0\n"
+    },
+    {
+     "name": "3D basis: all pairs orthogonal",
+     "code": "{{FUNC}}\nimport math\ndef dot(a, b): return sum(a[i]*b[i] for i in range(len(a)))\nQ = gram_schmidt([[1,1,0],[0,1,1],[1,0,1]])\nprint(abs(round(dot(Q[0], Q[1]), 4)))\nprint(abs(round(dot(Q[1], Q[2]), 4)))",
+     "expected": "0.0\n0.0\n"
+    }
+   ]
+  },
+  {
+   "id": "lu-decomp",
+   "title": "LU Decomposition",
+   "chapterId": "decompositions",
+   "content": "## LU Decomposition\n\n**LU decomposition** factors a matrix $A$ into a lower-triangular matrix $L$ and an upper-triangular matrix $U$:\n\n$$A = LU$$\n\nThis is the matrix form of **Gaussian elimination** — $L$ records the row operations and $U$ is the result.\n\n### Doolittle's Algorithm\n\nFor an $n \\times n$ matrix:\n\n- $U$ has the same rows as the row-echelon form of $A$\n- $L$ is unit lower-triangular (diagonal of 1s), with:\n\n$$L_{ik} = \\frac{A_{ik} - \\sum_{j=0}^{k-1} L_{ij} U_{jk}}{U_{kk}}$$\n\n$$U_{kj} = A_{kj} - \\sum_{i=0}^{k-1} L_{ki} U_{ij}$$\n\n### Example\n\n$$A = \\begin{pmatrix} 2 & 1 \\\\ 6 & 4 \\end{pmatrix} = \\begin{pmatrix}1 & 0 \\\\ 3 & 1\\end{pmatrix}\\begin{pmatrix}2 & 1 \\\\ 0 & 1\\end{pmatrix} = LU$$\n\n**Verify**: $3 \\cdot 2 + 1 \\cdot 0 = 6$ ✓, $3 \\cdot 1 + 1 \\cdot 1 = 4$ ✓\n\n### Applications\n\nOnce you have $A = LU$, solving $Ax = b$ becomes two easy triangular solves:\n\n1. Solve $Ly = b$ (forward substitution)\n2. Solve $Ux = y$ (back substitution)\n\nThis is much faster than recomputing Gaussian elimination for every new right-hand side $b$.\n\n```python\ndef lu_decomp(A):\n    n = len(A)\n    L = [[1.0 if i==j else 0.0 for j in range(n)] for i in range(n)]\n    U = [row[:] for row in A]\n    for k in range(n):\n        for i in range(k+1, n):\n            L[i][k] = U[i][k] / U[k][k]\n            for j in range(k, n):\n                U[i][j] -= L[i][k] * U[k][j]\n    return L, U\n```\n\n### Your Task\n\nImplement `lu_decomp(A)` using Doolittle's algorithm. Return `(L, U)`.",
+   "starterCode": "def lu_decomp(A):\n    n = len(A)\n    L = [[1.0 if i==j else 0.0 for j in range(n)] for i in range(n)]\n    U = [row[:] for row in A]\n    # eliminate below each pivot using L to record multipliers\n    return L, U\n\nA = [[2, 1], [6, 4]]\nL, U = lu_decomp(A)\nprint(round(L[1][0], 4))   # multiplier: 6/2 = 3.0\nprint(round(U[1][1], 4))   # pivot after elimination: 1.0\n",
+   "solution": "def lu_decomp(A):\n    n = len(A)\n    L = [[1.0 if i==j else 0.0 for j in range(n)] for i in range(n)]\n    U = [[float(x) for x in row] for row in A]\n    for k in range(n):\n        for i in range(k + 1, n):\n            L[i][k] = U[i][k] / U[k][k]\n            for j in range(k, n):\n                U[i][j] -= L[i][k] * U[k][j]\n    return L, U\n\nA = [[2, 1], [6, 4]]\nL, U = lu_decomp(A)\nprint(round(L[1][0], 4))\nprint(round(U[1][1], 4))\n",
+   "tests": [
+    {
+     "name": "L[1][0]=3.0 (multiplier), U[1][1]=1.0 (pivot)",
+     "expected": "3.0\n1.0\n"
+    },
+    {
+     "name": "L@U reconstructs A",
+     "code": "{{FUNC}}\nA = [[2, 1], [6, 4]]\nL, U = lu_decomp(A)\nn = len(A)\nLU = [[sum(L[i][k]*U[k][j] for k in range(n)) for j in range(n)] for i in range(n)]\nprint(round(LU[1][0], 4))\nprint(round(LU[1][1], 4))",
+     "expected": "6.0\n4.0\n"
+    },
+    {
+     "name": "3×3 LU: L[2][0] and L[2][1]",
+     "code": "{{FUNC}}\nA = [[2,1,1],[4,3,3],[8,7,9]]\nL, U = lu_decomp(A)\nprint(round(L[2][0], 4))\nprint(round(L[2][1], 4))",
+     "expected": "4.0\n3.0\n"
+    },
+    {
+     "name": "identity: L=I, U=I",
+     "code": "{{FUNC}}\nI = [[1,0],[0,1]]\nL, U = lu_decomp(I)\nprint(round(L[1][0], 4))\nprint(round(U[0][0], 4))",
+     "expected": "0.0\n1.0\n"
+    }
+   ]
+  },
+  {
+   "id": "matrix-rank",
+   "title": "Matrix Rank",
+   "chapterId": "decompositions",
+   "content": "## Matrix Rank\n\nThe **rank** of a matrix $A$ is the number of linearly independent rows (or equivalently, columns). It tells you:\n\n- How many equations in $Ax = b$ are truly independent\n- The dimension of the column space (image) and row space\n- Whether $A$ is invertible (full rank iff $\\text{rank}(A) = n$ for square $A$)\n\n### Key Facts\n\n| Condition | Rank |\n|-----------|------|\n| All rows independent | $\\text{rank} = m$ (full row rank) |\n| All columns independent | $\\text{rank} = n$ (full column rank) |\n| Zero matrix | $\\text{rank} = 0$ |\n| Redundant rows/columns | $\\text{rank} < \\min(m,n)$ |\n\n### Computing Rank via Row Reduction\n\nRow operations don't change the rank. Reduce $A$ to row-echelon form and **count non-zero pivot rows**:\n\n$$A = \\begin{pmatrix}1 & 2 & 3 \\\\ 4 & 5 & 6 \\\\ 7 & 8 & 9\\end{pmatrix} \\xrightarrow{\\text{row reduce}} \\begin{pmatrix}1 & * & * \\\\ 0 & 1 & * \\\\ 0 & 0 & 0\\end{pmatrix} \\implies \\text{rank} = 2$$\n\nRow 3 became all zeros — it was a linear combination of rows 1 and 2.\n\n### Algorithm\n\n```python\ndef matrix_rank(A):\n    m = [row[:] for row in A]\n    rows, cols = len(m), len(m[0])\n    rank = 0\n    for col in range(cols):\n        # find pivot in this column at or below current rank\n        pivot = next((r for r in range(rank, rows)\n                      if abs(m[r][col]) > 1e-10), -1)\n        if pivot == -1:\n            continue\n        m[rank], m[pivot] = m[pivot], m[rank]\n        s = m[rank][col]\n        m[rank] = [x/s for x in m[rank]]\n        for r in range(rows):\n            if r != rank and abs(m[r][col]) > 1e-10:\n                f = m[r][col]\n                m[r] = [m[r][j] - f*m[rank][j] for j in range(cols)]\n        rank += 1\n    return rank\n```\n\n### Your Task\n\nImplement `matrix_rank(A)` by Gaussian elimination, counting the pivot rows.",
+   "starterCode": "def matrix_rank(A):\n    m = [row[:] for row in A]\n    rows, cols = len(m), len(m[0])\n    rank = 0\n    # row-reduce and count non-zero pivots\n    return rank\n\nprint(matrix_rank([[1,2,3],[4,5,6],[7,8,9]]))  # 2\nprint(matrix_rank([[1,0],[0,1]]))               # 2\nprint(matrix_rank([[1,2],[2,4]]))               # 1\nprint(matrix_rank([[0,0],[0,0]]))               # 0\n",
+   "solution": "def matrix_rank(A):\n    m = [row[:] for row in A]\n    rows, cols = len(m), len(m[0])\n    rank = 0\n    for col in range(cols):\n        pivot = -1\n        for r in range(rank, rows):\n            if abs(m[r][col]) > 1e-10:\n                pivot = r\n                break\n        if pivot == -1:\n            continue\n        m[rank], m[pivot] = m[pivot], m[rank]\n        s = m[rank][col]\n        m[rank] = [x / s for x in m[rank]]\n        for r in range(rows):\n            if r != rank and abs(m[r][col]) > 1e-10:\n                f = m[r][col]\n                m[r] = [m[r][j] - f * m[rank][j] for j in range(cols)]\n        rank += 1\n    return rank\n\nprint(matrix_rank([[1,2,3],[4,5,6],[7,8,9]]))\nprint(matrix_rank([[1,0],[0,1]]))\nprint(matrix_rank([[1,2],[2,4]]))\nprint(matrix_rank([[0,0],[0,0]]))\n",
+   "tests": [
+    {
+     "name": "ranks: 2, 2, 1, 0",
+     "expected": "2\n2\n1\n0\n"
+    },
+    {
+     "name": "rank([[1,2,3],[4,5,6],[7,8,9]]) = 2",
+     "code": "{{FUNC}}\nprint(matrix_rank([[1,2,3],[4,5,6],[7,8,9]]))",
+     "expected": "2\n"
+    },
+    {
+     "name": "rank([[1,0,0],[0,1,0],[0,0,1]]) = 3",
+     "code": "{{FUNC}}\nprint(matrix_rank([[1,0,0],[0,1,0],[0,0,1]]))",
+     "expected": "3\n"
+    },
+    {
+     "name": "rank([[1,2],[3,6]]) = 1 (second row = 3× first)",
+     "code": "{{FUNC}}\nprint(matrix_rank([[1,2],[3,6]]))",
+     "expected": "1\n"
+    },
+    {
+     "name": "rank([[2,4,6],[1,2,3]]) = 1 (rows proportional)",
+     "code": "{{FUNC}}\nprint(matrix_rank([[2,4,6],[1,2,3]]))",
+     "expected": "1\n"
+    }
+   ]
+  }
+ ]
+}

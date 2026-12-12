@@ -1,0 +1,328 @@
+{
+ "id": "lua",
+ "title": "Lua",
+ "description": "Learn Lua from scratch — variables, control flow, functions, closures, tables, metatables, and modules. Runs in your browser via a JS transpiler.",
+ "icon": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" class=\"shrink-0 text-muted-foreground/40 transition-all group-hover:text-foreground group-hover:translate-x-0.5\"><path d=\"M6 3.5L10.5 8L6 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+ "language": "lua",
+ "runtimeLabel": "JS Transpiler",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "basics",
+   "title": "Lua Basics"
+  },
+  {
+   "id": "control-flow",
+   "title": "Control Flow"
+  },
+  {
+   "id": "functions",
+   "title": "Functions"
+  },
+  {
+   "id": "tables",
+   "title": "Tables"
+  },
+  {
+   "id": "advanced",
+   "title": "Advanced Lua"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why Lua?\n\nLua is a lightweight, embeddable scripting language designed for extending applications. It powers game scripting (Roblox, World of Warcraft, LOVE2D), embedded systems, and configuration for tools like Neovim, Redis, and Nginx.\n\n- **Simple and elegant** — Lua has a tiny core with just 8 basic types and one data structure (the table).\n- **Fast** — LuaJIT is one of the fastest dynamic language runtimes ever built.\n- **Embeddable** — Lua was designed from day one to be embedded in C/C++ applications.\n- **Tables are everything** — arrays, dictionaries, objects, modules, and namespaces are all tables.\n\n## What You Will Learn\n\n- **Variables and types** — dynamic typing with `local` declarations\n- **Strings** — concatenation with `..`, the `string` library\n- **Control flow** — `if/elseif/else`, `while`, `repeat/until`, numeric and generic `for`\n- **Functions** — first-class functions, closures, variadic arguments\n- **Tables** — arrays (1-indexed), dictionaries, metatables for OOP\n- **Modules** — organizing code with table-based modules\n- **Coroutines** — cooperative multitasking via iterator patterns\n\n## Resources\n\n- [Lua Official Documentation](https://www.lua.org/manual/5.4/) — the official language reference manual.\n- [Programming in Lua](https://www.lua.org/pil/) by Roberto Ierusalimschy — the definitive book on Lua.\n- [Lua Users Wiki](http://lua-users.org/wiki/) — community-maintained tutorials and code samples.\n- [LOVE2D](https://love2d.org/) — a popular 2D game framework that uses Lua.\n- [Exercism Lua Track](https://exercism.org/tracks/lua) — practice problems with mentoring.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## What's Next\n\nYou have completed the Lua course. You can now write Lua programs using variables, control flow, functions, closures, tables, and modules.\n\n## Go Deeper\n\n- **Metatables and metamethods** — customize table behavior with `__add`, `__tostring`, `__call`, and more.\n- **Coroutines** — Lua's built-in cooperative multitasking for generators, state machines, and async patterns.\n- **LuaJIT** — a just-in-time compiler for Lua that provides C-level performance for hot paths.\n- **C API** — embed Lua in C/C++ applications or write C extensions callable from Lua.\n- **Game development** — use LOVE2D, Defold, or Roblox Studio to build games with Lua.\n- **Neovim** — configure and extend Neovim with Lua plugins.\n\n## Resources\n\n- [Lua Official Documentation](https://www.lua.org/manual/5.4/) — the official language reference manual.\n- [Programming in Lua](https://www.lua.org/pil/) by Roberto Ierusalimschy — the definitive book on Lua.\n- [LuaJIT](https://luajit.org/) — the high-performance Lua implementation.\n- [Awesome Lua](https://github.com/LewisJEllis/awesome-lua) — a curated list of Lua libraries and resources.\n"
+ },
+ "lessons": [
+  {
+   "id": "hello-lua",
+   "title": "Hello, Lua!",
+   "chapterId": "basics",
+   "content": "## Your First Lua Program\n\nIn Lua, `print` outputs values followed by a newline:\n\n```lua\nprint(\"Hello, World!\")\n```\n\nYou can print numbers, booleans, and combine strings with the `..` concatenation operator:\n\n```lua\nprint(\"Hello, \" .. \"Lua!\")\nprint(42)\nprint(true)\n```\n\n### Comments\n\n```lua\n-- This is a single-line comment\n```\n\n### Your Task\n\nPrint exactly `Hello, Lua!`.",
+   "starterCode": "print(\"Hello, Lua!\")\n",
+   "solution": "print(\"Hello, Lua!\")\n",
+   "tests": [
+    {
+     "name": "prints Hello, Lua!",
+     "expected": "Hello, Lua!\n"
+    }
+   ]
+  },
+  {
+   "id": "variables-and-types",
+   "title": "Variables & Types",
+   "chapterId": "basics",
+   "content": "## Variables & Types\n\nLua is dynamically typed. Variables are declared with `local`:\n\n```lua\nlocal name = \"Alice\"\nlocal age = 30\nlocal active = true\nlocal nothing = nil\n```\n\nLua has these basic types: `nil`, `boolean`, `number`, `string`, `table`, and `function`.\n\nUse `type()` to check a value's type:\n\n```lua\nprint(type(42))       -- number\nprint(type(\"hello\"))  -- string\nprint(type(true))     -- boolean\nprint(type(nil))      -- nil\n```\n\n### Your Task\n\nCreate variables for a name (string), an age (number), and print them on separate lines.",
+   "starterCode": "local name = \"Bob\"\nlocal age = 25\n\nprint(name)\nprint(age)\nprint(type(name))\n",
+   "solution": "local name = \"Bob\"\nlocal age = 25\n\nprint(name)\nprint(age)\nprint(type(name))\n",
+   "tests": [
+    {
+     "name": "prints name",
+     "expected": "Bob\n25\nstring\n"
+    }
+   ]
+  },
+  {
+   "id": "arithmetic",
+   "title": "Arithmetic",
+   "chapterId": "basics",
+   "content": "## Arithmetic\n\nLua supports the usual arithmetic operators:\n\n```lua\nprint(10 + 3)   -- 13\nprint(10 - 3)   -- 7\nprint(10 * 3)   -- 30\nprint(10 / 3)   -- 3.3333333333333\nprint(10 % 3)   -- 1\nprint(2 ^ 10)   -- 1024\n```\n\nThe `math` library provides common functions:\n\n```lua\nprint(math.floor(3.7))  -- 3\nprint(math.ceil(3.2))   -- 4\nprint(math.abs(-5))     -- 5\nprint(math.sqrt(16))    -- 4\nprint(math.max(1, 5))   -- 5\nprint(math.min(1, 5))   -- 1\n```\n\n### Your Task\n\nCompute and print the results of the given expressions.",
+   "starterCode": "local a = 15\nlocal b = 4\n\nprint(a + b)\nprint(a * b)\nprint(math.floor(a / b))\n",
+   "solution": "local a = 15\nlocal b = 4\n\nprint(a + b)\nprint(a * b)\nprint(math.floor(a / b))\n",
+   "tests": [
+    {
+     "name": "addition",
+     "expected": "19\n60\n3\n"
+    }
+   ]
+  },
+  {
+   "id": "strings",
+   "title": "Strings",
+   "chapterId": "basics",
+   "content": "## Strings\n\nStrings in Lua are enclosed in double or single quotes. Concatenate with `..`:\n\n```lua\nlocal greeting = \"Hello\"\nlocal name = \"World\"\nprint(greeting .. \", \" .. name .. \"!\")\n```\n\n### String Library\n\nLua provides a `string` library with useful functions:\n\n```lua\nprint(string.len(\"hello\"))       -- 5\nprint(string.upper(\"hello\"))     -- HELLO\nprint(string.lower(\"HELLO\"))     -- hello\nprint(string.rep(\"ha\", 3))       -- hahaha\nprint(string.sub(\"hello\", 2, 4)) -- ell\nprint(string.reverse(\"hello\"))   -- olleh\n```\n\n### String Format\n\n`string.format` works like C's `printf`:\n\n```lua\nprint(string.format(\"Name: %s, Age: %d\", \"Alice\", 30))\n```\n\n### Your Task\n\nUse string operations to produce the expected output.",
+   "starterCode": "local word = \"Lua\"\n\nprint(string.upper(word))\nprint(string.rep(word, 3))\nprint(string.len(word))\n",
+   "solution": "local word = \"Lua\"\n\nprint(string.upper(word))\nprint(string.rep(word, 3))\nprint(string.len(word))\n",
+   "tests": [
+    {
+     "name": "string operations",
+     "expected": "LUA\nLuaLuaLua\n3\n"
+    }
+   ]
+  },
+  {
+   "id": "if-elseif-else",
+   "title": "If / Elseif / Else",
+   "chapterId": "control-flow",
+   "content": "## Conditional Statements\n\nLua uses `if`, `elseif`, `else`, and `end`:\n\n```lua\nlocal x = 10\n\nif x > 0 then\n  print(\"positive\")\nelseif x < 0 then\n  print(\"negative\")\nelse\n  print(\"zero\")\nend\n```\n\n### Comparison Operators\n\n- `==` (equal), `~=` (not equal)\n- `<`, `>`, `<=`, `>=`\n\n### Logical Operators\n\n- `and`, `or`, `not`\n\n```lua\nif x > 0 and x < 100 then\n  print(\"between 1 and 99\")\nend\n```\n\n### Your Task\n\nWrite a function that classifies a number as \"positive\", \"negative\", or \"zero\".",
+   "starterCode": "function classify(n)\n  if n > 0 then\n    print(\"positive\")\n  elseif n < 0 then\n    print(\"negative\")\n  else\n    print(\"zero\")\n  end\nend\n\nclassify(5)\nclassify(-3)\nclassify(0)\n",
+   "solution": "function classify(n)\n  if n > 0 then\n    print(\"positive\")\n  elseif n < 0 then\n    print(\"negative\")\n  else\n    print(\"zero\")\n  end\nend\n\nclassify(5)\nclassify(-3)\nclassify(0)\n",
+   "tests": [
+    {
+     "name": "positive",
+     "expected": "positive\n",
+     "code": "{{FUNC}}\nclassify(5)\n"
+    },
+    {
+     "name": "negative",
+     "expected": "negative\n",
+     "code": "{{FUNC}}\nclassify(-3)\n"
+    },
+    {
+     "name": "zero",
+     "expected": "zero\n",
+     "code": "{{FUNC}}\nclassify(0)\n"
+    }
+   ]
+  },
+  {
+   "id": "while-and-repeat",
+   "title": "While & Repeat",
+   "chapterId": "control-flow",
+   "content": "## While Loop\n\nThe `while` loop checks its condition before each iteration:\n\n```lua\nlocal i = 1\nwhile i <= 5 do\n  print(i)\n  i = i + 1\nend\n```\n\n## Repeat-Until\n\nThe `repeat` loop checks its condition **after** each iteration (like do-while in other languages):\n\n```lua\nlocal i = 1\nrepeat\n  print(i)\n  i = i + 1\nuntil i > 5\n```\n\nThe body always runs at least once.\n\n### Your Task\n\nUse a `while` loop to print the numbers 1 through 5, one per line.",
+   "starterCode": "local i = 1\nwhile i <= 5 do\n  print(i)\n  i = i + 1\nend\n",
+   "solution": "local i = 1\nwhile i <= 5 do\n  print(i)\n  i = i + 1\nend\n",
+   "tests": [
+    {
+     "name": "prints 1 to 5",
+     "expected": "1\n2\n3\n4\n5\n"
+    }
+   ]
+  },
+  {
+   "id": "for-loops",
+   "title": "For Loops",
+   "chapterId": "control-flow",
+   "content": "## Numeric For\n\nThe numeric `for` loop iterates from a start to a stop value:\n\n```lua\nfor i = 1, 5 do\n  print(i)\nend\n-- prints 1, 2, 3, 4, 5\n```\n\nYou can specify a step:\n\n```lua\nfor i = 0, 10, 2 do\n  print(i)\nend\n-- prints 0, 2, 4, 6, 8, 10\n```\n\nCounting down with a negative step:\n\n```lua\nfor i = 5, 1, -1 do\n  print(i)\nend\n-- prints 5, 4, 3, 2, 1\n```\n\n### Your Task\n\nUse a for loop to print the even numbers from 2 to 10.",
+   "starterCode": "for i = 2, 10, 2 do\n  print(i)\nend\n",
+   "solution": "for i = 2, 10, 2 do\n  print(i)\nend\n",
+   "tests": [
+    {
+     "name": "even numbers 2 to 10",
+     "expected": "2\n4\n6\n8\n10\n"
+    }
+   ]
+  },
+  {
+   "id": "functions",
+   "title": "Functions",
+   "chapterId": "functions",
+   "content": "## Functions\n\nFunctions in Lua are defined with the `function` keyword:\n\n```lua\nfunction greet(name)\n  print(\"Hello, \" .. name .. \"!\")\nend\n\ngreet(\"Lua\")  -- Hello, Lua!\n```\n\nFunctions can return values:\n\n```lua\nfunction add(a, b)\n  return a + b\nend\n\nprint(add(3, 4))  -- 7\n```\n\n### Local Functions\n\nUse `local` to restrict a function's scope:\n\n```lua\nlocal function square(x)\n  return x * x\nend\n```\n\n### Your Task\n\nWrite a function `multiply` that takes two numbers and returns their product.",
+   "starterCode": "function multiply(a, b)\n  return a * b\nend\n\nprint(multiply(3, 4))\nprint(multiply(5, 6))\n",
+   "solution": "function multiply(a, b)\n  return a * b\nend\n\nprint(multiply(3, 4))\nprint(multiply(5, 6))\n",
+   "tests": [
+    {
+     "name": "multiply 3 * 4",
+     "expected": "12\n",
+     "code": "{{FUNC}}\nprint(multiply(3, 4))\n"
+    },
+    {
+     "name": "multiply 5 * 6",
+     "expected": "30\n",
+     "code": "{{FUNC}}\nprint(multiply(5, 6))\n"
+    },
+    {
+     "name": "multiply 0 * 99",
+     "expected": "0\n",
+     "code": "{{FUNC}}\nprint(multiply(0, 99))\n"
+    }
+   ]
+  },
+  {
+   "id": "closures",
+   "title": "Closures",
+   "chapterId": "functions",
+   "content": "## Closures\n\nA closure is a function that captures variables from its enclosing scope. In Lua, functions are first-class values and naturally form closures:\n\n```lua\nfunction makeCounter()\n  local count = 0\n  return function()\n    count = count + 1\n    return count\n  end\nend\n\nlocal counter = makeCounter()\nprint(counter())  -- 1\nprint(counter())  -- 2\nprint(counter())  -- 3\n```\n\nEach call to `makeCounter()` creates a new, independent counter.\n\n### Anonymous Functions\n\nFunctions can be stored in variables:\n\n```lua\nlocal double = function(x)\n  return x * 2\nend\nprint(double(5))  -- 10\n```\n\n### Your Task\n\nWrite a function `makeAdder` that takes a number `n` and returns a function that adds `n` to its argument.",
+   "starterCode": "function makeAdder(n)\n  return function(x)\n    return n + x\n  end\nend\n\nlocal add5 = makeAdder(5)\nlocal add10 = makeAdder(10)\n\nprint(add5(3))\nprint(add10(7))\nprint(add5(0))\n",
+   "solution": "function makeAdder(n)\n  return function(x)\n    return n + x\n  end\nend\n\nlocal add5 = makeAdder(5)\nlocal add10 = makeAdder(10)\n\nprint(add5(3))\nprint(add10(7))\nprint(add5(0))\n",
+   "tests": [
+    {
+     "name": "add5(3)",
+     "expected": "8\n",
+     "code": "{{FUNC}}\nlocal add5 = makeAdder(5)\nprint(add5(3))\n"
+    },
+    {
+     "name": "add10(7)",
+     "expected": "17\n",
+     "code": "{{FUNC}}\nlocal add10 = makeAdder(10)\nprint(add10(7))\n"
+    },
+    {
+     "name": "add5(0)",
+     "expected": "5\n",
+     "code": "{{FUNC}}\nlocal add5 = makeAdder(5)\nprint(add5(0))\n"
+    }
+   ]
+  },
+  {
+   "id": "variadic-functions",
+   "title": "Variadic Functions",
+   "chapterId": "functions",
+   "content": "## Variadic Functions\n\nLua functions can accept a variable number of arguments using `...`:\n\n```lua\nfunction sum(...)\n  local total = 0\n  local n = select(\"#\", ...)\n  -- select(\"#\", ...) returns the number of arguments\n  return total\nend\n```\n\nThe `...` collects all arguments. A simple way to work with variadic arguments is to pass them directly to other functions:\n\n```lua\nfunction printAll(...)\n  print(...)   -- passes all args to print\nend\n```\n\n### Combining Fixed and Variadic Parameters\n\n```lua\nfunction greetAll(greeting, name1, name2)\n  print(greeting .. \", \" .. name1 .. \"!\")\n  print(greeting .. \", \" .. name2 .. \"!\")\nend\n```\n\n### Your Task\n\nWrite three functions: `add3` that adds three numbers, `mul3` that multiplies three, and `sub` that subtracts.",
+   "starterCode": "function add3(a, b, c)\n  return a + b + c\nend\n\nfunction mul3(a, b, c)\n  return a * b * c\nend\n\nfunction sub(a, b)\n  return a - b\nend\n\nprint(add3(1, 2, 3))\nprint(mul3(2, 3, 4))\nprint(sub(10, 3))\n",
+   "solution": "function add3(a, b, c)\n  return a + b + c\nend\n\nfunction mul3(a, b, c)\n  return a * b * c\nend\n\nfunction sub(a, b)\n  return a - b\nend\n\nprint(add3(1, 2, 3))\nprint(mul3(2, 3, 4))\nprint(sub(10, 3))\n",
+   "tests": [
+    {
+     "name": "add3(1, 2, 3)",
+     "expected": "6\n",
+     "code": "{{FUNC}}\nprint(add3(1, 2, 3))\n"
+    },
+    {
+     "name": "mul3(2, 3, 4)",
+     "expected": "24\n",
+     "code": "{{FUNC}}\nprint(mul3(2, 3, 4))\n"
+    },
+    {
+     "name": "sub(10, 3)",
+     "expected": "7\n",
+     "code": "{{FUNC}}\nprint(sub(10, 3))\n"
+    }
+   ]
+  },
+  {
+   "id": "tables-as-arrays",
+   "title": "Tables as Arrays",
+   "chapterId": "tables",
+   "content": "## Tables as Arrays\n\nTables are the only data structure in Lua. When used with integer keys starting at 1, they act as arrays:\n\n```lua\nlocal fruits = {\"apple\", \"banana\", \"cherry\"}\n\nprint(#fruits)  -- 3 (length)\n```\n\n**Important:** Lua arrays are 1-indexed, not 0-indexed!\n\n### Modifying Tables\n\n```lua\ntable.insert(fruits, \"date\")     -- appends \"date\"\ntable.remove(fruits, 1)          -- removes first element\n```\n\n### Concatenation\n\n`table.concat` joins array elements:\n\n```lua\nlocal parts = {\"Hello\", \"World\"}\nprint(table.concat(parts, \" \"))  -- \"Hello World\"\n```\n\n### Your Task\n\nCreate an array of numbers, add an element, and print the count and concatenated result.",
+   "starterCode": "local numbers = {10, 20, 30}\ntable.insert(numbers, 40)\n\nprint(#numbers)\nprint(table.concat(numbers, \", \"))\n",
+   "solution": "local numbers = {10, 20, 30}\ntable.insert(numbers, 40)\n\nprint(#numbers)\nprint(table.concat(numbers, \", \"))\n",
+   "tests": [
+    {
+     "name": "prints count and elements",
+     "expected": "4\n10, 20, 30, 40\n"
+    }
+   ]
+  },
+  {
+   "id": "tables-as-dictionaries",
+   "title": "Tables as Dictionaries",
+   "chapterId": "tables",
+   "content": "## Tables as Dictionaries\n\nTables can also be used as key-value maps (dictionaries):\n\n```lua\nlocal person = {\n  name = \"Alice\",\n  age = 30,\n  city = \"Paris\"\n}\n\nprint(person.name)  -- Alice\nprint(person.age)   -- 30\n```\n\n### Adding & Modifying Fields\n\n```lua\nperson.email = \"alice@example.com\"\nperson.age = 31\n```\n\n### Bracket Notation\n\nUse brackets for dynamic keys or keys with special characters:\n\n```lua\nperson[\"full name\"] = \"Alice Smith\"\nlocal key = \"city\"\nprint(person[key])  -- Paris\n```\n\n### Your Task\n\nCreate a table representing a book with title, author, and year, then print each field.",
+   "starterCode": "local book = {}\nbook.title = \"The Moon\"\nbook.author = \"Jane\"\nbook.year = 2020\n\nprint(book.title)\nprint(book.author)\nprint(book.year)\n",
+   "solution": "local book = {}\nbook.title = \"The Moon\"\nbook.author = \"Jane\"\nbook.year = 2020\n\nprint(book.title)\nprint(book.author)\nprint(book.year)\n",
+   "tests": [
+    {
+     "name": "prints book fields",
+     "expected": "The Moon\nJane\n2020\n"
+    }
+   ]
+  },
+  {
+   "id": "metatables",
+   "title": "Metatables",
+   "chapterId": "tables",
+   "content": "## Metatables\n\nMetatables let you customize how tables behave. The most common use is the `__index` metamethod, which provides default values or inheritance.\n\n```lua\nlocal defaults = {color = \"red\", size = 10}\nlocal obj = {size = 25}\nsetmetatable(obj, {__index = defaults})\n\nprint(obj.size)   -- 25  (own field)\nprint(obj.color)  -- red (from defaults)\n```\n\n### Object-Oriented Pattern\n\nMetatables enable OOP in Lua:\n\n```lua\nlocal Animal = {}\nAnimal.__index = Animal\n\nfunction Animal.new(name, sound)\n  local self = {}\n  setmetatable(self, Animal)\n  self.name = name\n  self.sound = sound\n  return self\nend\n\nfunction Animal.speak(self)\n  print(self.name .. \" says \" .. self.sound)\nend\n```\n\n### Your Task\n\nCreate a simple \"class\" using metatables. Create a `Dog` table with a `new` constructor and a `bark` method.",
+   "starterCode": "local Dog = {}\nDog.__index = Dog\n\nfunction Dog.new(name)\n  local self = {}\n  self.name = name\n  return self\nend\n\nfunction Dog.bark(self)\n  print(self.name .. \" says Woof!\")\nend\n\nlocal rex = Dog.new(\"Rex\")\nlocal max = Dog.new(\"Max\")\n\nDog.bark(rex)\nDog.bark(max)\n",
+   "solution": "local Dog = {}\nDog.__index = Dog\n\nfunction Dog.new(name)\n  local self = {}\n  self.name = name\n  return self\nend\n\nfunction Dog.bark(self)\n  print(self.name .. \" says Woof!\")\nend\n\nlocal rex = Dog.new(\"Rex\")\nlocal max = Dog.new(\"Max\")\n\nDog.bark(rex)\nDog.bark(max)\n",
+   "tests": [
+    {
+     "name": "Rex barks",
+     "expected": "Rex says Woof!\n",
+     "code": "{{FUNC}}\nlocal rex = Dog.new(\"Rex\")\nDog.bark(rex)\n"
+    },
+    {
+     "name": "Max barks",
+     "expected": "Max says Woof!\n",
+     "code": "{{FUNC}}\nlocal max = Dog.new(\"Max\")\nDog.bark(max)\n"
+    },
+    {
+     "name": "Buddy barks",
+     "expected": "Buddy says Woof!\n",
+     "code": "{{FUNC}}\nlocal buddy = Dog.new(\"Buddy\")\nDog.bark(buddy)\n"
+    }
+   ]
+  },
+  {
+   "id": "modules",
+   "title": "Modules",
+   "chapterId": "advanced",
+   "content": "## Modules\n\nIn Lua, a module is just a table containing functions and values. The conventional pattern is:\n\n```lua\nlocal M = {}\n\nfunction M.greet(name)\n  return \"Hello, \" .. name\nend\n\nfunction M.farewell(name)\n  return \"Goodbye, \" .. name\nend\n\nreturn M\n```\n\nYou access module functions with dot notation: `M.greet(\"Lua\")`.\n\n### Encapsulation\n\nLocal functions inside the module file are private:\n\n```lua\nlocal M = {}\n\nlocal function helper(x)\n  return x * 2\nend\n\nfunction M.compute(x)\n  return helper(x) + 1\nend\n```\n\n`helper` is not accessible outside the module, but `M.compute` is.\n\n### Your Task\n\nCreate a simple math module with `add` and `sub` functions.",
+   "starterCode": "local MyMath = {}\n\nfunction MyMath.add(a, b)\n  return a + b\nend\n\nfunction MyMath.sub(a, b)\n  return a - b\nend\n\nprint(MyMath.add(10, 5))\nprint(MyMath.sub(10, 5))\nprint(MyMath.add(3, MyMath.sub(10, 7)))\n",
+   "solution": "local MyMath = {}\n\nfunction MyMath.add(a, b)\n  return a + b\nend\n\nfunction MyMath.sub(a, b)\n  return a - b\nend\n\nprint(MyMath.add(10, 5))\nprint(MyMath.sub(10, 5))\nprint(MyMath.add(3, MyMath.sub(10, 7)))\n",
+   "tests": [
+    {
+     "name": "add(10, 5)",
+     "expected": "15\n",
+     "code": "{{FUNC}}\nprint(MyMath.add(10, 5))\n"
+    },
+    {
+     "name": "sub(10, 5)",
+     "expected": "5\n",
+     "code": "{{FUNC}}\nprint(MyMath.sub(10, 5))\n"
+    },
+    {
+     "name": "add(3, sub(10, 7))",
+     "expected": "6\n",
+     "code": "{{FUNC}}\nprint(MyMath.add(3, MyMath.sub(10, 7)))\n"
+    }
+   ]
+  },
+  {
+   "id": "coroutines",
+   "title": "Coroutines Overview",
+   "chapterId": "advanced",
+   "content": "## Coroutines\n\nCoroutines are one of Lua's most powerful features. They allow cooperative multitasking by letting functions suspend and resume execution.\n\n```lua\nfunction producer()\n  local i = 0\n  while true do\n    i = i + 1\n    coroutine.yield(i)\n  end\nend\n```\n\nA coroutine is created with `coroutine.create` and resumed with `coroutine.resume`. Each `yield` pauses execution and returns a value.\n\nSince coroutines require runtime support beyond our transpiler, in this lesson we will simulate the pattern using closures that mimic coroutine behavior:\n\n```lua\nfunction makeRange(start, stop)\n  local i = start - 1\n  return function()\n    i = i + 1\n    if i <= stop then\n      return i\n    end\n    return nil\n  end\nend\n```\n\n### Iterator Pattern\n\nThis closure-based approach is how many Lua iterators work under the hood.\n\n### Your Task\n\nWrite a `fibonacci` function that returns an iterator. Each call to the iterator returns the next Fibonacci number. The sequence starts: 1, 1, 2, 3, 5, 8, ...",
+   "starterCode": "function fibonacci()\n  local a = 0\n  local b = 1\n  return function()\n    local next = a + b\n    a = b\n    b = next\n    return a\n  end\nend\n\nlocal fib = fibonacci()\nprint(fib())\nprint(fib())\nprint(fib())\nprint(fib())\nprint(fib())\nprint(fib())\n",
+   "solution": "function fibonacci()\n  local a = 0\n  local b = 1\n  return function()\n    local next = a + b\n    a = b\n    b = next\n    return a\n  end\nend\n\nlocal fib = fibonacci()\nprint(fib())\nprint(fib())\nprint(fib())\nprint(fib())\nprint(fib())\nprint(fib())\n",
+   "tests": [
+    {
+     "name": "first 6 fibonacci numbers",
+     "expected": "1\n1\n2\n3\n5\n8\n",
+     "code": "{{FUNC}}\nlocal fib = fibonacci()\nprint(fib())\nprint(fib())\nprint(fib())\nprint(fib())\nprint(fib())\nprint(fib())\n"
+    },
+    {
+     "name": "independent iterators",
+     "expected": "1\n1\n1\n",
+     "code": "{{FUNC}}\nlocal fib1 = fibonacci()\nlocal fib2 = fibonacci()\nprint(fib1())\nprint(fib2())\nprint(fib1())\n"
+    },
+    {
+     "name": "first 3 fibonacci",
+     "expected": "1\n1\n2\n",
+     "code": "{{FUNC}}\nlocal fib = fibonacci()\nprint(fib())\nprint(fib())\nprint(fib())\n"
+    }
+   ]
+  }
+ ]
+}

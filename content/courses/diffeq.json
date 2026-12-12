@@ -1,0 +1,487 @@
+{
+ "id": "diffeq",
+ "title": "Differential Equations in Python",
+ "description": "Solve differential equations numerically in Python. Implement Euler's method and RK4, model exponential decay, logistic growth, oscillations, epidemics, and predator-prey dynamics from scratch.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><text x=\"1\" y=\"22\" font-size=\"14\" font-family=\"Georgia, serif\" fill=\"#A8B9CC\">dy/dx</text></svg>",
+ "language": "python",
+ "runtimeLabel": "Pyodide",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "numerical-methods",
+   "title": "Numerical Methods"
+  },
+  {
+   "id": "first-order-models",
+   "title": "First-Order Models"
+  },
+  {
+   "id": "systems-and-oscillations",
+   "title": "Systems & Oscillations"
+  },
+  {
+   "id": "applications",
+   "title": "Applications"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Differential Equations?\n\nDifferential equations are the mathematical language of change. Any time a quantity evolves over time — populations, temperatures, voltages, positions — a differential equation describes it. They are the foundation of physics, engineering, biology, economics, and climate science.\n\n- **Physics** -- Newton's laws, electromagnetism, quantum mechanics, fluid dynamics\n- **Biology** -- population dynamics, epidemics, neuron firing, gene expression\n- **Engineering** -- control systems, circuit design, structural mechanics\n- **Finance** -- Black-Scholes option pricing model\n\n## Numerical Methods\n\nMost differential equations cannot be solved analytically. Instead, we approximate solutions numerically by taking small steps:\n\n- **Euler's method** -- the simplest approach: one step along the tangent line\n- **Runge-Kutta 4 (RK4)** -- the workhorse of scientific computing: 4 slope evaluations per step, dramatically more accurate\n\nThese two methods form the foundation for every numerical ODE solver in production use (SciPy, MATLAB, Julia's DifferentialEquations.jl).\n\n## What You Will Learn\n\nThis course teaches differential equations through code. Every concept is implemented from scratch in Python:\n\n1. **Numerical Methods** -- Euler step, Euler integration, RK4 step, RK4 integration\n2. **First-Order Models** -- Exponential decay, logistic growth, Newton's cooling law\n3. **Systems & Oscillations** -- Vector Euler, simple harmonic motion, damped oscillator, Lotka-Volterra predator-prey\n4. **Applications** -- SIR epidemic model, finding equilibria, stability analysis, Van der Pol oscillator\n\nNo external libraries needed — just pure Python arithmetic. Everything runs in your browser.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## Congratulations\n\nYou have completed all 15 lessons. You can now solve differential equations numerically — both scalar ODEs and systems — and analyze their qualitative behavior through equilibria and stability.\n\n## What to Explore Next\n\n- **SciPy** -- `scipy.integrate.solve_ivp` uses adaptive RK45 with error control. It handles stiff equations and automatic step-size selection far beyond what we built here.\n- **Stiff equations** -- Some ODEs require implicit methods (like backward Euler or the Runge-Kutta implicit family). Stiffness arises in chemical kinetics, electronics, and more.\n- **Partial differential equations (PDEs)** -- ODEs involve one independent variable (time). PDEs involve space and time: heat equation, wave equation, Navier-Stokes.\n- **Chaos theory** -- The Lorenz system (`dx/dt = σ(y-x)`, etc.) shows how deterministic ODEs can produce unpredictable, chaotic behavior.\n- **Bifurcation theory** -- How equilibria appear, disappear, or change stability as parameters vary.\n\n## References\n\n- [Differential Equations, Dynamical Systems, and an Introduction to Chaos](https://www.sciencedirect.com/book/9780123820105/) by Hirsch, Smale, Devaney\n- [Nonlinear Dynamics and Chaos](https://www.stevenstrogatz.com/books/nonlinear-dynamics-and-chaos-with-applications-to-physics-biology-chemistry-and-engineering) by Steven Strogatz — the most readable introduction to the subject\n- [SciPy ODE documentation](https://docs.scipy.org/doc/scipy/reference/integrate.html) -- production-grade solvers\n"
+ },
+ "lessons": [
+  {
+   "id": "euler-step",
+   "title": "Euler's Method",
+   "chapterId": "numerical-methods",
+   "content": "## Euler's Method\n\nDifferential equations describe how quantities change over time. A first-order ODE has the form:\n\n$$\\frac{dy}{dt} = f(t, y), \\quad y(t_0) = y_0$$\n\nWe cannot always solve this analytically. **Euler's method** is the simplest numerical approach: approximate the solution by taking small steps along the tangent line.\n\n### The Formula\n\nGiven the current state $(t, y)$, take a small step of size $h$:\n\n$$y_{\\text{next}} = y + h \\cdot f(t, y)$$\n\nThe idea: $f(t, y)$ is the slope (derivative) at the current point. Moving $h$ forward in time, we step $h \\times \\text{slope}$ in the y-direction.\n\n### Example\n\nFor $\\frac{dy}{dt} = y$ (exponential growth) with $y(0) = 1$ and $h = 0.1$:\n\n$$y_{\\text{next}} = 1 + 0.1 \\times 1 = 1.1$$\n\nThe exact answer at $t = 0.1$ is $e^{0.1} \\approx 1.10517$. Euler's method gives $1.1$ — a reasonable approximation for a single step.\n\n### Your Task\n\nImplement `euler_step(f, t, y, h)` that returns the next `y` value using one Euler step.",
+   "starterCode": "def euler_step(f, t, y, h):\n    return y + h * f(t, y)\n\n# Test: dy/dt = y (exponential growth), y(0) = 1, h = 0.1\nf = lambda t, y: y\nprint(euler_step(f, 0, 1.0, 0.1))  # 1.1\n\n# Test: dy/dt = -y (exponential decay), y(0) = 2, h = 0.1\ng = lambda t, y: -y\nprint(euler_step(g, 0, 2.0, 0.1))  # 1.8\n",
+   "solution": "def euler_step(f, t, y, h):\n    return y + h * f(t, y)\n\nf = lambda t, y: y\nprint(euler_step(f, 0, 1.0, 0.1))\n\ng = lambda t, y: -y\nprint(euler_step(g, 0, 2.0, 0.1))\n",
+   "tests": [
+    {
+     "name": "zero derivative leaves y unchanged",
+     "code": "{{FUNC}}\nprint(euler_step(lambda t, y: 0, 0, 5.0, 0.1))",
+     "expected": "5.0\n"
+    },
+    {
+     "name": "constant derivative adds h * f",
+     "code": "{{FUNC}}\nprint(euler_step(lambda t, y: 1, 0, 0.0, 0.5))",
+     "expected": "0.5\n"
+    },
+    {
+     "name": "dy/dt = y step",
+     "code": "{{FUNC}}\nprint(euler_step(lambda t, y: y, 0, 1.0, 0.1))",
+     "expected": "1.1\n"
+    },
+    {
+     "name": "dy/dt = -y decay step",
+     "code": "{{FUNC}}\nprint(euler_step(lambda t, y: -y, 0, 2.0, 0.1))",
+     "expected": "1.8\n"
+    }
+   ]
+  },
+  {
+   "id": "euler-integration",
+   "title": "Euler Integration",
+   "chapterId": "numerical-methods",
+   "content": "## Euler Integration\n\nA single Euler step gives one point. To approximate an entire trajectory, we repeat the step $n$ times from $t_0$ to $t_{\\text{end}}$.\n\n### Algorithm\n\n```python\ndef euler(f, t0, y0, t_end, n):\n    h = (t_end - t0) / n\n    t, y = t0, y0\n    ys = [y0]\n    for _ in range(n):\n        y = y + h * f(t, y)\n        t += h\n        ys.append(y)\n    return ys\n```\n\nThe step size is $h = (t_{\\text{end}} - t_0) / n$. Smaller $h$ (more steps) gives higher accuracy, at the cost of more computation.\n\n### Accuracy vs. Step Size\n\nEuler's method has **first-order** accuracy: if you halve $h$, the global error halves too. For the ODE $\\frac{dy}{dt} = y$ with $y(0) = 1$:\n\n| n steps | y(1) approximation | exact e ≈ 2.71828 |\n|---------|-------------------|-------------------|\n| 10      | 2.5937            | 2.71828           |\n| 100     | 2.7048            | 2.71828           |\n| 1000    | 2.7169            | 2.71828           |\n\n### Your Task\n\nImplement `euler(f, t0, y0, t_end, n)` that returns a list of $n+1$ values (including the initial value).",
+   "starterCode": "def euler(f, t0, y0, t_end, n):\n    h = (t_end - t0) / n\n    t, y = t0, y0\n    ys = [y0]\n    for _ in range(n):\n        y = y + h * f(t, y)\n        t += h\n        ys.append(y)\n    return ys\n\n# Exponential growth: dy/dt = y, y(0) = 1\nresult = euler(lambda t, y: y, 0, 1.0, 1.0, 10)\nprint(len(result))         # 11 values\nprint(round(result[-1], 3))  # ~2.594 (Euler approx of e)\n",
+   "solution": "def euler(f, t0, y0, t_end, n):\n    h = (t_end - t0) / n\n    t, y = t0, y0\n    ys = [y0]\n    for _ in range(n):\n        y = y + h * f(t, y)\n        t += h\n        ys.append(y)\n    return ys\n\nresult = euler(lambda t, y: y, 0, 1.0, 1.0, 10)\nprint(len(result))\nprint(round(result[-1], 3))\n",
+   "tests": [
+    {
+     "name": "returns n+1 values",
+     "code": "{{FUNC}}\nprint(len(euler(lambda t, y: 0, 0, 0.0, 1.0, 4)))",
+     "expected": "5\n"
+    },
+    {
+     "name": "first element is y0",
+     "code": "{{FUNC}}\nprint(euler(lambda t, y: y, 0, 3.0, 1.0, 10)[0])",
+     "expected": "3.0\n"
+    },
+    {
+     "name": "constant derivative reaches t_end",
+     "code": "{{FUNC}}\nprint(round(euler(lambda t, y: 1, 0, 0.0, 1.0, 10)[-1], 6))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "approximates e^(-1) for decay",
+     "code": "{{FUNC}}\nprint(round(euler(lambda t, y: -y, 0, 1.0, 1.0, 10000)[-1], 3))",
+     "expected": "0.368\n"
+    }
+   ]
+  },
+  {
+   "id": "rk4-step",
+   "title": "Runge-Kutta 4 (RK4)",
+   "chapterId": "numerical-methods",
+   "content": "## Runge-Kutta 4th Order\n\nEuler's method uses only the slope at the start of each step. The **Runge-Kutta 4** method (RK4) samples the slope at four points within the step and takes a weighted average — achieving **fourth-order** accuracy.\n\n### The Formula\n\n$$k_1 = f(t,\\; y)$$\n$$k_2 = f\\!\\left(t + \\tfrac{h}{2},\\; y + \\tfrac{h}{2} k_1\\right)$$\n$$k_3 = f\\!\\left(t + \\tfrac{h}{2},\\; y + \\tfrac{h}{2} k_2\\right)$$\n$$k_4 = f(t + h,\\; y + h\\, k_3)$$\n\n$$y_{\\text{next}} = y + \\frac{h}{6}\\left(k_1 + 2k_2 + 2k_3 + k_4\\right)$$\n\n- $k_1$: slope at the start\n- $k_2$: slope at the midpoint using $k_1$\n- $k_3$: slope at the midpoint using $k_2$ (refined)\n- $k_4$: slope at the end using $k_3$\n\nThe weights $(1, 2, 2, 1)$ follow Simpson's rule for numerical integration.\n\n### Why RK4?\n\nWith the same step size, RK4 is dramatically more accurate than Euler. For $\\frac{dy}{dt} = y$ with $h = 0.1$:\n\n- Euler: error ~0.005 per step\n- RK4: error ~0.000000002 per step\n\nRK4 is the workhorse of scientific computing. It is used in physics simulations, orbital mechanics, and engineering systems everywhere Euler is too inaccurate.\n\n### Your Task\n\nImplement `rk4_step(f, t, y, h)` that returns the next `y` value using one RK4 step.",
+   "starterCode": "def rk4_step(f, t, y, h):\n    k1 = f(t, y)\n    k2 = f(t + h/2, y + h/2 * k1)\n    k3 = f(t + h/2, y + h/2 * k2)\n    k4 = f(t + h, y + h * k3)\n    return y + h/6 * (k1 + 2*k2 + 2*k3 + k4)\n\n# dy/dt = t, exact solution y = t^2/2\n# At t=0, y=0, h=1: exact y(1) = 0.5\nprint(rk4_step(lambda t, y: t, 0, 0.0, 1.0))\n\n# dy/dt = y, y(0)=1, h=0.1: exact y(0.1) = e^0.1 ≈ 1.10517\nprint(round(rk4_step(lambda t, y: y, 0, 1.0, 0.1), 5))\n",
+   "solution": "def rk4_step(f, t, y, h):\n    k1 = f(t, y)\n    k2 = f(t + h/2, y + h/2 * k1)\n    k3 = f(t + h/2, y + h/2 * k2)\n    k4 = f(t + h, y + h * k3)\n    return y + h/6 * (k1 + 2*k2 + 2*k3 + k4)\n\nprint(rk4_step(lambda t, y: t, 0, 0.0, 1.0))\nprint(round(rk4_step(lambda t, y: y, 0, 1.0, 0.1), 5))\n",
+   "tests": [
+    {
+     "name": "zero derivative leaves y unchanged",
+     "code": "{{FUNC}}\nprint(rk4_step(lambda t, y: 0, 0, 5.0, 1.0))",
+     "expected": "5.0\n"
+    },
+    {
+     "name": "constant derivative adds h exactly",
+     "code": "{{FUNC}}\nprint(rk4_step(lambda t, y: 1, 0, 0.0, 1.0))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "dy/dt = t is exact (RK4 integrates polynomials exactly)",
+     "code": "{{FUNC}}\nprint(rk4_step(lambda t, y: t, 0, 0.0, 1.0))",
+     "expected": "0.5\n"
+    },
+    {
+     "name": "dy/dt = y matches e^0.1 to 5 decimal places",
+     "code": "{{FUNC}}\nprint(round(rk4_step(lambda t, y: y, 0, 1.0, 0.1), 5))",
+     "expected": "1.10517\n"
+    }
+   ]
+  },
+  {
+   "id": "rk4-integration",
+   "title": "RK4 Integration",
+   "chapterId": "numerical-methods",
+   "content": "## RK4 Integration\n\nJust as with Euler's method, we can chain multiple RK4 steps together to integrate over an interval.\n\n### Algorithm\n\n```python\ndef rk4(f, t0, y0, t_end, n):\n    h = (t_end - t0) / n\n    t, y = t0, y0\n    ys = [y0]\n    for _ in range(n):\n        k1 = f(t, y)\n        k2 = f(t + h/2, y + h/2 * k1)\n        k3 = f(t + h/2, y + h/2 * k2)\n        k4 = f(t + h, y + h * k3)\n        y = y + h/6 * (k1 + 2*k2 + 2*k3 + k4)\n        t += h\n        ys.append(y)\n    return ys\n```\n\n### RK4 vs Euler: A Comparison\n\nFor $\\frac{dy}{dt} = y$, $y(0) = 1$, approximate $y(1) = e \\approx 2.71828$:\n\n| Method  | n=10    | n=100   |\n|---------|---------|---------|\n| Euler   | 2.5937  | 2.7048  |\n| RK4     | 2.7183  | 2.71828 |\n\nWith just 10 steps, RK4 matches $e$ to 4 decimal places. Euler needs thousands of steps for similar accuracy.\n\n### Your Task\n\nImplement `rk4(f, t0, y0, t_end, n)` that applies $n$ RK4 steps and returns a list of $n+1$ values.",
+   "starterCode": "def rk4(f, t0, y0, t_end, n):\n    h = (t_end - t0) / n\n    t, y = t0, y0\n    ys = [y0]\n    for _ in range(n):\n        k1 = f(t, y)\n        k2 = f(t + h/2, y + h/2 * k1)\n        k3 = f(t + h/2, y + h/2 * k2)\n        k4 = f(t + h, y + h * k3)\n        y = y + h/6 * (k1 + 2*k2 + 2*k3 + k4)\n        t += h\n        ys.append(y)\n    return ys\n\n# dy/dt = y, y(0) = 1 → y(1) should equal e ≈ 2.71828\nresult = rk4(lambda t, y: y, 0, 1.0, 1.0, 10)\nprint(round(result[-1], 3))  # 2.718\n",
+   "solution": "def rk4(f, t0, y0, t_end, n):\n    h = (t_end - t0) / n\n    t, y = t0, y0\n    ys = [y0]\n    for _ in range(n):\n        k1 = f(t, y)\n        k2 = f(t + h/2, y + h/2 * k1)\n        k3 = f(t + h/2, y + h/2 * k2)\n        k4 = f(t + h, y + h * k3)\n        y = y + h/6 * (k1 + 2*k2 + 2*k3 + k4)\n        t += h\n        ys.append(y)\n    return ys\n\nresult = rk4(lambda t, y: y, 0, 1.0, 1.0, 10)\nprint(round(result[-1], 3))\n",
+   "tests": [
+    {
+     "name": "returns n+1 values",
+     "code": "{{FUNC}}\nprint(len(rk4(lambda t, y: 0, 0, 0.0, 1.0, 5)))",
+     "expected": "6\n"
+    },
+    {
+     "name": "first element is y0",
+     "code": "{{FUNC}}\nprint(rk4(lambda t, y: y, 0, 1.0, 1.0, 10)[0])",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "constant ODE stays fixed",
+     "code": "{{FUNC}}\nprint(rk4(lambda t, y: 0, 0, 7.0, 5.0, 100)[-1])",
+     "expected": "7.0\n"
+    },
+    {
+     "name": "approximates e with 10 steps",
+     "code": "{{FUNC}}\nprint(round(rk4(lambda t, y: y, 0, 1.0, 1.0, 10)[-1], 3))",
+     "expected": "2.718\n"
+    }
+   ]
+  },
+  {
+   "id": "exponential-decay",
+   "title": "Exponential Decay",
+   "chapterId": "first-order-models",
+   "content": "## Exponential Decay\n\nThe simplest real-world ODE:\n\n$$\\frac{dy}{dt} = -k \\cdot y, \\quad y(0) = y_0$$\n\nThe rate of change is proportional to the current value. The exact solution is:\n\n$$y(t) = y_0 \\cdot e^{-kt}$$\n\n### Applications\n\n- **Radioactive decay**: atoms decay at a rate proportional to their count\n- **Drug clearance**: concentration in blood decreases proportionally\n- **Capacitor discharge**: voltage drops exponentially\n- **Population decline**: a species dying off at a fixed rate\n\n### Half-Life\n\nThe **half-life** is the time for $y$ to reach half its initial value:\n\n$$\\frac{y_0}{2} = y_0 \\cdot e^{-k \\cdot t_{\\text{half}}} \\implies t_{\\text{half}} = \\frac{\\ln 2}{k} \\approx \\frac{0.693}{k}$$\n\n### Numerical Solution\n\nUsing Euler's method with $n$ steps:\n\n```python\ndef exponential_decay(k, y0, t_end, n):\n    h = t_end / n\n    y = float(y0)\n    for _ in range(n):\n        y = y + h * (-k * y)\n    return y\n```\n\n### Your Task\n\nImplement `exponential_decay(k, y0, t_end, n)` that numerically solves $\\frac{dy}{dt} = -k \\cdot y$ and returns the final value $y(t_{\\text{end}})$.",
+   "starterCode": "def exponential_decay(k, y0, t_end, n):\n    h = t_end / n\n    y = float(y0)\n    for _ in range(n):\n        y = y + h * (-k * y)\n    return y\n\n# k=1, y0=1, t=1: exact answer is e^(-1) ≈ 0.3679\nprint(round(exponential_decay(1, 1.0, 1.0, 10000), 4))\n\n# k = ln(2): half-life = 1, so y(1) = 50\nprint(round(exponential_decay(0.693147, 100.0, 1.0, 100000), 1))\n",
+   "solution": "def exponential_decay(k, y0, t_end, n):\n    h = t_end / n\n    y = float(y0)\n    for _ in range(n):\n        y = y + h * (-k * y)\n    return y\n\nprint(round(exponential_decay(1, 1.0, 1.0, 10000), 4))\nprint(round(exponential_decay(0.693147, 100.0, 1.0, 100000), 1))\n",
+   "tests": [
+    {
+     "name": "k=0 means no decay",
+     "code": "{{FUNC}}\nprint(round(exponential_decay(0, 100.0, 10.0, 1000), 1))",
+     "expected": "100.0\n"
+    },
+    {
+     "name": "approximates e^(-1) for k=1, t=1",
+     "code": "{{FUNC}}\nprint(round(exponential_decay(1, 1.0, 1.0, 10000), 4))",
+     "expected": "0.3679\n"
+    },
+    {
+     "name": "large t brings value near zero",
+     "code": "{{FUNC}}\nprint(exponential_decay(1, 100.0, 100.0, 10000) < 1)",
+     "expected": "True\n"
+    },
+    {
+     "name": "half-life: k=ln(2) halves y in t=1",
+     "code": "{{FUNC}}\nprint(round(exponential_decay(0.693147, 100.0, 1.0, 100000), 1))",
+     "expected": "50.0\n"
+    }
+   ]
+  },
+  {
+   "id": "logistic-growth",
+   "title": "Logistic Growth",
+   "chapterId": "first-order-models",
+   "content": "## Logistic Growth\n\nPure exponential growth is unrealistic — populations cannot grow forever. The **logistic equation** adds a carrying capacity $K$:\n\n$$\\frac{dy}{dt} = r \\cdot y \\cdot \\left(1 - \\frac{y}{K}\\right)$$\n\n- When $y \\ll K$: growth is approximately exponential ($1 - y/K \\approx 1$)\n- When $y = K$: growth stops ($1 - y/K = 0$)\n- When $y > K$: growth is negative (population declines toward $K$)\n\n### Exact Solution\n\n$$y(t) = \\frac{K}{1 + \\dfrac{K - y_0}{y_0}\\, e^{-rt}}$$\n\nThe solution forms an **S-shaped curve** (sigmoid), starting slow, accelerating, then leveling off at $K$.\n\n### Applications\n\n- Population ecology: bacteria, fish stocks, human populations\n- Epidemiology: spread of diseases before herd immunity\n- Technology adoption: product diffusion models (Bass model)\n- Neural networks: sigmoid activation function\n\n### Equilibria\n\nThe logistic equation has two equilibria:\n- $y = 0$: unstable (any small population grows)\n- $y = K$: stable (perturbations return to carrying capacity)\n\n### Your Task\n\nImplement `logistic(r, K, y0, t_end, n)` using Euler's method.",
+   "starterCode": "def logistic(r, K, y0, t_end, n):\n    h = t_end / n\n    y = float(y0)\n    for _ in range(n):\n        y = y + h * r * y * (1 - y / K)\n    return y\n\n# Starting well below K=100, growth approaches K\nprint(logistic(2, 100, 10, 10, 10000) > 95)  # True\n\n# At carrying capacity, no change\nprint(round(logistic(1, 100, 100, 10, 1000), 5))  # 100.0\n",
+   "solution": "def logistic(r, K, y0, t_end, n):\n    h = t_end / n\n    y = float(y0)\n    for _ in range(n):\n        y = y + h * r * y * (1 - y / K)\n    return y\n\nprint(logistic(2, 100, 10, 10, 10000) > 95)\nprint(round(logistic(1, 100, 100, 10, 1000), 5))\n",
+   "tests": [
+    {
+     "name": "at carrying capacity, y stays at K",
+     "code": "{{FUNC}}\nprint(round(logistic(1, 100, 100.0, 10, 1000), 5))",
+     "expected": "100.0\n"
+    },
+    {
+     "name": "below K, population grows toward K",
+     "code": "{{FUNC}}\nprint(logistic(2, 100, 10, 10, 10000) > 95)",
+     "expected": "True\n"
+    },
+    {
+     "name": "above K, population declines toward K",
+     "code": "{{FUNC}}\nprint(logistic(2, 100, 200, 10, 10000) < 105)",
+     "expected": "True\n"
+    },
+    {
+     "name": "tiny population eventually reaches K",
+     "code": "{{FUNC}}\nprint(logistic(1, 1000, 1, 100, 100000) > 999)",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "newtons-cooling",
+   "title": "Newton's Law of Cooling",
+   "chapterId": "first-order-models",
+   "content": "## Newton's Law of Cooling\n\nThe rate of heat loss of an object is proportional to the difference between the object's temperature and the ambient (surrounding) temperature:\n\n$$\\frac{dT}{dt} = -k \\cdot (T - T_{\\text{env}})$$\n\n- $T$: object temperature\n- $T_{\\text{env}}$: ambient temperature (constant)\n- $k > 0$: cooling constant (depends on material and environment)\n\n### Exact Solution\n\n$$T(t) = T_{\\text{env}} + (T_0 - T_{\\text{env}}) \\cdot e^{-kt}$$\n\nThe object approaches $T_{\\text{env}}$ exponentially. This is just exponential decay applied to the temperature difference $(T - T_{\\text{env}})$.\n\n### Applications\n\n- Forensics: estimating time of death from body temperature\n- Engineering: thermal management of electronics\n- Food science: how quickly food cools to safe serving temperature\n- Metallurgy: quenching and tempering of metals\n\n### Worked Example\n\nA cup of coffee at 90°C in a 20°C room with $k = 0.1$:\n\n$$T(t) = 20 + 70 \\cdot e^{-0.1t}$$\n$$T(10) = 20 + 70 \\cdot e^{-1} \\approx 20 + 25.7 = 45.7°C$$\n$$T(30) \\approx 20 + 3.5 = 23.5°C$$\n\n### Your Task\n\nImplement `cooling(k, T_env, T0, t_end, n)` using Euler's method. Return the final temperature.",
+   "starterCode": "def cooling(k, T_env, T0, t_end, n):\n    h = t_end / n\n    T = float(T0)\n    for _ in range(n):\n        T = T + h * (-k * (T - T_env))\n    return T\n\n# Object at 100°C, ambient 0°C, k=1: T(1) = e^(-1) ≈ 0.3679\nprint(round(cooling(1, 0, 1.0, 1.0, 100000), 4))\n\n# Object already at ambient temperature stays there\nprint(round(cooling(1, 20, 20.0, 10, 1000), 5))\n",
+   "solution": "def cooling(k, T_env, T0, t_end, n):\n    h = t_end / n\n    T = float(T0)\n    for _ in range(n):\n        T = T + h * (-k * (T - T_env))\n    return T\n\nprint(round(cooling(1, 0, 1.0, 1.0, 100000), 4))\nprint(round(cooling(1, 20, 20.0, 10, 1000), 5))\n",
+   "tests": [
+    {
+     "name": "at ambient temperature, no change",
+     "code": "{{FUNC}}\nprint(round(cooling(1, 20, 20.0, 10, 1000), 5))",
+     "expected": "20.0\n"
+    },
+    {
+     "name": "hot object cools toward ambient",
+     "code": "{{FUNC}}\nprint(round(cooling(1, 0, 100.0, 100, 100000), 1))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "cold object warms toward ambient",
+     "code": "{{FUNC}}\nprint(cooling(0.5, 100, 20.0, 100, 10000) > 95)",
+     "expected": "True\n"
+    },
+    {
+     "name": "exact: T(1) = e^(-1) for T_env=0, T0=1, k=1",
+     "code": "{{FUNC}}\nprint(round(cooling(1, 0, 1.0, 1.0, 100000), 4))",
+     "expected": "0.3679\n"
+    }
+   ]
+  },
+  {
+   "id": "euler-system",
+   "title": "Systems of ODEs",
+   "chapterId": "systems-and-oscillations",
+   "content": "## Systems of ODEs\n\nA single ODE describes one unknown. Many real problems involve multiple quantities that interact — requiring a **system** of ODEs:\n\n$$\\frac{dy_1}{dt} = f_1(t, y_1, y_2, \\ldots)$$\n$$\\frac{dy_2}{dt} = f_2(t, y_1, y_2, \\ldots)$$\n\nWe represent the state as a vector $\\mathbf{y} = [y_1, y_2, \\ldots]$ and the derivative function returns a vector too:\n\n$$\\frac{d\\mathbf{y}}{dt} = f(t, \\mathbf{y}), \\quad \\mathbf{y} \\in \\mathbb{R}^n$$\n\n### Vector Euler's Method\n\nExactly the same formula, applied component-wise:\n\n```python\ndef euler_system(f, t0, y0, t_end, n):\n    h = (t_end - t0) / n\n    t = t0\n    y = list(y0)\n    ys = [list(y)]\n    for _ in range(n):\n        dydt = f(t, y)\n        y = [yi + h * di for yi, di in zip(y, dydt)]\n        t += h\n        ys.append(list(y))\n    return ys\n```\n\n### Example: Predator Growth\n\n```python\n# Rabbit grows, fox grows proportionally\n# dy1/dt = 2*y1,  dy2/dt = y1\ndef f(t, y):\n    return [2*y[0], y[0]]\n```\n\nAll future lessons use this vector pattern: simple harmonic motion, predator-prey, epidemic models.\n\n### Your Task\n\nImplement `euler_system(f, t0, y0, t_end, n)` where `f(t, y)` returns a list of derivatives and `y0` is a list of initial values. Return a list of $n+1$ state vectors.",
+   "starterCode": "def euler_system(f, t0, y0, t_end, n):\n    h = (t_end - t0) / n\n    t = float(t0)\n    y = list(y0)\n    ys = [list(y)]\n    for _ in range(n):\n        dydt = f(t, y)\n        y = [yi + h * di for yi, di in zip(y, dydt)]\n        t += h\n        ys.append(list(y))\n    return ys\n\n# Zero derivatives: state stays constant\nf = lambda t, y: [0.0] * len(y)\nresult = euler_system(f, 0, [3.0, 4.0], 1.0, 10)\nprint(result[-1])  # [3.0, 4.0]\n",
+   "solution": "def euler_system(f, t0, y0, t_end, n):\n    h = (t_end - t0) / n\n    t = float(t0)\n    y = list(y0)\n    ys = [list(y)]\n    for _ in range(n):\n        dydt = f(t, y)\n        y = [yi + h * di for yi, di in zip(y, dydt)]\n        t += h\n        ys.append(list(y))\n    return ys\n\nf = lambda t, y: [0.0] * len(y)\nresult = euler_system(f, 0, [3.0, 4.0], 1.0, 10)\nprint(result[-1])\n",
+   "tests": [
+    {
+     "name": "returns n+1 state vectors",
+     "code": "{{FUNC}}\nf = lambda t, y: [0.0] * len(y)\nprint(len(euler_system(f, 0, [1.0, 2.0], 1.0, 5)))",
+     "expected": "6\n"
+    },
+    {
+     "name": "zero derivatives keep state fixed",
+     "code": "{{FUNC}}\nf = lambda t, y: [0.0] * len(y)\nprint(euler_system(f, 0, [3.0, 4.0], 1.0, 10)[-1])",
+     "expected": "[3.0, 4.0]\n"
+    },
+    {
+     "name": "first element is y0",
+     "code": "{{FUNC}}\nf = lambda t, y: [1.0, -1.0]\nprint(euler_system(f, 0, [0.0, 0.0], 1.0, 10)[0])",
+     "expected": "[0.0, 0.0]\n"
+    },
+    {
+     "name": "one step with constant derivative",
+     "code": "{{FUNC}}\nf = lambda t, y: [1.0, 2.0]\nprint(euler_system(f, 0, [0.0, 0.0], 1.0, 1)[-1])",
+     "expected": "[1.0, 2.0]\n"
+    }
+   ]
+  },
+  {
+   "id": "harmonic-motion",
+   "title": "Simple Harmonic Motion",
+   "chapterId": "systems-and-oscillations",
+   "content": "## Simple Harmonic Motion\n\nA mass on a spring oscillates. The restoring force is proportional to displacement:\n\n$$F = -k x quad Rightarrow quad m x'' = -k x$$\n\nDividing by mass and letting $\\omega^2 = k/m$:\n\n$$x'' = -\\omega^2 x$$\n\n### Reducing to a System\n\nA second-order ODE like this is converted to a **first-order system** by introducing velocity $v = x'$:\n\n$$\\frac{dx}{dt} = v$$\n$$\\frac{dv}{dt} = -\\omega^2 x$$\n\nState vector: $[x, v]$. This is the standard trick — any nth-order ODE becomes a first-order system of $n$ equations.\n\n### Symplectic Euler\n\nFor oscillatory problems, the standard Euler method adds energy over time (unstable). The **symplectic** (semi-implicit) variant updates velocity first, then uses the updated velocity for position:\n\n```python\nv = v + h * (-omega**2 * x)   # update v first\nx = x + h * v                  # use new v for x\n```\n\nThis conserves energy long-term, making it suitable for simulating oscillations.\n\n### Exact Solution\n\n$$x(t) = x_0 \\cos(\\omega t) + \\frac{v_0}{\\omega} \\sin(\\omega t)$$\n\nThe motion is sinusoidal with period $T = 2\\pi / \\omega$.\n\n### Your Task\n\nImplement `harmonic_motion(omega, x0, v0, t_end, n)` using the symplectic Euler update. Return `(x, v)`.",
+   "starterCode": "def harmonic_motion(omega, x0, v0, t_end, n):\n    if n == 0:\n        return float(x0), float(v0)\n    h = t_end / n\n    x, v = float(x0), float(v0)\n    for _ in range(n):\n        v = v + h * (-omega**2 * x)   # update velocity\n        x = x + h * v                  # update position\n    return x, v\n\n# At rest, stays at rest\nprint(harmonic_motion(1, 0.0, 0.0, 10, 1000))\n\n# Half period (t = π): x(0)=1 → x(π) = -1\nx, v = harmonic_motion(1, 1.0, 0.0, 3.14159265, 10000)\nprint(round(x, 1))\n",
+   "solution": "def harmonic_motion(omega, x0, v0, t_end, n):\n    if n == 0:\n        return float(x0), float(v0)\n    h = t_end / n\n    x, v = float(x0), float(v0)\n    for _ in range(n):\n        v = v + h * (-omega**2 * x)\n        x = x + h * v\n    return x, v\n\nprint(harmonic_motion(1, 0.0, 0.0, 10, 1000))\nx, v = harmonic_motion(1, 1.0, 0.0, 3.14159265, 10000)\nprint(round(x, 1))\n",
+   "tests": [
+    {
+     "name": "at rest stays at rest",
+     "code": "{{FUNC}}\nprint(harmonic_motion(1, 0.0, 0.0, 10, 1000))",
+     "expected": "(0.0, 0.0)\n"
+    },
+    {
+     "name": "energy conservation: x^2 + v^2 stays near 1",
+     "code": "{{FUNC}}\nx, v = harmonic_motion(1, 1.0, 0.0, 10, 10000)\nprint(round(x**2 + v**2, 1))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "half period: x(0)=1 → x(π) ≈ -1",
+     "code": "{{FUNC}}\nx, v = harmonic_motion(1, 1.0, 0.0, 3.14159265, 10000)\nprint(round(x, 1))",
+     "expected": "-1.0\n"
+    },
+    {
+     "name": "quarter period: x(0)=1 → x(π/2) ≈ 0",
+     "code": "{{FUNC}}\nx, v = harmonic_motion(1, 1.0, 0.0, 1.5707963, 10000)\nprint(abs(x) < 0.01)",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "damped-oscillator",
+   "title": "Damped Oscillator",
+   "chapterId": "systems-and-oscillations",
+   "content": "## Damped Oscillator\n\nReal oscillators lose energy to friction and air resistance. The damped oscillator adds a velocity-proportional damping term:\n\n$$x'' + 2\\zeta\\omega\\, x' + \\omega^2 x = 0$$\n\n- $\\omega$: natural frequency (rad/s)\n- $\\zeta$ (zeta): damping ratio (dimensionless)\n\n### Three Regimes\n\n| Condition | Behavior |\n|-----------|----------|\n| $\\zeta < 1$ | **Underdamped**: oscillates with decaying amplitude |\n| $\\zeta = 1$ | **Critically damped**: fastest return to 0 without oscillating |\n| $\\zeta > 1$ | **Overdamped**: slowly returns to 0 without oscillating |\n\n### As a System\n\nLet $v = x'$:\n\n$$\\frac{dx}{dt} = v$$\n$$\\frac{dv}{dt} = -2\\zeta\\omega\\, v - \\omega^2 x$$\n\n### Numerical Solution (Symplectic Euler)\n\n```python\na = -2*zeta*omega*v - omega**2 * x\nv = v + h * a\nx = x + h * v\n```\n\n### Applications\n\n- Suspension systems in cars (want $\\zeta \\approx 0.7$ for comfortable ride)\n- Building dampers for earthquake resistance\n- RLC circuits in electronics\n- Atomic force microscopy cantilevers\n\n### Your Task\n\nImplement `damped_oscillator(omega, zeta, x0, v0, t_end, n)`. Return `(x, v)`.",
+   "starterCode": "def damped_oscillator(omega, zeta, x0, v0, t_end, n):\n    h = t_end / n\n    x, v = float(x0), float(v0)\n    for _ in range(n):\n        a = -2 * zeta * omega * v - omega**2 * x\n        v = v + h * a\n        x = x + h * v\n    return x, v\n\n# At rest stays at rest\nprint(damped_oscillator(1, 0.5, 0.0, 0.0, 10, 1000))\n\n# Overdamped: decays to zero\nx, v = damped_oscillator(1, 2, 1.0, 0.0, 20, 100000)\nprint(x < 0.01)\n",
+   "solution": "def damped_oscillator(omega, zeta, x0, v0, t_end, n):\n    h = t_end / n\n    x, v = float(x0), float(v0)\n    for _ in range(n):\n        a = -2 * zeta * omega * v - omega**2 * x\n        v = v + h * a\n        x = x + h * v\n    return x, v\n\nprint(damped_oscillator(1, 0.5, 0.0, 0.0, 10, 1000))\nx, v = damped_oscillator(1, 2, 1.0, 0.0, 20, 100000)\nprint(x < 0.01)\n",
+   "tests": [
+    {
+     "name": "at rest stays at rest",
+     "code": "{{FUNC}}\nprint(damped_oscillator(1, 0.5, 0.0, 0.0, 10, 1000))",
+     "expected": "(0.0, 0.0)\n"
+    },
+    {
+     "name": "overdamped (zeta=2) decays to zero",
+     "code": "{{FUNC}}\nx, v = damped_oscillator(1, 2, 1.0, 0.0, 20, 100000)\nprint(x < 0.01)",
+     "expected": "True\n"
+    },
+    {
+     "name": "critically damped (zeta=1) decays to zero",
+     "code": "{{FUNC}}\nx, v = damped_oscillator(1, 1, 1.0, 0.0, 20, 100000)\nprint(x < 0.01)",
+     "expected": "True\n"
+    },
+    {
+     "name": "underdamped (zeta=0.3) amplitude decays",
+     "code": "{{FUNC}}\nx, v = damped_oscillator(1, 0.3, 1.0, 0.0, 20, 100000)\nprint(abs(x) < 0.1)",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "lotka-volterra",
+   "title": "Lotka-Volterra (Predator-Prey)",
+   "chapterId": "systems-and-oscillations",
+   "content": "## Lotka-Volterra Equations\n\nThe **predator-prey model** describes two interacting populations: prey $x$ (rabbits) and predators $y$ (foxes):\n\n$$\\frac{dx}{dt} = \\alpha x - \\beta x y quad \\text{(prey grow, but die when meeting predators)}$$\n$$\\frac{dy}{dt} = \\delta x y - \\gamma y quad \\text{(predators grow by eating prey, die naturally)}$$\n\n- $\\alpha$: prey birth rate\n- $\\beta$: predation rate (prey killed per encounter)\n- $\\delta$: predator growth rate per prey eaten\n- $\\gamma$: predator death rate\n\n### Oscillations\n\nThe populations oscillate: when prey are abundant, predators multiply. More predators reduce prey. Fewer prey starve predators. Then prey recover, and the cycle repeats.\n\n### Equilibrium\n\nThere is a non-trivial equilibrium where both populations are constant:\n\n$$x^* = \\frac{\\gamma}{\\delta}, \\quad y^* = \\frac{\\alpha}{\\beta}$$\n\nStarting exactly at this point, populations stay fixed forever.\n\n### Conservation Law\n\nThe Lotka-Volterra system has a conserved quantity (a \"first integral\"):\n\n$$V = \\delta x - \\gamma \\ln x + \\beta y - \\alpha \\ln y = \\text{constant}$$\n\nThis means the phase-plane trajectories are closed curves.\n\n### Your Task\n\nImplement `lotka_volterra(alpha, beta, delta, gamma, x0, y0, t_end, n)` using Euler's method. Return `(x, y)`.",
+   "starterCode": "def lotka_volterra(alpha, beta, delta, gamma, x0, y0, t_end, n):\n    h = t_end / n\n    x, y = float(x0), float(y0)\n    for _ in range(n):\n        dx = alpha * x - beta * x * y\n        dy = delta * x * y - gamma * y\n        x = x + h * dx\n        y = y + h * dy\n    return x, y\n\n# At equilibrium (x*=10, y*=10 for alpha=beta=delta=gamma=1)\nx, y = lotka_volterra(1, 0.1, 0.1, 1, 10.0, 10.0, 10, 100)\nprint(round(x, 1), round(y, 1))\n\n# No predators: prey grows exponentially\nx, y = lotka_volterra(1, 1, 1, 1, 10.0, 0.0, 1, 100)\nprint(round(y, 1))\n",
+   "solution": "def lotka_volterra(alpha, beta, delta, gamma, x0, y0, t_end, n):\n    h = t_end / n\n    x, y = float(x0), float(y0)\n    for _ in range(n):\n        dx = alpha * x - beta * x * y\n        dy = delta * x * y - gamma * y\n        x = x + h * dx\n        y = y + h * dy\n    return x, y\n\nx, y = lotka_volterra(1, 0.1, 0.1, 1, 10.0, 10.0, 10, 100)\nprint(round(x, 1), round(y, 1))\n\nx, y = lotka_volterra(1, 1, 1, 1, 10.0, 0.0, 1, 100)\nprint(round(y, 1))\n",
+   "tests": [
+    {
+     "name": "at equilibrium, populations stay fixed",
+     "code": "{{FUNC}}\nx, y = lotka_volterra(1, 0.1, 0.1, 1, 10.0, 10.0, 10, 100)\nprint(round(x, 1), round(y, 1))",
+     "expected": "10.0 10.0\n"
+    },
+    {
+     "name": "no predators: y stays 0",
+     "code": "{{FUNC}}\nx, y = lotka_volterra(1, 1, 1, 1, 10.0, 0.0, 1, 100)\nprint(round(y, 1))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "no prey: predators die off",
+     "code": "{{FUNC}}\nx, y = lotka_volterra(1, 1, 1, 1, 0.0, 10.0, 1, 100)\nprint(round(x, 1))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "no prey: predator count declines",
+     "code": "{{FUNC}}\nx, y = lotka_volterra(1, 1, 1, 1, 0.0, 10.0, 3, 1000)\nprint(y < 1)",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "sir-model",
+   "title": "SIR Epidemic Model",
+   "chapterId": "applications",
+   "content": "## SIR Epidemic Model\n\nThe **SIR model** divides a population into three compartments:\n\n- **S** (Susceptible): can get infected\n- **I** (Infected): currently infectious\n- **R** (Recovered): immune\n\n### Equations\n\n$$\\frac{dS}{dt} = -\\beta \\cdot \\frac{S \\cdot I}{N}$$\n$$\\frac{dI}{dt} = \\beta \\cdot \\frac{S \\cdot I}{N} - \\gamma \\cdot I$$\n$$\\frac{dR}{dt} = \\gamma \\cdot I$$\n\n- $\\beta$: transmission rate (contacts per day $\\times$ probability of transmission)\n- $\\gamma$: recovery rate (1/days infectious)\n- $N = S + I + R$: total population (constant)\n\n### Key Metric: Basic Reproduction Number\n\n$$\\mathcal{R}_0 = \\frac{\\beta}{\\gamma}$$\n\n- $\\mathcal{R}_0 > 1$: epidemic grows (each infected person infects more than one)\n- $\\mathcal{R}_0 < 1$: epidemic dies out\n\nCOVID-19 had $\\mathcal{R}_0 \\approx 2$–$3$. Measles has $\\mathcal{R}_0 \\approx 12$–$18$.\n\n### Herd Immunity Threshold\n\nAn epidemic can't grow if enough people are immune. The threshold:\n\n$$\\text{fraction immune needed} = 1 - \\frac{1}{\\mathcal{R}_0}$$\n\nFor $\\mathcal{R}_0 = 3$: need $1 - 1/3 = 67\\%$ immune.\n\n### Your Task\n\nImplement `sir(S0, I0, R0, beta, gamma, t_end, n)` using Euler's method. Return `(S, I, R)` at time `t_end`.",
+   "starterCode": "def sir(S0, I0, R0, beta, gamma, t_end, n):\n    h = t_end / n\n    S, I, R = float(S0), float(I0), float(R0)\n    N = S + I + R\n    for _ in range(n):\n        dS = -beta * S * I / N\n        dI = beta * S * I / N - gamma * I\n        dR = gamma * I\n        S = S + h * dS\n        I = I + h * dI\n        R = R + h * dR\n    return S, I, R\n\n# No infected → nothing changes\nS, I, R = sir(1000, 0, 0, 0.3, 0.1, 10, 100)\nprint(round(S), round(I), round(R))\n\n# Population conservation\nS, I, R = sir(990, 10, 0, 0.3, 0.1, 30, 1000)\nprint(round(S + I + R))\n",
+   "solution": "def sir(S0, I0, R0, beta, gamma, t_end, n):\n    h = t_end / n\n    S, I, R = float(S0), float(I0), float(R0)\n    N = S + I + R\n    for _ in range(n):\n        dS = -beta * S * I / N\n        dI = beta * S * I / N - gamma * I\n        dR = gamma * I\n        S = S + h * dS\n        I = I + h * dI\n        R = R + h * dR\n    return S, I, R\n\nS, I, R = sir(1000, 0, 0, 0.3, 0.1, 10, 100)\nprint(round(S), round(I), round(R))\n\nS, I, R = sir(990, 10, 0, 0.3, 0.1, 30, 1000)\nprint(round(S + I + R))\n",
+   "tests": [
+    {
+     "name": "no infected: everything stays the same",
+     "code": "{{FUNC}}\nS, I, R = sir(1000, 0, 0, 0.3, 0.1, 10, 100)\nprint(round(S), round(I), round(R))",
+     "expected": "1000 0 0\n"
+    },
+    {
+     "name": "population is conserved",
+     "code": "{{FUNC}}\nS, I, R = sir(990, 10, 0, 0.3, 0.1, 30, 1000)\nprint(round(S + I + R))",
+     "expected": "1000\n"
+    },
+    {
+     "name": "epidemic eventually burns out",
+     "code": "{{FUNC}}\nS, I, R = sir(990, 10, 0, 0.3, 0.1, 200, 10000)\nprint(round(I) < 1)",
+     "expected": "True\n"
+    },
+    {
+     "name": "R only increases over time",
+     "code": "{{FUNC}}\nS, I, R = sir(990, 10, 0, 0.3, 0.1, 1, 100)\nprint(R > 0)",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "equilibria",
+   "title": "Finding Equilibria",
+   "chapterId": "applications",
+   "content": "## Finding Equilibria\n\nAn **equilibrium** (or fixed point) of $\\frac{dy}{dt} = f(y)$ is a value $y^*$ where the derivative is zero:\n\n$$f(y^*) = 0$$\n\nAt an equilibrium, the system does not change. Equilibria are the long-term destinations (or starting points) of solutions.\n\n### Examples\n\n| System | Equilibria |\n|--------|-----------|\n| $\\frac{dy}{dt} = -y$ | $y^* = 0$ |\n| $\\frac{dy}{dt} = y(1 - y)$ | $y^* = 0$ and $y^* = 1$ |\n| $\\frac{dy}{dt} = \\sin(y)$ | $y^* = n\\pi$ for all integers $n$ |\n\n### Numerical Root Finding: Bisection\n\nTo find equilibria numerically, we look for **sign changes** in $f$ over an interval. Between any two points where $f$ changes sign, there must be a zero (Intermediate Value Theorem).\n\nFor each sign change, we narrow down the root using **bisection**:\n\n```python\nlo, hi = x0, x1\nfor _ in range(50):\n    mid = (lo + hi) / 2\n    if f(lo) * f(mid) <= 0:\n        hi = mid\n    else:\n        lo = mid\n```\n\n50 bisection steps gives precision $\\approx \\text{interval} / 2^{50} \\approx 10^{-15}$.\n\n### Your Task\n\nImplement `find_equilibria(f, a, b)` that finds all zeros of $f$ in $[a, b]$ using sign changes and bisection. Return a list of equilibrium values rounded to 6 decimal places.",
+   "starterCode": "def find_equilibria(f, a, b, n=1000):\n    dx = (b - a) / n\n    result = []\n    for i in range(n):\n        x0 = a + i * dx\n        x1 = x0 + dx\n        if abs(f(x0)) < 1e-12:\n            result.append(round(x0, 6))\n        elif f(x0) * f(x1) < 0:\n            lo, hi = x0, x1\n            for _ in range(50):\n                mid = (lo + hi) / 2\n                if f(lo) * f(mid) <= 0:\n                    hi = mid\n                else:\n                    lo = mid\n            result.append(round((lo + hi) / 2, 6))\n    deduped = []\n    for r in result:\n        if not deduped or abs(r - deduped[-1]) > 1e-4:\n            deduped.append(r)\n    return deduped\n\n# Linear: f(y) = y → equilibrium at 0\nprint(find_equilibria(lambda y: y, -1, 1))\n\n# Logistic: f(y) = y*(1-y) → equilibria at 0 and 1\nprint(find_equilibria(lambda y: y * (1 - y), -0.5, 1.5))\n",
+   "solution": "def find_equilibria(f, a, b, n=1000):\n    dx = (b - a) / n\n    result = []\n    for i in range(n):\n        x0 = a + i * dx\n        x1 = x0 + dx\n        if abs(f(x0)) < 1e-12:\n            result.append(round(x0, 6))\n        elif f(x0) * f(x1) < 0:\n            lo, hi = x0, x1\n            for _ in range(50):\n                mid = (lo + hi) / 2\n                if f(lo) * f(mid) <= 0:\n                    hi = mid\n                else:\n                    lo = mid\n            result.append(round((lo + hi) / 2, 6))\n    deduped = []\n    for r in result:\n        if not deduped or abs(r - deduped[-1]) > 1e-4:\n            deduped.append(r)\n    return deduped\n\nprint(find_equilibria(lambda y: y, -1, 1))\nprint(find_equilibria(lambda y: y * (1 - y), -0.5, 1.5))\n",
+   "tests": [
+    {
+     "name": "linear f(y)=y has equilibrium at 0",
+     "code": "{{FUNC}}\nprint(find_equilibria(lambda y: y, -1, 1))",
+     "expected": "[0.0]\n"
+    },
+    {
+     "name": "quadratic f(y)=y^2-1 has roots at ±1",
+     "code": "{{FUNC}}\nprint(find_equilibria(lambda y: y**2 - 1, -2, 2))",
+     "expected": "[-1.0, 1.0]\n"
+    },
+    {
+     "name": "cubic f(y)=y(y-1)(y+1) has three roots",
+     "code": "{{FUNC}}\nprint(find_equilibria(lambda y: y * (y - 1) * (y + 1), -1.5, 1.5))",
+     "expected": "[-1.0, 0.0, 1.0]\n"
+    },
+    {
+     "name": "no sign changes → empty list",
+     "code": "{{FUNC}}\nprint(find_equilibria(lambda y: y**2 + 1, -2, 2))",
+     "expected": "[]\n"
+    }
+   ]
+  },
+  {
+   "id": "stability",
+   "title": "Stability Analysis",
+   "chapterId": "applications",
+   "content": "## Stability Analysis\n\nFinding an equilibrium is only half the story. We also need to know: will the system **stay** near the equilibrium, or **drift away**?\n\n### Linearization\n\nFor $\\frac{dy}{dt} = f(y)$ near an equilibrium $y^*$:\n\n$$f(y) \\approx f(y^*) + f'(y^*) \\cdot (y - y^*) = f'(y^*) \\cdot (y - y^*)$$\n\nsince $f(y^*) = 0$. The small perturbation $\\delta = y - y^*$ satisfies:\n\n$$\\frac{d\\delta}{dt} = f'(y^*) \\cdot \\delta$$\n\nThis is just exponential growth/decay! The solution is $\\delta(t) = \\delta(0) \\cdot e^{f'(y^*) \\cdot t}$.\n\n### Stability Criterion\n\n| Condition | Behavior | Classification |\n|-----------|----------|----------------|\n| $f'(y^*) < 0$ | Perturbations decay | **Stable** |\n| $f'(y^*) > 0$ | Perturbations grow | **Unstable** |\n| $f'(y^*) = 0$ | Need higher-order analysis | **Neutral** |\n\n### Example\n\nFor logistic growth $f(y) = y(1 - y)$:\n- $f'(y) = 1 - 2y$\n- At $y^* = 0$: $f'(0) = 1 > 0$ → **unstable** (population grows away from 0)\n- At $y^* = 1$: $f'(1) = -1 < 0$ → **stable** (population returns to carrying capacity)\n\n### Numerical Derivative\n\nWe estimate $f'(y^*)$ using the central difference:\n\n$$f'(y^*) \\approx \\frac{f(y^* + \\varepsilon) - f(y^* - \\varepsilon)}{2\\varepsilon}$$\n\n### Your Task\n\nImplement `stability(f, x_eq, eps=1e-5)` that classifies an equilibrium as `\"stable\"`, `\"unstable\"`, or `\"neutral\"`.",
+   "starterCode": "def stability(f, x_eq, eps=1e-5):\n    df = (f(x_eq + eps) - f(x_eq - eps)) / (2 * eps)\n    if df < -1e-10:\n        return \"stable\"\n    elif df > 1e-10:\n        return \"unstable\"\n    else:\n        return \"neutral\"\n\n# f(y) = -y: stable at 0 (df/dy = -1)\nprint(stability(lambda y: -y, 0))\n\n# f(y) = y*(1-y): logistic growth\nprint(stability(lambda y: y * (1 - y), 0.0))   # unstable\nprint(stability(lambda y: y * (1 - y), 1.0))   # stable\n",
+   "solution": "def stability(f, x_eq, eps=1e-5):\n    df = (f(x_eq + eps) - f(x_eq - eps)) / (2 * eps)\n    if df < -1e-10:\n        return \"stable\"\n    elif df > 1e-10:\n        return \"unstable\"\n    else:\n        return \"neutral\"\n\nprint(stability(lambda y: -y, 0))\nprint(stability(lambda y: y * (1 - y), 0.0))\nprint(stability(lambda y: y * (1 - y), 1.0))\n",
+   "tests": [
+    {
+     "name": "f(y)=-y: stable at 0",
+     "code": "{{FUNC}}\nprint(stability(lambda y: -y, 0))",
+     "expected": "stable\n"
+    },
+    {
+     "name": "f(y)=y: unstable at 0",
+     "code": "{{FUNC}}\nprint(stability(lambda y: y, 0))",
+     "expected": "unstable\n"
+    },
+    {
+     "name": "logistic: unstable at y=0",
+     "code": "{{FUNC}}\nprint(stability(lambda y: y * (1 - y), 0.0))",
+     "expected": "unstable\n"
+    },
+    {
+     "name": "logistic: stable at y=1 (carrying capacity)",
+     "code": "{{FUNC}}\nprint(stability(lambda y: y * (1 - y), 1.0))",
+     "expected": "stable\n"
+    }
+   ]
+  },
+  {
+   "id": "van-der-pol",
+   "title": "Van der Pol Oscillator",
+   "chapterId": "applications",
+   "content": "## Van der Pol Oscillator\n\nThe **Van der Pol oscillator** is a nonlinear system that models self-sustaining oscillations:\n\n$$x'' - \\mu(1 - x^2)x' + x = 0$$\n\n- $\\mu = 0$: reduces to simple harmonic motion\n- $\\mu > 0$: nonlinear damping\n\n### Nonlinear Damping\n\nThe term $-\\mu(1 - x^2)x'$ is the key:\n\n- When $|x| < 1$: the factor $(1 - x^2) > 0$, so damping is **negative** — the system adds energy. Small oscillations grow.\n- When $|x| > 1$: the factor $(1 - x^2) < 0$, so damping is **positive** — the system removes energy. Large oscillations shrink.\n\nThis creates a **limit cycle**: regardless of starting conditions (except at rest), the system settles into a specific periodic orbit with amplitude $\\approx 2$.\n\n### As a System\n\nLet $v = x'$:\n\n$$\\frac{dx}{dt} = v$$\n$$\\frac{dv}{dt} = \\mu(1 - x^2)v - x$$\n\n### Historical Context\n\nThe Van der Pol equation was originally developed to model vacuum tube circuits in early radio transmitters (1920s). It now models:\n\n- Heartbeat rhythms (cardiac pacemakers)\n- Circadian rhythms in biology\n- Electrical oscillators\n- Seizure dynamics in neuroscience\n\n### Your Task\n\nImplement `van_der_pol(mu, x0, v0, t_end, n)` using forward Euler. Return `(x, v)`.",
+   "starterCode": "def van_der_pol(mu, x0, v0, t_end, n):\n    h = t_end / n\n    x, v = float(x0), float(v0)\n    for _ in range(n):\n        dx = v\n        dv = mu * (1 - x**2) * v - x\n        x = x + h * dx\n        v = v + h * dv\n    return x, v\n\n# At rest stays at rest\nprint(van_der_pol(1, 0.0, 0.0, 10, 1000))\n\n# mu=0 is SHM: starting at (0,1), x(π/2) ≈ 1\nprint(round(van_der_pol(0, 0.0, 1.0, 1.5708, 100000)[0], 1))\n\n# Large amplitude decays toward limit cycle\nx, v = van_der_pol(1, 3.0, 0.0, 50, 100000)\nprint(abs(x) < 3)\n",
+   "solution": "def van_der_pol(mu, x0, v0, t_end, n):\n    h = t_end / n\n    x, v = float(x0), float(v0)\n    for _ in range(n):\n        dx = v\n        dv = mu * (1 - x**2) * v - x\n        x = x + h * dx\n        v = v + h * dv\n    return x, v\n\nprint(van_der_pol(1, 0.0, 0.0, 10, 1000))\nprint(round(van_der_pol(0, 0.0, 1.0, 1.5708, 100000)[0], 1))\nx, v = van_der_pol(1, 3.0, 0.0, 50, 100000)\nprint(abs(x) < 3)\n",
+   "tests": [
+    {
+     "name": "at rest stays at rest",
+     "code": "{{FUNC}}\nprint(van_der_pol(1, 0.0, 0.0, 10, 1000))",
+     "expected": "(0.0, 0.0)\n"
+    },
+    {
+     "name": "mu=0 is SHM: x(π/2) ≈ 1",
+     "code": "{{FUNC}}\nprint(round(van_der_pol(0, 0.0, 1.0, 1.5708, 100000)[0], 1))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "large amplitude contracts toward limit cycle",
+     "code": "{{FUNC}}\nx, v = van_der_pol(1, 3.0, 0.0, 50, 100000)\nprint(abs(x) < 3)",
+     "expected": "True\n"
+    },
+    {
+     "name": "small amplitude grows toward limit cycle",
+     "code": "{{FUNC}}\nx, v = van_der_pol(1, 0.1, 0.0, 50, 100000)\nprint(abs(x) > 0.1)",
+     "expected": "True\n"
+    }
+   ]
+  }
+ ]
+}

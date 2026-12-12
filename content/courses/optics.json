@@ -1,0 +1,483 @@
+{
+ "id": "optics",
+ "title": "Optics in Python",
+ "description": "Learn optics by implementing the equations in Python. Compute refraction angles, mirror and lens image distances, thin film thicknesses, diffraction angles, photon energies, numerical apertures, and optical path lengths from scratch.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><ellipse cx=\"14\" cy=\"16\" rx=\"3\" ry=\"11\"></ellipse><line x1=\"2\" y1=\"11\" x2=\"11.5\" y2=\"13.5\"></line><line x1=\"2\" y1=\"16\" x2=\"11\" y2=\"16\"></line><line x1=\"2\" y1=\"21\" x2=\"11.5\" y2=\"18.5\"></line><line x1=\"16.5\" y1=\"13.5\" x2=\"28\" y2=\"9\"></line><line x1=\"17\" y1=\"16\" x2=\"28\" y2=\"16\"></line><line x1=\"16.5\" y1=\"18.5\" x2=\"28\" y2=\"23\"></line></svg>",
+ "language": "python",
+ "runtimeLabel": "Python runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "geometric",
+   "title": "Geometric Optics"
+  },
+  {
+   "id": "wave",
+   "title": "Wave Optics"
+  },
+  {
+   "id": "modern",
+   "title": "Modern Optics"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Optics?\n\nOptics is the branch of physics that studies light — how it propagates, bends, interferes, and interacts with matter. It underpins everything from eyeglasses and cameras to fiber-optic internet, lasers, and quantum computers.\n\nThis course implements the core equations of optics in pure Python. No libraries — just the laws of physics expressed as functions. Each lesson introduces one concept, explains the mathematics, and asks you to write the formula as code.\n\n## What You Will Learn\n\nThis course contains **15 lessons** organized into **3 chapters**:\n\n1. **Geometric Optics** — Snell's law, mirrors, thin lenses, the lensmaker's equation, and optical instruments.\n2. **Wave Optics** — Speed of light in media, Young's double-slit interference, thin film interference, diffraction, and polarization.\n3. **Modern Optics** — Photon energy, the photoelectric effect, lasers, fiber optics, dispersion, and optical path length.\n\nLet's start with the law that governs how light bends at every interface in the universe.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## What's Next\n\nYou have implemented the foundational equations of optics, from Snell's law to optical path length. Here are natural next steps:\n\n- **Electromagnetism** — Maxwell's equations unify electricity, magnetism, and light. The wave equation for light emerges directly from Maxwell's equations.\n- **Quantum Mechanics** — The photoelectric effect you implemented was the first clue that light comes in quanta. Quantum optics studies the full quantum nature of light.\n- **Fourier Optics** — Diffraction and imaging are naturally described using Fourier transforms. This connects to signal processing and holography.\n- **Photonics** — Waveguides, photonic crystals, and integrated optical circuits are the optical analog of electronic circuits.\n\n## Further Reading\n\n- **Introduction to Optics** by Pedrotti, Pedrotti & Pedrotti — Comprehensive undergraduate textbook, covers geometric, wave, and modern optics.\n- **Hecht Optics** by Eugene Hecht — The classic optics textbook, thorough and well-illustrated.\n- **Fundamentals of Photonics** by Saleh & Teich — Advanced treatment connecting classical and quantum optics.\n- [MIT OpenCourseWare 8.03](https://ocw.mit.edu/courses/8-03-physics-iii-vibrations-and-waves-fall-2004/) — Waves and optics lecture notes, free.\n"
+ },
+ "lessons": [
+  {
+   "id": "snells-law",
+   "title": "Snell's Law",
+   "chapterId": "geometric",
+   "content": "# Snell's Law\n\nWhen light travels from one transparent medium into another, it changes direction. This bending of light at an interface is called **refraction**, and the relationship between the angles is described by Snell's Law.\n\n## The Law\n\n$$n_1 \\sin\\theta_1 = n_2 \\sin\\theta_2$$\n\nWhere:\n- $n_1$ is the refractive index of the first medium\n- $n_2$ is the refractive index of the second medium\n- $\\theta_1$ is the angle of incidence (measured from the normal)\n- $\\theta_2$ is the angle of refraction (measured from the normal)\n\n## Refractive Index\n\nThe refractive index $n$ of a medium is defined as the ratio of the speed of light in vacuum to the speed of light in that medium:\n\n$$n = \\frac{c}{v}$$\n\n| Medium | Refractive Index |\n|--------|-----------------|\n| Vacuum | 1.000 |\n| Air | ~1.0003 |\n| Water | 1.333 |\n| Glass (typical) | 1.5 |\n| Diamond | 2.42 |\n\n## Solving for the Refracted Angle\n\nRearranging Snell's Law to find $\\theta_2$:\n\n$$\\theta_2 = \\arcsin\\!\\left(\\frac{n_1 \\sin\\theta_1}{n_2}\\right)$$\n\n## Critical Angle and Total Internal Reflection\n\nWhen light moves from a denser medium ($n_1 > n_2$) to a less dense medium, at a certain angle the refracted ray runs along the boundary. This is the **critical angle** $\\theta_c$:\n\n$$\\theta_c = \\arcsin\\!\\left(\\frac{n_2}{n_1}\\right) \\quad (n_1 > n_2)$$\n\nFor angles of incidence greater than $\\theta_c$, no light escapes — this is **total internal reflection**, the principle behind optical fibers and diamond sparkle.\n\n## Your Task\n\nImplement the two functions below using `math.asin`, `math.sin`, `math.degrees`, and `math.radians`.\n",
+   "starterCode": "import math\n\ndef snell_refraction(n1, t1_deg, n2):\n    # Return the refracted angle in degrees given n1, angle of incidence t1_deg, and n2\n    pass\n\ndef critical_angle(n1, n2):\n    # Return the critical angle in degrees if n1 > n2, otherwise return None\n    pass\n",
+   "solution": "import math\n\ndef snell_refraction(n1, t1_deg, n2):\n    t1_rad = math.radians(t1_deg)\n    t2_rad = math.asin(n1 * math.sin(t1_rad) / n2)\n    return math.degrees(t2_rad)\n\ndef critical_angle(n1, n2):\n    if n1 <= n2:\n        return None\n    return math.degrees(math.asin(n2 / n1))\n",
+   "tests": [
+    {
+     "name": "snell_refraction(1.0, 30, 1.5) = 19.4712°",
+     "code": "{{FUNC}}\nprint(round(snell_refraction(1.0, 30, 1.5), 4))",
+     "expected": "19.4712\n"
+    },
+    {
+     "name": "snell_refraction(1.0, 45, 1.5) = 28.1255°",
+     "code": "{{FUNC}}\nprint(round(snell_refraction(1.0, 45, 1.5), 4))",
+     "expected": "28.1255\n"
+    },
+    {
+     "name": "critical_angle(1.5, 1.0) = 41.8103°",
+     "code": "{{FUNC}}\nprint(round(critical_angle(1.5, 1.0), 4))",
+     "expected": "41.8103\n"
+    },
+    {
+     "name": "critical_angle(1.0, 1.5) = None",
+     "code": "{{FUNC}}\nprint(critical_angle(1.0, 1.5))",
+     "expected": "None\n"
+    }
+   ]
+  },
+  {
+   "id": "reflection",
+   "title": "Reflection and Mirrors",
+   "chapterId": "geometric",
+   "content": "# Reflection and Mirrors\n\nThe **law of reflection** states that when light bounces off a surface, the angle of reflection equals the angle of incidence, both measured from the normal to the surface:\n\n$$\\theta_r = \\theta_i$$\n\n## Spherical Mirrors\n\nA spherical mirror has a focal point $F$ at half the radius of curvature $R$:\n\n$$f = \\frac{R}{2}$$\n\n- **Concave mirror** (converging): $f > 0$. Used in telescopes, headlights, and shaving mirrors.\n- **Convex mirror** (diverging): $f < 0$. Used in security mirrors and car rear-view mirrors.\n\n## The Mirror Equation\n\nThe relationship between object distance $d_o$, image distance $d_i$, and focal length $f$:\n\n$$\\frac{1}{f} = \\frac{1}{d_o} + \\frac{1}{d_i}$$\n\nSolving for the image distance:\n\n$$d_i = \\frac{1}{\\dfrac{1}{f} - \\dfrac{1}{d_o}}$$\n\n### Sign Conventions\n\n| Quantity | Positive | Negative |\n|----------|----------|----------|\n| $d_o$ | Object in front of mirror | (always positive) |\n| $d_i$ | Real image (in front) | Virtual image (behind) |\n| $f$ | Concave mirror | Convex mirror |\n\n## Magnification\n\nThe lateral magnification relates image size to object size:\n\n$$m = -\\frac{d_i}{d_o}$$\n\n- $|m| > 1$: image is magnified\n- $|m| < 1$: image is diminished\n- $m > 0$: image is upright (virtual)\n- $m < 0$: image is inverted (real)\n\n## Your Task\n\nImplement the mirror equation and magnification formula below.\n",
+   "starterCode": "def mirror_image_distance(f, do):\n    # Return the image distance di given focal length f and object distance do\n    pass\n\ndef mirror_magnification(di, do):\n    # Return the lateral magnification given image distance di and object distance do\n    pass\n",
+   "solution": "def mirror_image_distance(f, do):\n    return 1 / (1 / f - 1 / do)\n\ndef mirror_magnification(di, do):\n    return -di / do\n",
+   "tests": [
+    {
+     "name": "mirror_image_distance(f=20, do=60) = 30.0",
+     "code": "{{FUNC}}\nprint(round(mirror_image_distance(20, 60), 4))",
+     "expected": "30.0\n"
+    },
+    {
+     "name": "mirror_image_distance(f=15, do=30) = 30.0",
+     "code": "{{FUNC}}\nprint(round(mirror_image_distance(15, 30), 4))",
+     "expected": "30.0\n"
+    },
+    {
+     "name": "mirror_magnification(30, 60) = -0.5",
+     "code": "{{FUNC}}\nprint(round(mirror_magnification(30, 60), 4))",
+     "expected": "-0.5\n"
+    },
+    {
+     "name": "mirror_magnification(-30, 60) = 0.5 (virtual image)",
+     "code": "{{FUNC}}\nprint(round(mirror_magnification(-30, 60), 4))",
+     "expected": "0.5\n"
+    }
+   ]
+  },
+  {
+   "id": "thin-lens",
+   "title": "Thin Lens Equation",
+   "chapterId": "geometric",
+   "content": "# Thin Lens Equation\n\nA **thin lens** is one whose thickness is negligible compared to the other distances involved. Lenses work by refracting light at two curved surfaces.\n\n## Types of Lenses\n\n- **Converging (convex) lens**: thicker at the center; $f > 0$. Focuses parallel rays to a real focal point.\n- **Diverging (concave) lens**: thinner at the center; $f < 0$. Spreads rays as if from a virtual focal point.\n\n## The Thin Lens Equation\n\nThe same form as the mirror equation:\n\n$$\\frac{1}{f} = \\frac{1}{d_o} + \\frac{1}{d_i}$$\n\nSolving for image distance:\n\n$$d_i = \\frac{1}{\\dfrac{1}{f} - \\dfrac{1}{d_o}}$$\n\n### Sign Convention\n\n| Quantity | Positive | Negative |\n|----------|----------|----------|\n| $f$ | Converging lens | Diverging lens |\n| $d_o$ | Object on incoming side | (rare) |\n| $d_i$ | Real image (opposite side) | Virtual image (same side as object) |\n\n## Magnification\n\n$$m = -\\frac{d_i}{d_o}$$\n\n## Lens Power\n\nOptometrists measure lens strength in **diopters** (D), which is simply the reciprocal of the focal length in meters:\n\n$$P = \\frac{1}{f_{\\text{meters}}}$$\n\nA +2 D lens has $f = 0.5\\,\\text{m}$; a −4 D lens has $f = −0.25\\,\\text{m}$.\n\n## Ray Diagrams\n\nThree principal rays for a converging lens:\n1. A ray parallel to the axis refracts through the far focal point.\n2. A ray through the optical center passes straight through.\n3. A ray through the near focal point emerges parallel to the axis.\n\n## Your Task\n\nImplement the three functions below.\n",
+   "starterCode": "def lens_image_distance(f, do):\n    # Return the image distance di given focal length f and object distance do\n    pass\n\ndef lens_magnification(di, do):\n    # Return the lateral magnification\n    pass\n\ndef lens_power(f_meters):\n    # Return the lens power in diopters given focal length in meters\n    pass\n",
+   "solution": "def lens_image_distance(f, do):\n    return 1 / (1 / f - 1 / do)\n\ndef lens_magnification(di, do):\n    return -di / do\n\ndef lens_power(f_meters):\n    return 1 / f_meters\n",
+   "tests": [
+    {
+     "name": "lens_image_distance(f=10, do=30) = 15.0 cm",
+     "code": "{{FUNC}}\nprint(round(lens_image_distance(10, 30), 4))",
+     "expected": "15.0\n"
+    },
+    {
+     "name": "lens_magnification(15, 30) = -0.5",
+     "code": "{{FUNC}}\nprint(round(lens_magnification(15, 30), 4))",
+     "expected": "-0.5\n"
+    },
+    {
+     "name": "lens_power(0.25 m) = 4.0 diopters",
+     "code": "{{FUNC}}\nprint(round(lens_power(0.25), 4))",
+     "expected": "4.0\n"
+    },
+    {
+     "name": "lens_power(0.5 m) = 2.0 diopters",
+     "code": "{{FUNC}}\nprint(round(lens_power(0.5), 4))",
+     "expected": "2.0\n"
+    }
+   ]
+  },
+  {
+   "id": "lensmaker",
+   "title": "The Lensmaker's Equation",
+   "chapterId": "geometric",
+   "content": "# The Lensmaker's Equation\n\nThe **lensmaker's equation** connects a lens's focal length to its physical properties: the refractive index of the glass and the radii of curvature of its two surfaces.\n\n## The Equation\n\n$$\\frac{1}{f} = (n - 1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)$$\n\nWhere:\n- $n$ is the refractive index of the lens material\n- $R_1$ is the radius of curvature of the first surface (positive if center of curvature is to the right)\n- $R_2$ is the radius of curvature of the second surface (positive if center of curvature is to the right)\n- $f$ is the focal length\n\n## Sign Convention for Radii\n\n- If a surface is convex toward incoming light: $R > 0$\n- If a surface is concave toward incoming light: $R < 0$\n\nFor a standard **biconvex** lens: $R_1 > 0$ and $R_2 < 0$.\n\n**Example:** A biconvex glass lens ($n = 1.5$) with $R_1 = 20\\,\\text{cm}$ and $R_2 = -20\\,\\text{cm}$:\n\n$$\\frac{1}{f} = (1.5 - 1)\\left(\\frac{1}{20} - \\frac{1}{-20}\\right) = 0.5 \\times 0.1 = 0.05$$\n$$f = 20\\,\\text{cm}$$\n\n## Two-Lens System\n\nWhen two thin lenses are separated by a distance $d$, the combined focal length is:\n\n$$\\frac{1}{f} = \\frac{1}{f_1} + \\frac{1}{f_2} - \\frac{d}{f_1 f_2}$$\n\nWhen the lenses are in contact ($d = 0$):\n\n$$\\frac{1}{f} = \\frac{1}{f_1} + \\frac{1}{f_2}$$\n\n## Your Task\n\nImplement the lensmaker's equation and the two-lens combination formula.\n",
+   "starterCode": "def lensmaker_focal_length(n, R1, R2):\n    # Return the focal length using the lensmaker's equation\n    # n: refractive index, R1, R2: radii of curvature (same units as returned f)\n    pass\n\ndef combined_focal_length(f1, f2, d):\n    # Return the combined focal length of two lenses separated by distance d\n    pass\n",
+   "solution": "def lensmaker_focal_length(n, R1, R2):\n    return 1 / ((n - 1) * (1 / R1 - 1 / R2))\n\ndef combined_focal_length(f1, f2, d):\n    return 1 / (1 / f1 + 1 / f2 - d / (f1 * f2))\n",
+   "tests": [
+    {
+     "name": "lensmaker_focal_length(1.5, 20, -20) = 20.0 cm",
+     "code": "{{FUNC}}\nprint(round(lensmaker_focal_length(1.5, 20, -20), 4))",
+     "expected": "20.0\n"
+    },
+    {
+     "name": "lensmaker_focal_length(1.5, 10, -10) = 10.0 cm",
+     "code": "{{FUNC}}\nprint(round(lensmaker_focal_length(1.5, 10, -10), 4))",
+     "expected": "10.0\n"
+    },
+    {
+     "name": "combined_focal_length(20, 25, 10) = 14.2857 cm",
+     "code": "{{FUNC}}\nprint(round(combined_focal_length(20, 25, 10), 4))",
+     "expected": "14.2857\n"
+    },
+    {
+     "name": "combined_focal_length(10, 15, 0) = 6.0 cm (contact lenses)",
+     "code": "{{FUNC}}\nprint(round(combined_focal_length(10, 15, 0), 4))",
+     "expected": "6.0\n"
+    }
+   ]
+  },
+  {
+   "id": "optical-instruments",
+   "title": "Optical Instruments",
+   "chapterId": "geometric",
+   "content": "# Optical Instruments\n\nOptical instruments use combinations of lenses and mirrors to extend the capabilities of the human eye. The two most important compound optical instruments are the **microscope** and the **telescope**.\n\n## The Compound Microscope\n\nA compound microscope uses two converging lenses:\n- **Objective lens**: short focal length $f_{\\text{obj}}$, creates a magnified real image of the specimen\n- **Eyepiece lens**: acts as a magnifying glass, enlarges the intermediate image\n\nThe total magnification is:\n\n$$M_{\\text{microscope}} = \\frac{L}{f_{\\text{obj}}} \\times \\frac{D}{f_{\\text{eye}}}$$\n\nWhere:\n- $L$ is the **tube length** — the distance between the objective's back focal point and the eyepiece's front focal point (typically 160 mm)\n- $D$ is the **near-point distance** — the closest comfortable viewing distance for the human eye (typically 250 mm)\n- $f_{\\text{obj}}$ and $f_{\\text{eye}}$ are the focal lengths of the objective and eyepiece\n\n**Example:** Objective $f_{\\text{obj}} = 4\\,\\text{mm}$, eyepiece $f_{\\text{eye}} = 25\\,\\text{mm}$, $L = 160\\,\\text{mm}$, $D = 250\\,\\text{mm}$:\n\n$$M = \\frac{160}{4} \\times \\frac{250}{25} = 40 \\times 10 = 400$$\n\n## The Refracting Telescope\n\nA refracting telescope also uses two lenses, but designed for distant objects:\n\n$$M_{\\text{telescope}} = -\\frac{f_{\\text{obj}}}{f_{\\text{eye}}}$$\n\nThe negative sign indicates an inverted image (astronomical telescopes give an inverted view). The **angular magnification** magnitude is:\n\n$$|M| = \\frac{f_{\\text{obj}}}{f_{\\text{eye}}}$$\n\nA large objective focal length and short eyepiece focal length gives high magnification. Telescopes also gather more light with larger objective diameters.\n\n## Your Task\n\nImplement the magnification formulas for both instruments. For the microscope, use a default near-point distance of 250 mm.\n",
+   "starterCode": "def microscope_magnification(f_obj, f_eye, L, near_point=250):\n    # Return total magnification of compound microscope\n    # f_obj, f_eye, L, near_point all in the same units (e.g. mm)\n    pass\n\ndef telescope_magnification(f_obj, f_eye):\n    # Return the angular magnification magnitude of a refracting telescope\n    pass\n",
+   "solution": "def microscope_magnification(f_obj, f_eye, L, near_point=250):\n    return (L / f_obj) * (near_point / f_eye)\n\ndef telescope_magnification(f_obj, f_eye):\n    return f_obj / f_eye\n",
+   "tests": [
+    {
+     "name": "microscope_magnification(4, 25, 160) = 400x",
+     "code": "{{FUNC}}\nprint(round(microscope_magnification(4, 25, 160), 4))",
+     "expected": "400.0\n"
+    },
+    {
+     "name": "telescope_magnification(1000, 25) = 40x",
+     "code": "{{FUNC}}\nprint(round(telescope_magnification(1000, 25), 4))",
+     "expected": "40.0\n"
+    },
+    {
+     "name": "telescope_magnification(500, 20) = 25x",
+     "code": "{{FUNC}}\nprint(round(telescope_magnification(500, 20), 4))",
+     "expected": "25.0\n"
+    },
+    {
+     "name": "microscope_magnification(4, 10, 160) = 1000x",
+     "code": "{{FUNC}}\nprint(round(microscope_magnification(4, 10, 160), 4))",
+     "expected": "1000.0\n"
+    }
+   ]
+  },
+  {
+   "id": "wave-speed",
+   "title": "Speed of Light in Media",
+   "chapterId": "wave",
+   "content": "# Speed of Light in Media\n\nLight travels at $c = 3 \\times 10^8\\,\\text{m/s}$ in vacuum. Inside a transparent medium, it slows down. The ratio of the vacuum speed to the medium speed defines the **refractive index**:\n\n$$n = \\frac{c}{v} \\quad \\Longrightarrow \\quad v = \\frac{c}{n}$$\n\n## Speed in Various Media\n\n| Medium | $n$ | Speed (m/s) |\n|--------|-----|-------------|\n| Vacuum | 1.000 | $3.000 \\times 10^8$ |\n| Air | 1.0003 | $2.999 \\times 10^8$ |\n| Water | 1.333 | $2.25 \\times 10^8$ |\n| Glass | 1.5 | $2.00 \\times 10^8$ |\n| Diamond | 2.42 | $1.24 \\times 10^8$ |\n\n## Wavelength Change\n\nLight's frequency $f$ does not change when it enters a medium (it's set by the source). But since $v = f\\lambda$, a lower speed means a shorter wavelength:\n\n$$\\lambda_n = \\frac{\\lambda_0}{n}$$\n\nWhere $\\lambda_0$ is the wavelength in vacuum and $\\lambda_n$ is the wavelength in the medium.\n\n**Example:** Yellow sodium light ($\\lambda_0 = 589\\,\\text{nm}$) entering glass ($n = 1.5$):\n\n$$\\lambda_n = \\frac{589}{1.5} \\approx 393\\,\\text{nm}$$\n\nThe wavelength shortens, but the color we perceive is determined by frequency — so the light still looks yellow when it exits.\n\n## Finding the Refractive Index\n\nIf you measure the speed of light inside a medium:\n\n$$n = \\frac{c}{v}$$\n\n## Your Task\n\nImplement the three functions below. Use $c = 3 \\times 10^8\\,\\text{m/s}$.\n",
+   "starterCode": "def wave_speed(n):\n    # Return the speed of light in m/s in a medium with refractive index n\n    pass\n\ndef wavelength_in_medium(lambda0_nm, n):\n    # Return the wavelength in nm inside the medium\n    pass\n\ndef refractive_index(v):\n    # Return the refractive index given the speed v (m/s) of light in the medium\n    pass\n",
+   "solution": "def wave_speed(n):\n    c = 3e8\n    return c / n\n\ndef wavelength_in_medium(lambda0_nm, n):\n    return lambda0_nm / n\n\ndef refractive_index(v):\n    c = 3e8\n    return c / v\n",
+   "tests": [
+    {
+     "name": "wave_speed(1.5) = 2e8 m/s",
+     "code": "{{FUNC}}\nprint(wave_speed(1.5))",
+     "expected": "200000000.0\n"
+    },
+    {
+     "name": "wave_speed(1.0) = 3e8 m/s",
+     "code": "{{FUNC}}\nprint(wave_speed(1.0))",
+     "expected": "300000000.0\n"
+    },
+    {
+     "name": "wavelength_in_medium(589, 1.5) = 392.6667 nm",
+     "code": "{{FUNC}}\nprint(round(wavelength_in_medium(589, 1.5), 4))",
+     "expected": "392.6667\n"
+    },
+    {
+     "name": "refractive_index(2e8) = 1.5",
+     "code": "{{FUNC}}\nprint(round(refractive_index(2e8), 4))",
+     "expected": "1.5\n"
+    }
+   ]
+  },
+  {
+   "id": "interference",
+   "title": "Young's Double-Slit Interference",
+   "chapterId": "wave",
+   "content": "# Young's Double-Slit Interference\n\nIn 1801, Thomas Young demonstrated that light is a wave by passing it through two narrow slits and observing alternating bright and dark bands — an **interference pattern** — on a distant screen.\n\n## Setup\n\nTwo slits separated by distance $d$ are illuminated by monochromatic light of wavelength $\\lambda$. A screen is placed at distance $L$ from the slits.\n\n## Path Difference\n\nThe two waves from the slits travel different distances to any point $P$ on the screen. For a point at height $y$ above the center, the path difference is approximately:\n\n$$\\Delta = \\frac{y d}{L}$$\n\n## Bright Fringes (Constructive Interference)\n\nConstructive interference occurs when the path difference equals a whole number of wavelengths:\n\n$$\\Delta = m \\lambda \\quad m = 0, \\pm 1, \\pm 2, \\ldots$$\n\nThis gives bright fringe positions:\n\n$$y_m = \\frac{m \\lambda L}{d}$$\n\n## Fringe Spacing\n\nThe distance between adjacent bright fringes is constant:\n\n$$\\Delta y = \\frac{\\lambda L}{d}$$\n\n**Example:** $\\lambda = 550\\,\\text{nm}$, $L = 1\\,\\text{m}$, $d = 1\\,\\text{mm}$:\n\n$$\\Delta y = \\frac{550 \\times 10^{-9} \\times 1}{10^{-3}} = 0.00055\\,\\text{m} = 0.55\\,\\text{mm}$$\n\n## Dark Fringes (Destructive Interference)\n\nDestructive interference occurs at half-integer path differences:\n\n$$\\Delta = \\left(m + \\frac{1}{2}\\right) \\lambda$$\n\n## Finding the Fringe Order\n\nGiven a measured position $y$, the nearest bright fringe order is:\n\n$$m = \\text{round}\\!\\left(\\frac{y d}{\\lambda L}\\right)$$\n\n## Your Task\n\nImplement the fringe spacing formula and the order-finding function. Wavelengths are in nm, distances in meters.\n",
+   "starterCode": "def fringe_spacing(lam_nm, L_m, d_m):\n    # Return the fringe spacing in meters\n    # lam_nm: wavelength in nm, L_m: screen distance in m, d_m: slit separation in m\n    pass\n\ndef fringe_order(y_m, lam_nm, L_m, d_m):\n    # Return the nearest bright fringe order (integer) for a point at y_m meters from center\n    pass\n",
+   "solution": "def fringe_spacing(lam_nm, L_m, d_m):\n    lam_m = lam_nm * 1e-9\n    return lam_m * L_m / d_m\n\ndef fringe_order(y_m, lam_nm, L_m, d_m):\n    lam_m = lam_nm * 1e-9\n    return round(y_m * d_m / (lam_m * L_m))\n",
+   "tests": [
+    {
+     "name": "fringe_spacing(550 nm, 1 m, 1 mm) = 0.00055 m",
+     "code": "{{FUNC}}\nprint(round(fringe_spacing(550, 1.0, 0.001), 6))",
+     "expected": "0.00055\n"
+    },
+    {
+     "name": "fringe_spacing(633 nm, 2 m, 0.5 mm) = 0.002532 m",
+     "code": "{{FUNC}}\nprint(round(fringe_spacing(633, 2.0, 0.0005), 6))",
+     "expected": "0.002532\n"
+    },
+    {
+     "name": "fringe_order at y=1.1 mm is order 2",
+     "code": "{{FUNC}}\nprint(fringe_order(0.0011, 550, 1.0, 0.001))",
+     "expected": "2\n"
+    },
+    {
+     "name": "fringe_order at y=1.65 mm is order 3",
+     "code": "{{FUNC}}\nprint(fringe_order(0.00165, 550, 1.0, 0.001))",
+     "expected": "3\n"
+    }
+   ]
+  },
+  {
+   "id": "thin-film",
+   "title": "Thin Film Interference",
+   "chapterId": "wave",
+   "content": "# Thin Film Interference\n\nThin film interference explains the rainbow colors in soap bubbles, oil slicks, and anti-reflective coatings. It arises because light reflects from both the top and bottom surfaces of a thin transparent film.\n\n## Phase Shifts on Reflection\n\nA key subtlety: light undergoes a **phase shift of $\\pi$ (half a wavelength)** when it reflects off a medium with a higher refractive index. No phase shift occurs when reflecting off a lower-index medium.\n\n| Reflection | Phase shift |\n|-----------|-------------|\n| Low-$n$ → High-$n$ | $\\pi$ (half wavelength) |\n| High-$n$ → Low-$n$ | None |\n\n## Condition for Constructive Interference\n\nFor a film of thickness $t$ and refractive index $n$ surrounded by air ($n_{\\text{air}} = 1$), light reflects from the top surface (with phase shift) and the bottom surface (no phase shift). The **one** net phase shift from reflection means the condition for constructive interference is:\n\n$$2nt = \\left(m - \\frac{1}{2}\\right)\\lambda \\quad m = 1, 2, 3, \\ldots$$\n\nThis simplifies for $m = 1$ (minimum thickness):\n\n$$t_{\\min} = \\frac{\\lambda}{4n}$$\n\n## General Thickness for Constructive Interference\n\nFor order $m \\geq 1$:\n\n$$t = \\frac{m \\lambda}{2n} - \\frac{\\lambda}{4n} = \\frac{(2m - 1)\\lambda}{4n}$$\n\nHowever, a cleaner convention used in many textbooks counts the minimum as order $m = 1$ giving:\n\n$$t_{\\min} = \\frac{\\lambda}{4n}$$\n\nAnd subsequent maxima at:\n\n$$t_m = \\frac{m \\lambda}{2n} \\quad m = 1, 2, 3, \\ldots$$\n\n(where $m=1$ gives the second constructive maximum).\n\n**Example:** For $\\lambda_0 = 550\\,\\text{nm}$ in glass ($n = 1.5$):\n\n$$t_{\\min} = \\frac{550}{4 \\times 1.5} \\approx 91.7\\,\\text{nm}$$\n\n## Your Task\n\nImplement the two formulas. Wavelength inputs are in nm; return thickness in nm.\n",
+   "starterCode": "def thin_film_min_thickness(lam_nm, n):\n    # Return the minimum film thickness (nm) for constructive interference\n    # with one phase-inverting boundary (air-film interface)\n    pass\n\ndef thin_film_thickness(lam_nm, n, m):\n    # Return film thickness t = m*lambda/(2n) in nm for order m >= 1\n    pass\n",
+   "solution": "def thin_film_min_thickness(lam_nm, n):\n    return lam_nm / (4 * n)\n\ndef thin_film_thickness(lam_nm, n, m):\n    return m * lam_nm / (2 * n)\n",
+   "tests": [
+    {
+     "name": "thin_film_min_thickness(550, 1.5) = 91.6667 nm",
+     "code": "{{FUNC}}\nprint(round(thin_film_min_thickness(550, 1.5), 4))",
+     "expected": "91.6667\n"
+    },
+    {
+     "name": "thin_film_min_thickness(600, 1.4) = 107.1429 nm",
+     "code": "{{FUNC}}\nprint(round(thin_film_min_thickness(600, 1.4), 4))",
+     "expected": "107.1429\n"
+    },
+    {
+     "name": "thin_film_thickness(550, 1.5, 2) = 366.6667 nm",
+     "code": "{{FUNC}}\nprint(round(thin_film_thickness(550, 1.5, 2), 4))",
+     "expected": "366.6667\n"
+    },
+    {
+     "name": "thin_film_thickness(600, 1.4, 1) = 214.2857 nm",
+     "code": "{{FUNC}}\nprint(round(thin_film_thickness(600, 1.4, 1), 4))",
+     "expected": "214.2857\n"
+    }
+   ]
+  },
+  {
+   "id": "diffraction",
+   "title": "Diffraction",
+   "chapterId": "wave",
+   "content": "# Diffraction\n\n**Diffraction** is the bending and spreading of waves around obstacles or through openings. When the opening size is comparable to the wavelength, the effect becomes dramatic.\n\n## Single-Slit Diffraction\n\nFor a slit of width $a$ illuminated by monochromatic light of wavelength $\\lambda$, **dark fringes** (minima) appear at angles satisfying:\n\n$$a \\sin\\theta = m\\lambda \\quad m = \\pm 1, \\pm 2, \\ldots$$\n\nThe **first minimum** (smallest angle) occurs at:\n\n$$\\sin\\theta = \\frac{\\lambda}{a}$$\n\n$$\\theta = \\arcsin\\!\\left(\\frac{\\lambda}{a}\\right)$$\n\nThe central bright maximum has width $2\\theta$ — it is twice as wide as the other maxima.\n\n**Example:** $\\lambda = 500\\,\\text{nm}$, $a = 100\\,\\mu\\text{m}$:\n\n$$\\theta = \\arcsin\\!\\left(\\frac{500 \\times 10^{-9}}{100 \\times 10^{-6}}\\right) = \\arcsin(0.005) \\approx 0.287°$$\n\n## Diffraction Grating\n\nA diffraction grating has thousands of slits per millimeter. For grating spacing $d$ (distance between adjacent slits), bright maxima occur at:\n\n$$d \\sin\\theta = m\\lambda \\quad m = 0, \\pm 1, \\pm 2, \\ldots$$\n\nSolving for the angle of the $m$-th order maximum:\n\n$$\\theta = \\arcsin\\!\\left(\\frac{m\\lambda}{d}\\right)$$\n\nDiffraction gratings are used in spectrometers to separate light into its component wavelengths with high precision.\n\n**Example:** $\\lambda = 550\\,\\text{nm}$, $d = 2\\,\\mu\\text{m}$ (500 lines/mm), $m = 1$:\n\n$$\\theta = \\arcsin\\!\\left(\\frac{550 \\times 10^{-9}}{2 \\times 10^{-6}}\\right) = \\arcsin(0.275) \\approx 15.96°$$\n\n## Your Task\n\nImplement the two angle formulas. Use `math.asin` and `math.degrees`. Wavelengths are in nm; slit widths/spacings are in micrometers ($\\mu$m).\n",
+   "starterCode": "import math\n\ndef single_slit_first_min_deg(lam_nm, a_um):\n    # Return the angle (degrees) of the first diffraction minimum for a single slit\n    # lam_nm: wavelength in nm, a_um: slit width in micrometers\n    pass\n\ndef grating_angle_deg(lam_nm, d_um, m):\n    # Return the angle (degrees) of the m-th order maximum for a diffraction grating\n    # lam_nm: wavelength in nm, d_um: grating spacing in micrometers, m: order\n    pass\n",
+   "solution": "import math\n\ndef single_slit_first_min_deg(lam_nm, a_um):\n    lam_m = lam_nm * 1e-9\n    a_m = a_um * 1e-6\n    return math.degrees(math.asin(lam_m / a_m))\n\ndef grating_angle_deg(lam_nm, d_um, m):\n    lam_m = lam_nm * 1e-9\n    d_m = d_um * 1e-6\n    return math.degrees(math.asin(m * lam_m / d_m))\n",
+   "tests": [
+    {
+     "name": "single_slit_first_min_deg(500 nm, 100 µm) = 0.2865°",
+     "code": "{{FUNC}}\nprint(round(single_slit_first_min_deg(500, 100), 4))",
+     "expected": "0.2865\n"
+    },
+    {
+     "name": "single_slit_first_min_deg(550 nm, 200 µm) = 0.1576°",
+     "code": "{{FUNC}}\nprint(round(single_slit_first_min_deg(550, 200), 4))",
+     "expected": "0.1576\n"
+    },
+    {
+     "name": "grating_angle_deg(550 nm, 2 µm, m=1) = 15.962°",
+     "code": "{{FUNC}}\nprint(round(grating_angle_deg(550, 2, 1), 4))",
+     "expected": "15.962\n"
+    },
+    {
+     "name": "grating_angle_deg(600 nm, 2 µm, m=2) = 36.8699°",
+     "code": "{{FUNC}}\nprint(round(grating_angle_deg(600, 2, 2), 4))",
+     "expected": "36.8699\n"
+    }
+   ]
+  },
+  {
+   "id": "polarization",
+   "title": "Polarization and Malus's Law",
+   "chapterId": "wave",
+   "content": "# Polarization and Malus's Law\n\nLight is a transverse electromagnetic wave — the electric field oscillates perpendicular to the direction of propagation. **Polarization** describes the orientation of this oscillation.\n\n## Types of Polarization\n\n- **Unpolarized light**: electric field oscillates in all directions perpendicular to propagation (e.g., sunlight)\n- **Linearly polarized light**: electric field oscillates in one fixed direction\n- **Circular/elliptical polarization**: the electric field vector rotates as the wave propagates\n\n## Polarizers\n\nA linear polarizer transmits only the component of light parallel to its transmission axis. When unpolarized light passes through a polarizer, the transmitted intensity is halved:\n\n$$I = \\frac{I_0}{2}$$\n\n## Malus's Law\n\nWhen **already polarized** light of intensity $I_0$ passes through a polarizer whose transmission axis makes an angle $\\theta$ with the polarization direction:\n\n$$I = I_0 \\cos^2\\theta$$\n\nThis is **Malus's Law**. At $\\theta = 0°$, full transmission. At $\\theta = 90°$, complete extinction.\n\n**Example:** $I_0 = 100\\,\\text{W/m}^2$, $\\theta = 45°$:\n\n$$I = 100 \\cos^2 45° = 100 \\times 0.5 = 50\\,\\text{W/m}^2$$\n\n## Brewster's Angle\n\nWhen light hits a surface at a special angle called **Brewster's angle** $\\theta_B$, the reflected light is completely polarized parallel to the surface. The condition is:\n\n$$\\tan\\theta_B = \\frac{n_2}{n_1}$$\n\n$$\\theta_B = \\arctan\\!\\left(\\frac{n_2}{n_1}\\right)$$\n\nAt Brewster's angle, the reflected and refracted rays are perpendicular. Polarized sunglasses exploit this to block glare from horizontal surfaces (road, water).\n\n**Example:** Air ($n_1 = 1$) to glass ($n_2 = 1.5$):\n\n$$\\theta_B = \\arctan(1.5) \\approx 56.3°$$\n\n## Your Task\n\nImplement Malus's Law and Brewster's angle using `math.cos`, `math.radians`, and `math.atan`.\n",
+   "starterCode": "import math\n\ndef malus_intensity(I0, theta_deg):\n    # Return the transmitted intensity using Malus's law\n    # I0: incident intensity, theta_deg: angle between polarization and polarizer axis\n    pass\n\ndef brewster_angle_deg(n1, n2):\n    # Return Brewster's angle in degrees for light going from medium n1 to n2\n    pass\n",
+   "solution": "import math\n\ndef malus_intensity(I0, theta_deg):\n    return I0 * math.cos(math.radians(theta_deg)) ** 2\n\ndef brewster_angle_deg(n1, n2):\n    return math.degrees(math.atan(n2 / n1))\n",
+   "tests": [
+    {
+     "name": "malus_intensity(100, 45°) = 50.0 W/m²",
+     "code": "{{FUNC}}\nprint(round(malus_intensity(100, 45), 4))",
+     "expected": "50.0\n"
+    },
+    {
+     "name": "malus_intensity(100, 60°) = 25.0 W/m²",
+     "code": "{{FUNC}}\nprint(round(malus_intensity(100, 60), 4))",
+     "expected": "25.0\n"
+    },
+    {
+     "name": "brewster_angle_deg(1.0, 1.5) = 56.3099°",
+     "code": "{{FUNC}}\nprint(round(brewster_angle_deg(1.0, 1.5), 4))",
+     "expected": "56.3099\n"
+    },
+    {
+     "name": "brewster_angle_deg(1.0, 1.33) = 53.0612°",
+     "code": "{{FUNC}}\nprint(round(brewster_angle_deg(1.0, 1.33), 4))",
+     "expected": "53.0612\n"
+    }
+   ]
+  },
+  {
+   "id": "photon-energy",
+   "title": "Photon Energy and the Photoelectric Effect",
+   "chapterId": "modern",
+   "content": "# Photon Energy and the Photoelectric Effect\n\nLight is not only a wave — it also behaves as a stream of discrete energy packets called **photons**. The energy of each photon depends on its frequency (or equivalently, its wavelength).\n\n## Photon Energy\n\n$$E = hf = \\frac{hc}{\\lambda}$$\n\nWhere:\n- $h = 6.626 \\times 10^{-34}\\,\\text{J·s}$ is Planck's constant\n- $f$ is the frequency in Hz\n- $c = 3 \\times 10^8\\,\\text{m/s}$ is the speed of light\n- $\\lambda$ is the wavelength in meters\n\nIn electron-volts ($1\\,\\text{eV} = 1.602 \\times 10^{-19}\\,\\text{J}$):\n\n$$E_{\\text{eV}} = \\frac{hc}{\\lambda \\cdot e}$$\n\n**Visible light energies:**\n\n| Color | Wavelength (nm) | Energy (eV) |\n|-------|----------------|-------------|\n| Red | 700 | 1.77 |\n| Yellow | 589 | 2.11 |\n| Green | 550 | 2.26 |\n| Violet | 400 | 3.10 |\n\n## The Photoelectric Effect\n\nEinstein's 1905 explanation of the photoelectric effect earned him the Nobel Prize: when light shines on a metal, electrons are ejected only if the photon energy exceeds the metal's **work function** $\\phi$.\n\nThe maximum kinetic energy of ejected electrons is:\n\n$$KE_{\\max} = hf - \\phi = \\frac{hc}{\\lambda} - \\phi$$\n\nKey observations:\n- No electrons are emitted below a threshold frequency, regardless of intensity.\n- Above threshold, $KE_{\\max}$ depends only on frequency, not intensity.\n- Intensity determines the number of ejected electrons, not their energy.\n\n**Example:** UV light at $\\lambda = 200\\,\\text{nm}$ on sodium ($\\phi = 2.3\\,\\text{eV}$):\n\n$$E = \\frac{hc}{\\lambda} \\approx 6.2\\,\\text{eV}$$\n$$KE_{\\max} = 6.2 - 2.3 = 3.9\\,\\text{eV}$$\n\n## Your Task\n\nImplement the two functions. Use $h = 6.626 \\times 10^{-34}\\,\\text{J·s}$, $c = 3 \\times 10^8\\,\\text{m/s}$, $e = 1.602 \\times 10^{-19}\\,\\text{J/eV}$.\n",
+   "starterCode": "def photon_energy_eV(lam_nm):\n    # Return the photon energy in electron-volts for wavelength lam_nm (in nm)\n    pass\n\ndef photoelectric_ke_eV(lam_nm, work_function_eV):\n    # Return the maximum kinetic energy in eV of photoelectrons\n    # lam_nm: photon wavelength in nm, work_function_eV: metal work function in eV\n    pass\n",
+   "solution": "def photon_energy_eV(lam_nm):\n    h = 6.626e-34\n    c = 3e8\n    eV = 1.602e-19\n    lam_m = lam_nm * 1e-9\n    return h * c / (lam_m * eV)\n\ndef photoelectric_ke_eV(lam_nm, work_function_eV):\n    return photon_energy_eV(lam_nm) - work_function_eV\n",
+   "tests": [
+    {
+     "name": "photon_energy_eV(550 nm) = 2.256 eV",
+     "code": "{{FUNC}}\nprint(round(photon_energy_eV(550), 4))",
+     "expected": "2.256\n"
+    },
+    {
+     "name": "photon_energy_eV(400 nm) = 3.1021 eV",
+     "code": "{{FUNC}}\nprint(round(photon_energy_eV(400), 4))",
+     "expected": "3.1021\n"
+    },
+    {
+     "name": "photoelectric_ke_eV(200 nm, 4.5 eV) = 1.7041 eV",
+     "code": "{{FUNC}}\nprint(round(photoelectric_ke_eV(200, 4.5), 4))",
+     "expected": "1.7041\n"
+    },
+    {
+     "name": "photoelectric_ke_eV(300 nm, 2.0 eV) = 2.1361 eV",
+     "code": "{{FUNC}}\nprint(round(photoelectric_ke_eV(300, 2.0), 4))",
+     "expected": "2.1361\n"
+    }
+   ]
+  },
+  {
+   "id": "laser",
+   "title": "Lasers and Beam Intensity",
+   "chapterId": "modern",
+   "content": "# Lasers and Beam Intensity\n\n**LASER** stands for Light Amplification by Stimulated Emission of Radiation. Unlike ordinary light, laser light is:\n- **Monochromatic**: single wavelength\n- **Coherent**: all photons in phase\n- **Collimated**: very low divergence\n\n## Stimulated Emission\n\nAn atom in an excited state can be triggered by an incoming photon to emit an identical photon — same wavelength, direction, and phase. This is **stimulated emission**, the mechanism behind laser amplification.\n\nIn a laser:\n1. A **gain medium** (gas, crystal, semiconductor) provides atoms to excite.\n2. A **pump** (electrical discharge, flash lamp, another laser) creates a **population inversion** — more atoms in the excited state than the ground state.\n3. An **optical resonator** (two mirrors) traps the light, building up stimulated emission.\n4. One mirror is partially transparent — the **output coupler** — letting the beam exit.\n\n## Laser Intensity\n\nThe intensity of a laser beam is the power per unit area:\n\n$$I = \\frac{P}{A}$$\n\nFor a circular Gaussian beam with diameter $D$ (radius $r = D/2$):\n\n$$A = \\pi r^2 = \\pi \\left(\\frac{D}{2}\\right)^2$$\n\n$$I = \\frac{P}{\\pi (D/2)^2}$$\n\n**Example:** A 5 mW laser pointer with beam diameter 2 mm:\n\n$$A = \\pi (1 \\times 10^{-3})^2 = \\pi \\times 10^{-6}\\,\\text{m}^2 \\approx 3.14 \\times 10^{-6}\\,\\text{m}^2$$\n\n$$I = \\frac{5 \\times 10^{-3}}{3.14 \\times 10^{-6}} \\approx 1592\\,\\text{W/m}^2$$\n\nEven a low-power laser can reach intensities dangerous to the eye because the beam is so narrow.\n\n## Beam Area\n\nThe cross-sectional area of a circular beam of diameter $D$ (in mm) in mm²:\n\n$$A_{\\text{mm}^2} = \\pi \\left(\\frac{D}{2}\\right)^2$$\n\n## Your Task\n\nImplement the intensity and area functions. Use $\\pi$ from the `math` module.\n",
+   "starterCode": "import math\n\ndef beam_area(diameter_mm):\n    # Return the cross-sectional area of a circular beam in mm^2\n    pass\n\ndef laser_intensity(power_mW, beam_diameter_mm):\n    # Return the laser intensity in W/m^2\n    # power_mW: laser power in milliwatts, beam_diameter_mm: beam diameter in mm\n    pass\n",
+   "solution": "import math\n\ndef beam_area(diameter_mm):\n    return math.pi * (diameter_mm / 2) ** 2\n\ndef laser_intensity(power_mW, beam_diameter_mm):\n    P = power_mW * 1e-3\n    r_m = (beam_diameter_mm / 2) * 1e-3\n    A = math.pi * r_m ** 2\n    return P / A\n",
+   "tests": [
+    {
+     "name": "beam_area(2 mm) = 3.1416 mm²",
+     "code": "{{FUNC}}\nprint(round(beam_area(2), 4))",
+     "expected": "3.1416\n"
+    },
+    {
+     "name": "beam_area(1 mm) = 0.7854 mm²",
+     "code": "{{FUNC}}\nprint(round(beam_area(1), 4))",
+     "expected": "0.7854\n"
+    },
+    {
+     "name": "laser_intensity(5 mW, 2 mm) = 1591.55 W/m²",
+     "code": "{{FUNC}}\nprint(round(laser_intensity(5, 2), 2))",
+     "expected": "1591.55\n"
+    },
+    {
+     "name": "laser_intensity(1 mW, 1 mm) = 1273.24 W/m²",
+     "code": "{{FUNC}}\nprint(round(laser_intensity(1, 1), 2))",
+     "expected": "1273.24\n"
+    }
+   ]
+  },
+  {
+   "id": "fiber-optics",
+   "title": "Fiber Optics and Numerical Aperture",
+   "chapterId": "modern",
+   "content": "# Fiber Optics and Numerical Aperture\n\nOptical fibers transmit light over long distances with minimal loss by exploiting **total internal reflection**. They are the backbone of modern telecommunications, carrying internet traffic across oceans.\n\n## Structure of an Optical Fiber\n\nAn optical fiber has two concentric layers:\n- **Core**: higher refractive index $n_1$. Light propagates here.\n- **Cladding**: lower refractive index $n_2 < n_1$. Surrounds the core.\n\nBecause $n_1 > n_2$, light hitting the core-cladding interface beyond the critical angle undergoes total internal reflection and remains confined in the core.\n\n## Numerical Aperture (NA)\n\nThe **numerical aperture** characterizes how much light a fiber can accept. It depends on the difference in refractive indices:\n\n$$\\text{NA} = \\sqrt{n_1^2 - n_2^2}$$\n\nA larger NA means the fiber accepts light from a wider cone of angles.\n\n**Example:** Core $n_1 = 1.5$, cladding $n_2 = 1.4$:\n\n$$\\text{NA} = \\sqrt{1.5^2 - 1.4^2} = \\sqrt{2.25 - 1.96} = \\sqrt{0.29} \\approx 0.539$$\n\n## Acceptance Angle\n\nThe **acceptance angle** $\\theta_a$ is the half-angle of the cone of light that will be accepted into the fiber (measured in air outside the fiber):\n\n$$\\sin\\theta_a = \\text{NA} \\quad \\Rightarrow \\quad \\theta_a = \\arcsin(\\text{NA})$$\n\nThe full acceptance cone has a full angle of $2\\theta_a$.\n\n**Example:** For the fiber above, $\\theta_a = \\arcsin(0.539) \\approx 32.6°$.\n\n## Single-Mode vs Multi-Mode Fibers\n\n- **Single-mode fiber**: very thin core (~9 µm), $n_1 \\approx n_2$, NA ≈ 0.12, carries one mode of light. Used for long-distance telecommunications.\n- **Multi-mode fiber**: thicker core (~50–62.5 µm), NA ≈ 0.2–0.5, carries many modes. Used for short distances (data centers, buildings).\n\n## Your Task\n\nImplement the numerical aperture and acceptance angle using `math.sqrt` and `math.asin`.\n",
+   "starterCode": "import math\n\ndef numerical_aperture(n1, n2):\n    # Return the numerical aperture of a fiber with core index n1 and cladding index n2\n    pass\n\ndef acceptance_angle_deg(n1, n2):\n    # Return the acceptance angle in degrees\n    pass\n",
+   "solution": "import math\n\ndef numerical_aperture(n1, n2):\n    return math.sqrt(n1 ** 2 - n2 ** 2)\n\ndef acceptance_angle_deg(n1, n2):\n    NA = numerical_aperture(n1, n2)\n    return math.degrees(math.asin(NA))\n",
+   "tests": [
+    {
+     "name": "numerical_aperture(1.5, 1.4) = 0.5385",
+     "code": "{{FUNC}}\nprint(round(numerical_aperture(1.5, 1.4), 4))",
+     "expected": "0.5385\n"
+    },
+    {
+     "name": "acceptance_angle_deg(1.5, 1.4) = 32.5827°",
+     "code": "{{FUNC}}\nprint(round(acceptance_angle_deg(1.5, 1.4), 4))",
+     "expected": "32.5827\n"
+    },
+    {
+     "name": "numerical_aperture(1.46, 1.44) = 0.2408",
+     "code": "{{FUNC}}\nprint(round(numerical_aperture(1.46, 1.44), 4))",
+     "expected": "0.2408\n"
+    },
+    {
+     "name": "acceptance_angle_deg(1.46, 1.44) = 13.9356°",
+     "code": "{{FUNC}}\nprint(round(acceptance_angle_deg(1.46, 1.44), 4))",
+     "expected": "13.9356\n"
+    }
+   ]
+  },
+  {
+   "id": "dispersion",
+   "title": "Dispersion and the Cauchy Equation",
+   "chapterId": "modern",
+   "content": "# Dispersion and the Cauchy Equation\n\n**Dispersion** is the variation of a material's refractive index with wavelength. It is the reason a prism separates white light into a spectrum, and the reason rainbows exist.\n\n## Why Dispersion Occurs\n\nIn a dielectric material, the refractive index arises from the interaction of light with bound electrons. The electrons have natural resonance frequencies; light near these frequencies is affected more strongly. In the visible range (away from resonances), shorter wavelengths (blue/violet) experience a higher refractive index than longer wavelengths (red) — this is called **normal dispersion**.\n\n## The Cauchy Equation\n\nAn empirical formula that fits the refractive index of many transparent materials across the visible spectrum:\n\n$$n(\\lambda) = A + \\frac{B}{\\lambda^2}$$\n\nWhere $\\lambda$ is the wavelength in nm and $A$, $B$ are material constants:\n\n| Material | $A$ | $B$ (nm²) |\n|----------|-----|----------|\n| Crown glass | 1.5220 | 4590 |\n| Flint glass | 1.6038 | 10700 |\n| Fused silica | 1.4580 | 3540 |\n\nThe Cauchy equation shows that $n$ increases as $\\lambda$ decreases — blue light bends more than red light, explaining prismatic dispersion.\n\n## Dispersion: Rate of Change of n\n\nThe dispersion $dn/d\\lambda$ tells us how rapidly the refractive index changes with wavelength:\n\n$$\\frac{dn}{d\\lambda} = -\\frac{2B}{\\lambda^3}$$\n\nThe negative sign confirms that $n$ decreases as $\\lambda$ increases (normal dispersion). A larger magnitude of $dn/d\\lambda$ means stronger dispersion — colors separate more.\n\n**Example:** Crown glass at $\\lambda = 550\\,\\text{nm}$:\n\n$$n(550) = 1.5 + \\frac{5000}{550^2} \\approx 1.5165$$\n\n$$\\frac{dn}{d\\lambda}\\bigg|_{550} = -\\frac{2 \\times 5000}{550^3} \\approx -6.01 \\times 10^{-5}\\,\\text{nm}^{-1}$$\n\n## Your Task\n\nImplement the Cauchy equation and its derivative. Wavelengths are in nm; $B$ has units of nm².\n",
+   "starterCode": "def cauchy_n(A, B, lam_nm):\n    # Return the refractive index at wavelength lam_nm (nm) using the Cauchy equation\n    # A: dimensionless offset, B: Cauchy coefficient in nm^2, lam_nm: wavelength in nm\n    pass\n\ndef dispersion_at(A, B, lam_nm):\n    # Return dn/d(lambda) at wavelength lam_nm, in units of nm^-1\n    pass\n",
+   "solution": "def cauchy_n(A, B, lam_nm):\n    return A + B / lam_nm ** 2\n\ndef dispersion_at(A, B, lam_nm):\n    return -2 * B / lam_nm ** 3\n",
+   "tests": [
+    {
+     "name": "cauchy_n(1.5, 5000, 550) = 1.5165",
+     "code": "{{FUNC}}\nprint(round(cauchy_n(1.5, 5000, 550), 4))",
+     "expected": "1.5165\n"
+    },
+    {
+     "name": "cauchy_n(1.45, 3500, 700) = 1.4571",
+     "code": "{{FUNC}}\nprint(round(cauchy_n(1.45, 3500, 700), 4))",
+     "expected": "1.4571\n"
+    },
+    {
+     "name": "dispersion_at(1.5, 5000, 550) ≈ -6.011e-05 nm⁻¹",
+     "code": "{{FUNC}}\nprint(round(dispersion_at(1.5, 5000, 550), 8))",
+     "expected": "-6.011e-05\n"
+    },
+    {
+     "name": "dispersion_at(1.5, 5000, 400) = -0.00015625 nm⁻¹",
+     "code": "{{FUNC}}\nprint(round(dispersion_at(1.5, 5000, 400), 8))",
+     "expected": "-0.00015625\n"
+    }
+   ]
+  },
+  {
+   "id": "optical-path",
+   "title": "Optical Path Length and Phase",
+   "chapterId": "modern",
+   "content": "# Optical Path Length and Phase\n\nThe **optical path length (OPL)** is the equivalent distance light would travel in vacuum to accumulate the same phase as it does traveling a physical distance $d$ through a medium of refractive index $n$:\n\n$$\\text{OPL} = n \\cdot d$$\n\n## Why OPL Matters\n\nInside a medium, light travels slower ($v = c/n$) and its wavelength shortens ($\\lambda_n = \\lambda_0/n$). But the phase accumulated per meter of wavelength is the same as in vacuum. The OPL captures the total phase accumulation in vacuum-equivalent meters.\n\nOPL is the foundation of:\n- **Interference calculations** — path difference in OPL determines constructive or destructive interference\n- **Optical coherence** — coherence length in OPL units\n- **Wavefront engineering** — spatial light modulators and adaptive optics manipulate OPL\n\n## Phase Difference\n\nAs light travels through a medium, the accumulated phase is:\n\n$$\\phi = \\frac{2\\pi}{\\lambda_0} \\cdot \\text{OPL} = \\frac{2\\pi n d}{\\lambda_0}$$\n\nWhere $\\lambda_0$ is the vacuum wavelength.\n\nWhen two beams with OPL difference $\\Delta$ interfere:\n- Constructive if $\\Delta = m\\lambda_0$ ($m = 0, 1, 2, \\ldots$)\n- Destructive if $\\Delta = (m + \\frac{1}{2})\\lambda_0$\n\n**Example:** Light ($\\lambda_0 = 550\\,\\text{nm}$) through glass ($n = 1.5$, $d = 1\\,\\text{cm} = 0.01\\,\\text{m}$):\n\n$$\\text{OPL} = 1.5 \\times 0.01 = 0.015\\,\\text{m}$$\n\n$$\\phi = \\frac{2\\pi \\times 0.015}{550 \\times 10^{-9}} \\approx 171{,}360\\,\\text{rad}$$\n\nThat is roughly 27,000 full oscillations — which is why the slightest path length difference matters in interferometry.\n\n## Optical Path Difference\n\nWhen comparing two paths, the **optical path difference (OPD)** determines the interference outcome:\n\n$$\\text{OPD} = n_1 d_1 - n_2 d_2$$\n\n## Your Task\n\nImplement the OPL and phase difference calculations.\n",
+   "starterCode": "import math\n\ndef optical_path_length(n, d_m):\n    # Return the optical path length in meters\n    # n: refractive index, d_m: physical distance in meters\n    pass\n\ndef phase_difference_rad(n, d_m, lam_nm):\n    # Return the accumulated phase in radians\n    # n: refractive index, d_m: distance in meters, lam_nm: vacuum wavelength in nm\n    pass\n",
+   "solution": "import math\n\ndef optical_path_length(n, d_m):\n    return n * d_m\n\ndef phase_difference_rad(n, d_m, lam_nm):\n    lam_m = lam_nm * 1e-9\n    return 2 * math.pi * n * d_m / lam_m\n",
+   "tests": [
+    {
+     "name": "optical_path_length(1.5, 0.01) = 0.015 m",
+     "code": "{{FUNC}}\nprint(round(optical_path_length(1.5, 0.01), 4))",
+     "expected": "0.015\n"
+    },
+    {
+     "name": "optical_path_length(1.0, 0.005) = 0.005 m",
+     "code": "{{FUNC}}\nprint(round(optical_path_length(1.0, 0.005), 4))",
+     "expected": "0.005\n"
+    },
+    {
+     "name": "phase_difference_rad(1.5, 0.01, 550) = 171359.5993 rad",
+     "code": "{{FUNC}}\nprint(round(phase_difference_rad(1.5, 0.01, 550), 4))",
+     "expected": "171359.5993\n"
+    },
+    {
+     "name": "phase_difference_rad(1.0, 0.005, 500) = 62831.8531 rad",
+     "code": "{{FUNC}}\nprint(round(phase_difference_rad(1.0, 0.005, 500), 4))",
+     "expected": "62831.8531\n"
+    }
+   ]
+  }
+ ]
+}

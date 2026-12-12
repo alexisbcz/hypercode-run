@@ -1,0 +1,487 @@
+{
+ "id": "chaos-theory",
+ "title": "Chaos Theory in Python",
+ "description": "Chaos Theory in PythonLearn chaos theory by implementing the canonical models of nonlinear dynamics in Python. Simulate tent maps, Lyapunov exponents, Poincaré maps, Rössler attractors, Duffing oscillators, Hénon maps, Van der Pol oscillators, Ikeda maps, fractal dimensions, Mandelbrot sets, Julia sets, Feigenbaum constants, bifurcation diagrams, and chaos synchronization from scratch.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><path d=\"M16 16 C10 10 4 6 8 14 C12 22 16 16 16 16\"></path><path d=\"M16 16 C22 10 28 6 24 14 C20 22 16 16 16 16\"></path><circle cx=\"16\" cy=\"16\" r=\"1.5\" fill=\"currentColor\" stroke=\"none\"></circle></svg>",
+ "language": "python",
+ "runtimeLabel": "Python runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "lyapunov",
+   "title": "Lyapunov & Divergence"
+  },
+  {
+   "id": "classic-attractors",
+   "title": "Classic Chaotic Attractors"
+  },
+  {
+   "id": "fractal-geometry",
+   "title": "Fractal Geometry"
+  },
+  {
+   "id": "routes-to-chaos",
+   "title": "Routes to Chaos"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why Chaos Theory?\n\nChaos theory studies how deterministic systems — governed by exact mathematical rules — can produce behavior that appears random and is exquisitely sensitive to initial conditions. A small change in starting conditions leads to wildly different outcomes: the butterfly effect. Yet beneath this apparent randomness lies rich geometric structure: strange attractors, fractal boundaries, and universal constants that appear across completely different systems.\n\nThis course implements the canonical models of chaos theory in pure Python. No scipy, no numpy — just the mathematics expressed as functions. Each lesson introduces one concept, explains the underlying dynamics, and asks you to write the simulation as code.\n\nYou will implement:\n\n- **Tent map** — Piecewise linear chaos; the simplest exactly solvable chaotic map with Lyapunov exponent ln(r)\n- **Lyapunov exponents** — Quantify the rate of exponential divergence; the signature of chaos\n- **Poincaré maps** — Cross-sections of trajectories; reduce continuous flows to discrete maps\n- **Rössler attractor** — A three-dimensional chaotic flow with spiral structure; simpler than Lorenz\n- **Duffing oscillator** — Periodically forced nonlinear oscillator; period-doubling route to chaos\n- **Hénon map** — Two-dimensional quadratic map with a strange attractor (a=1.4, b=0.3)\n- **Van der Pol oscillator** — Limit cycles and relaxation oscillations; the prototypical self-sustained oscillator\n- **Ikeda map** — Optical cavity map; complex-plane chaos from a simple recurrence\n- **Box-counting dimension** — Fractal dimension of the Cantor set via box-covering\n- **Correlation dimension** — Grassberger-Procaccia algorithm; D₂ from pair distances in an attractor\n- **Mandelbrot set** — Escape-time algorithm; the iconic fractal boundary of bounded orbits\n- **Julia sets** — Fixed-c iterations; connected vs disconnected fractals\n- **Feigenbaum constants** — Universal constants (δ ≈ 4.6692) governing period-doubling cascades\n- **Bifurcation diagram** — The full period-doubling tree of the logistic map\n- **Chaos synchronization** — Master-slave coupling; two chaotic systems locking to the same trajectory"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## What's Next\n\nYou have implemented the foundational models of chaos theory. Here are natural next steps:\n\n- **Nonlinear Dynamics** — Strogatz's textbook covers everything in this course and beyond: limit cycles, bifurcations in 2D, the center manifold theorem, and Hopf bifurcations.\n- **Complex Systems** — Chaos is one piece of a larger picture. Network science, self-organized criticality, and agent-based models all involve emergent complexity.\n- **Fractal Geometry** — The Mandelbrot and Julia sets are entry points. Explore iterated function systems (IFS), L-systems, and multifractal analysis.\n- **Time Series Analysis** — Chaos theory has practical applications in analyzing real-world time series: embedding theorems, recurrence plots, and surrogate data tests.\n\n## Resources\n\n- **Nonlinear Dynamics and Chaos** by Strogatz — The definitive introductory textbook. Clear physical intuition and excellent exercises.\n- **An Introduction to Chaos in Nonequilibrium Statistical Mechanics** by Dorfman — Graduate-level treatment connecting chaos to statistical physics.\n- **Chaos: Making a New Science** by Gleick — The popular history of chaos theory; excellent background reading.\n- **The Beauty of Fractals** by Peitgen & Richter — Visual exploration of Julia sets, Mandelbrot sets, and related fractals.\n- **Nonlinear Time Series Analysis** by Kantz & Schreiber — Practical methods for detecting chaos in real data."
+ },
+ "lessons": [
+  {
+   "id": "tent-map",
+   "title": "The Tent Map",
+   "chapterId": "lyapunov",
+   "content": "## The Tent Map\n\nThe **tent map** is one of the simplest chaotic dynamical systems. It is a piecewise-linear map defined on [0,1]:\n\n$$f(x) = r \\cdot x \\quad \\text{if } x < 0.5, \\quad f(x) = r \\cdot (1 - x) \\quad \\text{otherwise}$$\n\nFor the parameter value **r = 2**, the tent map is exactly chaotic: almost every initial condition produces a trajectory that never settles into a periodic orbit. The map is a foundational example because its Lyapunov exponent — the average rate of exponential divergence between nearby trajectories — can be computed analytically.\n\nBecause |f'(x)| = r everywhere (except at x = 0.5), the **Lyapunov exponent** is simply ln(r). For r = 2, λ = ln(2) ≈ 0.693, confirming exponential sensitivity to initial conditions.\n\n**Implement the following functions:**\n- `tent_map(x0, r, n)` — iterate the tent map starting from `x0` for `n` steps, returning a list of `n+1` values (including the initial value)\n- `tent_lyapunov(r)` — return the analytic Lyapunov exponent ln(r)",
+   "starterCode": "import math\n\ndef tent_map(x0, r, n):\n    # Return list of n+1 values: [x0, f(x0), f(f(x0)), ...]\n    pass\n\ndef tent_lyapunov(r):\n    # Lyapunov exponent of the tent map is log(r)\n    pass",
+   "solution": "import math\n\ndef tent_map(x0, r, n):\n    xs = [x0]\n    x = x0\n    for _ in range(n):\n        if x < 0.5:\n            x = r * x\n        else:\n            x = r * (1.0 - x)\n        xs.append(x)\n    return xs\n\ndef tent_lyapunov(r):\n    return math.log(r)",
+   "tests": [
+    {
+     "name": "tent_map iterates correctly",
+     "code": "{{FUNC}}\nprint([round(v,4) for v in tent_map(0.1, 2.0, 3)])",
+     "expected": "[0.1, 0.2, 0.4, 0.8]\n"
+    },
+    {
+     "name": "tent_lyapunov for r=2",
+     "code": "{{FUNC}}\nprint(round(tent_lyapunov(2.0), 4))",
+     "expected": "0.6931\n"
+    },
+    {
+     "name": "tent_map at boundary",
+     "code": "{{FUNC}}\nprint([round(v,4) for v in tent_map(0.6, 2.0, 3)])",
+     "expected": "[0.6, 0.8, 0.4, 0.8]\n"
+    },
+    {
+     "name": "tent_lyapunov for r=1.5",
+     "code": "{{FUNC}}\nprint(round(tent_lyapunov(1.5), 4))",
+     "expected": "0.4055\n"
+    }
+   ]
+  },
+  {
+   "id": "lyapunov-spectrum",
+   "title": "Lyapunov Exponents",
+   "chapterId": "lyapunov",
+   "content": "## Lyapunov Exponents\n\nThe **Lyapunov exponent** λ quantifies how quickly nearby trajectories diverge (or converge). For a 1D map f, it is computed by averaging the log of the absolute derivative along the orbit:\n\n$$\\lambda = \\frac{1}{n} \\sum_{i=0}^{n-1} \\ln |f'(x_i)|$$\n\nFor the **logistic map** f(x) = r·x·(1−x), the derivative is f'(x) = r·(1−2x). By computing λ numerically, you can determine whether the system is in a stable, periodic, or fully chaotic regime.\n\nA **positive Lyapunov exponent** means chaos: infinitesimally close initial conditions separate exponentially fast, making long-term prediction impossible. At r = 4, the logistic map is fully chaotic with λ = ln(2) ≈ 0.693. Note: when the derivative is exactly zero (as at a fixed point), skip that term to avoid a domain error.\n\n**Implement the following functions:**\n- `logistic_lyapunov(r, x0, n)` — compute the Lyapunov exponent for the logistic map at parameter `r`, starting from `x0`, using `n` iterations (skip terms where |f'(x)| ≤ 1e-10)\n- `is_chaotic(lam)` — return `True` if the exponent indicates chaos (λ > 0)",
+   "starterCode": "import math\n\ndef logistic_lyapunov(r, x0, n):\n    # Compute Lyapunov exponent: average of log|f'(x_i)|\n    # f'(x) = r * (1 - 2*x); skip if |f'| <= 1e-10\n    pass\n\ndef is_chaotic(lam):\n    # Return True if lam > 0\n    pass",
+   "solution": "import math\n\ndef logistic_lyapunov(r, x0, n):\n    x = x0\n    total = 0.0\n    count = 0\n    for _ in range(n):\n        deriv = r * (1.0 - 2.0 * x)\n        if abs(deriv) > 1e-10:\n            total += math.log(abs(deriv))\n            count += 1\n        x = r * x * (1.0 - x)\n    return total / count if count > 0 else float('-inf')\n\ndef is_chaotic(lam):\n    return lam > 0.0",
+   "tests": [
+    {
+     "name": "r=2 is stable",
+     "code": "{{FUNC}}\nlam = logistic_lyapunov(2.0, 0.1, 2000)\nprint(is_chaotic(lam))",
+     "expected": "False\n"
+    },
+    {
+     "name": "r=4 is chaotic",
+     "code": "{{FUNC}}\nlam = logistic_lyapunov(4.0, 0.1, 2000)\nprint(is_chaotic(lam))",
+     "expected": "True\n"
+    },
+    {
+     "name": "r=4 lyapunov near ln2",
+     "code": "{{FUNC}}\nlam = logistic_lyapunov(4.0, 0.1, 10000)\nprint(round(lam, 2))",
+     "expected": "0.69\n"
+    },
+    {
+     "name": "r=3.2 is not chaotic",
+     "code": "{{FUNC}}\nlam = logistic_lyapunov(3.2, 0.1, 2000)\nprint(is_chaotic(lam))",
+     "expected": "False\n"
+    }
+   ]
+  },
+  {
+   "id": "poincare-map",
+   "title": "Poincaré Maps",
+   "chapterId": "lyapunov",
+   "content": "## Poincaré Maps\n\nA **Poincaré map** (or return map) reduces the study of a continuous dynamical system to a discrete one by recording where a trajectory crosses a chosen surface of section. For a 1D discrete map like the logistic map, the Poincaré map is simply the orbit itself — plotting (xₙ, xₙ₊₁) reveals the structure of the attractor.\n\nAfter discarding a **transient** (warm-up iterations to reach the attractor), the remaining orbit reveals the system's asymptotic behaviour. A **period-1** fixed point produces a single value; a **period-4** orbit cycles through exactly 4 distinct values; a chaotic orbit never repeats.\n\nReturn maps are central to bifurcation diagrams: sweeping over the parameter r and plotting the attractor values produces the famous logistic map bifurcation diagram.\n\n**Implement the following functions:**\n- `logistic_orbit(r, x0, n_transient, n_keep)` — discard `n_transient` transients, then collect `n_keep` orbit values (each rounded to 8 decimal places)\n- `orbit_period(orbit, tol=1e-6)` — detect the number of distinct values in the orbit (the period)\n- `return_map_pairs(xs)` — return a list of consecutive pairs [(x0,x1), (x1,x2), …]",
+   "starterCode": "def logistic_orbit(r, x0, n_transient, n_keep):\n    # Burn n_transient steps, then collect n_keep values\n    pass\n\ndef orbit_period(orbit, tol=1e-6):\n    # Count distinct values (within tolerance tol)\n    pass\n\ndef return_map_pairs(xs):\n    # Return list of (xs[i], xs[i+1]) tuples\n    pass",
+   "solution": "def logistic_orbit(r, x0, n_transient, n_keep):\n    x = x0\n    for _ in range(n_transient):\n        x = r * x * (1.0 - x)\n    orbit = []\n    for _ in range(n_keep):\n        orbit.append(round(x, 8))\n        x = r * x * (1.0 - x)\n    return orbit\n\ndef orbit_period(orbit, tol=1e-6):\n    distinct = []\n    for v in orbit:\n        new = True\n        for d in distinct:\n            if abs(v - d) < tol:\n                new = False\n                break\n        if new:\n            distinct.append(v)\n    return len(distinct)\n\ndef return_map_pairs(xs):\n    return [(xs[i], xs[i+1]) for i in range(len(xs)-1)]",
+   "tests": [
+    {
+     "name": "r=2 period-1 fixed point",
+     "code": "{{FUNC}}\norbit = logistic_orbit(2.0, 0.1, 1000, 10)\nprint(orbit_period(orbit))",
+     "expected": "1\n"
+    },
+    {
+     "name": "r=3.5 period-4 orbit",
+     "code": "{{FUNC}}\norbit = logistic_orbit(3.5, 0.1, 1000, 20)\nprint(orbit_period(orbit))",
+     "expected": "4\n"
+    },
+    {
+     "name": "return_map_pairs",
+     "code": "{{FUNC}}\nprint(return_map_pairs([1.0, 2.0, 3.0]))",
+     "expected": "[(1.0, 2.0), (2.0, 3.0)]\n"
+    },
+    {
+     "name": "r=3.3 period-2 orbit",
+     "code": "{{FUNC}}\norbit = logistic_orbit(3.3, 0.1, 1000, 20)\nprint(orbit_period(orbit))",
+     "expected": "2\n"
+    }
+   ]
+  },
+  {
+   "id": "rossler-attractor",
+   "title": "Rössler Attractor",
+   "chapterId": "classic-attractors",
+   "content": "## Rössler Attractor\n\nThe **Rössler system** (1976) is a set of three ordinary differential equations that produce one of the simplest examples of a strange attractor in 3D:\n\n$$\\dot{x} = -y - z, \\quad \\dot{y} = x + a y, \\quad \\dot{z} = b + z(x - c)$$\n\nWith the classic parameters **a = 0.2, b = 0.2, c = 5.7**, the system exhibits chaotic behaviour. The attractor looks like a band that folds back on itself — the folding mechanism is a key intuition for how chaos arises in continuous systems.\n\nIntegration via the **Euler method** (x_{n+1} = x_n + dt · ẋ_n) is the simplest numerical approach. While not the most accurate, it captures the qualitative chaotic dynamics for small enough step sizes.\n\n**Implement the following functions:**\n- `rossler_deriv(x, y, z, a, b, c)` — compute the derivatives (ẋ, ẏ, ż) of the Rössler system\n- `rossler_euler(x0, y0, z0, a, b, c, dt, steps)` — integrate using Euler's method for `steps` steps, returning the final (x, y, z)",
+   "starterCode": "def rossler_deriv(x, y, z, a, b, c):\n    # Return (dx, dy, dz) for the Rossler system\n    pass\n\ndef rossler_euler(x0, y0, z0, a, b, c, dt, steps):\n    # Euler-integrate the Rossler system, return final (x, y, z)\n    pass",
+   "solution": "def rossler_deriv(x, y, z, a, b, c):\n    dx = -y - z\n    dy = x + a * y\n    dz = b + z * (x - c)\n    return dx, dy, dz\n\ndef rossler_euler(x0, y0, z0, a, b, c, dt, steps):\n    x, y, z = x0, y0, z0\n    for _ in range(steps):\n        dx, dy, dz = rossler_deriv(x, y, z, a, b, c)\n        x += dt * dx\n        y += dt * dy\n        z += dt * dz\n    return x, y, z",
+   "tests": [
+    {
+     "name": "rossler derivative at origin",
+     "code": "{{FUNC}}\ndx,dy,dz = rossler_deriv(0.0,0.0,0.0,0.2,0.2,5.7)\nprint(dx,dy,dz)",
+     "expected": "-0.0 0.0 0.2\n"
+    },
+    {
+     "name": "zero steps returns initial",
+     "code": "{{FUNC}}\nx,y,z = rossler_euler(1.0,2.0,3.0,0.2,0.2,5.7,0.01,0)\nprint(x,y,z)",
+     "expected": "1.0 2.0 3.0\n"
+    },
+    {
+     "name": "one euler step",
+     "code": "{{FUNC}}\nx,y,z = rossler_euler(1.0,0.0,0.0,0.2,0.2,5.7,0.1,1)\nprint(round(x,4),round(y,4),round(z,4))",
+     "expected": "1.0 0.1 0.02\n"
+    },
+    {
+     "name": "rossler derivative at (1,1,1)",
+     "code": "{{FUNC}}\ndx,dy,dz = rossler_deriv(1.0,1.0,1.0,0.2,0.2,5.7)\nprint(round(dx,1),round(dy,1),round(dz,1))",
+     "expected": "-2.0 1.2 -4.5\n"
+    }
+   ]
+  },
+  {
+   "id": "duffing-oscillator",
+   "title": "Duffing Oscillator",
+   "chapterId": "classic-attractors",
+   "content": "## Duffing Oscillator\n\nThe **Duffing oscillator** is a driven nonlinear oscillator modelling a mass in a double-well potential with damping and periodic forcing:\n\n$$\\dot{x} = y, \\quad \\dot{y} = -\\delta y - \\alpha x - \\beta x^3 + \\gamma \\cos(\\omega t)$$\n\nWith parameters **δ = 0.3, α = −1, β = 1, γ = 0.5, ω = 1.2**, the system exhibits a rich variety of behaviour: periodic orbits, period-doubling cascades, and fully chaotic attractors depending on the forcing amplitude γ.\n\nThe term **−αx − βx³** creates a double-well potential (two stable equilibria). The periodic driving can kick the system from one well to the other chaotically — a model for physical phenomena from buckled beams to certain electronic circuits.\n\n**Implement the following functions:**\n- `duffing_deriv(x, y, t, delta, alpha, beta, gamma, omega)` — compute the derivatives (ẋ, ẏ) at time t\n- `duffing_euler(x0, y0, delta, alpha, beta, gamma, omega, dt, steps)` — integrate using Euler's method, advancing t by dt each step, returning final (x, y)",
+   "starterCode": "import math\n\ndef duffing_deriv(x, y, t, delta, alpha, beta, gamma, omega):\n    # Return (dx, dy) for the Duffing oscillator\n    pass\n\ndef duffing_euler(x0, y0, delta, alpha, beta, gamma, omega, dt, steps):\n    # Euler-integrate the Duffing system, return final (x, y)\n    pass",
+   "solution": "import math\n\ndef duffing_deriv(x, y, t, delta, alpha, beta, gamma, omega):\n    dx = y\n    dy = -delta * y - alpha * x - beta * x**3 + gamma * math.cos(omega * t)\n    return dx, dy\n\ndef duffing_euler(x0, y0, delta, alpha, beta, gamma, omega, dt, steps):\n    x, y, t = x0, y0, 0.0\n    for _ in range(steps):\n        dx, dy = duffing_deriv(x, y, t, delta, alpha, beta, gamma, omega)\n        x += dt * dx\n        y += dt * dy\n        t += dt\n    return x, y",
+   "tests": [
+    {
+     "name": "duffing derivative at rest",
+     "code": "{{FUNC}}\ndx,dy = duffing_deriv(0.0,0.0,0.0,0.3,-1.0,1.0,0.5,1.2)\nprint(round(dx,4), round(dy,4))",
+     "expected": "0.0 0.5\n"
+    },
+    {
+     "name": "zero steps identity",
+     "code": "{{FUNC}}\nx,y = duffing_euler(1.0,0.5,0.3,-1.0,1.0,0.5,1.2,0.01,0)\nprint(x,y)",
+     "expected": "1.0 0.5\n"
+    },
+    {
+     "name": "one step from rest",
+     "code": "{{FUNC}}\nx,y = duffing_euler(0.0,0.0,0.3,-1.0,1.0,0.5,1.2,0.1,1)\nprint(round(x,4), round(y,4))",
+     "expected": "0.0 0.05\n"
+    },
+    {
+     "name": "duffing derivative with nonzero velocity",
+     "code": "{{FUNC}}\ndx,dy = duffing_deriv(1.0,1.0,0.0,0.3,-1.0,1.0,0.5,1.2)\nprint(round(dx,4), round(dy,4))",
+     "expected": "1.0 0.2\n"
+    }
+   ]
+  },
+  {
+   "id": "henon-map",
+   "title": "Hénon Map",
+   "chapterId": "classic-attractors",
+   "content": "## Hénon Map\n\nThe **Hénon map** is a classic 2D discrete dynamical system that exhibits a strange attractor. It was introduced by Michel Hénon in 1976 as a simplified model of the Poincaré section of the Lorenz attractor.\n\n### The Map\n\nGiven a point (x, y), the next point is:\n\n```\nx_{n+1} = 1 - a·x_n² + y_n\ny_{n+1} = b·x_n\n```\n\nWith parameters **a = 1.4** and **b = 0.3**, the map produces a **strange attractor** — a fractal structure with dimension ≈ 1.26.\n\n### Properties\n\n- **Area contraction**: The Jacobian determinant is `-b`, so volumes shrink by factor `|b|` = 0.3 each step\n- **Strange attractor**: For a=1.4, b=0.3, almost all initial conditions converge to the attractor\n- **Fractal structure**: The attractor has a self-similar, layered structure\n\n### Implement the Hénon Map\n\nImplement three functions:\n1. `henon_step(x, y, a, b)` — compute one iteration\n2. `henon_iterate(x0, y0, a, b, n)` — iterate n times and return final point\n3. `henon_orbit(x0, y0, a, b, n)` — return list of x-coordinates for n iterations",
+   "starterCode": "def henon_step(x, y, a, b):\n    # Compute one step of the Hénon map\n    # x_new = 1 - a*x^2 + y\n    # y_new = b*x\n    pass\n\ndef henon_iterate(x0, y0, a, b, n):\n    # Iterate the map n times from (x0, y0)\n    # Return final (x, y)\n    pass\n\ndef henon_orbit(x0, y0, a, b, n):\n    # Return list of x values (rounded to 6 decimals) after each step\n    pass",
+   "solution": "def henon_step(x, y, a, b):\n    x_new = 1.0 - a * x * x + y\n    y_new = b * x\n    return x_new, y_new\n\ndef henon_iterate(x0, y0, a, b, n):\n    x, y = x0, y0\n    for _ in range(n):\n        x, y = henon_step(x, y, a, b)\n    return x, y\n\ndef henon_orbit(x0, y0, a, b, n):\n    xs = []\n    x, y = x0, y0\n    for _ in range(n):\n        x, y = henon_step(x, y, a, b)\n        xs.append(round(x, 6))\n    return xs",
+   "tests": [
+    {
+     "name": "henon step at origin",
+     "code": "{{FUNC}}\nprint(henon_step(0.0, 0.0, 1.4, 0.3))",
+     "expected": "(1.0, 0.0)\n"
+    },
+    {
+     "name": "henon step from (1,0)",
+     "code": "{{FUNC}}\nx, y = henon_step(1.0, 0.0, 1.4, 0.3)\nprint(round(x, 4), round(y, 4))",
+     "expected": "-0.4 0.3\n"
+    },
+    {
+     "name": "zero iterations",
+     "code": "{{FUNC}}\nprint(henon_iterate(0.5, 0.5, 1.4, 0.3, 0))",
+     "expected": "(0.5, 0.5)\n"
+    },
+    {
+     "name": "henon orbit length",
+     "code": "{{FUNC}}\nprint(len(henon_orbit(0.0, 0.0, 1.4, 0.3, 5)))",
+     "expected": "5\n"
+    }
+   ]
+  },
+  {
+   "id": "van-der-pol",
+   "title": "Van der Pol Oscillator",
+   "chapterId": "classic-attractors",
+   "content": "## Van der Pol Oscillator\n\nThe **Van der Pol oscillator** is a nonlinear oscillator with self-sustaining oscillations. It was originally developed to model vacuum tube circuits but appears throughout biology, physics, and engineering.\n\n### The Equations\n\n```\ndx/dt = y\ndy/dt = μ·(1 - x²)·y - x\n```\n\nThe parameter **μ** controls the nonlinearity:\n- **μ = 0**: Simple harmonic oscillator (no damping/driving)\n- **μ > 0**: System has a **limit cycle** — all trajectories spiral toward a stable periodic orbit\n- **Large μ**: Relaxation oscillations with sharp transitions\n\n### Limit Cycles\n\nUnlike fixed-point attractors, the Van der Pol oscillator has a **limit cycle attractor**. Regardless of initial conditions, trajectories converge to the same closed orbit in phase space. This is a hallmark of many biological oscillators (heartbeat, circadian rhythms).\n\n### Euler Integration\n\nWe use simple Euler integration with timestep dt:\n```\nx_{n+1} = x_n + dt·(dx/dt)\ny_{n+1} = y_n + dt·(dy/dt)\n```\n\n### Your Task\n\nImplement:\n1. `vdp_deriv(x, y, mu)` — compute derivatives (dx/dt, dy/dt)\n2. `vdp_euler(x0, y0, mu, dt, steps)` — integrate using Euler method\n3. `vdp_amplitude(x0, y0, mu, dt, steps, n_keep)` — find max amplitude after transients",
+   "starterCode": "def vdp_deriv(x, y, mu):\n    # Return (dx/dt, dy/dt) for Van der Pol\n    # dx/dt = y\n    # dy/dt = mu*(1 - x^2)*y - x\n    pass\n\ndef vdp_euler(x0, y0, mu, dt, steps):\n    # Integrate using Euler method for given number of steps\n    # Return final (x, y)\n    pass\n\ndef vdp_amplitude(x0, y0, mu, dt, steps, n_keep):\n    # Run 'steps' to reach steady state, then track max |x| over 'n_keep' steps\n    pass",
+   "solution": "def vdp_deriv(x, y, mu):\n    dx = y\n    dy = mu * (1.0 - x * x) * y - x\n    return dx, dy\n\ndef vdp_euler(x0, y0, mu, dt, steps):\n    x, y = x0, y0\n    for _ in range(steps):\n        dx, dy = vdp_deriv(x, y, mu)\n        x += dt * dx\n        y += dt * dy\n    return x, y\n\ndef vdp_amplitude(x0, y0, mu, dt, steps, n_keep):\n    x, y = x0, y0\n    for _ in range(steps):\n        dx, dy = vdp_deriv(x, y, mu)\n        x += dt * dx\n        y += dt * dy\n    max_x = 0.0\n    for _ in range(n_keep):\n        dx, dy = vdp_deriv(x, y, mu)\n        x += dt * dx\n        y += dt * dy\n        if abs(x) > max_x:\n            max_x = abs(x)\n    return max_x",
+   "tests": [
+    {
+     "name": "vdp deriv at origin",
+     "code": "{{FUNC}}\ndx,dy = vdp_deriv(0.0,0.0,1.0)\nprint(dx,dy)",
+     "expected": "0.0 0.0\n"
+    },
+    {
+     "name": "vdp deriv at (0,1)",
+     "code": "{{FUNC}}\ndx,dy = vdp_deriv(0.0,1.0,1.0)\nprint(dx,dy)",
+     "expected": "1.0 1.0\n"
+    },
+    {
+     "name": "zero steps identity",
+     "code": "{{FUNC}}\nx,y = vdp_euler(1.0,0.0,1.0,0.01,0)\nprint(x,y)",
+     "expected": "1.0 0.0\n"
+    },
+    {
+     "name": "one euler step from (0,1)",
+     "code": "{{FUNC}}\nx,y = vdp_euler(0.0,1.0,1.0,0.1,1)\nprint(round(x,4), round(y,4))",
+     "expected": "0.1 1.1\n"
+    }
+   ]
+  },
+  {
+   "id": "ikeda-map",
+   "title": "Ikeda Map",
+   "chapterId": "classic-attractors",
+   "content": "## Ikeda Map\n\nThe **Ikeda map** models the dynamics of light in an optical cavity (a ring laser). It was introduced by Kensuke Ikeda in 1979 and was one of the first physical systems shown to exhibit optical chaos.\n\n### The Map\n\n```\nt_n   = 0.4 - 6 / (1 + x_n² + y_n²)\nx_{n+1} = 1 + u·(x_n·cos(t_n) - y_n·sin(t_n))\ny_{n+1} = u·(x_n·sin(t_n) + y_n·cos(t_n))\n```\n\nThe parameter **u** controls the strength of the nonlinearity:\n- **u < ~0.6**: Fixed point attractor\n- **u ≈ 0.7**: Period-2 cycle\n- **u ≈ 0.9**: **Strange attractor** — chaotic dynamics\n\n### Physical Interpretation\n\n- (x, y) represents the electric field amplitude in the cavity\n- t_n is a phase shift that depends on light intensity (x² + y²)\n- The rotation by angle t_n followed by scaling by u models the round-trip\n\n### Your Task\n\nImplement:\n1. `ikeda_step(x, y, u)` — compute one step of the Ikeda map\n2. `ikeda_iterate(x0, y0, u, n)` — iterate n times, return final point",
+   "starterCode": "import math\n\ndef ikeda_step(x, y, u):\n    # Compute t = 0.4 - 6.0 / (1 + x^2 + y^2)\n    # x_new = 1 + u*(x*cos(t) - y*sin(t))\n    # y_new = u*(x*sin(t) + y*cos(t))\n    pass\n\ndef ikeda_iterate(x0, y0, u, n):\n    # Iterate n times from (x0, y0), return final (x, y)\n    pass",
+   "solution": "import math\n\ndef ikeda_step(x, y, u):\n    t = 0.4 - 6.0 / (1.0 + x*x + y*y)\n    x_new = 1.0 + u * (x * math.cos(t) - y * math.sin(t))\n    y_new = u * (x * math.sin(t) + y * math.cos(t))\n    return x_new, y_new\n\ndef ikeda_iterate(x0, y0, u, n):\n    x, y = x0, y0\n    for _ in range(n):\n        x, y = ikeda_step(x, y, u)\n    return x, y",
+   "tests": [
+    {
+     "name": "ikeda step at origin",
+     "code": "{{FUNC}}\nx,y = ikeda_step(0.0,0.0,0.9)\nprint(round(x,4),round(y,4))",
+     "expected": "1.0 0.0\n"
+    },
+    {
+     "name": "zero iterations",
+     "code": "{{FUNC}}\nx,y = ikeda_iterate(1.0,1.0,0.9,0)\nprint(x,y)",
+     "expected": "1.0 1.0\n"
+    },
+    {
+     "name": "ikeda step from (1,0)",
+     "code": "{{FUNC}}\nx,y = ikeda_step(1.0,0.0,0.9)\nprint(round(x,4),round(y,4))",
+     "expected": "0.2288 -0.464\n"
+    },
+    {
+     "name": "ikeda one iteration from origin",
+     "code": "{{FUNC}}\nx,y = ikeda_iterate(0.0,0.0,0.9,1)\nprint(round(x,4),round(y,4))",
+     "expected": "1.0 0.0\n"
+    }
+   ]
+  },
+  {
+   "id": "box-counting",
+   "title": "Box-Counting Dimension",
+   "chapterId": "fractal-geometry",
+   "content": "## Box-Counting Dimension\n\nThe **box-counting dimension** (also called Minkowski dimension) is the most practical way to measure the fractal dimension of a set. It quantifies how detail changes with scale.\n\n### Definition\n\nCover the set with boxes (intervals) of size ε. Let N(ε) be the minimum number of boxes needed. The box-counting dimension is:\n\n```\nD = lim_{ε→0} log(N(ε)) / log(1/ε)\n```\n\n### Examples\n\n| Shape | Dimension |\n|-------|-----------|\n| Point | 0 |\n| Line segment | 1 |\n| Filled square | 2 |\n| Cantor set | log(2)/log(3) ≈ 0.631 |\n| Sierpiński triangle | log(3)/log(2) ≈ 1.585 |\n\n### The Cantor Set\n\nThe **middle-thirds Cantor set** is constructed by repeatedly removing the middle third of each interval:\n- Start: [0, 1]\n- Step 1: [0, 1/3] ∪ [2/3, 1]\n- Step 2: [0, 1/9] ∪ [2/9, 1/3] ∪ [2/3, 7/9] ∪ [8/9, 1]\n- ...\n\nAfter n steps, there are 2ⁿ intervals each of length 3⁻ⁿ.\n\n### Computing Box-Counting Dimension\n\nIn practice, we estimate D as the slope of log N(ε) vs log(1/ε) using linear regression on several values of ε.\n\n### Your Task\n\nImplement:\n1. `cantor_set(n)` — return list of (a, b) intervals after n iterations\n2. `box_count_cantor(n, epsilon)` — count boxes of size epsilon covering the Cantor set\n3. `box_counting_dimension(counts, epsilons)` — estimate dimension via linear regression",
+   "starterCode": "import math\n\ndef cantor_set(n):\n    # Start with [(0.0, 1.0)]\n    # Each step: replace each (a,b) with (a, a+third) and (b-third, b)\n    # where third = (b-a)/3\n    pass\n\ndef box_count_cantor(n, epsilon):\n    # Get cantor_set(n) intervals\n    # Count distinct box indices of size epsilon that overlap any interval\n    pass\n\ndef box_counting_dimension(counts, epsilons):\n    # counts[i] = N(epsilons[i])\n    # Fit slope of log(N) vs log(1/epsilon) using least squares\n    pass",
+   "solution": "import math\n\ndef cantor_set(n):\n    intervals = [(0.0, 1.0)]\n    for _ in range(n):\n        new_intervals = []\n        for (a, b) in intervals:\n            third = (b - a) / 3.0\n            new_intervals.append((a, a + third))\n            new_intervals.append((b - third, b))\n        intervals = new_intervals\n    return intervals\n\ndef box_count_cantor(n, epsilon):\n    intervals = cantor_set(n)\n    boxes = set()\n    for (a, b) in intervals:\n        start = int(a / epsilon)\n        end = int((b - 1e-12) / epsilon)\n        for i in range(start, end + 1):\n            boxes.add(i)\n    return len(boxes)\n\ndef box_counting_dimension(counts, epsilons):\n    log_inv_eps = [math.log(1.0 / e) for e in epsilons]\n    log_n = [math.log(c) for c in counts]\n    n = len(counts)\n    mean_x = sum(log_inv_eps) / n\n    mean_y = sum(log_n) / n\n    num = sum((log_inv_eps[i] - mean_x) * (log_n[i] - mean_y) for i in range(n))\n    den = sum((log_inv_eps[i] - mean_x) ** 2 for i in range(n))\n    return num / den",
+   "tests": [
+    {
+     "name": "cantor set iteration 0",
+     "code": "{{FUNC}}\nprint(cantor_set(0))",
+     "expected": "[(0.0, 1.0)]\n"
+    },
+    {
+     "name": "cantor set iteration 1",
+     "code": "{{FUNC}}\nresult = cantor_set(1)\nprint([(round(a,4),round(b,4)) for a,b in result])",
+     "expected": "[(0.0, 0.3333), (0.6667, 1.0)]\n"
+    },
+    {
+     "name": "cantor dimension",
+     "code": "{{FUNC}}\ncounts = [box_count_cantor(8, 3**(-k)) for k in range(1,5)]\nepsilons = [3**(-k) for k in range(1,5)]\nd = box_counting_dimension(counts, epsilons)\nprint(round(d,2))",
+     "expected": "0.63\n"
+    },
+    {
+     "name": "cantor set iteration 2 has 4 intervals",
+     "code": "{{FUNC}}\nprint(len(cantor_set(2)))",
+     "expected": "4\n"
+    }
+   ]
+  },
+  {
+   "id": "correlation-dimension",
+   "title": "Correlation Dimension",
+   "chapterId": "fractal-geometry",
+   "content": "## Correlation Dimension\n\nThe **Grassberger-Procaccia correlation dimension** (D₂) is a fractal dimension that can be estimated directly from a time series, making it invaluable for analyzing real-world chaotic systems.\n\n### The Correlation Sum\n\nGiven N points from an attractor, the **correlation sum** C(r) measures the fraction of point pairs within distance r:\n\n```\nC(r) = (2 / N(N-1)) · #{pairs (i,j) with |xᵢ - xⱼ| < r}\n```\n\n### The Correlation Dimension\n\nFor a fractal set, C(r) scales as a power law:\n```\nC(r) ~ r^D₂\n```\n\nSo:\n```\nD₂ = lim_{r→0} log C(r) / log r\n```\n\nWe estimate D₂ as the slope of log C(r) vs log r.\n\n### Significance\n\n| Attractor Type | D₂ |\n|----------------|-----|\n| Fixed point | 0 |\n| Limit cycle | 1 |\n| 2-torus | 2 |\n| Lorenz attractor | ≈ 2.06 |\n| Hénon attractor | ≈ 1.22 |\n\nA **non-integer D₂** is strong evidence for a strange attractor (chaos).\n\n### Your Task\n\nImplement:\n1. `correlation_sum(points, r)` — compute C(r) for 1D points\n2. `correlation_dimension(points, r_values)` — estimate D₂ via linear regression on log-log plot",
+   "starterCode": "import math\n\ndef correlation_sum(points, r):\n    # Count pairs (i,j) with i<j where |points[i]-points[j]| < r\n    # Return count / total_pairs (or 0.0 if no pairs)\n    pass\n\ndef correlation_dimension(points, r_values):\n    # Compute correlation_sum for each r in r_values\n    # Estimate slope of log(C) vs log(r) using least squares\n    # Skip r values where C(r) = 0\n    pass",
+   "solution": "import math\n\ndef correlation_sum(points, r):\n    n = len(points)\n    count = 0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if abs(points[i] - points[j]) < r:\n                count += 1\n    total_pairs = n * (n - 1) // 2\n    return count / total_pairs if total_pairs > 0 else 0.0\n\ndef correlation_dimension(points, r_values):\n    log_r = [math.log(r) for r in r_values]\n    log_c = []\n    for r in r_values:\n        c = correlation_sum(points, r)\n        if c > 0:\n            log_c.append(math.log(c))\n        else:\n            log_c.append(float('-inf'))\n    valid = [(log_r[i], log_c[i]) for i in range(len(r_values)) if log_c[i] != float('-inf')]\n    if len(valid) < 2:\n        return 0.0\n    xs = [v[0] for v in valid]\n    ys = [v[1] for v in valid]\n    n = len(xs)\n    mean_x = sum(xs) / n\n    mean_y = sum(ys) / n\n    num = sum((xs[i] - mean_x) * (ys[i] - mean_y) for i in range(n))\n    den = sum((xs[i] - mean_x) ** 2 for i in range(n))\n    return num / den if den != 0 else 0.0",
+   "tests": [
+    {
+     "name": "correlation sum basic",
+     "code": "{{FUNC}}\npoints = [0.0, 0.5, 1.0]\nprint(round(correlation_sum(points, 0.6), 4))",
+     "expected": "0.6667\n"
+    },
+    {
+     "name": "line has dimension 1",
+     "code": "{{FUNC}}\npoints = [i/99.0 for i in range(100)]\nr_vals = [0.05, 0.1, 0.2, 0.3]\nd = correlation_dimension(points, r_vals)\nprint(round(d, 1))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "two points correlation sum",
+     "code": "{{FUNC}}\npoints = [0.0, 1.0]\nprint(correlation_sum(points, 0.5), correlation_sum(points, 2.0))",
+     "expected": "0.0 1.0\n"
+    },
+    {
+     "name": "correlation sum all pairs close",
+     "code": "{{FUNC}}\npoints = [0.1, 0.2, 0.3]\nprint(round(correlation_sum(points, 0.5), 4))",
+     "expected": "1.0\n"
+    }
+   ]
+  },
+  {
+   "id": "mandelbrot",
+   "title": "Mandelbrot Set",
+   "chapterId": "fractal-geometry",
+   "content": "## Mandelbrot Set\n\nThe **Mandelbrot set** is one of the most famous fractals in mathematics. A complex number c belongs to the set if the sequence defined by:\n\n$$z_0 = 0, \\quad z_{n+1} = z_n^2 + c$$\n\nremains **bounded** (never escapes to infinity). In practice, we check whether |z| ever exceeds 2 — if it does, the sequence will diverge to infinity.\n\nThe **escape time algorithm** counts how many iterations it takes for |z| to exceed 2. Points inside the set never escape; points outside escape after some number of steps. The number of iterations before escape gives information about how \"close to the boundary\" a point is, and is used to color the famous fractal images.\n\n**Implement the following functions:**\n- `mandelbrot_iter(cr, ci, max_iter)` — return the number of iterations before |z|² > 4, or `max_iter` if the point is in the set. The complex number c = cr + ci·i, z starts at 0.\n- `in_mandelbrot(cr, ci, max_iter)` — return `True` if the point is in the Mandelbrot set (did not escape within `max_iter` iterations)\n- `mandelbrot_grid(cr_min, cr_max, ci_min, ci_max, nx, ny, max_iter)` — count how many grid points in the given rectangle are in the Mandelbrot set",
+   "starterCode": "def mandelbrot_iter(cr, ci, max_iter):\n    # Returns number of iterations before |z|^2 > 4, or max_iter if in set\n    # z starts at (0, 0); update: zi = 2*zr*zi + ci, zr = zr^2 - zi^2 + cr\n    pass\n\ndef in_mandelbrot(cr, ci, max_iter):\n    # True if the point did not escape within max_iter iterations\n    pass\n\ndef mandelbrot_grid(cr_min, cr_max, ci_min, ci_max, nx, ny, max_iter):\n    # Count how many evenly-spaced grid points are in the Mandelbrot set\n    pass",
+   "solution": "def mandelbrot_iter(cr, ci, max_iter):\n    zr, zi = 0.0, 0.0\n    for i in range(max_iter):\n        zr2, zi2 = zr*zr, zi*zi\n        if zr2 + zi2 > 4.0:\n            return i\n        zi = 2.0 * zr * zi + ci\n        zr = zr2 - zi2 + cr\n    return max_iter\n\ndef in_mandelbrot(cr, ci, max_iter):\n    return mandelbrot_iter(cr, ci, max_iter) == max_iter\n\ndef mandelbrot_grid(cr_min, cr_max, ci_min, ci_max, nx, ny, max_iter):\n    count = 0\n    for i in range(ny):\n        ci_val = ci_min + (ci_max - ci_min) * i / (ny - 1)\n        for j in range(nx):\n            cr_val = cr_min + (cr_max - cr_min) * j / (nx - 1)\n            if in_mandelbrot(cr_val, ci_val, max_iter):\n                count += 1\n    return count",
+   "tests": [
+    {
+     "name": "origin is in set",
+     "code": "{{FUNC}}\nprint(in_mandelbrot(0.0, 0.0, 100))",
+     "expected": "True\n"
+    },
+    {
+     "name": "far point escapes quickly",
+     "code": "{{FUNC}}\nprint(mandelbrot_iter(2.0, 2.0, 100))",
+     "expected": "1\n"
+    },
+    {
+     "name": "c=-1 is in set",
+     "code": "{{FUNC}}\nprint(in_mandelbrot(-1.0, 0.0, 100))",
+     "expected": "True\n"
+    },
+    {
+     "name": "c=1 escapes",
+     "code": "{{FUNC}}\nprint(in_mandelbrot(1.0, 0.0, 100))",
+     "expected": "False\n"
+    }
+   ]
+  },
+  {
+   "id": "julia-sets",
+   "title": "Julia Sets",
+   "chapterId": "fractal-geometry",
+   "content": "## Julia Sets\n\nFor every complex constant **c**, the **Julia set** J_c is the boundary between starting points z that escape to infinity and those that remain bounded under repeated application of f(z) = z² + c.\n\nUnlike the Mandelbrot set — where c varies and z starts at 0 — for a Julia set we **fix c** and vary the starting point z. This gives a different fractal for every value of c.\n\nA key theorem connects Julia sets to the Mandelbrot set:\n- If **c is inside** the Mandelbrot set, then J_c is **connected** (one piece)\n- If **c is outside** the Mandelbrot set, then J_c is a **Cantor dust** (infinitely disconnected)\n\nThe **filled Julia set** K_c consists of all z that do not escape — the interior plus the boundary. Computing the fraction of a grid that lies in K_c gives a measure of the \"filled\" area.\n\n**Implement the following functions:**\n- `julia_iter(zr, zi, cr, ci, max_iter)` — return the escape time for starting point (zr, zi) with constant c = (cr, ci)\n- `julia_connected(cr, ci, max_iter)` — return `True` if the Julia set is connected (c is in the Mandelbrot set)\n- `julia_fill_ratio(cr, ci, zr_min, zr_max, zi_min, zi_max, n, max_iter)` — fraction of n×n grid points that do not escape",
+   "starterCode": "def julia_iter(zr, zi, cr, ci, max_iter):\n    # Returns escape time for starting point (zr, zi) with constant c=(cr, ci)\n    pass\n\ndef julia_connected(cr, ci, max_iter):\n    # Julia set is connected iff 0 does not escape under z -> z^2 + c\n    pass\n\ndef julia_fill_ratio(cr, ci, zr_min, zr_max, zi_min, zi_max, n, max_iter):\n    # Fraction of n x n grid points that do NOT escape (filled Julia set)\n    pass",
+   "solution": "def julia_iter(zr, zi, cr, ci, max_iter):\n    for i in range(max_iter):\n        zr2, zi2 = zr*zr, zi*zi\n        if zr2 + zi2 > 4.0:\n            return i\n        zi = 2.0 * zr * zi + ci\n        zr = zr2 - zi2 + cr\n    return max_iter\n\ndef julia_connected(cr, ci, max_iter):\n    return julia_iter(0.0, 0.0, cr, ci, max_iter) == max_iter\n\ndef julia_fill_ratio(cr, ci, zr_min, zr_max, zi_min, zi_max, n, max_iter):\n    count = 0\n    total = n * n\n    for i in range(n):\n        zi_val = zi_min + (zi_max - zi_min) * i / (n - 1)\n        for j in range(n):\n            zr_val = zr_min + (zr_max - zr_min) * j / (n - 1)\n            if julia_iter(zr_val, zi_val, cr, ci, max_iter) == max_iter:\n                count += 1\n    return count / total",
+   "tests": [
+    {
+     "name": "c=0 unit disk stays bounded",
+     "code": "{{FUNC}}\nprint(julia_iter(0.5, 0.0, 0.0, 0.0, 100))",
+     "expected": "100\n"
+    },
+    {
+     "name": "c=0 outside escapes",
+     "code": "{{FUNC}}\nprint(julia_iter(2.0, 0.0, 0.0, 0.0, 100))",
+     "expected": "1\n"
+    },
+    {
+     "name": "c=-1 julia is connected",
+     "code": "{{FUNC}}\nprint(julia_connected(-1.0, 0.0, 100))",
+     "expected": "True\n"
+    },
+    {
+     "name": "c=10 julia is disconnected",
+     "code": "{{FUNC}}\nprint(julia_connected(10.0, 0.0, 100))",
+     "expected": "False\n"
+    }
+   ]
+  },
+  {
+   "id": "feigenbaum",
+   "title": "Feigenbaum Constants",
+   "chapterId": "routes-to-chaos",
+   "content": "## Feigenbaum Constants\n\nOne of the most surprising discoveries in chaos theory is that the **period-doubling route to chaos** is universal — the same quantitative ratios appear in virtually every system that undergoes this transition, from logistic maps to dripping faucets to electronic circuits.\n\nAs the parameter r of the logistic map increases, the stable period doubles: 1 → 2 → 4 → 8 → … Each period-doubling occurs at a specific value r_n. The **Feigenbaum constant** δ is defined by:\n\n$$\\delta = \\lim_{n \\to \\infty} \\frac{r_n - r_{n-1}}{r_{n+1} - r_n} \\approx 4.6692$$\n\nThis constant appears universally in one-dimensional maps with a quadratic maximum. It was discovered by Mitchell Feigenbaum in 1975 and was one of the first indicators that chaos has deep mathematical structure.\n\n**Implement the following functions:**\n- `find_period(r, x0, n_transient, n_test, tol)` — find the period of the logistic map orbit at the given r value, after discarding n_transient transient iterations\n- `find_bifurcation(p_target, r_lo, r_hi, x0, n_transient, n_test, tol, n_bisect)` — find the bifurcation point where the period first reaches p_target, using bisection\n- `feigenbaum_ratio(r1, r2, r3)` — compute δ ≈ (r2 - r1) / (r3 - r2) from three consecutive bifurcation points",
+   "starterCode": "def find_period(r, x0, n_transient, n_test, tol):\n    # Iterate n_transient times to settle, then find period of orbit\n    pass\n\ndef find_bifurcation(p_target, r_lo, r_hi, x0, n_transient, n_test, tol, n_bisect):\n    # Find r where period first reaches p_target via bisection\n    pass\n\ndef feigenbaum_ratio(r1, r2, r3):\n    # Approximate delta = (r2 - r1) / (r3 - r2)\n    pass",
+   "solution": "def find_period(r, x0, n_transient, n_test, tol):\n    x = x0\n    for _ in range(n_transient):\n        x = r * x * (1.0 - x)\n    orbit = []\n    for _ in range(n_test):\n        orbit.append(x)\n        x = r * x * (1.0 - x)\n    x_ref = orbit[0]\n    for p in range(1, n_test):\n        if abs(orbit[p] - x_ref) < tol:\n            return p\n    return n_test\n\ndef find_bifurcation(p_target, r_lo, r_hi, x0, n_transient, n_test, tol, n_bisect):\n    for _ in range(n_bisect):\n        r_mid = (r_lo + r_hi) / 2.0\n        p = find_period(r_mid, x0, n_transient, n_test, tol)\n        if p >= p_target:\n            r_hi = r_mid\n        else:\n            r_lo = r_mid\n    return (r_lo + r_hi) / 2.0\n\ndef feigenbaum_ratio(r1, r2, r3):\n    return (r2 - r1) / (r3 - r2)",
+   "tests": [
+    {
+     "name": "r=2 period-1",
+     "code": "{{FUNC}}\nprint(find_period(2.0, 0.5, 500, 100, 1e-6))",
+     "expected": "1\n"
+    },
+    {
+     "name": "r=3.2 period-2",
+     "code": "{{FUNC}}\nprint(find_period(3.2, 0.5, 500, 100, 1e-6))",
+     "expected": "2\n"
+    },
+    {
+     "name": "feigenbaum ratio approximation",
+     "code": "{{FUNC}}\nratio = feigenbaum_ratio(3.0, 3.449, 3.5441)\nprint(round(ratio, 1))",
+     "expected": "4.7\n"
+    },
+    {
+     "name": "r=3.5 period-4",
+     "code": "{{FUNC}}\nprint(find_period(3.5, 0.5, 500, 100, 1e-6))",
+     "expected": "4\n"
+    }
+   ]
+  },
+  {
+   "id": "logistic-bifurcation",
+   "title": "Bifurcation Diagram",
+   "chapterId": "routes-to-chaos",
+   "content": "## Bifurcation Diagram\n\nThe **bifurcation diagram** of the logistic map is one of the most iconic images in chaos theory. It plots the long-term values of x_{n+1} = r · x_n · (1 - x_n) as r sweeps from about 2.4 to 4.\n\nAt low r, the orbit converges to a single fixed point. As r increases past 3, the fixed point becomes unstable and a period-2 cycle appears. This period doubles again at r ≈ 3.449 (period 4), then at r ≈ 3.544 (period 8), and so on, with doublings accumulating faster and faster until r ≈ 3.5699, beyond which **chaotic** behavior appears — the orbit fills a continuous interval rather than visiting a finite set of points.\n\nEmbedded within the chaotic regime are periodic **windows** — narrow bands of r where the orbit is periodic again before returning to chaos.\n\n**Implement the following functions:**\n- `logistic_attractor(r, x0, n_transient, n_keep)` — return the n_keep attractor values after discarding n_transient transients\n- `attractor_range(r, x0, n_transient, n_keep)` — return (min, max) of the attractor values\n- `count_attractor_points(r, x0, n_transient, n_keep, tol)` — count distinct attractor points (within tolerance tol)",
+   "starterCode": "def logistic_attractor(r, x0, n_transient, n_keep):\n    # Discard n_transient steps, then collect n_keep values\n    pass\n\ndef attractor_range(r, x0, n_transient, n_keep):\n    # Return (min, max) of attractor values\n    pass\n\ndef count_attractor_points(r, x0, n_transient, n_keep, tol):\n    # Count distinct attractor points within tolerance tol\n    pass",
+   "solution": "def logistic_attractor(r, x0, n_transient, n_keep):\n    x = x0\n    for _ in range(n_transient):\n        x = r * x * (1.0 - x)\n    values = []\n    for _ in range(n_keep):\n        values.append(round(x, 8))\n        x = r * x * (1.0 - x)\n    return values\n\ndef attractor_range(r, x0, n_transient, n_keep):\n    values = logistic_attractor(r, x0, n_transient, n_keep)\n    return min(values), max(values)\n\ndef count_attractor_points(r, x0, n_transient, n_keep, tol):\n    values = logistic_attractor(r, x0, n_transient, n_keep)\n    distinct = []\n    for v in values:\n        found = False\n        for d in distinct:\n            if abs(v - d) < tol:\n                found = True\n                break\n        if not found:\n            distinct.append(v)\n    return len(distinct)",
+   "tests": [
+    {
+     "name": "r=2.5 fixed point",
+     "code": "{{FUNC}}\nvals = logistic_attractor(2.5, 0.5, 1000, 10)\nprint(round(vals[0], 4))",
+     "expected": "0.6\n"
+    },
+    {
+     "name": "r=3.2 period 2",
+     "code": "{{FUNC}}\nprint(count_attractor_points(3.2, 0.5, 1000, 50, 1e-5))",
+     "expected": "2\n"
+    },
+    {
+     "name": "r=4 chaotic attractor spans wide range",
+     "code": "{{FUNC}}\nlo,hi = attractor_range(4.0, 0.1, 100, 1000)\nprint(lo < 0.1, hi > 0.9)",
+     "expected": "True True\n"
+    },
+    {
+     "name": "r=2.5 single attractor point",
+     "code": "{{FUNC}}\nprint(count_attractor_points(2.5, 0.5, 1000, 50, 1e-5))",
+     "expected": "1\n"
+    }
+   ]
+  },
+  {
+   "id": "chaos-synchronization",
+   "title": "Chaos Synchronization",
+   "chapterId": "routes-to-chaos",
+   "content": "## Chaos Synchronization\n\nIt may seem paradoxical: two chaotic systems — which are exquisitely sensitive to initial conditions — can nonetheless **synchronize** completely, with their trajectories becoming identical after some transient time.\n\nThe key mechanism is **unidirectional coupling** (master-slave). A **master** system evolves freely; a **slave** system is nudged toward the master at each step with coupling strength k:\n\n$$x_{n+1} = f(x_n) \\quad \\text{(master)}$$\n$$y_{n+1} = (1 - k)\\,f(y_n) + k\\,f(x_n) \\quad \\text{(slave)}$$\n\nWhen k = 0, the systems are independent and diverge (chaotic sensitivity). When k = 1, the slave is driven entirely by the master and synchronizes exactly after one step. For intermediate k, the slave is partially driven and may or may not synchronize depending on the Lyapunov exponent of the coupled system.\n\nThis phenomenon, discovered by Pecora and Carroll (1990), has applications in secure communications, where a message can be encoded in a chaotic signal and recovered by a synchronized receiver.\n\n**Implement the following functions:**\n- `master_slave_logistic(x0, y0, r, k, steps)` — evolve the master-slave coupled logistic maps for `steps` iterations, return (x, y)\n- `synchronization_error(x0, y0, r, k, n_transient, n_measure)` — mean |x - y| over n_measure steps after n_transient transients\n- `is_synchronized(x0, y0, r, k, n_transient, n_measure, tol)` — True if the mean sync error is below tol",
+   "starterCode": "def master_slave_logistic(x0, y0, r, k, steps):\n    # Master: x -> f(x) = r*x*(1-x)\n    # Slave: y -> (1-k)*f(y) + k*f(x)\n    pass\n\ndef synchronization_error(x0, y0, r, k, n_transient, n_measure):\n    # Mean |x - y| over n_measure steps after n_transient transients\n    pass\n\ndef is_synchronized(x0, y0, r, k, n_transient, n_measure, tol):\n    # True if synchronization_error < tol\n    pass",
+   "solution": "def master_slave_logistic(x0, y0, r, k, steps):\n    x, y = x0, y0\n    for _ in range(steps):\n        fx = r * x * (1.0 - x)\n        fy = r * y * (1.0 - y)\n        x_new = fx\n        y_new = (1.0 - k) * fy + k * fx\n        x, y = x_new, y_new\n    return x, y\n\ndef synchronization_error(x0, y0, r, k, n_transient, n_measure):\n    x, y = master_slave_logistic(x0, y0, r, k, n_transient)\n    total = 0.0\n    for _ in range(n_measure):\n        fx = r * x * (1.0 - x)\n        fy = r * y * (1.0 - y)\n        x_new = fx\n        y_new = (1.0 - k) * fy + k * fx\n        x, y = x_new, y_new\n        total += abs(x - y)\n    return total / n_measure\n\ndef is_synchronized(x0, y0, r, k, n_transient, n_measure, tol):\n    err = synchronization_error(x0, y0, r, k, n_transient, n_measure)\n    return err < tol",
+   "tests": [
+    {
+     "name": "no coupling no sync",
+     "code": "{{FUNC}}\nprint(is_synchronized(0.1, 0.7, 4.0, 0.0, 500, 100, 1e-6))",
+     "expected": "False\n"
+    },
+    {
+     "name": "full coupling synchronizes",
+     "code": "{{FUNC}}\nprint(is_synchronized(0.1, 0.7, 4.0, 1.0, 200, 100, 1e-6))",
+     "expected": "True\n"
+    },
+    {
+     "name": "stronger coupling lower error",
+     "code": "{{FUNC}}\nerr_weak = synchronization_error(0.1, 0.7, 4.0, 0.1, 100, 50)\nerr_strong = synchronization_error(0.1, 0.7, 4.0, 0.8, 100, 50)\nprint(err_strong < err_weak)",
+     "expected": "True\n"
+    },
+    {
+     "name": "same initial conditions zero error",
+     "code": "{{FUNC}}\nerr = synchronization_error(0.3, 0.3, 4.0, 0.0, 100, 50)\nprint(round(err, 6))",
+     "expected": "0.0\n"
+    }
+   ]
+  }
+ ]
+}

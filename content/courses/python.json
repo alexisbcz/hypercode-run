@@ -1,0 +1,487 @@
+{
+ "id": "python",
+ "title": "Python",
+ "description": "PythonLearn Python from the ground up. Master strings, lists, dictionaries, OOP, generators, and the standard library — the language powering AI, data science, and web development.",
+ "icon": "<svg viewBox=\"0 0 24 24\" class=\"w-8 h-8\"><path d=\"M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.007 2.752h5.814v.826H3.9S0 5.789 0 11.969c0 6.18 3.403 5.96 3.403 5.96h2.031v-2.867s-.109-3.402 3.35-3.402h5.762s3.24.052 3.24-3.13V3.19S18.28 0 11.914 0zm-3.2 1.848a1.047 1.047 0 1 1 0 2.094 1.046 1.046 0 0 1 0-2.094z\" fill=\"#387EB8\"></path><path d=\"M12.086 24c6.094 0 5.714-2.656 5.714-2.656l-.007-2.752h-5.814v-.826h8.121S24 18.211 24 12.031c0-6.18-3.403-5.96-3.403-5.96h-2.031v2.867s.109 3.402-3.35 3.402H9.454s-3.24-.052-3.24 3.13V17.81S5.72 24 12.086 24zm3.2-1.848a1.047 1.047 0 1 1 0-2.094 1.046 1.046 0 0 1 0 2.094z\" fill=\"#FFE052\"></path></svg>",
+ "language": "python",
+ "runtimeLabel": "Pyodide",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "foundations",
+   "title": "Foundations"
+  },
+  {
+   "id": "control-and-iteration",
+   "title": "Control & Iteration"
+  },
+  {
+   "id": "object-oriented",
+   "title": "Object-Oriented Programming"
+  },
+  {
+   "id": "advanced",
+   "title": "Advanced Python"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Python?\n\nPython is the most popular programming language in the world. It powers artificial intelligence, data science, web development, automation, and scientific computing. Its philosophy — \"there should be one obvious way to do it\" — makes it readable and maintainable at scale.\n\n- **Readable syntax** -- Python reads almost like English. No semicolons, no braces, indentation defines structure.\n- **Dynamically typed** -- No type declarations. Faster to write, easier to prototype.\n- **Batteries included** -- A massive standard library covers HTTP, JSON, CSV, regular expressions, testing, and much more.\n- **Huge ecosystem** -- PyPI hosts over 500,000 packages: NumPy, Pandas, Django, Flask, FastAPI, TensorFlow, PyTorch.\n- **Interactive** -- Python's REPL and Jupyter notebooks make exploration fast and visual.\n\n## The Story\n\nPython was created by Guido van Rossum, who started working on it in December 1989 as a hobby project during the Christmas holidays. He wanted a language that bridged the gap between C and shell scripting — powerful yet easy to use. Python 1.0 was released in 1994.\n\nPython 2 and Python 3 coexisted for years, but Python 2 reached end-of-life in 2020. All modern Python is Python 3. The language is governed by the Python Software Foundation and maintained by a global community of contributors.\n\nPython's name comes not from the snake, but from Monty Python's Flying Circus. The language has always had a sense of humor — the canonical package installer is called `pip`, and the Zen of Python (`import this`) includes aphorisms like \"Readability counts.\"\n\n## What You Will Learn\n\nIn this course you will master:\n\n- **Foundations**: variables, strings, numbers, lists, and dictionaries\n- **Control flow**: if/elif/else, for loops, while loops, break/continue\n- **Functions**: arguments, defaults, `*args`, `**kwargs`, higher-order functions, lambdas\n- **Comprehensions**: list, dict, and set comprehensions\n- **Object-oriented programming**: classes, inheritance, dunder methods\n- **Error handling**: try/except/finally, raising exceptions\n- **Generators**: lazy evaluation, infinite sequences, `yield`\n- **Standard library**: `collections`, `itertools`, `functools`\n- **Recursion**: base cases, recursive cases, memoization\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## What to Explore Next\n\n### Web Development\n- **FastAPI** -- Modern, fast Python web framework. Automatic API docs, type hints, async support. The fastest-growing Python web framework. [fastapi.tiangolo.com](https://fastapi.tiangolo.com/)\n- **Django** -- The batteries-included framework. ORM, admin panel, auth, templates. Great for full-stack apps. [djangoproject.com](https://www.djangoproject.com/)\n- **Flask** -- Lightweight WSGI framework. Start small, add only what you need.\n\n### Data Science & AI\n- **NumPy** -- Fast multi-dimensional arrays and linear algebra. The foundation of the scientific Python stack.\n- **Pandas** -- DataFrames for data manipulation and analysis. Read CSV, SQL, Excel; filter, group, aggregate.\n- **Matplotlib / Seaborn** -- Data visualization.\n- **scikit-learn** -- Machine learning: classification, regression, clustering, pipelines.\n- **PyTorch / TensorFlow** -- Deep learning frameworks for building neural networks.\n\n### Advanced Python\n- **async/await** -- Asyncio for concurrent I/O without threads. Powerful for web servers and network clients.\n- **Type hints + mypy** -- Static type checking in Python. Catches bugs at development time.\n- **Decorators and metaclasses** -- Advanced metaprogramming patterns.\n- **Dataclasses** -- `@dataclass` reduces boilerplate for data-holding classes.\n\n### Resources\n- [The Python Tutorial](https://docs.python.org/3/tutorial/) — Official Python docs, comprehensive and well-written.\n- [Real Python](https://realpython.com/) — Practical tutorials on all aspects of Python.\n- [Python Cookbook](https://www.oreilly.com/library/view/python-cookbook-3rd/9781449357337/) by David Beazley — Advanced recipes and idioms.\n- [Fluent Python](https://www.oreilly.com/library/view/fluent-python-2nd/9781492056348/) by Luciano Ramalho — Deep dive into Python's data model.\n- [PyPI](https://pypi.org/) — The Python Package Index. Find packages for any task.\n"
+ },
+ "lessons": [
+  {
+   "id": "hello-python",
+   "title": "Hello Python",
+   "chapterId": "foundations",
+   "content": "## Hello Python\n\nPython is a high-level, dynamically typed language famous for its readable syntax. There are no semicolons, no braces — indentation defines structure.\n\n### print()\n\n```python\nprint(\"Hello, world!\")\nprint(42)\nprint(3.14)\nprint(True)\n```\n\n### Variables\n\nPython infers types automatically. No declarations needed.\n\n```python\nname = \"Alice\"\nage = 30\nheight = 1.75\nactive = True\n```\n\n### f-strings\n\nThe cleanest way to embed variables in strings (Python 3.6+):\n\n```python\nname = \"Alice\"\nage = 30\nprint(f\"My name is {name} and I am {age} years old.\")\n```\n\n### Multiple Values\n\n`print()` accepts multiple arguments separated by commas, joined with spaces by default:\n\n```python\nprint(\"Score:\", 42, \"/ 100\")\n# Score: 42 / 100\n```\n\n### Your Task\n\nImplement `greet(name)` that prints `Hello, {name}!` on one line.",
+   "starterCode": "def greet(name):\n    # Print \"Hello, {name}!\" using an f-string\n    pass\n\ngreet(\"Alice\")\ngreet(\"World\")\n",
+   "solution": "def greet(name):\n    print(f\"Hello, {name}!\")\n\ngreet(\"Alice\")\ngreet(\"World\")\n",
+   "tests": [
+    {
+     "name": "greet prints Hello, Alice!",
+     "code": "{{FUNC}}\ngreet(\"Alice\")",
+     "expected": "Hello, Alice!\n"
+    },
+    {
+     "name": "greet prints Hello, World!",
+     "code": "{{FUNC}}\ngreet(\"World\")",
+     "expected": "Hello, World!\n"
+    },
+    {
+     "name": "greet with single-word name",
+     "code": "{{FUNC}}\ngreet(\"Bob\")",
+     "expected": "Hello, Bob!\n"
+    },
+    {
+     "name": "greet with multi-word name",
+     "code": "{{FUNC}}\ngreet(\"John Doe\")",
+     "expected": "Hello, John Doe!\n"
+    }
+   ]
+  },
+  {
+   "id": "strings",
+   "title": "Strings",
+   "chapterId": "foundations",
+   "content": "## Strings\n\nPython strings are immutable sequences of Unicode characters. They come with a rich set of built-in methods.\n\n### Common Methods\n\n```python\ns = \"  Hello, World!  \"\ns.upper()        # \"  HELLO, WORLD!  \"\ns.lower()        # \"  hello, world!  \"\ns.strip()        # \"Hello, World!\"\ns.replace(\"World\", \"Python\")  # \"  Hello, Python!  \"\ns.split(\", \")    # [\"  Hello\", \"World!  \"]\n\", \".join([\"a\", \"b\", \"c\"])    # \"a, b, c\"\n```\n\n### Slicing\n\n```python\ns = \"Python\"\ns[0]     # \"P\"\ns[-1]    # \"n\"\ns[1:4]   # \"yth\"\ns[::-1]  # \"nohtyP\"  (reversed)\n```\n\n### Testing Content\n\n```python\n\"hello\".startswith(\"he\")  # True\n\"hello\".endswith(\"lo\")    # True\n\"ell\" in \"hello\"          # True\n\"hello\".isdigit()         # False\n\"123\".isdigit()           # True\n```\n\n### len() and count()\n\n```python\nlen(\"hello\")          # 5\n\"hello\".count(\"l\")   # 2\n```\n\n### Your Task\n\nImplement `is_palindrome(s)` that:\n- Lowercases and strips `s`\n- Returns `True` if the string reads the same forwards and backwards, `False` otherwise",
+   "starterCode": "def is_palindrome(s):\n    # Lowercase, strip, then check if s == reversed s\n    pass\n\nprint(is_palindrome(\"racecar\"))\nprint(is_palindrome(\"hello\"))\nprint(is_palindrome(\"  Madam  \"))\n",
+   "solution": "def is_palindrome(s):\n    cleaned = s.strip().lower()\n    return cleaned == cleaned[::-1]\n\nprint(is_palindrome(\"racecar\"))\nprint(is_palindrome(\"hello\"))\nprint(is_palindrome(\"  Madam  \"))\n",
+   "tests": [
+    {
+     "name": "racecar is a palindrome",
+     "code": "{{FUNC}}\nprint(is_palindrome(\"racecar\"))",
+     "expected": "True\n"
+    },
+    {
+     "name": "hello is not a palindrome",
+     "code": "{{FUNC}}\nprint(is_palindrome(\"hello\"))",
+     "expected": "False\n"
+    },
+    {
+     "name": "case-insensitive: Madam",
+     "code": "{{FUNC}}\nprint(is_palindrome(\"Madam\"))",
+     "expected": "True\n"
+    },
+    {
+     "name": "strips whitespace: ' level '",
+     "code": "{{FUNC}}\nprint(is_palindrome(\"  level  \"))",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "numbers",
+   "title": "Numbers",
+   "chapterId": "foundations",
+   "content": "## Numbers\n\nPython has three built-in number types: `int`, `float`, and `complex`.\n\n### Integer Operations\n\n```python\n10 + 3   # 13\n10 - 3   # 7\n10 * 3   # 30\n10 / 3   # 3.3333...  (float division)\n10 // 3  # 3          (floor division)\n10 % 3   # 1          (modulo / remainder)\n2 ** 10  # 1024       (exponentiation)\n```\n\n### abs(), round(), min(), max()\n\n```python\nabs(-5)        # 5\nround(3.7)     # 4\nround(3.14159, 2)  # 3.14\nmin(3, 1, 4)   # 1\nmax(3, 1, 4)   # 4\n```\n\n### Type Conversion\n\n```python\nint(\"42\")     # 42\nfloat(\"3.14\") # 3.14\nstr(100)      # \"100\"\n```\n\n### The math Module\n\n```python\nimport math\nmath.sqrt(16)  # 4.0\nmath.floor(3.9)  # 3\nmath.ceil(3.1)   # 4\nmath.pi          # 3.14159...\n```\n\n### Your Task\n\nImplement `is_prime(n)` that returns `True` if `n` is a prime number, `False` otherwise.\n\nA prime is a number greater than 1 with no divisors other than 1 and itself. A fast check: test divisors only up to `√n`.",
+   "starterCode": "import math\n\ndef is_prime(n):\n    if n < 2:\n        return False\n    # Check divisors from 2 to sqrt(n)\n    pass\n\nprint(is_prime(2))\nprint(is_prime(7))\nprint(is_prime(9))\nprint(is_prime(1))\n",
+   "solution": "import math\n\ndef is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, int(math.sqrt(n)) + 1):\n        if n % i == 0:\n            return False\n    return True\n\nprint(is_prime(2))\nprint(is_prime(7))\nprint(is_prime(9))\nprint(is_prime(1))\n",
+   "tests": [
+    {
+     "name": "2 is prime",
+     "code": "{{FUNC}}\nprint(is_prime(2))",
+     "expected": "True\n"
+    },
+    {
+     "name": "7 is prime",
+     "code": "{{FUNC}}\nprint(is_prime(7))",
+     "expected": "True\n"
+    },
+    {
+     "name": "9 is not prime",
+     "code": "{{FUNC}}\nprint(is_prime(9))",
+     "expected": "False\n"
+    },
+    {
+     "name": "1 is not prime",
+     "code": "{{FUNC}}\nprint(is_prime(1))",
+     "expected": "False\n"
+    }
+   ]
+  },
+  {
+   "id": "lists",
+   "title": "Lists",
+   "chapterId": "foundations",
+   "content": "## Lists\n\nA Python list is an ordered, mutable sequence of any type. Lists are created with square brackets.\n\n### Creating and Accessing\n\n```python\nnums = [3, 1, 4, 1, 5]\nnums[0]   # 3\nnums[-1]  # 5\nnums[1:3] # [1, 4]\n```\n\n### Mutating Lists\n\n```python\nnums.append(9)       # add to end\nnums.insert(0, 0)    # insert at index\nnums.pop()           # remove last\nnums.pop(0)          # remove at index\nnums.remove(1)       # remove first occurrence of value\nnums.sort()          # sort in-place\nnums.reverse()       # reverse in-place\n```\n\n### Useful Built-ins\n\n```python\nlen([1, 2, 3])       # 3\nsum([1, 2, 3])       # 6\nmin([3, 1, 2])       # 1\nmax([3, 1, 2])       # 3\nsorted([3, 1, 2])    # [1, 2, 3]  (returns new list)\nlist(range(5))       # [0, 1, 2, 3, 4]\n```\n\n### Checking Membership\n\n```python\n3 in [1, 2, 3]   # True\n4 in [1, 2, 3]   # False\n```\n\n### Your Task\n\nImplement `two_sum(nums, target)` that:\n- Returns `True` if any two distinct elements in `nums` sum to `target`\n- Returns `False` otherwise\n\nHint: use a **set** to track which numbers you've seen. A set is an unordered collection of unique elements — created with `set()` — that supports O(1) lookups via `in`, and `.add()` to insert elements. (Sets also support operations like `|` for union and `&` for intersection.)",
+   "starterCode": "def two_sum(nums, target):\n    # Return True if any two distinct elements sum to target\n    pass\n\nprint(two_sum([2, 7, 11, 15], 9))\nprint(two_sum([1, 2, 3], 10))\nprint(two_sum([3, 3], 6))\n",
+   "solution": "def two_sum(nums, target):\n    seen = set()\n    for n in nums:\n        if target - n in seen:\n            return True\n        seen.add(n)\n    return False\n\nprint(two_sum([2, 7, 11, 15], 9))\nprint(two_sum([1, 2, 3], 10))\nprint(two_sum([3, 3], 6))\n",
+   "tests": [
+    {
+     "name": "[2,7,11,15] target=9 → True",
+     "code": "{{FUNC}}\nprint(two_sum([2, 7, 11, 15], 9))",
+     "expected": "True\n"
+    },
+    {
+     "name": "[1,2,3] target=10 → False",
+     "code": "{{FUNC}}\nprint(two_sum([1, 2, 3], 10))",
+     "expected": "False\n"
+    },
+    {
+     "name": "[3,3] target=6 → True",
+     "code": "{{FUNC}}\nprint(two_sum([3, 3], 6))",
+     "expected": "True\n"
+    },
+    {
+     "name": "[] target=0 → False",
+     "code": "{{FUNC}}\nprint(two_sum([], 0))",
+     "expected": "False\n"
+    }
+   ]
+  },
+  {
+   "id": "dictionaries",
+   "title": "Dictionaries",
+   "chapterId": "foundations",
+   "content": "## Dictionaries\n\nA Python dictionary stores key-value pairs. Keys must be hashable (strings, numbers, tuples). Dictionaries preserve insertion order since Python 3.7.\n\n### Creating and Accessing\n\n```python\nperson = {\"name\": \"Alice\", \"age\": 30}\nperson[\"name\"]          # \"Alice\"\nperson.get(\"age\")       # 30\nperson.get(\"email\", \"\") # \"\" (default if missing)\n```\n\n### Mutating\n\n```python\nperson[\"email\"] = \"alice@example.com\"  # add/update\ndel person[\"age\"]                       # delete key\n```\n\n### Iterating\n\n```python\nfor key in person:              # iterate keys\nfor key, val in person.items(): # iterate pairs\nfor val in person.values():     # iterate values\n```\n\n### Useful Methods\n\n```python\nperson.keys()    # dict_keys(['name', 'email'])\nperson.values()  # dict_values(['Alice', 'alice@...'])\nperson.items()   # dict_items([('name', 'Alice'), ...])\n\"name\" in person # True\n```\n\n### setdefault and defaultdict\n\n```python\nd = {}\nd.setdefault(\"count\", 0)  # set only if missing\nd[\"count\"] += 1\n```\n\n### Your Task\n\nImplement `word_count(text)` that returns a dictionary mapping each word to how many times it appears in `text`. Words are separated by spaces; treat them case-insensitively (lowercase all words).",
+   "starterCode": "def word_count(text):\n    counts = {}\n    # Split text into words, lowercase each, count occurrences\n    return counts\n\ncounts = word_count(\"the cat sat on the mat the cat\")\nprint(counts[\"the\"])\nprint(counts[\"cat\"])\nprint(counts[\"sat\"])\n",
+   "solution": "def word_count(text):\n    counts = {}\n    for word in text.lower().split():\n        counts[word] = counts.get(word, 0) + 1\n    return counts\n\ncounts = word_count(\"the cat sat on the mat the cat\")\nprint(counts[\"the\"])\nprint(counts[\"cat\"])\nprint(counts[\"sat\"])\n",
+   "tests": [
+    {
+     "name": "'the' appears 3 times",
+     "code": "{{FUNC}}\nc = word_count(\"the cat sat on the mat the cat\")\nprint(c[\"the\"])",
+     "expected": "3\n"
+    },
+    {
+     "name": "'cat' appears 2 times",
+     "code": "{{FUNC}}\nc = word_count(\"the cat sat on the mat the cat\")\nprint(c[\"cat\"])",
+     "expected": "2\n"
+    },
+    {
+     "name": "case-insensitive: 'Hello hello'",
+     "code": "{{FUNC}}\nc = word_count(\"Hello hello HELLO\")\nprint(c[\"hello\"])",
+     "expected": "3\n"
+    },
+    {
+     "name": "single word",
+     "code": "{{FUNC}}\nc = word_count(\"python\")\nprint(c[\"python\"])",
+     "expected": "1\n"
+    }
+   ]
+  },
+  {
+   "id": "control-flow",
+   "title": "Control Flow",
+   "chapterId": "control-and-iteration",
+   "content": "## Control Flow\n\nPython uses indentation to define blocks. There are no braces or `begin/end` keywords.\n\n### if / elif / else\n\n```python\nx = 42\nif x > 100:\n    print(\"big\")\nelif x > 10:\n    print(\"medium\")\nelse:\n    print(\"small\")\n```\n\n### Comparison Operators\n\n```python\nx == y   # equal\nx != y   # not equal\nx < y    # less than\nx > y    # greater than\nx <= y   # less than or equal\nx >= y   # greater than or equal\n```\n\n### Logical Operators\n\n```python\nTrue and False  # False\nTrue or False   # True\nnot True        # False\n```\n\n### Ternary Expression\n\n```python\nlabel = \"even\" if n % 2 == 0 else \"odd\"\n```\n\n### match (Python 3.10+)\n\n```python\nmatch command:\n    case \"quit\":\n        quit()\n    case \"help\":\n        show_help()\n    case _:\n        print(\"unknown command\")\n```\n\n### Your Task\n\nImplement `fizzbuzz(n)` that returns:\n- `\"FizzBuzz\"` if `n` is divisible by both 3 and 5\n- `\"Fizz\"` if divisible by 3\n- `\"Buzz\"` if divisible by 5\n- The string representation of `n` otherwise",
+   "starterCode": "def fizzbuzz(n):\n    # Return \"FizzBuzz\", \"Fizz\", \"Buzz\", or str(n)\n    pass\n\nprint(fizzbuzz(15))\nprint(fizzbuzz(9))\nprint(fizzbuzz(10))\nprint(fizzbuzz(7))\n",
+   "solution": "def fizzbuzz(n):\n    if n % 15 == 0:\n        return \"FizzBuzz\"\n    elif n % 3 == 0:\n        return \"Fizz\"\n    elif n % 5 == 0:\n        return \"Buzz\"\n    else:\n        return str(n)\n\nprint(fizzbuzz(15))\nprint(fizzbuzz(9))\nprint(fizzbuzz(10))\nprint(fizzbuzz(7))\n",
+   "tests": [
+    {
+     "name": "15 → FizzBuzz",
+     "code": "{{FUNC}}\nprint(fizzbuzz(15))",
+     "expected": "FizzBuzz\n"
+    },
+    {
+     "name": "9 → Fizz",
+     "code": "{{FUNC}}\nprint(fizzbuzz(9))",
+     "expected": "Fizz\n"
+    },
+    {
+     "name": "10 → Buzz",
+     "code": "{{FUNC}}\nprint(fizzbuzz(10))",
+     "expected": "Buzz\n"
+    },
+    {
+     "name": "7 → '7'",
+     "code": "{{FUNC}}\nprint(fizzbuzz(7))",
+     "expected": "7\n"
+    }
+   ]
+  },
+  {
+   "id": "loops",
+   "title": "Loops",
+   "chapterId": "control-and-iteration",
+   "content": "## Loops\n\nPython has `for` and `while` loops. `for` iterates over any iterable.\n\n### for Loop\n\n```python\nfor i in range(5):         # 0, 1, 2, 3, 4\n    print(i)\n\nfor item in [\"a\", \"b\"]:   # iterate a list\n    print(item)\n\nfor i, v in enumerate([\"a\", \"b\"]):  # index + value\n    print(i, v)\n```\n\n### range()\n\n```python\nrange(5)        # 0, 1, 2, 3, 4\nrange(1, 6)     # 1, 2, 3, 4, 5\nrange(0, 10, 2) # 0, 2, 4, 6, 8\nrange(5, 0, -1) # 5, 4, 3, 2, 1\n```\n\n### while Loop\n\n```python\nn = 10\nwhile n > 0:\n    print(n)\n    n //= 2\n```\n\n### break and continue\n\n```python\nfor i in range(10):\n    if i == 5:\n        break      # exit loop\n    if i % 2 == 0:\n        continue   # skip to next iteration\n    print(i)\n```\n\n### Your Task\n\nImplement `collatz(n)` that:\n- Returns the length of the Collatz sequence starting from `n`\n- The sequence: if `n` is even, next = `n // 2`; if odd, next = `3 * n + 1`; stop when `n == 1`\n- Count `n` itself as the first step\n\nExample: `collatz(6)` → 6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1 → length **9**",
+   "starterCode": "def collatz(n):\n    # Count steps in Collatz sequence from n to 1 (inclusive)\n    length = 1\n    while n != 1:\n        # Apply collatz rule\n        pass\n    return length\n\nprint(collatz(1))\nprint(collatz(6))\nprint(collatz(27))\n",
+   "solution": "def collatz(n):\n    length = 1\n    while n != 1:\n        if n % 2 == 0:\n            n = n // 2\n        else:\n            n = 3 * n + 1\n        length += 1\n    return length\n\nprint(collatz(1))\nprint(collatz(6))\nprint(collatz(27))\n",
+   "tests": [
+    {
+     "name": "collatz(1) = 1",
+     "code": "{{FUNC}}\nprint(collatz(1))",
+     "expected": "1\n"
+    },
+    {
+     "name": "collatz(6) = 9",
+     "code": "{{FUNC}}\nprint(collatz(6))",
+     "expected": "9\n"
+    },
+    {
+     "name": "collatz(4) = 3",
+     "code": "{{FUNC}}\nprint(collatz(4))",
+     "expected": "3\n"
+    },
+    {
+     "name": "collatz(27) = 112",
+     "code": "{{FUNC}}\nprint(collatz(27))",
+     "expected": "112\n"
+    }
+   ]
+  },
+  {
+   "id": "functions",
+   "title": "Functions",
+   "chapterId": "control-and-iteration",
+   "content": "## Functions\n\nFunctions are first-class objects in Python — they can be passed as arguments, returned from other functions, and stored in variables.\n\n### def and return\n\n```python\ndef add(a, b):\n    return a + b\n\nresult = add(3, 4)  # 7\n```\n\n### Default Arguments\n\n```python\ndef greet(name, greeting=\"Hello\"):\n    return f\"{greeting}, {name}!\"\n\ngreet(\"Alice\")           # \"Hello, Alice!\"\ngreet(\"Bob\", \"Hi\")       # \"Hi, Bob!\"\n```\n\n### *args and **kwargs\n\n```python\ndef total(*args):        # collects positional args into tuple\n    return sum(args)\n\ndef info(**kwargs):      # collects keyword args into dict\n    for k, v in kwargs.items():\n        print(f\"{k}: {v}\")\n\ntotal(1, 2, 3)           # 6\ninfo(name=\"Alice\", age=30)\n```\n\n### Functions as Arguments\n\n```python\ndef apply(f, x):\n    return f(x)\n\napply(abs, -5)           # 5\napply(str.upper, \"hi\")   # \"HI\"\n```\n\n### Lambda\n\n```python\ndouble = lambda x: x * 2\ndouble(4)  # 8\n```\n\n### Your Task\n\nImplement `apply_twice(f, x)` that applies function `f` to `x` twice: `f(f(x))`.",
+   "starterCode": "def apply_twice(f, x):\n    # Apply f to x, then apply f again to the result\n    pass\n\ndouble = lambda x: x * 2\nadd_ten = lambda x: x + 10\n\nprint(apply_twice(double, 3))\nprint(apply_twice(add_ten, 5))\nprint(apply_twice(str.upper, \"hello\"))\n",
+   "solution": "def apply_twice(f, x):\n    return f(f(x))\n\ndouble = lambda x: x * 2\nadd_ten = lambda x: x + 10\n\nprint(apply_twice(double, 3))\nprint(apply_twice(add_ten, 5))\nprint(apply_twice(str.upper, \"hello\"))\n",
+   "tests": [
+    {
+     "name": "apply_twice(double, 3) = 12",
+     "code": "{{FUNC}}\ndouble = lambda x: x * 2\nprint(apply_twice(double, 3))",
+     "expected": "12\n"
+    },
+    {
+     "name": "apply_twice(add_ten, 5) = 25",
+     "code": "{{FUNC}}\nadd_ten = lambda x: x + 10\nprint(apply_twice(add_ten, 5))",
+     "expected": "25\n"
+    },
+    {
+     "name": "apply_twice with str.upper (idempotent)",
+     "code": "{{FUNC}}\nprint(apply_twice(str.upper, \"hello\"))",
+     "expected": "HELLO\n"
+    },
+    {
+     "name": "apply_twice(negate, 7) = 7",
+     "code": "{{FUNC}}\nnegate = lambda x: -x\nprint(apply_twice(negate, 7))",
+     "expected": "7\n"
+    }
+   ]
+  },
+  {
+   "id": "comprehensions",
+   "title": "Comprehensions",
+   "chapterId": "control-and-iteration",
+   "content": "## Comprehensions\n\nComprehensions are a concise, Pythonic way to build collections from iterables.\n\n### List Comprehension\n\n```python\nsquares = [x**2 for x in range(10)]\n# [0, 1, 4, 9, 16, 25, 36, 49, 64, 81]\n\nevens = [x for x in range(20) if x % 2 == 0]\n# [0, 2, 4, 6, 8, 10, 12, 14, 16, 18]\n```\n\n### Dict Comprehension\n\n```python\nwords = [\"hello\", \"world\", \"python\"]\nlengths = {w: len(w) for w in words}\n# {'hello': 5, 'world': 5, 'python': 6}\n```\n\n### Set Comprehension\n\nA **set** is an unordered collection of unique elements. Using `{}` with a comprehension builds a set instead of a list — duplicates are automatically removed. Sets also support operations like `|` (union), `&` (intersection), and `-` (difference).\n\n```python\nunique_lens = {len(w) for w in words}\n# {5, 6}\n```\n\n### Nested Comprehension\n\n```python\nmatrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nflat = [x for row in matrix for x in row]\n# [1, 2, 3, 4, 5, 6, 7, 8, 9]\n```\n\n### When to Use\n\nComprehensions shine for simple transformations and filters. For complex logic, a regular `for` loop is more readable.\n\n### Your Task\n\nImplement `primes_up_to(n)` that returns a sorted list of all prime numbers from 2 to `n` (inclusive), using a list comprehension with a helper or direct logic.",
+   "starterCode": "def primes_up_to(n):\n    # Return a list of all primes from 2 to n inclusive\n    # Hint: a number p is prime if no integer from 2 to p-1 divides it\n    pass\n\nprint(primes_up_to(10))\nprint(primes_up_to(20))\nprint(len(primes_up_to(100)))\n",
+   "solution": "def primes_up_to(n):\n    return [p for p in range(2, n + 1)\n            if all(p % d != 0 for d in range(2, p))]\n\nprint(primes_up_to(10))\nprint(primes_up_to(20))\nprint(len(primes_up_to(100)))\n",
+   "tests": [
+    {
+     "name": "primes_up_to(10)",
+     "code": "{{FUNC}}\nprint(primes_up_to(10))",
+     "expected": "[2, 3, 5, 7]\n"
+    },
+    {
+     "name": "primes_up_to(2)",
+     "code": "{{FUNC}}\nprint(primes_up_to(2))",
+     "expected": "[2]\n"
+    },
+    {
+     "name": "primes_up_to(1) is empty",
+     "code": "{{FUNC}}\nprint(primes_up_to(1))",
+     "expected": "[]\n"
+    },
+    {
+     "name": "25 primes up to 100",
+     "code": "{{FUNC}}\nprint(len(primes_up_to(100)))",
+     "expected": "25\n"
+    }
+   ]
+  },
+  {
+   "id": "classes",
+   "title": "Classes",
+   "chapterId": "object-oriented",
+   "content": "## Classes\n\nPython is fully object-oriented. A class defines a blueprint for objects — bundling data (attributes) and behavior (methods).\n\n### Defining a Class\n\n```python\nclass Dog:\n    def __init__(self, name, breed):  # constructor\n        self.name = name              # instance attribute\n        self.breed = breed\n\n    def bark(self):\n        return f\"{self.name} says: Woof!\"\n\n    def __repr__(self):               # string representation\n        return f\"Dog({self.name!r}, {self.breed!r})\"\n```\n\n### Creating Instances\n\n```python\nrex = Dog(\"Rex\", \"German Shepherd\")\nrex.bark()   # \"Rex says: Woof!\"\nrex.name     # \"Rex\"\nprint(rex)   # Dog('Rex', 'German Shepherd')\n```\n\n### Special Methods (Dunder Methods)\n\n```python\n__init__   # constructor\n__repr__   # developer-friendly string\n__str__    # user-friendly string\n__len__    # len() support\n__eq__     # == comparison\n__lt__     # < comparison\n```\n\n### Class vs Instance Attributes\n\n```python\nclass Counter:\n    total = 0          # class attribute (shared)\n\n    def __init__(self):\n        self.count = 0 # instance attribute\n\n    def increment(self):\n        self.count += 1\n        Counter.total += 1\n```\n\n### Your Task\n\nImplement a `Stack` class with:\n- `push(item)` — adds item to the top\n- `pop()` — removes and returns the top item (raise `IndexError` if empty)\n- `peek()` — returns top item without removing (raise `IndexError` if empty)\n- `is_empty()` — returns `True` if no items\n- `size()` — returns number of items",
+   "starterCode": "class Stack:\n    def __init__(self):\n        self._data = []\n\n    def push(self, item):\n        pass\n\n    def pop(self):\n        pass\n\n    def peek(self):\n        pass\n\n    def is_empty(self):\n        pass\n\n    def size(self):\n        pass\n\ns = Stack()\nprint(s.is_empty())\ns.push(1)\ns.push(2)\ns.push(3)\nprint(s.size())\nprint(s.peek())\nprint(s.pop())\nprint(s.size())\n",
+   "solution": "class Stack:\n    def __init__(self):\n        self._data = []\n\n    def push(self, item):\n        self._data.append(item)\n\n    def pop(self):\n        if not self._data:\n            raise IndexError(\"pop from empty stack\")\n        return self._data.pop()\n\n    def peek(self):\n        if not self._data:\n            raise IndexError(\"peek at empty stack\")\n        return self._data[-1]\n\n    def is_empty(self):\n        return len(self._data) == 0\n\n    def size(self):\n        return len(self._data)\n\ns = Stack()\nprint(s.is_empty())\ns.push(1)\ns.push(2)\ns.push(3)\nprint(s.size())\nprint(s.peek())\nprint(s.pop())\nprint(s.size())\n",
+   "tests": [
+    {
+     "name": "new stack is empty",
+     "code": "{{FUNC}}\ns = Stack()\nprint(s.is_empty())",
+     "expected": "True\n"
+    },
+    {
+     "name": "size after 3 pushes",
+     "code": "{{FUNC}}\ns = Stack()\ns.push(1)\ns.push(2)\ns.push(3)\nprint(s.size())",
+     "expected": "3\n"
+    },
+    {
+     "name": "peek returns top without removing",
+     "code": "{{FUNC}}\ns = Stack()\ns.push(10)\ns.push(20)\nprint(s.peek())\nprint(s.size())",
+     "expected": "20\n2\n"
+    },
+    {
+     "name": "pop returns and removes top",
+     "code": "{{FUNC}}\ns = Stack()\ns.push(\"a\")\ns.push(\"b\")\nprint(s.pop())\nprint(s.pop())\nprint(s.is_empty())",
+     "expected": "b\na\nTrue\n"
+    }
+   ]
+  },
+  {
+   "id": "inheritance",
+   "title": "Inheritance",
+   "chapterId": "object-oriented",
+   "content": "## Inheritance\n\nInheritance lets a class reuse and extend another class's behavior. The child class inherits all of the parent's methods and attributes.\n\n### Basic Inheritance\n\n```python\nclass Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def speak(self):\n        return \"...\"\n\nclass Dog(Animal):          # Dog inherits from Animal\n    def speak(self):        # override parent method\n        return \"Woof!\"\n\nclass Cat(Animal):\n    def speak(self):\n        return \"Meow!\"\n\ndog = Dog(\"Rex\")\ndog.speak()   # \"Woof!\"\ndog.name      # \"Rex\"  (inherited attribute)\n```\n\n### super()\n\nCall the parent's `__init__` to avoid repeating initialization code:\n\n```python\nclass Vehicle:\n    def __init__(self, make, speed):\n        self.make = make\n        self.speed = speed\n\nclass Car(Vehicle):\n    def __init__(self, make, speed, doors):\n        super().__init__(make, speed)  # delegate to parent\n        self.doors = doors\n```\n\n### isinstance() and issubclass()\n\n```python\nisinstance(dog, Dog)     # True\nisinstance(dog, Animal)  # True  (Dog is an Animal)\nissubclass(Dog, Animal)  # True\n```\n\n### Abstract Methods (abc)\n\nThe `@abstractmethod` syntax is a **decorator** — a function that wraps another function or method to modify its behavior. The `@` symbol is shorthand: writing `@abstractmethod` above a method is equivalent to `area = abstractmethod(area)`. Here, it marks `area()` as required — any subclass must override it or Python raises `TypeError`.\n\n```python\nfrom abc import ABC, abstractmethod\n\nclass Shape(ABC):\n    @abstractmethod\n    def area(self):\n        pass\n```\n\n### Your Task\n\nImplement three classes:\n- `Shape` with an `area()` method that returns `0`\n- `Circle(Shape)` that takes `radius` and overrides `area()` to return `π * r²` (use `3.14159`)\n- `Rectangle(Shape)` that takes `width` and `height` and overrides `area()`",
+   "starterCode": "import math\n\nclass Shape:\n    def area(self):\n        return 0\n\nclass Circle(Shape):\n    def __init__(self, radius):\n        self.radius = radius\n\n    def area(self):\n        # Return pi * r^2 using math.pi\n        pass\n\nclass Rectangle(Shape):\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n\n    def area(self):\n        pass\n\nprint(Shape().area())\nprint(round(Circle(5).area(), 2))\nprint(Rectangle(4, 6).area())\n",
+   "solution": "import math\n\nclass Shape:\n    def area(self):\n        return 0\n\nclass Circle(Shape):\n    def __init__(self, radius):\n        self.radius = radius\n\n    def area(self):\n        return math.pi * self.radius ** 2\n\nclass Rectangle(Shape):\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n\n    def area(self):\n        return self.width * self.height\n\nprint(Shape().area())\nprint(round(Circle(5).area(), 2))\nprint(Rectangle(4, 6).area())\n",
+   "tests": [
+    {
+     "name": "Shape.area() returns 0",
+     "code": "{{FUNC}}\nprint(Shape().area())",
+     "expected": "0\n"
+    },
+    {
+     "name": "Circle(5).area() ≈ 78.54",
+     "code": "{{FUNC}}\nprint(round(Circle(5).area(), 2))",
+     "expected": "78.54\n"
+    },
+    {
+     "name": "Rectangle(4, 6).area() = 24",
+     "code": "{{FUNC}}\nprint(Rectangle(4, 6).area())",
+     "expected": "24\n"
+    },
+    {
+     "name": "Circle is a Shape",
+     "code": "{{FUNC}}\nprint(isinstance(Circle(1), Shape))",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "error-handling",
+   "title": "Error Handling",
+   "chapterId": "object-oriented",
+   "content": "## Error Handling\n\nPython uses exceptions for error handling. Exceptions are classes that inherit from `BaseException`.\n\n### try / except\n\n```python\ntry:\n    result = 10 / 0\nexcept ZeroDivisionError:\n    print(\"Cannot divide by zero\")\n```\n\n### Multiple except Clauses\n\n```python\ntry:\n    value = int(\"abc\")\nexcept ValueError as e:\n    print(f\"ValueError: {e}\")\nexcept TypeError:\n    print(\"Wrong type\")\n```\n\n### else and finally\n\n```python\ntry:\n    result = 10 / 2\nexcept ZeroDivisionError:\n    print(\"error\")\nelse:\n    print(f\"ok: {result}\")  # runs only if no exception\nfinally:\n    print(\"always runs\")    # cleanup code\n```\n\n### Raising Exceptions\n\n```python\ndef set_age(age):\n    if age < 0:\n        raise ValueError(f\"Age cannot be negative: {age}\")\n    return age\n```\n\n### Custom Exceptions\n\n```python\nclass InsufficientFundsError(Exception):\n    def __init__(self, amount, balance):\n        super().__init__(f\"Need {amount}, have {balance}\")\n        self.amount = amount\n        self.balance = balance\n```\n\n### Your Task\n\nImplement `safe_divide(a, b)` that:\n- Returns `a / b` if `b != 0`\n- Raises `ValueError(\"Cannot divide by zero\")` if `b == 0`",
+   "starterCode": "def safe_divide(a, b):\n    # Divide a by b, or raise ValueError if b is 0\n    pass\n\nprint(safe_divide(10, 2))\nprint(safe_divide(7, 2))\n\ntry:\n    safe_divide(5, 0)\nexcept ValueError as e:\n    print(e)\n",
+   "solution": "def safe_divide(a, b):\n    if b == 0:\n        raise ValueError(\"Cannot divide by zero\")\n    return a / b\n\nprint(safe_divide(10, 2))\nprint(safe_divide(7, 2))\n\ntry:\n    safe_divide(5, 0)\nexcept ValueError as e:\n    print(e)\n",
+   "tests": [
+    {
+     "name": "safe_divide(10, 2) = 5.0",
+     "code": "{{FUNC}}\nprint(safe_divide(10, 2))",
+     "expected": "5.0\n"
+    },
+    {
+     "name": "safe_divide(7, 2) = 3.5",
+     "code": "{{FUNC}}\nprint(safe_divide(7, 2))",
+     "expected": "3.5\n"
+    },
+    {
+     "name": "raises ValueError on division by zero",
+     "code": "{{FUNC}}\ntry:\n    safe_divide(5, 0)\nexcept ValueError as e:\n    print(e)",
+     "expected": "Cannot divide by zero\n"
+    },
+    {
+     "name": "safe_divide(0, 5) = 0.0",
+     "code": "{{FUNC}}\nprint(safe_divide(0, 5))",
+     "expected": "0.0\n"
+    }
+   ]
+  },
+  {
+   "id": "generators",
+   "title": "Generators",
+   "chapterId": "advanced",
+   "content": "## Generators\n\nA generator is a function that produces values lazily using `yield`. Unlike lists, generators don't store all values in memory at once — they compute each value on demand.\n\n### yield\n\n```python\ndef count_up(start, end):\n    n = start\n    while n <= end:\n        yield n     # produce a value, then pause\n        n += 1\n\nfor x in count_up(1, 5):\n    print(x)  # 1, 2, 3, 4, 5\n```\n\n### Infinite Generators\n\nGenerators can be infinite — only compute as many values as you need:\n\n```python\ndef naturals():\n    n = 0\n    while True:\n        yield n\n        n += 1\n```\n\n### next()\n\nPull values one at a time with `next()`:\n\n```python\ngen = count_up(1, 3)\nnext(gen)  # 1\nnext(gen)  # 2\nnext(gen)  # 3\nnext(gen)  # raises StopIteration\n```\n\n### Generator Expressions\n\nLike list comprehensions, but lazy:\n\n```python\nsquares = (x**2 for x in range(1_000_000))  # no memory cost\nnext(squares)  # 0\n```\n\n### itertools\n\n`itertools` has powerful tools for working with iterables: `islice`, `chain`, `cycle`, `accumulate`, etc.\n\n```python\nfrom itertools import islice\nfirst_five = list(islice(naturals(), 5))  # [0, 1, 2, 3, 4]\n```\n\n### Your Task\n\nImplement `fibonacci()` — an infinite generator that yields Fibonacci numbers starting from 0, 1, 1, 2, 3, 5, 8, 13, ...",
+   "starterCode": "def fibonacci():\n    # Yield Fibonacci numbers infinitely: 0, 1, 1, 2, 3, 5, 8, ...\n    a, b = 0, 1\n    while True:\n        yield a\n        # Update a and b\n        pass\n\nfrom itertools import islice\nprint(list(islice(fibonacci(), 8)))\n",
+   "solution": "def fibonacci():\n    a, b = 0, 1\n    while True:\n        yield a\n        a, b = b, a + b\n\nfrom itertools import islice\nprint(list(islice(fibonacci(), 8)))\n",
+   "tests": [
+    {
+     "name": "first 8 fibonacci numbers",
+     "code": "{{FUNC}}\nfrom itertools import islice\nprint(list(islice(fibonacci(), 8)))",
+     "expected": "[0, 1, 1, 2, 3, 5, 8, 13]\n"
+    },
+    {
+     "name": "first fibonacci number is 0",
+     "code": "{{FUNC}}\ngen = fibonacci()\nprint(next(gen))",
+     "expected": "0\n"
+    },
+    {
+     "name": "second fibonacci number is 1",
+     "code": "{{FUNC}}\ngen = fibonacci()\nnext(gen)\nprint(next(gen))",
+     "expected": "1\n"
+    },
+    {
+     "name": "10th fibonacci number is 34",
+     "code": "{{FUNC}}\nfrom itertools import islice\nvals = list(islice(fibonacci(), 10))\nprint(vals[9])",
+     "expected": "34\n"
+    }
+   ]
+  },
+  {
+   "id": "standard-library",
+   "title": "Standard Library",
+   "chapterId": "advanced",
+   "content": "## Standard Library\n\nPython's standard library is vast. A few essential modules:\n\n### collections\n\n`Counter` counts hashable objects:\n\n```python\nfrom collections import Counter\n\nwords = [\"apple\", \"banana\", \"apple\", \"cherry\", \"banana\", \"apple\"]\nc = Counter(words)\nc[\"apple\"]           # 3\nc.most_common(2)     # [('apple', 3), ('banana', 2)]\n```\n\n`defaultdict` returns a default value for missing keys:\n\n```python\nfrom collections import defaultdict\n\ngroups = defaultdict(list)\ngroups[\"a\"].append(1)   # no KeyError\n```\n\n### itertools\n\n```python\nfrom itertools import chain, groupby, product, combinations\n\nlist(chain([1, 2], [3, 4]))       # [1, 2, 3, 4]\nlist(combinations(\"ABC\", 2))      # [('A','B'), ('A','C'), ('B','C')]\nlist(product([0,1], repeat=2))    # [(0,0), (0,1), (1,0), (1,1)]\n```\n\n### functools\n\n```python\nfrom functools import reduce, lru_cache\n\nreduce(lambda a, b: a + b, [1, 2, 3, 4])  # 10\n\n@lru_cache(maxsize=None)\ndef fib(n):\n    if n < 2: return n\n    return fib(n-1) + fib(n-2)\n```\n\nThe `@lru_cache` line is a **decorator** — the `@` syntax wraps `fib` so that its return values are cached. After the first call to `fib(10)`, subsequent calls with the same argument return instantly from the cache instead of recomputing.\n\n### Your Task\n\nImplement `most_common_words(text, n)` that:\n- Splits `text` into words (by spaces), lowercases all words\n- Returns a list of the `n` most common words as `(word, count)` tuples, sorted by frequency (most frequent first)\n\nUse `collections.Counter`.",
+   "starterCode": "from collections import Counter\n\ndef most_common_words(text, n):\n    # Split, lowercase, count, return top n\n    pass\n\nresult = most_common_words(\"the cat sat on the mat the cat\", 2)\nfor word, count in result:\n    print(f\"{word}: {count}\")\n",
+   "solution": "from collections import Counter\n\ndef most_common_words(text, n):\n    words = text.lower().split()\n    counter = Counter(words)\n    return counter.most_common(n)\n\nresult = most_common_words(\"the cat sat on the mat the cat\", 2)\nfor word, count in result:\n    print(f\"{word}: {count}\")\n",
+   "tests": [
+    {
+     "name": "top 1 word is 'the'",
+     "code": "{{FUNC}}\nresult = most_common_words(\"the cat sat on the mat the cat\", 1)\nprint(result[0][0])\nprint(result[0][1])",
+     "expected": "the\n3\n"
+    },
+    {
+     "name": "top 2 words returned",
+     "code": "{{FUNC}}\nresult = most_common_words(\"the cat sat on the mat the cat\", 2)\nprint(len(result))",
+     "expected": "2\n"
+    },
+    {
+     "name": "case insensitive",
+     "code": "{{FUNC}}\nresult = most_common_words(\"Hello hello HELLO world\", 1)\nprint(result[0][0])\nprint(result[0][1])",
+     "expected": "hello\n3\n"
+    },
+    {
+     "name": "single word text",
+     "code": "{{FUNC}}\nresult = most_common_words(\"python\", 1)\nprint(result[0][0])",
+     "expected": "python\n"
+    }
+   ]
+  },
+  {
+   "id": "recursion",
+   "title": "Recursion",
+   "chapterId": "advanced",
+   "content": "## Recursion\n\nA recursive function calls itself. Every recursive function needs:\n1. A **base case** — the simplest input that doesn't recurse\n2. A **recursive case** — reduce the problem and recurse\n\n### Classic Example: Factorial\n\n```python\ndef factorial(n):\n    if n == 0:       # base case\n        return 1\n    return n * factorial(n - 1)  # recursive case\n\nfactorial(5)  # 120\n```\n\n### Tree Traversal\n\nRecursion shines on recursive data structures like trees and nested lists:\n\n```python\ndef depth(tree):\n    if not isinstance(tree, list):\n        return 0\n    return 1 + max(depth(child) for child in tree)\n```\n\n### Memoization\n\nAvoid recomputing by caching results. The `@lru_cache` **decorator** wraps `fib` so previously computed values are returned from a cache instead of being recalculated — turning exponential time into linear:\n\n```python\nfrom functools import lru_cache\n\n@lru_cache(maxsize=None)\ndef fib(n):\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\n```\n\n### Mutual Recursion\n\nTwo functions calling each other:\n\n```python\ndef is_even(n):\n    if n == 0: return True\n    return is_odd(n - 1)\n\ndef is_odd(n):\n    if n == 0: return False\n    return is_even(n - 1)\n```\n\n### Your Task\n\nImplement `flatten(nested)` that recursively flattens an arbitrarily-nested list of integers into a single flat list.\n\n```python\nflatten([1, [2, [3, 4], 5], 6])  # [1, 2, 3, 4, 5, 6]\nflatten([[1, 2], [3, [4, [5]]]])  # [1, 2, 3, 4, 5]\n```",
+   "starterCode": "def flatten(nested):\n    result = []\n    for item in nested:\n        if isinstance(item, list):\n            # Recurse: extend result with flattened item\n            pass\n        else:\n            result.append(item)\n    return result\n\nprint(flatten([1, [2, [3, 4], 5], 6]))\nprint(flatten([[1, 2], [3, [4, [5]]]]))\nprint(flatten([1, 2, 3]))\n",
+   "solution": "def flatten(nested):\n    result = []\n    for item in nested:\n        if isinstance(item, list):\n            result.extend(flatten(item))\n        else:\n            result.append(item)\n    return result\n\nprint(flatten([1, [2, [3, 4], 5], 6]))\nprint(flatten([[1, 2], [3, [4, [5]]]]))\nprint(flatten([1, 2, 3]))\n",
+   "tests": [
+    {
+     "name": "flatten one level",
+     "code": "{{FUNC}}\nprint(flatten([1, 2, 3]))",
+     "expected": "[1, 2, 3]\n"
+    },
+    {
+     "name": "flatten two levels",
+     "code": "{{FUNC}}\nprint(flatten([1, [2, 3], 4]))",
+     "expected": "[1, 2, 3, 4]\n"
+    },
+    {
+     "name": "flatten deeply nested",
+     "code": "{{FUNC}}\nprint(flatten([1, [2, [3, 4], 5], 6]))",
+     "expected": "[1, 2, 3, 4, 5, 6]\n"
+    },
+    {
+     "name": "flatten empty list",
+     "code": "{{FUNC}}\nprint(flatten([]))",
+     "expected": "[]\n"
+    }
+   ]
+  }
+ ]
+}

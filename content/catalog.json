@@ -1,0 +1,174 @@
+[
+ {
+  "title": "Systems & Low-Level — Curriculum",
+  "description": "Understand how computers work at the metal — from ARM64 assembly to a C compiler, Linux shell, and kernel primitives.",
+  "ordered": true,
+  "courses": [
+   "arm64",
+   "x86",
+   "c",
+   "linux",
+   "kernel",
+   "coreutils"
+  ]
+ },
+ {
+  "title": "Mathematics in C — Curriculum",
+  "description": "Implement university mathematics in C — from limits and integrals to Taylor series and curvature. Each course builds on the previous.",
+  "ordered": true,
+  "courses": [
+   "calculus",
+   "calculus2",
+   "calculus3"
+  ]
+ },
+ {
+  "title": "Quantitative Finance — Curriculum",
+  "description": "Build the complete quantitative finance toolkit from scratch in Python — from time value of money to live trading strategies.",
+  "ordered": true,
+  "courses": [
+   "financial-math",
+   "quant-stats",
+   "time-series",
+   "portfolio-theory",
+   "options-pricing",
+   "algo-trading",
+   "risk-management"
+  ]
+ },
+ {
+  "title": "Languages",
+  "description": null,
+  "ordered": false,
+  "courses": [
+   "go",
+   "zig",
+   "rust",
+   "cpp",
+   "java",
+   "kotlin",
+   "csharp",
+   "swift",
+   "elixir",
+   "scala",
+   "fsharp",
+   "python",
+   "gleam",
+   "ruby",
+   "haskell",
+   "lean",
+   "holyc",
+   "lua",
+   "perl",
+   "ocaml"
+  ]
+ },
+ {
+  "title": "Web & Frontend",
+  "description": null,
+  "ordered": false,
+  "courses": [
+   "html",
+   "css",
+   "tailwind",
+   "javascript",
+   "typescript",
+   "threejs",
+   "music"
+  ]
+ },
+ {
+  "title": "Data & Databases",
+  "description": null,
+  "ordered": false,
+  "courses": [
+   "postgresql",
+   "mysql",
+   "sqlite",
+   "redis",
+   "r"
+  ]
+ },
+ {
+  "title": "Algorithms & Computer Science",
+  "description": null,
+  "ordered": false,
+  "courses": [
+   "algorithms",
+   "graphs",
+   "trees",
+   "linked-lists",
+   "distributed-systems",
+   "raytracer",
+   "networking",
+   "compiler"
+  ]
+ },
+ {
+  "title": "Mathematics in Python",
+  "description": null,
+  "ordered": false,
+  "courses": [
+   "linear-algebra",
+   "advanced-linear-algebra",
+   "statistics",
+   "probability",
+   "discrete-math",
+   "diffeq",
+   "number-theory",
+   "cryptography",
+   "signal-processing",
+   "information-theory",
+   "functional-diff-geo",
+   "abstract-algebra",
+   "real-analysis"
+  ]
+ },
+ {
+  "title": "Classical Physics & Electronics",
+  "description": null,
+  "ordered": false,
+  "courses": [
+   "classical-mechanics",
+   "thermodynamics",
+   "waves",
+   "electromagnetism",
+   "circuits",
+   "digital-logic",
+   "pcb-design",
+   "fluid-mechanics",
+   "optics"
+  ]
+ },
+ {
+  "title": "Modern & Theoretical Physics",
+  "description": null,
+  "ordered": false,
+  "courses": [
+   "special-relativity",
+   "general-relativity",
+   "quantum",
+   "advanced-quantum",
+   "nuclear-physics",
+   "particle-physics",
+   "plasma-physics",
+   "condensed-matter",
+   "biophysics",
+   "mathematical-physics"
+  ]
+ },
+ {
+  "title": "Science & AI",
+  "description": null,
+  "ordered": false,
+  "courses": [
+   "machine-learning",
+   "microgpt",
+   "genomics",
+   "cosmology",
+   "astrophysics",
+   "complex-systems",
+   "chaos-theory"
+  ]
+ }
+]

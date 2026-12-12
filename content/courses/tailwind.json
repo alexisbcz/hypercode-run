@@ -1,0 +1,516 @@
+{
+ "id": "tailwind",
+ "title": "Tailwind CSS",
+ "description": "Tailwind CSSLearn Tailwind CSS from scratch. Build beautiful UIs with utility classes — no custom CSS required. Master spacing, flexbox, grid, components, and responsive design.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><path d=\"M16 6c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.9.23 1.55.9 2.27 1.64C17.68 11.9 19.1 13.4 22 13.4c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.9-.23-1.55-.9-2.27-1.64C20.32 7.5 18.9 6 16 6zm-6 8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.9.23 1.55.9 2.27 1.64C11.68 19.9 13.1 21.4 16 21.4c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.9-.23-1.55-.9-2.27-1.64C14.32 15.5 12.9 14 10 14z\" fill=\"#38BDF8\"></path></svg>",
+ "language": "html",
+ "runtimeLabel": "Tailwind preview",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "utilities",
+   "title": "Utilities"
+  },
+  {
+   "id": "layout",
+   "title": "Layout"
+  },
+  {
+   "id": "components",
+   "title": "Components"
+  },
+  {
+   "id": "responsive",
+   "title": "Responsive"
+  },
+  {
+   "id": "configuration",
+   "title": "Configuration"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why Tailwind CSS?\n\nTailwind CSS is a utility-first CSS framework that lets you build custom designs without ever leaving your HTML. Instead of writing CSS classes and switching between files, you compose styles directly with utility classes:\n\n```html\n<button class=\"bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-lg\">\n  Get Started\n```\n\nThis is the same button you might otherwise write 20 lines of CSS for.\n\nTailwind is used by thousands of companies and is one of the most popular CSS frameworks in the world. It powers the UIs of companies like GitHub, Shopify, and many others.\n\n## What You Will Learn\n\nThis course has **15 lessons** organized into **4 chapters**:\n\n1. **Utilities** — Typography, colors, spacing — the building blocks of Tailwind.\n2. **Layout** — Flexbox, grid, sizing, borders, and shadows.\n3. **Components** — Build cards, buttons, navbars, and forms.\n4. **Responsive** — Mobile-first breakpoints, responsive layouts, hover and dark mode variants.\n\nThe preview pane renders your Tailwind HTML live via the Tailwind CDN.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## What's Next\n\nYou can now build polished UIs quickly with Tailwind. The next steps:\n\n- **HTML** — deepen your understanding of the semantic elements you've been styling\n- **CSS** — understand the underlying CSS that Tailwind abstracts\n- **JavaScript** or **TypeScript** — add interactivity to your components\n- **Three.js** — build 3D scenes and visualizations\n\n## Resources\n\n- [Tailwind CSS Docs](https://tailwindcss.com/docs) — the official documentation with a searchable utility reference\n- [Tailwind UI](https://tailwindui.com/) — official component library (paid)\n- [Headless UI](https://headlessui.com/) — unstyled, accessible components for Tailwind\n- [shadcn/ui](https://ui.shadcn.com/) — beautiful Tailwind components you can copy into your project\n"
+ },
+ "lessons": [
+  {
+   "id": "first-component",
+   "title": "Your First Component",
+   "chapterId": "utilities",
+   "content": "## Welcome to Tailwind CSS\n\nTailwind CSS is a utility-first CSS framework. Instead of writing CSS rules, you apply pre-built utility classes directly in HTML:\n\n```html\n<!-- Traditional CSS approach -->\n<div class=\"card\">Hello</div>\n\n<!-- Tailwind approach -->\n<div class=\"bg-blue-500 text-white p-4 rounded-lg font-bold\">Hello</div>\n```\n\n**Common utilities:**\n- `p-4` — padding: 1rem (16px)\n- `m-2` — margin: 0.5rem\n- `text-xl` — font-size: 1.25rem\n- `font-bold` — font-weight: 700\n- `bg-blue-500` — background: a blue color\n- `text-white` — color: white\n- `rounded-lg` — border-radius: 0.5rem\n- `text-center` — text-align: center\n\nThe number scale (100–900 for colors, 1–16 for spacing) gives you precise control.\n\n### Your Task\n\nCreate a styled `<div>` using at least: `p-4`, `bg-blue-500`, `text-white`, and `rounded`.",
+   "starterCode": "<!-- Style this div with Tailwind utility classes -->\n<div>\n  Hello, Tailwind!\n</div>\n",
+   "solution": "<div class=\"text-xl font-bold text-center p-4 bg-blue-500 text-white rounded-lg shadow-md\">\n  Hello, Tailwind!\n</div>\n",
+   "tests": [
+    {
+     "name": "uses p-4 padding",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bp-4\\b/.test(html));"
+    },
+    {
+     "name": "uses a bg-blue class",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bbg-blue/.test(html));"
+    },
+    {
+     "name": "uses text-white",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\btext-white\\b/.test(html));"
+    },
+    {
+     "name": "uses rounded corners",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\brounded/.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "typography-utilities",
+   "title": "Typography Utilities",
+   "chapterId": "utilities",
+   "content": "## Tailwind Typography\n\n**Text size** scale: `text-xs`, `text-sm`, `text-base`, `text-lg`, `text-xl`, `text-2xl`, `text-3xl`, `text-4xl`, `text-5xl`\n\n**Font weight**: `font-thin` (100) through `font-black` (900):\n- `font-light` (300)\n- `font-normal` (400)\n- `font-medium` (500)\n- `font-semibold` (600)\n- `font-bold` (700)\n- `font-extrabold` (800)\n\n**Text color**: `text-gray-900`, `text-blue-600`, `text-red-500`, etc.\n\n**Text alignment**: `text-left`, `text-center`, `text-right`, `text-justify`\n\n**Line height**: `leading-none`, `leading-tight`, `leading-normal`, `leading-relaxed`, `leading-loose`\n\n**Letter spacing**: `tracking-tight`, `tracking-normal`, `tracking-wide`, `tracking-wider`\n\n```html\n<h1 class=\"text-3xl font-bold text-gray-900\">Title</h1>\n<p class=\"text-base text-gray-600 leading-relaxed\">Body text</p>\n<p class=\"text-sm text-gray-400 tracking-wide\">Caption</p>\n```\n\n### Your Task\n\nCreate a heading with `font-bold`, a paragraph with `font-semibold`, and a smaller text with text-gray styling.",
+   "starterCode": "<!-- Style text elements with Tailwind typography utilities -->\n<div class=\"p-6\">\n  <h1>Main Title</h1>\n  <h2>Subtitle</h2>\n  <p>Regular paragraph text</p>\n  <p>Small caption text</p>\n</div>\n",
+   "solution": "<div class=\"p-6\">\n  <h1 class=\"text-3xl font-bold text-gray-900 mb-2\">Main Title</h1>\n  <h2 class=\"text-xl font-semibold text-blue-700 mb-2\">Subtitle</h2>\n  <p class=\"text-base text-gray-600 leading-relaxed\">Regular paragraph text</p>\n  <p class=\"text-sm text-gray-400\">Small caption text</p>\n</div>\n",
+   "tests": [
+    {
+     "name": "uses a text size class",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\btext-(sm|base|lg|xl|2xl|3xl)/.test(html));"
+    },
+    {
+     "name": "uses font-bold",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bfont-bold\\b/.test(html));"
+    },
+    {
+     "name": "uses a text-gray color",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\btext-gray/.test(html));"
+    },
+    {
+     "name": "uses font-semibold",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bfont-semibold\\b/.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "color-utilities",
+   "title": "Color Utilities",
+   "chapterId": "utilities",
+   "content": "## Tailwind Color System\n\nTailwind includes a curated color palette. Colors follow the pattern `{color}-{shade}`:\n\n**Colors**: slate, gray, zinc, neutral, stone, red, orange, amber, yellow, lime, green, emerald, teal, cyan, sky, blue, indigo, violet, purple, fuchsia, pink, rose, white, black\n\n**Shades**: 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950\n\n```html\n<div class=\"bg-blue-500\">       blue background    </div>\n<div class=\"text-red-600\">      red text           </div>\n<div class=\"border-green-400\">  green border       </div>\n```\n\n**Light/dark variants:**\n- `bg-blue-100` — very light blue (good for backgrounds)\n- `bg-blue-500` — medium blue (good for buttons)\n- `bg-blue-900` — very dark blue\n\n### Your Task\n\nCreate 4 elements using different color combinations: bg and text colors from at least 3 different color families, and at least one border color.",
+   "starterCode": "<!-- Use Tailwind color utilities for backgrounds, text, and borders -->\n<div class=\"p-4 space-y-4\">\n  <div class=\"p-3 rounded\">Red palette</div>\n  <div class=\"p-3 rounded\">Green palette</div>\n  <div class=\"p-3 rounded\">Blue with border</div>\n  <div class=\"p-3 rounded\">Purple background</div>\n</div>\n",
+   "solution": "<div class=\"p-4 space-y-4\">\n  <div class=\"bg-red-100 text-red-800 p-3 rounded\">Red palette</div>\n  <div class=\"bg-green-100 text-green-800 p-3 rounded\">Green palette</div>\n  <div class=\"bg-blue-100 text-blue-800 p-3 rounded border border-blue-300\">Blue with border</div>\n  <div class=\"bg-purple-500 text-white p-3 rounded\">Purple background</div>\n</div>\n",
+   "tests": [
+    {
+     "name": "uses a bg color with shade",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bbg-[a-z]+-\\d+/.test(html));"
+    },
+    {
+     "name": "uses a text color with shade",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\btext-[a-z]+-\\d+/.test(html));"
+    },
+    {
+     "name": "uses a border color",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bborder-[a-z]+-\\d+/.test(html));"
+    },
+    {
+     "name": "uses at least 3 bg color classes",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log((html.match(/\\bbg-[a-z]+-\\d+/g)||[]).length >= 3);"
+    }
+   ]
+  },
+  {
+   "id": "spacing",
+   "title": "Spacing",
+   "chapterId": "utilities",
+   "content": "## Tailwind Spacing\n\nTailwind's spacing scale uses multiples of 4px (0.25rem):\n- `p-1` = 4px, `p-2` = 8px, `p-4` = 16px, `p-8` = 32px, `p-16` = 64px\n\n**Padding shortcuts:**\n- `p-4` — all sides\n- `px-4` — left and right (x-axis)\n- `py-4` — top and bottom (y-axis)\n- `pt-4`, `pr-4`, `pb-4`, `pl-4` — individual sides\n\n**Margin** works the same:\n- `m-4`, `mx-auto` (center), `mt-4`, etc.\n\n**Space between children:**\n- `space-x-4` — horizontal gap between siblings\n- `space-y-4` — vertical gap between siblings\n\n```html\n<div class=\"p-8 mx-auto\">\n  <div class=\"space-y-4\">\n    <div class=\"px-6 py-3\">Item</div>\n  </div>\n</div>\n```\n\n### Your Task\n\nCreate a container with padding, centered with `mx-auto`, and use `space-y-4` on a list of items.",
+   "starterCode": "<!-- Use padding, margin, and space-y utilities -->\n<div>\n  <div>\n    <div>Spaced item 1</div>\n    <div>Spaced item 2</div>\n    <div>Spaced item 3</div>\n  </div>\n</div>\n",
+   "solution": "<div class=\"p-8 m-4 bg-gray-100\">\n  <div class=\"mt-4 mb-4 px-6 py-3 bg-white rounded shadow\">px/py padding</div>\n  <div class=\"space-y-4\">\n    <div class=\"p-4 bg-blue-100\">Spaced item 1</div>\n    <div class=\"p-4 bg-blue-100\">Spaced item 2</div>\n    <div class=\"p-4 bg-blue-100\">Spaced item 3</div>\n  </div>\n</div>\n",
+   "tests": [
+    {
+     "name": "uses a padding utility",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bp-\\d/.test(html));"
+    },
+    {
+     "name": "uses a margin utility",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bm[tblrxy]?-\\d/.test(html));"
+    },
+    {
+     "name": "uses space-y utility",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bspace-y-\\d/.test(html));"
+    },
+    {
+     "name": "uses px or py padding",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bp[xy]-\\d/.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "flexbox-tailwind",
+   "title": "Flexbox",
+   "chapterId": "layout",
+   "content": "## Flexbox in Tailwind\n\nApply flexbox with a single class:\n\n```html\n<div class=\"flex items-center justify-between gap-4\">\n  <div>Left</div>\n  <div>Right</div>\n</div>\n```\n\n**Direction:**\n- `flex-row` (default) — horizontal\n- `flex-col` — vertical\n- `flex-row-reverse`, `flex-col-reverse`\n\n**Alignment (cross axis):**\n- `items-start`, `items-center`, `items-end`, `items-stretch`\n\n**Justification (main axis):**\n- `justify-start`, `justify-center`, `justify-end`\n- `justify-between`, `justify-around`, `justify-evenly`\n\n**Gap:**\n- `gap-4` — equal gap in both directions\n- `gap-x-4`, `gap-y-4` — axis-specific\n\n**Wrap:**\n- `flex-wrap` — wrap to next line\n\n**Item utilities:**\n- `flex-1` — grow to fill\n- `flex-none` — don't grow or shrink\n- `self-center` — override alignment for one item\n\n### Your Task\n\nCreate a flex row with `items-center`, `justify-between`, and `gap-4` containing 3 colored boxes.",
+   "starterCode": "<!-- Create a flexbox layout with Tailwind -->\n<div>\n  <div>Left</div>\n  <div>Center</div>\n  <div>Right</div>\n</div>\n",
+   "solution": "<div class=\"flex flex-row items-center justify-between gap-4 p-6 bg-gray-100\">\n  <div class=\"bg-blue-500 text-white p-4 rounded\">Left</div>\n  <div class=\"bg-green-500 text-white p-4 rounded\">Center</div>\n  <div class=\"bg-red-500 text-white p-4 rounded\">Right</div>\n</div>\n",
+   "tests": [
+    {
+     "name": "uses flex class",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bflex\\b/.test(html));"
+    },
+    {
+     "name": "uses items-center",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bitems-center\\b/.test(html));"
+    },
+    {
+     "name": "uses justify-between",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bjustify-between\\b/.test(html));"
+    },
+    {
+     "name": "uses gap utility",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bgap-\\d/.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "grid-tailwind",
+   "title": "Grid",
+   "chapterId": "layout",
+   "content": "## CSS Grid in Tailwind\n\nCreate grids with a few utilities:\n\n```html\n<div class=\"grid grid-cols-3 gap-4\">\n  <div>1</div>\n  <div>2</div>\n  <div>3</div>\n</div>\n```\n\n**Columns:**\n- `grid-cols-1` through `grid-cols-12`\n- `grid-cols-none` — no grid\n\n**Gap:**\n- `gap-4`, `gap-x-4`, `gap-y-4`\n\n**Spanning:**\n- `col-span-2` — span 2 columns\n- `col-span-full` — full width\n- `row-span-2` — span 2 rows\n\n**Auto columns:**\n- `auto-cols-fr` — equal width auto columns\n\n### Your Task\n\nCreate a 3-column grid with `gap` and at least one item with `col-span-2`.",
+   "starterCode": "<!-- Create a CSS grid with Tailwind -->\n<div>\n  <div>Spans 2 columns</div>\n  <div>1 column</div>\n  <div>1 column</div>\n  <div>1 column</div>\n  <div>1 column</div>\n</div>\n",
+   "solution": "<div class=\"grid grid-cols-3 gap-4 p-6\">\n  <div class=\"bg-blue-100 p-4 rounded col-span-2\">Spans 2 columns</div>\n  <div class=\"bg-green-100 p-4 rounded\">1 column</div>\n  <div class=\"bg-yellow-100 p-4 rounded\">1 column</div>\n  <div class=\"bg-red-100 p-4 rounded\">1 column</div>\n  <div class=\"bg-purple-100 p-4 rounded\">1 column</div>\n</div>\n",
+   "tests": [
+    {
+     "name": "uses grid class",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bgrid\\b/.test(html));"
+    },
+    {
+     "name": "uses grid-cols",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bgrid-cols-\\d/.test(html));"
+    },
+    {
+     "name": "uses col-span",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bcol-span-\\d/.test(html));"
+    },
+    {
+     "name": "uses gap utility",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bgap-\\d/.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "sizing",
+   "title": "Width & Height",
+   "chapterId": "layout",
+   "content": "## Width and Height in Tailwind\n\n**Width:**\n- `w-full` — 100%\n- `w-screen` — 100vw\n- `w-1/2`, `w-1/3`, `w-2/3`, `w-1/4`, `w-3/4` — fractions\n- `w-4`, `w-8`, `w-16` — fixed sizes (1rem, 2rem, 4rem)\n- `w-px` — 1px\n- `w-auto` — auto\n\n**Height:**\n- `h-full`, `h-screen`, `h-4`, `h-16`, `h-auto`\n- `min-h-screen` — minimum viewport height\n- `min-h-0` — min-height: 0\n\n**Max/min sizing:**\n- `max-w-sm`, `max-w-md`, `max-w-lg`, `max-w-xl`, `max-w-2xl`, `max-w-full`\n- `max-w-xs` — 20rem (320px)\n- `max-w-prose` — 65ch (readable text width)\n- `min-w-0`, `min-w-full`\n\n```html\n<div class=\"max-w-2xl mx-auto\">\n  <div class=\"w-full h-48\">Full width, fixed height</div>\n  <div class=\"w-1/2\">Half width</div>\n</div>\n```\n\n### Your Task\n\nCreate elements using `w-full`, a fraction width, a fixed height, and `max-w-`.",
+   "starterCode": "<!-- Use sizing utilities -->\n<div class=\"p-4 space-y-4\">\n  <div>Full width</div>\n  <div>Half width</div>\n  <div>Square</div>\n  <div>Max width</div>\n</div>\n",
+   "solution": "<div class=\"p-4 space-y-4\">\n  <div class=\"w-full bg-blue-100 p-3\">Full width</div>\n  <div class=\"w-1/2 bg-green-100 p-3\">Half width</div>\n  <div class=\"h-24 w-24 bg-red-100 rounded flex items-center justify-center\">Square</div>\n  <div class=\"max-w-md mx-auto bg-purple-100 p-3\">Max width md</div>\n</div>\n",
+   "tests": [
+    {
+     "name": "uses w-full",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bw-full\\b/.test(html));"
+    },
+    {
+     "name": "uses a fraction width",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bw-\\d+\\/\\d/.test(html));"
+    },
+    {
+     "name": "uses a height utility",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bh-\\d+/.test(html));"
+    },
+    {
+     "name": "uses max-w utility",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bmax-w-/.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "borders-shadows",
+   "title": "Borders & Shadows",
+   "chapterId": "layout",
+   "content": "## Borders and Shadows in Tailwind\n\n**Borders:**\n- `border` — 1px solid (default color)\n- `border-2`, `border-4`, `border-8` — thickness\n- `border-gray-300`, `border-blue-500` — color\n\n**Border radius:**\n- `rounded-none` — no radius\n- `rounded-sm`, `rounded`, `rounded-md`, `rounded-lg`, `rounded-xl`, `rounded-2xl`, `rounded-3xl`\n- `rounded-full` — pill / circle\n\n**Shadows:**\n- `shadow-sm` — subtle shadow\n- `shadow` — small shadow\n- `shadow-md` — medium shadow\n- `shadow-lg` — large shadow\n- `shadow-xl`, `shadow-2xl` — very large\n- `shadow-none` — remove shadow\n- `shadow-inner` — inset shadow\n\n```html\n<div class=\"border-2 border-blue-500 rounded-xl shadow-lg p-4\">\n  Styled card\n</div>\n```\n\n### Your Task\n\nCreate 4 elements demonstrating different border styles, rounded corners, and shadow depths.",
+   "starterCode": "<!-- Use border, rounded, and shadow utilities -->\n<div class=\"p-6 space-y-4\">\n  <div class=\"p-4\">Default border</div>\n  <div class=\"p-4\">Thick blue border, rounded</div>\n  <div class=\"p-4\">Medium shadow</div>\n  <div class=\"p-4\">Large shadow</div>\n</div>\n",
+   "solution": "<div class=\"p-6 space-y-4\">\n  <div class=\"border border-gray-300 p-4\">Default border</div>\n  <div class=\"border-2 border-blue-500 rounded-lg p-4\">Thick blue border, rounded</div>\n  <div class=\"shadow-md rounded-xl p-4\">Medium shadow</div>\n  <div class=\"shadow-lg rounded-2xl border border-gray-100 p-4\">Large shadow</div>\n</div>\n",
+   "tests": [
+    {
+     "name": "uses border class",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bborder\\b/.test(html));"
+    },
+    {
+     "name": "uses rounded corners",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\brounded/.test(html));"
+    },
+    {
+     "name": "uses shadow",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bshadow/.test(html));"
+    },
+    {
+     "name": "uses large rounded corners",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\brounded-(xl|2xl|3xl|full)/.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "cards",
+   "title": "Cards",
+   "chapterId": "components",
+   "content": "## Building Card Components\n\nCards are one of the most common UI patterns. A good card combines:\n\n- **Container**: `bg-white rounded-xl shadow-lg overflow-hidden`\n- **Image/Banner**: colored div or actual image\n- **Body**: `p-6` with heading, text, optional footer\n- **Interactive button**: `bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded`\n\n```html\n<div class=\"bg-white rounded-xl shadow-lg overflow-hidden max-w-sm\">\n  <div class=\"bg-gradient-to-r from-blue-500 to-purple-600 h-32\"></div>\n  <div class=\"p-6\">\n    <h2 class=\"text-xl font-bold mb-2\">Card Title</h2>\n    <p class=\"text-gray-600 text-sm\">Description text here.</p>\n    <button class=\"mt-4 bg-blue-500 text-white px-4 py-2 rounded\">\n      Action\n    </button>\n  </div>\n</div>\n```\n\n**Gradient backgrounds:**\n- `from-blue-500 to-purple-600` — linear gradient\n- Add `bg-gradient-to-r` (or `to-br`, `to-b`, etc.) to specify direction\n\n### Your Task\n\nBuild a complete card component with: `rounded-xl`, `shadow`, a gradient banner, and an `overflow-hidden` container.",
+   "starterCode": "<!-- Build a card component -->\n<div class=\"max-w-sm mx-auto mt-8\">\n\n</div>\n",
+   "solution": "<div class=\"max-w-sm mx-auto mt-8\">\n  <div class=\"bg-white rounded-xl shadow-lg overflow-hidden\">\n    <div class=\"bg-gradient-to-r from-blue-500 to-purple-600 h-32\"></div>\n    <div class=\"p-6\">\n      <h2 class=\"text-xl font-bold text-gray-900 mb-2\">Card Title</h2>\n      <p class=\"text-gray-600 text-sm\">Card description with some detail text.</p>\n      <button class=\"mt-4 bg-blue-500 text-white px-4 py-2 rounded-lg font-medium\">\n        Learn More\n      </button>\n    </div>\n  </div>\n</div>\n",
+   "tests": [
+    {
+     "name": "uses rounded-xl",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\brounded-xl\\b/.test(html));"
+    },
+    {
+     "name": "uses shadow",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bshadow/.test(html));"
+    },
+    {
+     "name": "uses gradient from-",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bfrom-/.test(html));"
+    },
+    {
+     "name": "uses overflow-hidden",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\boverflow-hidden\\b/.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "buttons",
+   "title": "Buttons",
+   "chapterId": "components",
+   "content": "## Styling Buttons with Tailwind\n\nInteractive states use variant prefixes:\n\n```html\n<button class=\"bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white px-6 py-3 rounded-lg\">\n  Click Me\n</button>\n```\n\n**State variants:**\n- `hover:` — when mouse is over\n- `focus:` — when keyboard-focused\n- `active:` — while being clicked\n- `disabled:` — when disabled\n\n**Transition for smoothness:**\n- `transition-colors` — animate color changes\n- `transition-all` — animate all properties\n- `duration-200` — 200ms transition\n\n**Focus ring for accessibility:**\n```html\n<button class=\"focus:outline-none focus:ring-2 focus:ring-blue-500\">\n  Accessible Button\n</button>\n```\n\n**Cursor:**\n- `cursor-pointer` — hand cursor on hover\n\n### Your Task\n\nCreate 3 buttons: primary (blue), secondary (white), and danger (red), each with hover, focus, and active states.",
+   "starterCode": "<!-- Create styled buttons with hover, focus, and active states -->\n<div class=\"p-8 space-y-4\">\n\n</div>\n",
+   "solution": "<div class=\"p-8 space-y-4\">\n  <button class=\"bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500\">\n    Primary Button\n  </button>\n  <button class=\"bg-white hover:bg-gray-50 text-gray-800 font-semibold px-6 py-3 rounded-lg border border-gray-300 transition-colors duration-200\">\n    Secondary Button\n  </button>\n  <button class=\"bg-red-600 hover:bg-red-700 active:bg-red-800 text-white font-semibold px-6 py-3 rounded-lg transition-colors\">\n    Danger Button\n  </button>\n</div>\n",
+   "tests": [
+    {
+     "name": "uses hover state",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bhover:/.test(html));"
+    },
+    {
+     "name": "uses focus state",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bfocus:/.test(html));"
+    },
+    {
+     "name": "uses active state",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bactive:/.test(html));"
+    },
+    {
+     "name": "uses transition",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\btransition/.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "navbar",
+   "title": "Navbar",
+   "chapterId": "components",
+   "content": "## Building a Navigation Bar\n\nA typical navbar has:\n- Dark/colored background\n- Brand name on the left\n- Nav links on the right (or centered)\n- Hover effects on links\n- A call-to-action button\n\n```html\n<nav class=\"bg-gray-900 text-white px-6 py-4\">\n  <div class=\"max-w-6xl mx-auto flex items-center justify-between\">\n    <div class=\"text-xl font-bold\">Brand</div>\n    <ul class=\"flex gap-6\">\n      <li><a href=\"#\" class=\"hover:text-blue-400 transition-colors\">Home</a></li>\n      <li><a href=\"#\" class=\"hover:text-blue-400 transition-colors\">About</a></li>\n    </ul>\n  </div>\n</nav>\n```\n\nKey patterns:\n- `flex items-center justify-between` — space brand and links\n- `max-w-6xl mx-auto` — constrain and center content\n- `hover:text-blue-400 transition-colors` — smooth hover effect\n\n### Your Task\n\nBuild a full navbar with a brand name, at least 3 navigation links with hover effects, and a sign-in button.",
+   "starterCode": "<!-- Build a navigation bar -->\n<nav class=\"bg-gray-900 text-white px-6 py-4\">\n\n</nav>\n",
+   "solution": "<nav class=\"bg-gray-900 text-white px-6 py-4\">\n  <div class=\"max-w-6xl mx-auto flex items-center justify-between\">\n    <div class=\"text-xl font-bold text-blue-400\">MyBrand</div>\n    <ul class=\"flex items-center gap-6\">\n      <li><a href=\"#\" class=\"hover:text-blue-400 transition-colors\">Home</a></li>\n      <li><a href=\"#\" class=\"hover:text-blue-400 transition-colors\">About</a></li>\n      <li><a href=\"#\" class=\"hover:text-blue-400 transition-colors\">Blog</a></li>\n      <li>\n        <a href=\"#\" class=\"bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg transition-colors\">\n          Sign In\n        </a>\n      </li>\n    </ul>\n  </div>\n</nav>\n",
+   "tests": [
+    {
+     "name": "has a nav element",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/<nav/.test(html));"
+    },
+    {
+     "name": "uses justify-between",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bjustify-between\\b/.test(html));"
+    },
+    {
+     "name": "uses hover:text- class",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bhover:text-/.test(html));"
+    },
+    {
+     "name": "uses flex with items-center",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bflex\\b/.test(html) && /\\bitems-center\\b/.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "forms-tailwind",
+   "title": "Forms",
+   "chapterId": "components",
+   "content": "## Styling Forms with Tailwind\n\nForm inputs need careful styling for usability:\n\n```html\n<input\n  type=\"email\"\n  class=\"w-full border border-gray-300 rounded-lg px-4 py-2\n         focus:outline-none focus:ring-2 focus:ring-blue-500\"\n  placeholder=\"Email\"\n>\n```\n\n**Key input classes:**\n- `w-full` — full width\n- `border border-gray-300` — subtle border\n- `rounded-lg` — rounded corners\n- `px-4 py-2` — comfortable padding\n- `focus:outline-none` — remove default browser focus ring\n- `focus:ring-2 focus:ring-blue-500` — custom focus indicator\n\n**Labels:**\n```html\n<label class=\"block text-sm font-medium text-gray-700 mb-1\">\n  Email address\n</label>\n```\n\n**Grouping fields:**\n```html\n<div class=\"space-y-4\">\n  <div>\n    <label ...>Name</label>\n    <input ...>\n  </div>\n</div>\n```\n\n### Your Task\n\nCreate a sign-in form with email + password inputs using focus ring styles, and a submit button.",
+   "starterCode": "<!-- Create a styled form with focus states -->\n<div class=\"max-w-md mx-auto p-8\">\n  <form class=\"space-y-4\">\n\n  </form>\n</div>\n",
+   "solution": "<div class=\"max-w-md mx-auto p-8\">\n  <form class=\"space-y-4\">\n    <div>\n      <label class=\"block text-sm font-medium text-gray-700 mb-1\">Email</label>\n      <input type=\"email\" class=\"w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent\" placeholder=\"you@example.com\">\n    </div>\n    <div>\n      <label class=\"block text-sm font-medium text-gray-700 mb-1\">Password</label>\n      <input type=\"password\" class=\"w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent\">\n    </div>\n    <button type=\"submit\" class=\"w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-lg transition-colors\">\n      Sign In\n    </button>\n  </form>\n</div>\n",
+   "tests": [
+    {
+     "name": "uses focus:ring",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bfocus:ring/.test(html));"
+    },
+    {
+     "name": "uses w-full",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bw-full\\b/.test(html));"
+    },
+    {
+     "name": "uses border-gray",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bborder-gray/.test(html));"
+    },
+    {
+     "name": "uses space-y",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bspace-y-\\d/.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "responsive-basics",
+   "title": "Responsive Basics",
+   "chapterId": "responsive",
+   "content": "## Responsive Design in Tailwind\n\nTailwind is **mobile-first**: unprefixed classes apply to all screen sizes; prefixed classes apply from a breakpoint upward.\n\n**Breakpoints:**\n- `sm:` — 640px+\n- `md:` — 768px+\n- `lg:` — 1024px+\n- `xl:` — 1280px+\n- `2xl:` — 1536px+\n\n```html\n<!-- Mobile: text-base, Tablet+: text-xl, Desktop+: text-3xl -->\n<h1 class=\"text-base md:text-xl lg:text-3xl\">Responsive Title</h1>\n```\n\n```html\n<!-- Stack on mobile, side-by-side on tablet -->\n<div class=\"flex flex-col md:flex-row gap-4\">\n  <div class=\"w-full md:w-1/2\">Left</div>\n  <div class=\"w-full md:w-1/2\">Right</div>\n</div>\n```\n\n```html\n<!-- Padding increases at larger screens -->\n<div class=\"p-4 md:p-8 lg:p-12\">Content</div>\n```\n\n### Your Task\n\nCreate a heading and paragraph that use `md:` and `lg:` prefixes to change text size and padding at different breakpoints.",
+   "starterCode": "<!-- Add responsive breakpoint classes -->\n<div>\n  <h1>Responsive Heading</h1>\n  <p>This text changes size at different breakpoints.</p>\n  <button>Responsive Button</button>\n</div>\n",
+   "solution": "<div class=\"p-4 md:p-8 lg:p-12\">\n  <h1 class=\"text-2xl md:text-4xl lg:text-5xl font-bold text-gray-900\">\n    Responsive Heading\n  </h1>\n  <p class=\"text-sm md:text-base lg:text-lg text-gray-600 mt-4\">\n    This text changes size at different breakpoints.\n  </p>\n  <button class=\"mt-4 px-4 md:px-8 py-2 md:py-3 bg-blue-600 text-white text-sm md:text-base rounded-lg\">\n    Responsive Button\n  </button>\n</div>\n",
+   "tests": [
+    {
+     "name": "uses md: prefix",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bmd:/.test(html));"
+    },
+    {
+     "name": "uses lg: prefix",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\blg:/.test(html));"
+    },
+    {
+     "name": "uses responsive text sizing",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/md:text-/.test(html));"
+    },
+    {
+     "name": "uses responsive padding",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/md:p/.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "responsive-layouts",
+   "title": "Responsive Layouts",
+   "chapterId": "responsive",
+   "content": "## Responsive Grid Layouts\n\nThe most common responsive pattern: 1 column on mobile -> 2 on tablet -> 3 on desktop.\n\n```html\n<div class=\"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6\">\n  <div>Card 1</div>\n  <div>Card 2</div>\n  <div>Card 3</div>\n</div>\n```\n\n**Responsive flex:**\n```html\n<!-- Stack on mobile, row on tablet+ -->\n<div class=\"flex flex-col md:flex-row gap-4\">\n  <div class=\"w-full md:w-1/3\">Sidebar</div>\n  <div class=\"w-full md:w-2/3\">Main</div>\n</div>\n```\n\n**Hide/show at breakpoints:**\n```html\n<div class=\"hidden md:block\">Hidden on mobile</div>\n<div class=\"block md:hidden\">Visible on mobile only</div>\n```\n\n**Responsive max-width containers:**\n```html\n<div class=\"max-w-sm md:max-w-2xl lg:max-w-4xl mx-auto\">\n  Content with expanding container\n</div>\n```\n\n### Your Task\n\nCreate a card grid that goes from 1 column on mobile to 2 on tablet (`md:`) to 3 on desktop (`lg:`).",
+   "starterCode": "<!-- Create a responsive card grid -->\n<div class=\"max-w-6xl mx-auto p-4\">\n  <div>\n    <div>Card One</div>\n    <div>Card Two</div>\n    <div>Card Three</div>\n  </div>\n</div>\n",
+   "solution": "<div class=\"max-w-6xl mx-auto p-4 md:p-8\">\n  <div class=\"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6\">\n    <div class=\"bg-blue-100 rounded-xl p-6\">\n      <h3 class=\"font-bold text-lg mb-2\">Card One</h3>\n      <p class=\"text-gray-600\">Full width on mobile, half on tablet, third on desktop.</p>\n    </div>\n    <div class=\"bg-green-100 rounded-xl p-6\">\n      <h3 class=\"font-bold text-lg mb-2\">Card Two</h3>\n      <p class=\"text-gray-600\">Responsive grid layout.</p>\n    </div>\n    <div class=\"bg-purple-100 rounded-xl p-6\">\n      <h3 class=\"font-bold text-lg mb-2\">Card Three</h3>\n      <p class=\"text-gray-600\">Adapts to screen size automatically.</p>\n    </div>\n  </div>\n</div>\n",
+   "tests": [
+    {
+     "name": "uses grid-cols-1 for mobile",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bgrid-cols-1\\b/.test(html));"
+    },
+    {
+     "name": "uses md:grid-cols responsive",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bmd:grid-cols-\\d/.test(html));"
+    },
+    {
+     "name": "uses lg:grid-cols responsive",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\blg:grid-cols-\\d/.test(html));"
+    },
+    {
+     "name": "uses multiple md: prefixes",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log((html.match(/\\bmd:/g)||[]).length >= 2);"
+    }
+   ]
+  },
+  {
+   "id": "hover-dark",
+   "title": "Hover & Dark Mode",
+   "chapterId": "responsive",
+   "content": "## Hover States and Dark Mode\n\n**Hover** and other interactive states:\n```html\n<button class=\"bg-blue-600 hover:bg-blue-700 active:scale-95 transition-all\">\n  Click Me\n</button>\n```\n\n**Available state variants:** `hover:`, `focus:`, `active:`, `disabled:`, `group-hover:`\n\n**Dark mode** with the `dark:` variant:\n```html\n<div class=\"bg-white dark:bg-gray-900 text-gray-900 dark:text-white\">\n  Theme-aware content\n</div>\n```\n\nEnable dark mode in `tailwind.config.js`:\n```js\nmodule.exports = {\n  darkMode: 'class',  // or 'media' for OS preference\n}\n```\n\nWith `'class'` mode, add `dark` class to `<html>`:\n```html\n<html class=\"dark\">...</html>\n```\n\nWith `'media'` mode, dark mode follows OS preference automatically.\n\n**Combining variants:**\n```html\n<button class=\"dark:bg-blue-500 dark:hover:bg-blue-600\">\n  Dark mode button\n</button>\n```\n\n### Your Task\n\nCreate a theme-aware card using `dark:` variants for background, text, and hover states.",
+   "starterCode": "<!-- Create a dark mode aware card -->\n<div class=\"dark:bg-gray-900 min-h-screen p-8\">\n  <div class=\"max-w-sm mx-auto\">\n\n  </div>\n</div>\n",
+   "solution": "<div class=\"dark:bg-gray-900 min-h-screen p-8\">\n  <div class=\"max-w-sm mx-auto\">\n    <div class=\"bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 transition-all duration-300\">\n      <h2 class=\"text-xl font-bold text-gray-900 dark:text-white mb-4\">Theme-Aware Card</h2>\n      <p class=\"text-gray-600 dark:text-gray-300 mb-4\">This card adapts to dark mode.</p>\n      <button class=\"bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white px-6 py-2 rounded-lg transition-colors focus:ring-2 focus:ring-blue-500 focus:ring-offset-2\">\n        Toggle Theme\n      </button>\n    </div>\n  </div>\n</div>\n",
+   "tests": [
+    {
+     "name": "uses dark: prefix",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bdark:/.test(html));"
+    },
+    {
+     "name": "uses dark:hover: combined variant",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bdark:hover:/.test(html));"
+    },
+    {
+     "name": "uses dark:bg- class",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bdark:bg-/.test(html));"
+    },
+    {
+     "name": "uses dark:text- class",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bdark:text-/.test(html));"
+    }
+   ]
+  },
+  {
+   "id": "configuration",
+   "title": "Configuration & Customization",
+   "chapterId": "configuration",
+   "content": "## Tailwind Configuration\n\nTailwind is configured through `tailwind.config.js`. This file lets you customize the default theme, add plugins, and control which utilities are generated.\n\n### Extending the Theme\n\nUse `theme.extend` to add custom values without overriding defaults:\n```js\nmodule.exports = {\n  theme: {\n    extend: {\n      colors: {\n        brand: {\n          light: '#3fbaeb',\n          DEFAULT: '#0fa9e6',\n          dark: '#0c87b8',\n        },\n      },\n      spacing: {\n        '72': '18rem',\n        '84': '21rem',\n        '96': '24rem',\n      },\n      fontFamily: {\n        display: ['Oswald', 'sans-serif'],\n      },\n    },\n  },\n}\n```\n\nCustom values become first-class utilities: `bg-brand`, `text-brand-light`, `p-72`, `font-display`.\n\n### Arbitrary Values (JIT Mode)\n\nTailwind's JIT (Just-In-Time) engine generates utilities on demand. Since Tailwind v3, JIT is the default — every class is generated only when used, keeping CSS bundles tiny.\n\nJIT also enables **arbitrary values** using square bracket notation:\n```html\n<div class=\"bg-[#1da1f2] text-[14px] p-[5px] grid-cols-[1fr_500px_2fr]\">\n  Custom one-off values\n</div>\n```\n\nArbitrary values work with any utility: `w-[calc(100%-2rem)]`, `top-[117px]`, `bg-[#custom]`.\n\n### Plugins\n\nTailwind's plugin system lets you register new utilities, components, or base styles:\n```js\nconst plugin = require('tailwindcss/plugin')\n\nmodule.exports = {\n  plugins: [\n    require('@tailwindcss/forms'),       // form reset\n    require('@tailwindcss/typography'),   // prose class\n    require('@tailwindcss/aspect-ratio'), // aspect-w/h\n    plugin(function({ addUtilities }) {\n      addUtilities({\n        '.text-shadow': {\n          textShadow: '0 2px 4px rgba(0,0,0,0.10)',\n        },\n      })\n    }),\n  ],\n}\n```\n\nThe official `@tailwindcss/typography` plugin provides the `prose` class for beautiful typographic defaults on rendered HTML content.\n\n### Your Task\n\nBuild a product card that demonstrates configuration concepts:\n1. Use **arbitrary values** (square bracket notation) for at least one color and one size\n2. Use the `prose` class (from the typography plugin) on a text block\n3. Use at least one custom spacing or sizing value via arbitrary notation (e.g., `w-[300px]`)",
+   "starterCode": "<!-- Build a product card using arbitrary values and prose -->\n<div class=\"max-w-md mx-auto p-8\">\n  <div class=\"rounded-xl shadow-lg overflow-hidden\">\n\n  </div>\n</div>\n",
+   "solution": "<div class=\"max-w-md mx-auto p-8\">\n  <div class=\"rounded-xl shadow-lg overflow-hidden\">\n    <div class=\"bg-[#0fa9e6] p-[20px]\">\n      <h2 class=\"text-white text-xl font-bold\">Pro Plan</h2>\n      <p class=\"text-blue-100 text-[13px]\">Everything you need</p>\n    </div>\n    <div class=\"p-6 bg-white\">\n      <div class=\"prose mb-4\">\n        <p>Get unlimited access to all features including priority support, advanced analytics, and custom integrations.</p>\n      </div>\n      <div class=\"flex items-center gap-2 mb-4\">\n        <span class=\"text-3xl font-bold text-gray-900\">$49</span>\n        <span class=\"text-gray-500\">/month</span>\n      </div>\n      <button class=\"w-[300px] bg-[#0fa9e6] hover:bg-[#0c87b8] text-white py-3 rounded-lg font-semibold transition-colors\">\n        Get Started\n      </button>\n    </div>\n  </div>\n</div>\n",
+   "tests": [
+    {
+     "name": "uses arbitrary color value with bracket notation",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\b(?:bg|text|border)-\\[#[0-9a-fA-F]+\\]/.test(html));"
+    },
+    {
+     "name": "uses prose class for typography plugin",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\bprose\\b/.test(html));"
+    },
+    {
+     "name": "uses arbitrary size value with bracket notation",
+     "expected": "true\n",
+     "code": "const html = {{HTML}}; console.log(/\\b(?:w|h|p|m|gap|text|top|left|right|bottom)-\\[\\d+px\\]/.test(html));"
+    }
+   ]
+  }
+ ]
+}

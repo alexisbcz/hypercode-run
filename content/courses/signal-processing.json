@@ -1,0 +1,547 @@
+{
+ "id": "signal-processing",
+ "title": "Signal Processing in Python",
+ "description": "Signal Processing in PythonLearn digital signal processing by implementing the algorithms in Python. Compute signal power, sample rates, DFT/IDFT, power spectra, windowing, FIR/IIR filters, convolution, cross-correlation, and spectral analysis from scratch.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"#A8B9CC\" stroke-width=\"1.5\" stroke-linecap=\"round\"><path d=\"M2 16 Q6 8 10 16 Q14 24 18 16 Q22 8 26 16 Q28 20 30 16\"></path><rect x=\"6\" y=\"23\" width=\"4\" height=\"5\" rx=\"0.5\" fill=\"#A8B9CC\" stroke=\"none\"></rect><rect x=\"14\" y=\"25\" width=\"4\" height=\"3\" rx=\"0.5\" fill=\"#A8B9CC\" stroke=\"none\"></rect><rect x=\"22\" y=\"24\" width=\"4\" height=\"4\" rx=\"0.5\" fill=\"#A8B9CC\" stroke=\"none\"></rect></svg>",
+ "language": "python",
+ "runtimeLabel": "Python runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "fundamentals",
+   "title": "Signal Fundamentals"
+  },
+  {
+   "id": "fourier",
+   "title": "Fourier Analysis"
+  },
+  {
+   "id": "filters",
+   "title": "Digital Filters"
+  },
+  {
+   "id": "applications",
+   "title": "Applications"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Signal Processing?\n\nSignal processing is the mathematical language of the physical world. Audio, radio, seismic, medical imaging, radar, communications — every digital system that interacts with the real world processes signals. It sits at the intersection of mathematics, physics, and engineering.\n\nThe Fourier transform alone underpins MP3, JPEG, Wi-Fi, MRI, spectroscopy, speech recognition, and gravitational wave detection. Understanding it at the algorithmic level gives you a window into how the digital world actually works.\n\n## How This Course Works\n\nEach lesson introduces one concept, explains the mathematics, and asks you to implement it in pure Python — no NumPy or SciPy. You will build everything from scratch: sinusoids, DFT, windowing, FIR and IIR filters, convolution, correlation, and spectral features.\n\n## What You Will Build\n\n1. **Signal Fundamentals** — Sinusoids, the Nyquist theorem, quantization, signal power, energy, RMS, and linear convolution\n2. **Fourier Analysis** — DFT, IDFT, power spectrum, Hann windowing, and STFT frame extraction\n3. **Digital Filters** — Moving average, FIR filters with sinc kernels, and first-order IIR filters\n4. **Applications** — Cross-correlation, autocorrelation, spectral centroid, and spectral flatness\n\nLet's start with the simplest signal there is.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## What's Next\n\nYou have built the core algorithms of digital signal processing from scratch. Here are natural next steps:\n\n- **Fast Fourier Transform (FFT)** — The DFT you implemented runs in $O(N^2)$. The Cooley-Tukey FFT reduces this to $O(N \\log N)$, making real-time processing possible\n- **Filter Design** — Kaiser windows, Parks-McClellan equiripple FIR, and Butterworth/Chebyshev IIR filters designed in the frequency domain\n- **Audio DSP** — Pitch shifting, time stretching, reverb, vocoder, and audio compression (MP3/AAC)\n- **Communications** — OFDM, QAM modulation, channel equalization, and spread-spectrum techniques\n- **Machine Learning** — Mel spectrograms, MFCCs, and convolutional networks applied to audio and time series\n\n## Further Reading\n\n- **Discrete-Time Signal Processing** by Oppenheim & Schafer — The definitive graduate text on DSP\n- **The Scientist and Engineer's Guide to Digital Signal Processing** by Steven Smith — Free online, very approachable\n- **Understanding Digital Signal Processing** by Lyons — Practical intuition-first approach, highly recommended\n- [DSPRelated.com](https://www.dsprelated.com/) — Articles, tutorials, and a community for DSP practitioners\n"
+ },
+ "lessons": [
+  {
+   "id": "sinusoids",
+   "title": "Sinusoids",
+   "chapterId": "fundamentals",
+   "content": "## Sinusoids\n\nThe **sinusoid** is the fundamental building block of signal processing. Every real-world signal — audio, radio, seismic — can be decomposed into a sum of sinusoids by the Fourier theorem.\n\n### The Sinusoidal Signal\n\nA continuous sinusoidal signal is described by:\n\n$$x(t) = A \\sin(2\\pi f t + \\phi)$$\n\nwhere:\n- $A$ = **amplitude** (peak value)\n- $f$ = **frequency** in Hz (cycles per second)\n- $t$ = **time** in seconds\n- $\\phi$ = **phase offset** in radians\n\n### Angular Frequency\n\nIt is often convenient to write the angular frequency:\n\n$$\\omega = 2\\pi f \\quad \\text{(radians per second)}$$\n\nso the signal becomes $x(t) = A \\sin(\\omega t + \\phi)$.\n\n### Example\n\nA 440 Hz sinusoid (concert A) with amplitude 1 and zero phase:\n\n$$x(t) = \\sin(2\\pi \\cdot 440 \\cdot t)$$\n\nAt $t = 1/1760$ seconds (quarter cycle), $x = \\sin(\\pi/2) = 1.0$ — the peak.\n\n### Your Task\n\nImplement:\n- `sinusoid(A, f, t, phi=0)` — returns $A \\sin(2\\pi f t + \\phi)$\n- `angular_frequency(f)` — returns $\\omega = 2\\pi f$\n\n```python\nimport math\n\ndef sinusoid(A, f, t, phi=0):\n    return A * math.sin(2 * math.pi * f * t + phi)\n\ndef angular_frequency(f):\n    return 2 * math.pi * f\n\n# 440 Hz sine at t=0 (zero crossing)\nprint(round(sinusoid(1.0, 440.0, 0.0), 4))   # 0.0\n# At quarter period: t = 1/(4*440)\nprint(round(sinusoid(1.0, 440.0, 1/1760), 4)) # 1.0\nprint(round(angular_frequency(60.0), 4))       # 376.9911\n```",
+   "starterCode": "import math\n\ndef sinusoid(A, f, t, phi=0):\n    # Return A * sin(2*pi*f*t + phi)\n    pass\n\ndef angular_frequency(f):\n    # Return 2*pi*f\n    pass\n\nprint(round(sinusoid(1.0, 1.0, 0.25), 4))\nprint(round(angular_frequency(1.0), 4))\n",
+   "solution": "import math\n\ndef sinusoid(A, f, t, phi=0):\n    return A * math.sin(2 * math.pi * f * t + phi)\n\ndef angular_frequency(f):\n    return 2 * math.pi * f\n\nprint(round(sinusoid(1.0, 1.0, 0.25), 4))\nprint(round(angular_frequency(1.0), 4))\n",
+   "tests": [
+    {
+     "name": "sinusoid(1.0, 1.0, 0.25) = 1.0 (quarter period, peak)",
+     "code": "{{FUNC}}\nprint(round(sinusoid(1.0, 1.0, 0.25), 4))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "sinusoid(2.0, 440.0, 0.0) = 0.0 (zero crossing)",
+     "code": "{{FUNC}}\nprint(round(sinusoid(2.0, 440.0, 0.0), 4))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "angular_frequency(1.0) = 6.2832",
+     "code": "{{FUNC}}\nprint(round(angular_frequency(1.0), 4))",
+     "expected": "6.2832\n"
+    },
+    {
+     "name": "angular_frequency(60.0) = 376.9911",
+     "code": "{{FUNC}}\nprint(round(angular_frequency(60.0), 4))",
+     "expected": "376.9911\n"
+    },
+    {
+     "name": "sinusoid with phase offset pi/2 at t=0 = A",
+     "code": "{{FUNC}}\nimport math\nprint(round(sinusoid(3.0, 1.0, 0.0, math.pi/2), 4))",
+     "expected": "3.0\n"
+    }
+   ]
+  },
+  {
+   "id": "sampling",
+   "title": "Sampling and the Nyquist Theorem",
+   "chapterId": "fundamentals",
+   "content": "## Sampling and the Nyquist Theorem\n\nDigital signals are created by **sampling** a continuous signal at discrete time steps. The sampling rate $f_s$ (in Hz) determines what frequencies can be faithfully captured.\n\n### The Nyquist–Shannon Sampling Theorem\n\nTo perfectly reconstruct a signal with highest frequency $f_{\\max}$, the sampling rate must satisfy:\n\n$$f_s \\geq 2 f_{\\max}$$\n\nThe **Nyquist rate** is the minimum sufficient rate:\n\n$$f_{\\text{Nyquist}} = 2 f_{\\max}$$\n\n**Example:** CD audio captures frequencies up to 22,050 Hz, so it uses $f_s = 44,100$ Hz — exactly the Nyquist rate.\n\n### Aliasing\n\nWhen a signal is sampled below the Nyquist rate, **aliasing** occurs: high-frequency components are \"folded\" into lower frequencies and become indistinguishable from them.\n\nA frequency $f$ sampled at rate $f_s$ aliases to:\n\n$$f_{\\text{alias}} = \\left|f - \\text{round}\\!\\left(\\frac{f}{f_s}\\right) \\cdot f_s\\right|$$\n\n**Example:** A 1300 Hz tone sampled at 1000 Hz aliases to $|1300 - 1 \\cdot 1000| = 300$ Hz.\n\n### Your Task\n\nImplement:\n- `nyquist_rate(f_max)` — returns $2 f_{\\max}$\n- `aliased_frequency(f, fs)` — returns the aliased frequency when $f$ is sampled at $f_s$\n\n```python\ndef nyquist_rate(f_max):\n    return 2 * f_max\n\ndef aliased_frequency(f, fs):\n    return abs(f - round(f / fs) * fs)\n\nprint(nyquist_rate(22050))           # 44100\nprint(aliased_frequency(1300, 1000)) # 300\n```",
+   "starterCode": "def nyquist_rate(f_max):\n    # Return the minimum sampling rate to capture f_max\n    pass\n\ndef aliased_frequency(f, fs):\n    # Return |f - round(f/fs)*fs|\n    pass\n\nprint(nyquist_rate(1000))\nprint(aliased_frequency(1300, 1000))\n",
+   "solution": "def nyquist_rate(f_max):\n    return 2 * f_max\n\ndef aliased_frequency(f, fs):\n    return abs(f - round(f / fs) * fs)\n\nprint(nyquist_rate(1000))\nprint(aliased_frequency(1300, 1000))\n",
+   "tests": [
+    {
+     "name": "nyquist_rate(1000) = 2000",
+     "code": "{{FUNC}}\nprint(nyquist_rate(1000))",
+     "expected": "2000\n"
+    },
+    {
+     "name": "nyquist_rate(22050) = 44100 (CD audio)",
+     "code": "{{FUNC}}\nprint(nyquist_rate(22050))",
+     "expected": "44100\n"
+    },
+    {
+     "name": "aliased_frequency(1300, 1000) = 300",
+     "code": "{{FUNC}}\nprint(aliased_frequency(1300, 1000))",
+     "expected": "300\n"
+    },
+    {
+     "name": "aliased_frequency(700, 1000) = 300",
+     "code": "{{FUNC}}\nprint(aliased_frequency(700, 1000))",
+     "expected": "300\n"
+    },
+    {
+     "name": "aliased_frequency(300, 1000) = 300 (no aliasing below Nyquist)",
+     "code": "{{FUNC}}\nprint(aliased_frequency(300, 1000))",
+     "expected": "300\n"
+    }
+   ]
+  },
+  {
+   "id": "quantization",
+   "title": "Quantization",
+   "chapterId": "fundamentals",
+   "content": "## Quantization\n\nAfter sampling, the continuous amplitude values must be represented by a finite set of discrete levels — this is **quantization**. The number of bits $n$ determines how many levels are available:\n\n$$\\text{levels} = 2^n$$\n\n### Uniform Quantization\n\nFor a signal normalized to $[-1, 1]$, the step size is:\n\n$$\\Delta = \\frac{2}{2^n}$$\n\nThe quantized value maps input $x$ to the midpoint of its quantization bin:\n\n$$x_q = \\left(\\lfloor (x+1) / \\Delta \\rfloor + 0.5\\right) \\cdot \\Delta - 1$$\n\nValues outside $[-1, 1]$ are clamped.\n\n### Quantization SNR\n\nThe theoretical signal-to-noise ratio for $n$-bit quantization is:\n\n$$\\text{SNR}_{\\text{dB}} = 6.02 n + 1.76 \\quad \\text{dB}$$\n\nEach additional bit adds roughly 6 dB of dynamic range. A 16-bit audio CD achieves $\\approx 98$ dB SNR.\n\n### Example\n\nWith $n = 2$ bits ($4$ levels, $\\Delta = 0.5$):\n- Input $0.0 \\to$ bin index $\\lfloor 2.0 / 0.5 \\rfloor = 4$, clamped to $3$... Actually bin $\\lfloor 1.0 / 0.5 \\rfloor = 2$, midpoint $(2.5)\\cdot 0.5 - 1 = 0.25$\n\n### Your Task\n\nImplement:\n- `quantize(x, n_bits)` — clamp $x$ to $[-1,1]$, quantize to $2^{n\\_bits}$ levels, return midpoint of bin\n- `quantization_snr_db(n_bits)` — returns $6.02 n + 1.76$\n\n```python\nimport math\n\ndef quantize(x, n_bits):\n    x = max(-1.0, min(1.0, x))\n    levels = 2 ** n_bits\n    step = 2.0 / levels\n    q = math.floor((x + 1.0) / step)\n    q = min(q, levels - 1)\n    return (q + 0.5) * step - 1.0\n\ndef quantization_snr_db(n_bits):\n    return 6.02 * n_bits + 1.76\n\nprint(quantize(0.0, 2))                    # 0.25\nprint(round(quantization_snr_db(8), 4))    # 49.92\n```",
+   "starterCode": "import math\n\ndef quantize(x, n_bits):\n    # Clamp to [-1, 1], quantize to 2^n_bits levels, return bin midpoint\n    pass\n\ndef quantization_snr_db(n_bits):\n    # Return 6.02 * n_bits + 1.76\n    pass\n\nprint(quantize(0.0, 2))\nprint(round(quantization_snr_db(8), 4))\n",
+   "solution": "import math\n\ndef quantize(x, n_bits):\n    x = max(-1.0, min(1.0, x))\n    levels = 2 ** n_bits\n    step = 2.0 / levels\n    q = math.floor((x + 1.0) / step)\n    q = min(q, levels - 1)\n    return (q + 0.5) * step - 1.0\n\ndef quantization_snr_db(n_bits):\n    return 6.02 * n_bits + 1.76\n\nprint(quantize(0.0, 2))\nprint(round(quantization_snr_db(8), 4))\n",
+   "tests": [
+    {
+     "name": "quantize(0.0, 2) = 0.25",
+     "code": "{{FUNC}}\nprint(quantize(0.0, 2))",
+     "expected": "0.25\n"
+    },
+    {
+     "name": "quantize(1.0, 2) = 0.75 (clamp at max level)",
+     "code": "{{FUNC}}\nprint(quantize(1.0, 2))",
+     "expected": "0.75\n"
+    },
+    {
+     "name": "quantize(-1.0, 2) = -0.75 (min level)",
+     "code": "{{FUNC}}\nprint(quantize(-1.0, 2))",
+     "expected": "-0.75\n"
+    },
+    {
+     "name": "quantization_snr_db(8) = 49.92",
+     "code": "{{FUNC}}\nprint(round(quantization_snr_db(8), 4))",
+     "expected": "49.92\n"
+    },
+    {
+     "name": "quantization_snr_db(16) = 98.08",
+     "code": "{{FUNC}}\nprint(round(quantization_snr_db(16), 4))",
+     "expected": "98.08\n"
+    }
+   ]
+  },
+  {
+   "id": "signal-power",
+   "title": "Signal Power and Energy",
+   "chapterId": "fundamentals",
+   "content": "## Signal Power and Energy\n\nTwo fundamental quantities describe the \"strength\" of a signal.\n\n### Signal Energy\n\nThe **energy** of a discrete signal $x[n]$ over $N$ samples is the sum of squared values:\n\n$$E = \\sum_{n=0}^{N-1} x[n]^2$$\n\n### Signal Power\n\nThe **average power** is energy normalized by the number of samples:\n\n$$P = \\frac{1}{N} \\sum_{n=0}^{N-1} x[n]^2$$\n\n### RMS (Root Mean Square)\n\nThe **RMS** value is the square root of average power — it represents the effective amplitude:\n\n$$\\text{RMS} = \\sqrt{\\frac{1}{N} \\sum_{n=0}^{N-1} x[n]^2} = \\sqrt{P}$$\n\nFor a pure sinusoid $x[n] = A\\sin(\\theta)$, the RMS is $A/\\sqrt{2} \\approx 0.707 A$.\n\n### Example\n\nFor the signal $[1, -1, 1, -1]$ (alternating $\\pm 1$):\n- Energy $= 1 + 1 + 1 + 1 = 4$\n- Power $= 4/4 = 1.0$\n- RMS $= \\sqrt{1.0} = 1.0$\n\nFor $[0, 1, 0, -1]$:\n- Power $= (0+1+0+1)/4 = 0.5$\n- RMS $= \\sqrt{0.5} \\approx 0.7071$\n\n### Your Task\n\nImplement:\n- `signal_power(samples)` — returns $\\frac{1}{N}\\sum x[n]^2$\n- `signal_energy(samples)` — returns $\\sum x[n]^2$\n- `rms(samples)` — returns $\\sqrt{\\text{power}}$\n\n```python\nimport math\n\ndef signal_power(samples):\n    return sum(x**2 for x in samples) / len(samples)\n\ndef signal_energy(samples):\n    return sum(x**2 for x in samples)\n\ndef rms(samples):\n    return math.sqrt(signal_power(samples))\n```",
+   "starterCode": "import math\n\ndef signal_power(samples):\n    # Return (1/N) * sum of x^2\n    pass\n\ndef signal_energy(samples):\n    # Return sum of x^2\n    pass\n\ndef rms(samples):\n    # Return sqrt(signal_power(samples))\n    pass\n\nprint(signal_power([1.0, -1.0, 1.0, -1.0]))\nprint(signal_energy([1.0, 2.0, 3.0]))\nprint(round(rms([0.0, 1.0, 0.0, -1.0]), 4))\n",
+   "solution": "import math\n\ndef signal_power(samples):\n    return sum(x**2 for x in samples) / len(samples)\n\ndef signal_energy(samples):\n    return sum(x**2 for x in samples)\n\ndef rms(samples):\n    return math.sqrt(signal_power(samples))\n\nprint(signal_power([1.0, -1.0, 1.0, -1.0]))\nprint(signal_energy([1.0, 2.0, 3.0]))\nprint(round(rms([0.0, 1.0, 0.0, -1.0]), 4))\n",
+   "tests": [
+    {
+     "name": "signal_power([1.0, -1.0, 1.0, -1.0]) = 1.0",
+     "code": "{{FUNC}}\nprint(signal_power([1.0, -1.0, 1.0, -1.0]))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "signal_energy([1.0, 2.0, 3.0]) = 14.0",
+     "code": "{{FUNC}}\nprint(signal_energy([1.0, 2.0, 3.0]))",
+     "expected": "14.0\n"
+    },
+    {
+     "name": "rms([0.0, 1.0, 0.0, -1.0]) = 0.7071",
+     "code": "{{FUNC}}\nprint(round(rms([0.0, 1.0, 0.0, -1.0]), 4))",
+     "expected": "0.7071\n"
+    },
+    {
+     "name": "signal_power([0.0, 0.0, 0.0]) = 0.0",
+     "code": "{{FUNC}}\nprint(signal_power([0.0, 0.0, 0.0]))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "rms([1.0, 1.0, 1.0, 1.0]) = 1.0",
+     "code": "{{FUNC}}\nprint(round(rms([1.0, 1.0, 1.0, 1.0]), 4))",
+     "expected": "1.0\n"
+    }
+   ]
+  },
+  {
+   "id": "convolution",
+   "title": "Convolution",
+   "chapterId": "fundamentals",
+   "content": "## Convolution\n\n**Convolution** is the central operation of linear time-invariant (LTI) system theory. The output of any LTI system is the convolution of the input signal with the system's **impulse response**.\n\n### Linear Convolution\n\nGiven signals $x$ of length $N$ and $h$ of length $M$, their convolution $y = x * h$ has length $N + M - 1$:\n\n$$y[k] = \\sum_{n=0}^{N-1} x[n] \\cdot h[k - n]$$\n\nwhere $h[k-n] = 0$ when $k - n$ is out of bounds.\n\n### How to Compute It\n\nFor each output index $k$ from $0$ to $N+M-2$:\n- Slide $h$ over $x$, multiply corresponding elements, sum the products.\n\n### Example\n\n$x = [1, 2, 3]$ convolved with $h = [1, 1]$:\n\n$$y[0] = 1 \\cdot 1 = 1$$\n$$y[1] = 2 \\cdot 1 + 1 \\cdot 1 = 3$$\n$$y[2] = 3 \\cdot 1 + 2 \\cdot 1 = 5$$\n$$y[3] = 3 \\cdot 1 = 3$$\n\nResult: $[1, 3, 5, 3]$\n\n### Applications\n\n- **Filtering** — convolving with a low-pass kernel smooths the signal\n- **Echo** — adding a delayed copy of the signal\n- **Cross-correlation** — closely related to convolution\n\n### Your Task\n\nImplement `convolve(x, h)` that returns the full linear convolution of lists $x$ and $h$ (no imports needed).\n\n```python\ndef convolve(x, h):\n    N = len(x) + len(h) - 1\n    result = [0.0] * N\n    for i, xi in enumerate(x):\n        for j, hj in enumerate(h):\n            result[i + j] += xi * hj\n    return result\n\nprint(convolve([1, 2, 3], [1, 1]))  # [1.0, 3.0, 5.0, 3.0]\n```",
+   "starterCode": "def convolve(x, h):\n    # Compute full linear convolution; output length = len(x) + len(h) - 1\n    pass\n\nprint(convolve([1, 2, 3], [1, 1]))\nprint(convolve([1, 2], [3, 4]))\n",
+   "solution": "def convolve(x, h):\n    N = len(x) + len(h) - 1\n    result = [0.0] * N\n    for i, xi in enumerate(x):\n        for j, hj in enumerate(h):\n            result[i + j] += xi * hj\n    return result\n\nprint(convolve([1, 2, 3], [1, 1]))\nprint(convolve([1, 2], [3, 4]))\n",
+   "tests": [
+    {
+     "name": "convolve([1,2,3], [1,1]) = [1.0, 3.0, 5.0, 3.0]",
+     "code": "{{FUNC}}\nprint(convolve([1, 2, 3], [1, 1]))",
+     "expected": "[1.0, 3.0, 5.0, 3.0]\n"
+    },
+    {
+     "name": "convolve([1,2], [3,4]) = [3.0, 10.0, 8.0]",
+     "code": "{{FUNC}}\nprint(convolve([1, 2], [3, 4]))",
+     "expected": "[3.0, 10.0, 8.0]\n"
+    },
+    {
+     "name": "convolve([1], [1,2,3]) = [1.0, 2.0, 3.0] (identity convolution)",
+     "code": "{{FUNC}}\nprint(convolve([1], [1, 2, 3]))",
+     "expected": "[1.0, 2.0, 3.0]\n"
+    },
+    {
+     "name": "output length = len(x) + len(h) - 1",
+     "code": "{{FUNC}}\nresult = convolve([1, 0, 0], [1, 2, 3])\nprint(len(result))",
+     "expected": "5\n"
+    },
+    {
+     "name": "convolve([1,0,0], [1,2,3]) = [1.0, 2.0, 3.0, 0.0, 0.0]",
+     "code": "{{FUNC}}\nprint(convolve([1, 0, 0], [1, 2, 3]))",
+     "expected": "[1.0, 2.0, 3.0, 0.0, 0.0]\n"
+    }
+   ]
+  },
+  {
+   "id": "dft",
+   "title": "Discrete Fourier Transform",
+   "chapterId": "fourier",
+   "content": "## Discrete Fourier Transform\n\nThe **Discrete Fourier Transform (DFT)** transforms a finite sequence of $N$ samples from the time domain into the frequency domain. It is the cornerstone of all digital signal processing.\n\n### Definition\n\n$$X[k] = \\sum_{n=0}^{N-1} x[n] \\cdot e^{-2\\pi j k n / N}, \\quad k = 0, 1, \\ldots, N-1$$\n\nEach output $X[k]$ is a complex number representing the amplitude and phase of the frequency component at:\n\n$$f_k = k \\cdot \\frac{f_s}{N}$$\n\nwhere $f_s$ is the sampling rate.\n\n### Magnitude Spectrum\n\nThe **magnitude spectrum** $|X[k]|$ shows how much energy is at each frequency. The **phase spectrum** $\\angle X[k]$ shows the phase offset.\n\n### Example\n\nDFT of $[1, 0, 0, 0]$ (a single impulse):\n\n$$X[k] = \\sum_{n=0}^{3} \\delta[n] \\cdot e^{-2\\pi j k n/4} = e^0 = 1 \\quad \\text{for all } k$$\n\nAll frequency bins have equal magnitude $= 1.0$ — an impulse contains all frequencies equally.\n\nDFT of $[1, 1, 1, 1]$:\n\n$$X[0] = 4, \\quad X[1] = X[2] = X[3] = 0$$\n\nA DC signal (constant) has energy only at frequency $0$.\n\n### Your Task\n\nImplement:\n- `dft(x)` — returns a list of $N$ complex numbers $X[k]$\n- `dft_magnitude(x)` — returns $[|X[0]|, |X[1]|, \\ldots, |X[N-1]|]$\n\n```python\nimport math\n\ndef dft(x):\n    N = len(x)\n    X = []\n    for k in range(N):\n        val = 0 + 0j\n        for n in range(N):\n            val += x[n] * math.e ** (-2j * math.pi * k * n / N)\n        X.append(val)\n    return X\n\ndef dft_magnitude(x):\n    return [abs(v) for v in dft(x)]\n```",
+   "starterCode": "import math\n\ndef dft(x):\n    # Return list of N complex numbers X[k] = sum(x[n] * e^(-2j*pi*k*n/N))\n    pass\n\ndef dft_magnitude(x):\n    # Return list of |X[k]| for each k\n    pass\n\nmags = dft_magnitude([1, 0, 0, 0])\nprint([round(m, 4) for m in mags])\n",
+   "solution": "import math\n\ndef dft(x):\n    N = len(x)\n    X = []\n    for k in range(N):\n        val = 0 + 0j\n        for n in range(N):\n            val += x[n] * math.e ** (-2j * math.pi * k * n / N)\n        X.append(val)\n    return X\n\ndef dft_magnitude(x):\n    return [abs(v) for v in dft(x)]\n\nmags = dft_magnitude([1, 0, 0, 0])\nprint([round(m, 4) for m in mags])\n",
+   "tests": [
+    {
+     "name": "dft_magnitude([1,0,0,0]) = [1.0, 1.0, 1.0, 1.0]",
+     "code": "{{FUNC}}\nmags = dft_magnitude([1, 0, 0, 0])\nprint([round(m, 4) for m in mags])",
+     "expected": "[1.0, 1.0, 1.0, 1.0]\n"
+    },
+    {
+     "name": "dft([1,1,1,1]) has X[0]=4 and X[1]=X[2]=X[3]=0",
+     "code": "{{FUNC}}\nX = dft([1, 1, 1, 1])\nprint([round(v.real, 4) for v in X])",
+     "expected": "[4.0, -0.0, 0.0, 0.0]\n"
+    },
+    {
+     "name": "dft_magnitude([1,0,1,0]) = [2.0, 0.0, 2.0, 0.0]",
+     "code": "{{FUNC}}\nmags = dft_magnitude([1, 0, 1, 0])\nprint([round(m, 4) for m in mags])",
+     "expected": "[2.0, 0.0, 2.0, 0.0]\n"
+    },
+    {
+     "name": "dft([1,0,0,0]) has all real parts = 1.0",
+     "code": "{{FUNC}}\nX = dft([1, 0, 0, 0])\nprint([round(v.real, 4) for v in X])",
+     "expected": "[1.0, 1.0, 1.0, 1.0]\n"
+    },
+    {
+     "name": "dft output length equals input length",
+     "code": "{{FUNC}}\nX = dft([1, 2, 3, 4, 5, 6, 7, 8])\nprint(len(X))",
+     "expected": "8\n"
+    }
+   ]
+  },
+  {
+   "id": "idft",
+   "title": "Inverse DFT",
+   "chapterId": "fourier",
+   "content": "## Inverse Discrete Fourier Transform\n\nThe **Inverse DFT (IDFT)** reconstructs the original time-domain signal from its frequency-domain representation. It is defined as:\n\n$$x[n] = \\frac{1}{N} \\sum_{k=0}^{N-1} X[k] \\cdot e^{2\\pi j k n / N}, \\quad n = 0, 1, \\ldots, N-1$$\n\nNotice:\n- The exponent is **positive** (versus negative for DFT)\n- There is a **$1/N$ normalization** factor\n\n### DFT–IDFT Round Trip\n\nThe DFT and IDFT are exact inverses (up to floating-point precision):\n\n$$\\text{IDFT}(\\text{DFT}(x)) = x$$\n\nThis round-trip property is essential for signal reconstruction after frequency-domain processing.\n\n### Example\n\nGiven $X = [4, 0, 0, 0]$:\n\n$$x[n] = \\frac{1}{4} \\sum_{k=0}^{3} X[k] \\cdot e^{2\\pi j k n/4} = \\frac{1}{4} \\cdot 4 = 1 \\quad \\text{for all } n$$\n\nResult: $[1, 1, 1, 1]$ — a DC signal.\n\n### Your Task\n\nImplement:\n- `idft(X)` — returns a list of $N$ real floats (take `.real` of each result)\n\n```python\nimport math\n\ndef idft(X):\n    N = len(X)\n    x = []\n    for n in range(N):\n        val = 0 + 0j\n        for k in range(N):\n            val += X[k] * math.e ** (2j * math.pi * k * n / N)\n        x.append((val / N).real)\n    return x\n```\n\nVerify the round trip: define `dft` from the previous lesson and check `idft(dft([1,2,3,4])) ≈ [1,2,3,4]`.",
+   "starterCode": "import math\n\ndef dft(x):\n    N = len(x)\n    X = []\n    for k in range(N):\n        val = 0 + 0j\n        for n in range(N):\n            val += x[n] * math.e ** (-2j * math.pi * k * n / N)\n        X.append(val)\n    return X\n\ndef idft(X):\n    # Return list of N real floats: (1/N) * sum(X[k] * e^(2j*pi*k*n/N))\n    pass\n\norig = [1.0, 2.0, 3.0, 4.0]\nrecovered = idft(dft(orig))\nprint([round(v, 4) for v in recovered])\n",
+   "solution": "import math\n\ndef dft(x):\n    N = len(x)\n    X = []\n    for k in range(N):\n        val = 0 + 0j\n        for n in range(N):\n            val += x[n] * math.e ** (-2j * math.pi * k * n / N)\n        X.append(val)\n    return X\n\ndef idft(X):\n    N = len(X)\n    x = []\n    for n in range(N):\n        val = 0 + 0j\n        for k in range(N):\n            val += X[k] * math.e ** (2j * math.pi * k * n / N)\n        x.append((val / N).real)\n    return x\n\norig = [1.0, 2.0, 3.0, 4.0]\nrecovered = idft(dft(orig))\nprint([round(v, 4) for v in recovered])\n",
+   "tests": [
+    {
+     "name": "idft(dft([1,2,3,4])) round-trips correctly",
+     "code": "{{FUNC}}\norig = [1.0, 2.0, 3.0, 4.0]\nrecovered = idft(dft(orig))\nprint([round(v, 4) for v in recovered])",
+     "expected": "[1.0, 2.0, 3.0, 4.0]\n"
+    },
+    {
+     "name": "idft([4,0,0,0]) = [1.0, 1.0, 1.0, 1.0]",
+     "code": "{{FUNC}}\nX = [4+0j, 0+0j, 0+0j, 0+0j]\nresult = idft(X)\nprint([round(v, 4) for v in result])",
+     "expected": "[1.0, 1.0, 1.0, 1.0]\n"
+    },
+    {
+     "name": "idft output length equals input length",
+     "code": "{{FUNC}}\nresult = idft([1+0j, 0+0j, 0+0j, 0+0j, 0+0j, 0+0j, 0+0j, 0+0j])\nprint(len(result))",
+     "expected": "8\n"
+    },
+    {
+     "name": "round-trip of [5, 3, 1, 7]",
+     "code": "{{FUNC}}\norig = [5.0, 3.0, 1.0, 7.0]\nrecovered = idft(dft(orig))\nprint([round(v, 4) for v in recovered])",
+     "expected": "[5.0, 3.0, 1.0, 7.0]\n"
+    }
+   ]
+  },
+  {
+   "id": "power-spectrum",
+   "title": "Power Spectrum",
+   "chapterId": "fourier",
+   "content": "## Power Spectrum\n\nThe **power spectrum** shows how the power of a signal is distributed across frequencies. It is computed from the DFT magnitudes:\n\n$$P[k] = \\frac{|X[k]|^2}{N}$$\n\nwhere $N$ is the number of samples. This normalization makes the power independent of signal length.\n\n### Frequency Resolution\n\nFor a signal sampled at $f_s$ Hz with $N$ samples, each bin $k$ corresponds to:\n\n$$f_k = k \\cdot \\frac{f_s}{N}$$\n\nBin 0 ($k=0$) is the **DC component** (zero frequency). The highest meaningful frequency is at $k = N/2$ (the Nyquist frequency).\n\n### Dominant Frequency\n\nThe **dominant frequency** is the bin with the highest power, excluding DC (bin 0). For a signal with a strong sinusoidal component, this reveals the fundamental frequency.\n\n### Example\n\nA 4-sample signal $[1, 0, 0, 0]$ (impulse) has flat power spectrum:\n\n$$P[k] = \\frac{1}{4} \\quad \\text{for all } k$$\n\nA DC signal $[1, 1, 1, 1]$ has all power at $k=0$:\n\n$$P[0] = \\frac{16}{4} = 4, \\quad P[k] = 0 \\text{ for } k > 0$$\n\n### Your Task\n\nImplement:\n- `power_spectrum(x)` — returns $[|X[0]|^2/N, \\ldots, |X[N-1]|^2/N]$\n- `dominant_frequency(x, fs)` — returns $k^* \\cdot f_s / N$ where $k^*$ maximizes $P[k]$ for $k > 0$\n\n```python\nimport math\n\ndef dft(x):\n    N = len(x)\n    X = []\n    for k in range(N):\n        val = 0 + 0j\n        for n in range(N):\n            val += x[n] * math.e ** (-2j * math.pi * k * n / N)\n        X.append(val)\n    return X\n\ndef power_spectrum(x):\n    N = len(x)\n    X = dft(x)\n    return [abs(v)**2 / N for v in X]\n\ndef dominant_frequency(x, fs):\n    N = len(x)\n    ps = power_spectrum(x)\n    start = 1 if N > 1 else 0\n    best_k = start + ps[start:].index(max(ps[start:]))\n    return best_k * fs / N\n```",
+   "starterCode": "import math\n\ndef dft(x):\n    N = len(x)\n    X = []\n    for k in range(N):\n        val = 0 + 0j\n        for n in range(N):\n            val += x[n] * math.e ** (-2j * math.pi * k * n / N)\n        X.append(val)\n    return X\n\ndef power_spectrum(x):\n    # Return [|X[k]|^2 / N for each k]\n    pass\n\ndef dominant_frequency(x, fs):\n    # Return frequency bin with max power (skip DC bin 0)\n    pass\n\nps = power_spectrum([1, 0, 0, 0])\nprint([round(v, 4) for v in ps])\n",
+   "solution": "import math\n\ndef dft(x):\n    N = len(x)\n    X = []\n    for k in range(N):\n        val = 0 + 0j\n        for n in range(N):\n            val += x[n] * math.e ** (-2j * math.pi * k * n / N)\n        X.append(val)\n    return X\n\ndef power_spectrum(x):\n    N = len(x)\n    X = dft(x)\n    return [abs(v)**2 / N for v in X]\n\ndef dominant_frequency(x, fs):\n    N = len(x)\n    ps = power_spectrum(x)\n    start = 1 if N > 1 else 0\n    best_k = start + ps[start:].index(max(ps[start:]))\n    return best_k * fs / N\n\nps = power_spectrum([1, 0, 0, 0])\nprint([round(v, 4) for v in ps])\n",
+   "tests": [
+    {
+     "name": "power_spectrum([1,0,0,0]) = [0.25, 0.25, 0.25, 0.25]",
+     "code": "{{FUNC}}\nps = power_spectrum([1, 0, 0, 0])\nprint([round(v, 4) for v in ps])",
+     "expected": "[0.25, 0.25, 0.25, 0.25]\n"
+    },
+    {
+     "name": "power_spectrum([1,1,1,1]) = [4.0, 0.0, 0.0, 0.0]",
+     "code": "{{FUNC}}\nps = power_spectrum([1, 1, 1, 1])\nprint([round(v, 4) for v in ps])",
+     "expected": "[4.0, 0.0, 0.0, 0.0]\n"
+    },
+    {
+     "name": "dominant_frequency of cosine at fs/4 = 1.0",
+     "code": "{{FUNC}}\nimport math\nx = [math.cos(2 * math.pi * 1 * n / 4) for n in range(4)]\nprint(dominant_frequency(x, 4))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "power spectrum output length equals input length",
+     "code": "{{FUNC}}\nps = power_spectrum([1, 2, 3, 4, 5, 6, 7, 8])\nprint(len(ps))",
+     "expected": "8\n"
+    }
+   ]
+  },
+  {
+   "id": "windowing",
+   "title": "Windowing",
+   "chapterId": "fourier",
+   "content": "## Windowing\n\nWhen computing the DFT of a finite signal, sharp edges at the start and end of the frame cause **spectral leakage** — energy from one frequency bin \"leaks\" into neighboring bins. A **window function** tapers the signal to zero at the edges, suppressing this effect.\n\n### The Hann Window\n\nThe **Hann window** (also called Hanning) is the most commonly used:\n\n$$w[n] = 0.5 \\left(1 - \\cos\\!\\left(\\frac{2\\pi n}{N-1}\\right)\\right), \\quad n = 0, 1, \\ldots, N-1$$\n\nProperties:\n- $w[0] = w[N-1] = 0$ (tapers to zero at edges)\n- $w[(N-1)/2] = 1.0$ (peak at center)\n- Smooth roll-off reduces leakage dramatically\n\n### Example: 4-Point Hann Window\n\n$$w[0] = 0.5(1 - \\cos(0)) = 0.0$$\n$$w[1] = 0.5\\left(1 - \\cos\\!\\left(\\frac{2\\pi}{3}\\right)\\right) = 0.75$$\n$$w[2] = 0.5\\left(1 - \\cos\\!\\left(\\frac{4\\pi}{3}\\right)\\right) = 0.75$$\n$$w[3] = 0.5\\left(1 - \\cos(2\\pi)\\right) = 0.0$$\n\n### Applying the Window\n\nWindowing is an elementwise multiplication before the DFT:\n\n$$x_w[n] = x[n] \\cdot w[n]$$\n\n### Your Task\n\nImplement:\n- `hann_window(N)` — returns $[w[0], \\ldots, w[N-1]]$\n- `apply_window(x, w)` — returns elementwise product $[x[n] \\cdot w[n]]$\n\n```python\nimport math\n\ndef hann_window(N):\n    return [0.5 * (1 - math.cos(2 * math.pi * n / (N - 1))) for n in range(N)]\n\ndef apply_window(x, w):\n    return [xi * wi for xi, wi in zip(x, w)]\n\nprint([round(v, 4) for v in hann_window(4)])  # [0.0, 0.75, 0.75, 0.0]\n```",
+   "starterCode": "import math\n\ndef hann_window(N):\n    # Return [0.5*(1-cos(2*pi*n/(N-1))) for n in range(N)]\n    pass\n\ndef apply_window(x, w):\n    # Return elementwise product of x and w\n    pass\n\nprint([round(v, 4) for v in hann_window(4)])\n",
+   "solution": "import math\n\ndef hann_window(N):\n    return [0.5 * (1 - math.cos(2 * math.pi * n / (N - 1))) for n in range(N)]\n\ndef apply_window(x, w):\n    return [xi * wi for xi, wi in zip(x, w)]\n\nprint([round(v, 4) for v in hann_window(4)])\n",
+   "tests": [
+    {
+     "name": "hann_window(4) = [0.0, 0.75, 0.75, 0.0]",
+     "code": "{{FUNC}}\nprint([round(v, 4) for v in hann_window(4)])",
+     "expected": "[0.0, 0.75, 0.75, 0.0]\n"
+    },
+    {
+     "name": "hann_window(8) has correct values",
+     "code": "{{FUNC}}\nprint([round(v, 4) for v in hann_window(8)])",
+     "expected": "[0.0, 0.1883, 0.6113, 0.9505, 0.9505, 0.6113, 0.1883, 0.0]\n"
+    },
+    {
+     "name": "apply_window([1,2,3,4], hann_window(4))",
+     "code": "{{FUNC}}\nresult = apply_window([1.0, 2.0, 3.0, 4.0], hann_window(4))\nprint([round(v, 4) for v in result])",
+     "expected": "[0.0, 1.5, 2.25, 0.0]\n"
+    },
+    {
+     "name": "hann_window output length equals N",
+     "code": "{{FUNC}}\nprint(len(hann_window(16)))",
+     "expected": "16\n"
+    },
+    {
+     "name": "hann_window edges are zero",
+     "code": "{{FUNC}}\nw = hann_window(10)\nprint(round(w[0], 4), round(w[-1], 4))",
+     "expected": "0.0 0.0\n"
+    }
+   ]
+  },
+  {
+   "id": "stft-frame",
+   "title": "STFT Framing",
+   "chapterId": "fourier",
+   "content": "## Short-Time Fourier Transform Framing\n\nThe **Short-Time Fourier Transform (STFT)** analyzes how the frequency content of a signal changes over time. The key idea: divide the signal into short overlapping **frames**, then apply the DFT to each frame.\n\n### Framing\n\nGiven a signal $x$ of length $L$, extract frames of size $F$ with a **hop size** $H$:\n\n$$\\text{frame}_i = x[i \\cdot H : i \\cdot H + F]$$\n\nFrames are extracted as long as the full frame fits within the signal. The number of frames is:\n\n$$n_{\\text{frames}} = \\lfloor (L - F) / H \\rfloor + 1$$\n\n**Overlap:** When $H < F$, frames overlap. A 50% overlap means $H = F/2$.\n\n### STFT Frame Spectrum\n\nFor each frame, apply a window and compute the DFT magnitude:\n\n$$|X_i[k]| = |\\text{DFT}(\\text{frame}_i \\cdot w)|$$\n\nThe result is a 2D time-frequency representation called a **spectrogram**.\n\n### Example\n\nSignal $[0,1,2,3,4,5,6,7]$, frame size $4$, hop $2$:\n- Frame 0: $[0,1,2,3]$\n- Frame 1: $[2,3,4,5]$\n- Frame 2: $[4,5,6,7]$\n\n### Your Task\n\nImplement:\n- `frame_signal(x, frame_size, hop)` — returns list of frames (each a list of floats)\n- `stft_frame_spectrum(frame, window)` — returns $|\\text{DFT}(\\text{frame} \\cdot \\text{window})|$\n\n```python\nimport math\n\ndef dft(x):\n    N = len(x)\n    X = []\n    for k in range(N):\n        val = 0 + 0j\n        for n in range(N):\n            val += x[n] * math.e ** (-2j * math.pi * k * n / N)\n        X.append(val)\n    return X\n\ndef frame_signal(x, frame_size, hop):\n    frames = []\n    i = 0\n    while i + frame_size <= len(x):\n        frames.append(x[i:i + frame_size])\n        i += hop\n    return frames\n\ndef stft_frame_spectrum(frame, window):\n    windowed = [f * w for f, w in zip(frame, window)]\n    return [abs(v) for v in dft(windowed)]\n```",
+   "starterCode": "import math\n\ndef dft(x):\n    N = len(x)\n    X = []\n    for k in range(N):\n        val = 0 + 0j\n        for n in range(N):\n            val += x[n] * math.e ** (-2j * math.pi * k * n / N)\n        X.append(val)\n    return X\n\ndef hann_window(N):\n    return [0.5 * (1 - math.cos(2 * math.pi * n / (N - 1))) for n in range(N)]\n\ndef frame_signal(x, frame_size, hop):\n    # Extract overlapping frames; include frame only if it fits completely\n    pass\n\ndef stft_frame_spectrum(frame, window):\n    # Apply window then DFT, return magnitudes\n    pass\n\nx = list(range(8))\nframes = frame_signal(x, 4, 2)\nprint(len(frames))\n",
+   "solution": "import math\n\ndef dft(x):\n    N = len(x)\n    X = []\n    for k in range(N):\n        val = 0 + 0j\n        for n in range(N):\n            val += x[n] * math.e ** (-2j * math.pi * k * n / N)\n        X.append(val)\n    return X\n\ndef hann_window(N):\n    return [0.5 * (1 - math.cos(2 * math.pi * n / (N - 1))) for n in range(N)]\n\ndef frame_signal(x, frame_size, hop):\n    frames = []\n    i = 0\n    while i + frame_size <= len(x):\n        frames.append(x[i:i + frame_size])\n        i += hop\n    return frames\n\ndef stft_frame_spectrum(frame, window):\n    windowed = [f * w for f, w in zip(frame, window)]\n    return [abs(v) for v in dft(windowed)]\n\nx = list(range(8))\nframes = frame_signal(x, 4, 2)\nprint(len(frames))\n",
+   "tests": [
+    {
+     "name": "frame_signal([0..7], 4, 2) produces 3 frames",
+     "code": "{{FUNC}}\nx = list(range(8))\nframes = frame_signal(x, 4, 2)\nprint(len(frames))",
+     "expected": "3\n"
+    },
+    {
+     "name": "frame_signal frames have correct content",
+     "code": "{{FUNC}}\nx = list(range(8))\nframes = frame_signal(x, 4, 2)\nprint(frames[0])\nprint(frames[1])",
+     "expected": "[0, 1, 2, 3]\n[2, 3, 4, 5]\n"
+    },
+    {
+     "name": "stft_frame_spectrum of [1,2,3,4] with hann_window",
+     "code": "{{FUNC}}\nframe = [1.0, 2.0, 3.0, 4.0]\nwindow = hann_window(4)\nspec = stft_frame_spectrum(frame, window)\nprint([round(v, 4) for v in spec])",
+     "expected": "[3.75, 2.7042, 0.75, 2.7042]\n"
+    },
+    {
+     "name": "frame_signal with hop=frame_size has no overlap",
+     "code": "{{FUNC}}\nx = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0]\nframes = frame_signal(x, 3, 3)\nprint(len(frames))\nprint(frames[0])",
+     "expected": "2\n[1.0, 2.0, 3.0]\n"
+    }
+   ]
+  },
+  {
+   "id": "moving-average",
+   "title": "Moving Average Filter",
+   "chapterId": "filters",
+   "content": "## Moving Average Filter\n\nThe **moving average** is the simplest digital filter. It smooths a signal by replacing each sample with the average of itself and the $M-1$ preceding samples:\n\n$$y[n] = \\frac{1}{M} \\sum_{k=0}^{M-1} x[n-k]$$\n\nThis is a **causal** filter — it only uses past and current samples.\n\n### Zero-Padding at the Start\n\nFor $n < M-1$, not enough past samples exist. We treat missing samples as zero:\n\n$$y[n] = \\frac{1}{M}(x[0] + x[1] + \\cdots + x[n] + \\underbrace{0 + \\cdots + 0}_{M-1-n \\text{ zeros}})$$\n\nThis means the output array has the same length as the input.\n\n### Example: $M = 3$\n\nSignal: $[1, 2, 3, 4, 5]$\n\n$$y[0] = (0 + 0 + 1)/3 = 0.3333$$\n$$y[1] = (0 + 1 + 2)/3 = 1.0$$\n$$y[2] = (1 + 2 + 3)/3 = 2.0$$\n$$y[3] = (2 + 3 + 4)/3 = 3.0$$\n$$y[4] = (3 + 4 + 5)/3 = 4.0$$\n\n### Frequency Response\n\nThe moving average is a **low-pass filter** — it attenuates high-frequency components. A longer window ($M$ larger) gives stronger smoothing but slower response.\n\n### Your Task\n\nImplement `moving_average(x, M)` with causal zero-padding. Return a list of the same length as $x$.\n\n```python\ndef moving_average(x, M):\n    result = []\n    for n in range(len(x)):\n        window = x[max(0, n - M + 1):n + 1]\n        padded_sum = sum(window)  # missing samples are 0\n        result.append(padded_sum / M)\n    return result\n\nprint([round(v, 4) for v in moving_average([1, 2, 3, 4, 5], 3)])\n# [0.3333, 1.0, 2.0, 3.0, 4.0]\n```",
+   "starterCode": "def moving_average(x, M):\n    # Causal moving average: y[n] = mean of x[n-M+1..n], zero-pad missing samples\n    pass\n\nprint([round(v, 4) for v in moving_average([1, 2, 3, 4, 5], 3)])\n",
+   "solution": "def moving_average(x, M):\n    result = []\n    for n in range(len(x)):\n        window = x[max(0, n - M + 1):n + 1]\n        padded_sum = sum(window)\n        result.append(padded_sum / M)\n    return result\n\nprint([round(v, 4) for v in moving_average([1, 2, 3, 4, 5], 3)])\n",
+   "tests": [
+    {
+     "name": "moving_average([1,2,3,4,5], 3) = [0.3333, 1.0, 2.0, 3.0, 4.0]",
+     "code": "{{FUNC}}\nprint([round(v, 4) for v in moving_average([1, 2, 3, 4, 5], 3)])",
+     "expected": "[0.3333, 1.0, 2.0, 3.0, 4.0]\n"
+    },
+    {
+     "name": "moving_average([1,1,1,1], 2) = [0.5, 1.0, 1.0, 1.0]",
+     "code": "{{FUNC}}\nprint([round(v, 4) for v in moving_average([1.0, 1.0, 1.0, 1.0], 2)])",
+     "expected": "[0.5, 1.0, 1.0, 1.0]\n"
+    },
+    {
+     "name": "output length equals input length",
+     "code": "{{FUNC}}\nresult = moving_average([1, 2, 3, 4, 5, 6, 7, 8], 4)\nprint(len(result))",
+     "expected": "8\n"
+    },
+    {
+     "name": "moving_average([0,0,0,3,0], 3) = [0.0, 0.0, 0.0, 1.0, 1.0]",
+     "code": "{{FUNC}}\nprint([round(v, 4) for v in moving_average([0, 0, 0, 3, 0], 3)])",
+     "expected": "[0.0, 0.0, 0.0, 1.0, 1.0]\n"
+    },
+    {
+     "name": "moving_average M=1 is identity",
+     "code": "{{FUNC}}\nx = [1.0, 3.0, 5.0, 7.0]\nprint([round(v, 4) for v in moving_average(x, 1)])",
+     "expected": "[1.0, 3.0, 5.0, 7.0]\n"
+    }
+   ]
+  },
+  {
+   "id": "fir-filter",
+   "title": "FIR Filters",
+   "chapterId": "filters",
+   "content": "## FIR Filters\n\nA **Finite Impulse Response (FIR)** filter is defined by its **impulse response** $h[n]$ of length $M+1$. The output is a causal convolution of the input with $h$:\n\n$$y[n] = \\sum_{k=0}^{M} h[k] \\cdot x[n-k]$$\n\nwhere $x[n-k] = 0$ for $n-k < 0$. The output has the same length as $x$.\n\n### Why FIR?\n\nFIR filters are:\n- **Always stable** — bounded input → bounded output\n- **Linear phase** — symmetric $h$ gives constant group delay (no phase distortion)\n- **Flexible** — any frequency response can be approximated\n\n### Sinc Lowpass Filter\n\nThe ideal lowpass filter with cutoff $f_c$ (normalized, $0 < f_c < 0.5$) has the impulse response:\n\n$$h[n] = 2 f_c \\cdot \\text{sinc}(2 f_c (n - N/2))$$\n\nwhere $\\text{sinc}(x) = \\sin(\\pi x) / (\\pi x)$ and $h[N/2] = 2f_c$ when $x=0$.\n\nFor $f_c = 0.25$ (quarter-band) with $N=4$:\n$$h = [0, 0.3183, 0.5, 0.3183, 0]$$\n\n### Your Task\n\nImplement:\n- `fir_filter(x, h)` — causal FIR convolution, output same length as $x$\n- `sinc_lowpass(fc, N)` — returns $N+1$ coefficients for ideal lowpass\n\n```python\nimport math\n\ndef fir_filter(x, h):\n    result = []\n    for n in range(len(x)):\n        val = 0.0\n        for k in range(len(h)):\n            if n - k >= 0:\n                val += h[k] * x[n - k]\n        result.append(val)\n    return result\n\ndef sinc_lowpass(fc, N):\n    h = []\n    center = N // 2\n    for n in range(N + 1):\n        x = n - center\n        if x == 0:\n            h.append(2 * fc)\n        else:\n            h.append(2 * fc * math.sin(math.pi * 2 * fc * x) / (math.pi * 2 * fc * x))\n    return h\n```",
+   "starterCode": "import math\n\ndef fir_filter(x, h):\n    # Causal convolution: y[n] = sum(h[k]*x[n-k]), x[n-k]=0 for n-k<0\n    # Output same length as x\n    pass\n\ndef sinc_lowpass(fc, N):\n    # Return N+1 coefficients: h[n] = 2*fc*sinc(2*fc*(n - N//2))\n    # sinc(x) = sin(pi*x)/(pi*x), h[N//2] = 2*fc\n    pass\n\nh = [0.25, 0.5, 0.25]\nx = [1.0, 0.0, 0.0, 0.0, 0.0]\nprint([round(v, 4) for v in fir_filter(x, h)])\nprint([round(v, 4) for v in sinc_lowpass(0.25, 4)])\n",
+   "solution": "import math\n\ndef fir_filter(x, h):\n    result = []\n    for n in range(len(x)):\n        val = 0.0\n        for k in range(len(h)):\n            if n - k >= 0:\n                val += h[k] * x[n - k]\n        result.append(val)\n    return result\n\ndef sinc_lowpass(fc, N):\n    h = []\n    center = N // 2\n    for n in range(N + 1):\n        x = n - center\n        if x == 0:\n            h.append(2 * fc)\n        else:\n            h.append(2 * fc * math.sin(math.pi * 2 * fc * x) / (math.pi * 2 * fc * x))\n    return h\n\nh = [0.25, 0.5, 0.25]\nx = [1.0, 0.0, 0.0, 0.0, 0.0]\nprint([round(v, 4) for v in fir_filter(x, h)])\nprint([round(v, 4) for v in sinc_lowpass(0.25, 4)])\n",
+   "tests": [
+    {
+     "name": "fir_filter impulse response matches h",
+     "code": "{{FUNC}}\nh = [0.25, 0.5, 0.25]\nx = [1.0, 0.0, 0.0, 0.0, 0.0]\nprint([round(v, 4) for v in fir_filter(x, h)])",
+     "expected": "[0.25, 0.5, 0.25, 0.0, 0.0]\n"
+    },
+    {
+     "name": "fir_filter output length equals input length",
+     "code": "{{FUNC}}\nresult = fir_filter([1, 2, 3, 4, 5], [0.5, 0.5])\nprint(len(result))",
+     "expected": "5\n"
+    },
+    {
+     "name": "sinc_lowpass(0.25, 4) = [0.0, 0.3183, 0.5, 0.3183, 0.0]",
+     "code": "{{FUNC}}\nprint([round(v, 4) for v in sinc_lowpass(0.25, 4)])",
+     "expected": "[0.0, 0.3183, 0.5, 0.3183, 0.0]\n"
+    },
+    {
+     "name": "fir_filter with [0.5,0.5] kernel",
+     "code": "{{FUNC}}\nh = [0.5, 0.5]\nx = [1.0, 0.0, 0.0, 0.0]\nprint([round(v, 4) for v in fir_filter(x, h)])",
+     "expected": "[0.5, 0.5, 0.0, 0.0]\n"
+    },
+    {
+     "name": "sinc_lowpass output length is N+1",
+     "code": "{{FUNC}}\nprint(len(sinc_lowpass(0.25, 8)))",
+     "expected": "9\n"
+    }
+   ]
+  },
+  {
+   "id": "iir-first-order",
+   "title": "IIR Filters",
+   "chapterId": "filters",
+   "content": "## IIR Filters\n\nAn **Infinite Impulse Response (IIR)** filter uses feedback — the output depends on both the input and previous outputs. The simplest first-order IIR:\n\n$$y[n] = b \\cdot x[n] + a \\cdot y[n-1]$$\n\nwith $y[-1] = 0$ (causal initialization).\n\n### Stability\n\nThe filter is stable when $|a| < 1$. If $a \\geq 1$, the output diverges.\n\n### Exponential Smoother\n\nA common application is the **exponential moving average (EMA)**:\n\n$$y[n] = \\alpha \\cdot x[n] + (1-\\alpha) \\cdot y[n-1]$$\n\nThis is `iir_filter(x, a=1-alpha, b=alpha)`. The parameter $\\alpha \\in (0,1)$ controls smoothing:\n- $\\alpha$ close to 1: fast response, little smoothing\n- $\\alpha$ close to 0: slow response, heavy smoothing\n\n### Example\n\nSignal $[1, 0, 0, 0]$ through filter with $a=0.5$, $b=1$:\n\n$$y[0] = 1 \\cdot 1 + 0.5 \\cdot 0 = 1.0$$\n$$y[1] = 1 \\cdot 0 + 0.5 \\cdot 1 = 0.5$$\n$$y[2] = 1 \\cdot 0 + 0.5 \\cdot 0.5 = 0.25$$\n$$y[3] = 1 \\cdot 0 + 0.5 \\cdot 0.25 = 0.125$$\n\nThe impulse response decays exponentially — hence \"infinite\" (theoretically never reaches zero).\n\n### Your Task\n\nImplement:\n- `iir_filter(x, a, b)` — causal first-order IIR: $y[n] = b \\cdot x[n] + a \\cdot y[n-1]$\n- `exponential_smoother(x, alpha)` — calls `iir_filter(x, 1-alpha, alpha)`\n\n```python\ndef iir_filter(x, a, b):\n    y = []\n    y_prev = 0.0\n    for xi in x:\n        yi = b * xi + a * y_prev\n        y.append(yi)\n        y_prev = yi\n    return y\n\ndef exponential_smoother(x, alpha):\n    return iir_filter(x, 1 - alpha, alpha)\n```",
+   "starterCode": "def iir_filter(x, a, b):\n    # y[n] = b*x[n] + a*y[n-1], y[-1] = 0\n    pass\n\ndef exponential_smoother(x, alpha):\n    # Call iir_filter with a=1-alpha, b=alpha\n    pass\n\nprint([round(v, 4) for v in iir_filter([1.0, 0.0, 0.0, 0.0], 0.5, 1.0)])\nprint([round(v, 4) for v in exponential_smoother([1.0, 1.0, 1.0, 1.0], 0.5)])\n",
+   "solution": "def iir_filter(x, a, b):\n    y = []\n    y_prev = 0.0\n    for xi in x:\n        yi = b * xi + a * y_prev\n        y.append(yi)\n        y_prev = yi\n    return y\n\ndef exponential_smoother(x, alpha):\n    return iir_filter(x, 1 - alpha, alpha)\n\nprint([round(v, 4) for v in iir_filter([1.0, 0.0, 0.0, 0.0], 0.5, 1.0)])\nprint([round(v, 4) for v in exponential_smoother([1.0, 1.0, 1.0, 1.0], 0.5)])\n",
+   "tests": [
+    {
+     "name": "iir_filter([1,0,0,0], a=0.5, b=1) decays exponentially",
+     "code": "{{FUNC}}\nprint([round(v, 4) for v in iir_filter([1.0, 0.0, 0.0, 0.0], 0.5, 1.0)])",
+     "expected": "[1.0, 0.5, 0.25, 0.125]\n"
+    },
+    {
+     "name": "exponential_smoother converges to 1",
+     "code": "{{FUNC}}\nprint([round(v, 4) for v in exponential_smoother([1.0, 1.0, 1.0, 1.0], 0.5)])",
+     "expected": "[0.5, 0.75, 0.875, 0.9375]\n"
+    },
+    {
+     "name": "exponential_smoother with alpha=0.3 on step signal",
+     "code": "{{FUNC}}\nprint([round(v, 4) for v in exponential_smoother([0.0, 0.0, 1.0, 1.0], 0.3)])",
+     "expected": "[0.0, 0.0, 0.3, 0.51]\n"
+    },
+    {
+     "name": "iir_filter output length equals input length",
+     "code": "{{FUNC}}\nresult = iir_filter([1, 2, 3, 4, 5], 0.5, 0.5)\nprint(len(result))",
+     "expected": "5\n"
+    },
+    {
+     "name": "iir_filter with a=0 is memoryless (b*x[n])",
+     "code": "{{FUNC}}\nresult = iir_filter([2.0, 4.0, 6.0], 0.0, 0.5)\nprint([round(v, 4) for v in result])",
+     "expected": "[1.0, 2.0, 3.0]\n"
+    }
+   ]
+  },
+  {
+   "id": "correlation",
+   "title": "Cross-Correlation",
+   "chapterId": "applications",
+   "content": "## Cross-Correlation\n\n**Cross-correlation** measures the similarity between two signals as a function of **time lag**. It is used in radar, sonar, communications, and audio fingerprinting.\n\n### Definition\n\nThe normalized cross-correlation at lag $\\ell$ for periodic signals of length $N$:\n\n$$R_{xy}[\\ell] = \\frac{1}{N} \\sum_{n=0}^{N-1} x[n] \\cdot y[(n + \\ell) \\bmod N]$$\n\nThe modulo wraps around the signal, treating it as periodic (circular cross-correlation).\n\n### Autocorrelation\n\nThe **autocorrelation** of a signal with itself:\n\n$$R_{xx}[\\ell] = \\frac{1}{N} \\sum_{n=0}^{N-1} x[n] \\cdot x[(n + \\ell) \\bmod N]$$\n\nAt lag $0$, autocorrelation equals signal power. It is symmetric: $R_{xx}[\\ell] = R_{xx}[-\\ell]$.\n\n### Applications\n\n- **Time delay estimation**: find the lag where $R_{xy}$ is maximized to locate a signal source\n- **Pitch detection**: autocorrelation peaks at lags corresponding to the period\n- **Pattern matching**: cross-correlate a template with a signal to find occurrences\n\n### Example\n\n$x = [1, 1, -1, -1]$, $y = [1, 1, -1, -1]$ (same signal):\n\n- Lag 0: $(1\\cdot1 + 1\\cdot1 + (-1)(-1) + (-1)(-1))/4 = 4/4 = 1.0$\n- Lag 1: $(1\\cdot1 + 1\\cdot(-1) + (-1)(-1) + (-1)\\cdot1)/4 = 0/4 = 0.0$\n- Lag 2: $(1\\cdot(-1) + 1\\cdot(-1) + (-1)\\cdot1 + (-1)\\cdot1)/4 = -4/4 = -1.0$\n\n### Your Task\n\nImplement:\n- `xcorr(x, y, lag)` — normalized circular cross-correlation at lag $\\ell$\n- `autocorrelation(x, lag)` — calls `xcorr(x, x, lag)`\n\n```python\ndef xcorr(x, y, lag):\n    N = len(x)\n    return sum(x[n] * y[(n + lag) % N] for n in range(N)) / N\n\ndef autocorrelation(x, lag):\n    return xcorr(x, x, lag)\n```",
+   "starterCode": "def xcorr(x, y, lag):\n    # Return (1/N) * sum(x[n] * y[(n+lag) % N])\n    pass\n\ndef autocorrelation(x, lag):\n    # Return xcorr(x, x, lag)\n    pass\n\nx = [1.0, 2.0, 3.0, 4.0]\nprint(round(xcorr(x, x, 0), 4))\nprint(round(autocorrelation(x, 0), 4))\n",
+   "solution": "def xcorr(x, y, lag):\n    N = len(x)\n    return sum(x[n] * y[(n + lag) % N] for n in range(N)) / N\n\ndef autocorrelation(x, lag):\n    return xcorr(x, x, lag)\n\nx = [1.0, 2.0, 3.0, 4.0]\nprint(round(xcorr(x, x, 0), 4))\nprint(round(autocorrelation(x, 0), 4))\n",
+   "tests": [
+    {
+     "name": "xcorr([1,2,3,4], [1,2,3,4], lag=0) = 7.5",
+     "code": "{{FUNC}}\nx = [1.0, 2.0, 3.0, 4.0]\nprint(round(xcorr(x, x, 0), 4))",
+     "expected": "7.5\n"
+    },
+    {
+     "name": "xcorr([1,2,3,4], [1,2,3,4], lag=1) = 6.0",
+     "code": "{{FUNC}}\nx = [1.0, 2.0, 3.0, 4.0]\nprint(round(xcorr(x, x, 1), 4))",
+     "expected": "6.0\n"
+    },
+    {
+     "name": "autocorrelation at lag 0 equals signal power",
+     "code": "{{FUNC}}\nx = [1.0, 1.0, -1.0, -1.0]\nprint(round(autocorrelation(x, 0), 4))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "autocorrelation at lag 2 for [1,1,-1,-1] = -1.0",
+     "code": "{{FUNC}}\nx = [1.0, 1.0, -1.0, -1.0]\nprint(round(autocorrelation(x, 2), 4))",
+     "expected": "-1.0\n"
+    },
+    {
+     "name": "xcorr of orthogonal signals = 0",
+     "code": "{{FUNC}}\nx = [1.0, 0.0, -1.0, 0.0]\ny = [0.0, 1.0, 0.0, -1.0]\nprint(round(xcorr(x, y, 0), 4))",
+     "expected": "0.0\n"
+    }
+   ]
+  },
+  {
+   "id": "spectral-analysis",
+   "title": "Spectral Analysis",
+   "chapterId": "applications",
+   "content": "## Spectral Analysis\n\nSpectral analysis extracts perceptual and statistical features from the frequency representation of a signal. Two fundamental descriptors are the spectral centroid and spectral flatness.\n\n### Spectral Centroid\n\nThe **spectral centroid** is the \"center of mass\" of the spectrum. It correlates with perceived **brightness** — a higher centroid sounds brighter.\n\n$$C = \\frac{\\sum_k f_k \\cdot |X[k]|}{\\sum_k |X[k]|}$$\n\nwhere $f_k$ is the frequency (in Hz) of bin $k$ and $|X[k]|$ is its magnitude.\n\n**Example:** With magnitudes $[1, 2, 3, 4]$ at frequencies $[0, 1, 2, 3]$ Hz:\n\n$$C = \\frac{0 \\cdot 1 + 1 \\cdot 2 + 2 \\cdot 3 + 3 \\cdot 4}{1+2+3+4} = \\frac{20}{10} = 2.0 \\text{ Hz}$$\n\n### Spectral Flatness\n\n**Spectral flatness** (also called Wiener entropy) measures how **noise-like** vs **tonal** a signal is:\n\n$$F = \\frac{\\text{geometric mean of } |X[k]|}{\\text{arithmetic mean of } |X[k]|}$$\n\n- $F \\approx 1$: white noise (flat spectrum, all bins equal)\n- $F \\approx 0$: pure tone (energy concentrated in one bin)\n\nIf any magnitude is zero or the arithmetic mean is zero, return $0$.\n\n### Your Task\n\nImplement:\n- `spectral_centroid(magnitudes, freqs)` — weighted average frequency\n- `spectral_flatness(magnitudes)` — geometric mean / arithmetic mean\n\n```python\nimport math\n\ndef spectral_centroid(magnitudes, freqs):\n    total = sum(magnitudes)\n    if total == 0:\n        return 0.0\n    return sum(f * m for f, m in zip(freqs, magnitudes)) / total\n\ndef spectral_flatness(magnitudes):\n    n = len(magnitudes)\n    arith = sum(magnitudes) / n\n    if arith == 0:\n        return 0.0\n    if any(m <= 0 for m in magnitudes):\n        return 0.0\n    geo = math.exp(sum(math.log(m) for m in magnitudes) / n)\n    return geo / arith\n```",
+   "starterCode": "import math\n\ndef spectral_centroid(magnitudes, freqs):\n    # Return sum(f*|X|) / sum(|X|); return 0 if sum=0\n    pass\n\ndef spectral_flatness(magnitudes):\n    # Return geometric_mean / arithmetic_mean; return 0 if arith=0 or any m<=0\n    pass\n\nmags = [1.0, 2.0, 3.0, 4.0]\nfreqs = [0.0, 1.0, 2.0, 3.0]\nprint(round(spectral_centroid(mags, freqs), 4))\n\nmags2 = [1.0, 1.0, 1.0, 1.0]\nprint(round(spectral_flatness(mags2), 4))\n",
+   "solution": "import math\n\ndef spectral_centroid(magnitudes, freqs):\n    total = sum(magnitudes)\n    if total == 0:\n        return 0.0\n    return sum(f * m for f, m in zip(freqs, magnitudes)) / total\n\ndef spectral_flatness(magnitudes):\n    n = len(magnitudes)\n    arith = sum(magnitudes) / n\n    if arith == 0:\n        return 0.0\n    if any(m <= 0 for m in magnitudes):\n        return 0.0\n    geo = math.exp(sum(math.log(m) for m in magnitudes) / n)\n    return geo / arith\n\nmags = [1.0, 2.0, 3.0, 4.0]\nfreqs = [0.0, 1.0, 2.0, 3.0]\nprint(round(spectral_centroid(mags, freqs), 4))\n\nmags2 = [1.0, 1.0, 1.0, 1.0]\nprint(round(spectral_flatness(mags2), 4))\n",
+   "tests": [
+    {
+     "name": "spectral_centroid([1,2,3,4], [0,1,2,3]) = 2.0",
+     "code": "{{FUNC}}\nprint(round(spectral_centroid([1.0, 2.0, 3.0, 4.0], [0.0, 1.0, 2.0, 3.0]), 4))",
+     "expected": "2.0\n"
+    },
+    {
+     "name": "spectral_centroid with single peak = peak frequency",
+     "code": "{{FUNC}}\nprint(round(spectral_centroid([0.0, 1.0, 0.0, 0.0], [100.0, 200.0, 300.0, 400.0]), 4))",
+     "expected": "200.0\n"
+    },
+    {
+     "name": "spectral_flatness of uniform spectrum = 1.0",
+     "code": "{{FUNC}}\nprint(round(spectral_flatness([1.0, 1.0, 1.0, 1.0]), 4))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "spectral_flatness of single spike = 0.0",
+     "code": "{{FUNC}}\nprint(round(spectral_flatness([0.0, 0.0, 10.0, 0.0]), 4))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "spectral_flatness([1,2,4,8]) = 0.7542",
+     "code": "{{FUNC}}\nprint(round(spectral_flatness([1.0, 2.0, 4.0, 8.0]), 4))",
+     "expected": "0.7542\n"
+    }
+   ]
+  }
+ ]
+}

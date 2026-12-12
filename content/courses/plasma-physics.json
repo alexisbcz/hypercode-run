@@ -1,0 +1,491 @@
+{
+ "id": "plasma-physics",
+ "title": "Plasma Physics in Python",
+ "description": "Plasma Physics in PythonLearn plasma physics by implementing the equations that govern ionized gases in Python. Compute Debye shielding, plasma frequency, cyclotron motion, E×B drifts, magnetic mirrors, Alfvén waves, bremsstrahlung, the Saha equation, fusion power density, and Spitzer resistivity from scratch.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 3 L13 14 L18 14 L13 29 L26 13 L20 13 Z\"></path></svg>",
+ "language": "python",
+ "runtimeLabel": "Python runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "plasma-fundamentals",
+   "title": "Plasma Fundamentals"
+  },
+  {
+   "id": "single-particle",
+   "title": "Single Particle Motion"
+  },
+  {
+   "id": "mhd",
+   "title": "MHD & Waves"
+  },
+  {
+   "id": "diagnostics",
+   "title": "Diagnostics & Applications"
+  },
+  {
+   "id": "fusion",
+   "title": "Fusion Energy"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why Plasma Physics?\n\nPlasma is the fourth state of matter — an ionized gas so hot that electrons have been stripped from atoms, leaving a soup of charged particles governed by electric and magnetic fields. Over 99% of the visible universe is plasma: the Sun, stars, nebulae, and the interstellar medium. On Earth, plasmas are the key to fusion energy, the most promising path to clean, limitless power.\n\nThis course implements the core equations of plasma physics in pure Python. No libraries — just the mathematics of magnetized, ionized gases expressed as functions. Each lesson introduces one concept, explains the physics, and asks you to write the formula as code.\n\nYou will implement:\n\n- **Debye length** — how a plasma shields electric fields over microscopic distances\n- **Plasma frequency** — the natural oscillation frequency of electrons in a plasma\n- **Cyclotron motion** — the spiral gyration of charged particles in magnetic fields\n- **Thermal velocity** — the characteristic speed of particles at a given temperature\n- **Plasma beta** — the ratio of thermal to magnetic pressure\n- **E×B drift** — the universal drift of all plasma species in crossed fields\n- **Magnetic mirror** — how converging field lines trap charged particles\n- **Alfvén speed** — the speed of magnetohydrodynamic waves in a plasma\n- **Bremsstrahlung** — radiation emitted as electrons scatter off ions\n- **Coulomb logarithm** — the effective range of Coulomb collisions\n- **Saha equation** — the ionization equilibrium of a plasma in thermal balance\n- **Langmuir probe** — the classic diagnostic for measuring plasma parameters\n- **Fusion power density** — the D-T reaction rate and Lawson criterion\n- **MHD equilibrium** — force balance in z-pinch and theta-pinch configurations\n- **Spitzer resistivity** — the electrical resistivity of a hot plasma"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## What's Next\n\nYou have implemented the foundational equations of plasma physics. Here are natural next steps:\n\n- **Fusion Engineering** — Tokamaks, stellarators, and inertial confinement: the engineering challenges of confining a plasma at 100 million degrees.\n- **Magnetohydrodynamics** — The fluid description of plasmas, MHD instabilities, and magnetic reconnection.\n- **Astrophysics** — Stellar coronae, solar wind, pulsar magnetospheres, and accretion disks are all plasma physics problems at cosmic scales.\n- **General Relativity** — Plasma physics near black holes requires relativistic MHD.\n\n## Resources\n\n- **Introduction to Plasma Physics and Controlled Fusion** by Chen — The best undergraduate introduction to the field.\n- **Plasma Physics and Fusion Energy** by Freidberg — Comprehensive coverage from fundamentals to tokamak design.\n- **The Physics of Plasmas** by Boyd & Sanderson — Graduate-level treatment of plasma waves, instabilities, and kinetic theory.\n- **Principles of Plasma Physics** by Krall & Trivelpiece — Classic graduate reference with detailed derivations."
+ },
+ "lessons": [
+  {
+   "id": "debye-length",
+   "title": "Debye Length",
+   "chapterId": "plasma-fundamentals",
+   "content": "# Debye Length\n\nOne of the most fundamental concepts in plasma physics is **Debye shielding**. A plasma is an ionized gas, and unlike a neutral gas, it can rearrange its charges to screen out electric fields.\n\nWhen you place a test charge inside a plasma, the surrounding electrons (and ions) redistribute themselves to partially cancel the electric field of the charge. The characteristic distance over which this shielding occurs is called the **Debye length**:\n\n$$\\lambda_D = \\sqrt{\\frac{\\varepsilon_0 k_B T}{n e^2}}$$\n\nWhere:\n- $\\varepsilon_0 = 8.854 \\times 10^{-12}$ F/m (permittivity of free space)\n- $k_B = 1.381 \\times 10^{-23}$ J/K (Boltzmann constant)\n- $T$ = electron temperature in Kelvin\n- $n$ = number density in m⁻³\n- $e = 1.602 \\times 10^{-19}$ C (elementary charge)\n\n## Debye Sphere\n\nThe **Debye sphere** is the sphere of radius $\\lambda_D$ around a test charge. For a plasma to behave collectively (rather than as individual particles), there must be many particles inside the Debye sphere:\n\n$$N_D = n \\cdot \\frac{4}{3} \\pi \\lambda_D^3 \\gg 1$$\n\nThis is the **plasma parameter** condition. When $N_D \\gg 1$, collective behavior dominates over binary collisions.\n\n## Physical Intuition\n\n- **Higher temperature** → larger Debye length (faster electrons can overcome the shielding)\n- **Higher density** → smaller Debye length (more charges available to screen the field)\n- Solar wind plasma: $\\lambda_D \\sim$ micrometers\n- Fusion plasma: $\\lambda_D \\sim$ micrometers to millimeters\n- Interstellar plasma: $\\lambda_D \\sim$ meters to kilometers\n\nImplement `debye_length_m(n_m3, T_K)` using the formula above, and `number_of_particles_in_debye_sphere(n_m3, lambda_D_m)` to compute the plasma parameter.",
+   "starterCode": "import math\n\ndef debye_length_m(n_m3, T_K):\n    # eps0 = 8.854e-12, k_B = 1.381e-23, e = 1.602e-19\n    # lambda_D = sqrt(eps0 * k_B * T / (n * e^2))\n    pass\n\ndef number_of_particles_in_debye_sphere(n_m3, lambda_D_m):\n    # N_D = n * (4/3) * pi * lambda_D^3\n    pass",
+   "solution": "import math\n\ndef debye_length_m(n_m3, T_K):\n    eps0 = 8.854e-12\n    k_B = 1.381e-23\n    e = 1.602e-19\n    return math.sqrt(eps0 * k_B * T_K / (n_m3 * e**2))\n\ndef number_of_particles_in_debye_sphere(n_m3, lambda_D_m):\n    return n_m3 * (4/3) * math.pi * lambda_D_m**3",
+   "tests": [
+    {
+     "name": "Debye length in solar wind conditions (n=1e19, T=10000K)",
+     "expected": "2.1828e-06\n",
+     "code": "{{FUNC}}\nprint(f\"{debye_length_m(1e19, 10000):.4e}\")"
+    },
+    {
+     "name": "Debye length in fusion plasma (n=1e20, T=1e6 K)",
+     "expected": "6.9025e-06\n",
+     "code": "{{FUNC}}\nprint(f\"{debye_length_m(1e20, 1e6):.4e}\")"
+    },
+    {
+     "name": "Number of particles in Debye sphere (n=1e19, T=10000K)",
+     "expected": "4.3561e+02\n",
+     "code": "{{FUNC}}\nprint(f\"{number_of_particles_in_debye_sphere(1e19, debye_length_m(1e19, 10000)):.4e}\")"
+    },
+    {
+     "name": "Debye length at low density (n=1e6, T=1e4 K)",
+     "expected": "6.9025e+00\n",
+     "code": "{{FUNC}}\nprint(f\"{debye_length_m(1e6, 1e4):.4e}\")"
+    }
+   ]
+  },
+  {
+   "id": "plasma-frequency",
+   "title": "Plasma Frequency",
+   "chapterId": "plasma-fundamentals",
+   "content": "# Plasma Frequency\n\nThe **plasma frequency** is the natural oscillation frequency of electrons in a plasma. If electrons are displaced from their equilibrium positions, the restoring electric force causes them to oscillate at the plasma frequency.\n\n## Electron Plasma Frequency\n\n$$\\omega_{pe} = \\sqrt{\\frac{n e^2}{\\varepsilon_0 m_e}}$$\n\nIn cycles per second (Hz):\n\n$$f_{pe} = \\frac{\\omega_{pe}}{2\\pi}$$\n\nWhere:\n- $n$ = electron number density (m⁻³)\n- $e = 1.602 \\times 10^{-19}$ C\n- $\\varepsilon_0 = 8.854 \\times 10^{-12}$ F/m\n- $m_e = 9.109 \\times 10^{-31}$ kg\n\n## Ion Plasma Frequency\n\nIons also have a plasma frequency, but much lower due to their larger mass:\n\n$$\\omega_{pi} = \\sqrt{\\frac{n e^2}{\\varepsilon_0 m_i}}$$\n\nwhere $m_i = A \\times 1.673 \\times 10^{-27}$ kg, and $A$ is the atomic mass number (e.g., $A=1$ for hydrogen/protons).\n\n## Physical Significance\n\n- Electromagnetic waves with frequency $f < f_{pe}$ **cannot propagate** through the plasma — they are reflected. This is why the ionosphere reflects AM radio waves!\n- The ratio $\\omega_{pe} / \\omega_{pi} = \\sqrt{m_i / m_e} \\approx 43$ for hydrogen — electrons oscillate much faster than ions.\n\nImplement the three functions below to compute these frequencies.",
+   "starterCode": "import math\n\ndef plasma_frequency_rad_s(n_m3):\n    # eps0 = 8.854e-12, e = 1.602e-19, m_e = 9.109e-31\n    # omega_pe = sqrt(n * e^2 / (eps0 * m_e))\n    pass\n\ndef plasma_frequency_Hz(n_m3):\n    # f_pe = omega_pe / (2 * pi)\n    pass\n\ndef ion_plasma_frequency_rad_s(n_m3, A):\n    # m_i = A * 1.673e-27\n    # omega_pi = sqrt(n * e^2 / (eps0 * m_i))\n    pass",
+   "solution": "import math\n\ndef plasma_frequency_rad_s(n_m3):\n    eps0 = 8.854e-12\n    e = 1.602e-19\n    m_e = 9.109e-31\n    return math.sqrt(n_m3 * e**2 / (eps0 * m_e))\n\ndef plasma_frequency_Hz(n_m3):\n    return plasma_frequency_rad_s(n_m3) / (2 * math.pi)\n\ndef ion_plasma_frequency_rad_s(n_m3, A):\n    eps0 = 8.854e-12\n    e = 1.602e-19\n    m_i = A * 1.673e-27\n    return math.sqrt(n_m3 * e**2 / (eps0 * m_i))",
+   "tests": [
+    {
+     "name": "Electron plasma frequency in Hz at n=1e19",
+     "expected": "2.8391e+10\n",
+     "code": "{{FUNC}}\nprint(f\"{plasma_frequency_Hz(1e19):.4e}\")"
+    },
+    {
+     "name": "Electron plasma frequency in Hz at n=1e20",
+     "expected": "8.9780e+10\n",
+     "code": "{{FUNC}}\nprint(f\"{plasma_frequency_Hz(1e20):.4e}\")"
+    },
+    {
+     "name": "Hydrogen ion plasma frequency at n=1e19",
+     "expected": "4.1624e+09\n",
+     "code": "{{FUNC}}\nprint(f\"{ion_plasma_frequency_rad_s(1e19, 1):.4e}\")"
+    },
+    {
+     "name": "Ratio of electron to ion plasma frequency (should be ~sqrt(m_i/m_e))",
+     "expected": "42.8561\n",
+     "code": "{{FUNC}}\nprint(f\"{plasma_frequency_rad_s(1e19) / ion_plasma_frequency_rad_s(1e19, 1):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "cyclotron-motion",
+   "title": "Cyclotron Motion",
+   "chapterId": "single-particle",
+   "content": "# Cyclotron Motion\n\nWhen a charged particle moves in a magnetic field, the Lorentz force $\\mathbf{F} = q\\mathbf{v} \\times \\mathbf{B}$ acts perpendicular to the velocity, causing the particle to **gyrate** in a circle. This circular motion is called **cyclotron motion** (or gyromotion).\n\n## Gyrofrequency (Cyclotron Frequency)\n\nThe angular frequency of the circular orbit:\n\n$$\\omega_c = \\frac{|q| B}{m}$$\n\nThis is independent of the particle's speed — all particles of the same charge-to-mass ratio gyrate at the same frequency in a given field.\n\n## Gyroperiod\n\nThe time for one complete orbit:\n\n$$T_c = \\frac{2\\pi}{\\omega_c} = \\frac{2\\pi m}{|q| B}$$\n\n## Larmor Radius (Gyroradius)\n\nThe radius of the circular orbit depends on the perpendicular velocity $v_\\perp$:\n\n$$r_L = \\frac{m v_\\perp}{|q| B}$$\n\nKey parameters:\n- $e = 1.602 \\times 10^{-19}$ C\n- $m_e = 9.109 \\times 10^{-31}$ kg (electron)\n- $m_p = 1.673 \\times 10^{-27}$ kg (proton)\n\n## Physical Intuition\n\n- **Electrons** gyrate at much higher frequencies than ions (smaller mass → higher $\\omega_c$)\n- **Higher energy** particles have larger Larmor radii\n- In fusion devices, small Larmor radii confine particles to magnetic field lines\n- Cyclotron resonance heating (ICRH, ECRH) drives plasma heating by injecting waves at $\\omega_c$\n\nImplement the three gyration functions below.",
+   "starterCode": "import math\n\ndef gyrofrequency_rad_s(B_T, m_kg, q_C):\n    # omega_c = |q| * B / m\n    pass\n\ndef gyroradius_m(m_kg, v_perp_m_s, B_T, q_C):\n    # r_L = m * v_perp / (|q| * B)\n    pass\n\ndef gyroperiod_s(B_T, m_kg, q_C):\n    # T_c = 2 * pi / omega_c\n    pass",
+   "solution": "import math\n\ndef gyrofrequency_rad_s(B_T, m_kg, q_C):\n    return abs(q_C) * B_T / m_kg\n\ndef gyroradius_m(m_kg, v_perp_m_s, B_T, q_C):\n    return m_kg * v_perp_m_s / (abs(q_C) * B_T)\n\ndef gyroperiod_s(B_T, m_kg, q_C):\n    return 2 * math.pi / gyrofrequency_rad_s(B_T, m_kg, q_C)",
+   "tests": [
+    {
+     "name": "Electron gyrofrequency in B=1T",
+     "expected": "1.7587e+11\n",
+     "code": "{{FUNC}}\ne = 1.602e-19\nm_e = 9.109e-31\nprint(f\"{gyrofrequency_rad_s(1.0, m_e, e):.4e}\")"
+    },
+    {
+     "name": "Proton gyrofrequency in B=1T",
+     "expected": "9.5756e+07\n",
+     "code": "{{FUNC}}\ne = 1.602e-19\nm_p = 1.673e-27\nprint(f\"{gyrofrequency_rad_s(1.0, m_p, e):.4e}\")"
+    },
+    {
+     "name": "Electron Larmor radius for v_perp=1e6 m/s in B=0.01T",
+     "expected": "5.6860e-04\n",
+     "code": "{{FUNC}}\ne = 1.602e-19\nm_e = 9.109e-31\nprint(f\"{gyroradius_m(m_e, 1e6, 0.01, e):.4e}\")"
+    },
+    {
+     "name": "Electron gyroperiod in B=1T",
+     "expected": "3.5726e-11\n",
+     "code": "{{FUNC}}\ne = 1.602e-19\nm_e = 9.109e-31\nprint(f\"{gyroperiod_s(1.0, m_e, e):.4e}\")"
+    }
+   ]
+  },
+  {
+   "id": "thermal-velocity",
+   "title": "Thermal Velocity",
+   "chapterId": "plasma-fundamentals",
+   "content": "# Thermal Velocity\n\nParticles in a plasma follow a **Maxwell-Boltzmann distribution** of speeds. Several characteristic speeds describe this distribution.\n\n## Thermal Velocity\n\nThe thermal velocity (root-mean-square of one velocity component):\n\n$$v_{th} = \\sqrt{\\frac{k_B T}{m}}$$\n\n## Most Probable Speed\n\nThe speed at the peak of the Maxwell-Boltzmann distribution:\n\n$$v_p = \\sqrt{\\frac{2 k_B T}{m}}$$\n\n## Mean Speed\n\nThe average speed of particles:\n\n$$\\bar{v} = \\sqrt{\\frac{8 k_B T}{\\pi m}}$$\n\nWhere $k_B = 1.381 \\times 10^{-23}$ J/K, and the masses are:\n- Electron: $m_e = 9.109 \\times 10^{-31}$ kg\n- Proton: $m_p = 1.673 \\times 10^{-27}$ kg\n\n## Comparing Electrons and Ions\n\nSince $v_{th} \\propto 1/\\sqrt{m}$, electrons are much faster than ions at the same temperature:\n\n$$\\frac{v_{th,e}}{v_{th,i}} = \\sqrt{\\frac{m_i}{m_e}} \\approx 43 \\text{ (for hydrogen)}$$\n\n## Physical Significance\n\n- Thermal velocities determine transport properties (diffusion, conductivity)\n- Particles with $v > v_{th}$ can escape confinement (loss cone in mirrors)\n- Comparing $v_{th}$ with wave phase velocities determines wave-particle interactions (Landau damping)\n\nImplement the three thermal speed functions — all constants must live inside the function bodies.",
+   "starterCode": "import math\n\ndef thermal_velocity_m_s(T_K, m_kg):\n    # v_th = sqrt(k_B * T / m)\n    # k_B = 1.381e-23\n    pass\n\ndef mean_speed_m_s(T_K, m_kg):\n    # v_mean = sqrt(8 * k_B * T / (pi * m))\n    pass\n\ndef most_probable_speed_m_s(T_K, m_kg):\n    # v_p = sqrt(2 * k_B * T / m)\n    pass",
+   "solution": "import math\n\ndef thermal_velocity_m_s(T_K, m_kg):\n    k_B = 1.381e-23\n    return math.sqrt(k_B * T_K / m_kg)\n\ndef mean_speed_m_s(T_K, m_kg):\n    k_B = 1.381e-23\n    return math.sqrt(8 * k_B * T_K / (math.pi * m_kg))\n\ndef most_probable_speed_m_s(T_K, m_kg):\n    k_B = 1.381e-23\n    return math.sqrt(2 * k_B * T_K / m_kg)",
+   "tests": [
+    {
+     "name": "Electron thermal velocity at T=10000K",
+     "expected": "3.8937e+05\n",
+     "code": "{{FUNC}}\nm_e = 9.109e-31\nprint(f\"{thermal_velocity_m_s(10000, m_e):.4e}\")"
+    },
+    {
+     "name": "Proton thermal velocity at T=10000K",
+     "expected": "9.0855e+03\n",
+     "code": "{{FUNC}}\nm_p = 1.673e-27\nprint(f\"{thermal_velocity_m_s(10000, m_p):.4e}\")"
+    },
+    {
+     "name": "Electron mean speed at T=10000K",
+     "expected": "6.2134e+05\n",
+     "code": "{{FUNC}}\nm_e = 9.109e-31\nprint(f\"{mean_speed_m_s(10000, m_e):.4e}\")"
+    },
+    {
+     "name": "Ratio of electron to proton thermal velocity (should be ~sqrt(m_p/m_e))",
+     "expected": "42.8561\n",
+     "code": "{{FUNC}}\nm_e = 9.109e-31\nm_p = 1.673e-27\nprint(f\"{thermal_velocity_m_s(10000, m_e) / thermal_velocity_m_s(10000, m_p):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "plasma-beta",
+   "title": "Plasma Beta",
+   "chapterId": "plasma-fundamentals",
+   "content": "# Plasma Beta\n\n**Plasma beta** ($\\beta$) is one of the most important dimensionless parameters in plasma physics. It is the ratio of the thermal pressure to the magnetic pressure:\n\n$$\\beta = \\frac{p_{thermal}}{p_{magnetic}} = \\frac{n k_B T}{B^2 / (2\\mu_0)}$$\n\nWhere:\n- $n$ = number density (m⁻³)\n- $k_B = 1.381 \\times 10^{-23}$ J/K\n- $T$ = temperature (K)\n- $B$ = magnetic field strength (T)\n- $\\mu_0 = 4\\pi \\times 10^{-7}$ H/m (permeability of free space)\n\n## Pressure Components\n\n**Thermal pressure** (kinetic pressure of the plasma):\n$$p_{thermal} = n k_B T$$\n\n**Magnetic pressure** (energy density of the magnetic field):\n$$p_{magnetic} = \\frac{B^2}{2\\mu_0}$$\n\n## Physical Significance\n\n$\\beta$ tells us which pressure dominates the plasma dynamics:\n\n| $\\beta$ value | Regime | Example |\n|---|---|---|\n| $\\beta \\ll 1$ | Magnetically dominated | Fusion tokamaks ($\\beta \\sim 0.1$) |\n| $\\beta \\sim 1$ | Comparable pressures | Solar corona |\n| $\\beta \\gg 1$ | Thermally dominated | Accretion disks |\n\n- **Low-$\\beta$ plasmas**: magnetic field controls particle motion; good confinement\n- **High-$\\beta$ plasmas**: particles can distort or escape the field\n\nIn tokamak fusion reactors, achieving higher $\\beta$ means more plasma pressure (and thus more fusion power) for a given magnetic field — a key engineering goal.\n\nImplement the three pressure functions below. Keep all constants ($k_B$, $\\mu_0$) inside the function bodies.",
+   "starterCode": "import math\n\ndef plasma_beta(n_m3, T_K, B_T):\n    # beta = thermal_pressure / magnetic_pressure\n    # k_B = 1.381e-23, mu0 = 4 * pi * 1e-7\n    pass\n\ndef magnetic_pressure_Pa(B_T):\n    # p_mag = B^2 / (2 * mu0)\n    pass\n\ndef thermal_pressure_Pa(n_m3, T_K):\n    # p_th = n * k_B * T\n    pass",
+   "solution": "import math\n\ndef thermal_pressure_Pa(n_m3, T_K):\n    k_B = 1.381e-23\n    return n_m3 * k_B * T_K\n\ndef magnetic_pressure_Pa(B_T):\n    mu0 = 4 * math.pi * 1e-7\n    return B_T**2 / (2 * mu0)\n\ndef plasma_beta(n_m3, T_K, B_T):\n    return thermal_pressure_Pa(n_m3, T_K) / magnetic_pressure_Pa(B_T)",
+   "tests": [
+    {
+     "name": "Plasma beta in fusion conditions (n=1e20, T=1e7K, B=5T)",
+     "expected": "1.3883e-03\n",
+     "code": "{{FUNC}}\nprint(f\"{plasma_beta(1e20, 1e7, 5.0):.4e}\")"
+    },
+    {
+     "name": "Magnetic pressure at B=5T",
+     "expected": "9.9472e+06\n",
+     "code": "{{FUNC}}\nprint(f\"{magnetic_pressure_Pa(5.0):.4e}\")"
+    },
+    {
+     "name": "Thermal pressure at n=1e20, T=1e7K",
+     "expected": "1.3810e+04\n",
+     "code": "{{FUNC}}\nprint(f\"{thermal_pressure_Pa(1e20, 1e7):.4e}\")"
+    },
+    {
+     "name": "Plasma beta at low density and weak field (n=1e6, T=1e4K, B=1e-8T)",
+     "expected": "3.4708e-03\n",
+     "code": "{{FUNC}}\nprint(f\"{plasma_beta(1e6, 1e4, 1e-8):.4e}\")"
+    }
+   ]
+  },
+  {
+   "id": "exb-drift",
+   "title": "E×B Drift",
+   "chapterId": "single-particle",
+   "content": "## E×B Drift\n\nWhen a plasma particle moves in crossed electric and magnetic fields, it undergoes a **E×B drift** — a bulk drift perpendicular to both **E** and **B**.\n\n### E×B Drift Velocity\n\nFor electric field **E** perpendicular to magnetic field **B**, the drift velocity magnitude is:\n\n$$v_{E \\times B} = \\frac{E}{B}$$\n\nThis drift is **species-independent**: electrons and ions drift at the same velocity in the same direction. This is a key feature that distinguishes E×B drift from other drifts.\n\n### Grad-B Drift\n\nWhen the magnetic field has a spatial gradient, particles also drift due to the varying Larmor radius:\n\n$$v_{\\nabla B} = \\frac{v_{\\perp}^2}{2} \\cdot \\frac{m}{q B^2} \\cdot \\nabla B$$\n\nHere \\(v_{\\perp}\\) is the perpendicular velocity, \\(m\\) is the particle mass, \\(q\\) is the charge, and \\(\\nabla B\\) is the magnitude of the magnetic field gradient.\n\nUnlike E×B drift, grad-B drift is **charge-dependent** — electrons and ions drift in opposite directions, generating a current.\n\n### Polarization Drift\n\nWhen the electric field changes in time, there is an additional polarization drift:\n\n$$v_{pol} = \\frac{m}{q B^2} \\frac{dE}{dt}$$\n\nThis drift is also charge-dependent and is important in time-varying fields.\n\n### Physical Intuition\n\n- **E×B drift**: The particle gains energy from **E** on one half of its orbit and loses it on the other. The net effect is a sideways drift.\n- **Grad-B drift**: The Larmor radius is larger where **B** is weaker, so the orbit is asymmetric and the particle drifts.\n- **Polarization drift**: A changing **E** field shifts the guiding center in the direction of **E**.\n",
+   "starterCode": "import math\n\ndef exb_drift_m_s(E_V_m, B_T):\n    # Return E×B drift speed in m/s\n    pass\n\ndef gradb_drift_m_s(v_perp_m_s, m_kg, q_C, B_T, grad_B_T_m):\n    # Return grad-B drift speed in m/s\n    pass\n\ndef polarization_drift_m_s(m_kg, q_C, B_T, dE_dt_V_m_s):\n    # Return polarization drift speed in m/s\n    pass",
+   "solution": "import math\n\ndef exb_drift_m_s(E_V_m, B_T):\n    return E_V_m / B_T\n\ndef gradb_drift_m_s(v_perp_m_s, m_kg, q_C, B_T, grad_B_T_m):\n    return (v_perp_m_s**2 / 2) * (m_kg / (q_C * B_T**2)) * grad_B_T_m\n\ndef polarization_drift_m_s(m_kg, q_C, B_T, dE_dt_V_m_s):\n    return m_kg / (q_C * B_T**2) * dE_dt_V_m_s",
+   "tests": [
+    {
+     "name": "E×B drift: E=1000 V/m, B=0.1 T",
+     "expected": "1.0000e+04\n",
+     "code": "{{FUNC}}\nprint(f\"{exb_drift_m_s(1000, 0.1):.4e}\")"
+    },
+    {
+     "name": "E×B drift: fusion-scale (E=100 V/m, B=5 T)",
+     "expected": "2.0000e+01\n",
+     "code": "{{FUNC}}\nprint(f\"{exb_drift_m_s(100, 5.0):.4e}\")"
+    },
+    {
+     "name": "Grad-B drift: electron (v_perp=1e6 m/s, B=1 T, gradB=0.1 T/m)",
+     "expected": "2.8430e-01\n",
+     "code": "{{FUNC}}\nprint(f\"{gradb_drift_m_s(1e6, 9.109e-31, 1.602e-19, 1.0, 0.1):.4e}\")"
+    },
+    {
+     "name": "Grad-B drift: proton same conditions",
+     "expected": "5.2216e+02\n",
+     "code": "{{FUNC}}\nprint(f\"{gradb_drift_m_s(1e6, 1.673e-27, 1.602e-19, 1.0, 0.1):.4e}\")"
+    }
+   ]
+  },
+  {
+   "id": "magnetic-mirror",
+   "title": "Magnetic Mirror",
+   "chapterId": "single-particle",
+   "content": "## Magnetic Mirror\n\nA **magnetic mirror** is a region where the magnetic field strength increases along field lines, trapping charged particles through a magnetic force.\n\n### The Mirror Effect\n\nAs a charged particle moves into a region of stronger **B**, its perpendicular velocity \\(v_{\\perp}\\) increases (to conserve the magnetic moment \\(\\mu = mv_{\\perp}^2 / 2B\\)). By conservation of kinetic energy, the parallel velocity \\(v_{\\parallel}\\) must decrease. If \\(v_{\\parallel}\\) reaches zero, the particle is reflected.\n\n### Mirror Ratio\n\nThe **mirror ratio** characterizes how strong the mirror is:\n\n$$R_m = \\frac{B_{max}}{B_{min}}$$\n\nA higher mirror ratio means a stronger mirror that traps more particles.\n\n### Loss Cone\n\nParticles whose pitch angle \\(\\theta\\) (angle between velocity and **B**) satisfies:\n\n$$\\sin^2(\\theta_{lc}) = \\frac{B_{min}}{B_{max}} = \\frac{1}{R_m}$$\n\nare on the **loss cone boundary**. Particles with \\(\\theta < \\theta_{lc}\\) (too much parallel velocity) escape the mirror. Those with \\(\\theta > \\theta_{lc}\\) are trapped.\n\n### Fraction Trapped\n\nThe fraction of an isotropic distribution that is trapped:\n\n$$f_{trapped} = 1 - \\frac{1}{\\sqrt{R_m}}$$\n\n### Pitch Angle\n\nThe pitch angle of a particle with velocities \\(v_{\\perp}\\) and \\(v_{\\parallel}\\):\n\n$$\\theta = \\arctan\\left(\\frac{v_{\\perp}}{v_{\\parallel}}\\right)$$\n\n### Applications\n\nMagnetic mirrors appear in:\n- **Earth's Van Allen belts** — natural magnetic mirrors trapping high-energy particles\n- **Fusion devices** — mirror machines attempt to confine plasma for energy production\n- **Solar corona** — particles are trapped between magnetic loops\n",
+   "starterCode": "import math\n\ndef loss_cone_angle_deg(R_m):\n    # Return loss cone angle in degrees\n    pass\n\ndef fraction_trapped(R_m):\n    # Return fraction of isotropic distribution that is trapped\n    pass\n\ndef pitch_angle_deg(v_perp_m_s, v_par_m_s):\n    # Return pitch angle in degrees\n    pass",
+   "solution": "import math\n\ndef loss_cone_angle_deg(R_m):\n    sin2 = 1.0 / R_m\n    return math.degrees(math.asin(math.sqrt(sin2)))\n\ndef fraction_trapped(R_m):\n    return 1 - 1 / math.sqrt(R_m)\n\ndef pitch_angle_deg(v_perp_m_s, v_par_m_s):\n    return math.degrees(math.atan2(v_perp_m_s, v_par_m_s))",
+   "tests": [
+    {
+     "name": "Loss cone angle for mirror ratio R_m=5",
+     "expected": "26.5651\n",
+     "code": "{{FUNC}}\nprint(f\"{loss_cone_angle_deg(5):.4f}\")"
+    },
+    {
+     "name": "Loss cone angle for mirror ratio R_m=10",
+     "expected": "18.4349\n",
+     "code": "{{FUNC}}\nprint(f\"{loss_cone_angle_deg(10):.4f}\")"
+    },
+    {
+     "name": "Fraction trapped for R_m=5",
+     "expected": "0.5528\n",
+     "code": "{{FUNC}}\nprint(f\"{fraction_trapped(5):.4f}\")"
+    },
+    {
+     "name": "Pitch angle: equal perpendicular and parallel velocities (45°)",
+     "expected": "45.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{pitch_angle_deg(1e6, 1e6):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "alfven-speed",
+   "title": "Alfvén Speed",
+   "chapterId": "mhd",
+   "content": "## Alfvén Speed\n\n**Alfvén waves** are low-frequency, transverse electromagnetic waves that propagate along magnetic field lines in a magnetized plasma. They are one of the fundamental wave modes in magnetohydrodynamics (MHD).\n\n### Alfvén Speed\n\nThe speed at which Alfvén waves propagate is:\n\n$$v_A = \\frac{B}{\\sqrt{\\mu_0 \\rho}}$$\n\nwhere:\n- \\(B\\) is the magnetic field strength (T)\n- \\(\\mu_0 = 4\\pi \\times 10^{-7}\\) H/m is the permeability of free space\n- \\(\\rho = n m_i\\) is the mass density of the plasma (kg/m³), with \\(n\\) the number density and \\(m_i\\) the ion mass\n\nThe Alfvén speed is the plasma analog of the speed of sound in a gas, with magnetic pressure playing the role of thermal pressure.\n\n### Alfvén Mach Number\n\nThe **Alfvén Mach number** measures how fast a flow is relative to the Alfvén speed:\n\n$$M_A = \\frac{v}{v_A}$$\n\nWhen \\(M_A < 1\\), the flow is sub-Alfvénic. When \\(M_A > 1\\), it is super-Alfvénic.\n\n### Sound Speed\n\nFor comparison, the sound speed in a plasma is:\n\n$$v_s = \\sqrt{\\frac{\\gamma k_B T}{m_i}}$$\n\nwhere \\(\\gamma = 5/3\\) is the adiabatic index and \\(k_B = 1.38 \\times 10^{-23}\\) J/K is the Boltzmann constant.\n\n### Physical Significance\n\n- **Solar wind**: The Alfvén point marks where the solar wind becomes super-Alfvénic\n- **Fusion plasmas**: Alfvén waves can heat plasma via wave-particle resonance\n- **Space weather**: Alfvénic fluctuations carry energy from the Sun to Earth's magnetosphere\n",
+   "starterCode": "import math\n\ndef alfven_speed_m_s(B_T, n_m3, m_i_kg):\n    # Return Alfvén speed in m/s\n    # mu0 = 4 * pi * 1e-7\n    pass\n\ndef alfven_mach_number(v_m_s, B_T, n_m3, m_i_kg):\n    # Return Alfvén Mach number (dimensionless)\n    pass\n\ndef sound_speed_m_s(T_K, m_i_kg, gamma=5/3):\n    # Return sound speed in m/s\n    # k_B = 1.380649e-23 J/K\n    pass",
+   "solution": "import math\n\ndef alfven_speed_m_s(B_T, n_m3, m_i_kg):\n    mu0 = 4 * math.pi * 1e-7\n    rho = n_m3 * m_i_kg\n    return B_T / math.sqrt(mu0 * rho)\n\ndef alfven_mach_number(v_m_s, B_T, n_m3, m_i_kg):\n    return v_m_s / alfven_speed_m_s(B_T, n_m3, m_i_kg)\n\ndef sound_speed_m_s(T_K, m_i_kg, gamma=5/3):\n    k_B = 1.380649e-23\n    return math.sqrt(gamma * k_B * T_K / m_i_kg)",
+   "tests": [
+    {
+     "name": "Alfvén speed in fusion plasma (B=5 T, n=1e20 m⁻³, protons)",
+     "expected": "1.0905e+07\n",
+     "code": "{{FUNC}}\nprint(f\"{alfven_speed_m_s(5.0, 1e20, 1.673e-27):.4e}\")"
+    },
+    {
+     "name": "Alfvén speed in solar wind (B=10 nT, n=1e6 m⁻³, protons)",
+     "expected": "2.1810e+05\n",
+     "code": "{{FUNC}}\nprint(f\"{alfven_speed_m_s(1e-8, 1e6, 1.673e-27):.4e}\")"
+    },
+    {
+     "name": "Sound speed at T=10 MK for protons",
+     "expected": "3.7087e+05\n",
+     "code": "{{FUNC}}\nprint(f\"{sound_speed_m_s(1e7, 1.673e-27):.4e}\")"
+    },
+    {
+     "name": "Alfvén Mach number for solar wind speed 400 km/s",
+     "expected": "1.8341\n",
+     "code": "{{FUNC}}\nprint(f\"{alfven_mach_number(4e5, 1e-8, 1e6, 1.673e-27):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "bremsstrahlung",
+   "title": "Bremsstrahlung Radiation",
+   "chapterId": "mhd",
+   "content": "## Bremsstrahlung Radiation\n\n**Bremsstrahlung** (German for \"braking radiation\") is electromagnetic radiation emitted when a charged particle — typically an electron — is accelerated (or decelerated) by the Coulomb field of another charged particle, usually an ion.\n\n### Physics of Bremsstrahlung\n\nIn a plasma, electrons constantly encounter ions and are deflected by their electric fields. Each deflection causes the electron to radiate. This is also called **free-free emission** because the electron is unbound before and after the encounter.\n\n### Power Emitted Per Unit Volume\n\nThe total bremsstrahlung power radiated per unit volume is:\n\n$$P_{brem} = C_{brem} \\cdot n_e^2 \\cdot Z^2 \\cdot \\sqrt{T}$$\n\nwhere:\n- \\(C_{brem} = 1.69 \\times 10^{-38}\\) W m³ K\\(^{-1/2}\\)\n- \\(n_e\\) is the electron number density (m\\(^{-3}\\))\n- \\(Z\\) is the ion charge number\n- \\(T\\) is the plasma temperature (K)\n\nThe \\(\\sqrt{T}\\) dependence arises because higher temperatures mean higher electron velocities, but shorter interaction times — the net effect scales as \\(v \\propto T^{1/2}\\).\n\n### Cooling Time\n\nThe energy density of the plasma is \\(U = \\frac{3}{2} n k_B T\\). The **radiative cooling time** is:\n\n$$t_{cool} = \\frac{\\frac{3}{2} n k_B T}{P_{brem}}$$\n\nThis tells us how long it takes for bremsstrahlung to radiate away the plasma's thermal energy.\n\n### Significance for Fusion\n\nBremsstrahlung is a major energy loss mechanism in fusion plasmas. For a reactor to achieve **ignition**, the fusion power must exceed bremsstrahlung losses. This sets a minimum temperature requirement for the fuel.\n\nFor a deuterium-tritium plasma, the crossover occurs near 5 keV (\\(\\sim 58\\) million K), which is why fusion reactors must operate at extremely high temperatures.\n",
+   "starterCode": "import math\n\ndef bremsstrahlung_power_W_m3(n_e_m3, T_K, Z=1):\n    # Return bremsstrahlung power in W/m³\n    # C_brem = 1.69e-38 W m³ K^(-1/2)\n    pass\n\ndef cooling_time_s(n_e_m3, T_K, Z=1):\n    # Return radiative cooling time in seconds\n    # k_B = 1.380649e-23 J/K\n    pass",
+   "solution": "import math\n\ndef bremsstrahlung_power_W_m3(n_e_m3, T_K, Z=1):\n    C_brem = 1.69e-38\n    return C_brem * n_e_m3**2 * Z**2 * math.sqrt(T_K)\n\ndef cooling_time_s(n_e_m3, T_K, Z=1):\n    k_B = 1.380649e-23\n    P = bremsstrahlung_power_W_m3(n_e_m3, T_K, Z)\n    return (1.5 * n_e_m3 * k_B * T_K) / P",
+   "tests": [
+    {
+     "name": "Bremsstrahlung power at n=1e20 m⁻³, T=10 MK",
+     "expected": "5.3442e+05\n",
+     "code": "{{FUNC}}\nprint(f\"{bremsstrahlung_power_W_m3(1e20, 1e7):.4e}\")"
+    },
+    {
+     "name": "Bremsstrahlung power at n=1e20 m⁻³, T=100 MK",
+     "expected": "1.6900e+06\n",
+     "code": "{{FUNC}}\nprint(f\"{bremsstrahlung_power_W_m3(1e20, 1e8):.4e}\")"
+    },
+    {
+     "name": "Cooling time at n=1e20 m⁻³, T=10 MK",
+     "expected": "3.8751e-02\n",
+     "code": "{{FUNC}}\nprint(f\"{cooling_time_s(1e20, 1e7):.4e}\")"
+    },
+    {
+     "name": "Cooling time at n=1e19 m⁻³, T=100 MK",
+     "expected": "1.2254e+00\n",
+     "code": "{{FUNC}}\nprint(f\"{cooling_time_s(1e19, 1e8):.4e}\")"
+    }
+   ]
+  },
+  {
+   "id": "coulomb-logarithm",
+   "title": "Coulomb Logarithm",
+   "chapterId": "plasma-fundamentals",
+   "content": "## Coulomb Logarithm\n\nThe **Coulomb logarithm** \\(\\ln \\Lambda\\) appears throughout plasma physics whenever we calculate collision rates, transport coefficients, or energy exchange rates. It accounts for the cumulative effect of many small-angle Coulomb collisions.\n\n### Why a Logarithm?\n\nIn a Coulomb interaction, the scattering cross-section diverges at large impact parameters (weak, distant encounters). In a plasma, Debye shielding cuts off this divergence at the Debye length \\(\\lambda_D\\). The ratio of the maximum to minimum impact parameter gives the logarithm.\n\n### The 90° Deflection Parameter\n\nThe minimum impact parameter is the **90° deflection parameter** \\(b_{90}\\) — the distance at which the electron's kinetic energy equals the potential energy:\n\n$$b_{90} = \\frac{e^2}{4\\pi\\varepsilon_0 m_e v^2}$$\n\nUsing the thermal velocity \\(v = \\sqrt{k_B T / m_e}\\), we get \\(b_{90} \\propto 1/T\\).\n\n### Coulomb Logarithm Formula\n\n$$\\ln \\Lambda = \\ln\\left(\\frac{\\lambda_D}{b_{90}}\\right) \\approx \\ln\\left(12\\pi n \\lambda_D^3\\right)$$\n\nwhere the Debye length is:\n\n$$\\lambda_D = \\sqrt{\\frac{\\varepsilon_0 k_B T}{n e^2}}$$\n\nTypical values range from \\(\\ln \\Lambda \\approx 10\\) to \\(20\\) in laboratory and space plasmas.\n\n### Electron-Ion Collision Frequency\n\nUsing a simplified SI expression, the electron-ion collision frequency is:\n\n$$\\nu_{ei} = \\frac{2.91 \\times 10^{-12} \\cdot n \\cdot \\ln \\Lambda}{T^{3/2}}$$\n\nwhere \\(n\\) is in m\\(^{-3}\\) and \\(T\\) is in Kelvin. The \\(T^{-3/2}\\) dependence means **hotter plasmas are more collisionless** — a fundamental and counterintuitive property of plasmas.\n\n### Physical Significance\n\n- \\(\\ln \\Lambda \\sim 10\\): Typical fusion plasma\n- \\(\\ln \\Lambda \\sim 20\\): Solar corona\n- \\(\\ln \\Lambda < 2\\): Strongly coupled plasma (solid-like behavior)\n\nThe Coulomb logarithm enters into resistivity, thermal conductivity, viscosity, and energy equilibration times — making it one of the most important parameters in plasma transport theory.\n",
+   "starterCode": "import math\n\ndef coulomb_logarithm(n_m3, T_K):\n    # Compute ln(Lambda) using Debye length formula\n    # eps0 = 8.854187817e-12 F/m\n    # k_B = 1.380649e-23 J/K\n    # e = 1.602176634e-19 C\n    # debye_length = sqrt(eps0 * k_B * T / (n * e^2))\n    # ln_lambda = log(12 * pi * n * debye_length^3)\n    pass\n\ndef collision_frequency_s(n_m3, T_K):\n    # Return electron-ion collision frequency in s^-1\n    # nu = 2.91e-12 * n * ln_lambda / T^1.5\n    pass",
+   "solution": "import math\n\ndef coulomb_logarithm(n_m3, T_K):\n    eps0 = 8.854187817e-12\n    k_B = 1.380649e-23\n    e = 1.602176634e-19\n    debye_length = math.sqrt(eps0 * k_B * T_K / (n_m3 * e**2))\n    ln_lambda = math.log(12 * math.pi * n_m3 * debye_length**3)\n    return ln_lambda\n\ndef collision_frequency_s(n_m3, T_K):\n    ln_lambda = coulomb_logarithm(n_m3, T_K)\n    return 2.91e-12 * n_m3 * ln_lambda / T_K**1.5",
+   "tests": [
+    {
+     "name": "Coulomb logarithm: n=1e19 m⁻³, T=10000 K (cold dense plasma)",
+     "expected": "8.2733\n",
+     "code": "{{FUNC}}\nprint(f\"{coulomb_logarithm(1e19, 10000):.4f}\")"
+    },
+    {
+     "name": "Coulomb logarithm: n=1e20 m⁻³, T=10 MK (fusion plasma)",
+     "expected": "17.4836\n",
+     "code": "{{FUNC}}\nprint(f\"{coulomb_logarithm(1e20, 1e7):.4f}\")"
+    },
+    {
+     "name": "Collision frequency: n=1e19 m⁻³, T=10000 K",
+     "expected": "2.4075e+02\n",
+     "code": "{{FUNC}}\nprint(f\"{collision_frequency_s(1e19, 10000):.4e}\")"
+    },
+    {
+     "name": "Collision frequency: n=1e20 m⁻³, T=10 MK (collisionless fusion plasma)",
+     "expected": "1.6089e-01\n",
+     "code": "{{FUNC}}\nprint(f\"{collision_frequency_s(1e20, 1e7):.4e}\")"
+    }
+   ]
+  },
+  {
+   "id": "saha-equation",
+   "title": "Saha Equation",
+   "chapterId": "mhd",
+   "content": "# Saha Equation\n\nThe **Saha equation** describes the ionization equilibrium of a gas in thermal equilibrium. It is fundamental to understanding how plasmas form from neutral gases as temperature rises.\n\n## Ionization Equilibrium\n\nFor hydrogen, the Saha equation relates the number densities of electrons \\(n_e\\), protons \\(n_p\\), and neutral atoms \\(n_H\\):\n\n$$\\frac{n_e \\cdot n_p}{n_H} = \\frac{(2\\pi m_e k_B T)^{3/2}}{h^3} \\cdot 2 \\cdot e^{-\\chi / (k_B T)}$$\n\nwhere:\n- \\(m_e = 9.109 \\times 10^{-31}\\) kg is the electron mass\n- \\(k_B = 1.381 \\times 10^{-23}\\) J/K is Boltzmann's constant\n- \\(h = 6.626 \\times 10^{-34}\\) J·s is Planck's constant\n- \\(\\chi = 13.6\\) eV \\(= 2.179 \\times 10^{-18}\\) J is the hydrogen ionization energy\n\nThe factor of 2 accounts for the two spin states of the electron.\n\n## Ionization Fraction\n\nFor a plasma with total number density \\(n_{\\text{total}}\\), define the ionization fraction \\(x = n_e / n_{\\text{total}}\\). Since \\(n_e = n_p = x \\cdot n\\) and \\(n_H = (1-x) \\cdot n\\):\n\n$$\\frac{x^2 n}{1 - x} = S(T)$$\n\nwhere \\(S(T)\\) is the right-hand side of the Saha equation. This rearranges to the quadratic:\n\n$$n x^2 + S x - S = 0$$\n\nSolving with the quadratic formula (taking the positive root) gives the ionization fraction at any temperature and density.\n\n## Physical Interpretation\n\n- At low temperatures (\\(T \\ll 10{,}000\\) K for hydrogen), most atoms are neutral: \\(x \\approx 0\\)\n- At temperatures above ~15,000 K, hydrogen becomes nearly fully ionized: \\(x \\approx 1\\)\n- The transition is sharp due to the exponential dependence on temperature\n",
+   "starterCode": "import math\n\ndef saha_rhs(T_K):\n    # Returns the RHS of the Saha equation in m^-3\n    pass\n\ndef ionization_fraction(n_total_m3, T_K):\n    # Returns x = n_e / n_total\n    pass",
+   "solution": "import math\n\ndef saha_rhs(T_K):\n    m_e = 9.109e-31\n    k_B = 1.381e-23\n    h = 6.626e-34\n    chi = 2.179e-18\n    return (2 * math.pi * m_e * k_B * T_K / h**2)**(1.5) * 2 * math.exp(-chi / (k_B * T_K))\n\ndef ionization_fraction(n_total_m3, T_K):\n    S = saha_rhs(T_K)\n    a = n_total_m3\n    b = S\n    c = -S\n    x = (-b + math.sqrt(b**2 - 4 * a * c)) / (2 * a)\n    return x",
+   "tests": [
+    {
+     "name": "Saha RHS at 10,000 K",
+     "expected": "6.7852e+20\n",
+     "code": "{{FUNC}}\nprint(f\"{saha_rhs(10000):.4e}\")"
+    },
+    {
+     "name": "Saha RHS at 20,000 K",
+     "expected": "5.1209e+24\n",
+     "code": "{{FUNC}}\nprint(f\"{saha_rhs(20000):.4e}\")"
+    },
+    {
+     "name": "Ionization fraction at 10,000 K (partial ionization)",
+     "expected": "0.8847\n",
+     "code": "{{FUNC}}\nprint(f\"{ionization_fraction(1e20, 10000):.4f}\")"
+    },
+    {
+     "name": "Ionization fraction at 20,000 K (nearly fully ionized)",
+     "expected": "1.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{ionization_fraction(1e20, 20000):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "langmuir-probe",
+   "title": "Langmuir Probe",
+   "chapterId": "diagnostics",
+   "content": "# Langmuir Probe Diagnostics\n\nA **Langmuir probe** is a small electrode inserted into a plasma to measure its local properties — electron temperature, electron density, and plasma potential. It is one of the most widely used plasma diagnostic tools.\n\n## I-V Characteristic\n\nWhen a bias voltage \\(V\\) is applied to the probe, the current has contributions from ions and electrons:\n\n$$I(V) = I_{\\text{sat,i}} + I_{e,\\text{sat}} \\exp\\!\\left(\\frac{e(V - V_p)}{k_B T_e}\\right)$$\n\nBelow the plasma potential \\(V_p\\), ions flow freely and electrons are repelled, giving a characteristic exponential shape.\n\n## Bohm Velocity and Ion Saturation Current\n\nIons enter the probe's sheath at the **Bohm velocity**:\n\n$$v_{\\text{Bohm}} = \\sqrt{\\frac{k_B T_e}{m_i}}$$\n\nThe **ion saturation current** is:\n\n$$I_{\\text{sat}} = 0.5 \\cdot n \\cdot e \\cdot A \\cdot v_{\\text{Bohm}}$$\n\nwhere \\(A\\) is the probe area and \\(e = 1.602 \\times 10^{-19}\\) C.\n\n## Electron Temperature from Two Points\n\nOn the electron-retardation part of the I-V curve, the current grows exponentially with voltage. Measuring two points \\((V_1, I_1)\\) and \\((V_2, I_2)\\) gives:\n\n$$T_e = \\frac{V_1 - V_2}{\\ln(I_1 / I_2)} \\quad \\text{[eV]}$$\n\nThis is the standard method for extracting electron temperature from a Langmuir probe trace.\n",
+   "starterCode": "import math\n\ndef bohm_velocity_m_s(T_e_K, m_i_kg):\n    # Bohm velocity in m/s\n    pass\n\ndef ion_saturation_current_A(n_m3, T_e_K, m_i_kg, A_m2):\n    # Ion saturation current in Amperes\n    pass\n\ndef electron_temperature_eV(V1, V2, I1, I2):\n    # Electron temperature in eV from two I-V points\n    pass",
+   "solution": "import math\n\ndef bohm_velocity_m_s(T_e_K, m_i_kg):\n    k_B = 1.381e-23\n    return math.sqrt(k_B * T_e_K / m_i_kg)\n\ndef ion_saturation_current_A(n_m3, T_e_K, m_i_kg, A_m2):\n    e = 1.602e-19\n    k_B = 1.381e-23\n    v_bohm = math.sqrt(k_B * T_e_K / m_i_kg)\n    return 0.5 * n_m3 * e * A_m2 * v_bohm\n\ndef electron_temperature_eV(V1, V2, I1, I2):\n    return (V1 - V2) / math.log(I1 / I2)",
+   "tests": [
+    {
+     "name": "Bohm velocity in hydrogen plasma at T=10,000 K",
+     "expected": "9.0855e+03\n",
+     "code": "{{FUNC}}\nprint(f\"{bohm_velocity_m_s(10000, 1.673e-27):.4e}\")"
+    },
+    {
+     "name": "Bohm velocity in hot hydrogen plasma at T=1e7 K",
+     "expected": "2.8731e+05\n",
+     "code": "{{FUNC}}\nprint(f\"{bohm_velocity_m_s(1e7, 1.673e-27):.4e}\")"
+    },
+    {
+     "name": "Ion saturation current",
+     "expected": "7.2775e-02\n",
+     "code": "{{FUNC}}\nprint(f\"{ion_saturation_current_A(1e18, 10000, 1.673e-27, 1e-4):.4e}\")"
+    },
+    {
+     "name": "Electron temperature from two I-V points",
+     "expected": "1.4427\n",
+     "code": "{{FUNC}}\nprint(f\"{electron_temperature_eV(0, -1, 1e-3, 5e-4):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "fusion-power",
+   "title": "Fusion Power Density",
+   "chapterId": "fusion",
+   "content": "# Fusion Power Density\n\nThe **deuterium-tritium (D-T) reaction** is the most promising fusion fuel cycle for near-term reactors:\n\n$$\\text{D} + \\text{T} \\rightarrow {}^4\\text{He} (3.5\\,\\text{MeV}) + n (14.1\\,\\text{MeV})$$\n\nTotal energy release: **17.59 MeV** \\(= 2.818 \\times 10^{-12}\\) J per reaction.\n\n## Fusion Power Density\n\nThe volumetric power density is:\n\n$$P_{\\text{fus}} = n_D \\cdot n_T \\cdot \\langle \\sigma v \\rangle \\cdot E_{\\text{fus}}$$\n\nFor an equimolar D-T plasma: \\(n_D = n_T = n/2\\).\n\n## D-T Reactivity ⟨σv⟩\n\nThe **Lawson approximation** gives the D-T reactivity as a function of temperature (valid ~5–100 keV):\n\n$$\\langle \\sigma v \\rangle \\approx \\frac{3.68 \\times 10^{-18}}{T_{\\text{keV}}^{2/3}} \\exp\\!\\left(\\frac{-19.94}{T_{\\text{keV}}^{1/3}}\\right) \\quad [\\text{m}^3/\\text{s}]$$\n\nThe reactivity peaks around **T ≈ 70 keV** but is already substantial at 20 keV, which is the target operating temperature for tokamak reactors.\n\n## Lawson Criterion\n\nThe **Lawson criterion** states that for ignition (fusion power ≥ heating power), the plasma must satisfy:\n\n$$n \\cdot \\tau_E > 10^{20} \\text{ m}^{-3}\\text{s}$$\n\nat \\(T \\approx 20\\) keV, where \\(\\tau_E\\) is the energy confinement time. This triple product \\(n T \\tau_E\\) is the key figure of merit for fusion devices.\n",
+   "starterCode": "import math\n\ndef dt_reactivity_m3_s(T_keV):\n    # D-T reactivity using Lawson approximation, T in keV\n    pass\n\ndef fusion_power_density_W_m3(n_m3, T_keV):\n    # Fusion power density for equimolar D-T plasma\n    pass\n\ndef lawson_parameter(n_m3, tau_s):\n    # Lawson parameter n*tau in m^-3 s\n    pass",
+   "solution": "import math\n\ndef dt_reactivity_m3_s(T_keV):\n    return 3.68e-18 / T_keV**(2/3) * math.exp(-19.94 / T_keV**(1/3))\n\ndef fusion_power_density_W_m3(n_m3, T_keV):\n    E_fus = 2.818e-12\n    n_D = n_m3 / 2\n    n_T = n_m3 / 2\n    sigma_v = dt_reactivity_m3_s(T_keV)\n    return n_D * n_T * sigma_v * E_fus\n\ndef lawson_parameter(n_m3, tau_s):\n    return n_m3 * tau_s",
+   "tests": [
+    {
+     "name": "D-T reactivity at 20 keV (near-optimal operating temperature)",
+     "expected": "3.2224e-22\n",
+     "code": "{{FUNC}}\nprint(f\"{dt_reactivity_m3_s(20):.4e}\")"
+    },
+    {
+     "name": "D-T reactivity at 10 keV",
+     "expected": "7.5795e-23\n",
+     "code": "{{FUNC}}\nprint(f\"{dt_reactivity_m3_s(10):.4e}\")"
+    },
+    {
+     "name": "Fusion power density at n=1e20 m^-3, T=20 keV",
+     "expected": "2.2702e+06\n",
+     "code": "{{FUNC}}\nprint(f\"{fusion_power_density_W_m3(1e20, 20):.4e}\")"
+    },
+    {
+     "name": "Lawson parameter n*tau",
+     "expected": "3.0000e+20\n",
+     "code": "{{FUNC}}\nprint(f\"{lawson_parameter(1e20, 3.0):.4e}\")"
+    }
+   ]
+  },
+  {
+   "id": "mhd-equilibrium",
+   "title": "MHD Equilibrium",
+   "chapterId": "mhd",
+   "content": "# MHD Equilibrium\n\nIn magnetohydrodynamics (MHD), a plasma is in **equilibrium** when the pressure gradient force is balanced by the magnetic force:\n\n$$\\nabla p = \\mathbf{J} \\times \\mathbf{B}$$\n\nThis fundamental relation constrains the geometry of magnetically confined plasmas.\n\n## Z-Pinch: Bennett Relation\n\nIn a **z-pinch** (current flows along the z-axis), the magnetic field wraps around the plasma column. The Bennett relation gives the current required to confine a plasma with line density \\(N\\) (particles per meter) at temperature \\(T\\):\n\n$$I^2 = \\frac{8\\pi}{\\mu_0} N k_B T$$\n\nwhere \\(\\mu_0 = 4\\pi \\times 10^{-7}\\) H/m. This shows that higher current can confine denser or hotter plasmas.\n\n## Theta-Pinch: Pressure Balance\n\nIn a **theta-pinch** (current flows azimuthally), the axial magnetic field provides confinement. Outside the plasma, the magnetic pressure must balance the plasma kinetic pressure:\n\n$$\\frac{B^2}{2\\mu_0} = n k_B T$$\n\nSolving for the required field: \\(B = \\sqrt{2\\mu_0 n k_B T}\\).\n\n## Tokamak Safety Factor\n\nIn a **tokamak**, field lines wind helically around the torus. The **safety factor** \\(q\\) measures how many toroidal turns a field line makes per poloidal turn:\n\n$$q = \\frac{r B_T}{R B_P}$$\n\nwhere \\(r\\) is the minor radius, \\(R\\) is the major radius, \\(B_T\\) is the toroidal field, and \\(B_P\\) is the poloidal field. Stability requires \\(q > 1\\) (Kruskal-Shafranov condition).\n",
+   "starterCode": "import math\n\ndef bennett_current_A(N_per_m, T_K):\n    # Current for z-pinch confinement via Bennett relation\n    pass\n\ndef theta_pinch_field_T(n_m3, T_K):\n    # Magnetic field for theta-pinch pressure balance\n    pass\n\ndef safety_factor(r_m, R_m, B_T_T, B_P_T):\n    # Tokamak safety factor q\n    pass",
+   "solution": "import math\n\ndef bennett_current_A(N_per_m, T_K):\n    mu0 = 4 * math.pi * 1e-7\n    k_B = 1.381e-23\n    return math.sqrt(8 * math.pi / mu0 * N_per_m * k_B * T_K)\n\ndef theta_pinch_field_T(n_m3, T_K):\n    mu0 = 4 * math.pi * 1e-7\n    k_B = 1.381e-23\n    return math.sqrt(2 * mu0 * n_m3 * k_B * T_K)\n\ndef safety_factor(r_m, R_m, B_T_T, B_P_T):\n    return r_m * B_T_T / (R_m * B_P_T)",
+   "tests": [
+    {
+     "name": "Bennett current for N=1e20 /m, T=1e7 K",
+     "expected": "5.2555e+05\n",
+     "code": "{{FUNC}}\nprint(f\"{bennett_current_A(1e20, 1e7):.4e}\")"
+    },
+    {
+     "name": "Bennett current for N=1e19 /m, T=1e6 K",
+     "expected": "5.2555e+04\n",
+     "code": "{{FUNC}}\nprint(f\"{bennett_current_A(1e19, 1e6):.4e}\")"
+    },
+    {
+     "name": "Theta-pinch field at n=1e20 m^-3, T=1e7 K",
+     "expected": "1.8630e-01\n",
+     "code": "{{FUNC}}\nprint(f\"{theta_pinch_field_T(1e20, 1e7):.4e}\")"
+    },
+    {
+     "name": "Safety factor for typical tokamak parameters",
+     "expected": "1.0000\n",
+     "code": "{{FUNC}}\nprint(f\"{safety_factor(0.3, 3.0, 5.0, 0.5):.4f}\")"
+    }
+   ]
+  },
+  {
+   "id": "resistivity",
+   "title": "Plasma Resistivity",
+   "chapterId": "diagnostics",
+   "content": "# Plasma Resistivity\n\nUnlike ordinary conductors, plasma resistivity **decreases** with increasing temperature — hotter plasmas are better conductors. This is because Coulomb collisions become rarer at higher thermal speeds.\n\n## Spitzer Resistivity\n\nThe **Spitzer resistivity** is the classical result for fully ionized plasma:\n\n$$\\eta_{\\text{Spitzer}} \\approx 5.2 \\times 10^{-5} \\frac{Z \\ln\\Lambda}{T^{3/2}} \\quad [\\Omega \\cdot \\text{m}]$$\n\nwhere:\n- \\(T\\) is in Kelvin\n- \\(Z\\) is the ion charge number\n- \\(\\ln\\Lambda \\approx 10\\text{–}20\\) is the **Coulomb logarithm**, accounting for the range of impact parameters in Coulomb collisions\n\nThe \\(T^{-3/2}\\) scaling means that a plasma at fusion temperatures (\\(\\sim 10^8\\) K) has resistivity \\(\\sim 10^{10}\\) times lower than at 10,000 K.\n\n## Electrical Conductivity\n\nThe plasma conductivity is simply:\n\n$$\\sigma = \\frac{1}{\\eta}$$\n\nAt fusion temperatures, plasma conductivity rivals that of copper.\n\n## Mean Free Path\n\nThe electron-ion collision frequency is:\n\n$$\\nu_{ei} = 2.91 \\times 10^{-12} \\frac{n \\ln\\Lambda}{T^{3/2}}$$\n\nThe electron mean free path between collisions is:\n\n$$\\lambda_{\\text{mfp}} = \\frac{v_{\\text{th}}}{\\nu_{ei}}, \\quad v_{\\text{th}} = \\sqrt{\\frac{k_B T}{m_e}}$$\n\nAt fusion temperatures and densities, \\(\\lambda_{\\text{mfp}}\\) can be enormous — electrons travel hundreds of kilometers between collisions.\n",
+   "starterCode": "import math\n\ndef spitzer_resistivity_ohm_m(T_K, ln_lambda=10, Z=1):\n    # Spitzer resistivity in Ohm*m\n    pass\n\ndef plasma_conductivity_S_m(T_K, ln_lambda=10, Z=1):\n    # Plasma electrical conductivity in S/m\n    pass\n\ndef mean_free_path_m(n_m3, T_K):\n    # Electron mean free path in meters (uses ln_lambda=10)\n    pass",
+   "solution": "import math\n\ndef spitzer_resistivity_ohm_m(T_K, ln_lambda=10, Z=1):\n    return 5.2e-5 * Z * ln_lambda / T_K**1.5\n\ndef plasma_conductivity_S_m(T_K, ln_lambda=10, Z=1):\n    return 1.0 / spitzer_resistivity_ohm_m(T_K, ln_lambda, Z)\n\ndef mean_free_path_m(n_m3, T_K):\n    k_B = 1.381e-23\n    m_e = 9.109e-31\n    ln_lambda = 10\n    v_th = math.sqrt(k_B * T_K / m_e)\n    nu_ei = 2.91e-12 * n_m3 * ln_lambda / T_K**1.5\n    return v_th / nu_ei",
+   "tests": [
+    {
+     "name": "Spitzer resistivity at T=10,000 K",
+     "expected": "5.2000e-10\n",
+     "code": "{{FUNC}}\nprint(f\"{spitzer_resistivity_ohm_m(10000):.4e}\")"
+    },
+    {
+     "name": "Spitzer resistivity at T=1e7 K (fusion-relevant)",
+     "expected": "1.6444e-14\n",
+     "code": "{{FUNC}}\nprint(f\"{spitzer_resistivity_ohm_m(1e7):.4e}\")"
+    },
+    {
+     "name": "Plasma conductivity at T=1e7 K",
+     "expected": "6.0813e+13\n",
+     "code": "{{FUNC}}\nprint(f\"{plasma_conductivity_S_m(1e7):.4e}\")"
+    },
+    {
+     "name": "Electron mean free path at n=1e20 m^-3, T=1e7 K",
+     "expected": "1.3380e+08\n",
+     "code": "{{FUNC}}\nprint(f\"{mean_free_path_m(1e20, 1e7):.4e}\")"
+    }
+   ]
+  }
+ ]
+}

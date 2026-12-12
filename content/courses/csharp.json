@@ -1,0 +1,336 @@
+{
+ "id": "csharp",
+ "title": "C#",
+ "description": "Learn C# from scratch. Master variables, control flow, collections, OOP, generics, and LINQ — one of the most versatile languages for enterprise software, games, and cloud services.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\"><rect width=\"32\" height=\"32\" rx=\"3\" fill=\"#9B4F96\"></rect><text x=\"4\" y=\"22\" font-size=\"13\" font-family=\"monospace\" fill=\"white\" font-weight=\"bold\">C#</text></svg>",
+ "language": "csharp",
+ "runtimeLabel": "WasmSharp (.NET)",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "basics",
+   "title": "Basics"
+  },
+  {
+   "id": "control_flow",
+   "title": "Control Flow"
+  },
+  {
+   "id": "collections",
+   "title": "Collections"
+  },
+  {
+   "id": "oop",
+   "title": "OOP"
+  },
+  {
+   "id": "advanced",
+   "title": "Advanced"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "## Why C#?\n\nC# is one of the most versatile languages in modern software development. It powers Windows applications, Unity games, ASP.NET web services, and cloud-scale backends at Microsoft, Spotify, and Stack Overflow. With a clean syntax, strong type system, and the full .NET ecosystem behind it, C# is an excellent first or second language for serious programmers.\n\n- **Statically typed** — types are checked at compile time, catching entire classes of bugs before they reach production.\n- **Object-oriented** — classes, interfaces, inheritance, and generics form the backbone of C# design.\n- **LINQ** — Language Integrated Query lets you filter, transform, and aggregate collections with a declarative, SQL-like syntax built right into the language.\n- **Async/await** — first-class support for asynchronous programming, making it easy to build responsive apps and scalable services.\n- **Huge ecosystem** — NuGet has over 300,000 packages. Entity Framework, ASP.NET Core, Blazor, Unity — the ecosystem covers everything.\n\n## What You Will Learn\n\nThis course has **15 lessons** organized into **5 chapters**:\n\n1. **Basics** — Hello World, variables and types, and string interpolation.\n2. **Control Flow** — Conditionals, switch expressions, and loops.\n3. **Collections** — Arrays, lists, and dictionaries.\n4. **OOP** — Methods, classes, properties, inheritance, and interfaces.\n5. **Advanced** — LINQ for querying collections.\n\nAll code runs in-browser via [WasmSharp](https://github.com/ivan-prodanov/WasmSharp) — the .NET runtime compiled to WebAssembly — so there's nothing to install.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "## What's Next\n\nYou have mastered the core of C#. Here are natural next steps:\n\n- **ASP.NET Core** — the dominant C# web framework. Build REST APIs, minimal APIs, and full MVC web apps.\n- **Entity Framework Core** — C#'s ORM for working with databases using LINQ and code-first migrations.\n- **Unity** — the most popular game engine uses C# as its scripting language. Everything you learned here applies directly.\n- **Blazor** — build interactive web UIs in C# instead of JavaScript, compiled to WebAssembly.\n- **Async/Await** — dive into `Task`, `async`/`await`, and `CancellationToken` for building concurrent, high-performance services.\n\n## Resources\n\n- [Microsoft C# Docs](https://learn.microsoft.com/en-us/dotnet/csharp/) — the official, comprehensive C# documentation.\n- [C# in Depth by Jon Skeet](https://www.manning.com/books/c-sharp-in-depth-fourth-edition) — the definitive deep-dive into C# internals.\n- [dotnet/runtime](https://github.com/dotnet/runtime) — the open-source .NET runtime on GitHub.\n- [LeetCode](https://leetcode.com/) — practice data structures and algorithms in C#.\n"
+ },
+ "lessons": [
+  {
+   "id": "hello-world",
+   "title": "Hello, World!",
+   "chapterId": "basics",
+   "content": "## Your First C# Program\n\nC# uses `Console.WriteLine` to print output with a newline:\n\n```csharp\nConsole.WriteLine(\"Hello, World!\");\n```\n\n`Console.Write` prints without a trailing newline. Comments use `//`:\n\n```csharp\nConsole.WriteLine(\"first line\");   // prints with newline\nConsole.Write(\"no newline\");       // no trailing newline\n// This is a comment\n```\n\n### Your Task\n\nPrint exactly `Hello, World!` using `Console.WriteLine`.",
+   "starterCode": "// Print \"Hello, World!\"\n",
+   "solution": "Console.WriteLine(\"Hello, World!\");\n",
+   "tests": [
+    {
+     "name": "prints Hello, World!",
+     "expected": "Hello, World!\n"
+    }
+   ]
+  },
+  {
+   "id": "variables",
+   "title": "Variables & Types",
+   "chapterId": "basics",
+   "content": "## Variables and Types\n\nC# is statically typed — every variable has a type declared at compile time:\n\n```csharp\nint age = 25;           // integer (whole number)\ndouble gpa = 3.95;      // floating-point number\nstring name = \"Alice\";  // text\nbool isStudent = true;  // true or false\n```\n\nYou can also use `var` to let the compiler infer the type:\n\n```csharp\nvar x = 42;         // compiler infers int\nvar pi = 3.14159;   // compiler infers double\n```\n\n### Type Conversion\n\nConvert between types with casting or conversion methods:\n\n```csharp\nint x = 7;\ndouble d = (double)x;         // cast int to double\nstring s = x.ToString();      // int to string\nint n = int.Parse(\"42\");      // string to int\n```\n\n### Your Task\n\nDeclare these variables and print each on its own line:\n- `int` named `age` with value `30`\n- `string` named `name` with value `\"Bob\"`\n- `bool` named `active` with value `true`\n- `double` named `score` with value `9.5`",
+   "starterCode": "// Declare and print the four variables\n",
+   "solution": "int age = 30;\nstring name = \"Bob\";\nbool active = true;\ndouble score = 9.5;\nConsole.WriteLine(age);\nConsole.WriteLine(name);\nConsole.WriteLine(active);\nConsole.WriteLine(score);\n",
+   "tests": [
+    {
+     "name": "prints all four variables",
+     "expected": "30\nBob\nTrue\n9.5\n"
+    }
+   ]
+  },
+  {
+   "id": "strings",
+   "title": "String Interpolation",
+   "chapterId": "basics",
+   "content": "## Working with Strings\n\nC# strings support **interpolation** with the `$` prefix — embed expressions directly inside curly braces:\n\n```csharp\nstring name = \"Alice\";\nint age = 30;\nConsole.WriteLine($\"My name is {name} and I am {age} years old.\");\n// Output: My name is Alice and I am 30 years old.\n```\n\nYou can also perform operations inside the braces:\n\n```csharp\ndouble price = 9.99;\nint qty = 3;\nConsole.WriteLine($\"Total: {price * qty:F2}\");\n// Output: Total: 29.97\n```\n\n### Common String Operations\n\n```csharp\nstring s = \"Hello, World!\";\nConsole.WriteLine(s.Length);          // 13\nConsole.WriteLine(s.ToUpper());       // HELLO, WORLD!\nConsole.WriteLine(s.ToLower());       // hello, world!\nConsole.WriteLine(s.Contains(\"World\")); // True\nConsole.WriteLine(s.Replace(\"World\", \"C#\")); // Hello, C#!\nConsole.WriteLine(s.Substring(7, 5)); // World\n```\n\n### Your Task\n\nGiven `string city = \"Paris\"` and `int year = 2024`, print:\n\n```\nParis hosted the Olympics in 2024.\n```",
+   "starterCode": "string city = \"Paris\";\nint year = 2024;\n// Print: Paris hosted the Olympics in 2024.\n",
+   "solution": "string city = \"Paris\";\nint year = 2024;\nConsole.WriteLine($\"{city} hosted the Olympics in {year}.\");\n",
+   "tests": [
+    {
+     "name": "prints interpolated string",
+     "expected": "Paris hosted the Olympics in 2024.\n"
+    }
+   ]
+  },
+  {
+   "id": "conditionals",
+   "title": "Conditionals",
+   "chapterId": "control_flow",
+   "content": "## Conditionals\n\nC# uses `if`, `else if`, and `else` for branching:\n\n```csharp\nint score = 85;\n\nif (score >= 90) {\n    Console.WriteLine(\"A\");\n} else if (score >= 80) {\n    Console.WriteLine(\"B\");\n} else if (score >= 70) {\n    Console.WriteLine(\"C\");\n} else {\n    Console.WriteLine(\"F\");\n}\n// Output: B\n```\n\n### Ternary Operator\n\nA compact one-liner for simple conditions:\n\n```csharp\nint x = 10;\nstring result = x > 0 ? \"positive\" : \"non-positive\";\n```\n\n### Your Task\n\nWrite a static method `Sign(int n)` that returns:\n- `\"positive\"` if `n > 0`\n- `\"negative\"` if `n < 0`\n- `\"zero\"` if `n == 0`",
+   "starterCode": "static string Sign(int n)\n{\n    // Return \"positive\", \"negative\", or \"zero\"\n}\n",
+   "solution": "static string Sign(int n)\n{\n    if (n > 0) return \"positive\";\n    else if (n < 0) return \"negative\";\n    else return \"zero\";\n}\n",
+   "tests": [
+    {
+     "name": "positive number",
+     "expected": "positive\n",
+     "code": "{{FUNC}}\nConsole.WriteLine(Sign(5));\n"
+    },
+    {
+     "name": "negative number",
+     "expected": "negative\n",
+     "code": "{{FUNC}}\nConsole.WriteLine(Sign(-3));\n"
+    },
+    {
+     "name": "zero",
+     "expected": "zero\n",
+     "code": "{{FUNC}}\nConsole.WriteLine(Sign(0));\n"
+    }
+   ]
+  },
+  {
+   "id": "switch",
+   "title": "Switch Expressions",
+   "chapterId": "control_flow",
+   "content": "## Switch Expressions\n\nModern C# (8+) has **switch expressions** — a concise pattern-matching syntax:\n\n```csharp\nint day = 3;\nstring name = day switch {\n    1 => \"Monday\",\n    2 => \"Tuesday\",\n    3 => \"Wednesday\",\n    4 => \"Thursday\",\n    5 => \"Friday\",\n    _ => \"Weekend\",\n};\nConsole.WriteLine(name); // Wednesday\n```\n\nThe `_` is the **discard pattern** — it matches anything not handled above.\n\nYou can also use switch expressions with conditions:\n\n```csharp\nint score = 75;\nstring grade = score switch {\n    >= 90 => \"A\",\n    >= 80 => \"B\",\n    >= 70 => \"C\",\n    >= 60 => \"D\",\n    _ => \"F\",\n};\n```\n\n### Your Task\n\nWrite a static method `Season(int month)` that returns the season:\n- Months 12, 1, 2 → `\"Winter\"`\n- Months 3, 4, 5 → `\"Spring\"`\n- Months 6, 7, 8 → `\"Summer\"`\n- Months 9, 10, 11 → `\"Autumn\"`\n- Anything else → `\"Unknown\"`",
+   "starterCode": "static string Season(int month)\n{\n    // Use a switch expression to return the season\n}\n",
+   "solution": "static string Season(int month)\n{\n    return month switch {\n        12 or 1 or 2 => \"Winter\",\n        3 or 4 or 5 => \"Spring\",\n        6 or 7 or 8 => \"Summer\",\n        9 or 10 or 11 => \"Autumn\",\n        _ => \"Unknown\",\n    };\n}\n",
+   "tests": [
+    {
+     "name": "winter month",
+     "expected": "Winter\n",
+     "code": "{{FUNC}}\nConsole.WriteLine(Season(1));\n"
+    },
+    {
+     "name": "summer month",
+     "expected": "Summer\n",
+     "code": "{{FUNC}}\nConsole.WriteLine(Season(7));\n"
+    },
+    {
+     "name": "autumn month",
+     "expected": "Autumn\n",
+     "code": "{{FUNC}}\nConsole.WriteLine(Season(10));\n"
+    }
+   ]
+  },
+  {
+   "id": "loops",
+   "title": "Loops",
+   "chapterId": "control_flow",
+   "content": "## Loops\n\nC# has three main loop types:\n\n### for Loop\n```csharp\nfor (int i = 1; i <= 5; i++) {\n    Console.WriteLine(i);\n}\n// Prints 1, 2, 3, 4, 5\n```\n\n### while Loop\n```csharp\nint n = 1;\nwhile (n <= 3) {\n    Console.WriteLine(n);\n    n++;\n}\n```\n\n### foreach Loop\nIterates over a collection:\n```csharp\nstring[] fruits = { \"apple\", \"banana\", \"cherry\" };\nforeach (string fruit in fruits) {\n    Console.WriteLine(fruit);\n}\n```\n\n### Your Task\n\nUse a `for` loop to print the first 5 multiples of 3 (3, 6, 9, 12, 15).",
+   "starterCode": "// Print multiples of 3: 3, 6, 9, 12, 15\n",
+   "solution": "for (int i = 1; i <= 5; i++) {\n    Console.WriteLine(i * 3);\n}\n",
+   "tests": [
+    {
+     "name": "prints multiples of 3",
+     "expected": "3\n6\n9\n12\n15\n"
+    }
+   ]
+  },
+  {
+   "id": "arrays",
+   "title": "Arrays",
+   "chapterId": "collections",
+   "content": "## Arrays\n\nArrays store a fixed-size sequence of elements of the same type:\n\n```csharp\nint[] numbers = { 4, 2, 7, 1, 9 };\nConsole.WriteLine(numbers[0]);  // 4 (zero-indexed)\nConsole.WriteLine(numbers.Length); // 5\n```\n\n### Sorting and Searching\n\n```csharp\nint[] nums = { 3, 1, 4, 1, 5, 9 };\nArray.Sort(nums);\n// nums is now { 1, 1, 3, 4, 5, 9 }\n```\n\n### Iterating\n\n```csharp\nforeach (int n in numbers) {\n    Console.WriteLine(n);\n}\n```\n\n### Your Task\n\nWrite a static method `Sum(int[] arr)` that returns the sum of all elements.",
+   "starterCode": "static int Sum(int[] arr)\n{\n    // Return the sum of all elements\n}\n",
+   "solution": "static int Sum(int[] arr)\n{\n    int total = 0;\n    foreach (int n in arr) {\n        total += n;\n    }\n    return total;\n}\n",
+   "tests": [
+    {
+     "name": "sum of [1,2,3,4,5]",
+     "expected": "15\n",
+     "code": "{{FUNC}}\nConsole.WriteLine(Sum(new int[] { 1, 2, 3, 4, 5 }));\n"
+    },
+    {
+     "name": "sum of [10,20,30]",
+     "expected": "60\n",
+     "code": "{{FUNC}}\nConsole.WriteLine(Sum(new int[] { 10, 20, 30 }));\n"
+    },
+    {
+     "name": "sum of empty array",
+     "expected": "0\n",
+     "code": "{{FUNC}}\nConsole.WriteLine(Sum(new int[] { }));\n"
+    }
+   ]
+  },
+  {
+   "id": "lists",
+   "title": "Lists",
+   "chapterId": "collections",
+   "content": "## Lists\n\n`List<T>` is a dynamic array that grows automatically:\n\n```csharp\nvar numbers = new List<int> { 1, 2, 3 };\nnumbers.Add(4);           // [1, 2, 3, 4]\nnumbers.Remove(2);        // [1, 3, 4]\nnumbers.Insert(0, 10);    // [10, 1, 3, 4]\nConsole.WriteLine(numbers.Count);  // 4\nConsole.WriteLine(numbers[0]);     // 10\n```\n\n### Useful Methods\n\n```csharp\nnumbers.Contains(3);          // true\nnumbers.IndexOf(3);           // 2\nnumbers.Sort();               // sort in place\nnumbers.Reverse();            // reverse in place\nnumbers.Clear();              // empty the list\n```\n\n### Converting from Array\n\n```csharp\nint[] arr = { 1, 2, 3 };\nvar list = new List<int>(arr);\n```\n\n### Your Task\n\nCreate a `List<string>` with `\"alpha\"`, `\"beta\"`, `\"gamma\"`. Add `\"delta\"`, remove `\"beta\"`, then print each element on its own line.",
+   "starterCode": "// Build the list, add \"delta\", remove \"beta\", print each element\n",
+   "solution": "var items = new List<string> { \"alpha\", \"beta\", \"gamma\" };\nitems.Add(\"delta\");\nitems.Remove(\"beta\");\nforeach (string s in items) {\n    Console.WriteLine(s);\n}\n",
+   "tests": [
+    {
+     "name": "prints alpha, gamma, delta",
+     "expected": "alpha\ngamma\ndelta\n"
+    }
+   ]
+  },
+  {
+   "id": "dictionaries",
+   "title": "Dictionaries",
+   "chapterId": "collections",
+   "content": "## Dictionaries\n\n`Dictionary<TKey, TValue>` maps keys to values (like a hash map):\n\n```csharp\nvar ages = new Dictionary<string, int>();\nages[\"Alice\"] = 30;\nages[\"Bob\"] = 25;\nages[\"Carol\"] = 35;\n\nConsole.WriteLine(ages[\"Alice\"]);     // 30\nConsole.WriteLine(ages.Count);       // 3\nConsole.WriteLine(ages.ContainsKey(\"Bob\")); // True\n```\n\n### Iterating\n\n```csharp\nforeach (var pair in ages) {\n    Console.WriteLine($\"{pair.Key}: {pair.Value}\");\n}\n```\n\n### Safe Lookup\n\n```csharp\nif (ages.TryGetValue(\"Dave\", out int age)) {\n    Console.WriteLine(age);\n} else {\n    Console.WriteLine(\"Not found\");\n}\n```\n\n### Your Task\n\nWrite a static method `WordCount(string[] words)` that returns a `Dictionary<string, int>` counting occurrences of each word. Then print the count for `\"hello\"` given the input `[\"hello\", \"world\", \"hello\", \"csharp\", \"hello\"]`.",
+   "starterCode": "static Dictionary<string, int> WordCount(string[] words)\n{\n    // Count occurrences of each word\n}\n",
+   "solution": "static Dictionary<string, int> WordCount(string[] words)\n{\n    var counts = new Dictionary<string, int>();\n    foreach (string w in words) {\n        if (counts.ContainsKey(w)) counts[w]++;\n        else counts[w] = 1;\n    }\n    return counts;\n}\n",
+   "tests": [
+    {
+     "name": "counts hello correctly",
+     "expected": "3\n",
+     "code": "{{FUNC}}\nvar result = WordCount(new[] { \"hello\", \"world\", \"hello\", \"csharp\", \"hello\" });\nConsole.WriteLine(result[\"hello\"]);\n"
+    },
+    {
+     "name": "counts unique words",
+     "expected": "2\n",
+     "code": "{{FUNC}}\nvar result = WordCount(new[] { \"a\", \"b\", \"a\", \"c\" });\nConsole.WriteLine(result[\"a\"]);\n"
+    }
+   ]
+  },
+  {
+   "id": "methods",
+   "title": "Methods",
+   "chapterId": "oop",
+   "content": "## Methods\n\nMethods are reusable blocks of code. In C#, they can have parameters and return values:\n\n```csharp\nstatic int Add(int a, int b) {\n    return a + b;\n}\nConsole.WriteLine(Add(3, 4)); // 7\n```\n\n### Expression Body\n\nShort methods can use `=>` (arrow syntax):\n\n```csharp\nstatic int Square(int n) => n * n;\nstatic string Greet(string name) => $\"Hello, {name}!\";\n```\n\n### Multiple Return Values with Tuples\n\n```csharp\nstatic (int min, int max) MinMax(int[] arr) {\n    return (arr.Min(), arr.Max());\n}\nvar (lo, hi) = MinMax(new[] { 3, 1, 4, 1, 5 });\nConsole.WriteLine($\"{lo} {hi}\"); // 1 5\n```\n\n### Your Task\n\nWrite a static method `IsPrime(int n)` that returns `true` if `n` is a prime number, `false` otherwise.",
+   "starterCode": "static bool IsPrime(int n)\n{\n    // Return true if n is prime, false otherwise\n}\n",
+   "solution": "static bool IsPrime(int n)\n{\n    if (n < 2) return false;\n    for (int i = 2; i * i <= n; i++) {\n        if (n % i == 0) return false;\n    }\n    return true;\n}\n",
+   "tests": [
+    {
+     "name": "2 is prime",
+     "expected": "True\n",
+     "code": "{{FUNC}}\nConsole.WriteLine(IsPrime(2));\n"
+    },
+    {
+     "name": "17 is prime",
+     "expected": "True\n",
+     "code": "{{FUNC}}\nConsole.WriteLine(IsPrime(17));\n"
+    },
+    {
+     "name": "4 is not prime",
+     "expected": "False\n",
+     "code": "{{FUNC}}\nConsole.WriteLine(IsPrime(4));\n"
+    },
+    {
+     "name": "1 is not prime",
+     "expected": "False\n",
+     "code": "{{FUNC}}\nConsole.WriteLine(IsPrime(1));\n"
+    }
+   ]
+  },
+  {
+   "id": "classes",
+   "title": "Classes",
+   "chapterId": "oop",
+   "content": "## Classes\n\nA class is a blueprint for objects. It bundles data (fields) and behavior (methods):\n\n```csharp\nclass Dog {\n    public string Name;\n    public int Age;\n\n    public Dog(string name, int age) {\n        Name = name;\n        Age = age;\n    }\n\n    public string Describe() => $\"{Name} is {Age} years old.\";\n}\n\nvar dog = new Dog(\"Rex\", 3);\nConsole.WriteLine(dog.Describe()); // Rex is 3 years old.\nConsole.WriteLine(dog.Name);       // Rex\n```\n\n### Constructor\n\nThe constructor runs when you create an object with `new`. It initializes the object's state.\n\n### Access Modifiers\n\n- `public` — accessible from anywhere\n- `private` — only accessible within the class (default)\n- `protected` — accessible within the class and subclasses\n\n### Your Task\n\nCreate a `Rectangle` class with:\n- `double Width` and `double Height` fields\n- A constructor taking `width` and `height`\n- A `double Area()` method that returns width × height\n- A `double Perimeter()` method that returns 2 × (width + height)",
+   "starterCode": "class Rectangle\n{\n    // Add Width, Height fields, constructor, Area() and Perimeter() methods\n}\n",
+   "solution": "class Rectangle\n{\n    public double Width;\n    public double Height;\n\n    public Rectangle(double width, double height) {\n        Width = width;\n        Height = height;\n    }\n\n    public double Area() => Width * Height;\n    public double Perimeter() => 2 * (Width + Height);\n}\n",
+   "tests": [
+    {
+     "name": "area of 4x5 rectangle",
+     "expected": "20\n",
+     "code": "var r = new Rectangle(4, 5);\nConsole.WriteLine(r.Area());\n{{FUNC}}"
+    },
+    {
+     "name": "perimeter of 3x7 rectangle",
+     "expected": "20\n",
+     "code": "var r = new Rectangle(3, 7);\nConsole.WriteLine(r.Perimeter());\n{{FUNC}}"
+    }
+   ]
+  },
+  {
+   "id": "properties",
+   "title": "Properties",
+   "chapterId": "oop",
+   "content": "## Properties\n\nProperties are the idiomatic C# way to expose data with optional validation:\n\n```csharp\nclass Person {\n    private int _age;\n\n    public string Name { get; set; }  // auto-property\n\n    public int Age {\n        get => _age;\n        set {\n            if (value < 0) throw new ArgumentException(\"Age cannot be negative\");\n            _age = value;\n        }\n    }\n\n    public Person(string name, int age) {\n        Name = name;\n        Age = age;\n    }\n}\n```\n\n### Computed Properties\n\nA property with only a `get` computes its value on the fly:\n\n```csharp\nclass Circle {\n    public double Radius { get; set; }\n    public double Area => Math.PI * Radius * Radius;      // computed\n    public double Diameter => 2 * Radius;                 // computed\n}\n```\n\n### Init-Only Properties (C# 9+)\n\n```csharp\nclass Point {\n    public int X { get; init; }  // set only in constructor or init\n    public int Y { get; init; }\n}\nvar p = new Point { X = 3, Y = 4 };\n```\n\n### Your Task\n\nCreate a `Temperature` class with:\n- `double Celsius { get; set; }` property\n- A computed `double Fahrenheit` property that returns `Celsius * 9.0 / 5.0 + 32`\n- A constructor taking a `celsius` value",
+   "starterCode": "class Temperature\n{\n    // Add Celsius property, Fahrenheit computed property, and constructor\n}\n",
+   "solution": "class Temperature\n{\n    public double Celsius { get; set; }\n    public double Fahrenheit => Celsius * 9.0 / 5.0 + 32;\n\n    public Temperature(double celsius) {\n        Celsius = celsius;\n    }\n}\n",
+   "tests": [
+    {
+     "name": "0°C is 32°F",
+     "expected": "32\n",
+     "code": "var t = new Temperature(0);\nConsole.WriteLine(t.Fahrenheit);\n{{FUNC}}"
+    },
+    {
+     "name": "100°C is 212°F",
+     "expected": "212\n",
+     "code": "var t = new Temperature(100);\nConsole.WriteLine(t.Fahrenheit);\n{{FUNC}}"
+    }
+   ]
+  },
+  {
+   "id": "inheritance",
+   "title": "Inheritance",
+   "chapterId": "oop",
+   "content": "## Inheritance\n\nInheritance lets a class extend another, reusing and overriding behavior:\n\n```csharp\nclass Animal {\n    public string Name { get; set; }\n    public Animal(string name) { Name = name; }\n    public virtual string Sound() => \"...\";  // virtual = overridable\n    public string Describe() => $\"{Name} says {Sound()}\";\n}\n\nclass Dog : Animal {\n    public Dog(string name) : base(name) {}        // call parent constructor\n    public override string Sound() => \"Woof\";      // override parent method\n}\n\nclass Cat : Animal {\n    public Cat(string name) : base(name) {}\n    public override string Sound() => \"Meow\";\n}\n\nvar animals = new Animal[] { new Dog(\"Rex\"), new Cat(\"Luna\") };\nforeach (var a in animals) {\n    Console.WriteLine(a.Describe());\n}\n// Rex says Woof\n// Luna says Meow\n```\n\n### sealed and abstract\n\n- `abstract` — must be overridden; the class cannot be instantiated\n- `sealed` — cannot be further inherited\n\n### Your Task\n\nCreate:\n- A base class `Shape` with a `virtual double Area()` method returning `0`\n- A `Square` subclass with a `Side` property that overrides `Area()` to return side²\n- A `Circle` subclass with a `Radius` property that overrides `Area()` to return π × radius²",
+   "starterCode": "class Shape\n{\n    public virtual double Area() => 0;\n}\n\nclass Square : Shape\n{\n    // Add Side property and override Area()\n}\n\nclass Circle : Shape\n{\n    // Add Radius property and override Area()\n}\n",
+   "solution": "class Shape\n{\n    public virtual double Area() => 0;\n}\n\nclass Square : Shape\n{\n    public double Side { get; set; }\n    public Square(double side) { Side = side; }\n    public override double Area() => Side * Side;\n}\n\nclass Circle : Shape\n{\n    public double Radius { get; set; }\n    public Circle(double radius) { Radius = radius; }\n    public override double Area() => Math.PI * Radius * Radius;\n}\n",
+   "tests": [
+    {
+     "name": "square area",
+     "expected": "25\n",
+     "code": "var s = new Square(5);\nConsole.WriteLine(s.Area());\n{{FUNC}}"
+    },
+    {
+     "name": "circle area rounded",
+     "expected": "78.54\n",
+     "code": "var c = new Circle(5);\nConsole.WriteLine(Math.Round(c.Area(), 2));\n{{FUNC}}"
+    }
+   ]
+  },
+  {
+   "id": "interfaces",
+   "title": "Interfaces",
+   "chapterId": "oop",
+   "content": "## Interfaces\n\nAn interface defines a contract — a set of methods and properties that implementing classes must provide:\n\n```csharp\ninterface ILogger {\n    void Log(string message);\n    string Prefix { get; }\n}\n\nclass ConsoleLogger : ILogger {\n    public string Prefix => \"[INFO]\";\n    public void Log(string message) => Console.WriteLine($\"{Prefix} {message}\");\n}\n\nILogger logger = new ConsoleLogger();\nlogger.Log(\"Application started\"); // [INFO] Application started\n```\n\n### Multiple Interfaces\n\nA class can implement multiple interfaces (unlike inheritance, which allows only one base class):\n\n```csharp\ninterface ISaveable { void Save(); }\ninterface ILoadable { void Load(); }\n\nclass Document : ISaveable, ILoadable {\n    public void Save() => Console.WriteLine(\"Saving...\");\n    public void Load() => Console.WriteLine(\"Loading...\");\n}\n```\n\n### Your Task\n\nDefine an interface `IGreeter` with:\n- `string Greet(string name)` method\n\nThen create two implementations:\n- `FormalGreeter` — returns `\"Good day, {name}.\"`\n- `CasualGreeter` — returns `\"Hey, {name}!\"`",
+   "starterCode": "interface IGreeter\n{\n    string Greet(string name);\n}\n\nclass FormalGreeter : IGreeter\n{\n    // Implement Greet\n}\n\nclass CasualGreeter : IGreeter\n{\n    // Implement Greet\n}\n",
+   "solution": "interface IGreeter\n{\n    string Greet(string name);\n}\n\nclass FormalGreeter : IGreeter\n{\n    public string Greet(string name) => $\"Good day, {name}.\";\n}\n\nclass CasualGreeter : IGreeter\n{\n    public string Greet(string name) => $\"Hey, {name}!\";\n}\n",
+   "tests": [
+    {
+     "name": "formal greeting",
+     "expected": "Good day, Alice.\n",
+     "code": "IGreeter g = new FormalGreeter();\nConsole.WriteLine(g.Greet(\"Alice\"));\n{{FUNC}}"
+    },
+    {
+     "name": "casual greeting",
+     "expected": "Hey, Bob!\n",
+     "code": "IGreeter g = new CasualGreeter();\nConsole.WriteLine(g.Greet(\"Bob\"));\n{{FUNC}}"
+    }
+   ]
+  },
+  {
+   "id": "linq",
+   "title": "LINQ",
+   "chapterId": "advanced",
+   "content": "## LINQ\n\n**Language Integrated Query (LINQ)** lets you query collections with expressive, composable operators:\n\n```csharp\nint[] nums = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };\n\n// Filter\nvar evens = nums.Where(n => n % 2 == 0);\n// { 2, 4, 6, 8, 10 }\n\n// Transform\nvar squares = evens.Select(n => n * n);\n// { 4, 16, 36, 64, 100 }\n\n// Aggregate\nint total = nums.Sum();       // 55\nint max = nums.Max();         // 10\ndouble avg = nums.Average();  // 5.5\n```\n\n### Chaining\n\nLINQ operators return `IEnumerable<T>`, so they can be chained:\n\n```csharp\nvar result = nums\n    .Where(n => n > 3)\n    .Select(n => n * 2)\n    .OrderByDescending(n => n)\n    .Take(3);\n// { 20, 18, 16 }\n```\n\n### Your Task\n\nWrite a static method `TopSquares(int[] nums)` that:\n1. Filters to only even numbers\n2. Computes each even number's square\n3. Returns the sum of those squares",
+   "starterCode": "static int TopSquares(int[] nums)\n{\n    // Filter evens, square them, return the sum\n}\n",
+   "solution": "static int TopSquares(int[] nums)\n{\n    return nums\n        .Where(n => n % 2 == 0)\n        .Select(n => n * n)\n        .Sum();\n}\n",
+   "tests": [
+    {
+     "name": "sum of squares of evens in 1-6",
+     "expected": "56\n",
+     "code": "{{FUNC}}\nConsole.WriteLine(TopSquares(new[] { 1, 2, 3, 4, 5, 6 }));\n"
+    },
+    {
+     "name": "sum of squares of evens in [2,4,6]",
+     "expected": "56\n",
+     "code": "{{FUNC}}\nConsole.WriteLine(TopSquares(new[] { 2, 4, 6 }));\n"
+    }
+   ]
+  }
+ ]
+}

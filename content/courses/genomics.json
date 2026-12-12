@@ -1,0 +1,487 @@
+{
+ "id": "genomics",
+ "title": "Genomics",
+ "description": "GenomicsLearn computational genomics from first principles. Implement DNA complement, GC content, ORF finding, transcription, translation, splice site detection, motif search, CpG islands, one-hot encoding, and variant effect prediction — the exact concepts behind Google DeepMind's AlphaGenome.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><path d=\"M11 3 Q21 9 11 15 Q21 21 11 27\"></path><path d=\"M21 3 Q11 9 21 15 Q11 21 21 27\"></path><line x1=\"11\" y1=\"6\" x2=\"21\" y2=\"6\" stroke-width=\"1.2\" opacity=\"0.7\"></line><line x1=\"11\" y1=\"12\" x2=\"21\" y2=\"12\" stroke-width=\"1.2\" opacity=\"0.7\"></line><line x1=\"11\" y1=\"18\" x2=\"21\" y2=\"18\" stroke-width=\"1.2\" opacity=\"0.7\"></line><line x1=\"11\" y1=\"24\" x2=\"21\" y2=\"24\" stroke-width=\"1.2\" opacity=\"0.7\"></line></svg>",
+ "language": "python",
+ "runtimeLabel": "Python runtime",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "dna-basics",
+   "title": "The DNA Alphabet"
+  },
+  {
+   "id": "gene-anatomy",
+   "title": "Reading the Genome"
+  },
+  {
+   "id": "regulation",
+   "title": "Gene Regulation"
+  },
+  {
+   "id": "ml-genomics",
+   "title": "Genomics Meets AI"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why Genomics?\n\nEvery living cell contains a complete copy of the organism's **genome** — roughly 3 billion DNA base pairs in humans. That sequence is the source code of life: it encodes every protein, regulates when and where each gene turns on, and determines susceptibility to disease.\n\nFor most of history, biologists had to study genes one at a time. Today, sequencing machines can read an entire genome in hours. The bottleneck is no longer generating the data — it is **understanding** it.\n\nMost of the genome does not code for proteins. The vast regulatory landscape — promoters, enhancers, silencers, splice signals — controls which genes are active in which cell. Single-letter changes in these regions can cause cancer, developmental disorders, or heart disease. But the functional rules encoded in DNA are far too complex to write by hand.\n\n**AlphaGenome**, released by Google DeepMind in 2025, is an AI model that reads up to one million base pairs of DNA and simultaneously predicts thousands of molecular properties: gene expression levels across tissues, RNA splice patterns, chromatin accessibility, transcription factor binding, histone marks, and more. It achieves state-of-the-art accuracy on 25 of 26 variant effect benchmarks.\n\n## How This Course Works\n\nThis course teaches you the molecular biology and bioinformatics concepts behind AlphaGenome by implementing them yourself in Python. No biology background required — just Python.\n\nEach lesson builds on the previous one:\n- First you will understand what DNA is and how it encodes information.\n- Then you will learn how genes are read: transcription, translation, and splicing.\n- Then you will explore gene regulation: how the genome controls which genes turn on.\n- Finally you will see how all of these concepts map directly onto AlphaGenome's architecture.\n\nBy the final lesson, you will have implemented — in miniature — the core operation that AlphaGenome performs: **variant effect prediction**.\n\n## What You Will Learn\n\nThis course contains **15 lessons** organized into **4 chapters**:\n\n1. **The DNA Alphabet** -- Sequences, base complement, GC content, and codons.\n2. **Reading the Genome** -- Open reading frames, transcription, translation, and splice sites.\n3. **Gene Regulation** -- Motif finding, CpG islands, single nucleotide variants.\n4. **Genomics Meets AI** -- One-hot encoding, k-mer features, regulatory scoring, and variant effect prediction.\n\nLet's get started.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## Congratulations\n\nYou have completed the Genomics course. You now understand the molecular biology behind AlphaGenome — DNA sequences, gene expression, splicing, regulatory elements, and variant effect prediction.\n\n## What to Explore Next\n\n- **Run AlphaGenome yourself** -- The model is available for non-commercial use via the Python SDK at [deepmind.google.com/science/alphagenome](https://deepmind.google.com/science/alphagenome).\n- **Enformer** -- DeepMind's earlier genomics model (2021), which AlphaGenome improves upon. The original paper is a good read.\n- **Bioinformatics with Biopython** -- The `biopython` library implements professional versions of everything in this course.\n- **ENCODE Project** -- The experimental dataset that underpins AlphaGenome's training data.\n- **GTEx** -- Gene expression across human tissues; another key AlphaGenome training resource.\n\n## Tools and Libraries\n\n- [Biopython](https://biopython.org/) -- The standard Python library for bioinformatics.\n- [pysam](https://pysam.readthedocs.io/) -- Reading genome alignment files.\n- [pyBigWig](https://github.com/deeptools/pyBigWig) -- Reading genomic signal tracks.\n- [Kipooi](https://kipoi.org/) -- A model zoo for genomics ML models.\n\n## Further Reading\n\n- **Molecular Biology of the Gene** by Watson et al. -- The canonical textbook.\n- **Bioinformatics Algorithms** by Compeau & Pevzner -- Algorithmic approach to genomics.\n- [AlphaGenome paper on Nature](https://www.nature.com/articles/s41586-025-10014-0) -- The original publication.\n"
+ },
+ "lessons": [
+  {
+   "id": "dna-sequences",
+   "title": "DNA Sequences",
+   "chapterId": "dna-basics",
+   "content": "## The Language of Life\n\nDNA is the instruction manual for every living organism. It is written in an alphabet of just **four letters**, called nucleotide bases:\n\n| Base | Letter | Pairs with |\n|------|--------|-----------|\n| Adenine  | A | T |\n| Thymine  | T | A |\n| Guanine  | G | C |\n| Cytosine | C | G |\n\nA DNA sequence is a string over this four-letter alphabet. The human genome is roughly **3 billion** of these letters.\n\n```python\nseq = \"ATCGATCGATCG\"\nprint(len(seq))          # 12\nprint(seq.count(\"A\"))    # 3\n```\n\nPrograms like **AlphaGenome** read stretches of up to **one million** base pairs at a time and predict how those letters control which genes turn on in which tissues.\n\n### Your Task\n\nImplement `dna_length(seq)` and `count_base(seq, base)` to start exploring DNA sequences.",
+   "starterCode": "def dna_length(seq):\n    # Return the number of bases in the sequence\n    pass\n\ndef count_base(seq, base):\n    # Return how many times base appears in seq\n    pass\n\nseq = \"ATCGATCGATCG\"\nprint(dna_length(seq))\nprint(count_base(seq, \"A\"))\nprint(count_base(seq, \"G\"))\nprint(count_base(seq, \"C\"))\n",
+   "solution": "def dna_length(seq):\n    return len(seq)\n\ndef count_base(seq, base):\n    return seq.count(base)\n\nseq = \"ATCGATCGATCG\"\nprint(dna_length(seq))\nprint(count_base(seq, \"A\"))\nprint(count_base(seq, \"G\"))\nprint(count_base(seq, \"C\"))\n",
+   "tests": [
+    {
+     "name": "dna_length returns correct length",
+     "code": "{{FUNC}}\nprint(dna_length(\"ATCGATCGATCG\"))\nprint(dna_length(\"AAAA\"))\nprint(dna_length(\"\"))",
+     "expected": "12\n4\n0\n"
+    },
+    {
+     "name": "count_base counts A correctly",
+     "code": "{{FUNC}}\nprint(count_base(\"ATCGATCGATCG\", \"A\"))",
+     "expected": "3\n"
+    },
+    {
+     "name": "count_base counts G and C",
+     "code": "{{FUNC}}\nprint(count_base(\"ATCGATCGATCG\", \"G\"))\nprint(count_base(\"ATCGATCGATCG\", \"C\"))",
+     "expected": "3\n3\n"
+    },
+    {
+     "name": "count_base on single-base sequences",
+     "code": "{{FUNC}}\nprint(count_base(\"AAAA\", \"A\"))\nprint(count_base(\"AAAA\", \"T\"))",
+     "expected": "4\n0\n"
+    }
+   ]
+  },
+  {
+   "id": "complement",
+   "title": "Complement & Reverse Complement",
+   "chapterId": "dna-basics",
+   "content": "## Two Strands, One Molecule\n\nDNA is double-stranded. The two strands are **complementary** — each base pairs with its partner:\n\n- A pairs with T\n- T pairs with A\n- G pairs with C\n- C pairs with G\n\nThe complement of `ATCG` is `TAGC`.\n\nBut DNA strands run in opposite directions (antiparallel). To get the sequence of the other strand in the conventional 5'→3' direction, you take the complement and **reverse** it — the **reverse complement**:\n\n```python\ndef complement(seq):\n    table = {\"A\": \"T\", \"T\": \"A\", \"G\": \"C\", \"C\": \"G\"}\n    return \"\".join(table[b] for b in seq)\n\ndef reverse_complement(seq):\n    return complement(seq)[::-1]\n\nprint(complement(\"ATCG\"))          # TAGC\nprint(reverse_complement(\"ATCG\"))  # CGAT\n```\n\nWhen AlphaGenome receives a DNA input, it analyzes **both strands** — the sequence and its reverse complement. Regulatory elements can sit on either strand.\n\n### Your Task\n\nImplement `complement(seq)` and `reverse_complement(seq)`.",
+   "starterCode": "def complement(seq):\n    # Map each base to its complement: A↔T, G↔C\n    table = {\"A\": \"T\", \"T\": \"A\", \"G\": \"C\", \"C\": \"G\"}\n    pass\n\ndef reverse_complement(seq):\n    # Take complement then reverse it\n    pass\n\nprint(complement(\"ATCG\"))\nprint(complement(\"AAATTTGGGCCC\"))\nprint(reverse_complement(\"ATCG\"))\nprint(reverse_complement(\"ATGCATGC\"))\n",
+   "solution": "def complement(seq):\n    table = {\"A\": \"T\", \"T\": \"A\", \"G\": \"C\", \"C\": \"G\"}\n    return \"\".join(table[b] for b in seq)\n\ndef reverse_complement(seq):\n    return complement(seq)[::-1]\n\nprint(complement(\"ATCG\"))\nprint(complement(\"AAATTTGGGCCC\"))\nprint(reverse_complement(\"ATCG\"))\nprint(reverse_complement(\"ATGCATGC\"))\n",
+   "tests": [
+    {
+     "name": "complement of ATCG is TAGC",
+     "code": "{{FUNC}}\nprint(complement(\"ATCG\"))",
+     "expected": "TAGC\n"
+    },
+    {
+     "name": "complement swaps all bases correctly",
+     "code": "{{FUNC}}\nprint(complement(\"AAATTTGGGCCC\"))",
+     "expected": "TTTAAACCCGGG\n"
+    },
+    {
+     "name": "reverse_complement of ATCG is CGAT",
+     "code": "{{FUNC}}\nprint(reverse_complement(\"ATCG\"))",
+     "expected": "CGAT\n"
+    },
+    {
+     "name": "reverse_complement is its own inverse",
+     "code": "{{FUNC}}\nseq = \"ATGCATGC\"\nprint(reverse_complement(reverse_complement(seq)) == seq)",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "gc-content",
+   "title": "GC Content",
+   "chapterId": "dna-basics",
+   "content": "## Measuring Sequence Composition\n\n**GC content** is the percentage of bases in a DNA sequence that are either Guanine (G) or Cytosine (C). It is a basic but informative measure of genomic composition.\n\n```\nGC% = (count(G) + count(C)) / total_length × 100\n```\n\nGC content matters for several reasons:\n\n- **Stability**: G–C base pairs have three hydrogen bonds (vs. two for A–T), making GC-rich regions more thermally stable.\n- **CpG islands**: Regions with unusually high GC content and many C–G dinucleotides. They typically mark **gene promoters** — the switches that turn genes on.\n- **Genome variation**: The human genome averages ~41% GC, but individual regions vary widely.\n\n```python\ndef gc_content(seq):\n    if len(seq) == 0:\n        return 0.0\n    gc = seq.count(\"G\") + seq.count(\"C\")\n    return round(gc / len(seq) * 100, 2)\n\nprint(gc_content(\"ATCG\"))    # 50.0  (2 out of 4)\nprint(gc_content(\"GCGCGC\"))  # 100.0\nprint(gc_content(\"ATATAT\"))  # 0.0\n```\n\nAlphaGenome's architecture uses convolutional layers to detect GC-rich regions and CpG islands among thousands of other short sequence patterns.\n\n### Your Task\n\nImplement `gc_content(seq)` that returns GC percentage rounded to 2 decimal places.",
+   "starterCode": "def gc_content(seq):\n    # Return (G + C) / length * 100, rounded to 2 decimal places\n    # Return 0.0 for empty sequences\n    pass\n\nprint(gc_content(\"ATCG\"))\nprint(gc_content(\"GCGCGC\"))\nprint(gc_content(\"ATATAT\"))\nprint(gc_content(\"ATGCATGC\"))\n",
+   "solution": "def gc_content(seq):\n    if len(seq) == 0:\n        return 0.0\n    gc = seq.count(\"G\") + seq.count(\"C\")\n    return round(gc / len(seq) * 100, 2)\n\nprint(gc_content(\"ATCG\"))\nprint(gc_content(\"GCGCGC\"))\nprint(gc_content(\"ATATAT\"))\nprint(gc_content(\"ATGCATGC\"))\n",
+   "tests": [
+    {
+     "name": "ATCG has 50% GC content",
+     "code": "{{FUNC}}\nprint(gc_content(\"ATCG\"))",
+     "expected": "50.0\n"
+    },
+    {
+     "name": "GCGCGC has 100% GC content",
+     "code": "{{FUNC}}\nprint(gc_content(\"GCGCGC\"))",
+     "expected": "100.0\n"
+    },
+    {
+     "name": "ATATAT has 0% GC content",
+     "code": "{{FUNC}}\nprint(gc_content(\"ATATAT\"))",
+     "expected": "0.0\n"
+    },
+    {
+     "name": "empty sequence returns 0.0",
+     "code": "{{FUNC}}\nprint(gc_content(\"\"))",
+     "expected": "0.0\n"
+    }
+   ]
+  },
+  {
+   "id": "codons",
+   "title": "Codons",
+   "chapterId": "dna-basics",
+   "content": "## The Genetic Code\n\nDNA is read in groups of three bases called **codons**. Each codon specifies one amino acid (or a start/stop signal). This is the **genetic code**.\n\nThere are 4³ = 64 possible codons but only 20 amino acids, so the code is redundant — multiple codons can encode the same amino acid.\n\nTwo special codons:\n- **ATG** — the **start codon**. It marks where a gene begins and codes for Methionine (M).\n- **TAA, TAG, TGA** — **stop codons**. They signal the end of the protein.\n\n```python\ndef split_into_codons(seq):\n    return [seq[i:i+3] for i in range(0, len(seq) - 2, 3)]\n\ndef is_start_codon(codon):\n    return codon == \"ATG\"\n\ndef is_stop_codon(codon):\n    return codon in (\"TAA\", \"TAG\", \"TGA\")\n\nseq = \"ATGCGATAA\"\ncodons = split_into_codons(seq)\nprint(codons)              # ['ATG', 'CGA', 'TAA']\nprint(is_start_codon(codons[0]))  # True\nprint(is_stop_codon(codons[-1]))  # True\n```\n\nAlphaGenome predicts **transcription start sites** — exactly where in the genome a gene begins to be read. Understanding codons is the first step to understanding those predictions.\n\n### Your Task\n\nImplement `split_into_codons(seq)`, `is_start_codon(codon)`, and `is_stop_codon(codon)`.",
+   "starterCode": "def split_into_codons(seq):\n    # Return a list of 3-character strings, reading from position 0\n    pass\n\ndef is_start_codon(codon):\n    # Return True if codon is \"ATG\"\n    pass\n\ndef is_stop_codon(codon):\n    # Return True if codon is TAA, TAG, or TGA\n    pass\n\nseq = \"ATGCGATAA\"\ncodons = split_into_codons(seq)\nprint(codons)\nprint(is_start_codon(codons[0]))\nprint(is_stop_codon(codons[-1]))\nprint(is_start_codon(\"CGA\"))\nprint(is_stop_codon(\"ATG\"))\n",
+   "solution": "def split_into_codons(seq):\n    return [seq[i:i+3] for i in range(0, len(seq) - 2, 3)]\n\ndef is_start_codon(codon):\n    return codon == \"ATG\"\n\ndef is_stop_codon(codon):\n    return codon in (\"TAA\", \"TAG\", \"TGA\")\n\nseq = \"ATGCGATAA\"\ncodons = split_into_codons(seq)\nprint(codons)\nprint(is_start_codon(codons[0]))\nprint(is_stop_codon(codons[-1]))\nprint(is_start_codon(\"CGA\"))\nprint(is_stop_codon(\"ATG\"))\n",
+   "tests": [
+    {
+     "name": "split_into_codons splits ATGCGATAA into triplets",
+     "code": "{{FUNC}}\nprint(split_into_codons(\"ATGCGATAA\"))",
+     "expected": "['ATG', 'CGA', 'TAA']\n"
+    },
+    {
+     "name": "split_into_codons handles 6-base sequence",
+     "code": "{{FUNC}}\nprint(split_into_codons(\"ATGTAG\"))",
+     "expected": "['ATG', 'TAG']\n"
+    },
+    {
+     "name": "is_start_codon correctly identifies ATG",
+     "code": "{{FUNC}}\nprint(is_start_codon(\"ATG\"))\nprint(is_start_codon(\"CGA\"))\nprint(is_start_codon(\"TAA\"))",
+     "expected": "True\nFalse\nFalse\n"
+    },
+    {
+     "name": "is_stop_codon identifies all three stop codons",
+     "code": "{{FUNC}}\nprint(is_stop_codon(\"TAA\"))\nprint(is_stop_codon(\"TAG\"))\nprint(is_stop_codon(\"TGA\"))\nprint(is_stop_codon(\"ATG\"))",
+     "expected": "True\nTrue\nTrue\nFalse\n"
+    }
+   ]
+  },
+  {
+   "id": "orfs",
+   "title": "Open Reading Frames",
+   "chapterId": "gene-anatomy",
+   "content": "## Finding Genes\n\nAn **Open Reading Frame** (ORF) is a stretch of DNA that could encode a protein. It starts at an ATG start codon and ends at the first in-frame stop codon (TAA, TAG, or TGA).\n\n```\n...AAATGCGATAACC...\n      ↑ start    ↑ stop\n      ATG→CGA→TAA\n```\n\nTo find an ORF:\n1. Scan the sequence for ATG\n2. From that ATG, read codons in triplets\n3. Return the sequence from ATG up to and including the first stop codon\n\n```python\ndef find_orf(seq):\n    for i in range(len(seq) - 2):\n        if seq[i:i+3] == \"ATG\":\n            for j in range(i, len(seq) - 2, 3):\n                codon = seq[j:j+3]\n                if codon in (\"TAA\", \"TAG\", \"TGA\"):\n                    return seq[i:j+3]\n    return \"\"\n\nprint(find_orf(\"AAATGCGATAA\"))   # ATGCGATAA\nprint(find_orf(\"ATGTTTGCCTAG\"))  # ATGTTTGCCTAG\nprint(find_orf(\"AAACCC\"))        # (empty — no ORF)\n```\n\nAlphaGenome predicts **where genes start and end** across hundreds of different cell types — essentially running this kind of search at genomic scale with learned, cell-type-specific rules.\n\n### Your Task\n\nImplement `find_orf(seq)` that returns the first ORF found, or an empty string if none exists.",
+   "starterCode": "def find_orf(seq):\n    # Scan for ATG, then read triplets until a stop codon\n    # Return seq[start:stop_end], or \"\" if no ORF found\n    pass\n\nprint(find_orf(\"AAATGCGATAA\"))\nprint(find_orf(\"ATGTTTGCCTAG\"))\nprint(find_orf(\"AAACCC\"))\nprint(find_orf(\"CCCATGTAA\"))\n",
+   "solution": "def find_orf(seq):\n    for i in range(len(seq) - 2):\n        if seq[i:i+3] == \"ATG\":\n            for j in range(i, len(seq) - 2, 3):\n                codon = seq[j:j+3]\n                if codon in (\"TAA\", \"TAG\", \"TGA\"):\n                    return seq[i:j+3]\n    return \"\"\n\nprint(find_orf(\"AAATGCGATAA\"))\nprint(find_orf(\"ATGTTTGCCTAG\"))\nprint(find_orf(\"AAACCC\"))\nprint(find_orf(\"CCCATGTAA\"))\n",
+   "tests": [
+    {
+     "name": "find_orf finds ORF starting mid-sequence",
+     "code": "{{FUNC}}\nprint(find_orf(\"AAATGCGATAA\"))",
+     "expected": "ATGCGATAA\n"
+    },
+    {
+     "name": "find_orf finds ORF at start of sequence",
+     "code": "{{FUNC}}\nprint(find_orf(\"ATGTTTGCCTAG\"))",
+     "expected": "ATGTTTGCCTAG\n"
+    },
+    {
+     "name": "find_orf returns empty string when no ORF exists",
+     "code": "{{FUNC}}\nprint(find_orf(\"AAACCC\"))",
+     "expected": "\n"
+    },
+    {
+     "name": "find_orf with ATG followed by TAA",
+     "code": "{{FUNC}}\nprint(find_orf(\"CCCATGTAA\"))",
+     "expected": "ATGTAA\n"
+    }
+   ]
+  },
+  {
+   "id": "transcription",
+   "title": "Transcription",
+   "chapterId": "gene-anatomy",
+   "content": "## DNA → RNA\n\nGenes are not directly read to make proteins. First, the DNA is copied into **messenger RNA (mRNA)** in a process called **transcription**.\n\nRNA uses the same four-letter alphabet as DNA, with one change: Thymine (T) is replaced by **Uracil (U)**.\n\n| DNA base | RNA base |\n|----------|----------|\n| A | A |\n| T | **U** |\n| G | G |\n| C | C |\n\n```python\ndef transcribe(dna):\n    return dna.replace(\"T\", \"U\")\n\nprint(transcribe(\"ATGCGATAA\"))  # AUGCGAUAA\nprint(transcribe(\"ATCG\"))       # AUCG\n```\n\nThe resulting mRNA sequence is then exported from the nucleus and used as a template to build a protein. AlphaGenome predicts **RNA production levels** (expression) for thousands of genes across different tissues — liver, brain, heart, and more — from the DNA sequence alone.\n\n### Your Task\n\nImplement `transcribe(dna)` that converts a DNA sequence to its RNA equivalent.",
+   "starterCode": "def transcribe(dna):\n    # Replace all T with U\n    pass\n\nprint(transcribe(\"ATGCGATAA\"))\nprint(transcribe(\"ATCG\"))\nprint(transcribe(\"TTTAAA\"))\nprint(transcribe(\"GCGCGC\"))\n",
+   "solution": "def transcribe(dna):\n    return dna.replace(\"T\", \"U\")\n\nprint(transcribe(\"ATGCGATAA\"))\nprint(transcribe(\"ATCG\"))\nprint(transcribe(\"TTTAAA\"))\nprint(transcribe(\"GCGCGC\"))\n",
+   "tests": [
+    {
+     "name": "transcribe replaces T with U",
+     "code": "{{FUNC}}\nprint(transcribe(\"ATGCGATAA\"))",
+     "expected": "AUGCGAUAA\n"
+    },
+    {
+     "name": "transcribe handles all T bases",
+     "code": "{{FUNC}}\nprint(transcribe(\"TTTAAA\"))",
+     "expected": "UUUAAA\n"
+    },
+    {
+     "name": "transcribe leaves A, G, C unchanged",
+     "code": "{{FUNC}}\nprint(transcribe(\"GCGCGC\"))",
+     "expected": "GCGCGC\n"
+    },
+    {
+     "name": "transcribe converts ATCG",
+     "code": "{{FUNC}}\nprint(transcribe(\"ATCG\"))",
+     "expected": "AUCG\n"
+    }
+   ]
+  },
+  {
+   "id": "translation",
+   "title": "Translation",
+   "chapterId": "gene-anatomy",
+   "content": "## RNA → Protein\n\nThe second step after transcription is **translation**: ribosomes read the mRNA codons and assemble a chain of amino acids — a **protein**.\n\nEach 3-letter RNA codon maps to one amino acid (using standard single-letter codes):\n\n```python\nCODON_TABLE = {\n    \"AUG\": \"M\",  # Start / Methionine\n    \"UUU\": \"F\", \"UUC\": \"F\",  # Phenylalanine\n    \"UAA\": \"*\", \"UAG\": \"*\", \"UGA\": \"*\",  # Stop\n    # ... 61 more\n}\n```\n\nTranslation starts at AUG and continues until a stop codon (`*`) is reached:\n\n```python\ndef translate(rna):\n    protein = \"\"\n    for i in range(0, len(rna) - 2, 3):\n        aa = CODON_TABLE.get(rna[i:i+3], \"?\")\n        if aa == \"*\":\n            break\n        protein += aa\n    return protein\n\nprint(translate(\"AUGAAAUAA\"))  # MK\n```\n\nAlphaGenome predicts **splice junction usage** — which RNA pieces get stitched together before translation — because errors in splicing cause many genetic diseases.\n\n### Your Task\n\nImplement `translate(rna)` using the provided codon table.",
+   "starterCode": "def translate(rna):\n    CODON_TABLE = {\n        \"AUG\": \"M\",\n        \"UUU\": \"F\", \"UUC\": \"F\",\n        \"UUA\": \"L\", \"UUG\": \"L\",\n        \"UCU\": \"S\", \"UCC\": \"S\", \"UCA\": \"S\", \"UCG\": \"S\",\n        \"UAU\": \"Y\", \"UAC\": \"Y\",\n        \"UAA\": \"*\", \"UAG\": \"*\",\n        \"UGU\": \"C\", \"UGC\": \"C\",\n        \"UGA\": \"*\",\n        \"CGU\": \"R\", \"CGC\": \"R\", \"CGA\": \"R\", \"CGG\": \"R\",\n        \"AUU\": \"I\", \"AUC\": \"I\", \"AUA\": \"I\",\n        \"ACU\": \"T\", \"ACC\": \"T\", \"ACA\": \"T\", \"ACG\": \"T\",\n        \"AAU\": \"N\", \"AAC\": \"N\",\n        \"AAA\": \"K\", \"AAG\": \"K\",\n        \"GUU\": \"V\", \"GUC\": \"V\", \"GUA\": \"V\", \"GUG\": \"V\",\n        \"GCU\": \"A\", \"GCC\": \"A\", \"GCA\": \"A\", \"GCG\": \"A\",\n        \"GAU\": \"D\", \"GAC\": \"D\",\n        \"GAA\": \"E\", \"GAG\": \"E\",\n        \"GGU\": \"G\", \"GGC\": \"G\", \"GGA\": \"G\", \"GGG\": \"G\",\n        \"UGG\": \"W\",\n        \"CAU\": \"H\", \"CAC\": \"H\",\n        \"CAA\": \"Q\", \"CAG\": \"Q\",\n        \"CCU\": \"P\", \"CCC\": \"P\", \"CCA\": \"P\", \"CCG\": \"P\",\n    }\n    # Read codons in triplets, stop at \"*\", return amino acid string\n    pass\n\nprint(translate(\"AUGCGAUAA\"))\nprint(translate(\"AUGUUU\"))\nprint(translate(\"AUGAAAUAA\"))\n",
+   "solution": "def translate(rna):\n    CODON_TABLE = {\n        \"AUG\": \"M\",\n        \"UUU\": \"F\", \"UUC\": \"F\",\n        \"UUA\": \"L\", \"UUG\": \"L\",\n        \"UCU\": \"S\", \"UCC\": \"S\", \"UCA\": \"S\", \"UCG\": \"S\",\n        \"UAU\": \"Y\", \"UAC\": \"Y\",\n        \"UAA\": \"*\", \"UAG\": \"*\",\n        \"UGU\": \"C\", \"UGC\": \"C\",\n        \"UGA\": \"*\",\n        \"CGU\": \"R\", \"CGC\": \"R\", \"CGA\": \"R\", \"CGG\": \"R\",\n        \"AUU\": \"I\", \"AUC\": \"I\", \"AUA\": \"I\",\n        \"ACU\": \"T\", \"ACC\": \"T\", \"ACA\": \"T\", \"ACG\": \"T\",\n        \"AAU\": \"N\", \"AAC\": \"N\",\n        \"AAA\": \"K\", \"AAG\": \"K\",\n        \"GUU\": \"V\", \"GUC\": \"V\", \"GUA\": \"V\", \"GUG\": \"V\",\n        \"GCU\": \"A\", \"GCC\": \"A\", \"GCA\": \"A\", \"GCG\": \"A\",\n        \"GAU\": \"D\", \"GAC\": \"D\",\n        \"GAA\": \"E\", \"GAG\": \"E\",\n        \"GGU\": \"G\", \"GGC\": \"G\", \"GGA\": \"G\", \"GGG\": \"G\",\n        \"UGG\": \"W\",\n        \"CAU\": \"H\", \"CAC\": \"H\",\n        \"CAA\": \"Q\", \"CAG\": \"Q\",\n        \"CCU\": \"P\", \"CCC\": \"P\", \"CCA\": \"P\", \"CCG\": \"P\",\n    }\n    protein = \"\"\n    for i in range(0, len(rna) - 2, 3):\n        aa = CODON_TABLE.get(rna[i:i+3], \"?\")\n        if aa == \"*\":\n            break\n        protein += aa\n    return protein\n\nprint(translate(\"AUGCGAUAA\"))\nprint(translate(\"AUGUUU\"))\nprint(translate(\"AUGAAAUAA\"))\n",
+   "tests": [
+    {
+     "name": "translate AUG-CGA-UAA to MR",
+     "code": "{{FUNC}}\nprint(translate(\"AUGCGAUAA\"))",
+     "expected": "MR\n"
+    },
+    {
+     "name": "translate AUG-UUU to MF",
+     "code": "{{FUNC}}\nprint(translate(\"AUGUUU\"))",
+     "expected": "MF\n"
+    },
+    {
+     "name": "translate AUG-AAA-UAA to MK",
+     "code": "{{FUNC}}\nprint(translate(\"AUGAAAUAA\"))",
+     "expected": "MK\n"
+    },
+    {
+     "name": "translate stops at stop codon",
+     "code": "{{FUNC}}\nprint(translate(\"AUGUAACGA\"))",
+     "expected": "M\n"
+    }
+   ]
+  },
+  {
+   "id": "splice-sites",
+   "title": "Splice Sites",
+   "chapterId": "gene-anatomy",
+   "content": "## Cutting and Pasting RNA\n\nMost genes in complex organisms are **split** — the protein-coding regions (**exons**) are interrupted by non-coding sequences (**introns**). After transcription, introns are removed from the pre-mRNA in a process called **splicing**.\n\nThe cell uses short sequence signals to mark intron boundaries:\n- **Donor site** (intron start): almost always begins with **GT**\n- **Acceptor site** (intron end): almost always ends with **AG**\n\nThis is called the **GT–AG rule**.\n\n```python\ndef find_splice_sites(dna):\n    donors    = [i for i in range(len(dna)-1) if dna[i:i+2] == \"GT\"]\n    acceptors = [i for i in range(len(dna)-1) if dna[i:i+2] == \"AG\"]\n    return donors, acceptors\n\ndef is_canonical_intron(seq):\n    return seq[:2] == \"GT\" and seq[-2:] == \"AG\"\n```\n\nSplicing errors are a major cause of genetic disease. AlphaGenome directly predicts **splice site usage** — the probability that each GT or AG in the genome is actually used for splicing — a capability with direct clinical applications.\n\n### Your Task\n\nImplement `find_splice_sites(dna)` and `is_canonical_intron(seq)`.",
+   "starterCode": "def find_splice_sites(dna):\n    # donors:    all positions i where dna[i:i+2] == \"GT\"\n    # acceptors: all positions i where dna[i:i+2] == \"AG\"\n    donors = []\n    acceptors = []\n    pass\n    return donors, acceptors\n\ndef is_canonical_intron(seq):\n    # Return True if seq starts with \"GT\" and ends with \"AG\"\n    pass\n\ndna = \"EXONGTINTRONAGEXON\"\ndonors, acceptors = find_splice_sites(dna)\nprint(donors)\nprint(acceptors)\nprint(is_canonical_intron(\"GTTTTTAG\"))\nprint(is_canonical_intron(\"ATTTTTAG\"))\n",
+   "solution": "def find_splice_sites(dna):\n    donors    = [i for i in range(len(dna)-1) if dna[i:i+2] == \"GT\"]\n    acceptors = [i for i in range(len(dna)-1) if dna[i:i+2] == \"AG\"]\n    return donors, acceptors\n\ndef is_canonical_intron(seq):\n    return seq[:2] == \"GT\" and seq[-2:] == \"AG\"\n\ndna = \"EXONGTINTRONAGEXON\"\ndonors, acceptors = find_splice_sites(dna)\nprint(donors)\nprint(acceptors)\nprint(is_canonical_intron(\"GTTTTTAG\"))\nprint(is_canonical_intron(\"ATTTTTAG\"))\n",
+   "tests": [
+    {
+     "name": "find_splice_sites finds GT donor at position 4",
+     "code": "{{FUNC}}\ndonors, _ = find_splice_sites(\"EXONGTINTRONAGEXON\")\nprint(donors)",
+     "expected": "[4]\n"
+    },
+    {
+     "name": "find_splice_sites finds AG acceptor at position 12",
+     "code": "{{FUNC}}\n_, acceptors = find_splice_sites(\"EXONGTINTRONAGEXON\")\nprint(acceptors)",
+     "expected": "[12]\n"
+    },
+    {
+     "name": "canonical intron starts GT and ends AG",
+     "code": "{{FUNC}}\nprint(is_canonical_intron(\"GTTTTTAG\"))\nprint(is_canonical_intron(\"ATTTTTAG\"))\nprint(is_canonical_intron(\"GTTTTTAC\"))",
+     "expected": "True\nFalse\nFalse\n"
+    },
+    {
+     "name": "find_splice_sites with multiple sites",
+     "code": "{{FUNC}}\ndonors, acceptors = find_splice_sites(\"GTAAGTAG\")\nprint(donors)\nprint(acceptors)",
+     "expected": "[0, 4]\n[3, 6]\n"
+    }
+   ]
+  },
+  {
+   "id": "motif-finding",
+   "title": "Motif Finding",
+   "chapterId": "regulation",
+   "content": "## Transcription Factor Binding\n\nMost of the genome does not code for proteins — it is **regulatory DNA**. These regions contain short sequences called **motifs** that serve as landing pads for **transcription factors** (TF) — proteins that bind DNA and switch genes on or off.\n\nA classic example: the **TATA box** (motif: TATA) is found about 30 bases before many gene start sites. It recruits the transcription machinery.\n\nFinding where a motif occurs in a genome is a fundamental bioinformatics operation:\n\n```python\ndef find_motif(seq, motif):\n    positions = []\n    for i in range(len(seq) - len(motif) + 1):\n        if seq[i:i+len(motif)] == motif:\n            positions.append(i)\n    return positions\n\nseq = \"AATATAATATA\"\nprint(find_motif(seq, \"TATA\"))  # [2, 7]\n```\n\nAlphaGenome predicts **transcription factor binding** across the whole genome — thousands of different TFs, each recognizing its own sequence motif. It can detect when a single-base mutation creates or destroys a binding site.\n\n### Your Task\n\nImplement `find_motif(seq, motif)` that returns all positions where the motif occurs, and `motif_count(seq, motif)` that returns the count.",
+   "starterCode": "def find_motif(seq, motif):\n    # Return list of positions where motif starts in seq\n    pass\n\ndef motif_count(seq, motif):\n    return len(find_motif(seq, motif))\n\nseq = \"AATATAATATA\"\nprint(find_motif(seq, \"TATA\"))\nprint(motif_count(seq, \"TATA\"))\nprint(find_motif(\"ATCGATCG\", \"ATC\"))\nprint(motif_count(\"GCGCGC\", \"GC\"))\n",
+   "solution": "def find_motif(seq, motif):\n    positions = []\n    for i in range(len(seq) - len(motif) + 1):\n        if seq[i:i+len(motif)] == motif:\n            positions.append(i)\n    return positions\n\ndef motif_count(seq, motif):\n    return len(find_motif(seq, motif))\n\nseq = \"AATATAATATA\"\nprint(find_motif(seq, \"TATA\"))\nprint(motif_count(seq, \"TATA\"))\nprint(find_motif(\"ATCGATCG\", \"ATC\"))\nprint(motif_count(\"GCGCGC\", \"GC\"))\n",
+   "tests": [
+    {
+     "name": "find_motif finds TATA at correct positions",
+     "code": "{{FUNC}}\nprint(find_motif(\"AATATAATATA\", \"TATA\"))",
+     "expected": "[2, 7]\n"
+    },
+    {
+     "name": "find_motif finds multiple ATC occurrences",
+     "code": "{{FUNC}}\nprint(find_motif(\"ATCGATCG\", \"ATC\"))",
+     "expected": "[0, 4]\n"
+    },
+    {
+     "name": "motif_count returns correct count",
+     "code": "{{FUNC}}\nprint(motif_count(\"GCGCGC\", \"GC\"))",
+     "expected": "3\n"
+    },
+    {
+     "name": "find_motif returns empty list when motif absent",
+     "code": "{{FUNC}}\nprint(find_motif(\"AAATTT\", \"GC\"))",
+     "expected": "[]\n"
+    }
+   ]
+  },
+  {
+   "id": "cpg-windows",
+   "title": "CpG Islands",
+   "chapterId": "regulation",
+   "content": "## Promoter Landmarks\n\nA **CpG island** is a stretch of DNA with unusually high GC content and an abundance of **CpG dinucleotides** (cytosine followed by guanine). About 70% of human gene promoters — the regulatory switches that turn genes on — overlap with CpG islands.\n\nTo find CpG islands, we use a **sliding window**: compute GC content in a small window, then slide it one position at a time across the sequence:\n\n```python\ndef sliding_window_gc(seq, window_size):\n    results = []\n    for i in range(len(seq) - window_size + 1):\n        window = seq[i:i+window_size]\n        gc = (window.count(\"G\") + window.count(\"C\")) / window_size\n        results.append(round(gc, 2))\n    return results\n```\n\nThis produces a **GC profile** of the sequence — peaks in the profile mark candidate promoter regions.\n\nAlphaGenome's convolutional layers implicitly learn these kinds of local composition patterns across thousands of training examples, and its transformer layers connect these local patterns to long-range regulatory context.\n\n### Your Task\n\nImplement `sliding_window_gc(seq, window_size)` that returns GC fractions (0.0–1.0) for each window position.",
+   "starterCode": "def sliding_window_gc(seq, window_size):\n    # For each position i, compute GC fraction of seq[i:i+window_size]\n    # Round to 2 decimal places\n    pass\n\nseq = \"ATATATGCGCGCATAT\"\nwindows = sliding_window_gc(seq, 4)\nprint(windows)\nprint(max(windows))\nprint(windows.index(max(windows)))\n",
+   "solution": "def sliding_window_gc(seq, window_size):\n    results = []\n    for i in range(len(seq) - window_size + 1):\n        window = seq[i:i+window_size]\n        gc = (window.count(\"G\") + window.count(\"C\")) / window_size\n        results.append(round(gc, 2))\n    return results\n\nseq = \"ATATATGCGCGCATAT\"\nwindows = sliding_window_gc(seq, 4)\nprint(windows)\nprint(max(windows))\nprint(windows.index(max(windows)))\n",
+   "tests": [
+    {
+     "name": "sliding_window_gc produces correct profile",
+     "code": "{{FUNC}}\nprint(sliding_window_gc(\"ATATATGCGCGCATAT\", 4))",
+     "expected": "[0.0, 0.0, 0.0, 0.25, 0.5, 0.75, 1.0, 1.0, 1.0, 0.75, 0.5, 0.25, 0.0]\n"
+    },
+    {
+     "name": "max GC in profile is 1.0",
+     "code": "{{FUNC}}\nwindows = sliding_window_gc(\"ATATATGCGCGCATAT\", 4)\nprint(max(windows))",
+     "expected": "1.0\n"
+    },
+    {
+     "name": "GC-rich region starts at index 6",
+     "code": "{{FUNC}}\nwindows = sliding_window_gc(\"ATATATGCGCGCATAT\", 4)\nprint(windows.index(max(windows)))",
+     "expected": "6\n"
+    },
+    {
+     "name": "all-GC sequence gives all 1.0 windows",
+     "code": "{{FUNC}}\nwindows = sliding_window_gc(\"GCGCGC\", 2)\nprint(windows)",
+     "expected": "[1.0, 1.0, 1.0, 1.0, 1.0]\n"
+    }
+   ]
+  },
+  {
+   "id": "variants",
+   "title": "Variants",
+   "chapterId": "regulation",
+   "content": "## When One Letter Changes Everything\n\nA **single nucleotide variant** (SNV, also called SNP) is a position in the genome where individuals differ by a single DNA letter. The human genome contains roughly **4–5 million** such differences between any two people.\n\nMost variants are neutral — they occur in non-functional regions. But some variants, particularly those in regulatory elements or splice sites, can disrupt gene regulation and cause disease.\n\n```python\ndef apply_variant(seq, position, alt):\n    \"\"\"Replace the base at position with alt.\"\"\"\n    return seq[:position] + alt + seq[position+1:]\n\ndef find_differences(ref, alt_seq):\n    \"\"\"Return positions where ref and alt_seq differ.\"\"\"\n    return [i for i in range(min(len(ref), len(alt_seq)))\n            if ref[i] != alt_seq[i]]\n\nref = \"ATCGATCG\"\nmutant = apply_variant(ref, 3, \"T\")  # G→T at position 3\nprint(mutant)                          # ATCTATCG\nprint(find_differences(ref, mutant))   # [3]\n```\n\nThis is precisely what AlphaGenome does at scale: given a reference sequence and a variant (position + alternative base), it runs two predictions — one for the reference, one for the mutant — and reports the **delta**. That delta is the variant's predicted effect on gene regulation.\n\n### Your Task\n\nImplement `apply_variant(seq, position, alt)` and `find_differences(ref, alt_seq)`.",
+   "starterCode": "def apply_variant(seq, position, alt):\n    # Replace seq[position] with alt\n    pass\n\ndef find_differences(ref, alt_seq):\n    # Return list of positions where the two sequences differ\n    pass\n\nref = \"ATCGATCG\"\nmutant = apply_variant(ref, 3, \"T\")\nprint(mutant)\nprint(find_differences(ref, mutant))\n\nref2 = \"GCGCGCGC\"\nmutant2 = apply_variant(ref2, 0, \"A\")\nprint(mutant2)\nprint(find_differences(ref2, mutant2))\n",
+   "solution": "def apply_variant(seq, position, alt):\n    return seq[:position] + alt + seq[position+1:]\n\ndef find_differences(ref, alt_seq):\n    return [i for i in range(min(len(ref), len(alt_seq)))\n            if ref[i] != alt_seq[i]]\n\nref = \"ATCGATCG\"\nmutant = apply_variant(ref, 3, \"T\")\nprint(mutant)\nprint(find_differences(ref, mutant))\n\nref2 = \"GCGCGCGC\"\nmutant2 = apply_variant(ref2, 0, \"A\")\nprint(mutant2)\nprint(find_differences(ref2, mutant2))\n",
+   "tests": [
+    {
+     "name": "apply_variant replaces single base",
+     "code": "{{FUNC}}\nprint(apply_variant(\"ATCGATCG\", 3, \"T\"))",
+     "expected": "ATCTATCG\n"
+    },
+    {
+     "name": "apply_variant at position 0",
+     "code": "{{FUNC}}\nprint(apply_variant(\"GCGCGCGC\", 0, \"A\"))",
+     "expected": "ACGCGCGC\n"
+    },
+    {
+     "name": "find_differences finds single mutation",
+     "code": "{{FUNC}}\nprint(find_differences(\"ATCGATCG\", \"ATCTATCG\"))",
+     "expected": "[3]\n"
+    },
+    {
+     "name": "find_differences returns empty list for identical sequences",
+     "code": "{{FUNC}}\nprint(find_differences(\"ATCG\", \"ATCG\"))",
+     "expected": "[]\n"
+    }
+   ]
+  },
+  {
+   "id": "one-hot-encoding",
+   "title": "One-Hot Encoding",
+   "chapterId": "ml-genomics",
+   "content": "## Preparing DNA for Neural Networks\n\nNeural networks work with numbers, not letters. To feed a DNA sequence into a model, we convert each base into a **one-hot vector** — a 4-element list with exactly one 1 and three 0s:\n\n| Base | Encoding  |\n|------|-----------|\n| A    | [1, 0, 0, 0] |\n| T    | [0, 1, 0, 0] |\n| G    | [0, 0, 1, 0] |\n| C    | [0, 0, 0, 1] |\n\nA sequence of length L becomes a matrix of shape L × 4.\n\n```python\nONE_HOT = {\n    \"A\": [1, 0, 0, 0],\n    \"T\": [0, 1, 0, 0],\n    \"G\": [0, 0, 1, 0],\n    \"C\": [0, 0, 0, 1],\n}\n\ndef one_hot_encode(seq):\n    return [ONE_HOT[b] for b in seq]\n\ndef decode_one_hot(encoded):\n    bases = [\"A\", \"T\", \"G\", \"C\"]\n    return \"\".join(bases[row.index(1)] for row in encoded)\n\nprint(one_hot_encode(\"ATG\"))  # [[1,0,0,0],[0,1,0,0],[0,0,1,0]]\nprint(decode_one_hot([[1,0,0,0],[0,1,0,0],[0,0,1,0]]))  # ATG\n```\n\nAlphaGenome takes a **1 million base-pair** DNA sequence as one-hot encoded input. Its convolutional layers scan this matrix looking for short patterns — the learned analogues of the TATA box, CpG island, and splice site detectors you have been writing by hand.\n\n### Your Task\n\nImplement `one_hot_encode(seq)` and `decode_one_hot(encoded)`.",
+   "starterCode": "def one_hot_encode(seq):\n    ONE_HOT = {\n        \"A\": [1, 0, 0, 0],\n        \"T\": [0, 1, 0, 0],\n        \"G\": [0, 0, 1, 0],\n        \"C\": [0, 0, 0, 1],\n    }\n    # Return a list of ONE_HOT vectors, one per base\n    pass\n\ndef decode_one_hot(encoded):\n    # Convert list of one-hot vectors back to a DNA string\n    bases = [\"A\", \"T\", \"G\", \"C\"]\n    pass\n\nencoded = one_hot_encode(\"ATG\")\nprint(encoded)\nprint(decode_one_hot(encoded))\nprint(decode_one_hot(one_hot_encode(\"GCTA\")))\n",
+   "solution": "def one_hot_encode(seq):\n    ONE_HOT = {\n        \"A\": [1, 0, 0, 0],\n        \"T\": [0, 1, 0, 0],\n        \"G\": [0, 0, 1, 0],\n        \"C\": [0, 0, 0, 1],\n    }\n    return [ONE_HOT[b] for b in seq]\n\ndef decode_one_hot(encoded):\n    bases = [\"A\", \"T\", \"G\", \"C\"]\n    return \"\".join(bases[row.index(1)] for row in encoded)\n\nencoded = one_hot_encode(\"ATG\")\nprint(encoded)\nprint(decode_one_hot(encoded))\nprint(decode_one_hot(one_hot_encode(\"GCTA\")))\n",
+   "tests": [
+    {
+     "name": "one_hot_encode produces correct vectors",
+     "code": "{{FUNC}}\nprint(one_hot_encode(\"ATG\"))",
+     "expected": "[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0]]\n"
+    },
+    {
+     "name": "one_hot_encode for all four bases",
+     "code": "{{FUNC}}\nprint(one_hot_encode(\"ATGC\"))",
+     "expected": "[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]\n"
+    },
+    {
+     "name": "decode_one_hot recovers original sequence",
+     "code": "{{FUNC}}\nprint(decode_one_hot([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0]]))",
+     "expected": "ATG\n"
+    },
+    {
+     "name": "encode then decode is identity",
+     "code": "{{FUNC}}\nseq = \"GCTATCGA\"\nprint(decode_one_hot(one_hot_encode(seq)) == seq)",
+     "expected": "True\n"
+    }
+   ]
+  },
+  {
+   "id": "kmers",
+   "title": "K-mer Features",
+   "chapterId": "ml-genomics",
+   "content": "## Sequence Fingerprints\n\nA **k-mer** is a DNA substring of length k. The set of all k-mers in a sequence — and their frequencies — is a powerful feature vector for machine learning.\n\nFor k=2, there are 4² = 16 possible dinucleotides. For k=6, there are 4096 possible hexamers. Many transcription factors recognize 6–10 base motifs.\n\n```python\ndef get_kmers(seq, k):\n    return [seq[i:i+k] for i in range(len(seq) - k + 1)]\n\ndef kmer_frequency(seq, k):\n    kmers = get_kmers(seq, k)\n    freq = {}\n    for kmer in kmers:\n        freq[kmer] = freq.get(kmer, 0) + 1\n    return freq\n\nseq = \"ATCGATCG\"\nprint(get_kmers(seq, 3))\n# ['ATC', 'TCG', 'CGA', 'GAT', 'ATC', 'TCG']\n```\n\nK-mer frequencies were one of the earliest ML features for genomics. AlphaGenome's transformer architecture can be thought of as a vastly more powerful version: it learns to detect not just fixed k-mers but arbitrary long-range combinations of sequence patterns.\n\n### Your Task\n\nImplement `get_kmers(seq, k)` and `kmer_frequency(seq, k)`.",
+   "starterCode": "def get_kmers(seq, k):\n    # Return a list of all k-length substrings of seq\n    pass\n\ndef kmer_frequency(seq, k):\n    # Return a dict mapping each kmer to its count\n    pass\n\nseq = \"ATCGATCG\"\nprint(get_kmers(seq, 3))\n\nfreq = kmer_frequency(seq, 2)\nprint(sorted(freq.items()))\n",
+   "solution": "def get_kmers(seq, k):\n    return [seq[i:i+k] for i in range(len(seq) - k + 1)]\n\ndef kmer_frequency(seq, k):\n    kmers = get_kmers(seq, k)\n    freq = {}\n    for kmer in kmers:\n        freq[kmer] = freq.get(kmer, 0) + 1\n    return freq\n\nseq = \"ATCGATCG\"\nprint(get_kmers(seq, 3))\n\nfreq = kmer_frequency(seq, 2)\nprint(sorted(freq.items()))\n",
+   "tests": [
+    {
+     "name": "get_kmers extracts all 3-mers from ATCGATCG",
+     "code": "{{FUNC}}\nprint(get_kmers(\"ATCGATCG\", 3))",
+     "expected": "['ATC', 'TCG', 'CGA', 'GAT', 'ATC', 'TCG']\n"
+    },
+    {
+     "name": "get_kmers extracts 2-mers",
+     "code": "{{FUNC}}\nprint(get_kmers(\"ATCG\", 2))",
+     "expected": "['AT', 'TC', 'CG']\n"
+    },
+    {
+     "name": "kmer_frequency counts correctly",
+     "code": "{{FUNC}}\nfreq = kmer_frequency(\"ATCGATCG\", 2)\nprint(sorted(freq.items()))",
+     "expected": "[('AT', 2), ('CG', 2), ('GA', 1), ('TC', 2)]\n"
+    },
+    {
+     "name": "kmer_frequency on a repetitive sequence",
+     "code": "{{FUNC}}\nfreq = kmer_frequency(\"AAAA\", 2)\nprint(sorted(freq.items()))",
+     "expected": "[('AA', 3)]\n"
+    }
+   ]
+  },
+  {
+   "id": "regulatory-scoring",
+   "title": "Regulatory Scoring",
+   "chapterId": "ml-genomics",
+   "content": "## Predicting Regulatory Activity\n\nRegulatory sequences control gene expression. We can build a **scoring function** that estimates a region's regulatory activity based on the sequence features we have learned:\n\n- **TATA box** (motif TATA): core promoter element, recruits transcription\n- **GC box** (motif CACCC): Sp1 transcription factor binding site\n- **CpG dinucleotides** (CG): marks of active gene promoters\n\n```python\ndef regulatory_score(seq):\n    score = 0\n    score += seq.count(\"TATA\")  * 10  # TATA box\n    score += seq.count(\"CACCC\") * 5   # GC box\n    score += seq.count(\"CG\")    * 2   # CpG dinucleotides\n    return score\n```\n\nThis is a toy model, but the idea is identical to what AlphaGenome does — except AlphaGenome learns its scoring weights from millions of experimental measurements across hundreds of cell types, capturing patterns far too subtle for humans to write by hand.\n\n### Your Task\n\nImplement `regulatory_score(seq)` using the scoring rules above.",
+   "starterCode": "def regulatory_score(seq):\n    # score += count(\"TATA\")  * 10\n    # score += count(\"CACCC\") * 5\n    # score += count(\"CG\")    * 2\n    pass\n\nprint(regulatory_score(\"TATAAAAATATA\"))   # 2 TATA boxes = 20\nprint(regulatory_score(\"CACACCCGCG\"))     # 1 CACCC + 2 CG = 9\nprint(regulatory_score(\"ATGATGATG\"))      # no features = 0\nprint(regulatory_score(\"TATACGCACCC\"))    # 1 TATA + 1 CG + 1 CACCC = 17\n",
+   "solution": "def regulatory_score(seq):\n    score = 0\n    score += seq.count(\"TATA\")  * 10\n    score += seq.count(\"CACCC\") * 5\n    score += seq.count(\"CG\")    * 2\n    return score\n\nprint(regulatory_score(\"TATAAAAATATA\"))\nprint(regulatory_score(\"CACACCCGCG\"))\nprint(regulatory_score(\"ATGATGATG\"))\nprint(regulatory_score(\"TATACGCACCC\"))\n",
+   "tests": [
+    {
+     "name": "two TATA boxes score 20",
+     "code": "{{FUNC}}\nprint(regulatory_score(\"TATAAAAATATA\"))",
+     "expected": "20\n"
+    },
+    {
+     "name": "CACCC + two CG = 9",
+     "code": "{{FUNC}}\nprint(regulatory_score(\"CACACCCGCG\"))",
+     "expected": "9\n"
+    },
+    {
+     "name": "no features scores 0",
+     "code": "{{FUNC}}\nprint(regulatory_score(\"ATGATGATG\"))",
+     "expected": "0\n"
+    },
+    {
+     "name": "TATA + CG + CACCC combined score",
+     "code": "{{FUNC}}\nprint(regulatory_score(\"TATACGCACCC\"))",
+     "expected": "17\n"
+    }
+   ]
+  },
+  {
+   "id": "variant-effect",
+   "title": "Variant Effect Prediction",
+   "chapterId": "ml-genomics",
+   "content": "## This is What AlphaGenome Does\n\nYou have now built all the conceptual pieces of AlphaGenome:\n\n| Concept | AlphaGenome equivalent |\n|---------|----------------------|\n| DNA sequence | 1 million bp one-hot encoded input |\n| GC windows / motif finding | Convolutional layers |\n| Long-range context | Transformer layers |\n| Regulatory scoring | Multi-task output heads (expression, accessibility, histone marks…) |\n| Variant = apply_variant | Compare ref vs alt predictions |\n\n**Variant effect prediction** is the core use-case: given a reference sequence and a variant (position + alternative base), compute a **delta score** — the predicted change in regulatory activity.\n\n```python\ndef regulatory_score(seq):\n    score = 0\n    score += seq.count(\"TATA\")  * 10\n    score += seq.count(\"CACCC\") * 5\n    score += seq.count(\"CG\")    * 2\n    return score\n\ndef variant_effect(ref_seq, pos, alt_base):\n    alt_seq = ref_seq[:pos] + alt_base + ref_seq[pos+1:]\n    return regulatory_score(alt_seq) - regulatory_score(ref_seq)\n```\n\nA **positive** delta means the variant increases regulatory activity (**activating**). A **negative** delta means it reduces it (**repressive**). Zero means **neutral**.\n\n```python\nref = \"AATACGCG\"     # score = 4  (2 CpGs)\nprint(variant_effect(ref, 0, \"T\"))   # T at pos 0 creates TATA → +10\n```\n\nAlphaGenome runs this comparison not for one score but for thousands of molecular outputs simultaneously — gene expression in each tissue, chromatin accessibility, histone marks, and more.\n\n### Your Task\n\nImplement `variant_effect(ref_seq, pos, alt_base)` that returns the score delta, and `classify_variant(delta)` that returns `\"activating\"`, `\"repressive\"`, or `\"neutral\"`.",
+   "starterCode": "def regulatory_score(seq):\n    score = 0\n    score += seq.count(\"TATA\")  * 10\n    score += seq.count(\"CACCC\") * 5\n    score += seq.count(\"CG\")    * 2\n    return score\n\ndef variant_effect(ref_seq, pos, alt_base):\n    # Compute regulatory_score(alt) - regulatory_score(ref)\n    pass\n\ndef classify_variant(delta):\n    # Return \"activating\" if delta > 0, \"repressive\" if < 0, else \"neutral\"\n    pass\n\nref = \"AATACGCG\"\nprint(regulatory_score(ref))\n\ndelta = variant_effect(ref, 0, \"T\")\nprint(delta)\nprint(classify_variant(delta))\n\ndelta2 = variant_effect(ref, 4, \"A\")\nprint(delta2)\nprint(classify_variant(delta2))\n",
+   "solution": "def regulatory_score(seq):\n    score = 0\n    score += seq.count(\"TATA\")  * 10\n    score += seq.count(\"CACCC\") * 5\n    score += seq.count(\"CG\")    * 2\n    return score\n\ndef variant_effect(ref_seq, pos, alt_base):\n    alt_seq = ref_seq[:pos] + alt_base + ref_seq[pos+1:]\n    return regulatory_score(alt_seq) - regulatory_score(ref_seq)\n\ndef classify_variant(delta):\n    if delta > 0:\n        return \"activating\"\n    elif delta < 0:\n        return \"repressive\"\n    else:\n        return \"neutral\"\n\nref = \"AATACGCG\"\nprint(regulatory_score(ref))\n\ndelta = variant_effect(ref, 0, \"T\")\nprint(delta)\nprint(classify_variant(delta))\n\ndelta2 = variant_effect(ref, 4, \"A\")\nprint(delta2)\nprint(classify_variant(delta2))\n",
+   "tests": [
+    {
+     "name": "regulatory_score of AATACGCG is 4",
+     "code": "{{FUNC}}\nprint(regulatory_score(\"AATACGCG\"))",
+     "expected": "4\n"
+    },
+    {
+     "name": "variant creating TATA box is activating (+10)",
+     "code": "{{FUNC}}\nprint(variant_effect(\"AATACGCG\", 0, \"T\"))",
+     "expected": "10\n"
+    },
+    {
+     "name": "variant destroying CpG is repressive (-2)",
+     "code": "{{FUNC}}\nprint(variant_effect(\"AATACGCG\", 4, \"A\"))",
+     "expected": "-2\n"
+    },
+    {
+     "name": "classify_variant labels correctly",
+     "code": "{{FUNC}}\nprint(classify_variant(10))\nprint(classify_variant(-2))\nprint(classify_variant(0))",
+     "expected": "activating\nrepressive\nneutral\n"
+    }
+   ]
+  }
+ ]
+}

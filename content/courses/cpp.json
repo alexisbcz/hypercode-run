@@ -1,0 +1,570 @@
+{
+ "id": "cpp",
+ "title": "C++",
+ "description": "Learn C++ from scratch. Master object-oriented programming with classes, inheritance, virtual functions, and templates — compiled and run in your browser.",
+ "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\"><rect width=\"32\" height=\"32\" rx=\"4\" fill=\"#00599C\"></rect><text x=\"3\" y=\"22\" font-size=\"13\" font-family=\"monospace\" fill=\"white\" font-weight=\"bold\">C++</text></svg>",
+ "language": "cpp",
+ "runtimeLabel": "JSCPP",
+ "pdfPath": null,
+ "chapters": [
+  {
+   "id": "basics",
+   "title": "C++ Basics"
+  },
+  {
+   "id": "control-flow",
+   "title": "Control Flow"
+  },
+  {
+   "id": "functions",
+   "title": "Functions"
+  },
+  {
+   "id": "classes",
+   "title": "Classes"
+  },
+  {
+   "id": "inheritance",
+   "title": "Inheritance"
+  },
+  {
+   "id": "templates",
+   "title": "Templates & STL"
+  },
+  {
+   "id": "modern-cpp",
+   "title": "Modern C++"
+  }
+ ],
+ "introduction": {
+  "title": "Introduction",
+  "content": "\n## Why C++?\n\nC++ is one of the most powerful and widely deployed programming languages in history. Bjarne Stroustrup created it at Bell Labs starting in 1979 as \"C with Classes,\" and the name `C++` (the increment operator applied to C) came in 1983.\n\n- **Systems-level power** -- C++ gives you manual memory control, zero-overhead abstractions, and direct hardware access — the same capabilities as C.\n- **Object-oriented** -- Classes, inheritance, and polymorphism let you model complex systems with clear structure.\n- **Generic programming** -- Templates let you write code once that works for any type, powering the entire Standard Library.\n- **The Standard Library** -- `vector`, `string`, `map`, `algorithm`, `thread` — a comprehensive toolkit built in.\n- **Zero overhead** -- Abstractions in C++ cost nothing at runtime. If you don't use it, you don't pay for it.\n\n## The Story\n\nC++ grew from the frustration that C, while powerful, lacked the tools to manage the complexity of large software projects. Stroustrup added classes (from Simula), virtual functions, operator overloading, and eventually templates — turning C into a multi-paradigm language.\n\nMajor standardization milestones:\n- **C++98** — first standard, templates, STL\n- **C++11** — auto, lambda, range-based for, move semantics, smart pointers\n- **C++14/17** — refinements and new library features\n- **C++20** — concepts, ranges, coroutines, modules\n\n## Who Uses C++\n\nC++ powers some of the most demanding software in the world:\n\n- **Game engines** — Unreal Engine, id Tech, Frostbite are written in C++\n- **Browsers** — Chrome (V8, Blink), Firefox (Gecko) use C++ for performance-critical paths\n- **Databases** — MySQL, MongoDB, ClickHouse are C++\n- **Scientific computing** — LLVM, TensorFlow, OpenCV\n- **Finance** — High-frequency trading systems where microseconds matter\n\n## What You Will Learn\n\nThis course contains **15 lessons** organized into **6 chapters**:\n\n1. **C++ Basics** -- Hello C++, variables and types, string operations.\n2. **Control Flow** -- Conditionals and loops including the range-based for.\n3. **Functions** -- Overloading, default arguments, and references.\n4. **Classes** -- Classes, constructors, and encapsulation.\n5. **Inheritance** -- Inheritance and virtual functions (polymorphism).\n6. **Templates & STL** -- Function templates and `std::vector`.\n\nLet's get started.\n"
+ },
+ "whatsNext": {
+  "title": "What's Next?",
+  "content": "\n## Congratulations\n\nYou have completed all 15 lessons. You now understand C++'s core features: output with cout, variables, strings, control flow, function overloading, default arguments, references, classes, constructors, encapsulation, inheritance, virtual functions, function templates, and vectors.\n\nThat is a strong foundation. C++ is a vast language, but these concepts unlock everything else.\n\n## What to Explore Next\n\n- **Smart pointers** -- `unique_ptr`, `shared_ptr`, and `weak_ptr` replace raw `new`/`delete`.\n- **Lambda expressions** -- anonymous functions for callbacks and algorithms: `[](int x) { return x * 2; }`\n- **The STL algorithms** -- `std::sort`, `std::find`, `std::transform`, `std::accumulate` work on any container.\n- **Move semantics** -- `std::move`, rvalue references, and move constructors for zero-copy transfers.\n- **Exceptions** -- `try`, `catch`, `throw` for error handling.\n- **Class templates** -- Generic classes like `vector<T>`, `map<K,V>`, and your own.\n- **Operator overloading** -- Make your classes work with `+`, `==`, `<<`, and other operators.\n\n## Build Something\n\n- **A stack or queue** -- implement using `vector` or a linked list\n- **A matrix class** -- with addition, multiplication, and transpose\n- **A simple expression parser** -- tokenize and evaluate arithmetic strings\n- **A polymorphic shape library** -- area, perimeter, and drawing for many shape types\n\n## References\n\n- [cppreference.com](https://en.cppreference.com/w/cpp) -- the definitive C++ reference.\n- *A Tour of C++* by Bjarne Stroustrup -- concise, authoritative overview of modern C++.\n- *Effective Modern C++* by Scott Meyers -- essential patterns for C++11/14.\n- [LearnCpp.com](https://www.learncpp.com/) -- free, thorough tutorial for beginners.\n- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) -- best practices maintained by Stroustrup and Sutter.\n"
+ },
+ "lessons": [
+  {
+   "id": "hello-cpp",
+   "title": "Hello, C++!",
+   "chapterId": "basics",
+   "content": "## Your First C++ Program\n\nC++ is one of the most powerful and widely used programming languages ever created. Bjarne Stroustrup designed it at Bell Labs starting in 1979 as \"C with Classes\" — an extension of C that added object-oriented features. The name `C++` came in 1983: applying the increment operator to C.\n\n### C++ vs C\n\nC++ is a superset of C. Almost every valid C program is also valid C++. But C++ adds:\n\n- **Classes and objects** — bundle data and behavior together\n- **Inheritance** — share code between related classes\n- **Templates** — write code that works for any type\n- **The Standard Library** — `vector`, `string`, `map`, algorithms, and more\n\n### Output with `cout`\n\nIn C, you use `printf` to print. C++ introduces a stream-based I/O system:\n\n```cpp\n#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"Hello, World!\" << endl;\n    return 0;\n}\n```\n\n- `#include <iostream>` — includes the input/output stream library\n- `using namespace std;` — lets you write `cout` instead of `std::cout`\n- `cout` — the standard output stream (like `stdout` in C)\n- `<<` — the insertion operator (feeds data into the stream)\n- `endl` — inserts a newline **and flushes the stream**. You can also use `\"\\n\"` for just a newline without flushing, which is faster in performance-sensitive code. For most learning exercises, either works fine\n\n### Chaining Output\n\nYou can chain multiple `<<` operators:\n\n```cpp\ncout << \"Value: \" << 42 << endl;\ncout << \"Pi is \" << 3.14 << \" approximately\" << endl;\n```\n\n### Your Task\n\nPrint `Hello, C++!` followed by a newline.",
+   "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n\t// Print \"Hello, C++!\" followed by a newline\n\treturn 0;\n}\n",
+   "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n\tcout << \"Hello, C++!\" << endl;\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "prints Hello, C++!",
+     "expected": "Hello, C++!\n"
+    },
+    {
+     "name": "cout with chained insertion operators",
+     "expected": "Hello, C++!\n",
+     "code": "#include <iostream>\nusing namespace std;\nint main() {\n\tstring lang = \"C++\";\n\tcout << \"Hello, \" << lang << \"!\" << endl;\n\treturn 0;\n}\n"
+    },
+    {
+     "name": "multiple lines of output",
+     "expected": "Hello, C++!\nWelcome to C++!\n",
+     "code": "#include <iostream>\nusing namespace std;\nint main() {\n\tcout << \"Hello, C++!\" << endl;\n\tcout << \"Welcome to C++!\" << endl;\n\treturn 0;\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "variables",
+   "title": "Variables and Types",
+   "chapterId": "basics",
+   "content": "## Variables and Types in C++\n\nC++ inherits all of C's primitive types and adds more. The most commonly used types:\n\n| Type | Description | Example |\n|------|-------------|---------|\n| `int` | Integer | `42` |\n| `double` | Floating point | `3.14` |\n| `bool` | True or false | `true` |\n| `char` | Single character | `'A'` |\n| `string` | Text | `\"hello\"` |\n\n### Declaring Variables\n\n```cpp\nint age = 25;\ndouble temperature = 98.6;\nbool isRaining = false;\nstring city = \"Tokyo\";\n```\n\n### auto\n\nC++11 introduced `auto`, which lets the compiler deduce the type:\n\n```cpp\nauto x = 10;       // int\nauto y = 3.14;     // double\nauto name = string(\"Alice\");  // string\n```\n\nUse `auto` when the type is obvious from the initializer.\n\n### Printing Variables with cout\n\nUse `<<` to chain values:\n\n```cpp\nint score = 95;\nstring grade = \"A\";\ncout << \"Score: \" << score << \", Grade: \" << grade << endl;\n```\n\n### Boolean Output\n\nIn C++, `true` prints as `1` and `false` prints as `0` by default:\n\n```cpp\ncout << true << endl;   // prints: 1\ncout << false << endl;  // prints: 0\n```\n\n### string Type\n\nUnlike C's `char*`, C++'s `std::string` manages memory automatically:\n\n```cpp\n#include <string>\nstring greeting = \"Hello\";\nstring name = \"World\";\nstring combined = greeting + \", \" + name + \"!\";\ncout << combined << endl;  // Hello, World!\n```\n\n### Your Task\n\nDeclare the following variables and print each one on its own line:\n- `int count = 42`\n- `double pi = 3.14`\n- `bool active = true`\n- `string language = \"C++\"`\n\nPrint them with labels: `Count: 42`, `Pi: 3.14`, `Active: 1`, `Language: C++`",
+   "starterCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n\t// Declare count, pi, active, language and print each\n\treturn 0;\n}\n",
+   "solution": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n\tint count = 42;\n\tdouble pi = 3.14;\n\tbool active = true;\n\tstring language = \"C++\";\n\n\tcout << \"Count: \" << count << endl;\n\tcout << \"Pi: \" << pi << endl;\n\tcout << \"Active: \" << active << endl;\n\tcout << \"Language: \" << language << endl;\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "prints all variables with labels",
+     "expected": "Count: 42\nPi: 3.14\nActive: 1\nLanguage: C++\n"
+    },
+    {
+     "name": "auto type deduction with int and double",
+     "expected": "10\n3.14\n",
+     "code": "#include <iostream>\nusing namespace std;\nint main() {\n\tauto x = 10;\n\tauto y = 3.14;\n\tcout << x << endl;\n\tcout << y << endl;\n\treturn 0;\n}\n"
+    },
+    {
+     "name": "bool prints as 0 and 1",
+     "expected": "1\n0\n",
+     "code": "#include <iostream>\nusing namespace std;\nint main() {\n\tbool t = true;\n\tbool f = false;\n\tcout << t << endl;\n\tcout << f << endl;\n\treturn 0;\n}\n"
+    },
+    {
+     "name": "string concatenation with +",
+     "expected": "Hello, World!\n",
+     "code": "#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n\tstring a = \"Hello\";\n\tstring b = \"World\";\n\tstring c = a + \", \" + b + \"!\";\n\tcout << c << endl;\n\treturn 0;\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "strings",
+   "title": "String Operations",
+   "chapterId": "basics",
+   "content": "## Strings in C++\n\nC++ `std::string` is a major improvement over C's null-terminated `char*` arrays. It manages memory automatically and comes with many built-in methods.\n\n### Creating Strings\n\n```cpp\n#include <string>\nusing namespace std;\n\nstring name = \"Alice\";\nstring empty = \"\";\nstring repeated(5, 'x');  // \"xxxxx\"\n```\n\n### Concatenation\n\nUse `+` to combine strings:\n\n```cpp\nstring first = \"Hello\";\nstring second = \"World\";\nstring combined = first + \", \" + second + \"!\";\n// \"Hello, World!\"\n```\n\nUse `+=` to append:\n\n```cpp\nstring s = \"foo\";\ns += \"bar\";  // \"foobar\"\n```\n\n### Length\n\n```cpp\nstring s = \"hello\";\ncout << s.length() << endl;  // 5\ncout << s.size() << endl;    // also 5\n```\n\n### Substrings\n\n`substr(pos, length)` extracts a portion of the string:\n\n```cpp\nstring s = \"Hello, World!\";\ncout << s.substr(0, 5) << endl;  // Hello\ncout << s.substr(7, 5) << endl;  // World\n```\n\n### Finding Substrings\n\n`find` returns the index of the first match, or `string::npos` if not found:\n\n```cpp\nstring s = \"Hello, World!\";\nint pos = s.find(\"World\");   // 7\nint pos2 = s.find(\"xyz\");    // string::npos\n```\n\n### Comparing Strings\n\nUse `==` and `!=` directly:\n\n```cpp\nstring a = \"hello\";\nstring b = \"hello\";\nif (a == b) cout << \"equal\" << endl;\n```\n\n### Your Task\n\nBuild a sentence and then:\n1. Print the combined string\n2. Print its length\n3. Print the first 5 characters (using substr)",
+   "starterCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n\tstring first = \"Hello\";\n\tstring second = \"World\";\n\t// Combine them into \"Hello, World!\" and print\n\t// Print the length\n\t// Print the first 5 characters\n\treturn 0;\n}\n",
+   "solution": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n\tstring first = \"Hello\";\n\tstring second = \"World\";\n\tstring combined = first + \", \" + second + \"!\";\n\n\tcout << combined << endl;\n\tcout << \"Length: \" << combined.length() << endl;\n\tcout << \"Starts with: \" << combined.substr(0, 5) << endl;\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "prints combined string, length, and substring",
+     "expected": "Hello, World!\nLength: 13\nStarts with: Hello\n"
+    },
+    {
+     "name": "empty string has length 0",
+     "expected": "0\n",
+     "code": "#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n\tstring s = \"\";\n\tcout << s.length() << endl;\n\treturn 0;\n}\n"
+    },
+    {
+     "name": "substr extracts middle of string",
+     "expected": ", \n",
+     "code": "#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n\tstring s = \"Hello, World!\";\n\tcout << s.substr(5, 2) << endl;\n\treturn 0;\n}\n"
+    },
+    {
+     "name": "append with += operator",
+     "expected": "foobar\n6\n",
+     "code": "#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n\tstring s = \"foo\";\n\ts += \"bar\";\n\tcout << s << endl;\n\tcout << s.length() << endl;\n\treturn 0;\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "conditionals",
+   "title": "Conditionals",
+   "chapterId": "control-flow",
+   "content": "## Conditionals in C++\n\nC++ conditionals work the same as in C: `if`, `else if`, `else`, and the ternary operator.\n\n### if / else if / else\n\n```cpp\nint temperature = 25;\n\nif (temperature > 30) {\n    cout << \"Hot\" << endl;\n} else if (temperature > 20) {\n    cout << \"Warm\" << endl;\n} else if (temperature > 10) {\n    cout << \"Cool\" << endl;\n} else {\n    cout << \"Cold\" << endl;\n}\n```\n\n### Comparing Strings\n\nWith C++ `string`, you can use `==` directly:\n\n```cpp\nstring color = \"red\";\nif (color == \"red\") {\n    cout << \"Stop\" << endl;\n} else if (color == \"green\") {\n    cout << \"Go\" << endl;\n}\n```\n\n### Ternary Operator\n\nA compact one-line conditional:\n\n```cpp\nint x = 10;\nstring result = (x > 0) ? \"positive\" : \"non-positive\";\ncout << result << endl;\n```\n\n### Logical Operators\n\n| Operator | Meaning |\n|----------|---------|\n| `&&` | AND |\n| `||` | OR |\n| `!` | NOT |\n\n```cpp\nint age = 25;\nbool hasID = true;\n\nif (age >= 18 && hasID) {\n    cout << \"Welcome\" << endl;\n}\n```\n\n### Your Task\n\nGiven a score of 85:\n1. Print the score\n2. Assign a letter grade (A ≥ 90, B ≥ 80, C ≥ 70, otherwise F)\n3. Print the grade",
+   "starterCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n\tint score = 85;\n\tstring grade;\n\n\t// Assign grade based on score\n\t// A >= 90, B >= 80, C >= 70, otherwise F\n\n\tcout << \"Score: \" << score << endl;\n\tcout << \"Grade: \" << grade << endl;\n\treturn 0;\n}\n",
+   "solution": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n\tint score = 85;\n\tstring grade;\n\n\tif (score >= 90) {\n\t\tgrade = \"A\";\n\t} else if (score >= 80) {\n\t\tgrade = \"B\";\n\t} else if (score >= 70) {\n\t\tgrade = \"C\";\n\t} else {\n\t\tgrade = \"F\";\n\t}\n\n\tcout << \"Score: \" << score << endl;\n\tcout << \"Grade: \" << grade << endl;\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "prints score and grade B",
+     "expected": "Score: 85\nGrade: B\n"
+    },
+    {
+     "name": "grade A for score 95",
+     "expected": "Score: 95\nGrade: A\n",
+     "code": "#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n\tint score = 95;\n\tstring grade;\n\tif (score >= 90) {\n\t\tgrade = \"A\";\n\t} else if (score >= 80) {\n\t\tgrade = \"B\";\n\t} else if (score >= 70) {\n\t\tgrade = \"C\";\n\t} else {\n\t\tgrade = \"F\";\n\t}\n\tcout << \"Score: \" << score << endl;\n\tcout << \"Grade: \" << grade << endl;\n\treturn 0;\n}\n"
+    },
+    {
+     "name": "grade F for score 50",
+     "expected": "Score: 50\nGrade: F\n",
+     "code": "#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n\tint score = 50;\n\tstring grade;\n\tif (score >= 90) {\n\t\tgrade = \"A\";\n\t} else if (score >= 80) {\n\t\tgrade = \"B\";\n\t} else if (score >= 70) {\n\t\tgrade = \"C\";\n\t} else {\n\t\tgrade = \"F\";\n\t}\n\tcout << \"Score: \" << score << endl;\n\tcout << \"Grade: \" << grade << endl;\n\treturn 0;\n}\n"
+    },
+    {
+     "name": "grade C for boundary score 70",
+     "expected": "Score: 70\nGrade: C\n",
+     "code": "#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n\tint score = 70;\n\tstring grade;\n\tif (score >= 90) {\n\t\tgrade = \"A\";\n\t} else if (score >= 80) {\n\t\tgrade = \"B\";\n\t} else if (score >= 70) {\n\t\tgrade = \"C\";\n\t} else {\n\t\tgrade = \"F\";\n\t}\n\tcout << \"Score: \" << score << endl;\n\tcout << \"Grade: \" << grade << endl;\n\treturn 0;\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "loops",
+   "title": "Loops",
+   "chapterId": "control-flow",
+   "content": "## Loops in C++\n\nC++ has all the loops from C — `for`, `while`, `do-while` — plus a powerful C++11 addition: the **range-based for loop**.\n\n### Traditional for Loop\n\n```cpp\nfor (int i = 0; i < 5; i++) {\n    cout << i << endl;\n}\n```\n\n### while Loop\n\n```cpp\nint n = 1;\nwhile (n <= 10) {\n    cout << n << \" \";\n    n *= 2;\n}\ncout << endl;\n// 1 2 4 8\n```\n\n### Range-Based for Loop\n\nC++11 introduced a cleaner syntax for iterating over collections:\n\n```cpp\n#include <vector>\nusing namespace std;\n\nvector<int> nums = {10, 20, 30, 40};\nfor (int n : nums) {\n    cout << n << endl;\n}\n```\n\nUse `const string&` for strings to avoid copying:\n\n```cpp\nvector<string> names = {\"Alice\", \"Bob\", \"Carol\"};\nfor (const string& name : names) {\n    cout << \"Hello, \" << name << endl;\n}\n```\n\n### break and continue\n\n`break` exits the loop; `continue` skips to the next iteration:\n\n```cpp\nfor (int i = 0; i < 10; i++) {\n    if (i == 3) continue;  // skip 3\n    if (i == 7) break;     // stop at 7\n    cout << i << \" \";\n}\n// 0 1 2 4 5 6\n```\n\n### Nested Loops\n\n```cpp\nfor (int i = 1; i <= 3; i++) {\n    for (int j = 1; j <= 3; j++) {\n        cout << i * j << \" \";\n    }\n    cout << endl;\n}\n```\n\n### Your Task\n\n1. Use a `for` loop to print `1 2 3 4 5` on one line (space-separated, no trailing space)\n2. Use a range-based for loop to print each language in `{\"C\", \"C++\", \"Go\"}` on its own line",
+   "starterCode": "#include <iostream>\n#include <vector>\n#include <string>\nusing namespace std;\n\nint main() {\n\t// Print 1 2 3 4 5 on one line\n\n\t// Print each language on its own line\n\tvector<string> langs = {\"C\", \"C++\", \"Go\"};\n\n\treturn 0;\n}\n",
+   "solution": "#include <iostream>\n#include <vector>\n#include <string>\nusing namespace std;\n\nint main() {\n\tfor (int i = 1; i <= 5; i++) {\n\t\tcout << i;\n\t\tif (i < 5) cout << \" \";\n\t}\n\tcout << endl;\n\n\tvector<string> langs = {\"C\", \"C++\", \"Go\"};\n\tfor (const string& lang : langs) {\n\t\tcout << lang << endl;\n\t}\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "prints numbers and languages",
+     "expected": "1 2 3 4 5\nC\nC++\nGo\n"
+    },
+    {
+     "name": "while loop counts down",
+     "expected": "5 4 3 2 1\n",
+     "code": "#include <iostream>\nusing namespace std;\nint main() {\n\tint n = 5;\n\twhile (n >= 1) {\n\t\tcout << n;\n\t\tif (n > 1) cout << \" \";\n\t\tn--;\n\t}\n\tcout << endl;\n\treturn 0;\n}\n"
+    },
+    {
+     "name": "break exits loop early",
+     "expected": "0 1 2\n",
+     "code": "#include <iostream>\nusing namespace std;\nint main() {\n\tfor (int i = 0; i < 10; i++) {\n\t\tif (i == 3) break;\n\t\tif (i > 0) cout << \" \";\n\t\tcout << i;\n\t}\n\tcout << endl;\n\treturn 0;\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "overloading",
+   "title": "Function Overloading",
+   "chapterId": "functions",
+   "content": "## Function Overloading\n\nC++ allows multiple functions with the **same name** as long as they have different parameter types or counts. The compiler picks the right version based on the arguments you pass.\n\n### Defining Overloads\n\n```cpp\nvoid print(int x) {\n    cout << \"int: \" << x << endl;\n}\n\nvoid print(double x) {\n    cout << \"double: \" << x << endl;\n}\n\nvoid print(string x) {\n    cout << \"string: \" << x << endl;\n}\n```\n\nCalling `print(42)`, `print(3.14)`, or `print(\"hello\")` automatically selects the matching version.\n\n### Why Overloading?\n\nWithout overloading (C style), you'd need different names:\n\n```c\nvoid print_int(int x);\nvoid print_double(double x);\nvoid print_string(char* x);\n```\n\nOverloading lets you write natural, readable code with one name that works for many types.\n\n### Different Parameter Counts\n\nYou can also overload by varying the number of parameters:\n\n```cpp\nint add(int a, int b) {\n    return a + b;\n}\n\nint add(int a, int b, int c) {\n    return a + b + c;\n}\n\ncout << add(1, 2) << endl;     // 3\ncout << add(1, 2, 3) << endl;  // 6\n```\n\n### Rules\n\n- The **return type alone** cannot distinguish overloads\n- Parameters must differ in **type**, **count**, or **order**\n\n```cpp\n// This is INVALID — same parameters, different return type:\n// int foo(int x);\n// double foo(int x);  // error\n```\n\n### Your Task\n\nCreate three overloaded `print` functions:\n- `print(int x)` — prints `int: <value>`\n- `print(double x)` — prints `double: <value>`\n- `print(string x)` — prints `string: <value>`\n\nThen call them with `42`, `3.14`, and `\"hello\"`.",
+   "starterCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\n// Define three overloaded print functions here\n\nint main() {\n\tprint(42);\n\tprint(3.14);\n\tprint(\"hello\");\n\treturn 0;\n}\n",
+   "solution": "#include <iostream>\n#include <string>\nusing namespace std;\n\nvoid print(int x) {\n\tcout << \"int: \" << x << endl;\n}\n\nvoid print(double x) {\n\tcout << \"double: \" << x << endl;\n}\n\nvoid print(string x) {\n\tcout << \"string: \" << x << endl;\n}\n\nint main() {\n\tprint(42);\n\tprint(3.14);\n\tprint(\"hello\");\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "calls correct overload for each type",
+     "expected": "int: 42\ndouble: 3.14\nstring: hello\n"
+    },
+    {
+     "name": "overloaded print with negative int",
+     "expected": "int: -10\n",
+     "code": "#include <iostream>\n#include <string>\nusing namespace std;\nvoid print(int x) {\n\tcout << \"int: \" << x << endl;\n}\nvoid print(double x) {\n\tcout << \"double: \" << x << endl;\n}\nvoid print(string x) {\n\tcout << \"string: \" << x << endl;\n}\nint main() {\n\tprint(-10);\n\treturn 0;\n}\n"
+    },
+    {
+     "name": "overload by parameter count",
+     "expected": "3\n6\n",
+     "code": "#include <iostream>\nusing namespace std;\nint add(int a, int b) {\n\treturn a + b;\n}\nint add(int a, int b, int c) {\n\treturn a + b + c;\n}\nint main() {\n\tcout << add(1, 2) << endl;\n\tcout << add(1, 2, 3) << endl;\n\treturn 0;\n}\n"
+    },
+    {
+     "name": "overloaded print with int zero",
+     "expected": "int: 0\n",
+     "code": "#include <iostream>\n#include <string>\nusing namespace std;\nvoid print(int x) {\n\tcout << \"int: \" << x << endl;\n}\nvoid print(double x) {\n\tcout << \"double: \" << x << endl;\n}\nvoid print(string x) {\n\tcout << \"string: \" << x << endl;\n}\nint main() {\n\tprint(0);\n\treturn 0;\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "default-arguments",
+   "title": "Default Arguments",
+   "chapterId": "functions",
+   "content": "## Default Arguments\n\nC++ lets you give parameters a **default value**. If the caller doesn't supply that argument, the default is used.\n\n### Syntax\n\n```cpp\nvoid greet(string name, string greeting = \"Hello\") {\n    cout << greeting << \", \" << name << \"!\" << endl;\n}\n\ngreet(\"Alice\");          // Hello, Alice!\ngreet(\"Bob\", \"Hi\");      // Hi, Bob!\ngreet(\"Carol\", \"Hey\");   // Hey, Carol!\n```\n\n### Rules\n\n- Defaults must be at the **end** of the parameter list\n- Once a parameter has a default, all following parameters must too\n\n```cpp\n// Valid\nvoid f(int a, int b = 2, int c = 3);\n\n// Invalid — non-default after default\nvoid g(int a = 1, int b, int c = 3);  // error\n```\n\n### Mixing Required and Optional Parameters\n\n```cpp\nstring repeat(string text, int times = 3, string sep = \", \") {\n    string result = \"\";\n    for (int i = 0; i < times; i++) {\n        if (i > 0) result += sep;\n        result += text;\n    }\n    return result;\n}\n\ncout << repeat(\"ha\") << endl;              // ha, ha, ha\ncout << repeat(\"go\", 2) << endl;           // go, go\ncout << repeat(\"x\", 4, \"-\") << endl;       // x-x-x-x\n```\n\n### When to Use Default Arguments\n\nUse defaults when a parameter has a sensible common value that most callers would want. They reduce the need for overloads in simple cases.\n\n### Your Task\n\nWrite a `greet` function that takes a `name` and an optional `greeting` (default `\"Hello\"`), and a `multiply` function that takes `a` and optional `b` (default `2`), returning `a * b`.\n\nCall them as shown to produce the expected output.",
+   "starterCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\n// greet(name, greeting = \"Hello\") — prints \"<greeting>, <name>!\"\n// multiply(a, b = 2) — returns a * b\n\nint main() {\n\tgreet(\"Alice\");\n\tgreet(\"Bob\", \"Hi\");\n\tcout << multiply(5) << endl;\n\tcout << multiply(5, 3) << endl;\n\treturn 0;\n}\n",
+   "solution": "#include <iostream>\n#include <string>\nusing namespace std;\n\nvoid greet(string name, string greeting = \"Hello\") {\n\tcout << greeting << \", \" << name << \"!\" << endl;\n}\n\nint multiply(int a, int b = 2) {\n\treturn a * b;\n}\n\nint main() {\n\tgreet(\"Alice\");\n\tgreet(\"Bob\", \"Hi\");\n\tcout << multiply(5) << endl;\n\tcout << multiply(5, 3) << endl;\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "uses default and explicit arguments",
+     "expected": "Hello, Alice!\nHi, Bob!\n10\n15\n"
+    },
+    {
+     "name": "greet with custom greeting",
+     "expected": "Hey, Carol!\n",
+     "code": "#include <iostream>\n#include <string>\nusing namespace std;\nvoid greet(string name, string greeting = \"Hello\") {\n\tcout << greeting << \", \" << name << \"!\" << endl;\n}\nint main() {\n\tgreet(\"Carol\", \"Hey\");\n\treturn 0;\n}\n"
+    },
+    {
+     "name": "multiply with default b=2",
+     "expected": "0\n20\n-6\n",
+     "code": "#include <iostream>\nusing namespace std;\nint multiply(int a, int b = 2) {\n\treturn a * b;\n}\nint main() {\n\tcout << multiply(0) << endl;\n\tcout << multiply(10) << endl;\n\tcout << multiply(-3) << endl;\n\treturn 0;\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "references",
+   "title": "References",
+   "chapterId": "functions",
+   "content": "## References\n\nA **reference** is an alias — another name for an existing variable. References are one of C++'s key improvements over C.\n\n### Declaring a Reference\n\n```cpp\nint x = 10;\nint& ref = x;  // ref is an alias for x\n\nref = 20;       // changes x through the alias\ncout << x;      // 20\n```\n\nA reference must be initialized when declared and cannot be rebound to another variable.\n\n### References as Function Parameters\n\nThis is the most common use. In C, passing by value creates a copy:\n\n```cpp\nvoid increment(int x) {\n    x++;  // only changes the local copy\n}\n```\n\nWith a reference, the function modifies the **original**:\n\n```cpp\nvoid increment(int& x) {\n    x++;  // modifies the original\n}\n\nint n = 5;\nincrement(n);\ncout << n;  // 6\n```\n\n### const References\n\nUse `const T&` to pass large objects without copying and without allowing modification. This is the idiomatic C++ way to pass strings and other large objects to functions:\n\n```cpp\nvoid greet(const string& name) {\n    cout << \"Hello, \" << name << \"!\" << endl;\n    // name = \"Bob\";  // error — const\n}\n```\n\nWithout `const&`, passing a `string` would copy the entire string. With `const&`, only a pointer-sized alias is passed.\n\n### Return by Reference\n\nFunctions can also return references to allow chaining or direct modification:\n\n```cpp\nstring& getLonger(string& a, string& b) {\n    return a.length() >= b.length() ? a : b;\n}\n```\n\n### References vs Pointers\n\n| | References | Pointers |\n|--|------------|---------|\n| Syntax | `int& r = x` | `int* p = &x` |\n| Null | Cannot be null | Can be null |\n| Rebind | Cannot rebind | Can reassign |\n| Preferred for | Function parameters | Optional/nullable |\n\n### Your Task\n\nWrite:\n1. `printPair(const string& first, const string& second)` — prints `<first> and <second>`\n2. `combine(const string& a, const string& b, const string& sep)` — returns `a + sep + b`\n\nUse them in main to produce the expected output.",
+   "starterCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\n// void printPair(const string& first, const string& second)\n// string combine(const string& a, const string& b, const string& sep)\n\nint main() {\n\tstring x = \"Hello\";\n\tstring y = \"World\";\n\n\tprintPair(x, y);\n\tcout << combine(x, y, \", \") << endl;\n\tcout << combine(x, y, \" - \") << endl;\n\treturn 0;\n}\n",
+   "solution": "#include <iostream>\n#include <string>\nusing namespace std;\n\nvoid printPair(const string& first, const string& second) {\n\tcout << first << \" and \" << second << endl;\n}\n\nstring combine(const string& a, const string& b, const string& sep) {\n\treturn a + sep + b;\n}\n\nint main() {\n\tstring x = \"Hello\";\n\tstring y = \"World\";\n\n\tprintPair(x, y);\n\tcout << combine(x, y, \", \") << endl;\n\tcout << combine(x, y, \" - \") << endl;\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "const references used for parameter passing",
+     "expected": "Hello and World\nHello, World\nHello - World\n"
+    },
+    {
+     "name": "combine with different separators",
+     "expected": "A+B\nX Y\n",
+     "code": "#include <iostream>\n#include <string>\nusing namespace std;\nstring combine(const string& a, const string& b, const string& sep) {\n\treturn a + sep + b;\n}\nint main() {\n\tcout << combine(\"A\", \"B\", \"+\") << endl;\n\tcout << combine(\"X\", \"Y\", \" \") << endl;\n\treturn 0;\n}\n"
+    },
+    {
+     "name": "printPair with single-char strings",
+     "expected": "a and b\n",
+     "code": "#include <iostream>\n#include <string>\nusing namespace std;\nvoid printPair(const string& first, const string& second) {\n\tcout << first << \" and \" << second << endl;\n}\nint main() {\n\tprintPair(\"a\", \"b\");\n\treturn 0;\n}\n"
+    },
+    {
+     "name": "combine with empty separator",
+     "expected": "HelloWorld\n",
+     "code": "#include <iostream>\n#include <string>\nusing namespace std;\nstring combine(const string& a, const string& b, const string& sep) {\n\treturn a + sep + b;\n}\nint main() {\n\tcout << combine(\"Hello\", \"World\", \"\") << endl;\n\treturn 0;\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "classes",
+   "title": "Classes and Objects",
+   "chapterId": "classes",
+   "content": "## Classes and Objects\n\nA **class** groups related data (**member variables**) and behavior (**member functions**) into a single unit. An **object** is an instance of a class.\n\n### Defining a Class\n\n```cpp\nclass Rectangle {\npublic:\n    int width;\n    int height;\n\n    int area() {\n        return width * height;\n    }\n\n    int perimeter() {\n        return 2 * (width + height);\n    }\n};\n```\n\n- `class` — the keyword (vs C's `struct`)\n- `public:` — these members are accessible from outside the class\n- `int area()` — a member function that can access `width` and `height` directly\n\n### Creating Objects\n\n```cpp\nRectangle r;        // create an object\nr.width = 10;       // set member variables\nr.height = 5;\ncout << r.area();   // call a member function → 50\n```\n\n### Multiple Objects\n\nEach object has its own copy of the member variables:\n\n```cpp\nRectangle a, b;\na.width = 3;  a.height = 4;\nb.width = 6;  b.height = 2;\n\ncout << a.area() << endl;  // 12\ncout << b.area() << endl;  // 12\n```\n\n### The `this` Pointer\n\nInside a member function, `this` is a pointer to the current object. You can write `this->width` to explicitly access a member, but it's optional — writing `width` alone works the same way. The `this->` prefix is mainly useful when a parameter name shadows a member variable (e.g., `this->width = width;` in a constructor).\n\n### Member Functions Have Access to Members\n\nInside a member function, you can access any member variable or function of the same class:\n\n```cpp\nclass Circle {\npublic:\n    double radius;\n\n    double area() {\n        return 3.14159 * radius * radius;\n    }\n\n    bool isLargerThan(Circle other) {\n        return radius > other.radius;\n    }\n};\n```\n\n### Class vs struct\n\nIn C++, `class` and `struct` are nearly identical. The only difference:\n- `struct` members are `public` by default\n- `class` members are `private` by default\n\n### Your Task\n\nDefine a `Rectangle` class with `width` and `height` (both `int`), plus `area()` and `perimeter()` methods. Create a rectangle with width 4 and height 3 and print its area and perimeter.",
+   "starterCode": "#include <iostream>\nusing namespace std;\n\n// Define a Rectangle class with:\n// - int width, int height\n// - int area() — returns width * height\n// - int perimeter() — returns 2 * (width + height)\n\nint main() {\n\tRectangle r;\n\tr.width = 4;\n\tr.height = 3;\n\tcout << \"Area: \" << r.area() << endl;\n\tcout << \"Perimeter: \" << r.perimeter() << endl;\n\treturn 0;\n}\n",
+   "solution": "#include <iostream>\nusing namespace std;\n\nclass Rectangle {\npublic:\n\tint width;\n\tint height;\n\n\tint area() {\n\t\treturn this->width * this->height;\n\t}\n\n\tint perimeter() {\n\t\treturn 2 * (this->width + this->height);\n\t}\n};\n\nint main() {\n\tRectangle r;\n\tr.width = 4;\n\tr.height = 3;\n\tcout << \"Area: \" << r.area() << endl;\n\tcout << \"Perimeter: \" << r.perimeter() << endl;\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "computes area and perimeter",
+     "expected": "Area: 12\nPerimeter: 14\n"
+    },
+    {
+     "name": "rectangle with equal sides (square)",
+     "expected": "Area: 25\nPerimeter: 20\n",
+     "code": "#include <iostream>\nusing namespace std;\nclass Rectangle {\npublic:\n\tint width;\n\tint height;\n\tint area() {\n\t\treturn this->width * this->height;\n\t}\n\tint perimeter() {\n\t\treturn 2 * (this->width + this->height);\n\t}\n};\nint main() {\n\tRectangle r;\n\tr.width = 5;\n\tr.height = 5;\n\tcout << \"Area: \" << r.area() << endl;\n\tcout << \"Perimeter: \" << r.perimeter() << endl;\n\treturn 0;\n}\n"
+    },
+    {
+     "name": "rectangle with width 1 and height 10",
+     "expected": "Area: 10\nPerimeter: 22\n",
+     "code": "#include <iostream>\nusing namespace std;\nclass Rectangle {\npublic:\n\tint width;\n\tint height;\n\tint area() {\n\t\treturn this->width * this->height;\n\t}\n\tint perimeter() {\n\t\treturn 2 * (this->width + this->height);\n\t}\n};\nint main() {\n\tRectangle r;\n\tr.width = 1;\n\tr.height = 10;\n\tcout << \"Area: \" << r.area() << endl;\n\tcout << \"Perimeter: \" << r.perimeter() << endl;\n\treturn 0;\n}\n"
+    },
+    {
+     "name": "two independent rectangle objects",
+     "expected": "6\n50\n",
+     "code": "#include <iostream>\nusing namespace std;\nclass Rectangle {\npublic:\n\tint width;\n\tint height;\n\tint area() {\n\t\treturn this->width * this->height;\n\t}\n\tint perimeter() {\n\t\treturn 2 * (this->width + this->height);\n\t}\n};\nint main() {\n\tRectangle a;\n\tRectangle b;\n\ta.width = 2;\n\ta.height = 3;\n\tb.width = 10;\n\tb.height = 5;\n\tcout << a.area() << endl;\n\tcout << b.area() << endl;\n\treturn 0;\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "constructors",
+   "title": "Constructors",
+   "chapterId": "classes",
+   "content": "## Constructors\n\nA **constructor** is a special member function that runs automatically when an object is created. It has the same name as the class and no return type.\n\n### Default Constructor\n\nA constructor with no parameters:\n\n```cpp\nclass Counter {\npublic:\n    int count;\n\n    Counter() {\n        count = 0;\n        cout << \"Counter created\" << endl;\n    }\n};\n\nCounter c;  // \"Counter created\" is printed\n```\n\n### Parameterized Constructor\n\nA constructor that takes arguments lets you initialize the object with specific values:\n\n```cpp\nclass Point {\npublic:\n    int x;\n    int y;\n\n    Point(int x, int y) {\n        this->x = x;  // this-> distinguishes parameter from member\n        this->y = y;\n    }\n};\n\nPoint p(3, 4);\ncout << p.x << \" \" << p.y << endl;  // 3 4\n```\n\n### this Pointer\n\nInside a member function, `this` is a pointer to the current object. It's useful when parameter names shadow member names.\n\n### Default Parameters\n\nInstead of writing multiple constructors, you can use **default parameter values** to handle both cases with a single constructor:\n\n```cpp\nclass Point {\npublic:\n    int x, y;\n\n    Point(int px = 0, int py = 0) {\n        x = px;\n        y = py;\n        if (px == 0 && py == 0) {\n            cout << \"Point at origin\" << endl;\n        } else {\n            cout << \"Point at (\" << px << \", \" << py << \")\" << endl;\n        }\n    }\n\n    void print() {\n        cout << \"(\" << x << \", \" << y << \")\" << endl;\n    }\n};\n\nPoint p1;       // Point at origin\nPoint p2(3, 4); // Point at (3, 4)\np1.print();     // (0, 0)\np2.print();     // (3, 4)\n```\n\n### Member Initializer Lists\n\nA cleaner way to initialize members — runs before the constructor body:\n\n```cpp\nclass Point {\npublic:\n    int x, y;\n    Point(int x, int y) : x(x), y(y) {}\n};\n```\n\n### Your Task\n\nCreate a `Point` class with a constructor that uses **default parameters** (defaulting to 0). If both values are 0, print `\"Point at origin\"`; otherwise print `\"Point at (x, y)\"`. Add a `print()` method that prints `\"(x, y)\"`.",
+   "starterCode": "#include <iostream>\nusing namespace std;\n\n// Point class with:\n// - int x, int y\n// - Point(int px = 0, int py = 0): uses default parameters\n//   If both 0: prints \"Point at origin\", else prints \"Point at (x, y)\"\n// - void print(): prints \"(x, y)\"\n\nint main() {\n\tPoint p1;\n\tPoint p2(3, 4);\n\tp1.print();\n\tp2.print();\n\treturn 0;\n}\n",
+   "solution": "#include <iostream>\nusing namespace std;\n\nclass Point {\npublic:\n\tint x;\n\tint y;\n\n\tPoint(int px = 0, int py = 0) {\n\t\tthis->x = px;\n\t\tthis->y = py;\n\t\tif (px == 0 && py == 0) {\n\t\t\tcout << \"Point at origin\" << endl;\n\t\t} else {\n\t\t\tcout << \"Point at (\" << px << \", \" << py << \")\" << endl;\n\t\t}\n\t}\n\n\tvoid print() {\n\t\tcout << \"(\" << this->x << \", \" << this->y << \")\" << endl;\n\t}\n};\n\nint main() {\n\tPoint p1;\n\tPoint p2(3, 4);\n\tp1.print();\n\tp2.print();\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "constructs and prints points",
+     "expected": "Point at origin\nPoint at (3, 4)\n(0, 0)\n(3, 4)\n"
+    },
+    {
+     "name": "point with negative coordinates",
+     "expected": "Point at (-2, -5)\n(-2, -5)\n",
+     "code": "#include <iostream>\nusing namespace std;\nclass Point {\npublic:\n\tint x;\n\tint y;\n\tPoint(int px = 0, int py = 0) {\n\t\tthis->x = px;\n\t\tthis->y = py;\n\t\tif (px == 0 && py == 0) {\n\t\t\tcout << \"Point at origin\" << endl;\n\t\t} else {\n\t\t\tcout << \"Point at (\" << px << \", \" << py << \")\" << endl;\n\t\t}\n\t}\n\tvoid print() {\n\t\tcout << \"(\" << this->x << \", \" << this->y << \")\" << endl;\n\t}\n};\nint main() {\n\tPoint p(-2, -5);\n\tp.print();\n\treturn 0;\n}\n"
+    },
+    {
+     "name": "multiple points created independently",
+     "expected": "Point at (1, 2)\nPoint at (10, 20)\n(1, 2)\n(10, 20)\n",
+     "code": "#include <iostream>\nusing namespace std;\nclass Point {\npublic:\n\tint x;\n\tint y;\n\tPoint(int px = 0, int py = 0) {\n\t\tthis->x = px;\n\t\tthis->y = py;\n\t\tif (px == 0 && py == 0) {\n\t\t\tcout << \"Point at origin\" << endl;\n\t\t} else {\n\t\t\tcout << \"Point at (\" << px << \", \" << py << \")\" << endl;\n\t\t}\n\t}\n\tvoid print() {\n\t\tcout << \"(\" << this->x << \", \" << this->y << \")\" << endl;\n\t}\n};\nint main() {\n\tPoint a(1, 2);\n\tPoint b(10, 20);\n\ta.print();\n\tb.print();\n\treturn 0;\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "encapsulation",
+   "title": "Encapsulation",
+   "chapterId": "classes",
+   "content": "## Encapsulation\n\n**Encapsulation** means hiding internal data behind a public interface. You control what the outside world can see and how it can interact with your class.\n\n### public and private\n\n```cpp\nclass BankAccount {\nprivate:\n    double balance;   // hidden — only the class can access this\n\npublic:\n    BankAccount(double initial) {\n        balance = initial;\n    }\n\n    void deposit(double amount) {\n        if (amount > 0) balance += amount;\n    }\n\n    double getBalance() {\n        return balance;\n    }\n};\n```\n\nFrom outside:\n```cpp\nBankAccount account(1000);\naccount.deposit(500);\ncout << account.getBalance() << endl;  // 1500\n\n// account.balance = -1000;  // error: private\n```\n\n### Why Encapsulation?\n\n- **Safety** — invalid states are impossible (negative balance can't be set directly)\n- **Flexibility** — you can change the internal implementation without breaking callers\n- **Clarity** — the public interface documents what the class can do\n\n### Getters and Setters\n\n**Getters** return private data; **setters** validate and set it:\n\n```cpp\nclass Temperature {\nprivate:\n    double celsius;\n\npublic:\n    Temperature(double c) : celsius(c) {}\n\n    double getCelsius() { return celsius; }\n\n    double getFahrenheit() { return celsius * 9.0 / 5.0 + 32; }\n\n    void setCelsius(double c) {\n        if (c >= -273.15) celsius = c;  // validate before setting\n    }\n};\n```\n\n### Default Access\n\nIn a `class`, members are `private` by default. In a `struct`, they are `public` by default.\n\n```cpp\nclass Foo {\n    int x;  // private — inaccessible from outside\npublic:\n    int y;  // public — accessible\n};\n```\n\n### Your Task\n\nCreate a `Counter` class with:\n- `private int count` and `private int step`\n- Constructor that takes a step (default 1)\n- `increment()` — adds step to count\n- `reset()` — sets count to 0\n- `getCount()` — returns count\n\nCreate two counters, increment them, and print their values.",
+   "starterCode": "#include <iostream>\nusing namespace std;\n\n// Counter class — private count and step, public methods\n\nint main() {\n\tCounter c1;      // step = 1\n\tCounter c2(5);   // step = 5\n\n\tc1.increment();\n\tc1.increment();\n\tc1.increment();\n\n\tc2.increment();\n\tc2.increment();\n\n\tcout << \"c1: \" << c1.getCount() << endl;\n\tcout << \"c2: \" << c2.getCount() << endl;\n\n\tc1.reset();\n\tcout << \"c1 after reset: \" << c1.getCount() << endl;\n\treturn 0;\n}\n",
+   "solution": "#include <iostream>\nusing namespace std;\n\nclass Counter {\nprivate:\n\tint count;\n\tint step;\n\npublic:\n\tCounter(int s = 1) {\n\t\tthis->count = 0;\n\t\tthis->step = s;\n\t}\n\n\tvoid increment() {\n\t\tthis->count += this->step;\n\t}\n\n\tvoid reset() {\n\t\tthis->count = 0;\n\t}\n\n\tint getCount() {\n\t\treturn this->count;\n\t}\n};\n\nint main() {\n\tCounter c1;\n\tCounter c2(5);\n\n\tc1.increment();\n\tc1.increment();\n\tc1.increment();\n\n\tc2.increment();\n\tc2.increment();\n\n\tcout << \"c1: \" << c1.getCount() << endl;\n\tcout << \"c2: \" << c2.getCount() << endl;\n\n\tc1.reset();\n\tcout << \"c1 after reset: \" << c1.getCount() << endl;\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "counter increments with step and resets",
+     "expected": "c1: 3\nc2: 10\nc1 after reset: 0\n"
+    },
+    {
+     "name": "counter with step 10",
+     "expected": "30\n",
+     "code": "#include <iostream>\nusing namespace std;\nclass Counter {\nprivate:\n\tint count;\n\tint step;\npublic:\n\tCounter(int s = 1) {\n\t\tthis->count = 0;\n\t\tthis->step = s;\n\t}\n\tvoid increment() {\n\t\tthis->count += this->step;\n\t}\n\tvoid reset() {\n\t\tthis->count = 0;\n\t}\n\tint getCount() {\n\t\treturn this->count;\n\t}\n};\nint main() {\n\tCounter c(10);\n\tc.increment();\n\tc.increment();\n\tc.increment();\n\tcout << c.getCount() << endl;\n\treturn 0;\n}\n"
+    },
+    {
+     "name": "reset then increment again",
+     "expected": "5\n0\n5\n",
+     "code": "#include <iostream>\nusing namespace std;\nclass Counter {\nprivate:\n\tint count;\n\tint step;\npublic:\n\tCounter(int s = 1) {\n\t\tthis->count = 0;\n\t\tthis->step = s;\n\t}\n\tvoid increment() {\n\t\tthis->count += this->step;\n\t}\n\tvoid reset() {\n\t\tthis->count = 0;\n\t}\n\tint getCount() {\n\t\treturn this->count;\n\t}\n};\nint main() {\n\tCounter c(5);\n\tc.increment();\n\tcout << c.getCount() << endl;\n\tc.reset();\n\tcout << c.getCount() << endl;\n\tc.increment();\n\tcout << c.getCount() << endl;\n\treturn 0;\n}\n"
+    },
+    {
+     "name": "counter starts at zero",
+     "expected": "0\n",
+     "code": "#include <iostream>\nusing namespace std;\nclass Counter {\nprivate:\n\tint count;\n\tint step;\npublic:\n\tCounter(int s = 1) {\n\t\tthis->count = 0;\n\t\tthis->step = s;\n\t}\n\tvoid increment() {\n\t\tthis->count += this->step;\n\t}\n\tvoid reset() {\n\t\tthis->count = 0;\n\t}\n\tint getCount() {\n\t\treturn this->count;\n\t}\n};\nint main() {\n\tCounter c(100);\n\tcout << c.getCount() << endl;\n\treturn 0;\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "destructors",
+   "title": "Destructors",
+   "chapterId": "classes",
+   "content": "## Destructors\n\nA **destructor** is a special member function that runs when an object is destroyed — when it goes out of scope or is explicitly deleted. Its name is the class name prefixed with `~`.\n\n### Syntax\n\n```cpp\nclass File {\nprivate:\n    string name;\n\npublic:\n    File(string n) {\n        name = n;\n        cout << \"Opened \" << name << endl;\n    }\n\n    ~File() {\n        cout << \"Closed \" << name << endl;\n    }\n};\n```\n\nWhen a `File` object goes out of scope, the destructor runs automatically:\n```cpp\n{\n    File f(\"data.txt\");\n}  // \"Closed data.txt\" printed here\n```\n\n### RAII — Resource Acquisition Is Initialization\n\nC++ uses the **RAII** pattern: acquire resources in the constructor, release them in the destructor. This guarantees cleanup even if an exception occurs.\n\n```cpp\nclass Connection {\npublic:\n    Connection()  { cout << \"Connected\" << endl; }\n    ~Connection() { cout << \"Disconnected\" << endl; }\n};\n```\n\n### Destruction Order\n\nObjects are destroyed in **reverse order** of their construction:\n\n```cpp\nFile a(\"first\");\nFile b(\"second\");\n// destructor order: b, then a\n```\n\n### Rules\n\n- A destructor takes **no parameters** and has **no return type**\n- Each class has exactly **one destructor**\n- If you don't write one, the compiler generates a default that does nothing special\n- Always write a destructor if your class manages a resource (memory, file handle, network socket)\n\n### Your Task\n\nCreate a `Logger` class that:\n- Has a `private string name`\n- Constructor takes a name, stores it, and prints `\"Logger <name> created\"`\n- Destructor prints `\"Logger <name> destroyed\"`\n- Has a `log(string msg)` method that prints `\"[<name>] <msg>\"`\n\nCreate two loggers, log a message with each, then call their destructors in reverse order.",
+   "starterCode": "#include <iostream>\nusing namespace std;\n\n// Logger class with constructor, destructor, and log method\n\nint main() {\n\tLogger app(\"app\");\n\tLogger db(\"db\");\n\n\tapp.log(\"started\");\n\tdb.log(\"connected\");\n\n\t// Destructors run in reverse order of construction\n\t// (In real C++, this happens automatically at end of scope)\n\tdb.__destroy();\n\tapp.__destroy();\n\treturn 0;\n}\n",
+   "solution": "#include <iostream>\nusing namespace std;\n\nclass Logger {\nprivate:\n\tstring name;\n\npublic:\n\tLogger(string n) {\n\t\tthis->name = n;\n\t\tcout << \"Logger \" << this->name << \" created\" << endl;\n\t}\n\n\t~Logger() {\n\t\tcout << \"Logger \" << this->name << \" destroyed\" << endl;\n\t}\n\n\tvoid log(string msg) {\n\t\tcout << \"[\" << this->name << \"] \" << msg << endl;\n\t}\n};\n\nint main() {\n\tLogger app(\"app\");\n\tLogger db(\"db\");\n\n\tapp.log(\"started\");\n\tdb.log(\"connected\");\n\n\tdb.__destroy();\n\tapp.__destroy();\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "loggers create, log, and destroy in order",
+     "expected": "Logger app created\nLogger db created\n[app] started\n[db] connected\nLogger db destroyed\nLogger app destroyed\n"
+    },
+    {
+     "name": "single logger lifecycle",
+     "expected": "Logger test created\n[test] hello\nLogger test destroyed\n",
+     "code": "#include <iostream>\nusing namespace std;\nclass Logger {\nprivate:\n\tstring name;\npublic:\n\tLogger(string n) {\n\t\tthis->name = n;\n\t\tcout << \"Logger \" << this->name << \" created\" << endl;\n\t}\n\t~Logger() {\n\t\tcout << \"Logger \" << this->name << \" destroyed\" << endl;\n\t}\n\tvoid log(string msg) {\n\t\tcout << \"[\" << this->name << \"] \" << msg << endl;\n\t}\n};\nint main() {\n\tLogger l(\"test\");\n\tl.log(\"hello\");\n\tl.__destroy();\n\treturn 0;\n}\n"
+    },
+    {
+     "name": "three loggers destroyed in reverse order",
+     "expected": "Logger a created\nLogger b created\nLogger c created\nLogger c destroyed\nLogger b destroyed\nLogger a destroyed\n",
+     "code": "#include <iostream>\nusing namespace std;\nclass Logger {\nprivate:\n\tstring name;\npublic:\n\tLogger(string n) {\n\t\tthis->name = n;\n\t\tcout << \"Logger \" << this->name << \" created\" << endl;\n\t}\n\t~Logger() {\n\t\tcout << \"Logger \" << this->name << \" destroyed\" << endl;\n\t}\n\tvoid log(string msg) {\n\t\tcout << \"[\" << this->name << \"] \" << msg << endl;\n\t}\n};\nint main() {\n\tLogger a(\"a\");\n\tLogger b(\"b\");\n\tLogger c(\"c\");\n\tc.__destroy();\n\tb.__destroy();\n\ta.__destroy();\n\treturn 0;\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "copy-move",
+   "title": "Copy & Move Semantics",
+   "chapterId": "classes",
+   "content": "## Copy & Move Semantics\n\nIn C++, when you assign one object to another or pass objects to functions, you need to understand **copy semantics** — how object data is duplicated — and **move semantics** — how ownership is transferred.\n\n### Shallow vs Deep Copy\n\nBy default, copying an object duplicates each member field. For primitive types this works fine. But when a class manages a resource (dynamic memory, file handle), a **shallow copy** is dangerous — two objects end up sharing the same resource.\n\nA **deep copy** duplicates the resource itself, so each object is fully independent.\n\n### Implementing Copy\n\nIn C++, copy behavior is defined by the **copy constructor** and **copy assignment operator**. In our environment we use a `copy()` method that returns a new independent object with the same data:\n\n```cpp\nclass Buffer {\npublic:\n    string name;\n    int size;\n\n    Buffer(string n, int s) {\n        name = n;\n        size = s;\n    }\n\n    Buffer copy() {\n        cout << \"Copied \" << name << endl;\n        return Buffer(name, size);\n    }\n};\n\nBuffer b1(\"data\", 100);\nBuffer b2 = b1.copy();  // Deep copy\n```\n\n### The Rule of Three\n\nIf your class needs a custom:\n1. **Destructor** — to release resources\n2. **Copy constructor** — to deep-copy resources\n3. **Copy assignment operator** — to deep-copy on assignment\n\nThen you almost certainly need **all three**. This is the **Rule of Three**.\n\n### Move Semantics (C++11)\n\nC++11 introduced **move semantics** to transfer ownership instead of copying. A move is much cheaper — it \"steals\" the internal data from the source and leaves it in an empty state:\n\n```cpp\nclass Buffer {\npublic:\n    string name;\n    int size;\n\n    void moveTo(Buffer target) {\n        target.name = name;\n        target.size = size;\n        name = \"\";    // Source is emptied\n        size = 0;\n        cout << \"Moved to \" << target.name << endl;\n    }\n};\n```\n\nWith a move, the source object is left in a valid but empty state. This avoids expensive deep copies when transferring resources.\n\n### Rule of Five\n\nWith move semantics, the Rule of Three extends to the **Rule of Five**: destructor, copy constructor, copy assignment, **move constructor**, and **move assignment operator**.\n\n### Your Task\n\nCreate an `Inventory` class that:\n- Has `public string name` and `public int count`\n- Constructor takes a name and count, stores them, and prints `\"Created <name>(<count>)\"`\n- `copy()` method returns a new `Inventory` with the same name and count, and prints `\"Copied <name>(<count>)\"`\n- `show()` method prints `\"<name>: <count> items\"`\n- Destructor prints `\"Destroyed <name>\"`\n\nCreate an inventory, copy it, show both, then destroy both (copy first).",
+   "starterCode": "#include <iostream>\nusing namespace std;\n\n// Inventory class with:\n// - string name, int count\n// - Constructor: prints \"Created <name>(<count>)\"\n// - copy(): returns new Inventory, prints \"Copied <name>(<count>)\"\n// - show(): prints \"<name>: <count> items\"\n// - Destructor: prints \"Destroyed <name>\"\n\nint main() {\n\tInventory a(\"potions\", 5);\n\tInventory b = a.copy();\n\ta.show();\n\tb.show();\n\tb.__destroy();\n\ta.__destroy();\n\treturn 0;\n}\n",
+   "solution": "#include <iostream>\nusing namespace std;\n\nclass Inventory {\npublic:\n\tstring name;\n\tint count;\n\n\tInventory(string n, int c) {\n\t\tthis->name = n;\n\t\tthis->count = c;\n\t\tcout << \"Created \" << this->name << \"(\" << this->count << \")\" << endl;\n\t}\n\n\tInventory copy() {\n\t\tcout << \"Copied \" << this->name << \"(\" << this->count << \")\" << endl;\n\t\treturn Inventory(this->name, this->count);\n\t}\n\n\tvoid show() {\n\t\tcout << this->name << \": \" << this->count << \" items\" << endl;\n\t}\n\n\t~Inventory() {\n\t\tcout << \"Destroyed \" << this->name << endl;\n\t}\n};\n\nint main() {\n\tInventory a(\"potions\", 5);\n\tInventory b = a.copy();\n\ta.show();\n\tb.show();\n\tb.__destroy();\n\ta.__destroy();\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "create, copy, show, and destroy inventory",
+     "expected": "Created potions(5)\nCopied potions(5)\nCreated potions(5)\npotions: 5 items\npotions: 5 items\nDestroyed potions\nDestroyed potions\n"
+    },
+    {
+     "name": "copy is independent from original",
+     "expected": "Created arrows(20)\nCopied arrows(20)\nCreated arrows(20)\narrows: 20 items\narrows: 99 items\nDestroyed arrows\nDestroyed arrows\n",
+     "code": "#include <iostream>\nusing namespace std;\nclass Inventory {\npublic:\n\tstring name;\n\tint count;\n\tInventory(string n, int c) {\n\t\tthis->name = n;\n\t\tthis->count = c;\n\t\tcout << \"Created \" << this->name << \"(\" << this->count << \")\" << endl;\n\t}\n\tInventory copy() {\n\t\tcout << \"Copied \" << this->name << \"(\" << this->count << \")\" << endl;\n\t\treturn Inventory(this->name, this->count);\n\t}\n\tvoid show() {\n\t\tcout << this->name << \": \" << this->count << \" items\" << endl;\n\t}\n\t~Inventory() {\n\t\tcout << \"Destroyed \" << this->name << endl;\n\t}\n};\nint main() {\n\tInventory a(\"arrows\", 20);\n\tInventory b = a.copy();\n\ta.show();\n\tb.count = 99;\n\tb.show();\n\tb.__destroy();\n\ta.__destroy();\n\treturn 0;\n}\n"
+    },
+    {
+     "name": "multiple copies from same source",
+     "expected": "Created gems(10)\nCopied gems(10)\nCreated gems(10)\nCopied gems(10)\nCreated gems(10)\ngems: 10 items\ngems: 10 items\ngems: 10 items\nDestroyed gems\nDestroyed gems\nDestroyed gems\n",
+     "code": "#include <iostream>\nusing namespace std;\nclass Inventory {\npublic:\n\tstring name;\n\tint count;\n\tInventory(string n, int c) {\n\t\tthis->name = n;\n\t\tthis->count = c;\n\t\tcout << \"Created \" << this->name << \"(\" << this->count << \")\" << endl;\n\t}\n\tInventory copy() {\n\t\tcout << \"Copied \" << this->name << \"(\" << this->count << \")\" << endl;\n\t\treturn Inventory(this->name, this->count);\n\t}\n\tvoid show() {\n\t\tcout << this->name << \": \" << this->count << \" items\" << endl;\n\t}\n\t~Inventory() {\n\t\tcout << \"Destroyed \" << this->name << endl;\n\t}\n};\nint main() {\n\tInventory a(\"gems\", 10);\n\tInventory b = a.copy();\n\tInventory c = a.copy();\n\ta.show();\n\tb.show();\n\tc.show();\n\tc.__destroy();\n\tb.__destroy();\n\ta.__destroy();\n\treturn 0;\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "inheritance",
+   "title": "Inheritance",
+   "chapterId": "inheritance",
+   "content": "## Inheritance\n\n**Inheritance** lets a class (**derived class**) reuse and extend the behavior of another class (**base class**). It models an \"is-a\" relationship.\n\n### Syntax\n\n```cpp\nclass Animal {\npublic:\n    string name;\n\n    Animal(string n) : name(n) {}\n\n    void breathe() {\n        cout << name << \" breathes\" << endl;\n    }\n};\n\nclass Dog : public Animal {\npublic:\n    Dog(string n) : Animal(n) {}  // call base constructor\n\n    void bark() {\n        cout << name << \" barks: Woof!\" << endl;\n    }\n};\n```\n\n`Dog` inherits `name` and `breathe()` from `Animal`, and adds `bark()`.\n\n```cpp\nDog d(\"Rex\");\nd.breathe();  // Rex breathes\nd.bark();     // Rex barks: Woof!\n```\n\n### Calling the Base Constructor\n\nThe derived class constructor must call the base constructor in the **initializer list**:\n\n```cpp\nclass Cat : public Animal {\npublic:\n    Cat(string n) : Animal(n) {}  // passes n to Animal's constructor\n};\n```\n\n### Overriding Methods\n\nA derived class can provide its own version of an inherited method:\n\n```cpp\nclass Animal {\npublic:\n    void speak() {\n        cout << \"...\" << endl;\n    }\n};\n\nclass Dog : public Animal {\npublic:\n    void speak() {  // hides Animal::speak\n        cout << \"Woof!\" << endl;\n    }\n};\n```\n\n### Multiple Levels\n\nInheritance can be chained:\n\n```cpp\nclass LivingThing { ... };\nclass Animal : public LivingThing { ... };\nclass Dog : public Animal { ... };\n```\n\n`Dog` inherits from both `Animal` and `LivingThing`.\n\n### Access Control in Inheritance\n\nWith `public` inheritance:\n- `public` members of the base remain `public`\n- `private` members of the base are inaccessible in derived\n- Use `protected` for members that derived classes can access but outsiders cannot\n\n### Your Task\n\nCreate:\n- An `Animal` base class with a `name` and a `breathe()` method\n- A `Dog` class that inherits Animal and adds `bark()`\n- A `Cat` class that inherits Animal and adds `meow()`\n\nCreate one dog and one cat, call their methods.",
+   "starterCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\n// Base class: Animal with string name, constructor, breathe()\n// class Dog : public Animal — adds bark()\n// class Cat : public Animal — adds meow()\n\nint main() {\n\tDog dog(\"Rex\");\n\tCat cat(\"Luna\");\n\n\tdog.breathe();\n\tdog.bark();\n\tcat.breathe();\n\tcat.meow();\n\treturn 0;\n}\n",
+   "solution": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Animal {\npublic:\n\tstring name;\n\n\tAnimal(string n) {\n\t\tthis->name = n;\n\t}\n\n\tvoid breathe() {\n\t\tcout << this->name << \" breathes\" << endl;\n\t}\n};\n\nclass Dog : public Animal {\npublic:\n\tDog(string n) : Animal(n) {}\n\n\tvoid bark() {\n\t\tcout << this->name << \" barks: Woof!\" << endl;\n\t}\n};\n\nclass Cat : public Animal {\npublic:\n\tCat(string n) : Animal(n) {}\n\n\tvoid meow() {\n\t\tcout << this->name << \" meows: Meow!\" << endl;\n\t}\n};\n\nint main() {\n\tDog dog(\"Rex\");\n\tCat cat(\"Luna\");\n\n\tdog.breathe();\n\tdog.bark();\n\tcat.breathe();\n\tcat.meow();\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "dog and cat inherit and extend Animal",
+     "expected": "Rex breathes\nRex barks: Woof!\nLuna breathes\nLuna meows: Meow!\n"
+    },
+    {
+     "name": "dog with different name",
+     "expected": "Buddy breathes\nBuddy barks: Woof!\n",
+     "code": "#include <iostream>\n#include <string>\nusing namespace std;\nclass Animal {\npublic:\n\tstring name;\n\tAnimal(string n) {\n\t\tthis->name = n;\n\t}\n\tvoid breathe() {\n\t\tcout << this->name << \" breathes\" << endl;\n\t}\n};\nclass Dog : public Animal {\npublic:\n\tDog(string n) : Animal(n) {}\n\tvoid bark() {\n\t\tcout << this->name << \" barks: Woof!\" << endl;\n\t}\n};\nint main() {\n\tDog d(\"Buddy\");\n\td.breathe();\n\td.bark();\n\treturn 0;\n}\n"
+    },
+    {
+     "name": "cat inherits breathe from Animal",
+     "expected": "Whiskers breathes\nWhiskers meows: Meow!\n",
+     "code": "#include <iostream>\n#include <string>\nusing namespace std;\nclass Animal {\npublic:\n\tstring name;\n\tAnimal(string n) {\n\t\tthis->name = n;\n\t}\n\tvoid breathe() {\n\t\tcout << this->name << \" breathes\" << endl;\n\t}\n};\nclass Cat : public Animal {\npublic:\n\tCat(string n) : Animal(n) {}\n\tvoid meow() {\n\t\tcout << this->name << \" meows: Meow!\" << endl;\n\t}\n};\nint main() {\n\tCat c(\"Whiskers\");\n\tc.breathe();\n\tc.meow();\n\treturn 0;\n}\n"
+    },
+    {
+     "name": "multiple animals are independent",
+     "expected": "Rex breathes\nLuna breathes\nMax breathes\n",
+     "code": "#include <iostream>\n#include <string>\nusing namespace std;\nclass Animal {\npublic:\n\tstring name;\n\tAnimal(string n) {\n\t\tthis->name = n;\n\t}\n\tvoid breathe() {\n\t\tcout << this->name << \" breathes\" << endl;\n\t}\n};\nclass Dog : public Animal {\npublic:\n\tDog(string n) : Animal(n) {}\n\tvoid bark() {\n\t\tcout << this->name << \" barks: Woof!\" << endl;\n\t}\n};\nclass Cat : public Animal {\npublic:\n\tCat(string n) : Animal(n) {}\n\tvoid meow() {\n\t\tcout << this->name << \" meows: Meow!\" << endl;\n\t}\n};\nint main() {\n\tDog d1(\"Rex\");\n\tCat c1(\"Luna\");\n\tDog d2(\"Max\");\n\td1.breathe();\n\tc1.breathe();\n\td2.breathe();\n\treturn 0;\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "virtual-functions",
+   "title": "Virtual Functions",
+   "chapterId": "inheritance",
+   "content": "## Virtual Functions and Polymorphism\n\n**Polymorphism** means \"many forms\" — the same call can behave differently depending on the actual type of the object. Virtual functions make this possible.\n\n### The Problem Without virtual\n\n```cpp\nclass Shape {\npublic:\n    string type() { return \"shape\"; }\n};\n\nclass Circle : public Shape {\npublic:\n    string type() { return \"circle\"; }\n};\n\nvoid describe(Shape& s) {\n    cout << s.type() << endl;\n}\n\nCircle c;\ndescribe(c);  // prints \"shape\" — wrong!\n```\n\nWithout `virtual`, the compiler picks the method at **compile time** based on the declared type (`Shape&`), not the actual type (`Circle`).\n\n### The Fix: virtual\n\nMark the base class method as `virtual`:\n\n```cpp\nclass Shape {\npublic:\n    virtual string type() { return \"shape\"; }\n};\n\nclass Circle : public Shape {\npublic:\n    string type() override { return \"circle\"; }\n};\n\nCircle c;\ndescribe(c);  // prints \"circle\" — correct!\n```\n\nNow the method is selected at **runtime** based on the actual object type. This is **runtime polymorphism**.\n\n### override Keyword\n\nThe `override` keyword is placed after the parameter list in a derived class method. It tells the compiler you intend to override a virtual function from the base class. While not strictly required, it is strongly recommended because the compiler will produce an error if the method does not actually match a virtual function in the base — catching typos and signature mismatches at compile time:\n\n```cpp\nclass Circle : public Shape {\n    string type() override { return \"circle\"; }  // OK: matches virtual in Shape\n    string tipe() override { ... }  // error: no virtual tipe() in Shape\n};\n```\n\n### Pure Virtual Functions and Abstract Classes\n\nA **pure virtual** function has no implementation in the base class — derived classes must provide one:\n\n```cpp\nclass Shape {\npublic:\n    virtual int area() = 0;  // pure virtual\n};\n\nclass Square : public Shape {\npublic:\n    int side;\n    Square(int s) : side(s) {}\n    int area() override { return side * side; }\n};\n\n// Shape s;  // error: cannot instantiate abstract class\n```\n\n### Your Task\n\nCreate a `Shape` base class with `virtual string type()` and `virtual int area()`.\nCreate `Rectangle` (width, height) and `Square` (side) that override both methods.\nWrite a `printInfo(Shape& s)` function and call it with each shape.",
+   "starterCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\n// Shape base class: virtual type() and virtual area()\n// Rectangle(int w, int h): type = \"rectangle\", area = w*h\n// Square(int s): type = \"square\", area = s*s\n// void printInfo(Shape& s): prints \"type: area = N\"\n\nint main() {\n\tRectangle r(4, 3);\n\tSquare sq(5);\n\n\tprintInfo(r);\n\tprintInfo(sq);\n\treturn 0;\n}\n",
+   "solution": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Shape {\npublic:\n\tvirtual string type() {\n\t\treturn \"shape\";\n\t}\n\n\tvirtual int area() {\n\t\treturn 0;\n\t}\n};\n\nclass Rectangle : public Shape {\npublic:\n\tint w;\n\tint h;\n\n\tRectangle(int rw, int rh) {\n\t\tthis->w = rw;\n\t\tthis->h = rh;\n\t}\n\n\tstring type() override {\n\t\treturn \"rectangle\";\n\t}\n\n\tint area() override {\n\t\treturn this->w * this->h;\n\t}\n};\n\nclass Square : public Shape {\npublic:\n\tint side;\n\n\tSquare(int s) {\n\t\tthis->side = s;\n\t}\n\n\tstring type() override {\n\t\treturn \"square\";\n\t}\n\n\tint area() override {\n\t\treturn this->side * this->side;\n\t}\n};\n\nvoid printInfo(Shape& s) {\n\tcout << s.type() << \": area = \" << s.area() << endl;\n}\n\nint main() {\n\tRectangle r(4, 3);\n\tSquare sq(5);\n\n\tprintInfo(r);\n\tprintInfo(sq);\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "virtual dispatch calls correct overrides",
+     "expected": "rectangle: area = 12\nsquare: area = 25\n"
+    },
+    {
+     "name": "square with side 1",
+     "expected": "square: area = 1\n",
+     "code": "#include <iostream>\n#include <string>\nusing namespace std;\nclass Shape {\npublic:\n\tvirtual string type() {\n\t\treturn \"shape\";\n\t}\n\tvirtual int area() {\n\t\treturn 0;\n\t}\n};\nclass Square : public Shape {\npublic:\n\tint side;\n\tSquare(int s) {\n\t\tthis->side = s;\n\t}\n\tstring type() override {\n\t\treturn \"square\";\n\t}\n\tint area() override {\n\t\treturn this->side * this->side;\n\t}\n};\nvoid printInfo(Shape& s) {\n\tcout << s.type() << \": area = \" << s.area() << endl;\n}\nint main() {\n\tSquare sq(1);\n\tprintInfo(sq);\n\treturn 0;\n}\n"
+    },
+    {
+     "name": "rectangle with large dimensions",
+     "expected": "rectangle: area = 1000\n",
+     "code": "#include <iostream>\n#include <string>\nusing namespace std;\nclass Shape {\npublic:\n\tvirtual string type() {\n\t\treturn \"shape\";\n\t}\n\tvirtual int area() {\n\t\treturn 0;\n\t}\n};\nclass Rectangle : public Shape {\npublic:\n\tint w;\n\tint h;\n\tRectangle(int rw, int rh) {\n\t\tthis->w = rw;\n\t\tthis->h = rh;\n\t}\n\tstring type() override {\n\t\treturn \"rectangle\";\n\t}\n\tint area() override {\n\t\treturn this->w * this->h;\n\t}\n};\nvoid printInfo(Shape& s) {\n\tcout << s.type() << \": area = \" << s.area() << endl;\n}\nint main() {\n\tRectangle r(100, 10);\n\tprintInfo(r);\n\treturn 0;\n}\n"
+    },
+    {
+     "name": "base shape type and area defaults",
+     "expected": "shape: area = 0\n",
+     "code": "#include <iostream>\n#include <string>\nusing namespace std;\nclass Shape {\npublic:\n\tvirtual string type() {\n\t\treturn \"shape\";\n\t}\n\tvirtual int area() {\n\t\treturn 0;\n\t}\n};\nvoid printInfo(Shape& s) {\n\tcout << s.type() << \": area = \" << s.area() << endl;\n}\nint main() {\n\tShape s;\n\tprintInfo(s);\n\treturn 0;\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "templates",
+   "title": "Function Templates",
+   "chapterId": "templates",
+   "content": "## Function Templates\n\n**Templates** let you write a single function that works with any type. The compiler generates the specific version for each type you use.\n\n### Syntax\n\n```cpp\ntemplate <typename T>\nT maximum(T a, T b) {\n    if (a > b) return a;\n    return b;\n}\n```\n\n`T` is a **type parameter** — a placeholder for the actual type. When you call the function, the compiler deduces `T`:\n\n```cpp\ncout << maximum(10, 20) << endl;       // T = int\ncout << maximum(3.14, 2.72) << endl;   // T = double\ncout << maximum('a', 'z') << endl;     // T = char\n```\n\n### Why Templates?\n\nWithout templates, you'd write one function per type:\n\n```cpp\nint maximumInt(int a, int b) { ... }\ndouble maximumDouble(double a, double b) { ... }\n// etc.\n```\n\nTemplates eliminate that repetition. Any type that supports `>` works automatically.\n\n### Multiple Type Parameters\n\n```cpp\ntemplate <typename A, typename B>\nvoid printPair(A a, B b) {\n    cout << a << \" and \" << b << endl;\n}\n\nprintPair(42, \"hello\");    // 42 and hello\nprintPair(3.14, true);     // 3.14 and 1\n```\n\n### Template Specialization\n\nYou can provide a special version for a specific type:\n\n```cpp\ntemplate <typename T>\nT add(T a, T b) { return a + b; }\n\n// Specialization for string (could do something different)\ntemplate <>\nstring add<string>(string a, string b) {\n    return a + \" + \" + b;\n}\n```\n\n### Class Templates\n\nTemplates also work for classes (e.g., `vector<T>`, `pair<A, B>`):\n\n```cpp\ntemplate <typename T>\nclass Box {\npublic:\n    T value;\n    Box(T v) : value(v) {}\n    void print() { cout << value << endl; }\n};\n\nBox<int> intBox(42);\nBox<string> strBox(\"hello\");\n```\n\n### Your Task\n\nWrite two function templates:\n- `maximum(T a, T b)` — returns the larger of two values\n- `minimum(T a, T b)` — returns the smaller of two values\n\nTest with integers.",
+   "starterCode": "#include <iostream>\nusing namespace std;\n\n// template <typename T>\n// T maximum(T a, T b) { ... }\n\n// template <typename T>\n// T minimum(T a, T b) { ... }\n\nint main() {\n\tcout << maximum(10, 20) << endl;\n\tcout << maximum(-5, -3) << endl;\n\tcout << minimum(8, 3) << endl;\n\tcout << minimum(-1, -4) << endl;\n\treturn 0;\n}\n",
+   "solution": "#include <iostream>\nusing namespace std;\n\ntemplate <typename T>\nT maximum(T a, T b) {\n\tif (a > b) return a;\n\treturn b;\n}\n\ntemplate <typename T>\nT minimum(T a, T b) {\n\tif (a < b) return a;\n\treturn b;\n}\n\nint main() {\n\tcout << maximum(10, 20) << endl;\n\tcout << maximum(-5, -3) << endl;\n\tcout << minimum(8, 3) << endl;\n\tcout << minimum(-1, -4) << endl;\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "maximum and minimum work correctly",
+     "expected": "20\n-3\n3\n-4\n"
+    },
+    {
+     "name": "maximum and minimum with equal values",
+     "expected": "7\n7\n",
+     "code": "#include <iostream>\nusing namespace std;\ntemplate <typename T>\nT maximum(T a, T b) {\n\tif (a > b) return a;\n\treturn b;\n}\ntemplate <typename T>\nT minimum(T a, T b) {\n\tif (a < b) return a;\n\treturn b;\n}\nint main() {\n\tcout << maximum(7, 7) << endl;\n\tcout << minimum(7, 7) << endl;\n\treturn 0;\n}\n"
+    },
+    {
+     "name": "templates with zero and negative",
+     "expected": "0\n-5\n",
+     "code": "#include <iostream>\nusing namespace std;\ntemplate <typename T>\nT maximum(T a, T b) {\n\tif (a > b) return a;\n\treturn b;\n}\ntemplate <typename T>\nT minimum(T a, T b) {\n\tif (a < b) return a;\n\treturn b;\n}\nint main() {\n\tcout << maximum(0, -5) << endl;\n\tcout << minimum(0, -5) << endl;\n\treturn 0;\n}\n"
+    },
+    {
+     "name": "templates with double type",
+     "expected": "3.14\n1.5\n",
+     "code": "#include <iostream>\nusing namespace std;\ntemplate <typename T>\nT maximum(T a, T b) {\n\tif (a > b) return a;\n\treturn b;\n}\ntemplate <typename T>\nT minimum(T a, T b) {\n\tif (a < b) return a;\n\treturn b;\n}\nint main() {\n\tcout << maximum(1.5, 3.14) << endl;\n\tcout << minimum(1.5, 3.14) << endl;\n\treturn 0;\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "vectors",
+   "title": "Vectors",
+   "chapterId": "templates",
+   "content": "## std::vector\n\n`std::vector` is a dynamic array from the C++ Standard Library. Unlike C arrays, vectors grow and shrink automatically.\n\n### Creating Vectors\n\n```cpp\n#include <vector>\nusing namespace std;\n\nvector<int> nums;          // empty vector\nvector<int> primes = {2, 3, 5, 7};  // with initial values\nvector<string> words(3, \"hello\");   // 3 copies of \"hello\"\n```\n\n### Adding Elements\n\n`push_back` appends to the end:\n\n```cpp\nvector<int> v;\nv.push_back(10);\nv.push_back(20);\nv.push_back(30);\n```\n\n### Accessing Elements\n\n```cpp\ncout << v[0] << endl;       // 10 — by index\ncout << v.front() << endl;  // 10 — first element\ncout << v.back() << endl;   // 30 — last element\ncout << v.size() << endl;   // 3 — number of elements\n```\n\n### Iterating\n\nTraditional index loop:\n```cpp\nfor (int i = 0; i < v.size(); i++) {\n    cout << v[i] << endl;\n}\n```\n\nRange-based for (preferred):\n```cpp\nfor (int n : v) {\n    cout << n << endl;\n}\n\n// For non-primitive types, use const reference:\nfor (const string& s : words) {\n    cout << s << endl;\n}\n```\n\n### Modifying\n\n```cpp\nv.pop_back();          // remove last element\nv[1] = 99;            // change element at index 1\n```\n\n### Passing to Functions\n\n```cpp\nvoid printAll(const vector<int>& v) {\n    for (int n : v) cout << n << \" \";\n    cout << endl;\n}\n```\n\nUse `const vector<T>&` to avoid copying and prevent modification.\n\n### vector vs C Array\n\n| | C array | vector |\n|--|---------|--------|\n| Size | Fixed at compile time | Dynamic |\n| Bounds checking | None | None (use `.at()`) |\n| Copy | Manual | Automatic |\n| Pass to function | Decays to pointer | Passed by value/ref |\n\n### Your Task\n\nCreate a `vector<int>` with five elements (10, 20, 30, 40, 50). Print:\n1. The size\n2. The first element\n3. The last element\n4. The sum of all elements",
+   "starterCode": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n\tvector<int> v;\n\tv.push_back(10);\n\tv.push_back(20);\n\tv.push_back(30);\n\tv.push_back(40);\n\tv.push_back(50);\n\n\t// Print size, first, last, and sum\n\treturn 0;\n}\n",
+   "solution": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n\tvector<int> v;\n\tv.push_back(10);\n\tv.push_back(20);\n\tv.push_back(30);\n\tv.push_back(40);\n\tv.push_back(50);\n\n\tcout << \"Size: \" << v.size() << endl;\n\tcout << \"First: \" << v[0] << endl;\n\tcout << \"Last: \" << v.back() << endl;\n\n\tint sum = 0;\n\tfor (int n : v) {\n\t\tsum += n;\n\t}\n\tcout << \"Sum: \" << sum << endl;\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "prints vector size, elements, and sum",
+     "expected": "Size: 5\nFirst: 10\nLast: 50\nSum: 150\n"
+    },
+    {
+     "name": "empty vector has size 0",
+     "expected": "0\n",
+     "code": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main() {\n\tvector<int> v;\n\tcout << v.size() << endl;\n\treturn 0;\n}\n"
+    },
+    {
+     "name": "push_back grows the vector",
+     "expected": "1\n2\n3\n",
+     "code": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main() {\n\tvector<int> v;\n\tv.push_back(100);\n\tcout << v.size() << endl;\n\tv.push_back(200);\n\tcout << v.size() << endl;\n\tv.push_back(300);\n\tcout << v.size() << endl;\n\treturn 0;\n}\n"
+    },
+    {
+     "name": "vector with single element",
+     "expected": "Size: 1\nFirst: 42\nLast: 42\nSum: 42\n",
+     "code": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main() {\n\tvector<int> v;\n\tv.push_back(42);\n\tcout << \"Size: \" << v.size() << endl;\n\tcout << \"First: \" << v[0] << endl;\n\tcout << \"Last: \" << v.back() << endl;\n\tint sum = 0;\n\tfor (int n : v) {\n\t\tsum += n;\n\t}\n\tcout << \"Sum: \" << sum << endl;\n\treturn 0;\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "smart-pointers",
+   "title": "Smart Pointers",
+   "chapterId": "modern-cpp",
+   "content": "## Smart Pointers\n\nIn modern C++, **smart pointers** manage dynamically allocated memory automatically, preventing memory leaks and dangling pointers. They are defined in the `<memory>` header.\n\n### The Problem with Raw Pointers\n\n```cpp\nvoid leaky() {\n    int* p = new int(42);\n    // if an exception occurs here, memory leaks!\n    delete p;  // easy to forget\n}\n```\n\nSmart pointers solve this by automatically freeing memory when the pointer goes out of scope.\n\n### std::unique_ptr\n\nA `unique_ptr` **owns** its object exclusively — no other pointer can share ownership.\n\n```cpp\n#include <memory>\nusing namespace std;\n\nunique_ptr<int> p = make_unique<int>(42);\ncout << *p << endl;  // 42\n\n// Ownership can be transferred:\nunique_ptr<int> q = move(p);\n// p is now nullptr, q owns the object\n```\n\nKey rules:\n- Cannot be copied — only **moved**\n- When it goes out of scope, the object is deleted\n- Use `make_unique<T>(args...)` to create one\n\n### std::shared_ptr\n\nA `shared_ptr` allows **multiple pointers** to share ownership. The object is deleted when the **last** shared_ptr to it is destroyed.\n\n```cpp\nshared_ptr<int> a = make_shared<int>(100);\nshared_ptr<int> b = a;  // both point to same object\n\ncout << a.use_count() << endl;  // 2\ncout << *a << endl;             // 100\ncout << *b << endl;             // 100\n```\n\nKey rules:\n- Can be copied freely\n- Tracks a **reference count** — how many shared_ptrs point to the object\n- Object is deleted when reference count reaches 0\n- Use `make_shared<T>(args...)` to create one\n\n### When to Use Each\n\n| Pointer | Use when... |\n|---------|-------------|\n| `unique_ptr` | One owner. Default choice for heap objects. |\n| `shared_ptr` | Multiple owners need the same object. |\n| Raw pointer | Non-owning reference (observer). Never `new`/`delete`. |\n\n### Best Practices\n\n1. **Prefer `make_unique` / `make_shared`** over `new`\n2. **Default to `unique_ptr`** — upgrade to `shared_ptr` only if needed\n3. **Never use raw `new`/`delete`** in modern C++\n4. Pass smart pointers by reference to avoid unnecessary copies\n\n### Your Task\n\nIn this exercise, you will implement simplified smart pointer classes to understand how they work internally.\n\nCreate a `UniquePtr` class that wraps an integer value and provides:\n- A constructor that takes the value\n- A `get()` method that returns the value\n- Demonstrate exclusive ownership\n\nCreate a `SharedPtr` class that wraps an integer value and tracks reference count:\n- A constructor that takes the value\n- A `get()` method that returns the value\n- A `refCount()` method that returns the count\n\nPrint the results as shown in the tests.",
+   "starterCode": "#include <iostream>\nusing namespace std;\n\nclass UniquePtr {\npublic:\n\tint value;\n\n\tUniquePtr(int v) {\n\t\t// Store the value\n\t}\n\n\tint get() {\n\t\t// Return the value\n\t}\n};\n\nclass SharedPtr {\npublic:\n\tint value;\n\tint count;\n\n\tSharedPtr(int v) {\n\t\t// Store the value and set count to 1\n\t}\n\n\tint get() {\n\t\t// Return the value\n\t}\n\n\tint refCount() {\n\t\t// Return the reference count\n\t}\n};\n\nint main() {\n\tUniquePtr u(42);\n\tcout << \"UniquePtr value: \" << u.get() << endl;\n\n\tSharedPtr s(100);\n\tcout << \"SharedPtr value: \" << s.get() << endl;\n\tcout << \"Ref count: \" << s.refCount() << endl;\n\n\treturn 0;\n}\n",
+   "solution": "#include <iostream>\nusing namespace std;\n\nclass UniquePtr {\npublic:\n\tint value;\n\n\tUniquePtr(int v) {\n\t\tthis->value = v;\n\t}\n\n\tint get() {\n\t\treturn this->value;\n\t}\n};\n\nclass SharedPtr {\npublic:\n\tint value;\n\tint count;\n\n\tSharedPtr(int v) {\n\t\tthis->value = v;\n\t\tthis->count = 1;\n\t}\n\n\tint get() {\n\t\treturn this->value;\n\t}\n\n\tint refCount() {\n\t\treturn this->count;\n\t}\n};\n\nint main() {\n\tUniquePtr u(42);\n\tcout << \"UniquePtr value: \" << u.get() << endl;\n\n\tSharedPtr s(100);\n\tcout << \"SharedPtr value: \" << s.get() << endl;\n\tcout << \"Ref count: \" << s.refCount() << endl;\n\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "UniquePtr and SharedPtr basic usage",
+     "expected": "UniquePtr value: 42\nSharedPtr value: 100\nRef count: 1\n"
+    },
+    {
+     "name": "UniquePtr with different value",
+     "expected": "Value: 99\n",
+     "code": "#include <iostream>\nusing namespace std;\nclass UniquePtr {\npublic:\n\tint value;\n\tUniquePtr(int v) {\n\t\tthis->value = v;\n\t}\n\tint get() {\n\t\treturn this->value;\n\t}\n};\nint main() {\n\tUniquePtr p(99);\n\tcout << \"Value: \" << p.get() << endl;\n\treturn 0;\n}\n"
+    },
+    {
+     "name": "SharedPtr tracks reference count",
+     "expected": "Value: 50\nCount: 1\nAfter increment: 2\nAfter decrement: 1\n",
+     "code": "#include <iostream>\nusing namespace std;\nclass SharedPtr {\npublic:\n\tint value;\n\tint count;\n\tSharedPtr(int v) {\n\t\tthis->value = v;\n\t\tthis->count = 1;\n\t}\n\tint get() {\n\t\treturn this->value;\n\t}\n\tint refCount() {\n\t\treturn this->count;\n\t}\n\tvoid addRef() {\n\t\tthis->count = this->count + 1;\n\t}\n\tvoid release() {\n\t\tthis->count = this->count - 1;\n\t}\n};\nint main() {\n\tSharedPtr s(50);\n\tcout << \"Value: \" << s.get() << endl;\n\tcout << \"Count: \" << s.refCount() << endl;\n\ts.addRef();\n\tcout << \"After increment: \" << s.refCount() << endl;\n\ts.release();\n\tcout << \"After decrement: \" << s.refCount() << endl;\n\treturn 0;\n}\n"
+    },
+    {
+     "name": "multiple UniquePtr instances are independent",
+     "expected": "A: 10\nB: 20\nSum: 30\n",
+     "code": "#include <iostream>\nusing namespace std;\nclass UniquePtr {\npublic:\n\tint value;\n\tUniquePtr(int v) {\n\t\tthis->value = v;\n\t}\n\tint get() {\n\t\treturn this->value;\n\t}\n};\nint main() {\n\tUniquePtr a(10);\n\tUniquePtr b(20);\n\tcout << \"A: \" << a.get() << endl;\n\tcout << \"B: \" << b.get() << endl;\n\tint sum = a.get() + b.get();\n\tcout << \"Sum: \" << sum << endl;\n\treturn 0;\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "stl-algorithms",
+   "title": "STL Algorithms",
+   "chapterId": "modern-cpp",
+   "content": "## STL Algorithms\n\nThe C++ Standard Library provides a rich set of **algorithms** in `<algorithm>` and `<numeric>` that operate on ranges (pairs of iterators). These algorithms replace hand-written loops with expressive, well-tested operations.\n\n### Sorting\n\n`std::sort` sorts elements in ascending order by default:\n\n```cpp\n#include <algorithm>\n#include <vector>\n\nvector<int> v = {5, 2, 8, 1, 9};\nsort(v.begin(), v.end());\n// v is now {1, 2, 5, 8, 9}\n```\n\n### Searching\n\n`std::find` returns an iterator to the first matching element:\n\n```cpp\nauto it = find(v.begin(), v.end(), 8);\nif (it != v.end()) {\n    cout << \"Found: \" << *it << endl;\n}\n```\n\n### Counting\n\n`std::count` counts how many elements match a value:\n\n```cpp\nvector<int> nums = {1, 2, 3, 2, 4, 2};\nint twos = count(nums.begin(), nums.end(), 2);\n// twos == 3\n```\n\n### Accumulate (Sum / Fold)\n\n`std::accumulate` (from `<numeric>`) computes a running total:\n\n```cpp\n#include <numeric>\n\nvector<int> v = {1, 2, 3, 4, 5};\nint total = accumulate(v.begin(), v.end(), 0);\n// total == 15\n```\n\n### Transform\n\n`std::transform` applies a function to each element and stores the result:\n\n```cpp\nvector<int> src = {1, 2, 3};\nvector<int> dst(3);\ntransform(src.begin(), src.end(), dst.begin(),\n    [](int x) { return x * x; });\n// dst == {1, 4, 9}\n```\n\n### Predicates: any_of / all_of\n\nThese test whether elements satisfy a condition:\n\n```cpp\nvector<int> v = {2, 4, 6, 8};\nbool allEven = all_of(v.begin(), v.end(),\n    [](int x) { return x % 2 == 0; });\n// allEven == true\n\nbool anyNeg = any_of(v.begin(), v.end(),\n    [](int x) { return x < 0; });\n// anyNeg == false\n```\n\n### Why Use STL Algorithms?\n\n1. **Correctness** — battle-tested implementations\n2. **Readability** — `sort(v.begin(), v.end())` is clearer than a hand-rolled sort\n3. **Performance** — optimized by compiler vendors\n4. **Composability** — algorithms chain together naturally\n\n### Your Task\n\nImplement simplified versions of common STL algorithms as standalone functions:\n\n1. `bubbleSort` — sort a vector of integers in ascending order\n2. `findValue` — return the index of a value (-1 if not found)\n3. `countValue` — count occurrences of a value\n4. `accumulate` — sum all elements starting from an initial value\n\nPrint the results as shown in the tests.",
+   "starterCode": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nvoid bubbleSort(vector<int>& v) {\n\t// Sort v in ascending order using bubble sort\n}\n\nint findValue(vector<int>& v, int target) {\n\t// Return the index of target, or -1 if not found\n}\n\nint countValue(vector<int>& v, int target) {\n\t// Count how many times target appears in v\n}\n\nint accumulate(vector<int>& v, int init) {\n\t// Return the sum of all elements plus init\n}\n\nint main() {\n\tvector<int> nums = {5, 3, 8, 1, 2};\n\tbubbleSort(nums);\n\tfor (int n : nums) {\n\t\tcout << n << \" \";\n\t}\n\tcout << endl;\n\n\tint idx = findValue(nums, 3);\n\tcout << \"Found 3 at index: \" << idx << endl;\n\n\tvector<int> data = {1, 2, 3, 2, 4, 2};\n\tcout << \"Count of 2: \" << countValue(data, 2) << endl;\n\n\tcout << \"Sum: \" << accumulate(nums, 0) << endl;\n\treturn 0;\n}\n",
+   "solution": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nvoid bubbleSort(vector<int>& v) {\n\tint n = v.size();\n\tfor (int i = 0; i < n; i++) {\n\t\tfor (int j = 0; j < n - 1 - i; j++) {\n\t\t\tif (v[j] > v[j + 1]) {\n\t\t\t\tint temp = v[j];\n\t\t\t\tv[j] = v[j + 1];\n\t\t\t\tv[j + 1] = temp;\n\t\t\t}\n\t\t}\n\t}\n}\n\nint findValue(vector<int>& v, int target) {\n\tfor (int i = 0; i < v.size(); i++) {\n\t\tif (v[i] == target) {\n\t\t\treturn i;\n\t\t}\n\t}\n\treturn -1;\n}\n\nint countValue(vector<int>& v, int target) {\n\tint c = 0;\n\tfor (int i = 0; i < v.size(); i++) {\n\t\tif (v[i] == target) {\n\t\t\tc = c + 1;\n\t\t}\n\t}\n\treturn c;\n}\n\nint accumulate(vector<int>& v, int init) {\n\tint total = init;\n\tfor (int i = 0; i < v.size(); i++) {\n\t\ttotal = total + v[i];\n\t}\n\treturn total;\n}\n\nint main() {\n\tvector<int> nums = {5, 3, 8, 1, 2};\n\tbubbleSort(nums);\n\tfor (int n : nums) {\n\t\tcout << n << \" \";\n\t}\n\tcout << endl;\n\n\tint idx = findValue(nums, 3);\n\tcout << \"Found 3 at index: \" << idx << endl;\n\n\tvector<int> data = {1, 2, 3, 2, 4, 2};\n\tcout << \"Count of 2: \" << countValue(data, 2) << endl;\n\n\tcout << \"Sum: \" << accumulate(nums, 0) << endl;\n\treturn 0;\n}\n",
+   "tests": [
+    {
+     "name": "sort, find, count, and accumulate",
+     "expected": "1 2 3 5 8 \nFound 3 at index: 2\nCount of 2: 3\nSum: 19\n"
+    },
+    {
+     "name": "bubbleSort with already sorted input",
+     "expected": "1 2 3 4 5 \n",
+     "code": "#include <iostream>\n#include <vector>\nusing namespace std;\nvoid bubbleSort(vector<int>& v) {\n\tint n = v.size();\n\tfor (int i = 0; i < n; i++) {\n\t\tfor (int j = 0; j < n - 1 - i; j++) {\n\t\t\tif (v[j] > v[j + 1]) {\n\t\t\t\tint temp = v[j];\n\t\t\t\tv[j] = v[j + 1];\n\t\t\t\tv[j + 1] = temp;\n\t\t\t}\n\t\t}\n\t}\n}\nint main() {\n\tvector<int> v = {1, 2, 3, 4, 5};\n\tbubbleSort(v);\n\tfor (int n : v) {\n\t\tcout << n << \" \";\n\t}\n\tcout << endl;\n\treturn 0;\n}\n"
+    },
+    {
+     "name": "findValue returns -1 when not found",
+     "expected": "-1\n",
+     "code": "#include <iostream>\n#include <vector>\nusing namespace std;\nint findValue(vector<int>& v, int target) {\n\tfor (int i = 0; i < v.size(); i++) {\n\t\tif (v[i] == target) {\n\t\t\treturn i;\n\t\t}\n\t}\n\treturn -1;\n}\nint main() {\n\tvector<int> v = {10, 20, 30};\n\tcout << findValue(v, 99) << endl;\n\treturn 0;\n}\n"
+    },
+    {
+     "name": "accumulate with non-zero initial value",
+     "expected": "115\n",
+     "code": "#include <iostream>\n#include <vector>\nusing namespace std;\nint accumulate(vector<int>& v, int init) {\n\tint total = init;\n\tfor (int i = 0; i < v.size(); i++) {\n\t\ttotal = total + v[i];\n\t}\n\treturn total;\n}\nint main() {\n\tvector<int> v = {10, 20, 30, 40};\n\tcout << accumulate(v, 15) << endl;\n\treturn 0;\n}\n"
+    }
+   ]
+  }
+ ]
+}
