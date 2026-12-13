@@ -5,3 +5,5 @@ export default function robots(): MetadataRoute.Robots {
   const base = SITE_URL;
   return { rules: { userAgent: "*", allow: "/" }, sitemap: `${base}/sitemap.xml` };
 }
+
+export const dynamic = "force-static";

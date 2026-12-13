@@ -116,11 +116,28 @@ report to `test-results.json`.
 
 ## Deployment
 
-Any Node host that runs Next.js works. Vercel works with no configuration.
-The app sets `Cross-Origin-Embedder-Policy: credentialless` and
-`Cross-Origin-Opener-Policy: same-origin` (see `next.config.ts`), which some
-WASM runtimes need for `SharedArrayBuffer`. Keep these headers if you deploy
-elsewhere or behind a CDN.
+`npm run build` produces a static export in `out/` (1,831 pages, about 7,600
+files), hosted on Cloudflare Pages:
+
+```sh
+npm run build
+npm start        # serve out/ locally with the Pages headers and redirects
+npm run deploy   # wrangler pages deploy out --project-name hypercode
+```
+
+Pages reads two files from `public/`:
+
+- `_headers` sets `Cross-Origin-Embedder-Policy: credentialless` and
+  `Cross-Origin-Opener-Policy: same-origin`, which several WASM runtimes need
+  for `SharedArrayBuffer`. `next dev` sets the same headers from `next.config.ts`.
+- `_redirects` sends `/<course>` to `/<course>/introduction`. It is generated
+  by `scripts/prepare.ts`.
+
+Cloudflare limits a single asset to 25 MiB, so the three files above that size
+(`ruby/ruby.wasm`, Miri's `miri.opt.*.wasm` and `libcore-*.rlib`) are stored as
+`.gz` and inflated in the browser with `DecompressionStream`. Any static host
+works if it sends those two headers and serves `.gz` files without a
+`Content-Encoding` header.
 
 Set `NEXT_PUBLIC_SITE_URL` to your domain for correct sitemap, canonical and
 Open Graph URLs. It defaults to `https://hypercode.alexisbouchez.com`, the

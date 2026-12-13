@@ -54,7 +54,7 @@ still passes every lesson.
 | csharp | WasmSharp (Roslyn on .NET WASM) | `public/wasmsharp/` |
 | zig | zig.wasm + stdlib tarball | `public/zig/` |
 | gleam | Gleam compiler WASM + precompiled stdlib | `public/gleam/` |
-| ruby | ruby.wasm (WASI) | `public/ruby/ruby.wasm`, `@ruby/wasm-wasi` |
+| ruby | ruby.wasm (WASI) | `public/ruby/ruby.wasm.gz`, `@ruby/wasm-wasi` |
 | holyc | Aiwnios (Emscripten) | `public/holyc/aiwnios.js` |
 | r | webR 0.5.8 | `webr` package (assets from webr.r-wasm.org) |
 | postgresql | PGlite | `@electric-sql/pglite` |

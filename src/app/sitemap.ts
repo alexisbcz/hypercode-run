@@ -12,3 +12,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
   return urls;
 }
+
+export const dynamic = "force-static";

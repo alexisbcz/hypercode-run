@@ -22,8 +22,12 @@ async function te() {
           import(/* webpackChunkName: "rt-bjorn3browser_wasi_shim" */ "@bjorn3/browser_wasi_shim"),
           import(/* webpackChunkName: "rt-rubywasm-wasi" */ "@ruby/wasm-wasi"),
         ]),
-        a = await fetch("/ruby/ruby.wasm");
-      if (!a.ok) throw Error(`Failed to fetch ruby.wasm: ${a.status}`);
+        // FIX(deploy): ruby.wasm is over Cloudflare's 25 MiB asset limit, so it ships gzipped.
+        gz = await fetch("/ruby/ruby.wasm.gz");
+      if (!gz.ok || !gz.body) throw Error(`Failed to fetch ruby.wasm.gz: ${gz.status}`);
+      const a = new Response(gz.body.pipeThrough(new DecompressionStream("gzip")), {
+        headers: { "Content-Type": "application/wasm" },
+      });
       let o = await WebAssembly.compileStreaming(a),
         l = new n(new r(new Uint8Array())),
         u = i.lineBuffered((e) => console.log(e)),

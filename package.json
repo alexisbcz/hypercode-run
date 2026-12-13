@@ -10,7 +10,8 @@
     "dev": "next dev",
     "prebuild": "node scripts/prepare.ts",
     "build": "next build",
-    "start": "next start",
+    "start": "npx wrangler pages dev out",
+    "deploy": "npx wrangler pages deploy out --project-name hypercode",
     "typecheck": "tsc --noEmit && tsc -p src/workers",
     "test:e2e": "node scripts/verify-solutions.ts"
   },

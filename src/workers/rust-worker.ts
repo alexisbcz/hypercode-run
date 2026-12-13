@@ -1228,7 +1228,7 @@ async function g() {
     s = new p("/", [["main.rs", new y(new Uint8Array())]]),
     [l, a] = await Promise.all([
       WebAssembly.compileStreaming(
-        k("/wasm-rustc/bin/miri.opt.1718474653.wasm").finally(() =>
+        fetchAsset("/wasm-rustc/bin/miri.opt.1718474653.wasm").finally(() =>
           postMessage({
             downloaded: "miri.opt.1718474653.wasm",
           }),
@@ -1357,9 +1357,20 @@ class U extends _ {
     return t;
   }
 }
+// FIX(deploy): files over Cloudflare's 25 MiB asset limit are stored gzipped
+// (*.gz) and inflated here.
+const GZIPPED = new Set(["miri.opt.1718474653.wasm", "libcore-4b8e8a815d049db3.rlib"]);
+async function fetchAsset(e: string): Promise<Response> {
+  const name = e.slice(e.lastIndexOf("/") + 1);
+  if (!GZIPPED.has(name)) return k(e);
+  const res = await k(e + ".gz");
+  if (!res.ok || !res.body) return res;
+  const type = name.endsWith(".wasm") ? "application/wasm" : "application/octet-stream";
+  return new Response(res.body.pipeThrough(new DecompressionStream("gzip")), { headers: { "Content-Type": type } });
+}
 async function v(e: any) {
   return new y(
-    await k(e)
+    await fetchAsset(e)
       .then((e) => e.blob())
       .then((e) => e.arrayBuffer()),
   );
