@@ -1,15 +1,8 @@
-import type { RunResult, TestCase, TestResult } from "@/lib/types";
-// Recovered runtime implementations (see src/runtimes/README.md).
-import { runners, defaultRunner, postgresSchema } from "./recovered/runners.js";
-
-export interface Runner {
-  init(): Promise<void>;
-  isReady(): boolean;
-  run(code: string): Promise<RunResult>;
-  runTests(code: string, tests: TestCase[]): Promise<TestResult[]>;
-}
-
-const registry = runners as Record<string, Runner>;
+import type { Runner } from "./types";
+import { runners } from "./registry";
+import { goRunner } from "./go";
+export { postgresSchema as POSTGRES_SCHEMA } from "./postgresql";
+export type { Runner } from "./types";
 
 // Courses that have no dedicated registry entry fall back to the runner of the
 // flagship course for their language. (In the original deployment they fell
@@ -28,7 +21,5 @@ const BY_LANGUAGE: Record<string, string> = {
 
 export function getRunner(courseId: string, language?: string): Runner {
   const fallback = language ? BY_LANGUAGE[language] : undefined;
-  return registry[courseId] ?? (fallback && registry[fallback]) ?? (defaultRunner as Runner);
+  return runners[courseId] ?? (fallback ? runners[fallback] : undefined) ?? goRunner;
 }
-
-export const POSTGRES_SCHEMA: string = postgresSchema;

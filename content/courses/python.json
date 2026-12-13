@@ -1,7 +1,7 @@
 {
  "id": "python",
  "title": "Python",
- "description": "PythonLearn Python from the ground up. Master strings, lists, dictionaries, OOP, generators, and the standard library — the language powering AI, data science, and web development.",
+ "description": "Learn Python from the ground up. Master strings, lists, dictionaries, OOP, generators, and the standard library — the language powering AI, data science, and web development.",
  "icon": "<svg viewBox=\"0 0 24 24\" class=\"w-8 h-8\"><path d=\"M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.007 2.752h5.814v.826H3.9S0 5.789 0 11.969c0 6.18 3.403 5.96 3.403 5.96h2.031v-2.867s-.109-3.402 3.35-3.402h5.762s3.24.052 3.24-3.13V3.19S18.28 0 11.914 0zm-3.2 1.848a1.047 1.047 0 1 1 0 2.094 1.046 1.046 0 0 1 0-2.094z\" fill=\"#387EB8\"></path><path d=\"M12.086 24c6.094 0 5.714-2.656 5.714-2.656l-.007-2.752h-5.814v-.826h8.121S24 18.211 24 12.031c0-6.18-3.403-5.96-3.403-5.96h-2.031v2.867s.109 3.402-3.35 3.402H9.454s-3.24-.052-3.24 3.13V17.81S5.72 24 12.086 24zm3.2-1.848a1.047 1.047 0 1 1 0-2.094 1.046 1.046 0 0 1 0 2.094z\" fill=\"#FFE052\"></path></svg>",
  "language": "python",
  "runtimeLabel": "Pyodide",

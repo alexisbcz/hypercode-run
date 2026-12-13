@@ -1,7 +1,7 @@
 {
  "id": "plasma-physics",
  "title": "Plasma Physics in Python",
- "description": "Plasma Physics in PythonLearn plasma physics by implementing the equations that govern ionized gases in Python. Compute Debye shielding, plasma frequency, cyclotron motion, E×B drifts, magnetic mirrors, Alfvén waves, bremsstrahlung, the Saha equation, fusion power density, and Spitzer resistivity from scratch.",
+ "description": "Learn plasma physics by implementing the equations that govern ionized gases in Python. Compute Debye shielding, plasma frequency, cyclotron motion, E×B drifts, magnetic mirrors, Alfvén waves, bremsstrahlung, the Saha equation, fusion power density, and Spitzer resistivity from scratch.",
  "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 3 L13 14 L18 14 L13 29 L26 13 L20 13 Z\"></path></svg>",
  "language": "python",
  "runtimeLabel": "Python runtime",

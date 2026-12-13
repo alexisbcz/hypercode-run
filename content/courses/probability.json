@@ -1,7 +1,7 @@
 {
  "id": "probability",
  "title": "Probability Theory in Python",
- "description": "Probability Theory in PythonMaster probability theory in Python. Implement sample spaces, Bayes' theorem, random variables, PMFs and PDFs, Bernoulli, Binomial, Poisson, Normal, Gamma, Beta distributions, the Law of Large Numbers, and Markov chains from scratch.",
+ "description": "Master probability theory in Python. Implement sample spaces, Bayes' theorem, random variables, PMFs and PDFs, Bernoulli, Binomial, Poisson, Normal, Gamma, Beta distributions, the Law of Large Numbers, and Markov chains from scratch.",
  "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><path d=\"M4 28 C4 28 8 4 16 16 C24 28 28 4 28 4\" stroke=\"#A8B9CC\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"16\" cy=\"16\" r=\"2.5\" fill=\"#A8B9CC\"></circle></svg>",
  "language": "python",
  "runtimeLabel": "Pyodide",

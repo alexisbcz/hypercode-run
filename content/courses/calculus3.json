@@ -1,7 +1,7 @@
 {
  "id": "calculus3",
- "title": "calculus3",
- "description": "Learn why Calculus 3 in C is worth learning and what this interactive course covers.",
+ "title": "Calculus 3 in C",
+ "description": "Learn Multivariable Calculus by implementing the algorithms in C. Compute dot and cross products, partial derivatives, gradients, tangent planes, the Laplacian, double integrals, polar integrals, and triple integrals.",
  "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><text x=\"2\" y=\"26\" font-size=\"26\" font-family=\"Georgia, serif\" fill=\"#A8B9CC\">∇</text></svg>",
  "language": "c",
  "runtimeLabel": "TCC compiler",

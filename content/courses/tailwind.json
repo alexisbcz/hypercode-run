@@ -1,7 +1,7 @@
 {
  "id": "tailwind",
  "title": "Tailwind CSS",
- "description": "Tailwind CSSLearn Tailwind CSS from scratch. Build beautiful UIs with utility classes — no custom CSS required. Master spacing, flexbox, grid, components, and responsive design.",
+ "description": "Learn Tailwind CSS from scratch. Build beautiful UIs with utility classes — no custom CSS required. Master spacing, flexbox, grid, components, and responsive design.",
  "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><path d=\"M16 6c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.9.23 1.55.9 2.27 1.64C17.68 11.9 19.1 13.4 22 13.4c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.9-.23-1.55-.9-2.27-1.64C20.32 7.5 18.9 6 16 6zm-6 8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.9.23 1.55.9 2.27 1.64C11.68 19.9 13.1 21.4 16 21.4c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.9-.23-1.55-.9-2.27-1.64C14.32 15.5 12.9 14 10 14z\" fill=\"#38BDF8\"></path></svg>",
  "language": "html",
  "runtimeLabel": "Tailwind preview",

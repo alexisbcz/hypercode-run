@@ -1,7 +1,7 @@
 {
  "id": "electromagnetism",
  "title": "Electromagnetism in Python",
- "description": "Electromagnetism in PythonLearn electromagnetism by implementing the equations in Python. Compute Coulomb forces, electric fields, circuit resistance, magnetic fields, Lorentz forces, Faraday induction, RC time constants, LC resonance, and skin depth from scratch.",
+ "description": "Learn electromagnetism by implementing the equations in Python. Compute Coulomb forces, electric fields, circuit resistance, magnetic fields, Lorentz forces, Faraday induction, RC time constants, LC resonance, and skin depth from scratch.",
  "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><path d=\"M4 16 C4 8 12 8 16 16 C20 24 28 24 28 16\"></path><path d=\"M4 16 C4 24 12 24 16 16 C20 8 28 8 28 16\" opacity=\"0.4\"></path><circle cx=\"4\" cy=\"16\" r=\"1.5\" fill=\"currentColor\" stroke=\"none\"></circle><circle cx=\"28\" cy=\"16\" r=\"1.5\" fill=\"currentColor\" stroke=\"none\"></circle></svg>",
  "language": "python",
  "runtimeLabel": "Pyodide",

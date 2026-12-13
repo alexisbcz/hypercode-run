@@ -1,7 +1,7 @@
 {
  "id": "signal-processing",
  "title": "Signal Processing in Python",
- "description": "Signal Processing in PythonLearn digital signal processing by implementing the algorithms in Python. Compute signal power, sample rates, DFT/IDFT, power spectra, windowing, FIR/IIR filters, convolution, cross-correlation, and spectral analysis from scratch.",
+ "description": "Learn digital signal processing by implementing the algorithms in Python. Compute signal power, sample rates, DFT/IDFT, power spectra, windowing, FIR/IIR filters, convolution, cross-correlation, and spectral analysis from scratch.",
  "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"#A8B9CC\" stroke-width=\"1.5\" stroke-linecap=\"round\"><path d=\"M2 16 Q6 8 10 16 Q14 24 18 16 Q22 8 26 16 Q28 20 30 16\"></path><rect x=\"6\" y=\"23\" width=\"4\" height=\"5\" rx=\"0.5\" fill=\"#A8B9CC\" stroke=\"none\"></rect><rect x=\"14\" y=\"25\" width=\"4\" height=\"3\" rx=\"0.5\" fill=\"#A8B9CC\" stroke=\"none\"></rect><rect x=\"22\" y=\"24\" width=\"4\" height=\"4\" rx=\"0.5\" fill=\"#A8B9CC\" stroke=\"none\"></rect></svg>",
  "language": "python",
  "runtimeLabel": "Python runtime",

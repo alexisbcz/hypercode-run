@@ -1,7 +1,7 @@
 {
  "id": "javascript",
  "title": "JavaScript",
- "description": "JavaScriptLearn JavaScript from scratch. Master variables, functions, closures, arrays, and objects — the foundation of the web's most popular language.",
+ "description": "Learn JavaScript from scratch. Master variables, functions, closures, arrays, and objects — the foundation of the web's most popular language.",
  "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\"><rect width=\"32\" height=\"32\" rx=\"3\" fill=\"#F7DF1E\"></rect><path d=\"M8 22.5c.5 1 1.3 1.5 2.5 1.5 1.2 0 2-.6 2-1.8V15h2.5v7.4c0 2.7-1.6 4-3.9 4-2.1 0-3.3-1.1-3.9-2.5zM17.5 22c.6 1 1.6 1.7 3 1.7 1.3 0 2.2-.6 2.2-1.6 0-1-.8-1.4-2.2-2l-.7-.3c-2.2-.9-3.6-2-3.6-4.4 0-2.2 1.7-3.9 4.4-3.9 1.9 0 3.2.7 4.2 2.4l-2.2 1.4c-.5-.9-1-1.2-1.9-1.2-.9 0-1.5.5-1.5 1.2 0 .8.5 1.2 1.8 1.7l.7.3c2.5 1.1 3.9 2.2 3.9 4.6 0 2.7-2 4.1-4.8 4.1-2.7 0-4.5-1.3-5.3-3z\" fill=\"#000\"></path></svg>",
  "language": "javascript",
  "runtimeLabel": "JavaScript",

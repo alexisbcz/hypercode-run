@@ -13,7 +13,7 @@ import { ThemeToggle } from "./theme-toggle";
 
 const CodeEditor = dynamic(() => import("./editor/code-editor").then((m) => m.CodeEditor), {
   ssr: false,
-  loading: () => <div className="h-full p-4 font-mono text-sm text-muted-foreground">Loading editor...</div>,
+  loading: () => <div className="h-full p-4 font-mono text-sm text-muted-foreground">Loading...</div>,
 });
 
 function useIsMac() {

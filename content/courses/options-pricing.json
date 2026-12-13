@@ -1,7 +1,7 @@
 {
  "id": "options-pricing",
- "title": "options-pricing",
- "description": "Learn why Options Pricing in Python is worth learning and what this interactive course covers.",
+ "title": "Options Pricing in Python",
+ "description": "Implement options pricing from scratch in pure Python. Build call and put payoffs, put-call parity, intrinsic and time value, the Black-Scholes formula, implied volatility via bisection, all five Greeks (delta, gamma, theta, vega, rho), 1-step and N-step CRR binomial trees, American options with early exercise, Monte Carlo pricing, Asian options, and barrier options.",
  "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><path d=\"M4 26 Q10 26 14 20 Q18 14 28 6\" stroke=\"#10b981\" stroke-width=\"2\" stroke-linecap=\"round\"></path><line x1=\"4\" y1=\"6\" x2=\"4\" y2=\"28\" stroke=\"#10b981\" stroke-width=\"1.5\" stroke-linecap=\"round\"></line><line x1=\"4\" y1=\"28\" x2=\"28\" y2=\"28\" stroke=\"#10b981\" stroke-width=\"1.5\" stroke-linecap=\"round\"></line></svg>",
  "language": "python",
  "runtimeLabel": "Python runtime",

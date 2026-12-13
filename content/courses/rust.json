@@ -1,7 +1,7 @@
 {
  "id": "rust",
  "title": "Rust",
- "description": "RustMaster Rust from scratch. Implement ownership, borrowing, structs, enums, traits, generics, closures, iterators, and collections — the systems language that guarantees memory safety without a garbage collector.",
+ "description": "Master Rust from scratch. Implement ownership, borrowing, structs, enums, traits, generics, closures, iterators, and collections — the systems language that guarantees memory safety without a garbage collector.",
  "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"#CE422B\"><path d=\"M16 3C9 3 3 9 3 16s6 13 13 13 13-6 13-13S23 3 16 3zm0 24C10.5 27 6 22.5 6 17S10.5 7 16 7s10 4.5 10 10-4.5 10-10 10z\"></path><circle cx=\"16\" cy=\"17\" r=\"3.5\"></circle><rect x=\"14.5\" y=\"0\" width=\"3\" height=\"5\" rx=\"1.5\"></rect><rect x=\"14.5\" y=\"27\" width=\"3\" height=\"5\" rx=\"1.5\"></rect><rect x=\"0\" y=\"14.5\" width=\"5\" height=\"3\" rx=\"1.5\"></rect><rect x=\"27\" y=\"14.5\" width=\"5\" height=\"3\" rx=\"1.5\"></rect><rect x=\"4.5\" y=\"3\" width=\"3\" height=\"5\" rx=\"1.5\" transform=\"rotate(45 6 5.5)\"></rect><rect x=\"24.5\" y=\"3\" width=\"3\" height=\"5\" rx=\"1.5\" transform=\"rotate(-45 26 5.5)\"></rect><rect x=\"4.5\" y=\"24\" width=\"3\" height=\"5\" rx=\"1.5\" transform=\"rotate(-45 6 26.5)\"></rect><rect x=\"24.5\" y=\"24\" width=\"3\" height=\"5\" rx=\"1.5\" transform=\"rotate(45 26 26.5)\"></rect></svg>",
  "language": "rust",
  "runtimeLabel": "Rust (Miri)",

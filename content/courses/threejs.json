@@ -1,7 +1,7 @@
 {
  "id": "threejs",
  "title": "Three.js",
- "description": "Three.jsLearn 3D graphics in the browser with Three.js. Build scenes, add lights, animate objects, and render a full solar system — all running live in your browser.",
+ "description": "Learn 3D graphics in the browser with Three.js. Build scenes, add lights, animate objects, and render a full solar system — all running live in your browser.",
  "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"16,3 29,24 3,24\"></polygon><polygon points=\"16,9 24,24 8,24\" opacity=\"0.45\"></polygon><line x1=\"16\" y1=\"3\" x2=\"16\" y2=\"9\"></line></svg>",
  "language": "javascript",
  "runtimeLabel": "Three.js",

@@ -1,7 +1,7 @@
 {
  "id": "calculus2",
- "title": "calculus2",
- "description": "Learn why Calculus 2 in C is worth learning and what this interactive course covers.",
+ "title": "Calculus 2 in C",
+ "description": "Learn Calculus 2 by implementing the algorithms in C. Compute arc lengths, surface areas, improper integrals, partial sums, geometric series, Taylor polynomials, parametric arc length, polar area, and curvature.",
  "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><text x=\"1\" y=\"24\" font-size=\"22\" font-family=\"Georgia, serif\" fill=\"#A8B9CC\">Σ</text></svg>",
  "language": "c",
  "runtimeLabel": "TCC compiler",

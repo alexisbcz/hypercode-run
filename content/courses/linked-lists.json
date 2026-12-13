@@ -1,7 +1,7 @@
 {
  "id": "linked-lists",
  "title": "Linked Lists in C",
- "description": "Linked Lists in CMaster linked lists by implementing them from scratch in C. Build nodes with malloc, traverse and mutate lists, and solve classic interview problems: reversal, nth-from-end, and merging sorted lists.",
+ "description": "Master linked lists by implementing them from scratch in C. Build nodes with malloc, traverse and mutate lists, and solve classic interview problems: reversal, nth-from-end, and merging sorted lists.",
  "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"1\" y=\"12\" width=\"8\" height=\"8\" rx=\"1.5\"></rect><rect x=\"12\" y=\"12\" width=\"8\" height=\"8\" rx=\"1.5\"></rect><rect x=\"23\" y=\"12\" width=\"8\" height=\"8\" rx=\"1.5\"></rect><line x1=\"9\" y1=\"16\" x2=\"12\" y2=\"16\"></line><line x1=\"20\" y1=\"16\" x2=\"23\" y2=\"16\"></line><polyline points=\"21,14 23,16 21,18\"></polyline><polyline points=\"10,14 12,16 10,18\"></polyline></svg>",
  "language": "c",
  "runtimeLabel": "TCC compiler",

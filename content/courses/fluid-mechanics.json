@@ -1,7 +1,7 @@
 {
  "id": "fluid-mechanics",
  "title": "Fluid Mechanics in Python",
- "description": "Fluid Mechanics in PythonLearn fluid mechanics by implementing the equations in Python. Compute density, hydrostatic pressure, buoyancy, continuity, Bernoulli flow, Reynolds numbers, drag forces, viscous pipe flow, Stokes drag, and Mach numbers from scratch.",
+ "description": "Learn fluid mechanics by implementing the equations in Python. Compute density, hydrostatic pressure, buoyancy, continuity, Bernoulli flow, Reynolds numbers, drag forces, viscous pipe flow, Stokes drag, and Mach numbers from scratch.",
  "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><path d=\"M4 10 Q8 14 12 10 Q16 6 20 10 Q24 14 28 10\"></path><path d=\"M4 17 Q8 21 12 17 Q16 13 20 17 Q24 21 28 17\"></path><path d=\"M4 24 Q8 28 12 24 Q16 20 20 24 Q24 28 28 24\"></path><polyline points=\"26,14.5 28,17 26,19.5\" stroke-width=\"1.2\"></polyline></svg>",
  "language": "python",
  "runtimeLabel": "Python runtime",

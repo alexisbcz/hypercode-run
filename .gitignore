@@ -9,3 +9,4 @@ next-env.d.ts
 /public/sql-wasm.wasm
 /test-results/
 /test-results.json
+/public/workers/

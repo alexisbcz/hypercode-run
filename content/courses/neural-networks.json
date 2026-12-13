@@ -1,7 +1,7 @@
 {
  "id": "neural-networks",
  "title": "Neural Networks from Scratch",
- "description": "Learn why Neural Networks from Scratch is worth learning and what this interactive course covers.",
+ "description": "Bridge the gap between perceptrons and transformers. Implement backpropagation, multi-layer networks, gradient descent, Xavier initialization, L2 regularization, and the Adam optimizer from scratch in pure Python — then solve XOR with a 2-layer network.",
  "icon": "",
  "language": "python",
  "runtimeLabel": "Python runtime",

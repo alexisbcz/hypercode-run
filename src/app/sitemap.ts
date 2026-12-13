@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getCourse, getCourseIds } from "@/lib/content";
-
-const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hypercode.run";
+import { SITE_URL as BASE } from "@/lib/metadata";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const urls: MetadataRoute.Sitemap = [{ url: BASE, changeFrequency: "monthly", priority: 1 }];

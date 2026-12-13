@@ -1,7 +1,7 @@
 {
  "id": "calculus",
- "title": "calculus",
- "description": "Learn why Calculus 1 in C is worth learning and what this interactive course covers.",
+ "title": "Calculus 1 in C",
+ "description": "Learn Calculus 1 by implementing the algorithms in C. Compute limits, derivatives, and integrals numerically — Euler's method, Newton's method, Riemann sums, Simpson's rule, and volumes of revolution.",
  "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><text x=\"2\" y=\"26\" font-size=\"28\" font-family=\"Georgia, serif\" fill=\"#A8B9CC\">∫</text></svg>",
  "language": "c",
  "runtimeLabel": "TCC compiler",

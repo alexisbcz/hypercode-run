@@ -1,7 +1,7 @@
 {
  "id": "algo-trading",
- "title": "algo-trading",
- "description": "Learn why Algorithmic Trading in Python is worth learning and what this interactive course covers.",
+ "title": "Algorithmic Trading in Python",
+ "description": "Build algorithmic trading strategies from scratch in pure Python. Implement moving averages, Bollinger Bands, RSI, MACD, SMA crossover, momentum signals, z-score mean reversion, pairs trading, portfolio rebalancing, a backtest engine, slippage modeling, Sharpe ratio, walk-forward validation, and Kelly criterion position sizing.",
  "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><rect x=\"4\" y=\"18\" width=\"5\" height=\"10\" rx=\"1\" fill=\"#10b981\"></rect><rect x=\"11\" y=\"12\" width=\"5\" height=\"16\" rx=\"1\" fill=\"#10b981\"></rect><rect x=\"18\" y=\"6\" width=\"5\" height=\"22\" rx=\"1\" fill=\"#10b981\"></rect><polyline points=\"6,16 13,10 20,4\" stroke=\"#10b981\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></polyline></svg>",
  "language": "python",
  "runtimeLabel": "Python runtime",

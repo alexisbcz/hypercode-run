@@ -24,7 +24,7 @@ Progress and your code are saved in `localStorage`.
 ## Quick start
 
 ```bash
-npm install        # also copies sql-wasm.wasm into public/
+npm install        # also runs scripts/prepare.ts (see below)
 npm run dev        # http://localhost:3000
 ```
 
@@ -34,7 +34,13 @@ Production build:
 npm run build && npm start
 ```
 
-Requires Node.js 20+.
+Requires Node.js 22.18+ (the scripts are TypeScript, run directly by Node).
+
+`scripts/prepare.ts` runs on install and before `dev`/`build`. It copies
+`sql-wasm.wasm` out of the `sql.js` package and bundles the Web Workers in
+`src/workers/` into `public/workers/` with esbuild.
+
+Type-check everything with `npm run typecheck`.
 
 ## How it works
 
@@ -45,12 +51,18 @@ content/
 src/
   app/                    Next.js App Router pages (all statically generated)
   components/             lesson shell, Monaco editor, output panel, sidebar
-  lib/                    content loading, progress store, types
-  runtimes/               language runners (see src/runtimes/README.md)
-public/                   self-hosted WASM toolchains and workers
+  lib/                    content loading, progress store, metadata, types
+  runtimes/               one module per language runtime (see src/runtimes/README.md)
+  workers/                Rust and Java Web Workers (bundled into public/workers/)
+public/                   self-hosted WASM toolchains
 scripts/
-  verify-solutions.mjs    runs every reference solution in a headless browser
+  prepare.ts              copies npm-shipped WASM, builds the workers
+  verify-solutions.ts     runs every reference solution in a headless browser
 ```
+
+Everything in the repository is TypeScript except the third-party toolchains
+vendored in `public/` (dotnet, Gleam stdlib, Go's `wasm_exec.js`, TinyCC…),
+which are served as-is.
 
 Every page is pre-rendered at build time. Lesson Markdown (GFM, KaTeX math,
 Shiki-highlighted code) is rendered on the server; only the editor and the
@@ -95,7 +107,7 @@ without a dedicated runner fall back to the one for their `language`).
 ```bash
 npm run build && PORT=3000 npm start &
 npm run test:e2e                 # all courses
-node scripts/verify-solutions.mjs go rust python   # a subset
+node scripts/verify-solutions.ts go rust python    # a subset
 ```
 
 The script opens each course in headless Chromium, waits for the runtime to
@@ -110,7 +122,9 @@ The app sets `Cross-Origin-Embedder-Policy: credentialless` and
 WASM runtimes need for `SharedArrayBuffer`. Keep these headers if you deploy
 elsewhere or behind a CDN.
 
-Set `NEXT_PUBLIC_SITE_URL` to your domain for correct sitemap and canonical URLs.
+Set `NEXT_PUBLIC_SITE_URL` to your domain for correct sitemap, canonical and
+Open Graph URLs. It defaults to `https://hypercode.alexisbouchez.com`, the
+original deployment's domain.
 
 ## A note on how this repository was rebuilt
 
@@ -121,17 +135,20 @@ from the last production deployment:
   was extracted from the pre-rendered pages, with nothing rewritten.
 - **UI:** rewritten from scratch to match the original design.
 - **Runtimes:** the language runners were recovered from the production
-  JavaScript bundle and are kept in `src/runtimes/recovered/runners.js`. That
-  file is machine-formatted and still uses minified identifiers. Rewriting it
-  as readable, per-language TypeScript modules is the main cleanup left, and
-  `verify-solutions.mjs` is there to check that a rewrite didn't break anything.
+  JavaScript bundle, split into one TypeScript module per runtime and typed
+  until they pass `strict` mode. Local identifiers are still the minifier's,
+  so giving them real names is the main cleanup left; `verify-solutions.ts`
+  is there to check that a rewrite didn't break anything.
+- **Workers:** the Java worker's original TypeScript source survived; the Rust
+  worker (Miri on an in-memory WASI filesystem) was recovered from its bundle
+  and converted to TypeScript the same way.
 
 ## Status
 
-`scripts/verify-solutions.mjs` runs every lesson's reference solution. Today
-**1,504 of 1,538 lessons (97.8%) pass**, which is more than in the original
-deployment. Rebuilding the site turned up several runtimes that were broken in
-production, now fixed (look for `FIX(` comments in the code):
+`scripts/verify-solutions.ts` runs every lesson's reference solution. Today
+**1,532 of 1,538 lessons (99.6%) pass**, more than in the original deployment.
+Rebuilding the site turned up runtimes that were broken in production, now
+fixed (look for `FIX(` comments in the code):
 
 | Course(s) | Problem in production | Fix |
 | --- | --- | --- |
@@ -139,20 +156,34 @@ production, now fixed (look for `FIX(` comments in the code):
 | OCaml | generated program never returned its output | return the output buffer |
 | Ruby | runtime prelude declared `class __HypercodeIO` (syntax error) | renamed |
 | Rust | compiler warnings mixed into stdout | `#![allow(warnings)]` |
-| Java | `onDiagnostic().destroy()` threw, so nothing ran | null-safe call |
-| C# | missing modules, bogus satellite DLL references, no implicit usings | fixed boot config, vendored comlink |
+| Java | `onDiagnostic().destroy()` threw, so nothing ran; some programs hung forever | null-safe call; 30 s timeout + worker restart |
+| C# | missing modules, bogus satellite DLLs, no implicit usings, trimmed BCL (`Math.PI`, `Sum()`…) | fixed boot config, vendored comlink, BCL shims |
+| C (classical-mechanics…) | tests dropped the solution's `#include`s, so `cos`/`sqrt` had no prototype | includes are hoisted into the test program |
+| HolyC | Aiwnios ignores programs with `for (I64 i = …)` and `auto` | declarations hoisted, `auto` inferred from literals |
+| Swift | transpiler lacked closures, implicit `self`, `if let`, switch… (7/15 passed) | transpiler rewritten, 15/15 |
+| Haskell | expression/pattern handling too naive (3/16 passed) | precedence parser + pattern compiler, 16/16 |
 | Three.js | CDN build `three@0.169.0/build/three.min.js` no longer exists | pinned the last UMD build (0.159.0) |
-| Haskell | `do` blocks lost their indentation after the first line | keep indentation |
+| Math-heavy lessons | LaTeX escapes (`\frac`, `\right`…) were eaten, so formulas rendered as raw text | escapes repaired before rendering |
+| 46 courses | (rebuild bug) course ids shown as titles, broken descriptions | titles/descriptions re-extracted from production |
 
-Known failures, all present in the original deployment too:
+Known failures, all caused by the bundled toolchain binaries:
 
-- **Swift (8 lessons), Haskell (8):** constructs the in-house transpilers don't handle yet
-- **HolyC (6):** Aiwnios runtime output issues
-- **classical-mechanics (5):** `sqrt`/`sin`/`cos` return wrong values in the ARM64 emulator used for C
-- **Java (3):** TeaVM class-library gaps; `generics` hangs the compiler
-- **C# (2):** `Math.PI` and some LINQ overloads are missing from WasmSharp's references
-- **Zig (1):** `__multi3` compiler intrinsic missing
+- **Java (3):** TeaVM class library lacks `Throwable.getMessage()` and `Integer::sum`; `generics` hangs the compiler (now times out)
 - **Go (1):** yaegi evaluates `defer` arguments inside loops incorrectly
+- **Zig (1):** printing floats needs the `__multi3` compiler-rt intrinsic, which the in-browser compiler doesn't link
+- **HolyC (1):** Aiwnios float formatting (`floating-point`)
+
+## Differences from the original deployment
+
+Checked page by page against a mirror of the last production deployment
+(1,731 pages): every page exists, titles/descriptions/canonical/Open Graph
+tags match on all of them, and visible text matches except for:
+
+- **Removed:** the Discord link (its invite has expired) and the PalmFrame
+  feedback widget.
+- **Changed:** the GitHub link points to this repository (the original repo
+  is gone).
+- **Fixed:** math and Markdown that production rendered broken (see above).
 
 ## License
 

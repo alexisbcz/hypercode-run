@@ -1,7 +1,7 @@
 {
  "id": "financial-math",
- "title": "financial-math",
- "description": "Learn why Financial Mathematics in Python is worth learning and what this interactive course covers.",
+ "title": "Financial Mathematics in Python",
+ "description": "Master the mathematics of finance from scratch in pure Python. Implement present and future value, annuities, NPV, IRR, bond pricing, Macaulay and modified duration, convexity, yield to maturity, spot rates, forward rates, bootstrapping, continuous compounding, discount factors, the Vasicek interest rate model, and par/swap rates.",
  "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><text x=\"3\" y=\"24\" font-size=\"20\" font-family=\"Georgia, serif\" fill=\"#10b981\">$</text><path d=\"M14 8 L28 8\" stroke=\"#10b981\" stroke-width=\"2\" stroke-linecap=\"round\"></path><path d=\"M14 14 L24 14\" stroke=\"#10b981\" stroke-width=\"2\" stroke-linecap=\"round\"></path><path d=\"M14 20 L26 20\" stroke=\"#10b981\" stroke-width=\"2\" stroke-linecap=\"round\"></path></svg>",
  "language": "python",
  "runtimeLabel": "Python runtime",

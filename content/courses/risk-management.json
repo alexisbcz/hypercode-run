@@ -1,7 +1,7 @@
 {
  "id": "risk-management",
- "title": "risk-management",
- "description": "Learn why Risk Management in Python is worth learning and what this interactive course covers.",
+ "title": "Risk Management in Python",
+ "description": "Implement quantitative risk management from scratch in pure Python. Build historical VaR, parametric VaR, Monte Carlo VaR, CVaR (expected shortfall), marginal and component VaR, stress testing, scenario P&L, drawdown analysis, recovery time, Kelly criterion, fixed fractional sizing, volatility targeting, delta hedging, and risk-adjusted performance metrics.",
  "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><path d=\"M16 4 L28 10 L28 20 C28 25 22 29 16 30 C10 29 4 25 4 20 L4 10 Z\" stroke=\"#10b981\" stroke-width=\"1.5\" stroke-linejoin=\"round\"></path><line x1=\"16\" y1=\"13\" x2=\"16\" y2=\"19\" stroke=\"#10b981\" stroke-width=\"2\" stroke-linecap=\"round\"></line><circle cx=\"16\" cy=\"22\" r=\"1.2\" fill=\"#10b981\"></circle></svg>",
  "language": "python",
  "runtimeLabel": "Python runtime",

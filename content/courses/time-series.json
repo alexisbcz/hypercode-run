@@ -1,7 +1,7 @@
 {
  "id": "time-series",
- "title": "time-series",
- "description": "Learn why Time Series Analysis in Python is worth learning and what this interactive course covers.",
+ "title": "Time Series Analysis in Python",
+ "description": "Implement time series analysis for financial data from scratch in pure Python. Build the autocorrelation function (ACF), partial autocorrelation (PACF), stationarity tests, differencing, MA(q) and AR(p) models, ARMA, ARIMA, exponential smoothing, Holt-Winters, volatility clustering, ARCH, GARCH(1,1), realized volatility, and a 1D Kalman filter.",
  "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><polyline points=\"4,24 8,18 12,20 16,12 20,16 24,8 28,10\" stroke=\"#10b981\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></polyline><line x1=\"4\" y1=\"28\" x2=\"28\" y2=\"28\" stroke=\"#10b981\" stroke-width=\"1.5\" stroke-linecap=\"round\"></line></svg>",
  "language": "python",
  "runtimeLabel": "Python runtime",

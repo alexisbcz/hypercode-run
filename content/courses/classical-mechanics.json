@@ -1,7 +1,7 @@
 {
  "id": "classical-mechanics",
  "title": "Classical Mechanics in C",
- "description": "Classical Mechanics in CLearn classical mechanics by implementing the algorithms in C. Compute velocity, free fall, projectile range, Newton's laws, friction, energy, momentum, oscillations, and gravitational force from scratch.",
+ "description": "Learn classical mechanics by implementing the algorithms in C. Compute velocity, free fall, projectile range, Newton's laws, friction, energy, momentum, oscillations, and gravitational force from scratch.",
  "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><line x1=\"4\" y1=\"4\" x2=\"20\" y2=\"4\"></line><line x1=\"12\" y1=\"4\" x2=\"22\" y2=\"22\"></line><circle cx=\"22\" cy=\"24\" r=\"3\" fill=\"currentColor\" fill-opacity=\"0.3\"></circle><path d=\"M8 14 Q16 18 22 22\" stroke-dasharray=\"3,2\" opacity=\"0.5\"></path></svg>",
  "language": "c",
  "runtimeLabel": "TCC compiler",

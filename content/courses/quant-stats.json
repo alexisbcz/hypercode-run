@@ -1,7 +1,7 @@
 {
  "id": "quant-stats",
- "title": "quant-stats",
- "description": "Learn why Quantitative Statistics in Python is worth learning and what this interactive course covers.",
+ "title": "Quantitative Statistics in Python",
+ "description": "Build the statistical toolkit of quantitative finance from scratch in pure Python. Implement log and arithmetic returns, moments (mean, variance, skewness, kurtosis), rolling statistics, covariance and correlation, z-scores, historical volatility, drawdown, Sharpe and Sortino ratios, beta and alpha, t-tests, OLS regression, R-squared, the Jarque-Bera test, Monte Carlo sampling, and bootstrapping.",
  "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><path d=\"M4 28 Q8 10 12 18 Q16 26 20 12 Q24 2 28 8\" stroke=\"#10b981\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
  "language": "python",
  "runtimeLabel": "Python runtime",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { lessonMetadata } from "@/lib/metadata";
 import { notFound } from "next/navigation";
 import { LessonContent } from "@/components/lesson-content";
 import { LessonShell } from "@/components/lesson-shell";
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { courseId, lessonId } = await params;
   const course = getCourse(courseId);
   const lesson = course?.lessons.find((l) => l.id === lessonId);
-  return course && lesson ? { title: `${lesson.title} - ${course.title} - Hypercode`, description: course.description } : {};
+  return course && lesson ? lessonMetadata(course, lesson) : {};
 }
 
 export default async function LessonPage({ params }: Params) {

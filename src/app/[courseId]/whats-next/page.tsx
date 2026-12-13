@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { coursePageMetadata } from "@/lib/metadata";
 import { notFound } from "next/navigation";
 import { CoursePage } from "@/components/course-page";
 import { getCourse } from "@/lib/content";
@@ -7,7 +8,7 @@ type Params = { params: Promise<{ courseId: string }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const course = getCourse((await params).courseId);
-  return course ? { title: `What's Next? - ${course.title} - Hypercode`, description: course.description } : {};
+  return course ? coursePageMetadata(course, "whats-next") : {};
 }
 
 export default async function Page({ params }: Params) {

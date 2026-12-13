@@ -1,7 +1,7 @@
 {
  "id": "kotlin",
  "title": "Kotlin",
- "description": "KotlinLearn Kotlin from scratch — variables, functions, data classes, collections, and higher-order programming. The modern language for Android, JVM, and multiplatform development.",
+ "description": "Learn Kotlin from scratch — variables, functions, data classes, collections, and higher-order programming. The modern language for Android, JVM, and multiplatform development.",
  "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\"><defs><linearGradient id=\"ktGrad\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#E44857\"></stop><stop offset=\"50%\" stop-color=\"#C711E1\"></stop><stop offset=\"100%\" stop-color=\"#7F52FF\"></stop></linearGradient></defs><rect width=\"32\" height=\"32\" rx=\"3\" fill=\"url(#ktGrad)\"></rect><polygon points=\"3,3 16,16 3,29\" fill=\"white\" opacity=\"0.9\"></polygon><polygon points=\"3,3 29,3 16,16\" fill=\"white\" opacity=\"0.7\"></polygon><polygon points=\"16,16 29,3 29,29\" fill=\"white\" opacity=\"0.85\"></polygon></svg>",
  "language": "kotlin",
  "runtimeLabel": "JS Transpiler",

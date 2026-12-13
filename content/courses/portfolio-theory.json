@@ -1,7 +1,7 @@
 {
  "id": "portfolio-theory",
- "title": "portfolio-theory",
- "description": "Learn why Portfolio Theory in Python is worth learning and what this interactive course covers.",
+ "title": "Portfolio Theory in Python",
+ "description": "Implement modern portfolio theory from scratch in pure Python. Build portfolio expected return, 2-asset variance, N-asset covariance matrices, the minimum variance portfolio, efficient frontier, tangency portfolio, capital market line, CAPM, security market line, Jensen's alpha, risk decomposition, single-factor models, diversification ratios, Black-Litterman views, and risk parity weights.",
  "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\"><circle cx=\"16\" cy=\"16\" r=\"10\" stroke=\"#10b981\" stroke-width=\"1.5\"></circle><path d=\"M16 6 L22 22 L10 14 L22 14 L10 22 Z\" stroke=\"#10b981\" stroke-width=\"1.5\" stroke-linejoin=\"round\"></path></svg>",
  "language": "python",
  "runtimeLabel": "Python runtime",

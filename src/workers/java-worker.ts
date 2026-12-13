@@ -1,4 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+// Java runtime worker: TeaVM's javac compiled to WebAssembly (assets in public/java/).
+// Original source of the hypercode.run worker; built to public/workers/java-worker.js.
 
 type LoadFn = (
   src: string | ArrayBuffer | ArrayBufferView,
@@ -6,7 +8,7 @@ type LoadFn = (
     stackDeobfuscator?: { enabled: boolean };
     installImports?: (importObject: any) => void;
     noAutoImports?: boolean;
-  }
+  },
 ) => Promise<{ exports: any }>;
 
 let teavmLoad: LoadFn | null = null;
@@ -25,10 +27,9 @@ async function init() {
   teavmLoad = runtime.load;
 
   // Load and instantiate compiler.wasm
-  const compilerModule = await teavmLoad(
-    `${location.origin}/java/compiler.wasm`,
-    { stackDeobfuscator: { enabled: false } }
-  );
+  const compilerModule = await teavmLoad(`${location.origin}/java/compiler.wasm`, {
+    stackDeobfuscator: { enabled: false },
+  });
   createCompilerFn = compilerModule.exports.createCompiler as () => any;
 
   // Fetch and cache classlibs (loaded once, reused per run)
@@ -43,9 +44,7 @@ async function init() {
   postMessage({ loaded: true });
 }
 
-async function runJava(
-  code: string
-): Promise<{ stdout: string; stderr: string; error: string }> {
+async function runJava(code: string): Promise<{ stdout: string; stderr: string; error: string }> {
   if (!createCompilerFn || !teavmLoad || !sdkBytes || !rtBytes) {
     return { stdout: "", stderr: "", error: "Java runtime not initialized" };
   }
@@ -59,7 +58,8 @@ async function runJava(
   const diagnostics: any[] = [];
   const reg = compiler.onDiagnostic((d: any) => diagnostics.push(d));
   const compileOk: boolean = compiler.compile();
-  reg.destroy();
+  // FIX(java): registrations have no destroy() in this TeaVM build (threw on every run).
+  reg?.destroy?.();
 
   if (!compileOk) {
     const errors = diagnostics
@@ -74,8 +74,7 @@ async function runJava(
     return {
       stdout: "",
       stderr: "",
-      error:
-        "No main class found. Ensure your class has:\n  public static void main(String[] args)",
+      error: "No main class found. Ensure your class has:\n  public static void main(String[] args)",
     };
   }
   const mainClass = mainClasses[0].replace(/\//g, ".");
@@ -86,7 +85,7 @@ async function runJava(
     outputName: "app",
     mainClass,
   });
-  wasmReg.destroy();
+  wasmReg?.destroy?.();
 
   if (!wasmOk) {
     const errors = wasmDiags

@@ -1,7 +1,7 @@
 {
  "id": "cryptography",
  "title": "Cryptography in Python",
- "description": "Cryptography in PythonLearn cryptography by implementing the algorithms in Python. Build Caesar, Vigenère, and XOR ciphers, Feistel networks, RSA and ElGamal public-key systems, DJB2 hashing, HMAC, Shamir's Secret Sharing, and Schnorr zero-knowledge proofs from scratch.",
+ "description": "Learn cryptography by implementing the algorithms in Python. Build Caesar, Vigenère, and XOR ciphers, Feistel networks, RSA and ElGamal public-key systems, DJB2 hashing, HMAC, Shamir's Secret Sharing, and Schnorr zero-knowledge proofs from scratch.",
  "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><rect x=\"8\" y=\"14\" width=\"16\" height=\"13\" rx=\"2\"></rect><path d=\"M11 14v-3a5 5 0 0 1 10 0v3\"></path><circle cx=\"16\" cy=\"20\" r=\"2\" fill=\"currentColor\" stroke=\"none\"></circle><line x1=\"16\" y1=\"22\" x2=\"16\" y2=\"25\"></line></svg>",
  "language": "python",
  "runtimeLabel": "Python runtime",

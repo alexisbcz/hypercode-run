@@ -1,7 +1,7 @@
 {
  "id": "genomics",
  "title": "Genomics",
- "description": "GenomicsLearn computational genomics from first principles. Implement DNA complement, GC content, ORF finding, transcription, translation, splice site detection, motif search, CpG islands, one-hot encoding, and variant effect prediction — the exact concepts behind Google DeepMind's AlphaGenome.",
+ "description": "Learn computational genomics from first principles. Implement DNA complement, GC content, ORF finding, transcription, translation, splice site detection, motif search, CpG islands, one-hot encoding, and variant effect prediction — the exact concepts behind Google DeepMind's AlphaGenome.",
  "icon": "<svg viewBox=\"0 0 32 32\" class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><path d=\"M11 3 Q21 9 11 15 Q21 21 11 27\"></path><path d=\"M21 3 Q11 9 21 15 Q11 21 21 27\"></path><line x1=\"11\" y1=\"6\" x2=\"21\" y2=\"6\" stroke-width=\"1.2\" opacity=\"0.7\"></line><line x1=\"11\" y1=\"12\" x2=\"21\" y2=\"12\" stroke-width=\"1.2\" opacity=\"0.7\"></line><line x1=\"11\" y1=\"18\" x2=\"21\" y2=\"18\" stroke-width=\"1.2\" opacity=\"0.7\"></line><line x1=\"11\" y1=\"24\" x2=\"21\" y2=\"24\" stroke-width=\"1.2\" opacity=\"0.7\"></line></svg>",
  "language": "python",
  "runtimeLabel": "Python runtime",
