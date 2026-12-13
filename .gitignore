@@ -11,3 +11,4 @@ next-env.d.ts
 /test-results.json
 /public/workers/
 /public/_redirects
+/.wrangler/
