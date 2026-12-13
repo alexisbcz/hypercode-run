@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 // Cross-origin isolation is required for SharedArrayBuffer (used by several
 // WASM runtimes). "credentialless" still allows CDN scripts (Pyodide, Three.js).
-// In production the site is a static export served by Cloudflare Pages, which
+// In production the site is a static export served by Cloudflare, which
 // applies the same headers from public/_headers; next dev applies them here.
 const isolationHeaders = [
   { key: "Cross-Origin-Embedder-Policy", value: "credentialless" },

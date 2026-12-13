@@ -117,15 +117,16 @@ report to `test-results.json`.
 ## Deployment
 
 `npm run build` produces a static export in `out/` (1,831 pages, about 7,600
-files), hosted on Cloudflare Pages:
+files), served as Cloudflare Workers static assets (`wrangler.jsonc`, no
+Worker code, free plan):
 
 ```sh
 npm run build
-npm start        # serve out/ locally with the Pages headers and redirects
-npm run deploy   # wrangler pages deploy out --project-name hypercode
+npm start        # wrangler dev: serve out/ locally with the same headers and redirects
+npm run deploy   # wrangler deploy
 ```
 
-Pages reads two files from `public/`:
+Cloudflare reads two files that `public/` copies into `out/`:
 
 - `_headers` sets `Cross-Origin-Embedder-Policy: credentialless` and
   `Cross-Origin-Opener-Policy: same-origin`, which several WASM runtimes need

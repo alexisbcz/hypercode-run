@@ -1,0 +1,11 @@
+// Static assets only (no Worker code): Cloudflare serves out/ and applies
+// out/_headers and out/_redirects, both copied there from public/.
+{
+  "name": "hypercode",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./out",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

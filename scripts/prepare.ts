@@ -1,7 +1,7 @@
 // Generates the runtime files in public/ that are not committed:
 //   - WASM binaries that ship inside npm packages (glue and binary stay in sync)
 //   - the Web Workers, bundled from src/workers/*.ts
-//   - public/_redirects for Cloudflare Pages (/<course> -> /<course>/introduction)
+//   - public/_redirects for Cloudflare (/<course> -> /<course>/introduction)
 // Runs on postinstall and before dev/build.
 import { copyFileSync, existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -40,7 +40,7 @@ await build({
 console.log(`[prepare] built ${workers.map((w) => `public/workers/${w}.js`).join(", ")}`);
 
 // The static export can't run the redirect in src/app/[courseId]/page.tsx on
-// the server, so Pages does it. One rule per course keeps other paths untouched.
+// the server, so Cloudflare does it. One rule per course keeps other paths untouched.
 const courseIds = readdirSync(join(root, "content/courses"))
   .filter((f) => f.endsWith(".json"))
   .map((f) => f.slice(0, -".json".length))
